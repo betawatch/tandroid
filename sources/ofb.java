@@ -1,42 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ofb implements mfb {
-    public static final m40 d = new m40(7);
-    public final Object a = new Object();
-    public volatile mfb b;
-    public Object c;
+import android.content.Context;
+import android.view.View;
 
-    public ofb(mfb mfbVar) {
-        this.b = mfbVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class ofb extends kf6 {
+    public final /* synthetic */ pfb S;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ofb(pfb pfbVar, Context context, float f) {
+        super(context, f);
+        this.S = pfbVar;
     }
 
-    @Override // mfb
-    public final Object get() {
-        mfb mfbVar = this.b;
-        m40 m40Var = d;
-        if (mfbVar != m40Var) {
-            synchronized (this.a) {
-                if (this.b != m40Var) {
-                    Object obj = this.b.get();
-                    this.c = obj;
-                    this.b = m40Var;
-                    return obj;
-                }
-            }
+    @Override // android.view.View
+    public final void invalidate() {
+        View view = this.S.c;
+        if (view != null) {
+            view.invalidate();
         }
-        return this.c;
-    }
-
-    public final String toString() {
-        Object obj = this.b;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (obj == d) {
-            obj = "<supplier that returned " + this.c + ">";
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
     }
 }

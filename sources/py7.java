@@ -1,106 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.ProxyListActivity;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class py7 extends d6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ e c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class py7 implements k8, nfc {
+    public final /* synthetic */ mz7 a;
 
-    public /* synthetic */ py7(e eVar, Object obj, byte b) {
-        this.a = b;
-        this.c = eVar;
-        this.b = obj;
+    public /* synthetic */ py7(mz7 mz7Var) {
+        this.a = mz7Var;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        int i2 = 0;
-        e eVar = this.c;
-        switch (b) {
-            case 0:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
-                if (i != -1) {
-                    if (i == 1) {
-                        passcodeActivity.E = !passcodeActivity.E;
-                        hl.d3(new ql7(this, (b8) obj, (byte) 17), 150L);
-                        passcodeActivity.h.setText("");
-                        ok2[] ok2VarArr = passcodeActivity.n.f;
-                        int length = ok2VarArr.length;
-                        while (i2 < length) {
-                            ok2VarArr[i2].setText("");
-                            i2++;
-                        }
-                        passcodeActivity.y0();
-                        break;
-                    }
-                } else {
-                    passcodeActivity.finishFragment();
-                    break;
-                }
-                break;
-            default:
-                ProxyListActivity proxyListActivity = (ProxyListActivity) eVar;
-                ArrayList arrayList = proxyListActivity.F;
-                if (i == -1) {
-                    if (!arrayList.isEmpty()) {
-                        proxyListActivity.a.F();
-                        break;
-                    } else {
-                        proxyListActivity.finishFragment();
-                        break;
-                    }
-                } else if (i == 0) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(proxyListActivity.getParentActivity());
-                    String M0 = ob6.M0(arrayList.size() > 1 ? 2131751475 : 2131751476, null);
-                    id idVar = alertDialog$Builder.a;
-                    idVar.U = M0;
-                    alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-                    idVar.S = ob6.M0(2131751474, null);
-                    alertDialog$Builder.j(ob6.M0(2131751563, null), new jz7(this, (byte) 22));
-                    proxyListActivity.showDialog(idVar);
-                    TextView textView = (TextView) idVar.c(-1);
-                    if (textView != null) {
-                        yob.X(textView, aob.q7, null);
-                        break;
-                    }
-                } else if (i == 1) {
-                    StringBuilder sb = new StringBuilder();
-                    int size = arrayList.size();
-                    while (i2 < size) {
-                        Object obj2 = arrayList.get(i2);
-                        i2++;
-                        wea weaVar = (wea) obj2;
-                        if (sb.length() > 0) {
-                            sb.append("\n\n");
-                        }
-                        sb.append(weaVar.a.e());
-                    }
-                    Intent intent = new Intent("android.intent.action.SEND");
-                    intent.setType("text/plain");
-                    intent.putExtra("android.intent.extra.TEXT", sb.toString());
-                    Intent createChooser = Intent.createChooser(intent, ob6.M0(arrayList.size() > 1 ? 2131745185 : 2131745186, null));
-                    createChooser.setFlags(TLObject.FLAG_28);
-                    ((Context) obj).startActivity(createChooser);
-                    t20 t20Var = proxyListActivity.a;
-                    if (t20Var != null) {
-                        t20Var.F();
-                        break;
-                    }
-                }
-                break;
+    @Override // nfc
+    public final void h(Object obj, TLRPC.Document document, Boolean bool) {
+        mz7 mz7Var = this.a;
+        mz7Var.f2 = true;
+        dz7 k0 = mz7Var.k0(obj, document);
+        if (bool.booleanValue()) {
+            k0.setScale(1.5f);
+        }
+        mz7Var.a0(k0);
+    }
+
+    @Override // k8
+    public final void q(KeyEvent keyEvent) {
+        mz7 mz7Var;
+        m8 m8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (mz7Var = this.a).x1) != null && m8Var.isShowing()) {
+            mz7Var.x1.d(true);
         }
     }
 }

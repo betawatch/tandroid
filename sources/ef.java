@@ -1,64 +1,32 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ef implements DialogInterface.OnCancelListener {
+public final /* synthetic */ class ef implements fe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ rfc b;
+    public final /* synthetic */ boolean[] c;
 
-    public /* synthetic */ ef(int i, int[] iArr, tg5 tg5Var) {
-        this.a = (byte) 1;
-        this.b = i;
-        this.c = iArr;
-        this.d = tg5Var;
+    public /* synthetic */ ef(byte b, rfc rfcVar, boolean[] zArr) {
+        this.a = b;
+        this.b = rfcVar;
+        this.c = zArr;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
+    @Override // fe
+    public final void v(ie ieVar, int i) {
         byte b = this.a;
-        Object obj = this.d;
-        int i = this.b;
-        Object obj2 = this.c;
+        boolean[] zArr = this.c;
+        rfc rfcVar = this.b;
         switch (b) {
             case 0:
-                hm1 hm1Var = (hm1) obj;
-                for (int i2 : (int[]) obj2) {
-                    if (i2 != 0) {
-                        ConnectionsManager.getInstance(i).cancelRequest(i2, true);
-                    }
-                }
-                if (hm1Var != null) {
-                    hm1Var.run();
-                    break;
-                }
-                break;
-            case 1:
-                tg5 tg5Var = (tg5) obj;
-                String str = LaunchActivity.C1;
-                ConnectionsManager.getInstance(i).cancelRequest(((int[]) obj2)[0], true);
-                if (tg5Var != null) {
-                    tg5Var.run();
-                    break;
-                }
+                rfcVar.a(Boolean.valueOf(zArr[0]));
                 break;
             default:
-                ((uc7) obj2).getConnectionsManager().cancelRequest(i, true);
-                ((e) obj).setVisibleDialog(null);
+                rfcVar.a(Boolean.TRUE);
+                zArr[0] = true;
+                ieVar.dismiss();
                 break;
         }
-    }
-
-    public /* synthetic */ ef(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
     }
 }

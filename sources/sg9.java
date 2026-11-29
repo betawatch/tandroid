@@ -1,53 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.HorizontalScrollView;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.util.SparseArray;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class sg9 extends HorizontalScrollView {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class sg9 {
+    public static final ThreadLocal a = new ThreadLocal();
+    public static final WeakHashMap b = new WeakHashMap(0);
+    public static final Object c = new Object();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sg9(Context context, byte b) {
-        super(context);
-        this.a = b;
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                int mode = View.MeasureSpec.getMode(i);
-                int size = View.MeasureSpec.getSize(i);
-                if (mode != 1073741824) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 0), i2);
-                    int measuredWidth = getMeasuredWidth();
-                    if (mode == Integer.MIN_VALUE) {
-                        measuredWidth = Math.min(measuredWidth, size);
-                    }
-                    setMeasuredDimension(measuredWidth, getMeasuredHeight());
-                    break;
-                } else {
-                    super.onMeasure(i, i2);
-                    break;
-                }
-            default:
-                int mode2 = View.MeasureSpec.getMode(i);
-                int size2 = View.MeasureSpec.getSize(i);
-                if (mode2 != 1073741824) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(size2, 0), i2);
-                    int measuredWidth2 = getMeasuredWidth();
-                    if (mode2 == Integer.MIN_VALUE) {
-                        measuredWidth2 = Math.min(measuredWidth2, size2);
-                    }
-                    setMeasuredDimension(measuredWidth2, getMeasuredHeight());
-                    break;
-                } else {
-                    super.onMeasure(i, i2);
-                    break;
-                }
+    public static void a(rg9 rg9Var, int i, ColorStateList colorStateList, Resources.Theme theme) {
+        synchronized (c) {
+            WeakHashMap weakHashMap = b;
+            SparseArray sparseArray = (SparseArray) weakHashMap.get(rg9Var);
+            if (sparseArray == null) {
+                sparseArray = new SparseArray();
+                weakHashMap.put(rg9Var, sparseArray);
+            }
+            sparseArray.append(i, new qg9(colorStateList, rg9Var.a.getConfiguration(), theme));
         }
     }
 }

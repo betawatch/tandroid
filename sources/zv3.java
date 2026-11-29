@@ -1,46 +1,120 @@
 // default package
 
-import android.view.ViewGroup;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class zv3 extends cxe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ViewGroup b;
+public final class zv3 extends osa {
+    public final k86 V;
+    public o86 W;
+    public boolean a0;
+    public boolean b0;
+    public boolean c0;
 
-    public /* synthetic */ zv3(ViewGroup viewGroup, byte b) {
-        this.a = b;
-        this.b = viewGroup;
+    public zv3(Context context) {
+        super(null, context, true);
+        this.V = new k86(this);
     }
 
-    @Override // cxe
-    public final void a() {
-        byte b = this.a;
-        ViewGroup viewGroup = this.b;
-        switch (b) {
-            case 0:
-                ((dw3) viewGroup).j3 = false;
-                break;
-            case 1:
-                ((pz8) viewGroup).w = false;
-                break;
-            default:
-                ((n1a) viewGroup).y1 = false;
-                break;
+    @Override // osa
+    public final ClickableSpan a(int i, int i2) {
+        Layout layout = getLayout();
+        if (layout == null) {
+            return null;
         }
+        int paddingLeft = i - getPaddingLeft();
+        int paddingTop = i2 - getPaddingTop();
+        int lineForVertical = layout.getLineForVertical(paddingTop);
+        float f = paddingLeft;
+        int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
+        float lineLeft = getLayout().getLineLeft(lineForVertical);
+        if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && paddingTop >= 0 && paddingTop <= layout.getHeight()) {
+            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
+            if (clickableSpanArr.length != 0 && !hm.A1()) {
+                return clickableSpanArr[0];
+            }
+        }
+        return null;
     }
 
-    @Override // cxe
-    public final void b() {
-        byte b = this.a;
-        ViewGroup viewGroup = this.b;
-        switch (b) {
-            case 0:
-                ((dw3) viewGroup).j3 = true;
-                break;
-            case 2:
-                ((n1a) viewGroup).y1 = true;
-                break;
+    @Override // osa, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        if (!this.a0) {
+            canvas.translate(this.b0 ? 0.0f : getPaddingLeft(), this.c0 ? 0.0f : getPaddingTop());
         }
+        if (this.V.g(canvas)) {
+            invalidate();
+        }
+        canvas.restore();
+        super.onDraw(canvas);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        CharacterStyle characterStyle;
+        k86 k86Var = this.V;
+        if (k86Var != null) {
+            Layout layout = getLayout();
+            ClickableSpan a = a((int) motionEvent.getX(), (int) motionEvent.getY());
+            if (a != null && motionEvent.getAction() == 0) {
+                o86 o86Var = new o86(a, null, motionEvent.getX(), motionEvent.getY(), 0);
+                this.W = o86Var;
+                k86Var.a(o86Var, null);
+                SpannableString spannableString = new SpannableString(layout.getText());
+                int spanStart = spannableString.getSpanStart(this.W.i);
+                int spanEnd = spannableString.getSpanEnd(this.W.i);
+                d86 b = this.W.b();
+                b.d(layout, spanStart, getPaddingTop());
+                layout.getSelectionPath(spanStart, spanEnd, b);
+                hm.d3(new qn3(this, o86Var, a, (byte) 3), ViewConfiguration.getLongPressTimeout());
+                return true;
+            }
+            if (motionEvent.getAction() == 1) {
+                k86Var.e(true);
+                o86 o86Var2 = this.W;
+                if (o86Var2 != null && (characterStyle = o86Var2.i) == a) {
+                    if (characterStyle != null) {
+                        ((ClickableSpan) characterStyle).onClick(this);
+                    }
+                    this.W = null;
+                    return true;
+                }
+                this.W = null;
+            }
+            if (motionEvent.getAction() == 3) {
+                k86Var.e(true);
+                this.W = null;
+            }
+        }
+        return this.W != null || super.onTouchEvent(motionEvent);
+    }
+
+    @Override // osa
+    public void setDisablePaddingsOffset(boolean z) {
+        this.a0 = z;
+    }
+
+    @Override // osa
+    public void setDisablePaddingsOffsetX(boolean z) {
+        this.b0 = z;
+    }
+
+    @Override // osa
+    public void setDisablePaddingsOffsetY(boolean z) {
+        this.c0 = z;
+    }
+
+    @Override // osa, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

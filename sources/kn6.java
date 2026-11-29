@@ -1,35 +1,23 @@
 // default package
 
-import android.net.Uri;
-import org.telegram.messenger.MediaController;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kn6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pcc b;
-    public final /* synthetic */ Uri c;
+public final class kn6 extends cvb {
+    public final dv6 e;
 
-    public /* synthetic */ kn6(pcc pccVar, Uri uri, byte b) {
-        this.a = b;
-        this.b = pccVar;
-        this.c = uri;
+    public kn6(dv6 dv6Var) {
+        this.e = dv6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Uri uri = this.c;
-        pcc pccVar = this.b;
-        switch (b) {
-            case 0:
-                String[] strArr = MediaController.W1;
-                pccVar.a(uri);
-                break;
-            default:
-                String[] strArr2 = MediaController.W1;
-                pccVar.a(uri);
-                break;
-        }
+    @Override // cvb
+    public final bvb m(int i, bvb bvbVar, long j) {
+        bvbVar.b(bvb.p, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, false, true, null, 0L, -9223372036854775807L, 0, 0, 0L);
+        bvbVar.j = true;
+        return bvbVar;
+    }
+
+    @Override // cvb
+    public final int o() {
+        return 1;
     }
 }

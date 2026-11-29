@@ -1,26 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.os.Bundle;
+import org.json.JSONObject;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class aie {
-    public static final Object a(long j, zw2 zw2Var) {
-        if (j > 0) {
-            va1 va1Var = new va1(1, xpe.a(zw2Var));
-            va1Var.s();
-            if (j < Long.MAX_VALUE) {
-                b(va1Var.e).b(j, va1Var);
+    public static j23 a(String str, Bundle bundle) {
+        str.getClass();
+        bundle.getClass();
+        try {
+            int hashCode = str.hashCode();
+            if (hashCode != -1678407252) {
+                if (hashCode != -543568185) {
+                    if (hashCode == -95037569 && str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
+                        try {
+                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REGISTRATION_RESPONSE_JSON");
+                            string.getClass();
+                            return new a33(string, bundle);
+                        } catch (Exception unused) {
+                            throw new ps4();
+                        }
+                    }
+                } else if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
+                    return new k23("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
+                }
+                throw new ps4();
             }
-            Object q = va1Var.q();
-            if (q == vx2.a) {
-                return q;
+            if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
+                try {
+                    String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON");
+                    string2.getClass();
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON", string2);
+                    k23 k23Var = new k23("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle2);
+                    if (string2.length() != 0) {
+                        try {
+                            new JSONObject(string2);
+                            return k23Var;
+                        } catch (Exception unused2) {
+                        }
+                    }
+                    throw new IllegalArgumentException("responseJson must not be empty, and must be a valid JSON");
+                } catch (Exception unused3) {
+                    throw new ps4();
+                }
             }
+            throw new ps4();
+        } catch (ps4 unused4) {
+            k23 k23Var2 = new k23(str, bundle);
+            if (str.length() > 0) {
+                return k23Var2;
+            }
+            no5.i("type should not be empty");
+            return null;
         }
-        return g9c.a;
-    }
-
-    public static final vd3 b(mx2 mx2Var) {
-        kx2 kx2Var = mx2Var.get(rj2.b);
-        vd3 vd3Var = kx2Var instanceof vd3 ? (vd3) kx2Var : null;
-        return vd3Var == null ? bb3.a : vd3Var;
     }
 }

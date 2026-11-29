@@ -1,89 +1,83 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public class d22 extends View implements snb {
-    public final bma a;
-    public final Paint b;
-    public float c;
-    public vpa d;
-    public final vnb e;
+public final class d22 implements qb8 {
+    public boolean a;
+    public final /* synthetic */ HashMap b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ o22 d;
 
-    public d22(Context context, vnb vnbVar) {
-        super(context);
-        bma bmaVar = new bma(new c22((byte) 0), new c22((byte) 1));
-        bmaVar.c = 100.0f;
-        this.a = bmaVar;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.e = vnbVar;
-        paint.setColor(aob.v0(aob.Fi, vnbVar));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.L(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public d22(o22 o22Var, HashMap hashMap, ArrayList arrayList) {
+        this.d = o22Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        if (this.c > 0.0f) {
-            float height = getHeight();
-            Paint paint = this.b;
-            float strokeWidth = height - (paint.getStrokeWidth() / 2.0f);
-            canvas.drawLine(0.0f, strokeWidth, getWidth() * this.c, strokeWidth, paint);
-        }
+    @Override // qb8
+    public final boolean f() {
+        return true;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        vpa vpaVar = new vpa(this, this.a);
-        wpa wpaVar = new wpa();
-        wpaVar.b(400.0f);
-        wpaVar.a(1.0f);
-        vpaVar.m = wpaVar;
-        this.d = vpaVar;
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d.d();
-        this.d = null;
-    }
-
-    public void setLoadProgress(float f) {
-        this.c = f;
-        invalidate();
-    }
-
-    public void setLoadProgressAnimated(float f) {
-        vpa vpaVar = this.d;
-        if (vpaVar == null) {
-            setLoadProgress(f);
+    @Override // qb8
+    public final void s(int i, boolean z, boolean z2) {
+        if (z) {
             return;
         }
-        vpaVar.m.i = f * 100.0f;
-        vpaVar.h();
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        try {
-            this.b.setColor(aob.v0(aob.Fi, this.e));
-            invalidate();
-        } catch (Exception e) {
-            cc4.g(e, true);
+        HashMap hashMap = this.b;
+        if (hashMap.isEmpty() || this.a) {
+            return;
+        }
+        this.a = true;
+        ArrayList arrayList = new ArrayList();
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList2 = this.c;
+            if (i2 >= arrayList2.size()) {
+                ((zv1) this.d.Z1).v6(i, arrayList, z2);
+                return;
+            }
+            Object obj = hashMap.get(arrayList2.get(i2));
+            iaa iaaVar = new iaa();
+            arrayList.add(iaaVar);
+            pq6 pq6Var = (pq6) obj;
+            String str = pq6Var.h;
+            if (str != null) {
+                iaaVar.c = str;
+            } else {
+                iaaVar.l = pq6Var;
+            }
+            iaaVar.e = pq6Var.c;
+            iaaVar.k = pq6Var.s;
+            CharSequence charSequence = pq6Var.I;
+            iaaVar.d = charSequence != null ? charSequence.toString() : null;
+            iaaVar.i = pq6Var.n;
+            iaaVar.j = pq6Var.r;
+            iaaVar.h = pq6Var.x;
+            TLRPC.BotInlineResult botInlineResult = pq6Var.N;
+            if (botInlineResult != null && pq6Var.H) {
+                iaaVar.m = botInlineResult;
+                iaaVar.n = pq6Var.O;
+            }
+            System.currentTimeMillis();
+            i2++;
         }
     }
 
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // qb8
+    public final void k() {
+    }
+
+    @Override // qb8
+    public final void p() {
+    }
+
+    @Override // qb8
+    public final void l(Editable editable) {
     }
 }

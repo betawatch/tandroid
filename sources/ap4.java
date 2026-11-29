@@ -1,100 +1,50 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ap4 extends FrameLayout implements s84, snb {
-    public ShapeDrawable a;
-    public final vnb b;
-    public final x2b c;
-    public final TextView d;
-    public final fm0 e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ap4 implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
 
-    public ap4(Context context, vnb vnbVar) {
-        super(context);
-        this.e = new fm0(0, this, k43.h, 380L, false);
-        this.b = vnbVar;
-        x2b x2bVar = new x2b(vnbVar, context, false);
-        this.c = x2bVar;
-        addView(x2bVar, tre.d(45, 45.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 10.0f);
-        textView.setGravity(17);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setSingleLine();
-        addView(textView, tre.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 5.0f));
-        updateColors();
+    public /* synthetic */ ap4(String str, Context context, Object obj, int i, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = context;
+        this.e = obj;
+        this.d = i;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (z && this.a == null) {
-            this.a = aob.b0(hl.L(10.0f), vm2.o(aob.v0(aob.Nl, this.b), 25));
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        byte b = this.a;
+        int i = this.d;
+        Object obj = this.e;
+        Context context = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                Object[] objArr = {(xo4) obj};
+                ArrayList arrayList = new ArrayList(1);
+                Object obj2 = objArr[0];
+                Objects.requireNonNull(obj2);
+                arrayList.add(obj2);
+                return dp4.b(str, context, DesugarCollections.unmodifiableList(arrayList), i);
+            default:
+                try {
+                    return dp4.b(str, context, (List) obj, i);
+                } catch (Throwable unused) {
+                    return new cp4(-3);
+                }
         }
-        fm0 fm0Var = this.e;
-        if (fm0Var.f != z || z2) {
-            fm0Var.a(z, z2);
-        }
-    }
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aob.Nl));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        ShapeDrawable shapeDrawable = this.a;
-        if (shapeDrawable != null) {
-            fm0 fm0Var = this.e;
-            if (fm0Var.e > 0.0f) {
-                shapeDrawable.setBounds(0, 0, getWidth(), getHeight());
-                br3.b(canvas, this.a, hl.R1(0.9f, 1.0f, fm0Var.e));
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final boolean isSelected() {
-        return this.e.f;
-    }
-
-    public void setPack(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        this.d.setText(tL_messages_stickerSet.set.short_name);
-        this.c.d(!tL_messages_stickerSet.documents.isEmpty() ? tL_messages_stickerSet.documents.get(0) : null, null, null, null, false, false);
-    }
-
-    @Override // s84
-    public final void t(int i, float f, float f2, t84 t84Var) {
-        ShapeDrawable shapeDrawable = this.a;
-        if (shapeDrawable != null) {
-            shapeDrawable.setAlpha((int) (f * 255.0f));
-        }
-        invalidate();
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        ShapeDrawable shapeDrawable = this.a;
-        vnb vnbVar = this.b;
-        if (shapeDrawable != null) {
-            aob.A1(vm2.o(aob.v0(aob.Nl, vnbVar), 25), shapeDrawable);
-            this.a.setAlpha((int) (this.e.e * 255.0f));
-            invalidate();
-        }
-        this.d.setTextColor(vm2.o(aob.v0(aob.Nl, vnbVar), jn7.F3));
-    }
-
-    @Override // s84
-    public final void v0(float f, int i) {
     }
 }

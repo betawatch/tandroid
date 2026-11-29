@@ -1,98 +1,76 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.app.Activity;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class dv1 extends FrameLayout implements snb {
-    public Path a;
-    public float b;
-    public int c;
-    public boolean d;
-    public int e;
-    public int f;
-    public View h;
-    public ep0 n;
+public final class dv1 extends dha {
+    public final /* synthetic */ s67 U2;
+    public final /* synthetic */ jv1 V2;
 
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aob.Uf));
-        hashSet.add(Integer.valueOf(aob.Fi));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dv1(jv1 jv1Var, Activity activity, zv1 zv1Var, ArrayList arrayList, boolean z, boolean z2, wqb wqbVar, boolean z3, s67 s67Var) {
+        super(activity, zv1Var, arrayList, null, null, z, null, null, false, false, z2, null, wqbVar);
+        this.V2 = jv1Var;
+        this.U2 = s67Var;
+        this.V1 = z3;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        float height = (getHeight() - hl.L(32.0f)) / 2.0f;
-        float max = Math.max((getWidth() - this.f) - hl.L(4.0f), getHeight()) * this.b;
-        float L = hl.L(16.0f) + max;
-        RectF rectF = hl.P;
-        rectF.set(hl.L(14.0f) - max, (hl.L(4.0f) + height) - max, hl.L(6.0f) + this.f + max, (getHeight() - hl.L(12.0f)) + max);
-        Path path = this.a;
-        path.rewind();
-        path.addRoundRect(rectF, L, L, Path.Direction.CW);
-        canvas.clipPath(path);
-        canvas.drawColor(this.e);
-        canvas.saveLayerAlpha(rectF, (int) ((1.0f - (Math.min(0.5f, this.b) / 0.5f)) * 255.0f), 31);
-        canvas.translate(hl.L(10.0f), height);
-        ep0 ep0Var = this.n;
-        if (ep0Var != null) {
-            ep0Var.setDrawBackgroundDrawable(false);
-            this.n.draw(canvas);
-            this.n.setDrawBackgroundDrawable(true);
+    @Override // dha, my0
+    public final void H() {
+        int i;
+        zv1 zv1Var = this.V2.a;
+        Activity parentActivity = zv1Var.getParentActivity();
+        i = ((e) zv1Var).classGuid;
+        hm.V2(parentActivity, i);
+        super.H();
+        if (zv1Var.a0.getVisibility() == 0) {
+            zv1Var.fragmentView.requestLayout();
         }
-        canvas.restore();
-        canvas.translate((1.0f - this.b) * (-hl.L(8.0f)), 0.0f);
-        super.draw(canvas);
-        canvas.restore();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        int height = getParent() instanceof View ? ((View) getParent()).getHeight() : 0;
-        if (height > 0) {
-            size = Math.min(size, height);
+    @Override // dha
+    public final void M0(zj6 zj6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        int i2;
+        zv1 zv1Var = this.V2.a;
+        int i3 = zv1.Dd;
+        zv1Var.i6();
+        if (zv1Var.N3 == null || !z) {
+            return;
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, View.MeasureSpec.getMode(i2)));
-    }
-
-    public void setBotMenuButton(ep0 ep0Var) {
-        this.n = ep0Var;
-        invalidate();
-    }
-
-    public void setMeasuredButtonWidth(int i) {
-        this.f = i;
-        invalidate();
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        this.e = vm2.f(f, aob.w0(null, aob.Uf, false), this.c);
-        for (int i = 0; i < getChildCount(); i++) {
-            getChildAt(i).setAlpha(f);
+        if (zj6Var.m() != 1) {
+            zv1Var.N3.k(0L, 53, Integer.valueOf(i), Integer.valueOf(zj6Var.m()), null, null);
+            return;
         }
-        invalidate();
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        try {
-            if (this.d) {
-                this.c = aob.w0(null, aob.Fi, false);
+        if (((TLRPC.Dialog) zj6Var.n(0)).id == zv1Var.getUserConfig().e()) {
+            i2 = i;
+            if (d41.b0(zv1Var).h0(i2, ((TLRPC.Dialog) zj6Var.n(0)).id)) {
+                return;
             }
-            if (this.e != 0) {
-                this.e = vm2.f(this.b, aob.w0(null, aob.Uf, false), this.c);
-                invalidate();
-            }
-        } catch (Exception e) {
-            cc4.g(e, true);
+        } else {
+            i2 = i;
         }
+        zv1Var.N3.k(((TLRPC.Dialog) zj6Var.n(0)).id, 53, Integer.valueOf(i2), tL_forumTopic, null, null);
+    }
+
+    @Override // dha
+    public final void N0(View view) {
+        zv1 zv1Var = this.V2.a;
+        leb b = view instanceof hha ? neb.b((hha) view) : null;
+        ArrayList arrayList = new ArrayList();
+        s67 s67Var = this.U2;
+        n67 n67Var = s67Var.c1() != 0 ? (n67) zv1Var.P6.f(s67Var.c1()) : null;
+        if (n67Var != null) {
+            arrayList.addAll(n67Var.d);
+        } else {
+            arrayList.add(s67Var);
+        }
+        seb D = seb.D(zv1Var.getParentActivity(), this.a);
+        D.S = new yu1(this, D, view, (byte) 0);
+        D.U(b, zab.x(arrayList));
     }
 }

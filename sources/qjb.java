@@ -1,443 +1,77 @@
 // default package
 
-import android.graphics.RectF;
-import android.text.style.CharacterStyle;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class qjb implements rb2 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-
-    public qjb(boolean z, boolean z2) {
-        this.a = z;
-        this.b = z2;
-    }
-
-    @Override // rb2
-    public final boolean A1(hm hmVar) {
-        return false;
-    }
-
-    @Override // rb2
-    public final boolean E(wb2 wb2Var, TLRPC.TodoItem todoItem) {
-        return false;
-    }
-
-    @Override // rb2
-    public final boolean G0(wb2 wb2Var, TLRPC.TodoItem todoItem, boolean z) {
-        return false;
-    }
-
-    @Override // rb2
-    public final de8 J1() {
-        return null;
-    }
-
-    @Override // rb2
-    public final boolean K() {
-        return false;
-    }
-
-    @Override // rb2
-    public final boolean L1(long j) {
-        return this.a;
-    }
-
-    @Override // rb2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // rb2
-    public final String M0(wb2 wb2Var) {
-        return null;
-    }
-
-    @Override // rb2
-    public final int N() {
-        return 0;
-    }
-
-    @Override // rb2
-    public final int P(wb2 wb2Var) {
-        return 0;
-    }
-
-    @Override // rb2
-    public final boolean P0(wb2 wb2Var, TL_iv.PageBlock pageBlock) {
-        return false;
-    }
-
-    @Override // rb2
-    public final boolean R1(r47 r47Var) {
-        return true;
-    }
-
-    @Override // rb2
-    public final iv1 S() {
-        return null;
-    }
-
-    @Override // rb2
-    public final boolean V1(wb2 wb2Var, TLRPC.User user) {
-        return false;
-    }
-
-    @Override // rb2
-    public final boolean W1(wb2 wb2Var) {
-        return false;
-    }
-
-    @Override // rb2
-    public final boolean Z() {
-        return false;
-    }
-
-    @Override // rb2
-    public final CharacterStyle a0(wb2 wb2Var) {
-        return null;
-    }
-
-    @Override // rb2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // rb2
-    public final boolean c0() {
-        return false;
-    }
-
-    @Override // rb2, al1
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // rb2
-    public final boolean i1() {
-        return false;
-    }
-
-    @Override // rb2
-    public final boolean i2(int i) {
-        return false;
-    }
-
-    @Override // rb2
-    public final /* synthetic */ boolean j1(r47 r47Var) {
-        return bp1.a(r47Var);
-    }
-
-    @Override // rb2
-    public final boolean j2(wb2 wb2Var, r47 r47Var) {
-        return false;
-    }
-
-    @Override // rb2
-    public final boolean k0(wb2 wb2Var, boolean z) {
-        return false;
-    }
-
-    @Override // rb2
-    public final boolean k1(wb2 wb2Var, int i) {
-        return false;
-    }
-
-    @Override // rb2
-    public final bmb l2() {
-        return null;
-    }
-
-    @Override // rb2
-    public final boolean o0(wb2 wb2Var, TLRPC.Chat chat) {
-        return false;
-    }
-
-    @Override // rb2
-    public final boolean s0(wb2 wb2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
-    }
-
-    @Override // rb2
-    public final String u(long j) {
-        return ob6.M0(this.a ? this.b ? 2131743930 : 2131743938 : 2131743932, null);
-    }
-
-    @Override // rb2
-    public final void u1(wb2 wb2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        m01.u(wb2Var.getContext(), str);
-    }
-
-    @Override // rb2
-    public final boolean w0(wb2 wb2Var) {
-        return false;
-    }
-
-    @Override // rb2
-    public final boolean w1() {
-        return false;
-    }
-
-    @Override // rb2
-    public final boolean y0(long j) {
-        return this.a && this.b;
-    }
-
-    @Override // rb2
-    public final void Q0() {
-    }
-
-    @Override // rb2
-    public final void d() {
-    }
-
-    @Override // rb2
-    public final void d2() {
-    }
-
-    @Override // rb2
-    public final void i() {
-    }
-
-    @Override // rb2
-    public final void k2() {
-    }
-
-    @Override // rb2
-    public final void r() {
-    }
-
-    @Override // rb2
-    public final void r0() {
-    }
-
-    @Override // rb2
-    public final void z1() {
-    }
-
-    @Override // rb2
-    public final void A(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void C0(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void G(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void G1(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void I1(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void J0(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void N0(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void N1(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void O(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void Q(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void T(r47 r47Var) {
-    }
-
-    @Override // rb2
-    public final void U0(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void Y(int i) {
-    }
-
-    @Override // rb2
-    public final void Y0(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void a1(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void d0(r47 r47Var) {
-    }
-
-    @Override // rb2
-    public final void e2(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void g0(String str) {
-    }
-
-    @Override // rb2
-    public final void h1(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void j0(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void l(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void m2(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void n1(o47 o47Var) {
-    }
-
-    @Override // rb2
-    public final void v1(wb2 wb2Var) {
-    }
-
-    @Override // rb2
-    public final void A0(wb2 wb2Var, boolean z) {
-    }
-
-    @Override // rb2
-    public final void I0(wb2 wb2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // rb2
-    public final void K1(String str, String str2) {
-    }
-
-    @Override // rb2
-    public final void M1(wb2 wb2Var, q38 q38Var) {
-    }
-
-    @Override // rb2
-    public final void U(wb2 wb2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
-    }
-
-    @Override // rb2
-    public final void U1(wb2 wb2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-    }
-
-    @Override // rb2
-    public final void h0(wb2 wb2Var, int i) {
-    }
-
-    @Override // rb2
-    public final void l0(wb2 wb2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // rb2
-    public final void l1(wb2 wb2Var, boolean z) {
-    }
-
-    @Override // rb2
-    public final void q1(wb2 wb2Var, int i) {
-    }
-
-    @Override // rb2
-    public final void u0(wb2 wb2Var, long j) {
-    }
-
-    @Override // rb2
-    public final void y1(wb2 wb2Var, iq0 iq0Var) {
-    }
-
-    @Override // rb2
-    public final void F(wb2 wb2Var, TLRPC.Document document, RectF rectF) {
-    }
-
-    @Override // rb2
-    public final void F1(wb2 wb2Var, TLObject tLObject, boolean z) {
-    }
-
-    @Override // rb2
-    public final void K0(wb2 wb2Var, float f, float f2) {
-    }
-
-    @Override // rb2
-    public final void L(wb2 wb2Var, CharacterStyle characterStyle, boolean z) {
-    }
-
-    @Override // rb2
-    public final void a2(wb2 wb2Var, float f, float f2) {
-    }
-
-    @Override // rb2
-    public final void f1(wb2 wb2Var, float f, float f2) {
-    }
-
-    @Override // rb2
-    public final void h2(wb2 wb2Var, boolean z, boolean z2) {
-    }
-
-    @Override // rb2
-    public final void n0(wb2 wb2Var, int i, int i2) {
-    }
-
-    @Override // rb2
-    public final void r1(wb2 wb2Var, boolean z, boolean z2) {
-    }
-
-    @Override // rb2
-    public final void v(wb2 wb2Var, float f, float f2) {
-    }
-
-    @Override // rb2
-    public final void W(wb2 wb2Var, TLRPC.User user, float f, float f2) {
-    }
-
-    @Override // rb2
-    public final void m(wb2 wb2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
-    }
-
-    @Override // rb2
-    public final void q0(wb2 wb2Var, float f, float f2, boolean z) {
-    }
-
-    @Override // rb2
-    public final void z(wb2 wb2Var, TLRPC.User user, TLRPC.Document document, String str) {
-    }
-
-    @Override // rb2
-    public final void H(wb2 wb2Var, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // rb2
-    public final void V0(wb2 wb2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
-    }
-
-    @Override // rb2
-    public final void c1(wb2 wb2Var, ArrayList arrayList, int i, int i2, int i3) {
-    }
-
-    @Override // rb2
-    public final void T1(wb2 wb2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // rb2
-    public final void t1(r47 r47Var, String str, String str2, String str3, String str4, int i, int i2) {
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.net.Uri;
+import android.os.Build;
+import android.util.Log;
+import com.google.firebase.messaging.FirebaseMessaging;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class qjb extends BroadcastReceiver {
+    public final /* synthetic */ byte a = 0;
+    public Context b;
+    public Object c;
+
+    public qjb(z6f z6fVar) {
+        this.c = z6fVar;
+    }
+
+    public final void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+            Log.d("FirebaseMessaging", "Connectivity change received registered");
+        }
+        IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
+        ps0 ps0Var = (ps0) this.c;
+        if (ps0Var != null) {
+            Context context = ((FirebaseMessaging) ps0Var.d).b;
+            this.b = context;
+            context.registerReceiver(this, intentFilter);
+        }
+    }
+
+    public final synchronized void b() {
+        Context context = this.b;
+        if (context != null) {
+            context.unregisterReceiver(this);
+        }
+        this.b = null;
+    }
+
+    @Override // android.content.BroadcastReceiver
+    public final void onReceive(Context context, Intent intent) {
+        switch (this.a) {
+            case 0:
+                ps0 ps0Var = (ps0) this.c;
+                if (ps0Var != null && ps0Var.a()) {
+                    if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+                        Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
+                    }
+                    ps0 ps0Var2 = (ps0) this.c;
+                    Object obj = ps0Var2.d;
+                    FirebaseMessaging.b(ps0Var2, 0L);
+                    Context context2 = this.b;
+                    if (context2 != null) {
+                        context2.unregisterReceiver(this);
+                    }
+                    this.c = null;
+                    break;
+                }
+                break;
+            default:
+                Uri data = intent.getData();
+                if ("com.google.android.gms".equals(data != null ? data.getSchemeSpecificPart() : null)) {
+                    ((z6f) this.c).a();
+                    b();
+                    break;
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ qjb() {
     }
 }

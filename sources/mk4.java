@@ -1,31 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class mk4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rk4 b;
-    public final /* synthetic */ sh9 c;
+import android.content.Context;
+import java.io.File;
 
-    public /* synthetic */ mk4(rk4 rk4Var, sh9 sh9Var, byte b) {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mk4 implements us4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
+
+    public /* synthetic */ mk4(Context context, byte b) {
         this.a = b;
-        this.b = rk4Var;
-        this.c = sh9Var;
+        this.b = context;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // us4
+    public final Object invoke() {
         byte b = this.a;
-        sh9 sh9Var = this.c;
-        rk4 rk4Var = this.b;
-        rk4Var.getClass();
+        Context context = this.b;
         switch (b) {
             case 0:
-                hl.d3(new mk4(rk4Var, sh9Var, (byte) 1), 320L);
-                break;
+                File a = nke.a(context, "firebaseSessions/sessionConfigsDataStore.data");
+                nk4.b(a);
+                return a;
             default:
-                sh9Var.a(new zj3(rk4Var, (byte) 9));
-                break;
+                File a2 = nke.a(context, "firebaseSessions/sessionDataStore.data");
+                nk4.b(a2);
+                return a2;
         }
     }
 }

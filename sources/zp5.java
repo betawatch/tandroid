@@ -1,30 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zp5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bq5 b;
-    public final /* synthetic */ j18 c;
+import java.util.Set;
 
-    public /* synthetic */ zp5(bq5 bq5Var, j18 j18Var, byte b) {
-        this.a = b;
-        this.b = bq5Var;
-        this.c = j18Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class zp5 extends kq {
+    public final ac9 E() {
+        if (this.b == 0) {
+            return ac9.r;
+        }
+        return new ac9(this.b, (Object[]) this.c);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        j18 j18Var = this.c;
-        bq5 bq5Var = this.b;
-        switch (b) {
-            case 0:
-                hl.c3(new zp5(bq5Var, j18Var, (byte) 1));
-                break;
-            default:
-                bq5Var.i = j18Var.a;
-                break;
-        }
+    public final void F(u4c u4cVar, String str) {
+        super.x(u4cVar, str);
+    }
+
+    public final void G(Set set) {
+        super.y(set);
+    }
+
+    @Override // kq
+    public final oq5 f() {
+        throw new UnsupportedOperationException("Not supported for bimaps");
+    }
+
+    @Override // kq
+    public final kq x(Object obj, Object obj2) {
+        super.x(obj, obj2);
+        return this;
+    }
+
+    @Override // kq
+    public final kq y(Set set) {
+        super.y(set);
+        return this;
     }
 }

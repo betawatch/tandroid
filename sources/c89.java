@@ -1,35 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class c89 {
-    public int a;
-    public int b;
-    public int c;
-    public byte d;
-    public int e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public long m;
-    public int n;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    public final void a(int i) {
-        if ((this.d & i) != 0) {
-            return;
-        }
-        throw new IllegalStateException("Layout state should be one of " + Integer.toBinaryString(i) + " but it is " + Integer.toBinaryString(this.d));
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class c89 extends dbc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        dbc.h(new c89());
     }
 
-    public final int b() {
-        return this.g ? this.b - this.c : this.e;
+    @Override // dbc
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        a87 a87Var = (a87) view;
+        a87Var.a((TLObject) ebcVar.H, ebcVar.A, true);
+        a87Var.setOnClickListener(ebcVar.E);
     }
 
-    public final String toString() {
-        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
+    @Override // dbc
+    public final boolean c(ebc ebcVar, ebc ebcVar2) {
+        return ebcVar.C == ebcVar2.C;
+    }
+
+    @Override // dbc
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        a87 a87Var = new a87(context);
+        a87Var.setBackground(brb.L0(false));
+        return a87Var;
+    }
+
+    @Override // dbc
+    public final boolean e(ebc ebcVar, ebc ebcVar2) {
+        return ebcVar.C == ebcVar2.C;
     }
 }

@@ -1,83 +1,41 @@
 // default package
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ki2 implements ii2, ex5, cx5 {
-    public static final Map b;
-    public final Class a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ki2 {
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
+    public final LinearLayout b;
+    public final oc8 c;
 
-    static {
-        int i = 0;
-        List b2 = tl2.b(sr4.class, ur4.class, is4.class, ks4.class, ls4.class, ms4.class, ns4.class, os4.class, ps4.class, qs4.class, tr4.class, vr4.class, wr4.class, xr4.class, yr4.class, zr4.class, as4.class, bs4.class, cs4.class, ds4.class, fs4.class, gs4.class, hs4.class);
-        ArrayList arrayList = new ArrayList(ul2.c(b2, 10));
-        for (Object obj : b2) {
-            int i2 = i + 1;
-            if (i < 0) {
-                throw new ArithmeticException("Index overflow has happened.");
-            }
-            arrayList.add(new rx7((Class) obj, Integer.valueOf(i)));
-            i = i2;
+    public ki2(ContextThemeWrapper contextThemeWrapper, rl8 rl8Var, oc8 oc8Var) {
+        this.c = oc8Var;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, null, contextThemeWrapper);
+        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
+        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_arrow_back, nd6.M0(2131753717, null), false, null);
+        c.setOnClickListener(new x70(rl8Var, (byte) 2));
+        c.d(-328966, -328966);
+        c.setSelectorColor(268435455);
+        View b6Var = new b6(contextThemeWrapper, (byte) 7);
+        b6Var.setMinimumWidth(hm.L(196.0f));
+        b6Var.setBackgroundColor(-15198184);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(b6Var);
+        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) b6Var.getLayoutParams();
+        if (nd6.a0) {
+            layoutParams.gravity = 5;
         }
-        b = uk6.e(arrayList);
-    }
-
-    public ki2(Class cls) {
-        cls.getClass();
-        this.a = cls;
-    }
-
-    @Override // ii2
-    public final Class a() {
-        return this.a;
-    }
-
-    public final String b() {
-        String b2;
-        Class cls = this.a;
-        cls.getClass();
-        String str = null;
-        if (cls.isAnonymousClass()) {
-            return null;
-        }
-        if (!cls.isLocalClass()) {
-            if (!cls.isArray()) {
-                String b3 = tvd.b(cls.getName());
-                return b3 == null ? cls.getSimpleName() : b3;
-            }
-            Class<?> componentType = cls.getComponentType();
-            if (componentType.isPrimitive() && (b2 = tvd.b(componentType.getName())) != null) {
-                str = b2.concat("Array");
-            }
-            return str == null ? "Array" : str;
-        }
-        String simpleName = cls.getSimpleName();
-        Method enclosingMethod = cls.getEnclosingMethod();
-        if (enclosingMethod != null) {
-            return ddb.j(simpleName, enclosingMethod.getName() + '$', simpleName);
-        }
-        Constructor<?> enclosingConstructor = cls.getEnclosingConstructor();
-        if (enclosingConstructor == null) {
-            int g = ddb.g(simpleName, '$', 0, 6);
-            return g == -1 ? simpleName : simpleName.substring(g + 1, simpleName.length());
-        }
-        return ddb.j(simpleName, enclosingConstructor.getName() + '$', simpleName);
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof ki2) && iqe.a(this).equals(iqe.a((ki2) obj));
-    }
-
-    public final int hashCode() {
-        return iqe.a(this).hashCode();
-    }
-
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
+        layoutParams.width = -1;
+        layoutParams.height = hm.L(8.0f);
+        b6Var.setLayoutParams(layoutParams);
+        LinearLayout linearLayout = new LinearLayout(contextThemeWrapper);
+        this.b = linearLayout;
+        linearLayout.setOrientation(1);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(linearLayout);
     }
 }

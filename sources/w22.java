@@ -1,41 +1,38 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w22 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x22 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ int d;
-
-    public /* synthetic */ w22(x22 x22Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = x22Var;
-        this.c = str;
-        this.d = i;
+public final class w22 extends dbc {
+    static {
+        dbc.h(new w22());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                x22 x22Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                x22Var.getClass();
-                hl.c3(new w22(x22Var, str, i, (byte) 1));
-                break;
-            default:
-                x22 x22Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                x22Var2.getClass();
-                int i3 = yac.t0;
-                Utilities.g.c(new iz0(x22Var2, str2, new ArrayList(lv2.r(i3).Z.values()), new ArrayList(lv2.r(i3).f0), i3, i2));
-                break;
-        }
+    public static ebc i(CharSequence charSequence, String str) {
+        ebc K = ebc.K(w22.class);
+        K.m = str;
+        K.n = charSequence;
+        return K;
+    }
+
+    @Override // dbc
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        x22 x22Var = (x22) view;
+        CharSequence charSequence = ebcVar.m;
+        CharSequence charSequence2 = ebcVar.n;
+        x22Var.b.setText(charSequence);
+        x22Var.c.setText(charSequence2);
+    }
+
+    @Override // dbc
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new x22(context, wqbVar);
+    }
+
+    @Override // dbc
+    public final boolean f() {
+        return false;
     }
 }

@@ -1,62 +1,23 @@
 // default package
 
-import android.app.Activity;
-import android.text.style.CharacterStyle;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ls1 extends UndoView {
-    public final /* synthetic */ byte k0 = 1;
-    public final /* synthetic */ Object l0;
+public final class ls1 implements Runnable {
+    public final /* synthetic */ zv1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ls1(zu1 zu1Var, Activity activity, zu1 zu1Var2, vnb vnbVar) {
-        super(activity, zu1Var2, true, vnbVar);
-        this.l0 = zu1Var;
+    public ls1(zv1 zv1Var) {
+        this.a = zv1Var;
     }
 
-    @Override // org.telegram.ui.Components.UndoView
-    public final void b(CharacterStyle characterStyle) {
-        switch (this.k0) {
-            case 0:
-                ((zu1) this.l0).m6(characterStyle, false, null, null);
-                break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        zv1 zv1Var = this.a;
+        s67 s67Var = zv1Var.v5;
+        if (s67Var == null || zv1Var.m9 == null) {
+            return;
         }
-    }
-
-    @Override // org.telegram.ui.Components.UndoView, android.view.View
-    public final void invalidate() {
-        switch (this.k0) {
-            case 1:
-                super.invalidate();
-                ((g75) this.l0).invalidate();
-                break;
-            default:
-                super.invalidate();
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.UndoView
-    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
-        int i2;
-        switch (this.k0) {
-            case 0:
-                hr1 hr1Var = ((zu1) this.l0).m2;
-                setAdditionalTranslationY((hr1Var == null || !(((i2 = hr1Var.U) == 1 || i2 == 3) && hr1Var.T)) ? 0.0f : hl.L(hr1Var.getStyleHeight()));
-                super.k(j, i, obj, obj2, runnable, runnable2);
-                break;
-            default:
-                super.k(j, i, obj, obj2, runnable, runnable2);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ls1(g75 g75Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.l0 = g75Var;
+        int max = Math.max(0, s67Var.k.ttl_period - (zv1Var.getConnectionsManager().getCurrentTime() - zv1Var.v5.k.date));
+        zv1Var.m9.setSubtext(nd6.a0(null, null, 2131753814, max < 86400 ? hm.g0(max, false, true) : nd6.G(Math.round(max / 86400.0f), "Days", new Object[0])));
+        hm.d3(zv1Var.n9, 1000L);
     }
 }

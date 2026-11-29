@@ -1,68 +1,21 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Collections;
-import java.util.Set;
-import java.util.concurrent.Executor;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class h5c {
-    public static volatile u53 e;
-    public final pj2 a;
-    public final pj2 b;
-    public final rc3 c;
-    public final ba0 d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class h5c extends ShapeDrawable.ShaderFactory {
+    public final /* synthetic */ in5 a;
 
-    public h5c(pj2 pj2Var, pj2 pj2Var2, rc3 rc3Var, ba0 ba0Var, u8a u8aVar) {
-        this.a = pj2Var;
-        this.b = pj2Var2;
-        this.c = rc3Var;
-        this.d = ba0Var;
-        ((Executor) u8aVar.a).execute(new olc(u8aVar, (byte) 27));
+    public h5c(in5 in5Var) {
+        this.a = in5Var;
     }
 
-    public static h5c a() {
-        u53 u53Var = e;
-        if (u53Var != null) {
-            return (h5c) u53Var.f.get();
-        }
-        grb.i("Not initialized!");
-        return null;
-    }
-
-    public static void b(Context context) {
-        if (e == null) {
-            synchronized (h5c.class) {
-                if (e == null) {
-                    z8d z8dVar = new z8d((byte) 24);
-                    context.getClass();
-                    z8dVar.b = context;
-                    e = z8dVar.W0();
-                }
-            }
-        }
-    }
-
-    public final f5c c(q51 q51Var) {
-        byte[] bytes;
-        Set unmodifiableSet = ik8.A(q51Var) ? DesugarCollections.unmodifiableSet(q51.d) : Collections.singleton(new n34("proto"));
-        rx6 a = ta0.a();
-        q51Var.getClass();
-        a.b = "cct";
-        String str = q51Var.a;
-        String str2 = q51Var.b;
-        if (str2 == null && str == null) {
-            bytes = null;
-        } else {
-            if (str2 == null) {
-                str2 = "";
-            }
-            bytes = qd4.q("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
-        }
-        a.c = bytes;
-        return new f5c(unmodifiableSet, a.t(), this);
+    @Override // android.graphics.drawable.ShapeDrawable.ShaderFactory
+    public final Shader resize(int i, int i2) {
+        in5 in5Var = this.a;
+        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, in5Var.a, in5Var.b, Shader.TileMode.CLAMP);
     }
 }

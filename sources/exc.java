@@ -1,49 +1,115 @@
 // default package
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import android.text.Editable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import java.util.ArrayList;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class exc {
-    public sg2 a;
-    public id b;
-    public TextView c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class exc extends EditTextBoldCursor {
+    public final mn N1;
+    public final mn O1;
+    public float P1;
+    public float Q1;
+    public final /* synthetic */ ixc R1;
 
-    public static void a(Context context, pcc pccVar, Runnable runnable) {
-        exc excVar = new exc();
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-        String M0 = ob6.M0(2131743848, null);
-        id idVar = alertDialog$Builder.a;
-        idVar.S = M0;
-        byte b = 1;
-        LinearLayout j = uh9.j(context, 1);
-        TextView textView = new TextView(context);
-        textView.setLetterSpacing(0.025f);
-        yob.X(textView, aob.j5, null);
-        textView.setTextSize(1, 14.0f);
-        j.addView(textView, tre.t(-1, -2, 0, 24, 0, 24, 0));
-        sg2 sg2Var = new sg2(1, null, context);
-        excVar.a = sg2Var;
-        sg2Var.getTextView().getLayoutParams().width = -1;
-        excVar.a.getTextView().setTextSize(1, 14.0f);
-        j.addView(excVar.a, tre.t(-1, 48, 3, 8, 0, 8, 0));
-        boolean[] zArr = new boolean[1];
-        textView.setText(hl.S2(ob6.M0(2131752900, null)));
-        excVar.a.e(hl.N2(ob6.M0(2131752901, null), -1, 0, new xf1(context, (byte) 28), null), "", false, false, false);
-        alertDialog$Builder.n(j);
-        alertDialog$Builder.j(ob6.M0(2131751736, null), new ee(b, pccVar, zArr));
-        alertDialog$Builder.g(ob6.M0(2131752570, null), new grb((byte) 29));
-        excVar.b = idVar;
-        idVar.show();
-        TextView textView2 = (TextView) excVar.b.c(-1);
-        excVar.c = textView2;
-        textView2.setEnabled(false);
-        excVar.c.setAlpha(0.5f);
-        excVar.a.setOnClickListener(new xtc(excVar, b));
-        excVar.a.setBackground(aob.f0(aob.w0(null, aob.i6, false), 7, -1));
-        excVar.b.setOnDismissListener(new wf(zArr, runnable));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public exc(ixc ixcVar, Context context) {
+        super(context);
+        this.R1 = ixcVar;
+        this.N1 = new mn(180L, this, r53.h);
+        this.O1 = new mn(320L, this, ixc.T);
+        this.P1 = 1.0f;
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
+        gradientDrawable.setCornerRadius(hm.N(1.5f));
+        int lineBaseline = getLayout().getLineBaseline(0);
+        Rect bounds = gradientDrawable.getBounds();
+        float f = lineBaseline;
+        int round = Math.round(((bounds.top - lineBaseline) * this.P1) + f);
+        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.P1) + f);
+        int i = bounds.left;
+        int width = bounds.width();
+        if (this.Q1 > 0.0f) {
+            float f2 = i;
+            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.Q1) + f2);
+        }
+        gradientDrawable.setBounds(i, round, width + i, round2);
+        gradientDrawable.draw(canvas);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0082  */
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, kv3, android.widget.TextView, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        float lineLeft;
+        int size;
+        Editable text = getText();
+        int max = Math.max(TextUtils.indexOf((CharSequence) text, '.'), TextUtils.indexOf((CharSequence) text, ','));
+        int i = 0;
+        this.P1 = this.N1.e(false, (max < 0 || getSelectionStart() <= max) ? 1.0f : 0.6363636f);
+        this.Q1 = this.O1.d(length() == 0);
+        super.onDraw(canvas);
+        ixc ixcVar = this.R1;
+        if (ixcVar.J >= 1.0f) {
+            return;
+        }
+        TextPaint paint = getPaint();
+        float textSize = paint.getTextSize();
+        float compoundPaddingLeft = getCompoundPaddingLeft();
+        if (length() != 0) {
+            if (getLayout() != null) {
+                lineLeft = getLayout().getLineLeft(0);
+            }
+            float f = compoundPaddingLeft;
+            int baseline = getBaseline();
+            ArrayList arrayList = ixcVar.M;
+            size = arrayList.size();
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                gxc gxcVar = (gxc) obj;
+                paint.setTextSize(gxcVar.b ? (28.0f * textSize) / 44.0f : textSize);
+                gxcVar.c.b(canvas, paint, gxcVar.a, f, baseline);
+            }
+            paint.setTextSize(textSize);
+        }
+        lineLeft = getScrollX() + ixcVar.O;
+        compoundPaddingLeft += lineLeft;
+        float f2 = compoundPaddingLeft;
+        int baseline2 = getBaseline();
+        ArrayList arrayList2 = ixcVar.M;
+        size = arrayList2.size();
+        while (i < size) {
+        }
+        paint.setTextSize(textSize);
+    }
+
+    @Override // kv3, android.widget.TextView
+    public final void onSelectionChanged(int i, int i2) {
+        super.onSelectionChanged(i, i2);
+        if (i != i2) {
+            this.R1.b();
+        }
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() == 0) {
+            this.R1.b();
+            this.O1.a(length() == 0);
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

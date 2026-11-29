@@ -1,35 +1,24 @@
 // default package
 
-import android.app.Activity;
+import android.view.ScrollFeedbackProvider;
+import androidx.core.widget.NestedScrollView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class gx9 extends tl3 {
-    public final /* synthetic */ uj3 J0;
-    public final /* synthetic */ Activity K0;
-    public final /* synthetic */ bj3 L0;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class gx9 implements hx9 {
+    public final ScrollFeedbackProvider a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gx9(bj3 bj3Var, Activity activity, uj3 uj3Var, int i, int i2, zb3 zb3Var, boolean z, uj3 uj3Var2, Activity activity2) {
-        super(activity, uj3Var, i, i2, zb3Var, z);
-        this.L0 = bj3Var;
-        this.J0 = uj3Var2;
-        this.K0 = activity2;
+    public gx9(NestedScrollView nestedScrollView) {
+        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
     }
 
-    @Override // j79
-    public final void f() {
-        gw9 gw9Var;
-        int i = this.C0;
-        super.f();
-        bj3 bj3Var = this.L0;
-        if (!bj3Var.L0 && (gw9Var = bj3Var.b0) != null) {
-            gw9Var.x0(0);
-            bj3Var.L0 = true;
-        }
-        if (b() != 0 || i == 0 || this.E0 > 0) {
-            return;
-        }
-        bj3Var.c0.e(false, false);
+    @Override // hx9
+    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
+        this.a.onScrollLimit(i, i2, i3, z);
+    }
+
+    @Override // hx9
+    public final void onScrollProgress(int i, int i2, int i3, int i4) {
+        this.a.onScrollProgress(i, i2, i3, i4);
     }
 }

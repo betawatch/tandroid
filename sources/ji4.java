@@ -1,218 +1,225 @@
 // default package
 
-import android.app.Application;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.IntentFilter;
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-import com.google.firebase.FirebaseCommonRegistrar;
-import com.google.firebase.components.ComponentDiscoveryService;
-import com.google.firebase.concurrent.ExecutorsRegistrar;
-import com.google.firebase.provider.FirebaseInitProvider;
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.FiltersSetupActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ji4 {
-    public static final Object k = new Object();
-    public static final qs l = new qs(0);
-    public final Context a;
-    public final String b;
-    public final yi4 c;
-    public final xq2 d;
-    public final AtomicBoolean e;
-    public final AtomicBoolean f;
-    public final i26 g;
-    public final vw8 h;
-    public final CopyOnWriteArrayList i;
-    public final CopyOnWriteArrayList j;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ji4 extends FrameLayout implements tqb {
+    public ValueAnimator E;
+    public boolean F;
+    public final mn G;
+    public final Paint H;
+    public final /* synthetic */ FiltersSetupActivity I;
+    public final yoa a;
+    public final TextView b;
+    public final ImageView c;
+    public int d;
+    public int e;
+    public final View f;
+    public final ImageView h;
+    public final ii4 n;
+    public boolean r;
+    public final uc6 s;
+    public boolean w;
+    public float x;
+    public ee7 y;
 
-    public ji4(Context context, String str, yi4 yi4Var) {
-        AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-        this.e = atomicBoolean;
-        this.f = new AtomicBoolean();
-        CopyOnWriteArrayList copyOnWriteArrayList = new CopyOnWriteArrayList();
-        this.i = copyOnWriteArrayList;
-        this.j = new CopyOnWriteArrayList();
-        this.a = context;
-        xve.f(str);
-        this.b = str;
-        this.c = yi4Var;
-        na0 na0Var = FirebaseInitProvider.a;
-        Trace.beginSection("Firebase");
-        Trace.beginSection("ComponentDiscovery");
-        ArrayList q = new lh2(context, new ri6(ComponentDiscoveryService.class, (byte) 20), (byte) 17).q();
-        Trace.endSection();
-        Trace.beginSection("Runtime");
-        l8c l8cVar = l8c.a;
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        arrayList.addAll(q);
-        arrayList.add(new sq2(new FirebaseCommonRegistrar(), 1 == true ? 1 : 0));
-        arrayList.add(new sq2(new ExecutorsRegistrar(), 1 == true ? 1 : 0));
-        arrayList2.add(fq2.c(context, Context.class, new Class[0]));
-        arrayList2.add(fq2.c(this, ji4.class, new Class[0]));
-        arrayList2.add(fq2.c(yi4Var, yi4.class, new Class[0]));
-        faf fafVar = new faf((byte) 15);
-        if ((Build.VERSION.SDK_INT >= 24 ? lh0.j(context) : true) && FirebaseInitProvider.b.get()) {
-            arrayList2.add(fq2.c(na0Var, na0.class, new Class[0]));
-        }
-        xq2 xq2Var = new xq2(l8cVar, arrayList, arrayList2, fafVar);
-        this.d = xq2Var;
-        Trace.endSection();
-        this.g = new i26(new wq2(this, context, (byte) 2));
-        this.h = xq2Var.d(hb3.class);
-        gi4 gi4Var = new gi4(this);
-        a();
-        if (atomicBoolean.get()) {
-            qd0.e.a.get();
-        }
-        copyOnWriteArrayList.add(gi4Var);
-        Trace.endSection();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ji4(FiltersSetupActivity filtersSetupActivity, Context context) {
+        super(context);
+        wqb wqbVar;
+        this.I = filtersSetupActivity;
+        this.d = -2;
+        this.e = -1;
+        this.r = false;
+        this.G = new mn(this, 0L, 420L, r53.h);
+        this.H = new Paint(1);
+        setWillNotDraw(false);
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setFocusable(false);
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(R.drawable.list_reorder);
+        int i = brb.Li;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        asb.s(imageView, i, null, mode);
+        imageView.setContentDescription(nd6.M0(2131750638, null));
+        imageView.setClickable(true);
+        addView(imageView, dve.d(48, 48.0f, (nd6.a0 ? 5 : 3) | 16, 7.0f, 0.0f, 6.0f, 0.0f));
+        View view = new View(context);
+        this.f = view;
+        addView(view, dve.d(20, 20.0f, (nd6.a0 ? 5 : 3) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+        yoa yoaVar = new yoa(context);
+        this.a = yoaVar;
+        yoaVar.setPadding(0, hm.L(4.0f), 0, hm.L(4.0f));
+        asb.W(yoaVar, brb.G6, null);
+        yoaVar.setTextSize(16);
+        yoaVar.setMaxLines(1);
+        yoaVar.setGravity((nd6.a0 ? 5 : 3) | 16);
+        Drawable drawable = getContext().getDrawable(R.drawable.other_lockedfolders2);
+        asb.x(this, drawable, i, null, mode);
+        yoaVar.i(drawable);
+        int i2 = brb.Fi;
+        wqbVar = ((e) filtersSetupActivity).resourceProvider;
+        yoaVar.setEmojiColor(brb.v0(i2, wqbVar));
+        boolean z = nd6.a0;
+        addView(yoaVar, dve.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 80.0f : 64.0f, 10.0f, z ? 64.0f : 80.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        asb.X(textView, brb.z6, null);
+        textView.setTextSize(1, 13.0f);
+        textView.setGravity(nd6.a0 ? 5 : 3);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setPadding(0, 0, 0, 0);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z2 = nd6.a0;
+        addView(textView, dve.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 80.0f : 64.0f, 35.0f, z2 ? 64.0f : 80.0f, 0.0f));
+        textView.setVisibility(8);
+        uc6 uc6Var = new uc6();
+        this.s = uc6Var;
+        uc6Var.D = true;
+        uc6Var.t = 2.0f;
+        int i3 = brb.i6;
+        int w0 = brb.w0(null, i3, false);
+        uc6Var.g(brb.p1(0.4f, w0), brb.p1(1.0f, w0), brb.p1(0.9f, w0), brb.p1(1.7f, w0));
+        int L = hm.L(1.0f);
+        uc6Var.x.setStrokeWidth(L);
+        uc6Var.j(40.0f);
+        ii4 ii4Var = new ii4(this, context, L, (byte) 0);
+        this.n = ii4Var;
+        uc6Var.setCallback(ii4Var);
+        ii4Var.setFocusable(false);
+        ii4Var.setScaleType(scaleType);
+        hg0 f0 = brb.f0(w0, 1, -1);
+        wrb M = asb.M(i3);
+        ii4Var.setBackground(f0);
+        asb.j(ii4Var, f0, null, M, null);
+        asb.s(ii4Var, i, null, mode);
+        ii4Var.setContentDescription(nd6.M0(2131750637, null));
+        ii4Var.setVisibility(8);
+        ii4Var.setImageResource(R.drawable.msg_link_folder);
+        asb.s(ii4Var, i, null, mode);
+        boolean z3 = nd6.a0;
+        addView(ii4Var, dve.d(40, 40.0f, (z3 ? 3 : 5) | 16, z3 ? 52.0f : 6.0f, 0.0f, z3 ? 6.0f : 52.0f, 0.0f));
+        ii4Var.setOnClickListener(new jg3(this, (byte) 17));
+        ImageView imageView2 = new ImageView(context);
+        this.h = imageView2;
+        imageView2.setFocusable(false);
+        imageView2.setScaleType(scaleType);
+        hg0 f02 = brb.f0(brb.w0(null, i3, false), 1, -1);
+        wrb M2 = asb.M(i3);
+        imageView2.setBackground(f02);
+        asb.j(imageView2, f02, null, M2, null);
+        asb.s(imageView2, i, null, mode);
+        imageView2.setImageResource(R.drawable.msg_actions);
+        imageView2.setContentDescription(nd6.M0(2131754834, null));
+        addView(imageView2, dve.d(40, 40.0f, (nd6.a0 ? 3 : 5) | 16, 6.0f, 0.0f, 6.0f, 0.0f));
     }
 
-    public static ji4 c() {
-        ji4 ji4Var;
-        synchronized (k) {
-            ji4Var = (ji4) l.get("[DEFAULT]");
-            if (ji4Var == null) {
-                throw new IllegalStateException("Default FirebaseApp is not initialized in this process " + go.j() + ". Make sure to call FirebaseApp.initializeApp(Context) first.");
-            }
-            ((hb3) ji4Var.h.get()).c();
-        }
-        return ji4Var;
+    public ee7 getCurrentFilter() {
+        return this.y;
     }
 
-    public static ji4 f(Context context) {
-        synchronized (k) {
-            if (l.containsKey("[DEFAULT]")) {
-                return c();
-            }
-            yi4 a = yi4.a(context);
-            if (a == null) {
-                Log.w("FirebaseApp", "Default FirebaseApp failed to initialize because no default options were found. This usually means that com.google.gms:google-services was not applied to your gradle project.");
-                return null;
-            }
-            return g(context, a);
-        }
+    public float getDraggingProgress() {
+        return this.G.c;
     }
 
-    public static ji4 g(Context context, yi4 yi4Var) {
-        ji4 ji4Var;
-        AtomicReference atomicReference = hi4.a;
-        if (context.getApplicationContext() instanceof Application) {
-            Application application = (Application) context.getApplicationContext();
-            AtomicReference atomicReference2 = hi4.a;
-            if (atomicReference2.get() == null) {
-                hi4 hi4Var = new hi4();
-                while (true) {
-                    if (atomicReference2.compareAndSet(null, hi4Var)) {
-                        qd0.b(application);
-                        qd0.e.a(hi4Var);
-                        break;
-                    }
-                    if (atomicReference2.get() != null) {
-                        break;
-                    }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float d = this.G.d(this.F);
+        if (d > 0.0f) {
+            int w0 = brb.w0(null, brb.d6, false);
+            Paint paint = this.H;
+            paint.setColor(w0);
+            paint.setAlpha((int) (255.0f * d));
+            paint.setShadowLayer(hm.L(12.0f) * d, 0.0f, hm.L(3.0f), brb.p1(d, 301989888));
+            float L = hm.L(8.0f) * d;
+            float L2 = hm.L(12.0f) * d;
+            canvas.drawRoundRect(L, 0.0f, getWidth() - L, getHeight(), L2, L2, paint);
+        }
+        if (this.w && d < 1.0f) {
+            int alpha = brb.j0.getAlpha();
+            brb.j0.setAlpha((int) ((1.0f - d) * alpha));
+            canvas.drawLine(nd6.a0 ? 0.0f : hm.L(62.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (nd6.a0 ? hm.L(62.0f) : 0), getMeasuredHeight() - 1, brb.j0);
+            brb.j0.setAlpha(alpha);
+        }
+        ee7 ee7Var = this.y;
+        if (ee7Var != null) {
+            boolean z = ee7Var.p;
+            float f = this.x;
+            if (z) {
+                if (f != 1.0f) {
+                    this.x = f + 0.10666667f;
+                    invalidate();
                 }
+            } else if (f != 0.0f) {
+                this.x = f - 0.10666667f;
+                invalidate();
             }
         }
-        if (context.getApplicationContext() != null) {
-            context = context.getApplicationContext();
-        }
-        synchronized (k) {
-            qs qsVar = l;
-            xve.j("FirebaseApp name [DEFAULT] already exists!", !qsVar.containsKey("[DEFAULT]"));
-            xve.i(context, "Application context cannot be null.");
-            ji4Var = new ji4(context, "[DEFAULT]", yi4Var);
-            qsVar.put("[DEFAULT]", ji4Var);
-        }
-        ji4Var.e();
-        return ji4Var;
+        float i = Utilities.i(this.x, 1.0f, 0.0f);
+        this.x = i;
+        yoa yoaVar = this.a;
+        yoaVar.setRightDrawableScale(i);
+        yoaVar.invalidate();
     }
 
-    public final void a() {
-        xve.j("FirebaseApp was deleted", !this.f.get());
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(50.0f), TLObject.FLAG_30));
     }
 
-    public final Object b(Class cls) {
-        a();
-        return this.d.a(cls);
-    }
-
-    public final String d() {
-        StringBuilder sb = new StringBuilder();
-        a();
-        sb.append(lsd.b(this.b.getBytes(Charset.defaultCharset())));
-        sb.append("+");
-        a();
-        sb.append(lsd.b(this.c.b.getBytes(Charset.defaultCharset())));
-        return sb.toString();
-    }
-
-    public final void e() {
-        int i = Build.VERSION.SDK_INT;
-        Context context = this.a;
-        boolean j = i >= 24 ? lh0.j(context) : true;
-        String str = this.b;
-        if (j) {
-            StringBuilder sb = new StringBuilder("Device unlocked: initializing all Firebase APIs for app ");
-            a();
-            sb.append(str);
-            Log.i("FirebaseApp", sb.toString());
-            a();
-            this.d.o("[DEFAULT]".equals(str));
-            ((hb3) this.h.get()).c();
+    public void setDragging(boolean z) {
+        if (this.F == z) {
             return;
         }
-        StringBuilder sb2 = new StringBuilder("Device in Direct Boot Mode: postponing initialization of Firebase APIs for app ");
-        a();
-        sb2.append(str);
-        Log.i("FirebaseApp", sb2.toString());
-        AtomicReference atomicReference = ii4.b;
-        if (atomicReference.get() == null) {
-            ii4 ii4Var = new ii4(context);
-            while (!atomicReference.compareAndSet(null, ii4Var)) {
-                if (atomicReference.get() != null) {
-                    return;
-                }
+        this.F = z;
+        invalidate();
+    }
+
+    public void setOnOptionsClick(View.OnClickListener onClickListener) {
+        this.h.setOnClickListener(onClickListener);
+    }
+
+    public void setOnReorderButtonTouchListener(View.OnTouchListener onTouchListener) {
+        this.c.setOnTouchListener(onTouchListener);
+    }
+
+    @Override // tqb
+    public final void updateColors() {
+        wqb wqbVar;
+        try {
+            yoa yoaVar = this.a;
+            if (yoaVar != null) {
+                int i = brb.Fi;
+                wqbVar = ((e) this.I).resourceProvider;
+                yoaVar.setEmojiColor(brb.v0(i, wqbVar));
             }
-            context.registerReceiver(ii4Var, new IntentFilter("android.intent.action.USER_UNLOCKED"));
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ji4)) {
-            return false;
-        }
-        ji4 ji4Var = (ji4) obj;
-        ji4Var.a();
-        return this.b.equals(ji4Var.b);
-    }
-
-    public final boolean h() {
-        boolean z;
-        a();
-        q63 q63Var = (q63) this.g.get();
-        synchronized (q63Var) {
-            z = q63Var.a;
-        }
-        return z;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode();
-    }
-
-    public final String toString() {
-        um4 um4Var = new um4(this);
-        um4Var.a(this.b, "name");
-        um4Var.a(this.c, "options");
-        return um4Var.toString();
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

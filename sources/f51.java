@@ -1,80 +1,158 @@
 // default package
 
-import android.net.Uri;
+import android.app.Activity;
+import android.content.Context;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class f51 extends sf0 {
-    public final e51 a;
-    public Uri b;
-    public byte[] c;
-    public int d;
-    public int e;
-    public boolean f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class f51 extends o22 {
+    public final /* synthetic */ byte H4;
+    public final /* synthetic */ Object I4;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f51(byte[] bArr) {
-        super(false);
-        e51 e51Var = new e51(bArr);
-        this.a = e51Var;
-        yve.f(bArr.length > 0);
+    public f51(Context context, e eVar, wqb wqbVar, zo1 zo1Var) {
+        super(context, eVar, false, false, true, wqbVar);
+        this.H4 = (byte) 2;
+        this.I4 = zo1Var;
     }
 
-    @Override // h73
-    public final void close() {
-        if (this.f) {
-            this.f = false;
-            transferEnded();
+    @Override // o22, my0
+    public final void H() {
+        int i;
+        int i2;
+        byte b = this.H4;
+        Object obj = this.I4;
+        switch (b) {
+            case 0:
+                g51 g51Var = (g51) obj;
+                f51 f51Var = g51Var.M;
+                if (f51Var != null && f51Var.isShowing()) {
+                    Activity parentActivity = g51Var.getParentActivity();
+                    i = ((e) g51Var).classGuid;
+                    hm.V2(parentActivity, i);
+                }
+                super.H();
+                break;
+            case 1:
+                zv1 zv1Var = (zv1) obj;
+                f51 f51Var2 = zv1Var.Y1;
+                if (f51Var2 != null && (f51Var2.isShowing() || this.r2)) {
+                    Activity parentActivity2 = zv1Var.getParentActivity();
+                    i2 = ((e) zv1Var).classGuid;
+                    hm.V2(parentActivity2, i2);
+                }
+                super.H();
+                zv1Var.ja(false, true);
+                nu1 nu1Var = zv1Var.m1;
+                if (nu1Var != null) {
+                    WeakHashMap weakHashMap = lkc.a;
+                    bkc.c(nu1Var);
+                    break;
+                }
+                break;
+            case 2:
+                super.H();
+                zo1 zo1Var = (zo1) obj;
+                if (zo1Var != null) {
+                    zo1Var.run();
+                    break;
+                }
+                break;
+            default:
+                super.H();
+                break;
         }
-        this.b = null;
-        this.c = null;
     }
 
-    @Override // h73
-    public final Uri getUri() {
-        return this.b;
+    @Override // my0
+    public final void l0() {
+        int i;
+        int i2;
+        ns1 ns1Var;
+        byte b = this.H4;
+        Object obj = this.I4;
+        switch (b) {
+            case 0:
+                g51 g51Var = (g51) obj;
+                f51 f51Var = g51Var.M;
+                if (f51Var != null) {
+                    f51Var.w0(false);
+                }
+                f51 f51Var2 = g51Var.M;
+                if (f51Var2 != null && f51Var2.isShowing()) {
+                    Activity parentActivity = g51Var.getParentActivity();
+                    i = ((e) g51Var).classGuid;
+                    hm.V2(parentActivity, i);
+                    break;
+                }
+                break;
+            case 1:
+                zv1 zv1Var = (zv1) obj;
+                boolean z = this.r2;
+                boolean N = this.v2.N();
+                if (!N) {
+                    zv1Var.S3 = false;
+                    ns1 ns1Var2 = zv1Var.a0;
+                    if (ns1Var2 != null) {
+                        if (!z) {
+                            ns1Var2.U();
+                        }
+                        if (zv1Var.a0.getEditField() != null) {
+                            zv1Var.a0.getEditField().clearFocus();
+                        }
+                    }
+                }
+                if (!z) {
+                    f51 f51Var3 = zv1Var.Y1;
+                    if (f51Var3 != null) {
+                        f51Var3.w0(false);
+                    }
+                    if (N && (ns1Var = zv1Var.a0) != null && ns1Var.getEditField() != null) {
+                        zv1Var.a0.getEditField().requestFocus();
+                    }
+                    f51 f51Var4 = zv1Var.Y1;
+                    if (f51Var4 != null && f51Var4.isShowing()) {
+                        Activity parentActivity2 = zv1Var.getParentActivity();
+                        i2 = ((e) zv1Var).classGuid;
+                        hm.V2(parentActivity2, i2);
+                    }
+                    zv1Var.ja(false, false);
+                    nu1 nu1Var = zv1Var.m1;
+                    if (nu1Var != null) {
+                        WeakHashMap weakHashMap = lkc.a;
+                        bkc.c(nu1Var);
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                x88 x88Var = (x88) obj;
+                f51 f51Var5 = x88Var.y2;
+                if (f51Var5 != null) {
+                    f51Var5.w0(false);
+                }
+                p78 p78Var = x88Var.R1;
+                if (p78Var != null && p78Var.getEditField() != null) {
+                    x88Var.R1.getEditField().requestFocus();
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // h73
-    public final long open(n73 n73Var) {
-        transferInitializing(n73Var);
-        Uri uri = n73Var.a;
-        long j = n73Var.f;
-        this.b = uri;
-        byte[] bArr = this.a.a;
-        this.c = bArr;
-        long j2 = n73Var.e;
-        if (j2 > bArr.length) {
-            throw new k73(2008);
-        }
-        int i = (int) j2;
-        this.d = i;
-        int length = bArr.length - i;
-        this.e = length;
-        if (j != -1) {
-            this.e = (int) Math.min(length, j);
-        }
-        this.f = true;
-        transferStarted(n73Var);
-        return j != -1 ? j : this.e;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ f51(e eVar, Activity activity, e eVar2, wqb wqbVar, byte b) {
+        super(activity, eVar2, false, false, true, wqbVar);
+        this.H4 = b;
+        this.I4 = eVar;
     }
 
-    @Override // z63
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        int i3 = this.e;
-        if (i3 == 0) {
-            return -1;
-        }
-        int min = Math.min(i2, i3);
-        byte[] bArr2 = this.c;
-        bArr2.getClass();
-        System.arraycopy(bArr2, this.d, bArr, i, min);
-        this.d += min;
-        this.e -= min;
-        bytesTransferred(min);
-        return min;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f51(x88 x88Var, Context context, f73 f73Var) {
+        super(context, null, false, false, true, f73Var);
+        this.H4 = (byte) 3;
+        this.I4 = x88Var;
     }
 }

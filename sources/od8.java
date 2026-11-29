@@ -1,30 +1,26 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class od8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pd8 b;
+public final class od8 extends p7b {
+    public final /* synthetic */ pd8 q2;
 
-    public /* synthetic */ od8(pd8 pd8Var, byte b) {
-        this.a = b;
-        this.b = pd8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public od8(pd8 pd8Var, Context context, Object obj, TLObject tLObject, wqb wqbVar) {
+        super(context, obj, tLObject, wqbVar);
+        this.q2 = pd8Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        pd8 pd8Var = this.b;
-        switch (b) {
-            case 0:
-                pd8Var.a.n.setVisibility(8);
-                break;
-            default:
-                pd8Var.a.h.setVisibility(8);
-                break;
+    @Override // p7b, my0, android.app.Dialog, android.content.DialogInterface, bh0
+    public final void dismiss() {
+        super.dismiss();
+        PhotoViewer photoViewer = this.q2.b;
+        if (photoViewer.U3 == this) {
+            photoViewer.U3 = null;
         }
     }
 }

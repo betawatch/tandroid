@@ -1,29 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ue implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cf7 b;
+import android.content.DialogInterface;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-    public /* synthetic */ ue(cf7 cf7Var, byte b) {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ue implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Runnable b;
+
+    public /* synthetic */ ue(Runnable runnable, byte b) {
         this.a = b;
-        this.b = cf7Var;
+        this.b = runnable;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        cf7 cf7Var = this.b;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                cf7Var.A(false);
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
                 break;
             case 1:
-                cf7Var.A(false);
+                runnable.run();
+                break;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                runnable.run();
                 break;
             default:
-                cf7Var.A(true);
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
                 break;
         }
     }

@@ -1,35 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class uyd extends pzd {
-    public final int d;
+public final class uyd implements et7 {
+    public static final uyd a = new uyd();
 
-    public uyd(int i, byte[] bArr) {
-        super(bArr);
-        pzd.k(0, i, bArr.length);
-        this.d = i;
+    static {
+        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
     }
 
-    @Override // pzd
-    public final byte h(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[i];
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(uh9.k(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(c00.h(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // pzd
-    public final byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override // pzd
-    public final int j() {
-        return this.d;
+        throw null;
     }
 }

@@ -1,77 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class rl2 extends tk4 {
-    public static int W;
-    public final /* synthetic */ byte V;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class rl2 extends MetricAffectingSpan {
+    public static final Typeface[] c;
+    public final int a;
+    public final int b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rl2(Context context, vnb vnbVar, byte b) {
-        super(context, vnbVar);
-        this.V = b;
+    static {
+        Typeface typeface = Typeface.MONOSPACE;
+        c = new Typeface[]{typeface, Typeface.create(typeface, 1), Typeface.create(typeface, 2), Typeface.create(typeface, 3)};
     }
 
-    @Override // tk4
-    public final int getColumnsCount() {
-        switch (this.V) {
-            case 1:
-            case 3:
-                return 3;
-            case 2:
-            default:
-                return super.getColumnsCount();
-        }
+    public rl2(int i) {
+        this.b = i;
+        this.a = ((i & 256) != 0 ? 1 : 0) | ((i & 512) != 0 ? 2 : 0);
     }
 
-    @Override // tk4
-    public final int getViewType() {
-        switch (this.V) {
-            case 3:
-                return 2;
-            default:
-                return super.getViewType();
-        }
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        updateMeasureState(textPaint);
     }
 
-    @Override // tk4, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.V) {
-            case 0:
-                int i3 = 0;
-                if (getParent() instanceof ViewGroup) {
-                    ViewGroup viewGroup = (ViewGroup) getParent();
-                    int i4 = 0;
-                    while (i3 < viewGroup.getChildCount()) {
-                        View childAt = viewGroup.getChildAt(i3);
-                        if ((childAt instanceof ksc) && childAt.getMeasuredHeight() > 0) {
-                            i4 = Math.max(i4, childAt.getMeasuredHeight());
-                        }
-                        i3++;
-                    }
-                    i3 = i4;
-                }
-                if (i3 <= 0) {
-                    i3 = W;
-                }
-                if (i3 > 0) {
-                    setMeasuredDimension(View.MeasureSpec.getSize(i), i3);
-                    break;
-                } else {
-                    super.onMeasure(i, i2);
-                    break;
-                }
-            case 1:
-            default:
-                super.onMeasure(i, i2);
-                break;
-            case 2:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), hl.L(104.0f));
-                break;
-        }
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTypeface(c[this.a]);
     }
 }

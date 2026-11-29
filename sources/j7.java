@@ -1,94 +1,29 @@
 // default package
 
-import android.transition.Transition;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class j7 implements Transition.TransitionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class j7 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ r7 b;
 
-    public /* synthetic */ j7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public j7(r7 r7Var, float f) {
+        this.b = r7Var;
+        this.a = f;
     }
 
-    @Override // android.transition.Transition.TransitionListener
-    public final void onTransitionCancel(Transition transition) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((s7) obj).j0.e();
-                break;
-            case 1:
-                ((rq4) obj).G.e();
-                break;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        r7 r7Var = this.b;
+        r7Var.e.getViewTreeObserver().removeOnPreDrawListener(this);
+        float x = r7Var.e.getX();
+        float f = this.a;
+        if (x != f) {
+            l7 l7Var = r7Var.e;
+            l7Var.setTranslationX(f - l7Var.getX());
         }
-    }
-
-    @Override // android.transition.Transition.TransitionListener
-    public final void onTransitionEnd(Transition transition) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((s7) obj).j0.e();
-                break;
-            case 1:
-                ((rq4) obj).G.e();
-                break;
-            default:
-                ((oe7) obj).run();
-                break;
-        }
-    }
-
-    @Override // android.transition.Transition.TransitionListener
-    public final void onTransitionPause(Transition transition) {
-        byte b = this.a;
-    }
-
-    @Override // android.transition.Transition.TransitionListener
-    public final void onTransitionResume(Transition transition) {
-        byte b = this.a;
-    }
-
-    @Override // android.transition.Transition.TransitionListener
-    public final void onTransitionStart(Transition transition) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((s7) obj).j0.d();
-                break;
-            case 1:
-                ((rq4) obj).G.d();
-                break;
-        }
-    }
-
-    private final void a(Transition transition) {
-    }
-
-    private final void b(Transition transition) {
-    }
-
-    private final void c(Transition transition) {
-    }
-
-    private final void d(Transition transition) {
-    }
-
-    private final void e(Transition transition) {
-    }
-
-    private final void f(Transition transition) {
-    }
-
-    private final void g(Transition transition) {
-    }
-
-    private final void h(Transition transition) {
+        r7Var.e.animate().translationX(0.0f).setDuration(250L).setStartDelay(0L).setInterpolator(r53.f).start();
+        return true;
     }
 }

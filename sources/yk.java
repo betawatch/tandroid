@@ -1,43 +1,49 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import android.os.Build;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class yk extends ClickableSpan {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ vnb c;
-    public final /* synthetic */ Runnable d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class yk {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final zq8 d;
+    public final ArrayList e;
 
-    public yk(int i, int i2, vnb vnbVar, Runnable runnable) {
-        this.a = i;
-        this.b = i2;
-        this.c = vnbVar;
-        this.d = runnable;
+    public yk(String str, String str2, String str3, zq8 zq8Var, ArrayList arrayList) {
+        String str4 = Build.MANUFACTURER;
+        str2.getClass();
+        str3.getClass();
+        str4.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = zq8Var;
+        this.e = arrayList;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        Runnable runnable = this.d;
-        if (runnable != null) {
-            runnable.run();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof yk)) {
+            return false;
+        }
+        yk ykVar = (yk) obj;
+        if (!this.a.equals(ykVar.a) || !pt5.a(this.b, ykVar.b) || !pt5.a(this.c, ykVar.c)) {
+            return false;
+        }
+        String str = Build.MANUFACTURER;
+        return pt5.a(str, str) && this.d.equals(ykVar.d) && this.e.equals(ykVar.e);
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.a;
-        textPaint.setUnderlineText(i == 4);
-        int i2 = this.b;
-        if (i2 >= 0) {
-            textPaint.setColor(aob.v0(i2, this.c));
-        }
-        if (i == 2) {
-            textPaint.setTypeface(hl.o());
-        }
+    public final int hashCode() {
+        return this.e.hashCode() + ((this.d.hashCode() + ht2.j(ht2.j(ht2.j(this.a.hashCode() * 31, 31, this.b), 31, this.c), 31, Build.MANUFACTURER)) * 31);
+    }
+
+    public final String toString() {
+        return "AndroidApplicationInfo(packageName=" + this.a + ", versionName=" + this.b + ", appBuildVersion=" + this.c + ", deviceManufacturer=" + Build.MANUFACTURER + ", currentProcessDetails=" + this.d + ", appProcessDetails=" + this.e + ')';
     }
 }

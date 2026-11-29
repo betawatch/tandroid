@@ -1,434 +1,274 @@
 // default package
 
-import android.app.Notification;
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.BlendMode;
-import android.graphics.BlendModeColorFilter;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RecordingCanvas;
-import android.graphics.RectF;
-import android.graphics.Region;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.media.AudioDescriptor;
-import android.media.MediaDrm;
-import android.media.MediaFormat;
-import android.media.metrics.LogSessionId;
-import android.media.session.MediaSession;
-import android.os.Build;
-import android.telephony.TelephonyManager;
+import android.net.Uri;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.WindowInsets;
-import j$.util.Comparator$-CC;
-import j$.util.Comparator$-EL;
-import java.io.ByteArrayInputStream;
-import java.util.Iterator;
-import java.util.List;
-import java.util.TreeSet;
-import java.util.concurrent.Executor;
-import org.telegram.utils.twidget.y;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class zz {
-    public static float a = -1.0f;
-    public static RenderEffect b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zz implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public static ColorFilter A(int i) {
-        BlendMode blendMode;
-        vk1.l();
-        blendMode = BlendMode.SRC_IN;
-        return new BlendModeColorFilter(i, blendMode);
+    public /* synthetic */ zz(Context context, wqb wqbVar, long j, TL_stars.StarGift starGift, ArrayList arrayList) {
+        this.a = (byte) 2;
+        this.c = context;
+        this.d = wqbVar;
+        this.b = j;
+        this.f = starGift;
+        this.e = arrayList;
     }
 
-    public static void a(y yVar, eoa eoaVar, yzc yzcVar, int i, am2 am2Var, RectF rectF, float[] fArr, s0d s0dVar, float f) {
-        RenderEffect i2 = i(am2Var, f, Shader.TileMode.CLAMP);
-        Matrix matrix = new Matrix();
-        if (i2 == null || !((Matrix) eoaVar.f).invert(matrix) || rectF.isEmpty()) {
-            return;
-        }
-        if (yVar.p(eoaVar, new RectF(rectF), y.j(am2Var, new RectF(rectF)))) {
-            int floor = (int) Math.floor(r3.left * f);
-            int floor2 = (int) Math.floor(r3.top * f);
-            int ceil = (int) Math.ceil(r3.right * f);
-            int ceil2 = (int) Math.ceil(r3.bottom * f);
-            if (yVar.o((ceil2 - floor2) * (ceil - floor))) {
-                yVar.w++;
-                RenderNode renderNode = new RenderNode("widget-backdrop");
-                renderNode.setPosition(floor, floor2, ceil, ceil2);
-                RecordingCanvas beginRecording = renderNode.beginRecording();
-                beginRecording.translate(-floor, -floor2);
-                beginRecording.scale(f, f);
-                beginRecording.concat(matrix);
-                yVar.e(beginRecording, yzcVar, i, s0dVar, f, false);
-                renderNode.endRecording();
-                renderNode.setRenderEffect(i2);
-                Canvas canvas = (Canvas) eoaVar.d;
-                canvas.save();
-                Path path = yVar.f;
-                path.rewind();
-                if (fArr == null) {
-                    path.addRect(rectF, Path.Direction.CW);
-                } else {
-                    path.addRoundRect(rectF, fArr, Path.Direction.CW);
-                }
-                canvas.clipPath(path);
-                canvas.drawColor(0, PorterDuff.Mode.CLEAR);
-                float f2 = 1.0f / f;
-                canvas.scale(f2, f2);
-                canvas.drawRenderNode(renderNode);
-                canvas.restore();
-            }
-        }
-    }
-
-    public static Canvas b(y yVar, r0d r0dVar, RectF rectF, am2 am2Var, float f) {
-        Shader.TileMode tileMode;
-        tileMode = Shader.TileMode.DECAL;
-        RenderEffect i = i(am2Var, f, tileMode);
-        if (i == null) {
-            return null;
-        }
-        int floor = ((int) Math.floor(rectF.left * f)) - 1;
-        int floor2 = ((int) Math.floor(rectF.top * f)) - 1;
-        int ceil = ((int) Math.ceil(rectF.right * f)) + 1;
-        int ceil2 = ((int) Math.ceil(rectF.bottom * f)) + 1;
-        if (!yVar.o((ceil2 - floor2) * (ceil - floor))) {
-            return null;
-        }
-        RenderNode renderNode = new RenderNode("widget-filter");
-        r0dVar.d = floor;
-        r0dVar.e = floor2;
-        renderNode.setPosition(floor, floor2, ceil, ceil2);
-        renderNode.setRenderEffect(i);
-        r0dVar.c = renderNode;
-        RecordingCanvas beginRecording = renderNode.beginRecording();
-        beginRecording.translate(-r0dVar.d, -r0dVar.e);
-        beginRecording.scale(f, f);
-        return beginRecording;
-    }
-
-    public static Canvas c(int i, int i2, Object obj) {
-        RenderNode g = rm0.g(obj);
-        g.setPosition(0, 0, i, i2);
-        return g.beginRecording();
-    }
-
-    public static void d(Canvas canvas, Path path) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            canvas.clipOutPath(path);
-        } else {
-            canvas.clipPath(path, Region.Op.DIFFERENCE);
-        }
-    }
-
-    public static RenderEffect e() {
-        ColorMatrix colorMatrix = new ColorMatrix();
-        colorMatrix.setSaturation(1.125f);
-        return RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix));
-    }
-
-    public static Bitmap f(int i, int i2, byte[] bArr) {
-        BitmapFactory.Options options;
-        int i3 = 0;
-        if (i2 != -1) {
-            options = new BitmapFactory.Options();
-            options.inJustDecodeBounds = true;
-            BitmapFactory.decodeByteArray(bArr, 0, i, options);
-            options.inJustDecodeBounds = false;
-            options.inSampleSize = 1;
-            for (int max = Math.max(options.outWidth, options.outHeight); max > i2; max /= 2) {
-                options.inSampleSize <<= 1;
-            }
-        } else {
-            options = null;
-        }
-        Bitmap decodeByteArray = BitmapFactory.decodeByteArray(bArr, 0, i, options);
-        if (options != null) {
-            options.inSampleSize = 1;
-        }
-        if (decodeByteArray == null) {
-            throw hy7.a("Could not decode image data", new IllegalStateException());
-        }
-        ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr);
-        try {
-            y54 y54Var = new y54(byteArrayInputStream);
-            byteArrayInputStream.close();
-            switch (y54Var.c()) {
-                case 3:
-                case 4:
-                    i3 = jn7.J2;
-                    break;
-                case 5:
-                case 8:
-                    i3 = jn7.s4;
-                    break;
-                case 6:
-                case 7:
-                    i3 = 90;
-                    break;
-            }
-            if (i3 == 0) {
-                return decodeByteArray;
-            }
-            Matrix matrix = new Matrix();
-            matrix.postRotate(i3);
-            return Bitmap.createBitmap(decodeByteArray, 0, 0, decodeByteArray.getWidth(), decodeByteArray.getHeight(), matrix, false);
-        } finally {
-        }
-    }
-
-    public static void g(Context context, yv2 yv2Var) {
-        try {
-            TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
-            telephonyManager.getClass();
-            il7 il7Var = new il7(yv2Var);
-            telephonyManager.registerTelephonyCallback((Executor) yv2Var.b, il7Var);
-            telephonyManager.unregisterTelephonyCallback(il7Var);
-        } catch (RuntimeException unused) {
-            yv2Var.i(5);
-        }
-    }
-
-    public static void h(Canvas canvas, Object obj) {
-        canvas.drawRenderNode(rm0.g(obj));
-    }
-
-    public static RenderEffect i(am2 am2Var, float f, Shader.TileMode tileMode) {
-        BlendMode blendMode;
-        Shader.TileMode tileMode2;
-        RenderEffect renderEffect = null;
-        int i = 0;
-        while (true) {
-            int[] iArr = (int[]) am2Var.b;
-            if (i >= iArr.length) {
-                return renderEffect;
-            }
-            float f2 = ((float[]) am2Var.f)[i];
-            int i2 = iArr[i];
-            if (i2 == 0) {
-                float f3 = f2 * f;
-                float f4 = f3 > 0.5f ? (f3 - 0.5f) / 0.57735f : 0.0f;
-                if (f4 > 0.0f) {
-                    renderEffect = renderEffect == null ? RenderEffect.createBlurEffect(f4, f4, tileMode) : RenderEffect.createBlurEffect(f4, f4, renderEffect, tileMode);
-                }
-            } else if (i2 != 1) {
-                if (i2 == 9) {
-                    if (renderEffect == null) {
-                        renderEffect = RenderEffect.createOffsetEffect(0.0f, 0.0f);
-                    }
-                    RenderEffect createOffsetEffect = RenderEffect.createOffsetEffect(((float[]) am2Var.d)[i] * f, ((float[]) am2Var.e)[i] * f, RenderEffect.createColorFilterEffect(new PorterDuffColorFilter(((int[]) am2Var.c)[i], PorterDuff.Mode.SRC_IN), renderEffect));
-                    float f5 = (f2 / 2.0f) * f;
-                    float f6 = f5 > 0.5f ? (f5 - 0.5f) / 0.57735f : 0.0f;
-                    if (f6 > 0.0f) {
-                        tileMode2 = Shader.TileMode.DECAL;
-                        createOffsetEffect = RenderEffect.createBlurEffect(f6, f6, createOffsetEffect, tileMode2);
-                    }
-                    blendMode = BlendMode.SRC_OVER;
-                    renderEffect = RenderEffect.createBlendModeEffect(createOffsetEffect, renderEffect, blendMode);
-                }
-            } else if (renderEffect == null) {
-                ColorMatrix colorMatrix = new ColorMatrix();
-                colorMatrix.setScale(f2, f2, f2, 1.0f);
-                renderEffect = RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix));
-            } else {
-                ColorMatrix colorMatrix2 = new ColorMatrix();
-                colorMatrix2.setScale(f2, f2, f2, 1.0f);
-                renderEffect = RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix2), renderEffect);
-            }
-            i++;
-        }
-    }
-
-    public static void j(r0d r0dVar, float f) {
-        RenderNode g = rm0.g(r0dVar.c);
-        g.endRecording();
-        r0dVar.a.save();
-        float f2 = 1.0f / f;
-        r0dVar.a.scale(f2, f2);
-        r0dVar.a.drawRenderNode(g);
-        r0dVar.a.restore();
-    }
-
-    public static void k(Object obj) {
-        rm0.g(obj).endRecording();
-    }
-
-    public static po5 l(List list) {
-        if (Build.VERSION.SDK_INT < 31 || list == null) {
-            no5 no5Var = po5.b;
-            return j99.e;
-        }
-        TreeSet treeSet = new TreeSet(Comparator$-EL.reversed(Comparator$-CC.comparing(new yz((byte) 0))));
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            AudioDescriptor a2 = xz.a(it.next());
-            if (a2.getStandard() == 1) {
-                byte[] descriptor = a2.getDescriptor();
-                if (descriptor.length != 3) {
-                    efd.f("AudioDescriptorUtil", "Invalid SAD length: " + descriptor.length);
-                } else {
-                    byte b2 = descriptor[0];
-                    int i = (b2 & 7) + 1;
-                    if (((b2 >> 3) & 15) == 1) {
-                        treeSet.add(Integer.valueOf(gcc.t(i)));
+    /* JADX WARN: Removed duplicated region for block: B:33:0x00c8  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0114  */
+    @Override // android.view.View.OnClickListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onClick(View view) {
+        cx4 cx4Var;
+        ArrayList arrayList;
+        byte b = this.a;
+        TLObject tLObject = null;
+        Context context = this.c;
+        long j = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.f;
+        final byte b2 = 1;
+        switch (b) {
+            case 0:
+                e00 e00Var = (e00) obj3;
+                wqb wqbVar = (wqb) obj2;
+                xy4 xy4Var = (xy4) obj;
+                cx4 cx4Var2 = e00Var.h2;
+                if (cx4Var2 != null && !cx4Var2.f()) {
+                    long j2 = this.b;
+                    Context context2 = this.c;
+                    if ((j2 == 0 || j2 == aec.h(e00Var.a).e()) && (arrayList = (cx4Var = e00Var.h2).h) != null) {
+                        new m00(context2, wqbVar, j2, cx4Var.d, arrayList, xy4Var, false).show();
+                    } else {
+                        new b00(context2, e00Var.a, e00Var.h2.d, null, j2, xy4Var, false, false).show();
                     }
                 }
-            }
-        }
-        return po5.q(treeSet);
-    }
-
-    public static RenderEffect m() {
-        RenderEffect renderEffect = b;
-        if (renderEffect != null) {
-            return renderEffect;
-        }
-        ColorMatrix colorMatrix = new ColorMatrix();
-        colorMatrix.setSaturation(3.0f);
-        RenderEffect createColorFilterEffect = RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix));
-        b = createColorFilterEffect;
-        return createColorFilterEffect;
-    }
-
-    public static boolean n(Object obj) {
-        return obj != null && rm0.g(obj).hasDisplayList();
-    }
-
-    public static boolean o() {
-        return Build.VERSION.SDK_INT >= 31;
-    }
-
-    public static Bitmap p(Bitmap bitmap) {
-        return Build.VERSION.SDK_INT >= 31 ? bitmap.asShared() : bitmap;
-    }
-
-    public static boolean q(MediaDrm mediaDrm, String str, int i) {
-        return mediaDrm.requiresSecureDecoder(str, i);
-    }
-
-    public static float r(View view) {
-        float f;
-        int identifier;
-        float f2;
-        if (Build.VERSION.SDK_INT >= 31) {
-            WindowInsets rootWindowInsets = view != null ? view.getRootWindowInsets() : null;
-            if (rootWindowInsets == null) {
-                f2 = -1.0f;
-            } else {
-                f2 = rootWindowInsets.getRoundedCorner(0) != null ? r5.getRadius() : 0.0f;
-            }
-            if (f2 >= 0.0f) {
-                return f2;
-            }
-        }
-        float f3 = a;
-        if (f3 >= 0.0f) {
-            return f3;
-        }
-        try {
-            Resources system = Resources.getSystem();
-            f = system.getIdentifier("rounded_corner_radius_top", "dimen", "android") != 0 ? system.getDimensionPixelSize(r3) : 0.0f;
-            if (f <= 0.0f && (identifier = system.getIdentifier("rounded_corner_radius", "dimen", "android")) != 0) {
-                f = system.getDimensionPixelSize(identifier);
-            }
-        } catch (Exception unused) {
-            f = 0.0f;
-        }
-        float max = Math.max(0.0f, f);
-        a = max;
-        return max;
-    }
-
-    public static void s(Object obj, float f) {
-        rm0.g(obj).setAlpha(f);
-    }
-
-    public static void t(Notification.Action.Builder builder) {
-        builder.setAuthenticationRequired(false);
-    }
-
-    public static void u(int i, Paint paint) {
-        BlendMode blendMode;
-        switch (i) {
+                e00Var.dismiss();
+                break;
             case 1:
-                blendMode = BlendMode.PLUS;
+                m00 m00Var = (m00) obj3;
+                tz tzVar = new tz(context, (wqb) obj2, new sz(j, true, null), m00Var.Y1);
+                tzVar.show();
+                tzVar.i2 = (xy4) obj;
+                m00Var.dismiss();
                 break;
             case 2:
-                blendMode = BlendMode.SCREEN;
-                break;
-            case 3:
-                blendMode = BlendMode.COLOR_DODGE;
-                break;
-            case 4:
-                blendMode = BlendMode.OVERLAY;
-                break;
-            case 5:
-                blendMode = BlendMode.SOFT_LIGHT;
-                break;
-            case 6:
-                blendMode = BlendMode.COLOR_BURN;
+                new m00(this.c, (wqb) obj2, this.b, (TL_stars.StarGift) obj3, (ArrayList) obj, null, true).show();
                 break;
             default:
-                blendMode = null;
+                final s7a s7aVar = (s7a) obj3;
+                Runnable runnable = (Runnable) obj2;
+                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+                int i = s7aVar.T1;
+                n7a n7aVar = s7aVar.o2;
+                c61 c61Var = s7aVar.j2;
+                if (!c61Var.R) {
+                    if (s7aVar.Y1 != null) {
+                        tz tzVar2 = new tz(context, s7aVar.J0, new sz(j, s7aVar.l2, s7aVar.Z0()), s7aVar.Y1);
+                        tzVar2.show();
+                        tzVar2.i2 = runnable;
+                        hm.t1(n7aVar);
+                        s7aVar.dismiss();
+                        if (!s7aVar.s2) {
+                            hm.d3(new j7a(s7aVar, (byte) 5), 500L);
+                            break;
+                        }
+                    } else {
+                        c61Var.setLoading(true);
+                        int emojiPadding = n7aVar.b.getEmojiPadding();
+                        uu3 uu3Var = n7aVar.b;
+                        if (emojiPadding > 0) {
+                            uu3Var.k(true);
+                        } else if (uu3Var.w) {
+                            uu3Var.d();
+                        }
+                        final byte b3 = 0;
+                        if (starGift != null) {
+                            e0b.v(i, false).g(s7aVar.X1, s7aVar.l2, s7aVar.m2, s7aVar.U1, s7aVar.Z0(), new h7a(s7aVar, b2));
+                            break;
+                        } else {
+                            iy4 iy4Var = s7aVar.Z1;
+                            final TLRPC.User Y1 = ye7.t1(i).Y1(Long.valueOf(s7aVar.U1));
+                            if (Y1 == null) {
+                                c61Var.setLoading(false);
+                                break;
+                            } else {
+                                if (s7aVar.n2) {
+                                    TLObject tLObject2 = iy4Var.c;
+                                    TLObject tLObject3 = iy4Var.d;
+                                    if (tLObject2 != null || tLObject3 != null) {
+                                        if (tLObject2 != null) {
+                                            tLObject = tLObject2;
+                                        } else if (tLObject3 != null) {
+                                            tLObject = tLObject3;
+                                        }
+                                        if (!(tLObject instanceof TLRPC.TL_premiumGiftCodeOption)) {
+                                            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) tLObject;
+                                            if (!"XTR".equalsIgnoreCase(tL_premiumGiftCodeOption.currency)) {
+                                                oo0.m(new ArrayList(Arrays.asList(Y1)), tL_premiumGiftCodeOption, null, s7aVar.Z0(), new qv0(s7aVar, (byte) 12), new xt9(s7aVar, Y1, (byte) 3), new kk9(s7aVar, (byte) 6));
+                                                break;
+                                            } else {
+                                                e0b.v(i, false).e(s7aVar.U1, tL_premiumGiftCodeOption, s7aVar.Z0(), new kfc() { // from class: i7a
+                                                    @Override // kfc
+                                                    public final void a(Object obj4, Object obj5) {
+                                                        byte b4 = b2;
+                                                        TLRPC.User user = Y1;
+                                                        s7a s7aVar2 = s7aVar;
+                                                        Boolean bool = (Boolean) obj4;
+                                                        String str = (String) obj5;
+                                                        switch (b4) {
+                                                            case 0:
+                                                                if (bool.booleanValue()) {
+                                                                    Runnable runnable2 = s7aVar2.b2;
+                                                                    if (runnable2 != null) {
+                                                                        runnable2.run();
+                                                                    }
+                                                                    hm.t1(s7aVar2.o2);
+                                                                    s7aVar2.dismiss();
+                                                                    hm.d3(new ms8(user, (byte) 2), 250L);
+                                                                } else if (!TextUtils.isEmpty(str)) {
+                                                                    new d41(s7aVar2.F, s7aVar2.J0).Q(R.raw.error, 36, nd6.a0(null, null, 2131743501, str)).j();
+                                                                }
+                                                                s7aVar2.j2.setLoading(false);
+                                                                break;
+                                                            default:
+                                                                if (bool.booleanValue()) {
+                                                                    Runnable runnable3 = s7aVar2.b2;
+                                                                    if (runnable3 != null) {
+                                                                        runnable3.run();
+                                                                    }
+                                                                    hm.t1(s7aVar2.o2);
+                                                                    s7aVar2.dismiss();
+                                                                    hm.d3(new ms8(user, (byte) 3), 250L);
+                                                                } else if (!TextUtils.isEmpty(str)) {
+                                                                    new d41(s7aVar2.F, s7aVar2.J0).Q(R.raw.error, 36, nd6.a0(null, null, 2131743501, str)).j();
+                                                                }
+                                                                s7aVar2.j2.setLoading(false);
+                                                                break;
+                                                        }
+                                                    }
+                                                });
+                                                break;
+                                            }
+                                        } else if (tLObject instanceof TLRPC.TL_premiumGiftOption) {
+                                            TLRPC.TL_premiumGiftOption tL_premiumGiftOption = (TLRPC.TL_premiumGiftOption) tLObject;
+                                            if (!"XTR".equalsIgnoreCase(tL_premiumGiftOption.currency)) {
+                                                if (!f21.b()) {
+                                                    if (dj0.h().j() && iy4Var.h != null) {
+                                                        TLRPC.TL_inputStorePaymentGiftPremium tL_inputStorePaymentGiftPremium = new TLRPC.TL_inputStorePaymentGiftPremium();
+                                                        tL_inputStorePaymentGiftPremium.user_id = ye7.t1(i).r1(Y1);
+                                                        tL_inputStorePaymentGiftPremium.currency = iy4Var.h.a().c;
+                                                        tL_inputStorePaymentGiftPremium.amount = (long) (Math.pow(10.0d, dj0.h().g(tL_inputStorePaymentGiftPremium.currency)) * (r2.b / 1000000.0d));
+                                                        dj0.h().c(iy4Var.a.store_product, new gx(s7aVar, (byte) 16));
+                                                        TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore = new TLRPC.TL_payments_canPurchaseStore();
+                                                        tL_payments_canPurchaseStore.purpose = tL_inputStorePaymentGiftPremium;
+                                                        ConnectionsManager.getInstance(i).sendRequest(tL_payments_canPurchaseStore, new dq8((Object) s7aVar, (Object) tL_inputStorePaymentGiftPremium, (Object) tL_payments_canPurchaseStore, (byte) 7));
+                                                        break;
+                                                    }
+                                                } else {
+                                                    LaunchActivity launchActivity = LaunchActivity.H1;
+                                                    if (launchActivity != null) {
+                                                        Uri parse = Uri.parse(tL_premiumGiftOption.bot_url);
+                                                        if (parse.getHost().equals("t.me")) {
+                                                            if (parse.getPath().startsWith("/$") || parse.getPath().startsWith("/invoice/")) {
+                                                                launchActivity.Y0 = new j7a(s7aVar, b3);
+                                                            } else {
+                                                                launchActivity.X0 = true;
+                                                            }
+                                                        }
+                                                        m11.u(launchActivity, iy4Var.a.bot_url);
+                                                        s7aVar.dismiss();
+                                                        break;
+                                                    }
+                                                }
+                                            } else {
+                                                e0b.v(i, false).e(s7aVar.U1, tL_premiumGiftOption, s7aVar.Z0(), new kfc() { // from class: i7a
+                                                    @Override // kfc
+                                                    public final void a(Object obj4, Object obj5) {
+                                                        byte b4 = b3;
+                                                        TLRPC.User user = Y1;
+                                                        s7a s7aVar2 = s7aVar;
+                                                        Boolean bool = (Boolean) obj4;
+                                                        String str = (String) obj5;
+                                                        switch (b4) {
+                                                            case 0:
+                                                                if (bool.booleanValue()) {
+                                                                    Runnable runnable2 = s7aVar2.b2;
+                                                                    if (runnable2 != null) {
+                                                                        runnable2.run();
+                                                                    }
+                                                                    hm.t1(s7aVar2.o2);
+                                                                    s7aVar2.dismiss();
+                                                                    hm.d3(new ms8(user, (byte) 2), 250L);
+                                                                } else if (!TextUtils.isEmpty(str)) {
+                                                                    new d41(s7aVar2.F, s7aVar2.J0).Q(R.raw.error, 36, nd6.a0(null, null, 2131743501, str)).j();
+                                                                }
+                                                                s7aVar2.j2.setLoading(false);
+                                                                break;
+                                                            default:
+                                                                if (bool.booleanValue()) {
+                                                                    Runnable runnable3 = s7aVar2.b2;
+                                                                    if (runnable3 != null) {
+                                                                        runnable3.run();
+                                                                    }
+                                                                    hm.t1(s7aVar2.o2);
+                                                                    s7aVar2.dismiss();
+                                                                    hm.d3(new ms8(user, (byte) 3), 250L);
+                                                                } else if (!TextUtils.isEmpty(str)) {
+                                                                    new d41(s7aVar2.F, s7aVar2.J0).Q(R.raw.error, 36, nd6.a0(null, null, 2131743501, str)).j();
+                                                                }
+                                                                s7aVar2.j2.setLoading(false);
+                                                                break;
+                                                        }
+                                                    }
+                                                });
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                tLObject = iy4Var.b;
+                                if (tLObject == null && (tLObject = iy4Var.a) == null) {
+                                    c61Var.setLoading(false);
+                                    break;
+                                }
+                                if (!(tLObject instanceof TLRPC.TL_premiumGiftCodeOption)) {
+                                }
+                            }
+                        }
+                    }
+                }
                 break;
         }
-        paint.setBlendMode(blendMode);
     }
 
-    public static void v(Object obj, float f) {
-        ((RenderNode) obj).setRenderEffect(f > 0.0f ? RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP) : null);
-    }
-
-    public static void w(Object obj, float f, float[] fArr) {
-        rm0.g(obj).setRenderEffect(RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(fArr), RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP)));
-    }
-
-    public static void x(MediaDrm mediaDrm, byte[] bArr, ig8 ig8Var) {
-        LogSessionId logSessionId;
-        LogSessionId a2 = ig8Var.a();
-        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-        if (a2.equals(logSessionId)) {
-            return;
-        }
-        MediaDrm.PlaybackComponent playbackComponent = mediaDrm.getPlaybackComponent(bArr);
-        playbackComponent.getClass();
-        playbackComponent.setLogSessionId(a2);
-    }
-
-    public static void y(fp fpVar, ig8 ig8Var) {
-        LogSessionId logSessionId;
-        LogSessionId a2 = ig8Var.a();
-        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-        if (a2.equals(logSessionId)) {
-            return;
-        }
-        ((MediaFormat) fpVar.b).setString("log-session-id", a2.getStringId());
-    }
-
-    public static void z(qx6 qx6Var, ComponentName componentName) {
-        try {
-            MediaSession mediaSession = ((gx6) qx6Var.b).a;
-            mediaSession.getClass();
-            mediaSession.setMediaButtonBroadcastReceiver(componentName);
-        } catch (IllegalArgumentException e) {
-            if (!Build.MANUFACTURER.equals("motorola")) {
-                throw e;
-            }
-            efd.d("MediaSessionLegacyStub", "caught IllegalArgumentException on a motorola device when attempting to set the media button broadcast receiver. See https://github.com/androidx/media/issues/1730 for details.", e);
-        }
+    public /* synthetic */ zz(nz0 nz0Var, long j, Context context, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.f = nz0Var;
+        this.b = j;
+        this.c = context;
+        this.d = obj;
+        this.e = obj2;
     }
 }

@@ -1,37 +1,45 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.os.Bundle;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ea1 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ la1 b;
+public final class ea1 extends le5 {
+    public final /* synthetic */ int w0;
+    public final /* synthetic */ e x0;
 
-    public /* synthetic */ ea1(la1 la1Var, byte b) {
-        this.a = b;
-        this.b = la1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ea1(Bundle bundle, int i, e eVar) {
+        super(bundle);
+        this.w0 = i;
+        this.x0 = eVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        la1 la1Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                la1Var.Z = floatValue;
-                la1Var.b.setAlpha(1.0f - floatValue);
-                if (la1Var.X == 3) {
-                    la1Var.c.setAlpha(1.0f - la1Var.Z);
-                }
-                la1Var.s.setAlpha(1.0f - la1Var.Z);
-                la1Var.x = (la1Var.Z * 0.25f) + 0.5f;
-                la1Var.fragmentView.invalidate();
-                break;
-            default:
-                la1Var.s.invalidate();
-                break;
+    @Override // le5
+    public final void r0(HashSet hashSet) {
+        int size = hashSet.size();
+        int i = this.w0;
+        if (size == 1) {
+            TLRPC.User Y1 = ye7.t1(i).Y1((Long) hashSet.iterator().next());
+            TLRPC.UserFull Z1 = ye7.t1(i).Z1(Y1.id);
+            if (Z1 == null) {
+                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
+                tL_users_getFullUser.id = ye7.t1(i).p1(Y1.id);
+                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new ld7((Object) this, i, (Object) Y1, (byte) 2));
+                return;
+            }
+            aoc.m(Y1, false, Z1.video_calls_available, getParentActivity(), Z1, k5.a(i));
+        } else {
+            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
+            createconferencecall.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new ld7(i, (Object) hashSet, (Object) this.x0, (byte) 3));
         }
+        finishFragment();
     }
 }

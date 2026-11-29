@@ -1,40 +1,65 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class le9 extends Binder implements cl5 {
-    public static final /* synthetic */ int b = 0;
-    public final /* synthetic */ me9 a;
+public final class le9 {
+    public final double a;
+    public final double b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final ArrayBlockingQueue f;
+    public final ThreadPoolExecutor g;
+    public final h8c h;
+    public final pk4 i;
+    public int j;
+    public long k;
 
-    public le9(me9 me9Var) {
-        this.a = me9Var;
-        attachInterface(this, cl5.h);
+    public le9(h8c h8cVar, aea aeaVar, pk4 pk4Var) {
+        double d = aeaVar.d;
+        double d2 = aeaVar.e;
+        this.a = d;
+        this.b = d2;
+        this.c = aeaVar.f * 1000;
+        this.h = h8cVar;
+        this.i = pk4Var;
+        this.d = SystemClock.elapsedRealtime();
+        int i = (int) d;
+        this.e = i;
+        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
+        this.f = arrayBlockingQueue;
+        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
+        this.j = 0;
+        this.k = 0L;
     }
 
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        String str = cl5.h;
-        if (i >= 1 && i <= 16777215) {
-            parcel.enforceInterface(str);
+    public final int a() {
+        if (this.k == 0) {
+            this.k = System.currentTimeMillis();
         }
-        if (i == 1598968902) {
-            parcel2.writeString(str);
-            return true;
+        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
+        int size = this.f.size();
+        int i = this.j;
+        int min = size == this.e ? Math.min(100, i + currentTimeMillis) : Math.max(0, i - currentTimeMillis);
+        if (this.j != min) {
+            this.j = min;
+            this.k = System.currentTimeMillis();
         }
-        if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
-        }
-        this.a.a(parcel.readInt(), (Bundle) (parcel.readInt() != 0 ? Bundle.CREATOR.createFromParcel(parcel) : null));
-        return true;
+        return min;
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+    public final void b(d90 d90Var, TaskCompletionSource taskCompletionSource) {
+        String str = "Sending report through Google DataTransport: " + d90Var.b;
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", str, null);
+        }
+        this.h.a(new pa0(null, d90Var.a, dp8.c, null), new ah((Object) this, (Object) taskCompletionSource, SystemClock.elapsedRealtime() - this.d < 2000, (Object) d90Var, (byte) 6));
     }
 }

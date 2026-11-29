@@ -1,38 +1,95 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class l64 implements b86, oz6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class l64 implements tv9 {
+    public final np4 a;
+    public long[] c;
+    public boolean d;
+    public m64 e;
+    public boolean f;
+    public int h;
+    public final si2 b = new si2((byte) 27);
+    public long n = -9223372036854775807L;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ l64(int i, cg8 cg8Var, cg8 cg8Var2) {
-        this.a = i;
-        this.b = cg8Var;
-        this.c = cg8Var2;
+    public l64(m64 m64Var, np4 np4Var, boolean z) {
+        this.a = np4Var;
+        this.e = m64Var;
+        this.c = m64Var.b;
+        b(m64Var, z);
     }
 
-    @Override // oz6
-    public final void a(xw6 xw6Var, int i) {
-        ((sz6) this.b).S(xw6Var, i, this.a, (pz6) this.c);
+    @Override // tv9
+    public final int a() {
+        return 0;
     }
 
-    @Override // b86
-    public final void invoke(Object obj) {
-        cg8 cg8Var = (cg8) this.b;
-        cg8 cg8Var2 = (cg8) this.c;
-        bg8 bg8Var = (bg8) obj;
-        byte b = this.a;
-        bg8Var.f(b);
-        bg8Var.A(b, cg8Var, cg8Var2);
+    public final void b(m64 m64Var, boolean z) {
+        int i = this.h;
+        long j = -9223372036854775807L;
+        long j2 = i == 0 ? -9223372036854775807L : this.c[i - 1];
+        this.d = z;
+        this.e = m64Var;
+        long[] jArr = m64Var.b;
+        this.c = jArr;
+        long j3 = this.n;
+        if (j3 == -9223372036854775807L) {
+            if (j2 != -9223372036854775807L) {
+                this.h = ifc.b(jArr, j2, false);
+            }
+        } else {
+            int b = ifc.b(jArr, j3, true);
+            this.h = b;
+            if (this.d && b == this.c.length) {
+                j = j3;
+            }
+            this.n = j;
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ l64(sz6 sz6Var, int i, pz6 pz6Var) {
-        this.b = sz6Var;
-        this.a = i;
-        this.c = pz6Var;
+    @Override // tv9
+    public final boolean i() {
+        return true;
+    }
+
+    @Override // tv9
+    public final int m(long j) {
+        int max = Math.max(this.h, ifc.b(this.c, j, true));
+        int i = max - this.h;
+        this.h = max;
+        return i;
+    }
+
+    @Override // tv9
+    public final int p(pk4 pk4Var, ab3 ab3Var, int i) {
+        int i2 = this.h;
+        boolean z = i2 == this.c.length;
+        if (z && !this.d) {
+            ab3Var.setFlags(4);
+            return -4;
+        }
+        if ((i & 2) != 0 || !this.f) {
+            pk4Var.c = this.a;
+            this.f = true;
+            return -5;
+        }
+        if (z) {
+            return -3;
+        }
+        if ((i & 1) == 0) {
+            this.h = i2 + 1;
+        }
+        if ((i & 4) == 0) {
+            byte[] B = this.b.B(this.e.a[i2]);
+            ab3Var.c(B.length);
+            ab3Var.c.put(B);
+        }
+        ab3Var.e = this.c[i2];
+        ab3Var.setFlags(1);
+        return -4;
+    }
+
+    @Override // tv9
+    public final void g() {
     }
 }

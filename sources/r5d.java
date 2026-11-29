@@ -1,37 +1,35 @@
 // default package
 
-import android.content.Intent;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class r5d extends c4 implements ie9 {
-    public static final Parcelable.Creator<r5d> CREATOR = new s5d((byte) 2);
-    public final int a;
-    public final int b;
-    public final Intent c;
-
-    public r5d(int i, int i2, Intent intent) {
-        this.a = i;
-        this.b = i2;
-        this.c = intent;
-    }
-
-    @Override // ie9
-    public final Status a() {
-        return this.b == 0 ? Status.e : Status.r;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        bye.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        bye.k(parcel, 3, this.c, i);
-        bye.s(parcel, r);
+public abstract class r5d {
+    public static int a(int i) {
+        int statusBars;
+        int i2 = 0;
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i & i3) != 0) {
+                if (i3 == 1) {
+                    statusBars = WindowInsets.Type.statusBars();
+                } else if (i3 == 2) {
+                    statusBars = WindowInsets.Type.navigationBars();
+                } else if (i3 == 4) {
+                    statusBars = WindowInsets.Type.captionBar();
+                } else if (i3 == 8) {
+                    statusBars = WindowInsets.Type.ime();
+                } else if (i3 == 16) {
+                    statusBars = WindowInsets.Type.systemGestures();
+                } else if (i3 == 32) {
+                    statusBars = WindowInsets.Type.mandatorySystemGestures();
+                } else if (i3 == 64) {
+                    statusBars = WindowInsets.Type.tappableElement();
+                } else if (i3 == 128) {
+                    statusBars = WindowInsets.Type.displayCutout();
+                }
+                i2 |= statusBars;
+            }
+        }
+        return i2;
     }
 }

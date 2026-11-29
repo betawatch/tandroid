@@ -1,78 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class o8 extends FrameLayout {
-    public final c51 a;
-    public final View b;
-    public final vnb c;
-    public final Paint d;
-    public boolean e;
+public final /* synthetic */ class o8 implements fe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u8 b;
 
-    public o8(Context context, vnb vnbVar) {
-        super(context);
-        this.d = new Paint(1);
-        this.c = vnbVar;
-        View view = new View(context);
-        this.b = view;
-        addView(view, tre.o(-1, -1));
-        c51 c51Var = new c51(vnbVar, context, true);
-        this.a = c51Var;
-        addView(c51Var, tre.d(-1, 48.0f, 17, 14.0f, 0.0f, 14.0f, 0.0f));
+    public /* synthetic */ o8(u8 u8Var, byte b) {
+        this.a = b;
+        this.b = u8Var;
     }
 
-    public final void a(int i, boolean z) {
-        this.e = true;
-        c51 c51Var = this.a;
-        c51Var.k();
-        c51Var.setShowZero(true);
-        c51Var.setEnabled(true);
-        c51Var.c(i, z);
-        c51Var.i(ob6.M0(2131753186, null), z, true);
-        yob.h(aob.h5, this.c, this.b);
-    }
-
-    public final void b(boolean z) {
-        this.a.setLoading(z);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.e) {
-            int v0 = aob.v0(aob.a7, this.c);
-            Paint paint = this.d;
-            paint.setColor(v0);
-            paint.setAlpha(jn7.d4);
-            canvas.drawRect(0.0f, 0.0f, getWidth(), 1.0f, paint);
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        byte b = this.a;
+        u8 u8Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    u8Var.getParentActivity().startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    fd4.g(e, true);
+                    return;
+                }
+            default:
+                rj6 rj6Var = new rj6();
+                rj6Var.G = (byte) 2;
+                u8Var.presentFragment(rj6Var, true);
+                break;
         }
-    }
-
-    public void setCloseStyle(boolean z) {
-        this.e = false;
-        c51 c51Var = this.a;
-        c51Var.setShowZero(false);
-        c51Var.setEnabled(true);
-        c51Var.i(ob6.a0("Close", null, 2131752006, new Object[0]), false, true);
-        this.e = z;
-    }
-
-    public void setOkStyle(boolean z) {
-        this.e = false;
-        c51 c51Var = this.a;
-        c51Var.setShowZero(false);
-        c51Var.setEnabled(true);
-        c51Var.i(z ? ob6.a0("BoostingUseLink", null, 2131753167, new Object[0]) : ob6.a0("OK", null, 2131747558, new Object[0]), false, true);
-    }
-
-    @Override // android.view.View
-    public void setOnClickListener(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
     }
 }

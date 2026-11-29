@@ -1,36 +1,33 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class sya extends ReplacementSpan {
-    public final Paint a;
-    public final pkb b;
-    public final /* synthetic */ int c;
+public final /* synthetic */ class sya implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ax4 b;
 
-    public sya(int i, String str) {
-        this.c = i;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(aob.p1(0.1f, i));
-        this.b = new pkb(str, 13.0f, hl.o());
+    public /* synthetic */ sya(ax4 ax4Var, byte b) {
+        this.a = b;
+        this.b = ax4Var;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        RectF rectF = hl.P;
-        rectF.set(f, (r12 - hl.L(20.0f)) / 2.0f, hl.L(12.0f) + f + this.b.c, (hl.L(20.0f) + r12) / 2.0f);
-        canvas.drawRoundRect(rectF, hl.L(4.0f), hl.L(4.0f), this.a);
-        int i6 = this.c;
-        this.b.c(f + hl.L(6.0f), (i3 + i5) / 2.0f, 1.0f, i6, canvas);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (hl.L(12.0f) + this.b.c);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ax4 ax4Var = this.b;
+        switch (b) {
+            case 0:
+                ax4Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                break;
+            case 1:
+                ax4Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+                break;
+            case 2:
+                hm.c3(new sya(ax4Var, (byte) 3));
+                break;
+            default:
+                ax4Var.a(Boolean.FALSE, null);
+                break;
+        }
     }
 }

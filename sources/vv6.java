@@ -1,39 +1,23 @@
 // default package
 
-import android.widget.SeekBar;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class vv6 implements SeekBar.OnSeekBarChangeListener {
-    public final /* synthetic */ wv6 a;
+public interface vv6 extends bba {
+    long c(h84[] h84VarArr, boolean[] zArr, tv9[] tv9VarArr, boolean[] zArr2, long j);
 
-    public vv6(wv6 wv6Var) {
-        this.a = wv6Var;
-    }
+    void d();
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        if (z) {
-            jw6 jw6Var = (jw6) seekBar.getTag();
-            ov6 ov6Var = (ov6) this.a.M.get(jw6Var.c);
-            if (ov6Var != null) {
-                ov6Var.u(i == 0);
-            }
-            jw6Var.j(i);
-        }
-    }
+    long h(long j, t1a t1aVar);
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        wv6 wv6Var = this.a;
-        if (wv6Var.N != null) {
-            wv6Var.I.removeMessages(2);
-        }
-        wv6Var.N = (jw6) seekBar.getTag();
-    }
+    void j();
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.a.I.sendEmptyMessageDelayed(2, 500L);
-    }
+    long k(long j);
+
+    void l(long j);
+
+    long n();
+
+    void o(uv6 uv6Var, long j);
+
+    v4c q();
 }

@@ -5,7 +5,7 @@ import java.io.StringWriter;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
 public class Logging {
     private static final Logger fallbackLogger = createFallbackLogger();
@@ -13,7 +13,7 @@ public class Logging {
     private static Severity loggableSeverity;
     private static volatile boolean loggingEnabled;
 
-    /* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+    /* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
     interface Natives {
         void enableLogThreads();
 
@@ -24,7 +24,7 @@ public class Logging {
         void log(int i, String str, String str2);
     }
 
-    /* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+    /* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
     public enum Severity {
         LS_VERBOSE,
         LS_INFO,
@@ -90,7 +90,7 @@ public class Logging {
 
     public static void log(Severity severity, String str, String str2) {
         if (str == null || str2 == null) {
-            lq5.j("Logging tag or message may not be null.");
+            no5.i("Logging tag or message may not be null.");
             return;
         }
         if (loggable != null) {

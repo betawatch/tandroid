@@ -1,68 +1,27 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Point;
-import android.widget.LinearLayout;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ri extends LinearLayout {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ hq7 c;
+public final class ri extends df0 {
+    final Path H;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ri(Context context, hq7 hq7Var, byte b) {
+    public ri(Context context) {
         super(context);
-        this.a = b;
-        this.c = hq7Var;
-        this.b = false;
+        this.H = new Path();
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        byte b = this.a;
-        hq7 hq7Var = this.c;
-        switch (b) {
-            case 0:
-                qi qiVar = (qi) hq7Var;
-                this.b = true;
-                Point point = hl.q;
-                i3 = point.x > point.y ? 3 : 5;
-                qiVar.setItemCount(i3);
-                qiVar.getLayoutParams().height = hl.L(42.0f) * i3;
-                this.b = false;
-                super.onMeasure(i, i2);
-                break;
-            default:
-                wi wiVar = (wi) hq7Var;
-                this.b = true;
-                Point point2 = hl.q;
-                i3 = point2.x > point2.y ? 3 : 5;
-                wiVar.setItemCount(i3);
-                wiVar.getLayoutParams().height = hl.L(42.0f) * i3;
-                this.b = false;
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        switch (this.a) {
-            case 0:
-                if (!this.b) {
-                    super.requestLayout();
-                    break;
-                }
-                break;
-            default:
-                if (!this.b) {
-                    super.requestLayout();
-                    break;
-                }
-                break;
-        }
+    @Override // df0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.H.rewind();
+        this.H.addCircle(hm.L(54.0f), hm.L(53.0f), hm.L(14.0f), Path.Direction.CW);
+        canvas.clipPath(this.H, Region.Op.DIFFERENCE);
+        super.onDraw(canvas);
+        canvas.restore();
     }
 }

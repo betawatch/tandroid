@@ -1,185 +1,47 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class ukf {
-    public static final char[] a;
+public final class ukf extends c4 {
+    public static final Parcelable.Creator<ukf> CREATOR = new wnf((byte) 1);
+    public int a;
+    public int b;
+    public int c;
+    public long d;
+    public int e;
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+    public static ukf b(wn3 wn3Var) {
+        ukf ukfVar = new ukf();
+        rd0 rd0Var = (rd0) wn3Var.b;
+        ukfVar.a = rd0Var.a;
+        ukfVar.b = rd0Var.b;
+        ukfVar.e = rd0Var.c;
+        ukfVar.c = 0;
+        ukfVar.d = 0L;
+        return ukfVar;
     }
 
-    public static void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            Iterator it = ((List) obj).iterator();
-            while (it.hasNext()) {
-                a(sb, i, str, it.next());
-            }
-            return;
-        }
-        if (obj instanceof Map) {
-            Iterator it2 = ((Map) obj).entrySet().iterator();
-            while (it2.hasNext()) {
-                a(sb, i, str, (Map.Entry) it2.next());
-            }
-            return;
-        }
-        sb.append('\n');
-        b(i, sb);
-        if (!str.isEmpty()) {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append(Character.toLowerCase(str.charAt(0)));
-            for (int i2 = 1; i2 < str.length(); i2++) {
-                char charAt = str.charAt(i2);
-                if (Character.isUpperCase(charAt)) {
-                    sb2.append("_");
-                }
-                sb2.append(Character.toLowerCase(charAt));
-            }
-            str = sb2.toString();
-        }
-        sb.append(str);
-        if (obj instanceof String) {
-            sb.append(": \"");
-            sb.append(k9f.a(new nif(((String) obj).getBytes(ujf.a))));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof nif) {
-            sb.append(": \"");
-            sb.append(k9f.a((nif) obj));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof ljf) {
-            sb.append(" {");
-            c((ljf) obj, sb, i + 2);
-            sb.append("\n");
-            b(i, sb);
-            sb.append("}");
-            return;
-        }
-        if (!(obj instanceof Map.Entry)) {
-            sb.append(": ");
-            sb.append(obj);
-            return;
-        }
-        int i3 = i + 2;
-        sb.append(" {");
-        Map.Entry entry = (Map.Entry) obj;
-        a(sb, i3, "key", entry.getKey());
-        a(sb, i3, "value", entry.getValue());
-        sb.append("\n");
-        b(i, sb);
-        sb.append("}");
-    }
-
-    public static void b(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
-    }
-
-    public static void c(ljf ljfVar, StringBuilder sb, int i) {
-        int i2;
-        boolean equals;
-        Method method;
-        Method method2;
-        HashSet hashSet = new HashSet();
-        HashMap hashMap = new HashMap();
-        TreeMap treeMap = new TreeMap();
-        Method[] declaredMethods = ljfVar.getClass().getDeclaredMethods();
-        int length = declaredMethods.length;
-        int i3 = 0;
-        while (true) {
-            i2 = 3;
-            if (i3 >= length) {
-                break;
-            }
-            Method method3 = declaredMethods[i3];
-            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
-                if (method3.getName().startsWith("set")) {
-                    hashSet.add(method3.getName());
-                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
-                    if (method3.getName().startsWith("has")) {
-                        hashMap.put(method3.getName(), method3);
-                    } else if (method3.getName().startsWith("get")) {
-                        treeMap.put(method3.getName(), method3);
-                    }
-                }
-            }
-            i3++;
-        }
-        for (Map.Entry entry : treeMap.entrySet()) {
-            String substring = ((String) entry.getKey()).substring(i2);
-            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
-                a(sb, i, substring.substring(0, substring.length() - 4), ljf.c(method2, ljfVar, new Object[0]));
-            } else if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
-                a(sb, i, substring.substring(0, substring.length() - 3), ljf.c(method, ljfVar, new Object[0]));
-            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
-                Method method4 = (Method) entry.getValue();
-                Method method5 = (Method) hashMap.get("has".concat(substring));
-                if (method4 != null) {
-                    Object c = ljf.c(method4, ljfVar, new Object[0]);
-                    if (method5 != null) {
-                        if (!((Boolean) ljf.c(method5, ljfVar, new Object[0])).booleanValue()) {
-                        }
-                        a(sb, i, substring, c);
-                    } else if (c instanceof Boolean) {
-                        if (!((Boolean) c).booleanValue()) {
-                        }
-                        a(sb, i, substring, c);
-                    } else if (c instanceof Integer) {
-                        if (((Integer) c).intValue() == 0) {
-                        }
-                        a(sb, i, substring, c);
-                    } else if (c instanceof Float) {
-                        if (Float.floatToRawIntBits(((Float) c).floatValue()) == 0) {
-                        }
-                        a(sb, i, substring, c);
-                    } else if (c instanceof Double) {
-                        if (Double.doubleToRawLongBits(((Double) c).doubleValue()) == 0) {
-                        }
-                        a(sb, i, substring, c);
-                    } else {
-                        if (c instanceof String) {
-                            equals = c.equals("");
-                        } else if (c instanceof nif) {
-                            equals = c.equals(nif.c);
-                        } else if (c instanceof zhf) {
-                            if (c == ((ljf) ((ljf) ((zhf) c)).h(6, null))) {
-                            }
-                            a(sb, i, substring, c);
-                        } else {
-                            if ((c instanceof Enum) && ((Enum) c).ordinal() == 0) {
-                            }
-                            a(sb, i, substring, c);
-                        }
-                        if (equals) {
-                        }
-                        a(sb, i, substring, c);
-                    }
-                }
-            }
-            i2 = 3;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        int i2 = this.a;
+        m1f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        int i3 = this.b;
+        m1f.q(parcel, 3, 4);
+        parcel.writeInt(i3);
+        int i4 = this.c;
+        m1f.q(parcel, 4, 4);
+        parcel.writeInt(i4);
+        long j = this.d;
+        m1f.q(parcel, 5, 8);
+        parcel.writeLong(j);
+        int i5 = this.e;
+        m1f.q(parcel, 6, 4);
+        parcel.writeInt(i5);
+        m1f.s(parcel, r);
     }
 }

@@ -1,9 +1,19 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public abstract class a79 {
-    public static final ArrayList a = new ArrayList();
+public final class a79 extends w3a {
+    public final /* synthetic */ c79 e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a79(c79 c79Var, z69 z69Var) {
+        super(z69Var);
+        this.e = c79Var;
+    }
+
+    @Override // w3a, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.n = null;
+    }
 }

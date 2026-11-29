@@ -1,88 +1,60 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.ListIterator;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class nqa implements pe3 {
-    public final char a;
-    public int b = 0;
-    public final LinkedList c = new LinkedList();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public class nqa extends w66 {
+    public final r53 r;
+    public int s;
+    public float t;
 
-    public nqa(char c) {
-        this.a = c;
+    public nqa(Context context) {
+        super(context);
+        this.r = r53.f;
+        this.t = 1.0f;
     }
 
-    @Override // pe3
-    public final void a(qkb qkbVar, qkb qkbVar2, int i) {
-        pe3 pe3Var;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                pe3Var = (pe3) linkedList.getFirst();
-                break;
-            } else {
-                pe3Var = (pe3) it.next();
-                if (pe3Var.c() <= i) {
-                    break;
-                }
-            }
+    @Override // w66, ta9
+    public final void g(View view, sa9 sa9Var) {
+        int j = j(o(), view);
+        int k = k(p(), view);
+        int m = m((int) Math.sqrt((k * k) + (j * j)));
+        if (m > 0) {
+            sa9Var.b(-j, -k, m, this.r);
         }
-        pe3Var.a(qkbVar, qkbVar2, i);
+        hm.d3(new qi6((Object) this, (byte) 28), Math.max(0, m));
     }
 
-    @Override // pe3
-    public final char b() {
-        return this.a;
+    @Override // w66
+    public final int k(int i, View view) {
+        return super.k(i, view) - this.s;
     }
 
-    @Override // pe3
-    public final int c() {
-        return this.b;
+    @Override // w66
+    public final int m(int i) {
+        return Math.round(Math.min(super.m(i), 500) * this.t);
     }
 
-    @Override // pe3
-    public final int d(oe3 oe3Var, oe3 oe3Var2) {
-        pe3 pe3Var;
-        int i = oe3Var.g;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                pe3Var = (pe3) linkedList.getFirst();
-                break;
-            }
-            pe3Var = (pe3) it.next();
-            if (pe3Var.c() <= i) {
-                break;
-            }
+    @Override // w66
+    public final int n(int i) {
+        return Math.round(Math.min(super.n(i), op7.f2) * this.t);
+    }
+
+    @Override // w66
+    public final void q(sa9 sa9Var) {
+        PointF a = a(this.a);
+        if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+            sa9Var.d = this.a;
+            h();
+            return;
         }
-        return pe3Var.d(oe3Var, oe3Var2);
-    }
-
-    @Override // pe3
-    public final char e() {
-        return this.a;
-    }
-
-    public final void f(pe3 pe3Var) {
-        int c = pe3Var.c();
-        LinkedList linkedList = this.c;
-        ListIterator listIterator = linkedList.listIterator();
-        while (listIterator.hasNext()) {
-            int c2 = ((pe3) listIterator.next()).c();
-            if (c > c2) {
-                listIterator.previous();
-                listIterator.add(pe3Var);
-                return;
-            } else if (c == c2) {
-                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
-            }
-        }
-        linkedList.add(pe3Var);
-        this.b = c;
+        ta9.b(a);
+        this.k = a;
+        this.o = (int) (a.x * 10000.0f);
+        this.p = (int) (a.y * 10000.0f);
+        sa9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
     }
 }

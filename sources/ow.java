@@ -1,71 +1,46 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.util.SparseArray;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ow {
-    public TextPaint a;
-    public final SparseArray b = new SparseArray();
-    public final SparseArray c = new SparseArray();
-    public final SparseArray d = new SparseArray();
-    public final SparseArray e = new SparseArray();
-    public final SparseArray f = new SparseArray();
-    public final SparseArray g = new SparseArray();
-    public final SparseArray h = new SparseArray();
-    public final SparseArray i = new SparseArray();
-    public final SparseArray j = new SparseArray();
-    public final SparseArray k = new SparseArray();
-    public final SparseArray l = new SparseArray();
-    public final SparseArray m = new SparseArray();
-    public final SparseArray n = new SparseArray();
-    public final SparseArray o = new SparseArray();
-    public final SparseArray p = new SparseArray();
-    public final SparseArray q = new SparseArray();
-    public final SparseArray r = new SparseArray();
-    public final SparseArray s = new SparseArray();
-    public final SparseArray t = new SparseArray();
-    public final SparseArray u = new SparseArray();
-    public final SparseArray v = new SparseArray();
-    public final SparseArray w = new SparseArray();
-    public final SparseArray x = new SparseArray();
-    public final SparseArray y = new SparseArray();
-    public final SparseArray z = new SparseArray();
-    public final SparseArray A = new SparseArray();
+public final class ow extends View {
+    public final /* synthetic */ pw a;
 
-    public static void a(xi5 xi5Var, SparseArray sparseArray) {
-        for (int i = 0; i < sparseArray.size(); i++) {
-            int keyAt = sparseArray.keyAt(i);
-            TextPaint textPaint = (TextPaint) sparseArray.valueAt(i);
-            if (textPaint != null) {
-                if ((keyAt & 8) == 0 && (keyAt & 512) == 0) {
-                    textPaint.setColor(aob.w0(null, aob.G6, false));
-                } else {
-                    textPaint.setColor(aob.w0(null, aob.J6, false));
-                }
-            }
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ow(pw pwVar, Activity activity) {
+        super(activity);
+        this.a = pwVar;
     }
 
-    public static void b(int i, TextPaint textPaint, Typeface typeface, Typeface typeface2, Typeface typeface3, Typeface typeface4) {
-        if ((i & 1) != 0) {
-            if ((i & 2) != 0) {
-                textPaint.setTypeface(typeface2);
-                return;
-            } else {
-                textPaint.setTypeface(typeface3);
-                return;
-            }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float i;
+        pw pwVar = this.a;
+        if (pwVar.e == null) {
+            return;
         }
-        if ((i & 2) != 0) {
-            textPaint.setTypeface(typeface4);
+        int b = pwVar.c.b();
+        int L = hm.L(4.0f) + mk9.y(6.0f, b - 1, hm.L(7.0f) * b);
+        float f = pwVar.x + pwVar.w;
+        if (L < getMeasuredWidth()) {
+            i = (getMeasuredWidth() - L) / 2.0f;
         } else {
-            if ((i & 4) != 0) {
-                return;
-            }
-            textPaint.setTypeface(typeface);
+            float L2 = hm.L(4.0f);
+            int L3 = hm.L(13.0f);
+            i = L2 - (Utilities.i(f - (((getMeasuredWidth() - hm.L(8.0f)) / 2) / L3), Math.max(0, (b - (r10 << 1)) - 1), 0.0f) * L3);
         }
+        canvas.save();
+        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        for (int i2 = 0; i2 < pwVar.e.items.size(); i2++) {
+            float max = Math.max(0.0f, 1.0f - Math.abs(i2 - f));
+            o.D1.setAlpha((int) ((max * 95.0f) + 160.0f));
+            canvas.drawCircle(hm.L(4.0f) + i + (hm.L(13.0f) * i2), getMeasuredHeight() / 2.0f, (hm.L(1.0f) * max) + hm.L(2.0f), o.D1);
+        }
+        canvas.restore();
     }
 }

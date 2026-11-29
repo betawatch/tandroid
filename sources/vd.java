@@ -1,55 +1,65 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
+import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vd implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ id b;
-    public final /* synthetic */ Context c;
+    public final /* synthetic */ View b;
 
-    public /* synthetic */ vd(id idVar, Context context) {
-        this.a = (byte) 2;
-        this.c = context;
-        this.b = idVar;
+    public /* synthetic */ vd(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        id idVar = this.b;
-        Context context = this.c;
+        View view = this.b;
         switch (b) {
             case 0:
-                if (idVar != null) {
-                    idVar.dismiss();
-                }
-                m01.u(context, ob6.M0(2131752876, null));
-                break;
-            case 1:
-                if (idVar != null) {
-                    idVar.dismiss();
-                }
-                m01.u(context, ob6.M0(2131752876, null));
-                break;
-            default:
-                if (!((Activity) context).isFinishing()) {
-                    try {
-                        idVar.dismiss();
+                if (view instanceof ypb) {
+                    ypb ypbVar = (ypb) view;
+                    if (!ypbVar.a) {
+                        ypbVar.a = true;
+                        ypbVar.invalidate();
                         break;
-                    } catch (Exception e) {
-                        cc4.g(e, true);
                     }
                 }
                 break;
+            case 1:
+                view.setBackgroundDrawable(null);
+                break;
+            case 2:
+            case 4:
+                view.callOnClick();
+                break;
+            case 3:
+                view.performClick();
+                break;
+            case 5:
+                hm.t1(view);
+                break;
+            case 6:
+                view.invalidate();
+                break;
+            case 7:
+                ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
+                break;
+            case 8:
+                rha.H(0);
+                ((rpb) view).c.c(nd6.M0(2131744022, null), true, true);
+                break;
+            case 9:
+                rha.H(1);
+                ((rpb) view).c.c(nd6.M0(2131744021, null), true, true);
+                break;
+            default:
+                rha.H(2);
+                ((rpb) view).c.c(nd6.M0(2131744020, null), true, true);
+                break;
         }
-    }
-
-    public /* synthetic */ vd(id idVar, Context context, byte b) {
-        this.a = b;
-        this.b = idVar;
-        this.c = context;
     }
 }

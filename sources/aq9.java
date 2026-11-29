@@ -1,22 +1,81 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.webrtc.VideoFrame;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class aq9 extends VoIPService.ProxyVideoSink {
-    public final /* synthetic */ dq9 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class aq9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iq9 b;
+    public final /* synthetic */ lq9 c;
 
-    public aq9(dq9 dq9Var) {
-        this.a = dq9Var;
+    public /* synthetic */ aq9(iq9 iq9Var, lq9 lq9Var, byte b) {
+        this.a = b;
+        this.b = iq9Var;
+        this.c = lq9Var;
     }
 
-    @Override // org.telegram.messenger.voip.VoIPService.ProxyVideoSink, org.webrtc.VideoSink
-    public final synchronized void onFrame(VideoFrame videoFrame) {
-        super.onFrame(videoFrame);
-        if (this.a.r) {
-            hl.c3(new v59(this, (byte) 18));
+    @Override // java.lang.Runnable
+    public final void run() {
+        rq9 rq9Var;
+        byte b = 2;
+        switch (this.a) {
+            case 0:
+                iq9 iq9Var = this.b;
+                aq9 aq9Var = new aq9(iq9Var, this.c, (byte) 3);
+                Handler handler = iq9Var.n;
+                if (handler != null) {
+                    handler.post(aq9Var);
+                    return;
+                }
+                return;
+            case 1:
+                iq9 iq9Var2 = this.b;
+                aq9 aq9Var2 = new aq9(iq9Var2, this.c, b);
+                Handler handler2 = iq9Var2.n;
+                if (handler2 != null) {
+                    handler2.post(aq9Var2);
+                    return;
+                }
+                return;
+            case 2:
+                iq9 iq9Var3 = this.b;
+                lq9 lq9Var = this.c;
+                if (iq9Var3.U && !iq9Var3.Y && iq9Var3.w == lq9Var) {
+                    iq9Var3.f();
+                    if (iq9Var3.f0 == 0) {
+                        iq9Var3.f0 = lq9Var.e;
+                    }
+                    iq9Var3.j.b("common A/V start completed: segmentElapsedMs=" + iq9.x(iq9Var3.C0));
+                    bs9 bs9Var = (bs9) iq9Var3.k.b;
+                    bs9Var.i.post(new mr9(bs9Var, b));
+                    return;
+                }
+                return;
+            default:
+                iq9 iq9Var4 = this.b;
+                lq9 lq9Var2 = this.c;
+                if (!iq9Var4.U || iq9Var4.Y || iq9Var4.w != lq9Var2 || iq9Var4.z == null || (rq9Var = iq9Var4.v) == null) {
+                    return;
+                }
+                try {
+                    long j = lq9Var2.F;
+                    if (j <= 0) {
+                        throw new IllegalArgumentException("Invalid recording time origin");
+                    }
+                    rq9Var.p = j;
+                    rq9Var.Q = -1L;
+                    rq9Var.R = 0L;
+                    rq9Var.S = -1L;
+                    rq9Var.q = Long.MAX_VALUE;
+                    rq9Var.t0 = true;
+                    iq9Var4.j.b("common A/V start armed; waiting for next camera frame: segmentElapsedMs=" + iq9.x(iq9Var4.C0));
+                    return;
+                } catch (RuntimeException e) {
+                    iq9Var4.f();
+                    iq9Var4.M(e);
+                    return;
+                }
         }
     }
 }

@@ -9,7 +9,7 @@ import java.io.FileInputStream;
 import java.io.InputStream;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public class SerializedData extends AbstractSerializedData {
     private DataInputStream in;
@@ -37,9 +37,9 @@ public class SerializedData extends AbstractSerializedData {
             try {
                 dataOutputStream.write(i >> (i2 << 3));
             } catch (Exception e) {
-                if (f11.a) {
-                    cc4.d("write int32 error");
-                    cc4.g(e, true);
+                if (f21.a) {
+                    fd4.d("write int32 error");
+                    fd4.g(e, true);
                     return;
                 }
                 return;
@@ -52,9 +52,9 @@ public class SerializedData extends AbstractSerializedData {
             try {
                 dataOutputStream.write((int) (j >> (i << 3)));
             } catch (Exception e) {
-                if (f11.a) {
-                    cc4.d("write int64 error");
-                    cc4.g(e, true);
+                if (f21.a) {
+                    fd4.d("write int64 error");
+                    fd4.g(e, true);
                     return;
                 }
                 return;
@@ -70,7 +70,7 @@ public class SerializedData extends AbstractSerializedData {
                 this.inbuf = null;
             }
         } catch (Exception e) {
-            cc4.g(e, true);
+            fd4.g(e, true);
         }
         try {
             DataInputStream dataInputStream = this.in;
@@ -79,7 +79,7 @@ public class SerializedData extends AbstractSerializedData {
                 this.in = null;
             }
         } catch (Exception e2) {
-            cc4.g(e2, true);
+            fd4.g(e2, true);
         }
         try {
             ByteArrayOutputStream byteArrayOutputStream = this.outbuf;
@@ -88,7 +88,7 @@ public class SerializedData extends AbstractSerializedData {
                 this.outbuf = null;
             }
         } catch (Exception e3) {
-            cc4.g(e3, true);
+            fd4.g(e3, true);
         }
         try {
             DataOutputStream dataOutputStream = this.out;
@@ -97,7 +97,7 @@ public class SerializedData extends AbstractSerializedData {
                 this.out = null;
             }
         } catch (Exception e4) {
-            cc4.g(e4, true);
+            fd4.g(e4, true);
         }
     }
 
@@ -119,11 +119,11 @@ public class SerializedData extends AbstractSerializedData {
         }
         if (readInt32 != -1132882121) {
             if (z) {
-                xi4.l("Not bool value!");
+                qj4.k("Not bool value!");
                 return false;
             }
-            if (f11.a) {
-                cc4.d("Not bool value!");
+            if (f21.a) {
+                fd4.d("Not bool value!");
             }
         }
         return false;
@@ -137,14 +137,14 @@ public class SerializedData extends AbstractSerializedData {
             return readByte;
         } catch (Exception e) {
             if (z) {
-                grb.j("read byte error", e);
+                okb.h("read byte error", e);
                 return (byte) 0;
             }
-            if (!f11.a) {
+            if (!f21.a) {
                 return (byte) 0;
             }
-            cc4.d("read byte error");
-            cc4.g(e, true);
+            fd4.d("read byte error");
+            fd4.g(e, true);
             return (byte) 0;
         }
     }
@@ -176,14 +176,14 @@ public class SerializedData extends AbstractSerializedData {
             return bArr;
         } catch (Exception e) {
             if (z) {
-                grb.j("read byte array error", e);
+                okb.h("read byte array error", e);
                 return null;
             }
-            if (!f11.a) {
+            if (!f21.a) {
                 return null;
             }
-            cc4.d("read byte array error");
-            cc4.g(e, true);
+            fd4.d("read byte array error");
+            fd4.g(e, true);
             return null;
         }
     }
@@ -200,10 +200,10 @@ public class SerializedData extends AbstractSerializedData {
             this.len += bArr.length;
         } catch (Exception e) {
             if (z) {
-                grb.j("read bytes error", e);
-            } else if (f11.a) {
-                cc4.d("read bytes error");
-                cc4.g(e, true);
+                okb.h("read bytes error", e);
+            } else if (f21.a) {
+                fd4.d("read bytes error");
+                fd4.g(e, true);
             }
         }
     }
@@ -221,14 +221,14 @@ public class SerializedData extends AbstractSerializedData {
             return Double.longBitsToDouble(readInt64(z));
         } catch (Exception e) {
             if (z) {
-                grb.j("read double error", e);
+                okb.h("read double error", e);
                 return 0.0d;
             }
-            if (!f11.a) {
+            if (!f21.a) {
                 return 0.0d;
             }
-            cc4.d("read double error");
-            cc4.g(e, true);
+            fd4.d("read double error");
+            fd4.g(e, true);
             return 0.0d;
         }
     }
@@ -239,14 +239,14 @@ public class SerializedData extends AbstractSerializedData {
             return Float.intBitsToFloat(readInt32(z));
         } catch (Exception e) {
             if (z) {
-                grb.j("read float error", e);
+                okb.h("read float error", e);
                 return 0.0f;
             }
-            if (!f11.a) {
+            if (!f21.a) {
                 return 0.0f;
             }
-            cc4.d("read float error");
-            cc4.g(e, true);
+            fd4.d("read float error");
+            fd4.g(e, true);
             return 0.0f;
         }
     }
@@ -260,12 +260,12 @@ public class SerializedData extends AbstractSerializedData {
                 this.len++;
             } catch (Exception e) {
                 if (z) {
-                    grb.j("read int32 error", e);
+                    okb.h("read int32 error", e);
                     return 0;
                 }
-                if (f11.a) {
-                    cc4.d("read int32 error");
-                    cc4.g(e, true);
+                if (f21.a) {
+                    fd4.d("read int32 error");
+                    fd4.g(e, true);
                 }
                 return 0;
             }
@@ -282,12 +282,12 @@ public class SerializedData extends AbstractSerializedData {
                 this.len++;
             } catch (Exception e) {
                 if (z) {
-                    grb.j("read int64 error", e);
+                    okb.h("read int64 error", e);
                     return 0L;
                 }
-                if (f11.a) {
-                    cc4.d("read int64 error");
-                    cc4.g(e, true);
+                if (f21.a) {
+                    fd4.d("read int64 error");
+                    fd4.g(e, true);
                 }
                 return 0L;
             }
@@ -322,14 +322,14 @@ public class SerializedData extends AbstractSerializedData {
             return new String(bArr, "UTF-8");
         } catch (Exception e) {
             if (z) {
-                grb.j("read string error", e);
+                okb.h("read string error", e);
                 return null;
             }
-            if (!f11.a) {
+            if (!f21.a) {
                 return null;
             }
-            cc4.d("read string error");
-            cc4.g(e, true);
+            fd4.d("read string error");
+            fd4.g(e, true);
             return null;
         }
     }
@@ -361,7 +361,7 @@ public class SerializedData extends AbstractSerializedData {
                 try {
                     dataInputStream.skipBytes(i);
                 } catch (Exception e) {
-                    cc4.g(e, true);
+                    fd4.g(e, true);
                 }
             }
         }
@@ -391,9 +391,9 @@ public class SerializedData extends AbstractSerializedData {
                 this.out.writeByte((byte) i);
             }
         } catch (Exception e) {
-            if (f11.a) {
-                cc4.d("write byte error");
-                cc4.g(e, true);
+            if (f21.a) {
+                fd4.d("write byte error");
+                fd4.g(e, true);
             }
         }
     }
@@ -412,7 +412,7 @@ public class SerializedData extends AbstractSerializedData {
             } else if (z) {
                 this.len += 4;
             } else {
-                this.out.write(jn7.c4);
+                this.out.write(op7.c4);
                 this.out.write(bArr.length);
                 this.out.write(bArr.length >> 8);
                 this.out.write(bArr.length >> 16);
@@ -430,9 +430,9 @@ public class SerializedData extends AbstractSerializedData {
                 }
             }
         } catch (Exception e) {
-            if (f11.a) {
-                cc4.d("write byte array error");
-                cc4.g(e, true);
+            if (f21.a) {
+                fd4.d("write byte array error");
+                fd4.g(e, true);
             }
         }
     }
@@ -446,9 +446,9 @@ public class SerializedData extends AbstractSerializedData {
                 this.out.write(bArr);
             }
         } catch (Exception e) {
-            if (f11.a) {
-                cc4.d("write raw error");
-                cc4.g(e, true);
+            if (f21.a) {
+                fd4.d("write raw error");
+                fd4.g(e, true);
             }
         }
     }
@@ -458,9 +458,9 @@ public class SerializedData extends AbstractSerializedData {
         try {
             writeInt64(Double.doubleToRawLongBits(d));
         } catch (Exception e) {
-            if (f11.a) {
-                cc4.d("write double error");
-                cc4.g(e, true);
+            if (f21.a) {
+                fd4.d("write double error");
+                fd4.g(e, true);
             }
         }
     }
@@ -470,9 +470,9 @@ public class SerializedData extends AbstractSerializedData {
         try {
             writeInt32(Float.floatToIntBits(f));
         } catch (Exception e) {
-            if (f11.a) {
-                cc4.d("write float error");
-                cc4.g(e, true);
+            if (f21.a) {
+                fd4.d("write float error");
+                fd4.g(e, true);
             }
         }
     }
@@ -482,9 +482,9 @@ public class SerializedData extends AbstractSerializedData {
         try {
             writeByteArray(str.getBytes("UTF-8"));
         } catch (Exception e) {
-            if (f11.a) {
-                cc4.d("write string error");
-                cc4.g(e, true);
+            if (f21.a) {
+                fd4.d("write string error");
+                fd4.g(e, true);
             }
         }
     }
@@ -520,9 +520,9 @@ public class SerializedData extends AbstractSerializedData {
                 this.len++;
             }
         } catch (Exception e) {
-            if (f11.a) {
-                cc4.d("write byte error");
-                cc4.g(e, true);
+            if (f21.a) {
+                fd4.d("write byte error");
+                fd4.g(e, true);
             }
         }
     }
@@ -536,9 +536,9 @@ public class SerializedData extends AbstractSerializedData {
                 this.len += i2;
             }
         } catch (Exception e) {
-            if (f11.a) {
-                cc4.d("write bytes error");
-                cc4.g(e, true);
+            if (f21.a) {
+                fd4.d("write bytes error");
+                fd4.g(e, true);
             }
         }
     }
@@ -599,7 +599,7 @@ public class SerializedData extends AbstractSerializedData {
             } else if (z) {
                 this.len += 4;
             } else {
-                this.out.write(jn7.c4);
+                this.out.write(op7.c4);
                 this.out.write(i2);
                 this.out.write(i2 >> 8);
                 this.out.write(i2 >> 16);
@@ -617,9 +617,9 @@ public class SerializedData extends AbstractSerializedData {
                 }
             }
         } catch (Exception e) {
-            if (f11.a) {
-                cc4.d("write byte array error");
-                cc4.g(e, true);
+            if (f21.a) {
+                fd4.d("write byte array error");
+                fd4.g(e, true);
             }
         }
     }

@@ -1,21 +1,29 @@
 // default package
 
-import android.app.Notification;
-import android.app.RemoteInput;
-import android.os.Bundle;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class go7 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, Bundle bundle) {
-        return builder.addExtras(bundle);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class go7 extends kh4 {
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    public static Notification.Action.Builder b(Notification.Action.Builder builder, RemoteInput remoteInput) {
-        return builder.addRemoteInput(remoteInput);
-    }
-
-    public static Notification.Action c(Notification.Action.Builder builder) {
-        return builder.build();
+    @Override // kh4, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int paddingRight = getPaddingRight() + getPaddingLeft() + (hm.L(11.5f) << 1);
+        int i3 = 0;
+        int i4 = 0;
+        while (i3 < getTabsCount()) {
+            i4 = mk9.w(24.0f, ((i3 < 0 || i3 >= getTabsCount()) ? null : (gh4) this.h.get(i3)).a(false), i4);
+            i3++;
+        }
+        int round = getTabsCount() > 0 ? Math.round((i4 * 0.25f) / getTabsCount()) : 0;
+        setExtraTabWidth(round);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * round) + i4 + paddingRight, TLObject.FLAG_30), i2);
     }
 }

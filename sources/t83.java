@@ -1,68 +1,57 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class t83 implements o69, fd {
-    public final /* synthetic */ x83 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class t83 extends InputStream {
+    public final p83 a;
+    public final v83 b;
+    public boolean d = false;
+    public boolean e = false;
+    public final byte[] c = new byte[1];
 
-    public /* synthetic */ t83(x83 x83Var) {
-        this.a = x83Var;
+    public t83(p83 p83Var, v83 v83Var) {
+        this.a = p83Var;
+        this.b = v83Var;
     }
 
-    @Override // o69
-    public final int run() {
-        x83 x83Var = this.a;
-        ArrayList arrayList = x83Var.k3;
-        int i = 0;
-        while (true) {
-            if (i >= arrayList.size()) {
-                i = -1;
-                break;
-            }
-            if (((s83) arrayList.get(i)).a == 5) {
-                break;
-            }
-            i++;
+    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        if (this.e) {
+            return;
         }
-        if (i < 0) {
+        this.a.close();
+        this.e = true;
+    }
+
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        kze.p(!this.e);
+        boolean z = this.d;
+        p83 p83Var = this.a;
+        if (!z) {
+            p83Var.open(this.b);
+            this.d = true;
+        }
+        int read = p83Var.read(bArr, i, i2);
+        if (read == -1) {
             return -1;
         }
-        x83Var.h3.g1(i, hl.L(60.0f));
-        return i;
+        return read;
     }
 
-    @Override // fd
-    public final void w(id idVar, int i) {
-        int i2;
-        int i3;
-        int i4;
-        x83 x83Var = this.a;
-        a93 a93Var = x83Var.w3;
-        ArrayList arrayList = x83Var.n3;
-        arrayList.clear();
-        int i5 = 0;
-        while (true) {
-            w83[] w83VarArr = x83Var.o3;
-            if (i5 >= w83VarArr.length) {
-                i2 = ((e) a93Var).currentAccount;
-                a2b.c(i2).l(0);
-                i3 = ((e) a93Var).currentAccount;
-                a2b.c(i3).l(1);
-                i4 = ((e) a93Var).currentAccount;
-                a2b.c(i4).l(2);
-                x83Var.f3 = true;
-                x83Var.D1();
-                x83Var.E1(true);
-                return;
-            }
-            w83 w83Var = w83VarArr[i5];
-            if (w83Var.c > 0) {
-                arrayList.add(Integer.valueOf(w83Var.d));
-            }
-            i5++;
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr) {
+        return read(bArr, 0, bArr.length);
+    }
+
+    @Override // java.io.InputStream
+    public final int read() {
+        byte[] bArr = this.c;
+        if (read(bArr, 0, bArr.length) == -1) {
+            return -1;
         }
+        return bArr[0] & 255;
     }
 }

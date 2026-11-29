@@ -1,35 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class jz4 {
-    public byte a;
-    public final int[] b = new int[8];
-    public float c;
-    public float d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
+public final /* synthetic */ class jz4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lz4 b;
+    public final /* synthetic */ boolean c;
 
-    public static long b(int i, long j) {
-        return (j ^ i) * 1099511628211L;
+    public /* synthetic */ jz4(lz4 lz4Var, boolean z, byte b) {
+        this.a = b;
+        this.b = lz4Var;
+        this.c = z;
     }
 
-    public final long a() {
-        long b = b(this.a, -3750763034362895579L);
-        for (int i : this.b) {
-            b = b(i, b);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        lz4 lz4Var = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    lz4Var.H.setVisibility(8);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    lz4Var.w.setVisibility(8);
+                    break;
+                }
+                break;
         }
-        return b(this.q, b(this.p, b(this.o, b(this.n, b(this.m, b(this.l, b(this.k ? -1 : this.i, b(this.j ? -1 : this.h, b(Float.floatToIntBits(this.d), b(Float.floatToIntBits(this.c), b))))))))));
     }
 }

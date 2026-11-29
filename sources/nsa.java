@@ -1,37 +1,35 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nsa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
-    public final /* synthetic */ y41[] c;
-    public final /* synthetic */ TL_stars.UniqueStarGiftValueInfo d;
-    public final /* synthetic */ String e;
+    public final /* synthetic */ osa b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ nsa(p pVar, y41[] y41VarArr, TL_stars.UniqueStarGiftValueInfo uniqueStarGiftValueInfo, String str, byte b) {
+    public /* synthetic */ nsa(osa osaVar, int i, byte b) {
         this.a = b;
-        this.b = pVar;
-        this.c = y41VarArr;
-        this.d = uniqueStarGiftValueInfo;
-        this.e = str;
+        this.b = osaVar;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        String str = this.e;
-        TL_stars.UniqueStarGiftValueInfo uniqueStarGiftValueInfo = this.d;
-        y41[] y41VarArr = this.c;
-        p pVar = this.b;
+        byte b2 = 1;
+        int i = this.c;
+        osa osaVar = this.b;
         switch (b) {
             case 0:
-                pVar.a(y41VarArr[0], ob6.a0(null, null, 2131749350, di0.h().e(uniqueStarGiftValueInfo.floor_price, uniqueStarGiftValueInfo.currency), str));
+                osaVar.post(new nsa(osaVar, i, b2));
                 break;
             default:
-                pVar.a(y41VarArr[0], ob6.a0(null, null, 2131749358, di0.h().e(uniqueStarGiftValueInfo.average_price, uniqueStarGiftValueInfo.currency), str));
+                if (i == osaVar.h) {
+                    osaVar.f = false;
+                    osaVar.d = true;
+                    osaVar.b();
+                    break;
+                }
                 break;
         }
     }

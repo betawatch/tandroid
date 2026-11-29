@@ -1,65 +1,47 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Matrix;
+import android.graphics.Insets;
+import android.graphics.Rect;
+import android.os.Build;
 import android.view.View;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class hbb extends mm8 {
-    public final /* synthetic */ sbb D0;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class hbb implements View.OnApplyWindowInsetsListener {
+    public final /* synthetic */ ibb a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hbb(sbb sbbVar, Activity activity, tl0 tl0Var, o00 o00Var) {
-        super(activity, tl0Var, o00Var);
-        this.D0 = sbbVar;
+    public hbb(ibb ibbVar) {
+        this.a = ibbVar;
     }
 
-    @Override // mm8
-    public final void a() {
-        c8b c8bVar = this.d;
-        if (c8bVar != null && !c8bVar.u) {
-            if (this.n != null) {
-                Matrix matrix = c8bVar.n0;
-                Matrix matrix2 = this.a0;
-                matrix2.set(matrix);
-                float width = 1.0f / getWidth();
-                int i = this.d.k0;
-                if (i < 0) {
-                    i = this.f;
-                }
-                float f = width * i;
-                float height = 1.0f / getHeight();
-                int i2 = this.d.l0;
-                if (i2 < 0) {
-                    i2 = this.h;
-                }
-                matrix2.preScale(f, height * i2);
-                matrix2.postScale(getWidth() / this.d.i0, getHeight() / this.d.j0);
-                Matrix matrix3 = this.k0;
-                matrix3.reset();
-                this.j0.invert(matrix3);
-                this.n.setTransform(matrix2);
-                this.n.invalidate();
-            }
-            invalidate();
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        WindowInsets windowInsets2;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        ibb ibbVar = this.a;
+        ebb ebbVar = ibbVar.b;
+        Rect rect = ibbVar.h;
+        int i5 = Build.VERSION.SDK_INT;
+        if (i5 >= 30) {
+            Insets insets = windowInsets.getInsets(647);
+            i = insets.left;
+            i2 = insets.top;
+            i3 = insets.right;
+            i4 = insets.bottom;
+            rect.set(i, i2, i3, i4);
+        } else {
+            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
         }
-        this.D0.g();
-    }
-
-    @Override // mm8
-    public final void h() {
-        wab wabVar;
-        sbb sbbVar = this.D0;
-        c8b c8bVar = sbbVar.L1;
-        if (c8bVar == null || !c8bVar.u || !c8bVar.K || (wabVar = sbbVar.w1) == null || wabVar.B0 == null) {
-            return;
+        ebbVar.setPadding(rect.left, rect.top, rect.right, rect.bottom);
+        ebbVar.requestLayout();
+        if (i5 < 30) {
+            return windowInsets.consumeSystemWindowInsets();
         }
-        for (int i = 0; i < sbbVar.w1.B0.getChildCount(); i++) {
-            View childAt = sbbVar.w1.B0.getChildAt(i);
-            if (childAt instanceof b47) {
-                ((b47) childAt).s();
-            }
-        }
+        windowInsets2 = WindowInsets.CONSUMED;
+        return windowInsets2;
     }
 }

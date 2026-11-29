@@ -1,37 +1,44 @@
 // default package
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public interface d64 {
-    Map b(byte[] bArr);
+public abstract class d64 extends vy2 {
+    public static final /* synthetic */ int f = 0;
+    public long c;
+    public boolean d;
+    public lt e;
 
-    c64 d();
+    public final void f(boolean z) {
+        long j = this.c - (z ? 4294967296L : 1L);
+        this.c = j;
+        if (j > 0 || !this.d) {
+            return;
+        }
+        shutdown();
+    }
 
-    or4 g(byte[] bArr);
+    public final void g(boolean z) {
+        this.c = (z ? 4294967296L : 1L) + this.c;
+        if (z) {
+            return;
+        }
+        this.d = true;
+    }
 
-    byte[] h();
+    public abstract long h();
 
-    void i(byte[] bArr, byte[] bArr2);
+    public final boolean i() {
+        lt ltVar = this.e;
+        if (ltVar == null) {
+            return false;
+        }
+        hq3 hq3Var = (hq3) (ltVar.isEmpty() ? null : ltVar.removeFirst());
+        if (hq3Var == null) {
+            return false;
+        }
+        hq3Var.run();
+        return true;
+    }
 
-    void k(byte[] bArr);
-
-    byte[] l(byte[] bArr, byte[] bArr2);
-
-    void m(wz4 wz4Var);
-
-    void r(byte[] bArr);
-
-    void release();
-
-    b64 u(byte[] bArr, List list, int i, HashMap hashMap);
-
-    int v();
-
-    void x(byte[] bArr, ig8 ig8Var);
-
-    boolean z(String str, byte[] bArr);
+    public abstract void shutdown();
 }

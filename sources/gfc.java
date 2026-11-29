@@ -1,49 +1,9 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
-import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class gfc implements h73 {
-    public final ExtendedDefaultDataSource a;
-    public final long b;
-
-    public gfc(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
-        this.a = extendedDefaultDataSource;
-        this.b = j;
-    }
-
-    @Override // h73
-    public final void addTransferListener(v2c v2cVar) {
-        this.a.addTransferListener(v2cVar);
-    }
-
-    @Override // h73
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override // h73
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override // h73
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override // h73
-    public final long open(n73 n73Var) {
-        m73 a = n73Var.a();
-        a.e = n73Var.e + this.b;
-        return this.a.open(a.a());
-    }
-
-    @Override // z63
-    public final int read(byte[] bArr, int i, int i2) {
-        return this.a.read(bArr, i, i2);
+public final class gfc extends IllegalArgumentException {
+    public gfc(int i, int i2) {
+        super(b10.h(i, i2, "Unpaired surrogate at index ", " of "));
     }
 }

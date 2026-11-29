@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class w9 {
-    public final s9 a;
+    public final r9 a;
     public final t9 b;
 
-    public w9(s9 s9Var, t9 t9Var) {
-        this.a = s9Var;
+    public w9(r9 r9Var, t9 t9Var) {
+        this.a = r9Var;
         this.b = t9Var;
     }
 }

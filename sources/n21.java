@@ -1,36 +1,54 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Typeface;
-import android.widget.ImageView;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public class n21 extends q11 {
-    public final ImageView a;
-    public final p66 b;
+public final class n21 extends FrameLayout {
+    public final /* synthetic */ o21 a;
 
-    public n21(Context context, vnb vnbVar) {
-        super(context, vnbVar);
-        int i = aob.yj;
-        getThemedColor(i);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        yob.s(imageView, i, vnbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, tre.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
-        p66 p66Var = new p66(context, null);
-        this.b = p66Var;
-        p66Var.setDisablePaddingsOffsetY(true);
-        p66Var.setSingleLine();
-        yob.X(p66Var, i, vnbVar);
-        p66Var.setTypeface(Typeface.SANS_SERIF);
-        p66Var.setTextSize(1, 15.0f);
-        addView(p66Var, tre.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n21(o21 o21Var, Context context) {
+        super(context);
+        this.a = o21Var;
     }
 
-    @Override // z11
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
+    @Override // android.view.ViewGroup
+    public final void addView(View view) {
+        super.addView(view);
+        this.a.show();
+    }
+
+    public WindowManager.LayoutParams getLayout() {
+        return this.a.b;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewManager
+    public final void removeView(View view) {
+        o21 o21Var = this.a;
+        super.removeView(view);
+        try {
+            o21Var.dismiss();
+        } catch (Exception unused) {
+        }
+        v31.h(o21Var.a);
+    }
+
+    public void setTouchable(boolean z) {
+        o21 o21Var = this.a;
+        WindowManager.LayoutParams layoutParams = o21Var.b;
+        if (layoutParams == null) {
+            return;
+        }
+        int i = layoutParams.flags;
+        if (z) {
+            layoutParams.flags = i & (-17);
+        } else {
+            layoutParams.flags = i | 16;
+        }
+        o21Var.getWindow().setAttributes(layoutParams);
     }
 }

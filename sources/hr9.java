@@ -1,63 +1,40 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.RendererCommon;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import org.telegram.messenger.camera.CameraView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class hr9 extends FrameLayout {
-    public final hmc a;
-    public boolean b;
-    public boolean c;
-    public final long d;
-    public final li7 e;
-    public final /* synthetic */ ir9 f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class hr9 extends CameraView {
+    private final Path a;
+    public final /* synthetic */ ir9 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hr9(ir9 ir9Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.f = ir9Var;
-        this.c = true;
-        this.d = SystemClock.elapsedRealtime();
-        this.e = new li7(this, (byte) 23);
-        setBackgroundColor(-16777216);
-        l91 l91Var = new l91(launchActivity);
-        addView(l91Var, tre.c(-1.0f, -1));
-        hmc hmcVar = new hmc(launchActivity, false, false, false, false);
-        this.a = hmcVar;
-        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
-        gmc gmcVar = hmcVar.d;
-        gmcVar.setScalingType(scalingType);
-        hmcVar.b0 = (byte) 0;
-        gmcVar.setRotateTextureWithScreen(true);
-        gmcVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
-        View view = hmcVar.h;
-        if (view != null) {
-            view.setVisibility(8);
-        }
-        addView(hmcVar, tre.c(-1.0f, -1));
-        vc2 c = ir9.c();
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (c == null || sharedInstance == null || sharedInstance.getChat() == null) {
-            return;
-        }
-        sharedInstance.getAccount();
-        l91Var.a(sharedInstance.getChat());
+    public hr9(ir9 ir9Var, Context context) {
+        super(context, true, false);
+        this.b = ir9Var;
+        this.a = new Path();
     }
 
-    public final void a() {
-        boolean a = this.f.b.a(this.d);
-        if (this.c == a) {
-            return;
-        }
-        this.c = a;
-        hmc hmcVar = this.a;
-        hmcVar.animate().cancel();
-        ik8.s(hmcVar.animate(), a ? 1.0f : 0.0f, 200L);
+    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        this.a.rewind();
+        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView
+    public final void receivedAmplitude(double d) {
+        ((zc1) this.b).G.setAmplitude(d);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView
+    public final boolean square() {
+        return true;
     }
 }

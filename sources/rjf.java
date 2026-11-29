@@ -1,6 +1,92 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.security.AccessController;
+import java.security.PrivilegedActionException;
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public interface rjf extends tjf {
+public final class rjf extends gcf {
+    public static final Unsafe a;
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
+
+    static {
+        Unsafe unsafe;
+        try {
+            try {
+                unsafe = Unsafe.getUnsafe();
+            } catch (SecurityException unused) {
+                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 6));
+            }
+            try {
+                c = unsafe.objectFieldOffset(ujf.class.getDeclaredField("c"));
+                b = unsafe.objectFieldOffset(ujf.class.getDeclaredField("b"));
+                d = unsafe.objectFieldOffset(ujf.class.getDeclaredField("a"));
+                e = unsafe.objectFieldOffset(sjf.class.getDeclaredField("a"));
+                f = unsafe.objectFieldOffset(sjf.class.getDeclaredField("b"));
+                a = unsafe;
+            } catch (NoSuchFieldException e2) {
+                okb.i(e2);
+            } catch (RuntimeException e3) {
+                throw e3;
+            }
+        } catch (PrivilegedActionException e4) {
+            okb.h("Could not initialize intrinsics", e4.getCause());
+        }
+    }
+
+    @Override // gcf
+    public final ojf a(ujf ujfVar) {
+        ojf ojfVar;
+        ojf ojfVar2 = ojf.d;
+        do {
+            ojfVar = ujfVar.b;
+            if (ojfVar2 == ojfVar) {
+                break;
+            }
+        } while (!e(ujfVar, ojfVar, ojfVar2));
+        return ojfVar;
+    }
+
+    @Override // gcf
+    public final sjf b(ujf ujfVar) {
+        sjf sjfVar;
+        sjf sjfVar2 = sjf.c;
+        do {
+            sjfVar = ujfVar.c;
+            if (sjfVar2 == sjfVar) {
+                break;
+            }
+        } while (!g(ujfVar, sjfVar, sjfVar2));
+        return sjfVar;
+    }
+
+    @Override // gcf
+    public final void c(sjf sjfVar, sjf sjfVar2) {
+        a.putObject(sjfVar, f, sjfVar2);
+    }
+
+    @Override // gcf
+    public final void d(sjf sjfVar, Thread thread) {
+        a.putObject(sjfVar, e, thread);
+    }
+
+    @Override // gcf
+    public final boolean e(ujf ujfVar, ojf ojfVar, ojf ojfVar2) {
+        return kcf.a(a, ujfVar, b, ojfVar, ojfVar2);
+    }
+
+    @Override // gcf
+    public final boolean f(ujf ujfVar, Object obj, Object obj2) {
+        return kcf.a(a, ujfVar, d, obj, obj2);
+    }
+
+    @Override // gcf
+    public final boolean g(ujf ujfVar, sjf sjfVar, sjf sjfVar2) {
+        return kcf.a(a, ujfVar, c, sjfVar, sjfVar2);
+    }
 }

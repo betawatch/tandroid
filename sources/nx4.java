@@ -1,29 +1,32 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class nx4 extends nd9 {
-    public final /* synthetic */ ViewTreeObserver d0;
-    public final /* synthetic */ fx4 e0;
+public final /* synthetic */ class nx4 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rx4 b;
+    public final /* synthetic */ Runnable c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nx4(long j, String str, long j2, vnb vnbVar, ViewTreeObserver viewTreeObserver, fx4 fx4Var) {
-        super(j, str, j2, vnbVar);
-        this.d0 = viewTreeObserver;
-        this.e0 = fx4Var;
+    public /* synthetic */ nx4(rx4 rx4Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = rx4Var;
+        this.c = runnable;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onPause() {
-        super.onPause();
-        this.d0.removeOnPreDrawListener(this.e0);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        this.d0.addOnPreDrawListener(this.e0);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        rx4 rx4Var = this.b;
+        switch (b) {
+            case 0:
+                rx4Var.c(runnable);
+                break;
+            default:
+                rx4Var.c(runnable);
+                break;
+        }
     }
 }

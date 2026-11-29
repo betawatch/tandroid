@@ -1,87 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class tlb extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
+public final class tlb {
+    public final int a;
+    public final int b;
 
-    public tlb(Context context) {
-        super(context);
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        ik8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setGravity((ob6.a0 ? 5 : 3) | 16);
-        addView(textView, tre.d(-2, -1.0f, (ob6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 16.0f);
-        textView2.setTypeface(hl.o());
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        textView2.setGravity((ob6.a0 ? 3 : 5) | 16);
-        addView(textView2, tre.d(-2, -1.0f, (ob6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+    public tlb(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    public final void a(String str, String str2, boolean z) {
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        if (str2 != null) {
-            textView2.setText(str2);
-            textView2.setVisibility(0);
-        } else {
-            textView2.setVisibility(4);
+    public final int a() {
+        return this.b - this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (z) {
-            int i = aob.G6;
-            setTag(Integer.valueOf(i));
-            yob.X(textView, i, null);
-            yob.X(textView2, i, null);
-            textView.setTypeface(hl.o());
-            textView2.setTypeface(hl.o());
-        } else {
-            int i2 = aob.z6;
-            setTag(Integer.valueOf(i2));
-            yob.X(textView, i2, null);
-            yob.X(textView2, i2, null);
-            Typeface typeface = Typeface.DEFAULT;
-            textView.setTypeface(typeface);
-            textView2.setTypeface(typeface);
+        if (obj == null || tlb.class != obj.getClass()) {
+            return false;
         }
-        requestLayout();
+        tlb tlbVar = (tlb) obj;
+        return this.b == tlbVar.b && this.a == tlbVar.a;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), hl.L(40.0f));
-        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - hl.L(34.0f);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredWidth / 2, TLObject.FLAG_31);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30);
-        TextView textView = this.b;
-        textView.measure(makeMeasureSpec, makeMeasureSpec2);
-        this.a.measure(View.MeasureSpec.makeMeasureSpec((measuredWidth - textView.getMeasuredWidth()) - hl.L(8.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    public void setTextValueColor(int i) {
-        this.b.setTextColor(i);
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
     }
 }

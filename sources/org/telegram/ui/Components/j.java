@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final class j extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -21,7 +21,7 @@ public final class j extends AnimatorListenerAdapter {
         ChatActivityEnterView chatActivityEnterView = this.b;
         if (animator.equals(chatActivityEnterView.i3)) {
             byte b = this.a;
-            if (b != 3 && chatActivityEnterView.F0 != null && !hl.A1()) {
+            if (b != 3 && chatActivityEnterView.F0 != null && !hm.A1()) {
                 chatActivityEnterView.F0.requestFocus();
             }
             chatActivityEnterView.F();
@@ -32,7 +32,7 @@ public final class j extends AnimatorListenerAdapter {
                 }
                 ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
                 if (recordCircle != null) {
-                    recordCircle.h();
+                    recordCircle.i();
                 }
             }
         }

@@ -1,53 +1,22 @@
 // default package
 
-import android.util.SparseIntArray;
+import android.content.Context;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class dz3 implements hl5 {
-    public znb a;
-    public TLRPC.TL_theme b;
-    public TLRPC.TL_chatThemeUniqueGift c;
-    public int d;
-    public int e = -1;
-    public SparseIntArray f;
-    public String g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
+public final class dz3 extends qz3 {
+    public final /* synthetic */ qz3 Q1;
 
-    public final long a() {
-        TLRPC.TL_theme tL_theme = this.b;
-        if (tL_theme != null) {
-            return tL_theme.id;
-        }
-        TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
-        if (tL_chatThemeUniqueGift != null) {
-            return tL_chatThemeUniqueGift.gift.gift_id;
-        }
-        return 0L;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dz3(qz3 qz3Var, e eVar, Context context, wqb wqbVar, ArrayList arrayList) {
+        super(eVar, context, wqbVar, arrayList);
+        this.Q1 = qz3Var;
     }
 
-    public final TLRPC.ThemeSettings b(int i) {
-        ArrayList<TLRPC.ThemeSettings> arrayList;
-        TLRPC.TL_theme tL_theme = this.b;
-        if (tL_theme == null) {
-            TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
-            if (tL_chatThemeUniqueGift != null) {
-                arrayList = tL_chatThemeUniqueGift.theme_settings;
-            }
-            return null;
-        }
-        arrayList = tL_theme.settings;
-        if (arrayList != null && i >= 0 && arrayList.size() > i) {
-            return arrayList.get(i);
-        }
-        return null;
+    @Override // qz3
+    public final void H0() {
+        this.Q1.dismiss();
     }
 }

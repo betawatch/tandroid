@@ -1,68 +1,120 @@
 // default package
 
-import androidx.appcompat.widget.ActionBarContextView;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ib3 implements cjc {
-    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
-    public boolean a;
-    public byte b;
-    public Object c;
+public final /* synthetic */ class ib3 implements z96 {
+    public final /* synthetic */ byte a;
 
-    public static void d(int i, ArrayList arrayList) {
-        int i2 = 0;
-        while (true) {
-            if (i2 >= 7) {
-                i2 = -1;
+    @Override // z96
+    public final void invoke(Object obj) {
+        vk vkVar = (vk) obj;
+        switch (this.a) {
+            case 0:
+                vkVar.getClass();
                 break;
-            } else if (d[i2] == i) {
+            case 1:
+                vkVar.getClass();
                 break;
-            } else {
-                i2++;
-            }
+            case 2:
+                vkVar.getClass();
+                break;
+            case 3:
+                vkVar.getClass();
+                break;
+            case 4:
+                vkVar.getClass();
+                break;
+            case 5:
+                vkVar.getClass();
+                break;
+            case 6:
+                vkVar.getClass();
+                break;
+            case 7:
+                vkVar.getClass();
+                break;
+            case 8:
+                vkVar.getClass();
+                break;
+            case 9:
+                vkVar.getClass();
+                break;
+            case 10:
+                vkVar.getClass();
+                break;
+            case 11:
+                vkVar.getClass();
+                break;
+            case 12:
+                vkVar.getClass();
+                break;
+            case 13:
+                vkVar.getClass();
+                break;
+            case 14:
+                vkVar.getClass();
+                break;
+            case 15:
+                vkVar.getClass();
+                break;
+            case 16:
+                vkVar.getClass();
+                break;
+            case 17:
+                vkVar.getClass();
+                break;
+            case 18:
+                vkVar.getClass();
+                break;
+            case 19:
+                vkVar.getClass();
+                break;
+            case 20:
+                vkVar.getClass();
+                break;
+            case 21:
+                vkVar.getClass();
+                break;
+            case 22:
+                vkVar.getClass();
+                break;
+            case 23:
+                vkVar.getClass();
+                break;
+            case 24:
+                vkVar.getClass();
+                break;
+            case 25:
+                vkVar.getClass();
+                break;
+            case 26:
+                vkVar.getClass();
+                break;
+            case 27:
+                vkVar.getClass();
+                break;
+            case 28:
+                vkVar.getClass();
+                break;
+            default:
+                vkVar.getClass();
+                break;
         }
-        if (i2 == -1 || arrayList.contains(Integer.valueOf(i))) {
-            return;
-        }
-        arrayList.add(Integer.valueOf(i));
     }
 
-    @Override // cjc
-    public final void a() {
-        this.a = true;
+    public /* synthetic */ ib3(uk ukVar, int i, byte b) {
+        this.a = b;
     }
 
-    @Override // cjc
-    public final void b() {
-        super/*android.view.ViewGroup*/.setVisibility(0);
-        this.a = false;
+    public /* synthetic */ ib3(uk ukVar, byte b) {
+        this.a = b;
     }
 
-    @Override // cjc
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
-        actionBarContextView.f = null;
-        super/*android.view.ViewGroup*/.setVisibility(this.b);
+    public /* synthetic */ ib3(uk ukVar, Object obj, Object obj2, byte b) {
+        this.a = b;
     }
 
-    public final ko4 e(ko4 ko4Var) {
-        if (!this.a || !((uif) this.c).j(ko4Var)) {
-            return ko4Var;
-        }
-        jo4 a = ko4Var.a();
-        String str = ko4Var.l;
-        a.s = eg7.n("application/x-media3-cues");
-        a.T = ((uif) this.c).y(ko4Var);
-        StringBuilder sb = new StringBuilder();
-        sb.append(ko4Var.t);
-        sb.append(str != null ? " ".concat(str) : "");
-        a.k = sb.toString();
-        a.x = Long.MAX_VALUE;
-        return new ko4(a);
+    public /* synthetic */ ib3(uk ukVar, String str, long j, long j2) {
+        this.a = (byte) 6;
     }
 }

@@ -1,11 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class ki9 {
-    public final /* synthetic */ pi9 a;
+import android.content.Context;
+import android.view.View;
 
-    public ki9(pi9 pi9Var) {
-        this.a = pi9Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class ki9 extends dbc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        dbc.h(new ki9());
+    }
+
+    @Override // dbc
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        ((li9) view).c = (ml0) ebcVar.H;
+    }
+
+    @Override // dbc
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new li9(context, wqbVar);
+    }
+
+    @Override // dbc
+    public final boolean f() {
+        return false;
     }
 }

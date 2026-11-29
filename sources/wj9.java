@@ -1,28 +1,36 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class wj9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hl9 b;
+    public final /* synthetic */ int c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class wj9 implements on5 {
-    public final /* synthetic */ xj9 a;
-
-    public wj9(xj9 xj9Var) {
-        this.a = xj9Var;
+    public /* synthetic */ wj9(hl9 hl9Var, int i, byte b) {
+        this.a = b;
+        this.b = hl9Var;
+        this.c = i;
     }
 
-    @Override // on5
-    public final void r(ImageReceiver imageReceiver) {
-        xj9 xj9Var = this.a;
-        xj9Var.n(xj9Var.T, true);
-    }
-
-    @Override // on5
-    public final void z(int i, Drawable drawable) {
-    }
-
-    @Override // on5
-    public final void v(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        hl9 hl9Var = this.b;
+        switch (b) {
+            case 0:
+                hl9Var.g4(i);
+                break;
+            case 1:
+                hl9Var.f4(i);
+                break;
+            case 2:
+                hl9Var.h4(i);
+                break;
+            default:
+                hl9Var.scrollBy(0, i);
+                break;
+        }
     }
 }

@@ -1,65 +1,104 @@
 // default package
 
-import android.widget.FrameLayout;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import org.telegram.ui.p;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b28 implements OnCompleteListener, fd, jy2 {
+public final /* synthetic */ class b28 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+    public final /* synthetic */ j38 b;
 
-    public /* synthetic */ b28(p pVar, byte b) {
+    public /* synthetic */ b28(j38 j38Var, byte b) {
         this.a = b;
-        this.b = pVar;
+        this.b = j38Var;
     }
 
-    @Override // jy2
-    public final void B(gy2 gy2Var) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        p pVar = this.b;
+        j38 j38Var = this.b;
         switch (b) {
-            case 2:
-                pVar.B0 = gy2Var;
-                pVar.f[4].setText(gy2Var.a);
+            case 0:
+                j38Var.T0 = (byte) 2;
+                j38Var.G1();
                 break;
-            default:
-                pVar.B0 = gy2Var;
-                pVar.f[4].setText(gy2Var.a);
-                pVar.C0 = gy2Var.d;
-                break;
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        if (!task.isSuccessful()) {
-            cc4.e("isReadyToPay failed", task.getException());
-            return;
-        }
-        FrameLayout frameLayout = this.b.P;
-        if (frameLayout != null) {
-            frameLayout.setVisibility(0);
-        }
-    }
-
-    @Override // fd
-    public final void w(id idVar, int i) {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
             case 1:
-                pVar.O0(pVar.S0[0]);
+                j38Var.W0();
                 break;
             case 2:
-            default:
-                pVar.J0(true);
-                pVar.E0();
+                j38Var.T0 = (byte) 3;
+                j38Var.G1();
                 break;
             case 3:
-                pVar.G0(true);
+                j38Var.T0 = (byte) 1;
+                j38Var.G1();
+                break;
+            case 4:
+                j38Var.T0 = (byte) 4;
+                j38Var.G1();
+                break;
+            case 5:
+                if (j38Var.getParentActivity().checkSelfPermission("android.permission.CAMERA") == 0) {
+                    nb1 nb1Var = new nb1(0);
+                    nb1Var.O = new dj4(j38Var, (byte) 23);
+                    j38Var.presentFragment(nb1Var);
+                    break;
+                } else {
+                    j38Var.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 22);
+                    break;
+                }
+            case 6:
+                j38Var.f = true;
+                j38Var.M.callOnClick();
+                j38Var.f = false;
+                break;
+            case 7:
+                j38Var.T0 = (byte) 0;
+                j38Var.G1();
+                break;
+            case 8:
+                j38Var.T0 = (byte) 4;
+                j38Var.G1();
+                break;
+            case 9:
+                j38Var.W0();
+                break;
+            case 10:
+                j38Var.t1();
+                break;
+            case 11:
+                j38Var.s1();
+                break;
+            case 12:
+                j38Var.F1();
+                break;
+            case 13:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(j38Var.getParentActivity());
+                String M0 = nd6.M0(2131743853, null);
+                ie ieVar = alertDialog$Builder.a;
+                ieVar.S = M0;
+                ieVar.U = nd6.M0(2131743854, null);
+                alertDialog$Builder.j(nd6.M0(2131751531, null), new d28(j38Var, (byte) 5));
+                alertDialog$Builder.g(nd6.M0(2131752538, null), null);
+                j38Var.showDialog(ieVar);
+                TextView textView = (TextView) ieVar.c(-1);
+                if (textView != null) {
+                    asb.X(textView, brb.q7, null);
+                    break;
+                }
+                break;
+            case 14:
+                j38Var.F1();
+                break;
+            case 15:
+                j38Var.v1();
+                break;
+            default:
+                j38Var.f = true;
+                j38Var.M.callOnClick();
+                j38Var.f = false;
                 break;
         }
     }

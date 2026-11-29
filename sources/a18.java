@@ -1,50 +1,49 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class a18 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public ImageView c;
-    public boolean d;
+public final class a18 implements ActionMode.Callback {
+    public final /* synthetic */ byte a;
 
-    public final void a(String str, boolean z) {
-        this.a.setText(str);
-        this.b.setText("");
-        this.d = z;
-        setWillNotDraw(!z);
+    @Override // android.view.ActionMode.Callback
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        byte b = this.a;
+        return false;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(ob6.a0 ? 0.0f : hl.L(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ob6.a0 ? hl.L(20.0f) : 0), getMeasuredHeight() - 1, aob.j0);
-        }
+    @Override // android.view.ActionMode.Callback
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        return false;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(64.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
+    @Override // android.view.ActionMode.Callback
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
     }
 
-    public void setChecked(boolean z) {
-        this.c.setVisibility(z ? 0 : 4);
+    @Override // android.view.ActionMode.Callback
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        return false;
     }
 
-    public void setNeedDivider(boolean z) {
-        this.d = z;
-        setWillNotDraw(!z);
-        invalidate();
+    private final void a(ActionMode actionMode) {
     }
 
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    private final void b(ActionMode actionMode) {
+    }
+
+    private final void c(ActionMode actionMode) {
+    }
+
+    private final void d(ActionMode actionMode) {
+    }
+
+    private final void e(ActionMode actionMode) {
     }
 }

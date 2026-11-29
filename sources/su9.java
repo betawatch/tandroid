@@ -1,30 +1,29 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class su9 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xu9 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class su9 extends tg0 {
+    public int d;
 
-    public /* synthetic */ su9(xu9 xu9Var, byte b) {
-        this.a = b;
-        this.b = xu9Var;
+    @Override // tg0
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = jte.a(byteBuffer.get());
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        xu9 xu9Var = this.b;
-        switch (b) {
-            case 0:
-                xu9Var.f.a(((Integer) view.getTag(R.id.index_tag)).intValue());
-                break;
-            default:
-                xu9Var.f.a(((Integer) view.getTag(R.id.index_tag)).intValue());
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        return obj != null && su9.class == obj.getClass() && this.d == ((su9) obj).d;
+    }
+
+    public final int hashCode() {
+        return this.d;
+    }
+
+    public final String toString() {
+        return "SLConfigDescriptor{predefined=" + this.d + '}';
     }
 }

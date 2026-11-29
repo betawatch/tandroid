@@ -1,35 +1,41 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class qve {
-    public static final awe a = new awe();
-    public static final owe b = new owe();
+public final class qve implements d2f {
+    public static final qve b = new qve(0);
+    public final /* synthetic */ byte a;
 
-    public abstract void a(ese eseVar, ese eseVar2, long j);
+    public /* synthetic */ qve(byte b2) {
+        this.a = b2;
+    }
 
-    public void b(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) a5f.l(obj, j);
-        if (list instanceof vve) {
-            unmodifiableList = ((vve) list).zze();
-        } else {
-            if (awe.c.isAssignableFrom(list.getClass())) {
-                return;
-            }
-            if ((list instanceof p0f) && (list instanceof bue)) {
-                bue bueVar = (bue) list;
-                if (bueVar.zza()) {
-                    bueVar.zzb();
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
+    @Override // d2f
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return nve.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        a5f.d(j, obj, unmodifiableList);
+    }
+
+    @Override // d2f
+    public final s4f zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!nve.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
+                }
+                try {
+                    return (s4f) nve.f(cls.asSubclass(nve.class)).d(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 }

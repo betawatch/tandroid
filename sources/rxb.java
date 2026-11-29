@@ -1,30 +1,33 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rxb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wxb b;
-
-    public /* synthetic */ rxb(wxb wxbVar, byte b) {
-        this.a = b;
-        this.b = wxbVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public enum rxb extends szb {
+    public rxb() {
+        super("ScriptDataEscapedDash", 22);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wxb wxbVar = this.b;
-        switch (b) {
-            case 0:
-                new xk8((e) wxbVar, 11, false).show();
-                break;
-            default:
-                wxbVar.e.requestFocus();
-                hl.E3(wxbVar.e);
-                break;
+    @Override // szb
+    public final void c(cxb cxbVar, il1 il1Var) {
+        if (il1Var.j()) {
+            cxbVar.l(this);
+            cxbVar.c = szb.a;
+            return;
+        }
+        char d = il1Var.d();
+        qxb qxbVar = szb.L;
+        if (d == 0) {
+            cxbVar.m(this);
+            cxbVar.f((char) 65533);
+            cxbVar.c = qxbVar;
+        } else if (d == '-') {
+            cxbVar.f(d);
+            cxbVar.c = szb.N;
+        } else if (d == '<') {
+            cxbVar.c = szb.O;
+        } else {
+            cxbVar.f(d);
+            cxbVar.c = qxbVar;
         }
     }
 }

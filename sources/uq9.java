@@ -1,20 +1,22 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class uq9 {
+    public long a = Long.MIN_VALUE;
+    public long b = Long.MIN_VALUE;
+    public long c = Long.MIN_VALUE;
+    public long d;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class uq9 extends ViewOutlineProvider {
-    public final /* synthetic */ er9 a;
-
-    public uq9(er9 er9Var) {
-        this.a = er9Var;
+    public uq9(long j) {
+        this.d = j;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.U) * hl.L(12.0f));
+    public final long a() {
+        long j = this.c;
+        if (j == Long.MIN_VALUE) {
+            return 0L;
+        }
+        return Math.max(1L, this.d) + j;
     }
 }

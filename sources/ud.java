@@ -1,41 +1,70 @@
 // default package
 
-import android.content.DialogInterface;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ud implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class ud implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
+    public final /* synthetic */ ie b;
 
-    public /* synthetic */ ud(Runnable runnable, byte b) {
+    public /* synthetic */ ud(ie ieVar, byte b) {
         this.a = b;
-        this.b = runnable;
+        this.b = ieVar;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.b;
+        ie ieVar = this.b;
         switch (b) {
             case 0:
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
+                ieVar.dismiss();
                 break;
             case 1:
-                runnable.run();
+                if (!ieVar.isShowing()) {
+                    try {
+                        ieVar.show();
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
                 break;
             case 2:
-                Drawable[] drawableArr = PhotoViewer.d9;
-                runnable.run();
+                try {
+                    ieVar.dismiss();
+                    break;
+                } catch (Exception e) {
+                    fd4.g(e, true);
+                    return;
+                }
+            case 3:
+                ieVar.dismiss();
                 break;
+            case 4:
+                ieVar.dismiss();
+                break;
+            case 5:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                try {
+                    ieVar.dismiss();
+                    break;
+                } catch (Exception e2) {
+                    fd4.g(e2, true);
+                    return;
+                }
             default:
-                if (runnable != null) {
-                    runnable.run();
+                ieVar.dismiss();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    v31 Q = d41.b0(S).Q(R.raw.error, 36, nd6.M0(2131748274, null));
+                    Q.u = true;
+                    Q.j();
                     break;
                 }
                 break;

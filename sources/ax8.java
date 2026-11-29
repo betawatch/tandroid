@@ -1,76 +1,194 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Build;
+import android.util.DisplayMetrics;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ax8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bx8 b;
+public class ax8 extends FrameLayout {
+    public final Paint a;
+    private final Path b;
+    public final zw8 c;
+    public float d;
+    public float e;
+    public float f;
+    public boolean h;
+    public zo7 n;
 
-    public /* synthetic */ ax8(bx8 bx8Var, byte b) {
-        this.a = b;
-        this.b = bx8Var;
+    public ax8(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        paint.setColor(-16777216);
+        if (Build.VERSION.SDK_INT < 31 || rha.o() < 1) {
+            this.c = new xw8(this);
+        } else {
+            this.c = new yw8(this, rha.o() == 2 ? 1.0f : 1.5f);
+        }
+        setIntensity(15.0f);
+        setBlurIntensity(0.0f);
+        setWillNotDraw(false);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        bx8 bx8Var = this.b;
-        switch (b) {
-            case 1:
-                AnimatorSet animatorSet = bx8Var.s;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    bx8Var.s = null;
-                    bx8Var.getClass();
-                    break;
-                }
-                break;
-            case 2:
-                AnimatorSet animatorSet2 = bx8Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    bx8Var.s = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
+    public final /* synthetic */ void b(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, hm.L(32.0f));
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        if (!this.h) {
+            super.draw(canvas);
+        } else {
+            this.c.a(new ez7(this, (byte) 22), canvas);
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        bx8 bx8Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = bx8Var.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    bx8Var.h = null;
-                }
-                jn7.e().k(100, 512);
-                break;
-            case 1:
-                AnimatorSet animatorSet2 = bx8Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    bx8Var.s = null;
-                    if (bx8Var.x) {
-                        bx8Var.setLayerType(0, null);
+    public float getAvatarEndScale() {
+        float min;
+        int L;
+        zo7 zo7Var = this.n;
+        if (zo7Var == null) {
+            return 0.8f;
+        }
+        boolean z = zo7Var.c;
+        RectF rectF = zo7Var.e;
+        if (z) {
+            min = rectF.width() - hm.L(2.0f);
+            L = hm.L(100.0f);
+        } else {
+            min = Math.min(rectF.width(), this.n.e.height());
+            L = hm.L(100.0f);
+        }
+        return Math.min(0.8f, min / L);
+    }
+
+    public float getHiddenAvatarSizeDp() {
+        zo7 zo7Var = this.n;
+        if (zo7Var == null || !zo7Var.c) {
+            return 24.0f;
+        }
+        return (zo7Var.e.width() * 0.5f) / hm.p;
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        zo7 zo7Var;
+        float f;
+        byte b;
+        super.onSizeChanged(i, i2, i3, i4);
+        Context context = getContext();
+        if (Build.VERSION.SDK_INT >= 28) {
+            zo7Var = new zo7();
+            int identifier = context.getResources().getIdentifier("config_mainBuiltInDisplayCutout", "string", "android");
+            if (identifier != 0) {
+                String string = context.getString(identifier);
+                if (!string.isEmpty()) {
+                    String trim = string.trim();
+                    DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
+                    int i5 = displayMetrics.widthPixels;
+                    float f2 = displayMetrics.density;
+                    if (trim.endsWith("@right")) {
+                        f = i5;
+                        trim = trim.substring(0, trim.length() - 6).trim();
+                        b = 5;
+                    } else if (trim.endsWith("@left")) {
+                        trim = trim.substring(0, trim.length() - 5).trim();
+                        f = 0.0f;
+                        b = 3;
+                    } else {
+                        f = i5 / 2.0f;
+                        b = 17;
                     }
+                    boolean endsWith = trim.endsWith("@dp");
+                    if (endsWith) {
+                        trim = ht2.n(3, 0, trim);
+                    }
+                    if (trim.contains("@bottom")) {
+                        trim = trim.split("@bottom", 2)[0].trim();
+                    }
+                    try {
+                        y38[] c = rye.c(trim);
+                        Path path = new Path();
+                        rye.f(c, path);
+                        Matrix matrix = new Matrix();
+                        if (endsWith) {
+                            matrix.postScale(f2, f2);
+                        }
+                        matrix.postTranslate(f, 0.0f);
+                        path.transform(matrix);
+                        zo7Var.d = path;
+                        RectF rectF = new RectF();
+                        path.computeBounds(rectF, true);
+                        zo7Var.e = rectF;
+                        DisplayMetrics displayMetrics2 = context.getResources().getDisplayMetrics();
+                        if (b != 17 && Math.abs(rectF.centerX() - (displayMetrics2.widthPixels / 2.0f)) <= hm.L(2.0f)) {
+                            b = 17;
+                        }
+                        byte b2 = (b != 17 || rectF.left >= ((float) displayMetrics2.widthPixels) / 4.0f) ? b : (byte) 3;
+                        zo7Var.a = (b2 != 17 || rectF.right <= (((float) displayMetrics2.widthPixels) / 4.0f) * 3.0f) ? b2 : (byte) 5;
+                        zo7Var.b = trim.contains("C") || trim.contains("S") || trim.contains("Q");
+                        zo7Var.c = rectF.width() <= ((float) hm.L(32.0f)) || rectF.width() <= rectF.height();
+                    } catch (Throwable th) {
+                        fd4.e("Failed to parse notch info", th);
+                    }
+                    this.n = zo7Var;
+                    if ((zo7Var != null && zo7Var.a != 17) || getWidth() > getHeight()) {
+                        this.n = null;
+                    }
+                    this.c.d(i, i2);
                 }
-                jn7.e().k(100, 512);
-                break;
-            default:
-                AnimatorSet animatorSet3 = bx8Var.s;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    bx8Var.s = null;
-                    hl.c3(new uk8(this, (byte) 18));
-                }
-                jn7.e().k(100, 512);
-                break;
+            }
         }
+        zo7Var = null;
+        this.n = zo7Var;
+        if (zo7Var != null) {
+            this.n = null;
+            this.c.d(i, i2);
+        }
+        this.n = null;
+        this.c.d(i, i2);
+    }
+
+    public void setBlurIntensity(float f) {
+        this.f = f;
+        this.c.c(f);
+        invalidate();
+    }
+
+    public void setGooeyEnabled(boolean z) {
+        if (this.h == z) {
+            return;
+        }
+        this.h = z;
+        invalidate();
+    }
+
+    public void setHideProgress(float f) {
+        setPullProgress(f);
+        setBlurIntensity(Math.min((owe.a(f, 0.2f, 0.7f) - 0.2f) / 0.5f, 0.75f));
+        setGooeyEnabled(f > 0.0f && f < 1.0f);
+        setVisibility(f >= 1.0f ? 8 : 0);
+    }
+
+    public void setIntensity(float f) {
+        this.d = f;
+        this.c.b(f);
+        invalidate();
+    }
+
+    public void setPullProgress(float f) {
+        this.e = f;
+        invalidate();
     }
 }

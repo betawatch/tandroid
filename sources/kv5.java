@@ -1,38 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class kv5 extends iv5 {
-    public final sv5 e;
-    public final lv5 f;
-    public final yg2 h;
-    public final Object n;
+public final class kv5 extends c4 {
+    public static final Parcelable.Creator<kv5> CREATOR = new c8f((byte) 16);
+    public ArrayList a;
+    public String b;
+    public String c;
+    public ArrayList d;
+    public boolean e;
+    public String f;
 
-    public kv5(sv5 sv5Var, lv5 lv5Var, yg2 yg2Var, Object obj) {
-        this.e = sv5Var;
-        this.f = lv5Var;
-        this.h = yg2Var;
-        this.n = obj;
-    }
-
-    @Override // iv5
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // iv5
-    public final void l(Throwable th) {
-        yg2 yg2Var = this.h;
-        yg2 E = sv5.E(yg2Var);
-        sv5 sv5Var = this.e;
-        lv5 lv5Var = this.f;
-        Object obj = this.n;
-        if (E == null || !sv5Var.O(lv5Var, E, obj)) {
-            lv5Var.a.c(new g76(2), 2);
-            yg2 E2 = sv5.E(yg2Var);
-            if (E2 == null || !sv5Var.O(lv5Var, E2, obj)) {
-                sv5Var.f(sv5Var.p(lv5Var, obj));
-            }
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.h(parcel, 2, this.a);
+        m1f.l(parcel, 4, this.b);
+        m1f.l(parcel, 5, this.c);
+        m1f.h(parcel, 6, this.d);
+        boolean z = this.e;
+        m1f.q(parcel, 7, 4);
+        parcel.writeInt(z ? 1 : 0);
+        m1f.l(parcel, 8, this.f);
+        m1f.s(parcel, r);
     }
 }

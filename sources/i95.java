@@ -1,83 +1,70 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class i95 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public Shader g;
-    public final byte i;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
+public final class i95 extends qv3 {
+    public final /* synthetic */ db5 W;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public i95(int i) {
-        this.i = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i95(db5 db5Var, LaunchActivity launchActivity, ja5 ja5Var, e eVar, wqb wqbVar) {
+        super(launchActivity, ja5Var, eVar, 5, true, wqbVar);
+        this.W = db5Var;
     }
 
-    public final void a() {
-        byte b = this.i;
-        if (j95.i1(b)) {
-            this.a = qu6.d(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
-            this.b = 1.0f;
-        } else if (b == 1) {
-            SecureRandom secureRandom = Utilities.b;
-            this.a = qu6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
-            this.b = qu6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != getEditText()) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        db5 db5Var = this.W;
+        db5Var.A1.getEditText().setTranslationY(view.getMeasuredHeight() - db5Var.q5.f);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // qv3
+    public final void f() {
+        super.f();
+        t34 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.W.b.getPaddingBottom());
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        w94 w94Var = this.W.q5;
+        if (w94Var.f == 0.0f) {
+            w94Var.c(getMeasuredHeight());
         } else {
-            SecureRandom secureRandom2 = Utilities.b;
-            this.a = c00.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
-            this.b = secureRandom2.nextInt(100) / 100.0f;
+            w94Var.a(getMeasuredHeight());
         }
     }
 
-    public final void b(int i, int i2, int i3, long j, float f) {
-        if (this.g == null) {
-            return;
+    @Override // qv3
+    public final void p() {
+        int max = this.e ? Math.max(0, getEmojiPadding()) : this.O ? Math.max(0, getKeyboardHeight()) : 0;
+        d6d d6dVar = this.W.w3;
+        if (max > 0) {
+            d6dVar.g(max);
+        } else {
+            d6dVar.i(false);
         }
-        float f2 = this.e;
-        if (f2 == 0.0f || this.f >= f2) {
-            this.e = Utilities.b.nextInt(jn7.d3) + 1500;
-            this.f = 0.0f;
-            if (this.a == -1.0f) {
-                a();
-            }
-            this.c = this.a;
-            this.d = this.b;
-            a();
-        }
-        float f3 = j;
-        float f4 = 1.0f;
-        float f5 = (f3 * 0.02f * f) + (f3 * 1.0f) + this.f;
-        this.f = f5;
-        float f6 = this.e;
-        if (f5 > f6) {
-            this.f = f6;
-            f5 = f6;
-        }
-        float interpolation = k43.g.getInterpolation(f5 / f6);
-        float f7 = i3;
-        float f8 = this.c;
-        float f9 = (((((this.a - f8) * interpolation) + f8) * f7) + i2) - 200.0f;
-        float f10 = this.d;
-        float f11 = (((((this.b - f10) * interpolation) + f10) * f7) + i) - 200.0f;
-        byte b = this.i;
-        if (!j95.i1(b)) {
-            f4 = b == 1 ? 4.0f : 2.5f;
-        }
-        float L = (hl.L(122.0f) / 400.0f) * f4;
-        Matrix matrix = this.h;
-        matrix.reset();
-        matrix.postTranslate(f9, f11);
-        matrix.postScale(L, L, f9 + 200.0f, f11 + 200.0f);
-        this.g.setLocalMatrix(matrix);
+    }
+
+    @Override // qv3
+    public final void y() {
+        this.W.b.requestApplyInsets();
     }
 }

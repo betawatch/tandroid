@@ -1,25 +1,54 @@
 // default package
 
-import java.util.Set;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class f5c implements e5c {
-    public final Set a;
-    public final ta0 b;
-    public final h5c c;
+public final class f5c {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public final int a;
+    public final u4c b;
+    public final boolean c;
+    public final int[] d;
+    public final boolean[] e;
 
-    public f5c(Set set, ta0 ta0Var, h5c h5cVar) {
-        this.a = set;
-        this.b = ta0Var;
-        this.c = h5cVar;
+    static {
+        String str = ifc.a;
+        f = "0";
+        g = "1";
+        h = "3";
+        i = "4";
     }
 
-    public final g5c a(String str, n34 n34Var, y2c y2cVar) {
-        Set set = this.a;
-        if (set.contains(n34Var)) {
-            return new g5c(this.b, str, n34Var, y2cVar, this.c);
+    public f5c(u4c u4cVar, boolean z, int[] iArr, boolean[] zArr) {
+        int i2 = u4cVar.a;
+        this.a = i2;
+        boolean z2 = false;
+        kze.f(i2 == iArr.length && i2 == zArr.length);
+        this.b = u4cVar;
+        if (z && i2 > 1) {
+            z2 = true;
         }
-        throw new IllegalArgumentException(String.format("%s is not supported byt this factory. Supported encodings are: %s.", n34Var, set));
+        this.c = z2;
+        this.d = (int[]) iArr.clone();
+        this.e = (boolean[]) zArr.clone();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || f5c.class != obj.getClass()) {
+            return false;
+        }
+        f5c f5cVar = (f5c) obj;
+        return this.c == f5cVar.c && this.b.equals(f5cVar.b) && Arrays.equals(this.d, f5cVar.d) && Arrays.equals(this.e, f5cVar.e);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.e) + ((Arrays.hashCode(this.d) + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
     }
 }

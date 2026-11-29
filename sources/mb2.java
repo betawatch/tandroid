@@ -1,61 +1,26 @@
 // default package
 
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class mb2 implements Runnable {
+public final /* synthetic */ class mb2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wb2 b;
+    public final /* synthetic */ nb2 b;
 
-    public /* synthetic */ mb2(wb2 wb2Var, byte b) {
+    public /* synthetic */ mb2(nb2 nb2Var, byte b) {
         this.a = b;
-        this.b = wb2Var;
+        this.b = nb2Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        boolean z2;
-        switch (this.a) {
+        byte b = this.a;
+        nb2 nb2Var = this.b;
+        switch (b) {
             case 0:
-                rb2 rb2Var = this.b.eb;
-                if (rb2Var != null) {
-                    rb2Var.r();
-                    break;
-                }
+                nb2Var.y.d.Q = false;
                 break;
             default:
-                wb2 wb2Var = this.b;
-                mb2 mb2Var = wb2Var.Ib;
-                r47 r47Var = wb2Var.Q5;
-                if (r47Var != null && (z2 = wb2Var.z2(r47Var)) != wb2Var.h3) {
-                    wb2Var.h3 = z2;
-                    if (z2) {
-                        r47 r47Var2 = wb2Var.Q5;
-                        wb2Var.Q5 = null;
-                        wb2Var.z3(r47Var2, wb2Var.L, wb2Var.G, wb2Var.F, wb2Var.H, false);
-                    } else {
-                        hl.d3(mb2Var, 1000L);
-                        wb2Var.rb = true;
-                        int L = wb2Var.b7 - hl.L(91.0f);
-                        wb2Var.e3 = new StaticLayout(TextUtils.ellipsize(ob6.M0(2131753959, null), aob.H2, L, TextUtils.TruncateAt.END), aob.H2, L, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                    }
-                }
-                if (!wb2Var.h3) {
-                    RectF rectF = wb2Var.c4;
-                    wb2Var.invalidate(((int) rectF.left) - 5, ((int) rectF.top) - 5, ((int) rectF.right) + 5, ((int) rectF.bottom) + 5);
-                    if (wb2Var.rb) {
-                        hl.d3(mb2Var, 1000L);
-                        break;
-                    }
-                } else {
-                    wb2Var.invalidate();
-                    wb2Var.rb = false;
-                    break;
-                }
+                nb2Var.y.d.Q = false;
                 break;
         }
     }

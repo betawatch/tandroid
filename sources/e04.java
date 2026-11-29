@@ -1,39 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageView;
+import android.text.InputFilter;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class e04 extends ImageView {
-    public final /* synthetic */ o24 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class e04 extends kne {
+    public final d04 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e04(o24 o24Var, Context context) {
-        super(context);
-        this.a = o24Var;
+    public e04(TextView textView) {
+        this.a = new d04(textView);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        p14 p14Var;
-        int action = motionEvent.getAction();
-        o24 o24Var = this.a;
-        if (action == 0) {
-            o24Var.Q1 = true;
-            o24Var.R1 = false;
-            hl.d3(new hl3((Object) o24Var, jn7.U5, (byte) 4), 350L);
-        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-            o24Var.Q1 = false;
-            if (!o24Var.R1 && (p14Var = o24Var.u1) != null && p14Var.l()) {
-                try {
-                    o24Var.y.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-            }
+    @Override // kne
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        return !(my3.j != null) ? inputFilterArr : this.a.a(inputFilterArr);
+    }
+
+    @Override // kne
+    public final void b(boolean z) {
+        if (my3.j != null) {
+            this.a.b(z);
         }
-        super.onTouchEvent(motionEvent);
-        return true;
+    }
+
+    @Override // kne
+    public final void c(boolean z) {
+        boolean z2 = my3.j != null;
+        d04 d04Var = this.a;
+        if (z2) {
+            d04Var.c(z);
+        } else {
+            d04Var.c = z;
+        }
     }
 }

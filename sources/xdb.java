@@ -1,48 +1,40 @@
 // default package
 
-import android.os.SystemClock;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class xdb {
-    public final int a;
-    public int b;
-    public boolean c;
-    public long d;
-    public final /* synthetic */ q90 e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class xdb extends jt3 {
+    public final /* synthetic */ seb c0;
 
-    public xdb(q90 q90Var, int i) {
-        this.e = q90Var;
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xdb(seb sebVar, Context context, boolean z) {
+        super(context, z);
+        this.c0 = sebVar;
     }
 
-    public final void a() {
-        q90 q90Var = this.e;
-        xgb xgbVar = (xgb) q90Var.f;
-        s64 s64Var = (s64) q90Var.a;
-        int v0 = s64Var.v0();
-        if (!s64Var.s() || s64Var.h() == 1 || s64Var.h() == 4 || v0 == 0 || v0 == 1) {
-            if (this.c) {
-                xgbVar.g(4);
-            }
-            this.c = false;
-            return;
+    @Override // jt3
+    public final void k0(boolean z) {
+        seb sebVar = this.c0;
+        sebVar.p1.b(sebVar.d1.getText());
+        sebVar.p1.a(false, z, sebVar.l0);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView
+    public final void receivedAmplitude(double d) {
+        k89 k89Var = this.c0.P0;
+        if (k89Var != null) {
+            k89Var.h0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
         }
-        ((vgb) q90Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.c;
-        int i = this.a;
-        if (z && this.b == v0) {
-            if (elapsedRealtime - this.d >= i) {
-                ((n64) q90Var.c).a.t1(new e64(2, new ydb(4, i), 1003));
-                return;
-            }
-            return;
-        }
-        this.c = true;
-        this.d = elapsedRealtime;
-        this.b = v0;
-        xgbVar.g(4);
-        xgbVar.a.sendEmptyMessageDelayed(4, i);
+    }
+
+    @Override // jt3, org.telegram.messenger.camera.CameraView
+    public final void toggleDual() {
+        super.toggleDual();
+        seb sebVar = this.c0;
+        sebVar.G0.setValue(isDual());
+        sebVar.G0.setContentDescription(nd6.M0(isDual() ? 2131754882 : 2131754883, null));
+        sebVar.e0(sebVar.B());
     }
 }

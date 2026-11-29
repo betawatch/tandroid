@@ -1,15 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class br2 {
-    public final rg0 a;
-    public final zq2 b;
-    public final ar2 c;
-
-    public br2(rg0 rg0Var, zq2 zq2Var, ar2 ar2Var) {
-        this.a = rg0Var;
-        this.b = zq2Var;
-        this.c = ar2Var;
+public final class br2 extends ox5 implements ar2 {
+    public final boolean P(Throwable th) {
+        return B(new er2(th, false));
     }
 }

@@ -1,36 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class j47 {
-    public byte a;
-    public byte b;
-    public byte c;
-    public byte d;
-    public int e;
-    public float f;
-    public float g;
-    public boolean h;
-    public int i;
-    public int j;
-    public boolean k;
-    public int l;
-    public float[] m;
-    public float n;
-    public float o;
-    public float p;
-    public float q;
-    public float r;
-    public float s;
+import android.view.CollapsibleActionView;
+import android.view.View;
+import android.widget.FrameLayout;
 
-    public final void a(float f, int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = (byte) i;
-        this.b = (byte) i2;
-        this.c = (byte) i3;
-        this.d = (byte) i4;
-        this.e = i5;
-        this.i = i5;
-        this.f = f;
-        this.l = (byte) i6;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class j47 extends FrameLayout implements tm2 {
+    public final CollapsibleActionView a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public j47(View view) {
+        super(view.getContext());
+        this.a = (CollapsibleActionView) view;
+        addView(view);
+    }
+
+    @Override // tm2
+    public final void onActionViewCollapsed() {
+        this.a.onActionViewCollapsed();
+    }
+
+    @Override // tm2
+    public final void onActionViewExpanded() {
+        this.a.onActionViewExpanded();
     }
 }

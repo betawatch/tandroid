@@ -1,37 +1,115 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.opengl.EGL14;
+import android.opengl.EGLConfig;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.os.Handler;
+import android.os.HandlerThread;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class uuc extends a8c {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class uuc {
+    public final Context a;
+    public final Handler b;
+    public final int c;
+    public final byte d;
+    public final ArrayList e = new ArrayList();
+    public volatile wuc[] f = new wuc[0];
+    public final AtomicBoolean g = new AtomicBoolean();
+    public final int[] h = new int[2];
+    public EGLDisplay i = EGL14.EGL_NO_DISPLAY;
+    public EGLContext j = EGL14.EGL_NO_CONTEXT;
+    public EGLSurface k = EGL14.EGL_NO_SURFACE;
+    public EGLConfig l;
+    public bn3 m;
+    public bn3 n;
+    public bn3 o;
+    public long p;
+    public long q;
+    public int r;
 
-    static {
-        a8c.h(new uuc());
+    /* JADX WARN: Multi-variable type inference failed */
+    public uuc(Context context, int i) {
+        this.a = context;
+        this.d = i;
+        this.c = Math.max(1, Math.min(op7.V2, Math.round(context.getResources().getDisplayMetrics().density * 42.0f)));
+        HandlerThread handlerThread = new HandlerThread("WalletDiamondTextures");
+        handlerThread.start();
+        this.b = new Handler(handlerThread.getLooper());
     }
 
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        vuc vucVar = (vuc) view;
-        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) b8cVar.H;
-        vucVar.getClass();
-        TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
-        if (tonconnectmanifest != null) {
-            TLRPC.WebDocument webDocument = tonconnectmanifest.icon;
-            if (webDocument != null) {
-                vucVar.b.p(jn5.p(jxc.c(webDocument)), "28_28", null, tonconnectsession.manifest);
-            }
-            vucVar.c.setText(tonconnectsession.manifest.name);
-            vucVar.d.setText(hl.J0(tonconnectsession.manifest.url, false));
+    public final void a() {
+        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
+        this.i = eglGetDisplay;
+        int[] iArr = new int[2];
+        if (!EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
+            okb.g("Wallet EGL initialize failed");
+            return;
         }
+        EGLConfig[] eGLConfigArr = new EGLConfig[1];
+        int[] iArr2 = new int[1];
+        if (!EGL14.eglChooseConfig(this.i, new int[]{12352, 64, 12339, 5, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) || iArr2[0] == 0) {
+            okb.g("Wallet EGL config failed");
+            return;
+        }
+        EGLConfig eGLConfig = eGLConfigArr[0];
+        this.l = eGLConfig;
+        this.j = EGL14.eglCreateContext(this.i, eGLConfig, EGL14.EGL_NO_CONTEXT, new int[]{12440, 3, 12344}, 0);
+        EGLSurface eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(this.i, this.l, new int[]{12375, 1, 12374, 1, 12344}, 0);
+        this.k = eglCreatePbufferSurface;
+        if (!EGL14.eglMakeCurrent(this.i, eglCreatePbufferSurface, eglCreatePbufferSurface, this.j)) {
+            okb.g("Wallet EGL context failed");
+            return;
+        }
+        Context context = this.a;
+        bn3 bn3Var = new bn3(context, 2);
+        byte b = this.d;
+        bn3Var.C = b;
+        this.m = bn3Var;
+        bn3 bn3Var2 = new bn3(context, 2);
+        bn3Var2.C = b;
+        this.n = bn3Var2;
+        this.q = 0L;
+        this.p = 0L;
+        this.r = 0;
     }
 
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new vuc(context, vnbVar);
+    public final void b() {
+        bn3 bn3Var = this.m;
+        if (bn3Var != null) {
+            bn3Var.b();
+        }
+        bn3 bn3Var2 = this.n;
+        if (bn3Var2 != null) {
+            bn3Var2.b();
+        }
+        bn3 bn3Var3 = this.o;
+        if (bn3Var3 != null) {
+            bn3Var3.b();
+        }
+        this.o = null;
+        this.n = null;
+        this.m = null;
+        EGLDisplay eGLDisplay = this.i;
+        EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
+        EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT);
+        EGL14.eglDestroySurface(this.i, this.k);
+        EGL14.eglDestroyContext(this.i, this.j);
+        EGL14.eglTerminate(this.i);
+        EGL14.eglReleaseThread();
+        this.i = EGL14.EGL_NO_DISPLAY;
+        this.j = EGL14.EGL_NO_CONTEXT;
+        this.k = EGL14.EGL_NO_SURFACE;
+    }
+
+    public final void c() {
+        if (this.g.compareAndSet(false, true)) {
+            this.b.post(new boc(this, (byte) 12));
+        }
     }
 }

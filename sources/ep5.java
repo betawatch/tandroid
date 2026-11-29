@@ -1,258 +1,542 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.util.Property;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ep5 extends nx0 implements fn7 {
-    public final TextView[] l1;
-    public final TextView m1;
-    public final n46 n1;
-    public final zu1 o1;
-    public final e29 p1;
-    public final dp5 q1;
-    public boolean r1;
-    public final b29 s1;
-    public final TextView[] t1;
-    public final String u1;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ep5 {
+    public int a;
+    public byte[] b;
+    public byte[] c;
+    public byte[] d;
+    public long e;
+    public TLRPC.TL_fileLocationToBeDeprecated f;
+    public String g;
+    public h1a h;
+    public TLRPC.Document i;
+    public long j;
+    public TLRPC.PhotoSize k;
+    public TLRPC.Photo l;
+    public byte m;
+    public TLRPC.InputPeer n;
+    public TLRPC.InputStickerSet o;
+    public byte p;
+    public int q;
+    public long r;
+    public long s;
+    public long t;
+    public String u;
+    public r0d v;
 
-    public ep5(Context context, String str, zu1 zu1Var, vnb vnbVar) {
-        super(1, vnbVar, context, false);
-        this.l1 = new TextView[2];
-        this.t1 = new TextView[2];
-        ea5 ea5Var = new ea5(this, (byte) 13);
-        this.w0 = false;
-        this.v0 = false;
-        this.o1 = zu1Var;
-        this.u1 = str;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.O = frameLayout;
-        TextView textView = new TextView(context);
-        ik8.v(textView, 1, 20.0f);
-        int i = aob.j5;
-        yob.X(textView, i, vnbVar);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        frameLayout.addView(textView, tre.d(-2, -2.0f, 51, 17.0f, 20.0f, 17.0f, 0.0f));
-        b29 b29Var = new b29(R.raw.import_finish, hl.L(120.0f), hl.L(120.0f), false, null);
-        this.s1 = b29Var;
-        b29Var.E(true);
-        e29 e29Var = new e29(context);
-        this.p1 = e29Var;
-        e29Var.setAutoRepeat(true);
-        e29Var.f(R.raw.import_loop, jn7.E1, jn7.E1, null);
-        e29Var.d();
-        frameLayout.addView(e29Var, tre.d(jn7.p2, 160.0f, 49, 17.0f, 79.0f, 17.0f, 0.0f));
-        e29Var.getAnimatedDrawable().N(jn7.H2, ea5Var);
-        TextView textView2 = new TextView(context);
-        this.m1 = textView2;
-        ik8.v(textView2, 1, 24.0f);
-        yob.X(textView2, i, vnbVar);
-        frameLayout.addView(textView2, tre.d(-2, -2.0f, 49, 17.0f, 262.0f, 17.0f, 0.0f));
-        n46 n46Var = new n46(getContext());
-        this.n1 = n46Var;
-        int i2 = aob.Fi;
-        n46Var.setProgressColor(aob.v0(i2, this.J0));
-        n46Var.setBackColor(aob.v0(aob.G5, this.J0));
-        frameLayout.addView(n46Var, tre.d(-1, 4.0f, 51, 50.0f, 307.0f, 50.0f, 0.0f));
-        dp5 dp5Var = new dp5(context);
-        View view = new View(context);
-        dp5Var.a = view;
-        int L = hl.L(4.0f);
-        int v0 = aob.v0(i2, vnbVar);
-        int i3 = aob.Hi;
-        int v02 = aob.v0(i3, vnbVar);
-        Drawable i0 = aob.i0(L, L, L, L, v0, v02, v02);
-        uob M = yob.M(i2);
-        uob M2 = yob.M(i3);
-        view.setBackground(i0);
-        yob.j(view, i0, M, M2, vnbVar);
-        dp5Var.addView(view, tre.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        dp5Var.d = linearLayout;
-        linearLayout.setOrientation(0);
-        dp5Var.addView(linearLayout, tre.e(-2, -2, 17));
-        e29 e29Var2 = new e29(context);
-        dp5Var.c = e29Var2;
-        int L2 = hl.L(20.0f);
-        int i4 = aob.Ji;
-        ShapeDrawable K = aob.K(L2, aob.v0(i4, vnbVar));
-        uob M3 = yob.M(i4);
-        e29Var2.setBackground(K);
-        yob.j(e29Var2, K, M3, null, vnbVar);
-        e29Var2.setScaleType(ImageView.ScaleType.CENTER);
-        yob.s(e29Var2, i2, vnbVar, PorterDuff.Mode.MULTIPLY);
-        e29Var2.f(R.raw.import_check, 26, 26, null);
-        e29Var2.setScaleX(0.8f);
-        e29Var2.setScaleY(0.8f);
-        linearLayout.addView(e29Var2, tre.r(20, 20, 16));
-        TextView textView3 = new TextView(context);
-        dp5Var.b = textView3;
-        textView3.setLines(1);
-        textView3.setSingleLine(true);
-        textView3.setGravity(1);
-        textView3.setEllipsize(truncateAt);
-        textView3.setGravity(17);
-        qd4.w(textView3, i4, vnbVar, 1, 14.0f);
-        linearLayout.addView(textView3, tre.t(-2, -2, 16, 10, 0, 0, 0));
-        this.q1 = dp5Var;
-        dp5Var.setBackground(null);
-        dp5Var.setText(ob6.M0(2131749016, null));
-        dp5Var.setVisibility(4);
-        view.setOnClickListener(new sa5(this, (byte) 9));
-        view.setPivotY(hl.L(48.0f));
-        view.setScaleY(0.04f);
-        frameLayout.addView(dp5Var, tre.d(-1, 50.0f, 51, 34.0f, 247.0f, 34.0f, 0.0f));
-        for (int i5 = 0; i5 < 2; i5++) {
-            this.l1[i5] = new TextView(context);
-            this.l1[i5].setTextSize(1, 16.0f);
-            this.l1[i5].setTypeface(hl.o());
-            yob.X(this.l1[i5], aob.j5, vnbVar);
-            frameLayout.addView(this.l1[i5], tre.d(-2, -2.0f, 49, 17.0f, 340.0f, 17.0f, 0.0f));
-            this.t1[i5] = new TextView(context);
-            this.t1[i5].setTextSize(1, 14.0f);
-            yob.X(this.t1[i5], aob.r5, vnbVar);
-            this.t1[i5].setGravity(1);
-            frameLayout.addView(this.t1[i5], tre.d(-2, -2.0f, 49, 30.0f, 368.0f, 30.0f, 44.0f));
-            TextView[] textViewArr = this.t1;
-            if (i5 == 0) {
-                textViewArr[i5].setText(ob6.M0(2131749001, null));
-            } else {
-                textViewArr[i5].setAlpha(0.0f);
-                this.t1[i5].setTranslationY(hl.L(10.0f));
-                this.l1[i5].setAlpha(0.0f);
-                this.l1[i5].setTranslationY(hl.L(10.0f));
+    public static ep5 a(int i, TLRPC.Chat chat) {
+        TLRPC.ChatPhoto chatPhoto;
+        TLRPC.InputPeer tL_inputPeerChat;
+        if (chat == null || (chatPhoto = chat.photo) == null) {
+            return null;
+        }
+        if (i == 2) {
+            if (chatPhoto.stripped_thumb == null) {
+                return null;
             }
+            ep5 ep5Var = new ep5();
+            TLRPC.TL_photoStrippedSize tL_photoStrippedSize = new TLRPC.TL_photoStrippedSize();
+            ep5Var.k = tL_photoStrippedSize;
+            tL_photoStrippedSize.type = "s";
+            tL_photoStrippedSize.bytes = chat.photo.stripped_thumb;
+            return ep5Var;
         }
-        if (this.o1 != null) {
-            textView.setText(ob6.M0(2131749000, null));
-            i7a A = this.o1.getSendMessagesHelper().A(this.o1.a());
-            this.m1.setText(String.format("%d%%", Integer.valueOf(A.l)));
-            this.n1.a(false, A.l / 100.0f);
-            this.l1[0].setText(ob6.a0("ImportCount", null, 2131749017, hl.i0(A.i, false, false), hl.i0(A.h, false, false)));
-            this.t1[1].setText(ob6.M0(2131749015, null));
-            this.l1[1].setText(ob6.M0(2131749014, null));
-            this.o1.getNotificationCenter().b(this, jn7.v1);
-            return;
+        TLRPC.FileLocation fileLocation = i == 0 ? chatPhoto.photo_big : chatPhoto.photo_small;
+        if (fileLocation == null) {
+            return null;
         }
-        textView.setText(ob6.M0(2131748990, null));
-        m7a m7aVar = (m7a) r7a.B(this.a).G.get(str);
-        this.m1.setText(String.format("%d%%", Integer.valueOf(m7aVar.j)));
-        this.n1.a(false, m7aVar.j / 100.0f);
-        this.l1[0].setText(ob6.a0("ImportCount", null, 2131749017, hl.i0(m7aVar.i, false, false), hl.i0(m7aVar.h, false, false)));
-        this.t1[1].setText(ob6.M0(2131748995, null));
-        this.l1[1].setText(ob6.M0(2131748994, null));
-        jn7.f(this.a).b(this, jn7.w1);
-    }
-
-    public final void E0() {
-        this.r1 = true;
-        this.p1.setAutoRepeat(false);
-        dp5 dp5Var = this.q1;
-        dp5Var.setVisibility(0);
-        AnimatorSet animatorSet = new AnimatorSet();
-        animatorSet.setDuration(250L);
-        animatorSet.setInterpolator(k43.g);
-        Property property = View.ALPHA;
-        TextView textView = this.m1;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f);
-        Property property2 = View.TRANSLATION_Y;
-        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, -hl.L(10.0f));
-        TextView[] textViewArr = this.t1;
-        ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(textViewArr[0], (Property<TextView, Float>) property, 0.0f);
-        ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(textViewArr[0], (Property<TextView, Float>) property2, -hl.L(10.0f));
-        TextView[] textViewArr2 = this.l1;
-        animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4, ObjectAnimator.ofFloat(textViewArr2[0], (Property<TextView, Float>) property, 0.0f), ObjectAnimator.ofFloat(textViewArr2[0], (Property<TextView, Float>) property2, -hl.L(10.0f)), ObjectAnimator.ofFloat(textViewArr[1], (Property<TextView, Float>) property, 1.0f), ObjectAnimator.ofFloat(textViewArr[1], (Property<TextView, Float>) property2, 0.0f), ObjectAnimator.ofFloat(textViewArr2[1], (Property<TextView, Float>) property, 1.0f), ObjectAnimator.ofFloat(textViewArr2[1], (Property<TextView, Float>) property2, 0.0f), ObjectAnimator.ofFloat(this.n1, (Property<n46, Float>) property, 0.0f), ObjectAnimator.ofFloat(dp5Var.d, (Property<LinearLayout, Float>) property2, hl.L(8.0f), 0.0f));
-        dp5Var.a.animate().scaleY(1.0f).setInterpolator(new OvershootInterpolator(1.02f)).setDuration(250L).start();
-        dp5Var.c.animate().scaleY(1.0f).scaleX(1.0f).setInterpolator(new OvershootInterpolator(1.02f)).setDuration(250L).start();
-        dp5Var.c.d();
-        animatorSet.start();
-    }
-
-    @Override // nx0
-    public final void H() {
-        super.H();
-        zu1 zu1Var = this.o1;
-        if (zu1Var != null) {
-            zu1Var.getNotificationCenter().n(this, jn7.v1);
+        if (!de2.T(chat)) {
+            tL_inputPeerChat = new TLRPC.TL_inputPeerChat();
+            tL_inputPeerChat.chat_id = chat.id;
         } else {
-            jn7.f(this.a).n(this, jn7.w1);
+            if (chat.access_hash == 0) {
+                return null;
+            }
+            tL_inputPeerChat = new TLRPC.TL_inputPeerChannel();
+            tL_inputPeerChat.channel_id = chat.id;
+            tL_inputPeerChat.access_hash = chat.access_hash;
         }
+        TLRPC.InputPeer inputPeer = tL_inputPeerChat;
+        int i2 = chat.photo.dc_id;
+        if (i2 == 0) {
+            i2 = fileLocation.dc_id;
+        }
+        ep5 h = h(fileLocation, 0, null, null, inputPeer, i, i2, null, null);
+        h.s = chat.photo.photo_id;
+        return h;
     }
 
-    @Override // fn7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = jn7.v1;
-        n46 n46Var = this.n1;
-        TextView[] textViewArr = this.l1;
-        TextView textView = this.m1;
-        e29 e29Var = this.p1;
-        if (i == i3) {
-            if (objArr.length > 1) {
-                dismiss();
-                return;
-            }
-            zu1 zu1Var = this.o1;
-            i7a A = zu1Var.getSendMessagesHelper().A(zu1Var.a());
-            if (A == null) {
-                E0();
-                return;
-            }
-            if (!this.r1 && ((180 - e29Var.getAnimatedDrawable().b0) * 16.6d) + 3000.0d >= A.p) {
-                e29Var.setAutoRepeat(false);
-                this.r1 = true;
-            }
-            textView.setText(String.format("%d%%", Integer.valueOf(A.l)));
-            textViewArr[0].setText(ob6.a0("ImportCount", null, 2131749017, hl.i0(A.i, false, false), hl.i0(A.h, false, false)));
-            n46Var.a(true, A.l / 100.0f);
-            return;
+    public static ep5 b(TLRPC.Document document) {
+        if (document == null) {
+            return null;
         }
-        if (i == jn7.w1) {
-            if (objArr.length > 1) {
-                dismiss();
-                return;
-            }
-            m7a m7aVar = (m7a) r7a.B(this.a).G.get(this.u1);
-            if (m7aVar == null) {
-                E0();
-                return;
-            }
-            if (!this.r1 && ((180 - e29Var.getAnimatedDrawable().b0) * 16.6d) + 3000.0d >= m7aVar.n) {
-                e29Var.setAutoRepeat(false);
-                this.r1 = true;
-            }
-            textView.setText(String.format("%d%%", Integer.valueOf(m7aVar.j)));
-            textViewArr[0].setText(ob6.a0("ImportCount", null, 2131749017, hl.i0(m7aVar.i, false, false), hl.i0(m7aVar.h, false, false)));
-            n46Var.a(true, m7aVar.j / 100.0f);
-        }
+        ep5 ep5Var = new ep5();
+        ep5Var.i = document;
+        ep5Var.c = document.key;
+        ep5Var.d = document.iv;
+        ep5Var.r = document.size;
+        return ep5Var;
     }
 
-    @Override // nx0
-    public final void p0() {
-        try {
-            super.p0();
-            n46 n46Var = this.n1;
-            if (n46Var != null) {
-                n46Var.setProgressColor(aob.v0(aob.Fi, this.J0));
-                n46Var.setBackColor(aob.v0(aob.G5, this.J0));
-            }
-        } catch (Exception e) {
-            cc4.g(e, true);
+    public static ep5 c(TLRPC.PhotoSize photoSize, TLRPC.Document document) {
+        if ((photoSize instanceof TLRPC.TL_photoStrippedSize) || (photoSize instanceof TLRPC.TL_photoPathSize)) {
+            ep5 ep5Var = new ep5();
+            ep5Var.k = photoSize;
+            return ep5Var;
         }
+        if (photoSize == null || document == null) {
+            return null;
+        }
+        return h(photoSize.location, photoSize.size, null, document, null, 1, document.dc_id, null, photoSize.type);
+    }
+
+    public static ep5 d(TLRPC.VideoSize videoSize, TLRPC.Document document) {
+        if (videoSize == null || document == null) {
+            return null;
+        }
+        ep5 h = h(videoSize.location, videoSize.size, null, document, null, 1, document.dc_id, null, videoSize.type);
+        if ("f".equals(videoSize.type)) {
+            h.p = (byte) 1;
+            return h;
+        }
+        h.p = (byte) 2;
+        return h;
+    }
+
+    public static ep5 e(TLRPC.FileLocation fileLocation) {
+        if (fileLocation == null) {
+            return null;
+        }
+        ep5 ep5Var = new ep5();
+        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = new TLRPC.TL_fileLocationToBeDeprecated();
+        ep5Var.f = tL_fileLocationToBeDeprecated;
+        tL_fileLocationToBeDeprecated.local_id = fileLocation.local_id;
+        tL_fileLocationToBeDeprecated.volume_id = fileLocation.volume_id;
+        tL_fileLocationToBeDeprecated.secret = fileLocation.secret;
+        tL_fileLocationToBeDeprecated.dc_id = fileLocation.dc_id;
+        return ep5Var;
+    }
+
+    public static ep5 f(TLRPC.PhotoSize photoSize, TLObject tLObject) {
+        if (tLObject instanceof TLRPC.Photo) {
+            return i(photoSize, (TLRPC.Photo) tLObject);
+        }
+        if (tLObject instanceof TLRPC.Document) {
+            return c(photoSize, (TLRPC.Document) tLObject);
+        }
+        if (!(tLObject instanceof TLRPC.Message)) {
+            return null;
+        }
+        if (!(photoSize instanceof TLRPC.TL_photoStrippedSize) && !(photoSize instanceof TLRPC.TL_photoPathSize)) {
+            return null;
+        }
+        ep5 ep5Var = new ep5();
+        ep5Var.k = photoSize;
+        return ep5Var;
+    }
+
+    public static ep5 g(String str) {
+        if (str == null) {
+            return null;
+        }
+        ep5 ep5Var = new ep5();
+        ep5Var.g = str;
+        return ep5Var;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static ep5 h(TLRPC.FileLocation fileLocation, int i, TLRPC.Photo photo, TLRPC.Document document, TLRPC.InputPeer inputPeer, int i2, int i3, TLRPC.InputStickerSet inputStickerSet, String str) {
+        if (fileLocation == null) {
+            return null;
+        }
+        if (photo == null && inputPeer == null && inputStickerSet == null && document == null) {
+            return null;
+        }
+        ep5 ep5Var = new ep5();
+        ep5Var.a = i3;
+        ep5Var.l = photo;
+        ep5Var.r = i;
+        ep5Var.n = inputPeer;
+        ep5Var.m = i2;
+        ep5Var.o = inputStickerSet;
+        if (!(fileLocation instanceof TLRPC.TL_fileLocationToBeDeprecated)) {
+            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = new TLRPC.TL_fileLocationToBeDeprecated();
+            ep5Var.f = tL_fileLocationToBeDeprecated;
+            tL_fileLocationToBeDeprecated.local_id = fileLocation.local_id;
+            tL_fileLocationToBeDeprecated.volume_id = fileLocation.volume_id;
+            tL_fileLocationToBeDeprecated.secret = fileLocation.secret;
+            ep5Var.a = fileLocation.dc_id;
+            ep5Var.b = fileLocation.file_reference;
+            ep5Var.c = fileLocation.key;
+            ep5Var.d = fileLocation.iv;
+            ep5Var.e = fileLocation.secret;
+            return ep5Var;
+        }
+        ep5Var.f = (TLRPC.TL_fileLocationToBeDeprecated) fileLocation;
+        if (photo != null) {
+            ep5Var.b = photo.file_reference;
+            ep5Var.e = photo.access_hash;
+            ep5Var.s = photo.id;
+            ep5Var.u = str;
+            return ep5Var;
+        }
+        if (document != null) {
+            ep5Var.b = document.file_reference;
+            ep5Var.e = document.access_hash;
+            ep5Var.t = document.id;
+            ep5Var.u = str;
+        }
+        return ep5Var;
+    }
+
+    public static ep5 i(TLRPC.PhotoSize photoSize, TLRPC.Photo photo) {
+        if ((photoSize instanceof TLRPC.TL_photoStrippedSize) || (photoSize instanceof TLRPC.TL_photoPathSize)) {
+            ep5 ep5Var = new ep5();
+            ep5Var.k = photoSize;
+            return ep5Var;
+        }
+        if (photoSize == null || photo == null) {
+            return null;
+        }
+        int i = photo.dc_id;
+        if (i == 0) {
+            i = photoSize.location.dc_id;
+        }
+        return h(photoSize.location, photoSize.size, photo, null, null, 1, i, null, photoSize.type);
+    }
+
+    public static ep5 j(TLRPC.VideoSize videoSize, TLRPC.Photo photo) {
+        if (videoSize == null || photo == null) {
+            return null;
+        }
+        ep5 h = h(videoSize.location, videoSize.size, photo, null, null, 1, photo.dc_id, null, videoSize.type);
+        h.p = (byte) 2;
+        if ((videoSize.flags & 1) != 0) {
+            h.j = (int) (videoSize.video_start_ts * 1000.0d);
+        }
+        return h;
+    }
+
+    public static ep5 k(TLRPC.PhotoSize photoSize, TLRPC.Document document, int i) {
+        TLRPC.InputStickerSet inputStickerSet;
+        if ((photoSize instanceof TLRPC.TL_photoStrippedSize) || (photoSize instanceof TLRPC.TL_photoPathSize)) {
+            ep5 ep5Var = new ep5();
+            ep5Var.k = photoSize;
+            return ep5Var;
+        }
+        if (photoSize != null && document != null) {
+            Pattern pattern = iu6.U1;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= document.attributes.size()) {
+                    break;
+                }
+                TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i2);
+                if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
+                    TLRPC.InputStickerSet inputStickerSet2 = documentAttribute.stickerset;
+                    if (!(inputStickerSet2 instanceof TLRPC.TL_inputStickerSetEmpty)) {
+                        inputStickerSet = inputStickerSet2;
+                    }
+                } else {
+                    i2++;
+                }
+            }
+            inputStickerSet = null;
+            if (inputStickerSet != null) {
+                ep5 h = h(photoSize.location, photoSize.size, null, null, null, 1, document.dc_id, inputStickerSet, photoSize.type);
+                if (photoSize.type.equalsIgnoreCase("a")) {
+                    h.p = (byte) 1;
+                } else if (photoSize.type.equalsIgnoreCase("v")) {
+                    h.p = (byte) 2;
+                }
+                h.q = i;
+                return h;
+            }
+        }
+        return null;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:52:0x010a  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static ep5 l(int i, int i2, TLRPC.User user) {
+        TLRPC.UserProfilePhoto userProfilePhoto;
+        TLRPC.Photo photo;
+        ArrayList<TLRPC.VideoSize> arrayList;
+        ArrayList<TLRPC.VideoSize> arrayList2;
+        ArrayList<TLRPC.VideoSize> arrayList3;
+        TLRPC.Photo photo2;
+        ArrayList<TLRPC.VideoSize> arrayList4;
+        TLRPC.InputPeer tL_inputPeerUser;
+        if (user != null && (userProfilePhoto = user.photo) != null) {
+            if (i2 == 4 || i2 == 3) {
+                ye7.t1(i);
+                if (ye7.G2(user) && user.photo.has_video) {
+                    TLRPC.UserFull Z1 = ye7.t1(i).Z1(user.id);
+                    if (Z1 != null) {
+                        if (!user.photo.personal || (photo2 = Z1.personal_photo) == null || (arrayList4 = photo2.video_sizes) == null || arrayList4.isEmpty()) {
+                            TLRPC.Photo photo3 = Z1.profile_photo;
+                            if (photo3 == null || photo3.id != user.photo.photo_id || (arrayList3 = photo3.video_sizes) == null || arrayList3.isEmpty()) {
+                                TLRPC.Photo photo4 = Z1.fallback_photo;
+                                if (photo4 == null || photo4.id != user.photo.photo_id || (arrayList2 = photo4.video_sizes) == null || arrayList2.isEmpty()) {
+                                    TLRPC.Photo photo5 = Z1.profile_photo;
+                                    if (photo5 != null && (arrayList = photo5.video_sizes) != null && !arrayList.isEmpty()) {
+                                        photo = Z1.profile_photo;
+                                    }
+                                } else {
+                                    photo = Z1.fallback_photo;
+                                }
+                            } else {
+                                photo = Z1.profile_photo;
+                            }
+                        } else {
+                            photo = Z1.personal_photo;
+                        }
+                        if (photo != null) {
+                            ArrayList<TLRPC.VideoSize> arrayList5 = photo.video_sizes;
+                            if (i2 == 4) {
+                                return j(ad4.x(1000, arrayList5), photo);
+                            }
+                            TLRPC.VideoSize x = ad4.x(100, arrayList5);
+                            int i3 = 0;
+                            while (true) {
+                                if (i3 >= photo.video_sizes.size()) {
+                                    break;
+                                }
+                                if ("p".equals(photo.video_sizes.get(i3).type)) {
+                                    x = photo.video_sizes.get(i3);
+                                    break;
+                                }
+                                i3++;
+                            }
+                            return j(x, photo);
+                        }
+                    }
+                    photo = null;
+                    if (photo != null) {
+                    }
+                }
+            } else if (i2 != 2) {
+                TLRPC.FileLocation fileLocation = i2 == 0 ? userProfilePhoto.photo_big : userProfilePhoto.photo_small;
+                if (fileLocation != null) {
+                    if (user.access_hash != 0) {
+                        tL_inputPeerUser = new TLRPC.TL_inputPeerUser();
+                        tL_inputPeerUser.user_id = user.id;
+                        tL_inputPeerUser.access_hash = user.access_hash;
+                    } else if (user.fromMessageDialogId != 0 && user.fromMessageId != 0) {
+                        tL_inputPeerUser = new TLRPC.TL_inputPeerUserFromMessage();
+                        tL_inputPeerUser.user_id = user.id;
+                        tL_inputPeerUser.peer = ye7.t1(i).k1(user.fromMessageDialogId);
+                        tL_inputPeerUser.msg_id = user.fromMessageId;
+                    }
+                    TLRPC.InputPeer inputPeer = tL_inputPeerUser;
+                    int i4 = user.photo.dc_id;
+                    if (i4 == 0) {
+                        i4 = fileLocation.dc_id;
+                    }
+                    ep5 h = h(fileLocation, 0, null, null, inputPeer, i2, i4, null, null);
+                    h.s = user.photo.photo_id;
+                    return h;
+                }
+            } else if (userProfilePhoto.stripped_thumb != null) {
+                ep5 ep5Var = new ep5();
+                TLRPC.TL_photoStrippedSize tL_photoStrippedSize = new TLRPC.TL_photoStrippedSize();
+                ep5Var.k = tL_photoStrippedSize;
+                tL_photoStrippedSize.type = "s";
+                tL_photoStrippedSize.bytes = user.photo.stripped_thumb;
+                return ep5Var;
+            }
+        }
+        return null;
+    }
+
+    public static ep5 m(int i, int i2, TLObject tLObject) {
+        if (tLObject instanceof TLRPC.User) {
+            return l(i, i2, (TLRPC.User) tLObject);
+        }
+        if (tLObject instanceof TLRPC.Chat) {
+            return a(i2, (TLRPC.Chat) tLObject);
+        }
+        return null;
+    }
+
+    public static ep5 n(TLRPC.User user) {
+        return m(aec.t0, 2, user);
+    }
+
+    public static ep5 o(String str) {
+        if (str == null) {
+            return null;
+        }
+        ep5 ep5Var = new ep5();
+        ep5Var.g = str;
+        ep5Var.p = (byte) 2;
+        return ep5Var;
+    }
+
+    public static ep5 p(r0d r0dVar) {
+        if (r0dVar == null) {
+            return null;
+        }
+        ep5 ep5Var = new ep5();
+        if (r0dVar.f) {
+            ep5Var.g = r0dVar.a;
+            return ep5Var;
+        }
+        ep5Var.v = r0dVar;
+        ep5Var.r = r0dVar.d;
+        return ep5Var;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0019, code lost:
+    
+        if (r0.rich_message == null) goto L39;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0120  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0134  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0122  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static String s(Object obj, Object obj2, Object obj3) {
+        Object obj4;
+        String str;
+        ep5 ep5Var;
+        TLRPC.Message message;
+        if (!(obj instanceof TLRPC.WebPage)) {
+            if (obj instanceof s67) {
+                s67 s67Var = (s67) obj;
+                if (s67Var.D != 29) {
+                    TLRPC.Message message2 = s67Var.k;
+                    if (message2 != null) {
+                    }
+                }
+            }
+            str = "stripped" + ae4.o(obj);
+            if (f21.a && (obj instanceof s67) && (message = ((s67) obj).k) != null && message.rich_message != null) {
+                StringBuilder p = um8.p("[richmedia] strippedKey=", str, " fullObject=");
+                p.append(obj2 != null ? "null" : obj2.getClass().getSimpleName());
+                p.append(" stripped=");
+                mk9.s(obj3 != null ? obj3.getClass().getSimpleName() : "null", p);
+            }
+            return str;
+        }
+        if (!(obj2 instanceof ep5) || ((obj4 = (ep5Var = (ep5) obj2).i) == null && (obj4 = ep5Var.k) == null && (obj4 = ep5Var.l) == null)) {
+            obj4 = obj2;
+        }
+        if (obj4 == null) {
+            str = "stripped" + ae4.o(obj) + "_" + obj3;
+        } else if (obj4 instanceof TLRPC.Document) {
+            str = "stripped" + ae4.o(obj) + "_" + ((TLRPC.Document) obj4).id;
+        } else if (obj4 instanceof TLRPC.Photo) {
+            str = "stripped" + ae4.o(obj) + "_" + ((TLRPC.Photo) obj4).id;
+        } else if (obj4 instanceof TLRPC.PhotoSize) {
+            TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) obj4;
+            if (photoSize.location != null) {
+                str = "stripped" + ae4.o(obj) + "_" + photoSize.location.local_id + "_" + photoSize.location.volume_id;
+            } else {
+                str = "stripped" + ae4.o(obj);
+            }
+        } else {
+            if (obj4 instanceof TLRPC.FileLocation) {
+                TLRPC.FileLocation fileLocation = (TLRPC.FileLocation) obj4;
+                str = "stripped" + ae4.o(obj) + "_" + fileLocation.local_id + "_" + fileLocation.volume_id;
+            }
+            str = "stripped" + ae4.o(obj);
+        }
+        if (f21.a) {
+            StringBuilder p2 = um8.p("[richmedia] strippedKey=", str, " fullObject=");
+            p2.append(obj2 != null ? "null" : obj2.getClass().getSimpleName());
+            p2.append(" stripped=");
+            mk9.s(obj3 != null ? obj3.getClass().getSimpleName() : "null", p2);
+        }
+        return str;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final String q(Object obj, Object obj2, boolean z) {
+        if (this.h != null) {
+            return this.h.b.dc_id + "_" + this.h.b.id;
+        }
+        TLRPC.PhotoSize photoSize = this.k;
+        if ((photoSize instanceof TLRPC.TL_photoStrippedSize) || (photoSize instanceof TLRPC.TL_photoPathSize)) {
+            if (photoSize.bytes.length <= 0) {
+                return null;
+            }
+            if (obj2 != 0) {
+                this = obj2;
+            }
+            return s(obj, this, photoSize);
+        }
+        if (this.f != null) {
+            return this.f.volume_id + "_" + this.f.local_id;
+        }
+        r0d r0dVar = this.v;
+        if (r0dVar != null) {
+            return Utilities.a(r0dVar.a);
+        }
+        TLRPC.Document document = this.i;
+        if (document == null) {
+            String str = this.g;
+            if (str != null) {
+                return Utilities.a(str);
+            }
+            return null;
+        }
+        if (z || !(document instanceof rq3)) {
+            if (document.id == 0 || document.dc_id == 0) {
+                return null;
+            }
+            return this.i.dc_id + "_" + this.i.id;
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.i.dc_id);
+        sb.append("_");
+        sb.append(this.i.id);
+        sb.append("_");
+        TLRPC.ThemeSettings themeSettings = ((rq3) document).a;
+        sb.append(brb.q0(themeSettings));
+        sb.append("_");
+        sb.append(themeSettings.accent_color);
+        sb.append("_");
+        sb.append(themeSettings.message_colors.size() > 1 ? themeSettings.message_colors.get(1).intValue() : 0);
+        sb.append("_");
+        sb.append(themeSettings.message_colors.size() > 0 ? themeSettings.message_colors.get(0).intValue() : 0);
+        return sb.toString();
+    }
+
+    public final long r() {
+        int i;
+        TLRPC.PhotoSize photoSize = this.k;
+        if (photoSize == null) {
+            h1a h1aVar = this.h;
+            if (h1aVar != null) {
+                TLRPC.TL_secureFile tL_secureFile = h1aVar.b;
+                if (tL_secureFile != null) {
+                    return tL_secureFile.size;
+                }
+            } else {
+                TLRPC.Document document = this.i;
+                if (document != null) {
+                    return document.size;
+                }
+                r0d r0dVar = this.v;
+                if (r0dVar != null) {
+                    i = r0dVar.d;
+                }
+            }
+            return this.r;
+        }
+        i = photoSize.size;
+        return i;
     }
 }

@@ -1,278 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Rect;
-import android.view.Gravity;
-import android.view.KeyEvent;
-import android.view.LayoutInflater;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-import android.widget.PopupWindow;
-import android.widget.TextView;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+import java.net.Inet4Address;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import javax.net.SocketFactory;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class vqa extends p27 implements PopupWindow.OnDismissListener, View.OnKeyListener {
-    public y27 E;
-    public ViewTreeObserver F;
-    public boolean G;
-    public boolean H;
-    public int I;
-    public boolean K;
-    public final Context b;
-    public final f27 c;
-    public final c27 d;
-    public final boolean e;
-    public final int f;
-    public final int h;
-    public final x27 n;
-    public q27 w;
-    public View x;
-    public View y;
-    public final vp r = new vp(this, 6);
-    public final xc s = new xc(this, 19);
-    public int J = 0;
+public final class vqa {
+    public final SocketFactory a;
+    public final ra b;
+    public final short c;
+    public final int d;
+    public final short e;
 
-    public vqa(Context context, f27 f27Var, View view, int i, boolean z) {
-        this.b = context;
-        this.c = f27Var;
-        this.e = z;
-        this.d = new c27(f27Var, LayoutInflater.from(context), z, R.layout.abc_popup_menu_item_layout);
-        this.h = i;
-        Resources resources = context.getResources();
-        this.f = Math.max(resources.getDisplayMetrics().widthPixels / 2, resources.getDimensionPixelSize(R.dimen.abc_config_prefDialogWidth));
-        this.x = view;
-        this.n = new x27(context, null, i);
-        f27Var.b(this, context);
+    /* JADX WARN: Multi-variable type inference failed */
+    public vqa(SocketFactory socketFactory, ra raVar, int i, int i2, int i3) {
+        this.a = socketFactory;
+        this.b = raVar;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
     }
 
-    @Override // oka
-    public final boolean a() {
-        return !this.G && this.n.P.isShowing();
-    }
-
-    @Override // z27
-    public final boolean b(zdb zdbVar) {
-        boolean z;
-        if (zdbVar.hasVisibleItems()) {
-            s27 s27Var = new s27(this.b, zdbVar, this.y, this.e, this.h, 0);
-            y27 y27Var = this.E;
-            s27Var.h = y27Var;
-            p27 p27Var = s27Var.i;
-            if (p27Var != null) {
-                p27Var.h(y27Var);
-            }
-            int size = zdbVar.f.size();
-            int i = 0;
-            while (true) {
-                if (i >= size) {
-                    z = false;
-                    break;
-                }
-                MenuItem item = zdbVar.getItem(i);
-                if (item.isVisible() && item.getIcon() != null) {
-                    z = true;
-                    break;
-                }
-                i++;
-            }
-            s27Var.g = z;
-            p27 p27Var2 = s27Var.i;
-            if (p27Var2 != null) {
-                p27Var2.o(z);
-            }
-            s27Var.j = this.w;
-            this.w = null;
-            this.c.c(false);
-            x27 x27Var = this.n;
-            int i2 = x27Var.f;
-            int m = x27Var.m();
-            int i3 = this.J;
-            View view = this.x;
-            WeakHashMap weakHashMap = ihc.a;
-            if ((Gravity.getAbsoluteGravity(i3, view.getLayoutDirection()) & 7) == 5) {
-                i2 += this.x.getWidth();
-            }
-            if (!s27Var.b()) {
-                if (s27Var.e != null) {
-                    s27Var.d(i2, m, true, true);
-                }
-            }
-            y27 y27Var2 = this.E;
-            if (y27Var2 != null) {
-                y27Var2.z0(zdbVar);
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override // z27
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // oka
-    public final vr3 d() {
-        return this.n.c;
-    }
-
-    @Override // oka
-    public final void dismiss() {
-        if (a()) {
-            this.n.dismiss();
-        }
-    }
-
-    @Override // z27
-    public final void f(f27 f27Var, boolean z) {
-        if (f27Var == this.c) {
-            dismiss();
-            y27 y27Var = this.E;
-            if (y27Var != null) {
-                y27Var.f(f27Var, z);
+    public final Socket a(InetAddress[] inetAddressArr) {
+        nba nbaVar = new nba();
+        ArrayList arrayList = new ArrayList(inetAddressArr.length);
+        int i = 0;
+        ee eeVar = null;
+        int i2 = 0;
+        for (InetAddress inetAddress : inetAddressArr) {
+            int i3 = this.d;
+            if ((i3 != 2 || (inetAddress instanceof Inet4Address)) && (i3 != 3 || (inetAddress instanceof Inet6Address))) {
+                int i4 = i2 + this.e;
+                ee eeVar2 = new ee(i4, (byte) 17);
+                arrayList.add(new uqa(nbaVar, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, eeVar, eeVar2));
+                eeVar = eeVar2;
+                i2 = i4;
             }
         }
-    }
-
-    @Override // oka
-    public final void g() {
-        View view;
-        if (a()) {
-            return;
+        nbaVar.b = arrayList;
+        nbaVar.a = new CountDownLatch(((ArrayList) nbaVar.b).size());
+        ArrayList arrayList2 = (ArrayList) nbaVar.b;
+        int size = arrayList2.size();
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            ((uqa) obj).start();
         }
-        if (this.G || (view = this.x) == null) {
-            grb.i("StandardMenuPopup cannot be used without an anchor");
-            return;
+        ((CountDownLatch) nbaVar.a).await();
+        Socket socket = (Socket) nbaVar.c;
+        if (socket != null) {
+            return socket;
         }
-        this.y = view;
-        x27 x27Var = this.n;
-        op opVar = x27Var.P;
-        op opVar2 = x27Var.P;
-        opVar.setOnDismissListener(this);
-        x27Var.G = this;
-        x27Var.O = true;
-        opVar2.setFocusable(true);
-        View view2 = this.y;
-        boolean z = this.F == null;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        this.F = viewTreeObserver;
-        if (z) {
-            viewTreeObserver.addOnGlobalLayoutListener(this.r);
+        Exception exc = (Exception) nbaVar.d;
+        if (exc != null) {
+            throw exc;
         }
-        view2.addOnAttachStateChangeListener(this.s);
-        x27Var.F = view2;
-        x27Var.x = this.J;
-        boolean z2 = this.H;
-        Context context = this.b;
-        c27 c27Var = this.d;
-        if (!z2) {
-            this.I = p27.m(c27Var, context, this.f);
-            this.H = true;
-        }
-        x27Var.p(this.I);
-        opVar2.setInputMethodMode(2);
-        Rect rect = this.a;
-        x27Var.N = rect != null ? new Rect(rect) : null;
-        x27Var.g();
-        vr3 vr3Var = x27Var.c;
-        vr3Var.setOnKeyListener(this);
-        if (this.K) {
-            f27 f27Var = this.c;
-            if (f27Var.m != null) {
-                FrameLayout frameLayout = (FrameLayout) LayoutInflater.from(context).inflate(R.layout.abc_popup_menu_header_item_layout, (ViewGroup) vr3Var, false);
-                TextView textView = (TextView) frameLayout.findViewById(android.R.id.title);
-                if (textView != null) {
-                    textView.setText(f27Var.m);
-                }
-                frameLayout.setEnabled(false);
-                vr3Var.addHeaderView(frameLayout, null, false);
-            }
-        }
-        x27Var.n(c27Var);
-        x27Var.g();
-    }
-
-    @Override // z27
-    public final void h(y27 y27Var) {
-        this.E = y27Var;
-    }
-
-    @Override // z27
-    public final void j() {
-        this.H = false;
-        c27 c27Var = this.d;
-        if (c27Var != null) {
-            c27Var.notifyDataSetChanged();
-        }
-    }
-
-    @Override // p27
-    public final void n(View view) {
-        this.x = view;
-    }
-
-    @Override // p27
-    public final void o(boolean z) {
-        this.d.c = z;
-    }
-
-    @Override // android.widget.PopupWindow.OnDismissListener
-    public final void onDismiss() {
-        this.G = true;
-        this.c.c(true);
-        ViewTreeObserver viewTreeObserver = this.F;
-        if (viewTreeObserver != null) {
-            if (!viewTreeObserver.isAlive()) {
-                this.F = this.y.getViewTreeObserver();
-            }
-            this.F.removeGlobalOnLayoutListener(this.r);
-            this.F = null;
-        }
-        this.y.removeOnAttachStateChangeListener(this.s);
-        q27 q27Var = this.w;
-        if (q27Var != null) {
-            q27Var.onDismiss();
-        }
-    }
-
-    @Override // android.view.View.OnKeyListener
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        if (keyEvent.getAction() != 1 || i != 82) {
-            return false;
-        }
-        dismiss();
-        return true;
-    }
-
-    @Override // p27
-    public final void p(int i) {
-        this.J = i;
-    }
-
-    @Override // p27
-    public final void q(int i) {
-        this.n.f = i;
-    }
-
-    @Override // p27
-    public final void r(PopupWindow.OnDismissListener onDismissListener) {
-        this.w = (q27) onDismissListener;
-    }
-
-    @Override // p27
-    public final void s(boolean z) {
-        this.K = z;
-    }
-
-    @Override // p27
-    public final void t(int i) {
-        this.n.j(i);
+        throw new z1d(44, "No viable interface to connect");
     }
 }

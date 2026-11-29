@@ -1,416 +1,468 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Bundle;
-import android.text.SpannableString;
-import android.text.TextUtils;
+import android.graphics.SurfaceTexture;
+import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
+import android.os.CancellationSignal;
+import android.util.SparseBooleanArray;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class n41 extends n9c implements fn7 {
-    public static id e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class n41 implements t96, ht7, to6, kic, d39 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public Object c;
 
-    public static int c0(ArrayList arrayList) {
-        char c = 65535;
-        boolean z = false;
-        for (int i = 0; i < arrayList.size(); i++) {
-            TLRPC.PrivacyRule privacyRule = (TLRPC.PrivacyRule) arrayList.get(i);
-            if (!(privacyRule instanceof TLRPC.TL_privacyValueAllowChatParticipants)) {
-                if (!(privacyRule instanceof TLRPC.TL_privacyValueDisallowChatParticipants)) {
-                    if (!(privacyRule instanceof TLRPC.TL_privacyValueAllowUsers)) {
-                        if (!(privacyRule instanceof TLRPC.TL_privacyValueDisallowUsers)) {
-                            if (!(privacyRule instanceof TLRPC.TL_privacyValueAllowPremium) && c == 65535) {
-                                c = privacyRule instanceof TLRPC.TL_privacyValueAllowAll ? (char) 0 : privacyRule instanceof TLRPC.TL_privacyValueDisallowAll ? (char) 1 : (char) 2;
+    public n41(boolean z, boolean z2, boolean z3) {
+        this.a = (byte) 8;
+        this.b = z || z2 || z3;
+    }
+
+    @Override // t96
+    public final void I(int i, int i2) {
+        this.b = true;
+        ((aa9) this.c).p(i, i2);
+    }
+
+    @Override // to6
+    public final boolean R(String str, MediaCodecInfo.CodecCapabilities codecCapabilities) {
+        return codecCapabilities.isFeatureRequired(str);
+    }
+
+    @Override // t96
+    public final void R0(int i, int i2) {
+        ((aa9) this.c).n(i, i2, null);
+    }
+
+    @Override // to6
+    public final int V() {
+        MediaCodecInfo[] mediaCodecInfoArr = (MediaCodecInfo[]) this.c;
+        if (mediaCodecInfoArr == null) {
+            mediaCodecInfoArr = new MediaCodecList(this.b ? 1 : 0).getCodecInfos();
+            this.c = mediaCodecInfoArr;
+        }
+        return mediaCodecInfoArr.length;
+    }
+
+    @Override // d39
+    public final void a(c39 c39Var, int i) {
+        StringBuilder sb = (StringBuilder) this.c;
+        if (this.b) {
+            this.b = false;
+        } else {
+            sb.append(", ");
+        }
+        sb.append(i);
+    }
+
+    public final void b(int i) {
+        kze.p(!this.b);
+        ((SparseBooleanArray) this.c).append(i, true);
+    }
+
+    public final void c(pl4 pl4Var) {
+        for (int i = 0; i < pl4Var.a.size(); i++) {
+            b(pl4Var.a(i));
+        }
+    }
+
+    public final void d(int... iArr) {
+        for (int i : iArr) {
+            b(i);
+        }
+    }
+
+    @Override // ht7
+    public final void d1(Object obj) {
+        this.b = true;
+        SignInHubActivity signInHubActivity = (SignInHubActivity) ((e29) this.c).b;
+        signInHubActivity.setResult(signInHubActivity.S, signInHubActivity.T);
+        signInHubActivity.finish();
+    }
+
+    @Override // to6
+    public final MediaCodecInfo e(int i) {
+        MediaCodecInfo[] mediaCodecInfoArr = (MediaCodecInfo[]) this.c;
+        if (mediaCodecInfoArr == null) {
+            mediaCodecInfoArr = new MediaCodecList(this.b ? 1 : 0).getCodecInfos();
+            this.c = mediaCodecInfoArr;
+        }
+        return mediaCodecInfoArr[i];
+    }
+
+    @Override // t96
+    public final void f(int i, int i2) {
+        this.b = true;
+        ((aa9) this.c).j(i, i2);
+    }
+
+    public final pl4 g() {
+        kze.p(!this.b);
+        this.b = true;
+        return new pl4((SparseBooleanArray) this.c);
+    }
+
+    public final void h() {
+        synchronized (this) {
+            if (this.b) {
+                return;
+            }
+            this.b = true;
+            CancellationSignal cancellationSignal = (CancellationSignal) this.c;
+            if (cancellationSignal != null) {
+                try {
+                    cancellationSignal.cancel();
+                } catch (Throwable th) {
+                    synchronized (this) {
+                        notifyAll();
+                        throw th;
+                    }
+                }
+            }
+            synchronized (this) {
+                notifyAll();
+            }
+        }
+    }
+
+    public final boolean i() {
+        return this.b;
+    }
+
+    public final boolean j(int i, CharSequence charSequence) {
+        if (charSequence == null || i < 0 || charSequence.length() - i < 0) {
+            vr8.c();
+            return false;
+        }
+        if (((yk2) this.c) == null) {
+            return i();
+        }
+        char c = 2;
+        for (int i2 = 0; i2 < i && c == 2; i2++) {
+            byte directionality = Character.getDirectionality(charSequence.charAt(i2));
+            n41 n41Var = fob.a;
+            if (directionality != 0) {
+                if (directionality != 1 && directionality != 2) {
+                    switch (directionality) {
+                        case 14:
+                        case 15:
+                            break;
+                        case 16:
+                        case 17:
+                            break;
+                        default:
+                            c = 2;
+                            break;
+                    }
+                }
+                c = 0;
+            }
+            c = 1;
+        }
+        if (c == 0) {
+            return true;
+        }
+        if (c != 1) {
+            return i();
+        }
+        return false;
+    }
+
+    public final void k() {
+        this.b = false;
+    }
+
+    public final void l(char c) {
+        wk1 wk1Var = (wk1) this.c;
+        wk1Var.a(wk1Var.c, 1);
+        char[] cArr = wk1Var.b;
+        int i = wk1Var.c;
+        wk1Var.c = i + 1;
+        cArr[i] = c;
+    }
+
+    public final void m(String str) {
+        int i;
+        str.getClass();
+        wk1 wk1Var = (wk1) this.c;
+        wk1Var.a(wk1Var.c, str.length() + 2);
+        char[] cArr = wk1Var.b;
+        int i2 = wk1Var.c;
+        int i3 = i2 + 1;
+        cArr[i2] = '\"';
+        int length = str.length();
+        str.getChars(0, length, cArr, i3);
+        int i4 = length + i3;
+        int i5 = i3;
+        while (i5 < i4) {
+            char c = cArr[i5];
+            byte[] bArr = agb.b;
+            if (c < bArr.length && bArr[c] != 0) {
+                int length2 = str.length();
+                for (int i6 = i5 - i3; i6 < length2; i6++) {
+                    wk1Var.a(i5, 2);
+                    char charAt = str.charAt(i6);
+                    byte[] bArr2 = agb.b;
+                    if (charAt < bArr2.length) {
+                        byte b = bArr2[charAt];
+                        if (b == 0) {
+                            i = i5 + 1;
+                            wk1Var.b[i5] = charAt;
+                        } else {
+                            if (b == 1) {
+                                String str2 = agb.a[charAt];
+                                str2.getClass();
+                                wk1Var.a(i5, str2.length());
+                                str2.getChars(0, str2.length(), wk1Var.b, i5);
+                                int length3 = str2.length() + i5;
+                                wk1Var.c = length3;
+                                i5 = length3;
+                            } else {
+                                char[] cArr2 = wk1Var.b;
+                                cArr2[i5] = '\\';
+                                cArr2[i5 + 1] = (char) b;
+                                i5 += 2;
+                                wk1Var.c = i5;
                             }
+                        }
+                    } else {
+                        i = i5 + 1;
+                        wk1Var.b[i5] = charAt;
+                    }
+                    i5 = i;
+                }
+                wk1Var.a(i5, 1);
+                wk1Var.b[i5] = '\"';
+                wk1Var.c = i5 + 1;
+                return;
+            }
+            i5++;
+        }
+        cArr[i4] = '\"';
+        wk1Var.c = i4 + 1;
+    }
+
+    @Override // kic
+    public final void onError(mic micVar, Exception exc) {
+        View findViewWithTag;
+        PhotoViewer photoViewer = (PhotoViewer) this.c;
+        if (photoViewer.G2 == micVar) {
+            fd4.g(exc, true);
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = photoViewer.p0.b;
+            if (actionBarPopupWindow$ActionBarPopupWindowLayout == null || (findViewWithTag = actionBarPopupWindow$ActionBarPopupWindowLayout.findViewWithTag(10)) == null || findViewWithTag.getVisibility() != 0) {
+                return;
+            }
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, photoViewer.w2, photoViewer.E);
+            String M0 = nd6.M0(R.string.AppName, "AppName");
+            ie ieVar = alertDialog$Builder.a;
+            ieVar.S = M0;
+            ieVar.U = nd6.M0(2131752511, null);
+            alertDialog$Builder.j(nd6.M0(2131747512, "Open"), new ez7(this, (byte) 9));
+            alertDialog$Builder.g(nd6.M0(2131752538, "Cancel"), null);
+            photoViewer.b2(alertDialog$Builder);
+        }
+    }
+
+    @Override // kic
+    public final void onRenderedFirstFrame() {
+        PhotoViewer photoViewer = (PhotoViewer) this.c;
+        byte b = 1;
+        if (!photoViewer.H3) {
+            photoViewer.H3 = true;
+            photoViewer.f0.invalidate();
+        }
+        if (!photoViewer.E2) {
+            photoViewer.D0();
+            photoViewer.q(false);
+        }
+        if (photoViewer.F2 != null) {
+            mic micVar = photoViewer.G2;
+            if (micVar == null || !micVar.W) {
+                hm.d3(new le8(this, b), 64L);
+            }
+        }
+    }
+
+    @Override // kic
+    public final void onStateChanged(boolean z, int i) {
+        mic micVar;
+        int i2;
+        qhc qhcVar;
+        PhotoViewer photoViewer = (PhotoViewer) this.c;
+        mic micVar2 = photoViewer.G2;
+        if (micVar2 != null) {
+            micVar2.s0(gp.w() || photoViewer.r);
+        }
+        if (this.b && (micVar = photoViewer.G2) != null && micVar.U() != -9223372036854775807L) {
+            this.b = false;
+            if (photoViewer.X6.isEmpty() && photoViewer.d7.isEmpty() && photoViewer.Z6.isEmpty() && !photoViewer.g7.isEmpty() && (i2 = photoViewer.P4) >= 0 && i2 < photoViewer.g7.size()) {
+                Object obj = photoViewer.g7.get(photoViewer.P4);
+                if (obj instanceof lq6) {
+                    lq6 lq6Var = (lq6) obj;
+                    if (lq6Var.b && (qhcVar = lq6Var.s) != null) {
+                        photoViewer.G2.o0((long) (qhcVar.d * r2.U()));
+                        vd8 vd8Var = photoViewer.Y7;
+                        if (vd8Var != null) {
+                            vd8Var.setProgress(lq6Var.s.d);
                         }
                     }
                 }
-                z = true;
             }
         }
-        if (c == 0 || (c == 65535 && z)) {
-            return 0;
-        }
-        return c == 2 ? 2 : 1;
+        photoViewer.M2(i, z);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r11v0, types: [org.telegram.ui.ActionBar.AlertDialog$Builder] */
-    public static void f0(Activity activity, int i, TL_account.TL_businessChatLink tL_businessChatLink, vnb vnbVar) {
-        e Q = LaunchActivity.Q();
-        Activity W = hl.W(activity);
-        View currentFocus = W != null ? W.getCurrentFocus() : null;
-        byte b = 1;
-        byte b2 = 0;
-        boolean z = Q != null && (Q.getFragmentView() instanceof wma) && ((wma) Q.getFragmentView()).Q() > hl.L(20.0f);
-        id[] idVarArr = new id[1];
-        ?? ndVar = z ? new nd(0, vnbVar, activity) : new AlertDialog$Builder(0, vnbVar, activity);
-        String M0 = ob6.M0(2131752680, null);
-        id idVar = ndVar.a;
-        idVar.S = M0;
-        k41 k41Var = new k41(activity, vnbVar);
-        ls6.d0(i).O(hl.F0(), true);
-        k41Var.setInputType(49153);
-        k41Var.setTextSize(1, 18.0f);
-        k41Var.setText(tL_businessChatLink.title);
-        int i2 = aob.j5;
-        yob.X(k41Var, i2, vnbVar);
-        yob.l(k41Var, 34, aob.Oi, vnbVar);
-        yob.l(k41Var, 30, aob.Ne, null);
-        k41Var.setHintText(ob6.M0(2131752682, null));
-        k41Var.setSingleLine(true);
-        k41Var.setFocusable(true);
-        yob.F(k41Var, aob.k6, aob.l6, aob.p7, vnbVar);
-        k41Var.setImeOptions(6);
-        k41Var.setBackgroundDrawable(null);
-        k41Var.setPadding(0, 0, hl.L(42.0f), 0);
-        LinearLayout m = bs2.m(activity, 1);
-        TextView textView = new TextView(activity);
-        yob.X(textView, i2, vnbVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setText(ob6.M0(2131752681, null));
-        m.addView(textView, tre.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
-        m.addView(k41Var, tre.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
-        ndVar.n(m);
-        idVar.a = hl.L(292.0f);
-        k41Var.setOnEditorActionListener(new af(k41Var, i, tL_businessChatLink, idVarArr, currentFocus, (byte) 1));
-        ndVar.j(ob6.M0(2131751319, null), new bf(k41Var, i, tL_businessChatLink, b));
-        ndVar.g(ob6.M0(2131752570, null), new rm0((byte) 14));
-        if (z) {
-            e = idVar;
-            idVarArr[0] = idVar;
-            idVar.setOnDismissListener(new i41(currentFocus, (byte) 0));
-            e.setOnShowListener(new ig(k41Var, (byte) 2));
-            e.q(250L);
-        } else {
-            idVar.P = new y0(currentFocus, k41Var, (byte) 11);
-            idVarArr[0] = idVar;
-            idVar.setOnDismissListener(new o1(k41Var, (byte) 9));
-            idVarArr[0].setOnShowListener(new j41(b2, currentFocus, k41Var));
-            idVarArr[0].show();
-        }
-        idVarArr[0].k0 = false;
-        k41Var.setSelection(k41Var.getText().length());
-    }
-
-    @Override // n9c
-    public final void Y(ArrayList arrayList, l9c l9cVar) {
-        rmb rmbVar = null;
-        String M0 = ob6.M0(2131752691, null);
-        String M02 = ob6.M0(2131752684, null);
-        b8c b8cVar = new b8c(2);
-        b8cVar.m = M0;
-        b8cVar.p = M02;
-        b8cVar.k = R.raw.biz_links;
-        arrayList.add(b8cVar);
-        l9cVar.V();
-        r41 d = r41.d(this.currentAccount);
-        if (d.b.size() < uc7.s1(d.a).l4.u2.f()) {
-            b8c c = b8c.c(1, R.drawable.menu_link_create, ob6.M0(2131752690, null));
-            c.r = true;
-            arrayList.add(c);
-        }
-        ArrayList arrayList2 = r41.d(this.currentAccount).b;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            m41 m41Var = new m41();
-            m41Var.a = (TL_account.TL_businessChatLink) obj;
-            b8c b8cVar2 = new b8c(29);
-            b8cVar2.H = m41Var;
-            arrayList.add(b8cVar2);
-        }
-        l9cVar.U();
-        TLRPC.User f = yac.h(this.currentAccount).f();
-        String k = c00.k(new StringBuilder(), uc7.s1(this.currentAccount).N2, "/");
-        ArrayList arrayList3 = new ArrayList(2);
-        String p = lbc.p(f);
-        if (p != null) {
-            arrayList3.add(k.concat(p));
-        }
-        ArrayList v = lv2.r(this.currentAccount).v(6);
-        ArrayList v2 = lv2.r(this.currentAccount).v(7);
-        if (!TextUtils.isEmpty(f.phone) && v != null && v2 != null && (c0(v) != 1 || c0(v2) != 2)) {
-            StringBuilder l = c00.l(k, "+");
-            l.append(f.phone);
-            arrayList3.add(l.toString());
-        }
-        if (arrayList3.isEmpty()) {
-            return;
-        }
-        String a0 = arrayList3.size() == 2 ? ob6.a0(null, null, 2131752685, arrayList3.get(0), arrayList3.get(1)) : ob6.a0(null, null, 2131752686, arrayList3.get(0));
-        SpannableString spannableString = new SpannableString(a0);
-        int size2 = arrayList3.size();
-        while (i < size2) {
-            Object obj2 = arrayList3.get(i);
-            i++;
-            String str = (String) obj2;
-            int indexOf = a0.indexOf(str);
-            if (indexOf > -1) {
-                vi viVar = new vi(c00.i("https://", str), rmbVar);
-                viVar.f = this;
-                spannableString.setSpan(viVar, indexOf, str.length() + indexOf, 33);
-            }
-        }
-        arrayList.add(b8c.C(spannableString));
-    }
-
-    @Override // n9c
-    public final CharSequence Z() {
-        return ob6.M0(2131752691, null);
-    }
-
-    @Override // n9c
-    public final boolean b0(b8c b8cVar, View view) {
-        final byte b = 0;
-        if (b8cVar.a == 29) {
-            Object obj = b8cVar.H;
-            if (obj instanceof m41) {
-                final TL_account.TL_businessChatLink tL_businessChatLink = ((m41) obj).a;
-                fu5 I = fu5.I(this, view);
-                I.b(R.drawable.msg_copy, ob6.M0(2131751732, null), new fv0(tL_businessChatLink, (byte) 10), false);
-                final byte b2 = 2;
-                I.b(R.drawable.msg_share, ob6.M0(2131748679, null), new Runnable(this) { // from class: h41
-                    public final /* synthetic */ n41 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TL_account.TL_businessChatLink tL_businessChatLink2 = tL_businessChatLink;
-                        n41 n41Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                n41Var.d0(tL_businessChatLink2);
-                                break;
-                            case 1:
-                                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, n41Var.getResourceProvider(), n41Var.getParentActivity());
-                                String M0 = ob6.M0(2131752688, null);
-                                id idVar = alertDialog$Builder.a;
-                                idVar.S = M0;
-                                idVar.U = ob6.M0(2131752689, null);
-                                alertDialog$Builder.j(ob6.M0(2131746048, null), new h01(n41Var, tL_businessChatLink2, (byte) 2));
-                                alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-                                n41Var.showDialog(idVar);
-                                TextView textView = (TextView) idVar.c(-1);
-                                if (textView != null) {
-                                    yob.X(textView, aob.q7, n41Var.getResourceProvider());
-                                    break;
-                                }
-                                break;
-                            default:
-                                Intent intent = new Intent(n41Var.getParentActivity(), (Class<?>) LaunchActivity.class);
-                                intent.setAction("android.intent.action.SEND");
-                                intent.setType("text/plain");
-                                intent.putExtra("android.intent.extra.TEXT", tL_businessChatLink2.link);
-                                n41Var.startActivityForResult(intent, 500);
-                                break;
-                        }
-                    }
-                }, false);
-                I.b(R.drawable.msg_edit, ob6.M0(2131746005, null), new Runnable(this) { // from class: h41
-                    public final /* synthetic */ n41 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b;
-                        TL_account.TL_businessChatLink tL_businessChatLink2 = tL_businessChatLink;
-                        n41 n41Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                n41Var.d0(tL_businessChatLink2);
-                                break;
-                            case 1:
-                                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, n41Var.getResourceProvider(), n41Var.getParentActivity());
-                                String M0 = ob6.M0(2131752688, null);
-                                id idVar = alertDialog$Builder.a;
-                                idVar.S = M0;
-                                idVar.U = ob6.M0(2131752689, null);
-                                alertDialog$Builder.j(ob6.M0(2131746048, null), new h01(n41Var, tL_businessChatLink2, (byte) 2));
-                                alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-                                n41Var.showDialog(idVar);
-                                TextView textView = (TextView) idVar.c(-1);
-                                if (textView != null) {
-                                    yob.X(textView, aob.q7, n41Var.getResourceProvider());
-                                    break;
-                                }
-                                break;
-                            default:
-                                Intent intent = new Intent(n41Var.getParentActivity(), (Class<?>) LaunchActivity.class);
-                                intent.setAction("android.intent.action.SEND");
-                                intent.setType("text/plain");
-                                intent.putExtra("android.intent.extra.TEXT", tL_businessChatLink2.link);
-                                n41Var.startActivityForResult(intent, 500);
-                                break;
-                        }
-                    }
-                }, false);
-                final byte b3 = 1;
-                I.b(R.drawable.msg_delete, ob6.M0(2131751563, null), new Runnable(this) { // from class: h41
-                    public final /* synthetic */ n41 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TL_account.TL_businessChatLink tL_businessChatLink2 = tL_businessChatLink;
-                        n41 n41Var = this.b;
-                        switch (b32) {
-                            case 0:
-                                n41Var.d0(tL_businessChatLink2);
-                                break;
-                            case 1:
-                                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, n41Var.getResourceProvider(), n41Var.getParentActivity());
-                                String M0 = ob6.M0(2131752688, null);
-                                id idVar = alertDialog$Builder.a;
-                                idVar.S = M0;
-                                idVar.U = ob6.M0(2131752689, null);
-                                alertDialog$Builder.j(ob6.M0(2131746048, null), new h01(n41Var, tL_businessChatLink2, (byte) 2));
-                                alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-                                n41Var.showDialog(idVar);
-                                TextView textView = (TextView) idVar.c(-1);
-                                if (textView != null) {
-                                    yob.X(textView, aob.q7, n41Var.getResourceProvider());
-                                    break;
-                                }
-                                break;
-                            default:
-                                Intent intent = new Intent(n41Var.getParentActivity(), (Class<?>) LaunchActivity.class);
-                                intent.setAction("android.intent.action.SEND");
-                                intent.setType("text/plain");
-                                intent.putExtra("android.intent.extra.TEXT", tL_businessChatLink2.link);
-                                n41Var.startActivityForResult(intent, 500);
-                                break;
-                        }
-                    }
-                }, true);
-                I.X(this.a.W0(view, false));
-                I.a0();
-                return true;
-            }
-        }
+    @Override // kic
+    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
         return false;
     }
 
-    @Override // n9c, org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        super.createView(context);
-        this.simpleActionBar.setTitle(ob6.M0(2131752691, null));
-        this.b.setBackground(null);
-        this.a.s1();
-        this.a.setSectionsDrawBackground(true);
-        this.a.g3.r = false;
-        return this.fragmentView;
+    @Override // kic
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        hm.c3(new le8(this, (byte) 0));
     }
 
-    public final void d0(TL_account.TL_businessChatLink tL_businessChatLink) {
-        f0(getParentActivity(), this.currentAccount, tL_businessChatLink, this.resourceProvider);
-    }
-
-    @Override // fn7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        l9c l9cVar;
-        if (i == jn7.J1 || i == jn7.k0) {
-            wa waVar = this.a;
-            if (waVar == null || (l9cVar = waVar.g3) == null) {
-                return;
+    @Override // kic
+    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
+        PhotoViewer photoViewer = (PhotoViewer) this.c;
+        if (photoViewer.z2 != null) {
+            float f2 = i * f;
+            int i4 = (int) f2;
+            photoViewer.V = i4;
+            float f3 = i2;
+            photoViewer.W = (int) (f * f3);
+            photoViewer.I0();
+            ne8 ne8Var = photoViewer.z2;
+            float f4 = i2 == 0 ? 1.0f : f2 / f3;
+            byte b = 0;
+            ne8Var.a(f4, 0);
+            if (photoViewer.C2 instanceof mhc) {
+                ((mhc) photoViewer.C2).setHDRInfo(photoViewer.G2.V(null));
+                mhc mhcVar = (mhc) photoViewer.C2;
+                mhcVar.d = i4;
+                mhcVar.e = i2;
+                vg4 vg4Var = mhcVar.b;
+                if (vg4Var != null) {
+                    vg4Var.postRunnable(new sg4(vg4Var, i4, i2, b));
+                }
+                if (photoViewer.d2 == 1) {
+                    photoViewer.I1();
+                }
             }
-            l9cVar.O(true);
+            photoViewer.I3 = true;
+        }
+    }
+
+    public final void p(twe tweVar) {
+        if (this.b) {
+            xod.h("BillingLogger", "Skipping logging since initialization failed.");
             return;
         }
-        if (i != jn7.K1) {
-            if (i == jn7.L1) {
-                r41.d(this.currentAccount).a(this, ((TL_account.TL_businessChatLink) objArr[0]).link);
+        try {
+            ((h8c) this.c).a(pa0.a(tweVar), new okb((byte) 19));
+        } catch (Throwable unused) {
+            xod.h("BillingLogger", "logging failed.");
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 6:
+                return ((e29) this.c).toString();
+            default:
+                return super.toString();
+        }
+    }
+
+    @Override // to6
+    public final boolean v(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities) {
+        return codecCapabilities.isFeatureSupported(str);
+    }
+
+    @Override // to6
+    public final boolean v0() {
+        return true;
+    }
+
+    @Override // t96
+    public final void x0(int i, int i2) {
+        this.b = true;
+        ((aa9) this.c).q(i, i2);
+    }
+
+    public /* synthetic */ n41(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+    }
+
+    public /* synthetic */ n41(Object obj, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = true;
+    }
+
+    public final void n() {
+    }
+
+    public final void o() {
+    }
+
+    public n41() {
+        this.a = (byte) 5;
+        this.c = new SparseBooleanArray();
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public n41(yk2 yk2Var, boolean z) {
+        this((byte) 11, (Object) yk2Var, false);
+        this.a = (byte) 11;
+        this.b = z;
+    }
+
+    public n41(fl6 fl6Var, boolean z) {
+        this.a = (byte) 7;
+        this.c = fl6Var;
+        this.b = z;
+    }
+
+    public n41(wbd wbdVar, e29 e29Var) {
+        this.a = (byte) 6;
+        this.b = false;
+        this.c = e29Var;
+    }
+
+    @Override // kic
+    public final void onSeekFinished(uk ukVar) {
+    }
+
+    @Override // kic
+    public final void onSeekStarted(uk ukVar) {
+    }
+
+    public /* synthetic */ n41(byte b) {
+        this.a = b;
+    }
+
+    @Override // kic
+    public final void onRenderedFirstFrame(uk ukVar) {
+        long j = ukVar.e;
+        PhotoViewer photoViewer = (PhotoViewer) this.c;
+        if (j == photoViewer.d8) {
+            photoViewer.c8 = j;
+            photoViewer.d8 = -1L;
+            photoViewer.n();
+        }
+        if (photoViewer.F2 != null) {
+            mic micVar = photoViewer.G2;
+            if (micVar == null || !micVar.W) {
+                hm.d3(new le8(this, (byte) 2), 64L);
             }
-        } else {
-            TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) objArr[0];
-            Bundle j = qu6.j(6, "chatMode");
-            j.putString("business_link", tL_businessChatLink.link);
-            presentFragment(new zu1(j));
         }
-    }
-
-    public final /* synthetic */ void e0(TL_account.TL_businessChatLink tL_businessChatLink) {
-        r41.d(this.currentAccount).a(this, tL_businessChatLink.link);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final d79 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onBackPressed(boolean z) {
-        id idVar = e;
-        if (idVar == null || !idVar.isShowing()) {
-            return super.onBackPressed(z);
-        }
-        if (!z) {
-            return false;
-        }
-        e.dismiss();
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, jn7.J1);
-        getNotificationCenter().b(this, jn7.K1);
-        getNotificationCenter().b(this, jn7.L1);
-        getNotificationCenter().b(this, jn7.k0);
-        r41 d = r41.d(this.currentAccount);
-        if (d.d) {
-            d.e(false, true);
-        } else {
-            d.e(true, true);
-        }
-        lv2.r(this.currentAccount).D(false);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, jn7.J1);
-        getNotificationCenter().n(this, jn7.K1);
-        getNotificationCenter().n(this, jn7.L1);
-        getNotificationCenter().n(this, jn7.k0);
-        v21.e();
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

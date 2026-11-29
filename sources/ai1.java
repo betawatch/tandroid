@@ -1,48 +1,38 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ai1 implements View.OnClickListener {
+public final /* synthetic */ class ai1 implements rfc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gi1 b;
+    public final /* synthetic */ wi1 b;
 
-    public /* synthetic */ ai1(gi1 gi1Var, byte b) {
+    public /* synthetic */ ai1(wi1 wi1Var, byte b) {
         this.a = b;
-        this.b = gi1Var;
+        this.b = wi1Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // rfc
+    public final void a(Object obj) {
         byte b = this.a;
-        gi1 gi1Var = this.b;
+        wi1 wi1Var = this.b;
         switch (b) {
             case 0:
-                gi1Var.g0(view);
+                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj;
+                wi1Var.F = wallPaper;
+                wi1Var.G = wallPaper;
+                wi1Var.H = wallPaper;
+                wi1Var.e1(false);
+                wi1Var.h1(false);
+                hm.d3(new bi1(wi1Var, (byte) 0), 350L);
                 break;
             case 1:
-                gi1Var.x.n(gi1Var.E != null, new xh1(gi1Var, (byte) 2), new o1(gi1Var, (byte) 11), 0);
-                gi1Var.L.H(0);
-                gi1Var.L.K(43);
-                gi1Var.n.d();
-                break;
-            case 2:
-                if (!gi1Var.l0) {
-                    gi1Var.k0();
-                    break;
-                } else if (gi1Var.c0) {
-                    gi1Var.c0 = false;
-                    gi1Var.m0();
-                    break;
-                }
+                wi1Var.X0((wh1) obj);
                 break;
             default:
-                if (!gi1Var.c0) {
-                    gi1Var.c0 = true;
-                    gi1Var.m0();
-                    break;
-                }
+                wi1Var.d1((TL_stories.TL_premium_boostsStatus) obj);
                 break;
         }
     }

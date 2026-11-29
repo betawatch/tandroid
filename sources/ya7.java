@@ -1,59 +1,89 @@
 // default package
 
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ya7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uc7 b;
-    public final /* synthetic */ TLRPC.Dialog c;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ ye7 b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ ya7(uc7 uc7Var, TLRPC.Dialog dialog, byte b) {
-        this.a = b;
-        this.b = uc7Var;
-        this.c = dialog;
+    public /* synthetic */ ya7(ye7 ye7Var, long j, TLObject tLObject) {
+        this.b = ye7Var;
+        this.d = j;
+        this.c = tLObject;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLRPC.Dialog dialog = this.c;
-        uc7 uc7Var = this.b;
+        long j = this.d;
+        TLObject tLObject = this.c;
+        ye7 ye7Var = this.b;
         switch (b) {
             case 0:
-                if (f11.a) {
-                    cc4.b("checkLastDialogMessage for " + dialog.id + " has not message");
+                ye7Var.k0.l(j);
+                if (tLObject != null) {
+                    TLRPC.TL_messages_peerSettings tL_messages_peerSettings = (TLRPC.TL_messages_peerSettings) tLObject;
+                    TLRPC.PeerSettings peerSettings = tL_messages_peerSettings.settings;
+                    ye7Var.k4(tL_messages_peerSettings.users, false);
+                    ye7Var.d4(tL_messages_peerSettings.chats, false);
+                    ye7Var.G4(j, peerSettings);
+                    break;
                 }
-                if (uc7Var.getMediaDataController().T(dialog.id, 0L) == null) {
-                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) uc7Var.R.f(dialog.id);
-                    if (dialog2 != null) {
-                        if (f11.a) {
-                            StringBuilder sb = new StringBuilder("checkLastDialogMessage for ");
-                            sb.append(dialog.id);
-                            sb.append(" current dialog top message ");
-                            c00.q(dialog2.top_message, sb);
-                        }
-                        if (dialog2.top_message == 0) {
-                            uc7Var.V(3, dialog.id, false);
-                            break;
-                        }
-                    } else {
-                        if (f11.a) {
-                            cc4.b("checkLastDialogMessage for " + dialog.id + " current dialog not found");
-                        }
-                        kf7 messagesStorage = uc7Var.getMessagesStorage();
-                        messagesStorage.a.c(new cq6((Object) messagesStorage, dialog.id, (Object) new ya7(uc7Var, dialog, (byte) 2), (byte) 19));
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                uc7Var.U0.e(dialog.id);
                 break;
             default:
-                uc7Var.V(3, dialog.id, false);
+                TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
+                TLRPC.User Y1 = ye7Var.Y1(Long.valueOf(ye7Var.getUserConfig().e()));
+                if (Y1 == null) {
+                    Y1 = ye7Var.getUserConfig().f();
+                    ye7Var.j4(Y1, false, false);
+                } else {
+                    ye7Var.getUserConfig().v(Y1);
+                }
+                if (Y1 != null) {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(Y1);
+                    ye7Var.getMessagesStorage().n1(arrayList, null, false, true);
+                    if (tL_photos_photo.photo instanceof TLRPC.TL_photo) {
+                        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
+                        Y1.photo = tL_userProfilePhoto;
+                        tL_userProfilePhoto.has_video = !tL_photos_photo.photo.video_sizes.isEmpty();
+                        TLRPC.UserProfilePhoto userProfilePhoto = Y1.photo;
+                        TLRPC.Photo photo = tL_photos_photo.photo;
+                        userProfilePhoto.photo_id = photo.id;
+                        userProfilePhoto.photo_small = ad4.w(photo.sizes, op7.f2, false, null, false).location;
+                        Y1.photo.photo_big = ad4.w(tL_photos_photo.photo.sizes, 800, false, null, false).location;
+                        Y1.photo.dc_id = tL_photos_photo.photo.dc_id;
+                    } else {
+                        Y1.photo = new TLRPC.TL_userProfilePhotoEmpty();
+                    }
+                    TLRPC.UserFull Z1 = ye7Var.Z1(j);
+                    if (Z1 != null) {
+                        Z1.profile_photo = tL_photos_photo.photo;
+                        ye7Var.getMessagesStorage().l2(Z1, false);
+                    }
+                    ye7Var.getUserConfig().f().photo = Y1.photo;
+                    ye7Var.j4(Y1, false, false);
+                    ye7Var.getNotificationCenter().k(47, new Object[0]);
+                    op7 notificationCenter = ye7Var.getNotificationCenter();
+                    int i = ye7.t5;
+                    notificationCenter.k(2, Integer.valueOf(ye7.t5));
+                    ye7Var.getNotificationCenter().k(2, 2);
+                    ye7Var.getUserConfig().u(true);
+                    break;
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ ya7(ye7 ye7Var, TLObject tLObject, long j) {
+        this.b = ye7Var;
+        this.c = tLObject;
+        this.d = j;
     }
 }

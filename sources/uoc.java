@@ -1,9 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uoc implements fn7 {
-    @Override // fn7
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
+import org.telegram.messenger.voip.Instance;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.VoIPService;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class uoc implements NativeInstance.AudioLevelsCallback, Instance.OnStateUpdatedListener, Instance.OnSignalBarsUpdatedListener, Instance.OnSignalingDataListener, Instance.OnRemoteMediaStateUpdatedListener, NativeInstance.BroadcastStateCallback {
+    public final /* synthetic */ VoIPService a;
+
+    public /* synthetic */ uoc(VoIPService voIPService) {
+        this.a = voIPService;
+    }
+
+    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
+    public final void onBroadcastStateChanged(boolean z, boolean z2) {
+        this.a.lambda$createGroupInstance$77(z, z2);
+    }
+
+    @Override // org.telegram.messenger.voip.Instance.OnRemoteMediaStateUpdatedListener
+    public final void onMediaStateUpdated(int i, int i2) {
+        this.a.lambda$initiateActualEncryptedCall$84(i, i2);
+    }
+
+    @Override // org.telegram.messenger.voip.Instance.OnSignalBarsUpdatedListener
+    public final void onSignalBarsUpdated(int i) {
+        this.a.onSignalBarCountChanged(i);
+    }
+
+    @Override // org.telegram.messenger.voip.Instance.OnSignalingDataListener
+    public final void onSignalingData(byte[] bArr) {
+        this.a.onSignalingData(bArr);
+    }
+
+    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
+    public final void onStateUpdated(int i, boolean z) {
+        this.a.onConnectionStateChanged(i, z);
+    }
+
+    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        this.a.lambda$initiateActualEncryptedCall$82(iArr, fArr, zArr);
     }
 }

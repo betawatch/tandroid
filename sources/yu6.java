@@ -1,109 +1,85 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.Message;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.PlaybackStateCompat;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class yu6 implements IBinder.DeathRecipient {
-    public final vo6 a = new vo6(this);
-    public ra3 b;
-    public wo6 c;
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ ep e;
+public final class yu6 {
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final Uri a;
+    public final String b;
+    public final vu6 c;
+    public final pu6 d;
+    public final List e;
+    public final String f;
+    public final kq5 g;
+    public final long h;
 
-    public yu6(ep epVar, byte b) {
-        this.d = b;
-        this.e = epVar;
+    static {
+        String str = ifc.a;
+        i = "0";
+        j = "1";
+        k = "2";
+        l = "3";
+        m = "4";
+        n = "5";
+        o = "6";
+        p = "7";
     }
 
-    public final void a(MediaMetadataCompat mediaMetadataCompat) {
-        byte b = this.d;
-        ep epVar = this.e;
-        switch (b) {
-            case 0:
-                bv6 bv6Var = (bv6) epVar;
-                bv6Var.m0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
-                bv6Var.r();
-                bv6Var.q(false);
-                break;
-            default:
-                wv6 wv6Var = (wv6) epVar;
-                wv6Var.c0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
-                wv6Var.f();
-                wv6Var.k();
-                break;
+    public yu6(Uri uri, String str, vu6 vu6Var, pu6 pu6Var, List list, String str2, kq5 kq5Var, long j2) {
+        this.a = uri;
+        this.b = hi7.n(str);
+        this.c = vu6Var;
+        this.d = pu6Var;
+        this.e = list;
+        this.f = str2;
+        this.g = kq5Var;
+        hq5 p2 = kq5.p();
+        for (int i2 = 0; i2 < kq5Var.size(); i2++) {
+            cv6 cv6Var = (cv6) kq5Var.get(i2);
+            bv6 bv6Var = new bv6();
+            bv6Var.a = cv6Var.a;
+            bv6Var.b = cv6Var.b;
+            bv6Var.c = cv6Var.c;
+            bv6Var.d = cv6Var.d;
+            bv6Var.e = cv6Var.e;
+            bv6Var.f = cv6Var.f;
+            bv6Var.g = cv6Var.g;
+            p2.c(new av6(bv6Var));
         }
+        p2.f();
+        this.h = j2;
     }
 
-    public final void b(PlaybackStateCompat playbackStateCompat) {
-        switch (this.d) {
-            case 0:
-                bv6 bv6Var = (bv6) this.e;
-                bv6Var.l0 = playbackStateCompat;
-                bv6Var.q(false);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // android.os.IBinder.DeathRecipient
-    public final void binderDied() {
-        e(8, null, null);
-    }
-
-    public final void d() {
-        byte b = this.d;
-        ep epVar = this.e;
-        switch (b) {
-            case 0:
-                bv6 bv6Var = (bv6) epVar;
-                um4 um4Var = bv6Var.j0;
-                if (um4Var != null) {
-                    um4Var.e0(bv6Var.k0);
-                    bv6Var.j0 = null;
-                    break;
-                }
-                break;
-            default:
-                wv6 wv6Var = (wv6) epVar;
-                um4 um4Var2 = wv6Var.a0;
-                if (um4Var2 != null) {
-                    um4Var2.e0(wv6Var.b0);
-                    wv6Var.a0 = null;
-                    break;
-                }
-                break;
+        if (!(obj instanceof yu6)) {
+            return false;
         }
+        yu6 yu6Var = (yu6) obj;
+        return this.a.equals(yu6Var.a) && Objects.equals(this.b, yu6Var.b) && Objects.equals(this.c, yu6Var.c) && Objects.equals(this.d, yu6Var.d) && this.e.equals(yu6Var.e) && Objects.equals(this.f, yu6Var.f) && this.g.equals(yu6Var.g) && this.h == yu6Var.h;
     }
 
-    public final void e(int i, Object obj, Bundle bundle) {
-        ra3 ra3Var = this.b;
-        if (ra3Var != null) {
-            Message obtainMessage = ra3Var.obtainMessage(i, obj);
-            obtainMessage.setData(bundle);
-            obtainMessage.sendToTarget();
-        }
-    }
-
-    public final void f(Handler handler) {
-        if (handler != null) {
-            ra3 ra3Var = new ra3(this, handler.getLooper());
-            this.b = ra3Var;
-            ra3Var.b = true;
-        } else {
-            ra3 ra3Var2 = this.b;
-            if (ra3Var2 != null) {
-                ra3Var2.b = false;
-                ra3Var2.removeCallbacksAndMessages(null);
-                this.b = null;
-            }
-        }
-    }
-
-    public final void c(PlaybackStateCompat playbackStateCompat) {
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        String str = this.b;
+        int hashCode2 = (hashCode + (str == null ? 0 : str.hashCode())) * 31;
+        vu6 vu6Var = this.c;
+        int hashCode3 = (hashCode2 + (vu6Var == null ? 0 : vu6Var.hashCode())) * 31;
+        pu6 pu6Var = this.d;
+        int hashCode4 = (this.e.hashCode() + ((hashCode3 + (pu6Var == null ? 0 : pu6Var.hashCode())) * 31)) * 31;
+        return (int) (((this.g.hashCode() + ((hashCode4 + (this.f != null ? r0.hashCode() : 0)) * 31)) * 31 * 31) + this.h);
     }
 }

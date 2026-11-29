@@ -1,26 +1,49 @@
 // default package
 
-import android.content.Context;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class zt8 extends wua {
-    public final /* synthetic */ byte y3;
-    public final /* synthetic */ au8 z3;
+public final /* synthetic */ class zt8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lu8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zt8(au8 au8Var, Context context, int i, long j, vnb vnbVar, byte b) {
-        super(context, i, j, vnbVar, null);
-        this.y3 = b;
-        this.z3 = au8Var;
+    public /* synthetic */ zt8(lu8 lu8Var, byte b) {
+        this.a = b;
+        this.b = lu8Var;
     }
 
-    @Override // wua, nx0, ag0
-    public final d31 j() {
-        byte b = this.y3;
-        au8 au8Var = this.z3;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        lu8 lu8Var = this.b;
         switch (b) {
+            case 0:
+                ProfileActivity profileActivity = lu8Var.e;
+                RectF rectF = ProfileActivity.e7;
+                profileActivity.c3();
+                break;
+            case 1:
+                ProfileActivity profileActivity2 = lu8Var.e;
+                profileActivity2.getMessagesController().H3(profileActivity2, profileActivity2.getMessagesController().Y1(Long.valueOf(profileActivity2.e1)), null, profileActivity2.getClassGuid(), null, false, false);
+                break;
+            default:
+                ProfileActivity profileActivity3 = lu8Var.e;
+                profileActivity3.X4 = !profileActivity3.X4;
+                if (!profileActivity3.W4) {
+                    profileActivity3.W4 = true;
+                }
+                profileActivity3.m3();
+                view.requestLayout();
+                profileActivity3.d.g(profileActivity3.P3);
+                int i = profileActivity3.w6;
+                if (i >= 0) {
+                    profileActivity3.c.g1(i, profileActivity3.x6 - profileActivity3.a.getPaddingTop());
+                    break;
+                }
+                break;
         }
-        return d31.b0(au8Var.a.a);
     }
 }

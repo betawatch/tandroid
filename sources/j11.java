@@ -1,34 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class j11 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z11 b;
+import android.content.DialogInterface;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public /* synthetic */ j11(z11 z11Var, byte b) {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class j11 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+
+    public /* synthetic */ j11(int i, byte b) {
         this.a = b;
-        this.b = z11Var;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        z11 z11Var = this.b;
+        int i = this.b;
         switch (b) {
             case 0:
-                z11Var.onExitTransitionStart();
-                break;
-            case 1:
-                z11Var.onEnterTransitionStart();
+                ConnectionsManager.getInstance(aec.t0).cancelRequest(i, true);
                 break;
             default:
-                try {
-                    z11Var.performHapticFeedback(3, 2);
+                nd6 D0 = nd6.D0();
+                if (i != 0) {
+                    Iterator it = D0.T.entrySet().iterator();
+                    while (it.hasNext()) {
+                        kd6 kd6Var = (kd6) ((Map.Entry) it.next()).getValue();
+                        if (kd6Var.c == i) {
+                            ConnectionsManager.getInstance(kd6Var.d).cancelRequest(i, true);
+                            it.remove();
+                            kd6Var.a();
+                            break;
+                        }
+                    }
                     break;
-                } catch (Exception unused) {
-                    return;
                 }
+                break;
         }
     }
 }

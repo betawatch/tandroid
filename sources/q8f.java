@@ -1,60 +1,88 @@
 // default package
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class q8f {
-    public static yjd k;
-    public static final xkd l;
-    public final String a;
-    public final String b;
-    public final e8f c;
-    public final lja d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-    public final HashMap j = new HashMap();
+public abstract class q8f {
+    public static final b9f a;
 
     static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        l = new xkd(objArr);
+        a = (j8f.e && j8f.d && !jme.a()) ? new b9f((byte) 1) : new b9f((byte) 0);
     }
 
-    public q8f(Context context, lja ljaVar, e8f e8fVar) {
-        this.a = context.getPackageName();
-        this.b = in2.a(context);
-        this.d = ljaVar;
-        this.c = e8fVar;
-        faf.D0();
-        this.g = "play-services-mlkit-image-labeling";
-        ri6.v();
-        this.e = ri6.G(new ug7(this, (byte) 7));
-        ri6.v();
-        ljaVar.getClass();
-        this.f = ri6.G(new z1f(ljaVar, (byte) 2));
-        xkd xkdVar = l;
-        this.h = xkdVar.containsKey("play-services-mlkit-image-labeling") ? vs3.d(context, (String) xkdVar.get("play-services-mlkit-image-labeling"), false) : -1;
+    public static int a(String str) {
+        int length = str.length();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < length && str.charAt(i2) < 128) {
+            i2++;
+        }
+        int i3 = length;
+        while (true) {
+            if (i2 >= length) {
+                break;
+            }
+            char charAt = str.charAt(i2);
+            if (charAt < 2048) {
+                i3 += (127 - charAt) >>> 31;
+                i2++;
+            } else {
+                int length2 = str.length();
+                while (i2 < length2) {
+                    char charAt2 = str.charAt(i2);
+                    if (charAt2 < 2048) {
+                        i += (127 - charAt2) >>> 31;
+                    } else {
+                        i += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i2) < 65536) {
+                                throw new z8f(i2, length2);
+                            }
+                            i2++;
+                        }
+                    }
+                    i2++;
+                }
+                i3 += i;
+            }
+        }
+        if (i3 >= length) {
+            return i3;
+        }
+        StringBuilder sb = new StringBuilder(54);
+        sb.append("UTF-8 length does not fit in int: ");
+        sb.append(i3 + 4294967296L);
+        throw new IllegalArgumentException(sb.toString());
     }
 
-    public static long a(ArrayList arrayList, double d) {
-        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
-    }
-
-    public final String b() {
-        Task task = this.e;
-        return task.isSuccessful() ? (String) task.getResult() : v26.c.a(this.g);
-    }
-
-    public final boolean c(vxe vxeVar, long j) {
-        HashMap hashMap = this.i;
-        return hashMap.get(vxeVar) == null || j - ((Long) hashMap.get(vxeVar)).longValue() > 30000;
+    public static int b(int i, int i2, byte[] bArr) {
+        int i3;
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 == 0) {
+            if (i4 > -12) {
+                return -1;
+            }
+            return i4;
+        }
+        if (i5 == 1) {
+            int i6 = bArr[i];
+            if (i4 > -12 || i6 > -65) {
+                return -1;
+            }
+            i3 = i6 << 8;
+        } else {
+            if (i5 != 2) {
+                no5.f();
+                return 0;
+            }
+            int i7 = bArr[i];
+            int i8 = bArr[i + 1];
+            if (i4 > -12 || i7 > -65 || i8 > -65) {
+                return -1;
+            }
+            i4 ^= i7 << 8;
+            i3 = i8 << 16;
+        }
+        return i4 ^ i3;
     }
 }

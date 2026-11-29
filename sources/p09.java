@@ -1,121 +1,49 @@
 // default package
 
-import java.io.Closeable;
-import java.io.File;
-import java.io.IOException;
-import java.io.RandomAccessFile;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class p09 implements Closeable {
-    public static final Logger h = Logger.getLogger(p09.class.getName());
-    public final RandomAccessFile a;
-    public final int b;
-    public final int c;
-    public final m09 d;
-    public final m09 e;
-    public final byte[] f = new byte[16];
+public final class p09 implements Parcelable {
 
-    public p09(File file) {
-        if (!file.exists()) {
-            File file2 = new File(file.getPath() + ".tmp");
-            RandomAccessFile randomAccessFile = new RandomAccessFile(file2, "rwd");
-            try {
-                randomAccessFile.setLength(4096L);
-                randomAccessFile.seek(0L);
-                byte[] bArr = new byte[16];
-                int[] iArr = {TLObject.FLAG_12, 0, 0, 0};
-                int i = 0;
-                for (int i2 = 0; i2 < 4; i2++) {
-                    int i3 = iArr[i2];
-                    bArr[i] = (byte) (i3 >> 24);
-                    bArr[i + 1] = (byte) (i3 >> 16);
-                    bArr[i + 2] = (byte) (i3 >> 8);
-                    bArr[i + 3] = (byte) i3;
-                    i += 4;
-                }
-                randomAccessFile.write(bArr);
-                randomAccessFile.close();
-                if (!file2.renameTo(file)) {
-                    su3.e("Rename failed!");
-                    throw null;
-                }
-            } catch (Throwable th) {
-                randomAccessFile.close();
-                throw th;
+    /* JADX INFO: Fake field, exist only in values array */
+    p09 EF5;
+    public static final /* synthetic */ p09[] a = {new p09("PUBLIC_KEY", 0)};
+    public static final Parcelable.Creator<p09> CREATOR = new lhd((byte) 1);
+
+    public static p09 a(String str) {
+        for (p09 p09Var : values()) {
+            p09Var.getClass();
+            if (str.equals("public-key")) {
+                return p09Var;
             }
         }
-        RandomAccessFile randomAccessFile2 = new RandomAccessFile(file, "rwd");
-        this.a = randomAccessFile2;
-        randomAccessFile2.seek(0L);
-        byte[] bArr2 = this.f;
-        randomAccessFile2.readFully(bArr2);
-        int c = c(0, bArr2);
-        this.b = c;
-        if (c <= randomAccessFile2.length()) {
-            this.c = c(4, bArr2);
-            int c2 = c(8, bArr2);
-            int c3 = c(12, bArr2);
-            this.d = b(c2);
-            this.e = b(c3);
-            return;
-        }
-        throw new IOException("File is truncated. Expected length: " + this.b + ", Actual length: " + randomAccessFile2.length());
+        throw new o09(te4.y("PublicKeyCredentialType ", str, " not supported"));
     }
 
-    public static int c(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) + ((bArr[i + 1] & 255) << 16) + ((bArr[i + 2] & 255) << 8) + (bArr[i + 3] & 255);
+    public static p09 valueOf(String str) {
+        return (p09) Enum.valueOf(p09.class, str);
     }
 
-    public final synchronized void a(o09 o09Var) {
-        int i = this.d.b;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            m09 b = b(i);
-            o09Var.a(new n09(this, b), b.c);
-            i = d(b.b + 4 + b.c);
-        }
+    public static p09[] values() {
+        return (p09[]) a.clone();
     }
 
-    public final m09 b(int i) {
-        if (i == 0) {
-            return m09.d;
-        }
-        RandomAccessFile randomAccessFile = this.a;
-        randomAccessFile.seek(i);
-        return new m09(i, randomAccessFile.readInt(), (byte) 0);
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final synchronized void close() {
-        this.a.close();
-    }
-
-    public final int d(int i) {
-        int i2 = this.b;
-        return i < i2 ? i : (i + 16) - i2;
-    }
-
+    @Override // java.lang.Enum
     public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(p09.class.getSimpleName());
-        sb.append("[fileLength=");
-        sb.append(this.b);
-        sb.append(", size=");
-        sb.append(this.c);
-        sb.append(", first=");
-        sb.append(this.d);
-        sb.append(", last=");
-        sb.append(this.e);
-        sb.append(", element lengths=[");
-        try {
-            a(new n31((Object) sb, (byte) 10));
-        } catch (IOException e) {
-            h.log(Level.WARNING, "read error", (Throwable) e);
-        }
-        sb.append("]]");
-        return sb.toString();
+        return "public-key";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString("public-key");
     }
 }

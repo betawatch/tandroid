@@ -1,89 +1,148 @@
 // default package
 
+import android.content.ComponentName;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.content.Intent;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.util.Log;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.concurrent.Callable;
+import org.telegram.ui.Dictation.DictationLid;
+import org.webrtc.EglBase;
+import org.webrtc.EglThread;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class q83 extends FrameLayout {
-    public final ImageView a;
-    public final TextView b;
-    public final ImageView c;
-    public final TextView d;
-    public boolean e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class q83 implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public q83(a93 a93Var, Context context) {
-        super(context);
-        yob.h(aob.d6, null, this);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, tre.d(28, 28.0f, (ob6.a0 ? 5 : 3) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setWeightSum(2.0f);
-        addView(linearLayout, tre.i(-1.0f, -2.0f, (ob6.a0 ? 5 : 3) | 16, 64.0f, 0.0f, 20.0f, 0.0f));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(0);
-        if (ob6.a0) {
-            linearLayout2.setGravity(5);
-        }
-        linearLayout2.setWeightSum(2.0f);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 16.0f);
-        int i = aob.G6;
-        yob.X(textView, i, null);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setSingleLine();
-        textView.setLines(1);
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView2.setImageResource(R.drawable.arrow_more);
-        yob.s(imageView2, i, null, PorterDuff.Mode.MULTIPLY);
-        imageView2.setTranslationY(hl.L(1.0f));
-        imageView2.setVisibility(8);
-        if (ob6.a0) {
-            linearLayout2.addView(imageView2, tre.t(16, 16, 21, 3, 0, 0, 0));
-            linearLayout2.addView(textView, tre.r(-2, -2, 21));
-        } else {
-            linearLayout2.addView(textView, tre.r(-2, -2, 16));
-            linearLayout2.addView(imageView2, tre.t(16, 16, 16, 3, 0, 0, 0));
-        }
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 16.0f);
-        yob.X(textView2, aob.o6, null);
-        textView2.setGravity(ob6.a0 ? 3 : 5);
-        if (ob6.a0) {
-            linearLayout.addView(textView2, tre.r(-2, -2, 19));
-            linearLayout.addView(linearLayout2, tre.p(0, -2, 2.0f, 21));
-        } else {
-            linearLayout.addView(linearLayout2, tre.p(0, -2, 2.0f, 16));
-            linearLayout.addView(textView2, tre.r(-2, -2, 21));
+    public /* synthetic */ q83(byte[] bArr, int[] iArr) {
+        this.a = (byte) 2;
+        this.c = bArr;
+        this.b = iArr;
+    }
+
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        EglBase.EglConnection lambda$create$0;
+        String str;
+        ServiceInfo serviceInfo;
+        String str2;
+        String str3;
+        int i;
+        ComponentName startService;
+        int i2 = -1;
+        int i3 = 0;
+        switch (this.a) {
+            case 0:
+                r83 r83Var = (r83) this.b;
+                byte[] bArr = (byte[]) this.c;
+                return y00.f(bArr.length, r83Var.c, bArr);
+            case 1:
+                r83 r83Var2 = (r83) this.b;
+                Uri uri = (Uri) this.c;
+                p83 createDataSource = r83Var2.b.createDataSource();
+                int i4 = r83Var2.c;
+                try {
+                    v83 v83Var = new v83(0L, uri);
+                    yb3 yb3Var = (yb3) createDataSource;
+                    yb3Var.open(v83Var);
+                    byte[] bArr2 = new byte[1024];
+                    int i5 = 0;
+                    while (i3 != -1) {
+                        if (i5 == bArr2.length) {
+                            bArr2 = Arrays.copyOf(bArr2, bArr2.length << 1);
+                        }
+                        i3 = yb3Var.read(bArr2, i5, bArr2.length - i5);
+                        if (i3 != -1) {
+                            i5 += i3;
+                        }
+                    }
+                    byte[] copyOf = Arrays.copyOf(bArr2, i5);
+                    Bitmap f = y00.f(copyOf.length, i4, copyOf);
+                    yb3Var.close();
+                    return f;
+                } catch (Throwable th) {
+                    ((yb3) createDataSource).close();
+                    throw th;
+                }
+            case 2:
+                return DictationLid.e((byte[]) this.c, (int[]) this.b);
+            case 3:
+                lambda$create$0 = EglThread.lambda$create$0((EglBase.Context) this.b, (int[]) this.c);
+                return lambda$create$0;
+            default:
+                Context context = (Context) this.b;
+                Intent intent = (Intent) this.c;
+                nba t = nba.t();
+                if (Log.isLoggable("FirebaseMessaging", 3)) {
+                    Log.d("FirebaseMessaging", "Starting service");
+                }
+                ((ArrayDeque) t.d).offer(intent);
+                Intent intent2 = new Intent("com.google.firebase.MESSAGING_EVENT");
+                intent2.setPackage(context.getPackageName());
+                synchronized (t) {
+                    str = (String) t.a;
+                    if (str == null) {
+                        ResolveInfo resolveService = context.getPackageManager().resolveService(intent2, 0);
+                        str = null;
+                        if (resolveService == null || (serviceInfo = resolveService.serviceInfo) == null) {
+                            Log.e("FirebaseMessaging", "Failed to resolve target intent service, skipping classname enforcement");
+                        } else if (!context.getPackageName().equals(serviceInfo.packageName) || (str2 = serviceInfo.name) == null) {
+                            Log.e("FirebaseMessaging", "Error resolving target intent service, skipping classname enforcement. Resolved service was: " + serviceInfo.packageName + "/" + serviceInfo.name);
+                        } else {
+                            if (str2.startsWith(".")) {
+                                str3 = context.getPackageName() + serviceInfo.name;
+                                t.a = str3;
+                            } else {
+                                str3 = serviceInfo.name;
+                                t.a = str3;
+                            }
+                            str = str3;
+                        }
+                    }
+                }
+                if (str != null) {
+                    if (Log.isLoggable("FirebaseMessaging", 3)) {
+                        Log.d("FirebaseMessaging", "Restricting intent to a specific service: ".concat(str));
+                    }
+                    intent2.setClassName(context.getPackageName(), str);
+                }
+                try {
+                    if (t.v(context)) {
+                        startService = mld.d(context, intent2);
+                    } else {
+                        startService = context.startService(intent2);
+                        Log.d("FirebaseMessaging", "Missing wake lock permission, service start may be delayed");
+                    }
+                    if (startService == null) {
+                        Log.e("FirebaseMessaging", "Error while delivering the message: ServiceIntent not found.");
+                        i2 = 404;
+                    }
+                } catch (IllegalStateException e) {
+                    Log.e("FirebaseMessaging", "Failed to start service while in background: " + e);
+                    i = 402;
+                    i2 = i;
+                    return Integer.valueOf(i2);
+                } catch (SecurityException e2) {
+                    Log.e("FirebaseMessaging", "Error while delivering the message to the serviceIntent", e2);
+                    i = 401;
+                    i2 = i;
+                    return Integer.valueOf(i2);
+                }
+                return Integer.valueOf(i2);
         }
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.e) {
-            canvas.drawLine(ob6.a0 ? 0.0f : hl.L(64.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ob6.a0 ? hl.L(64.0f) : 0), getMeasuredHeight() - 1, aob.j0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(48.0f), TLObject.FLAG_30));
+    public /* synthetic */ q83(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

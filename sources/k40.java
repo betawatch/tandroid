@@ -1,25 +1,41 @@
 // default package
 
-import android.os.Handler;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class k40 {
-    public final Handler a;
-    public final j40 b;
-    public final /* synthetic */ l40 c;
+public final /* synthetic */ class k40 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nz6 b;
+    public final /* synthetic */ xa3 c;
 
-    public k40(l40 l40Var) {
-        this.c = l40Var;
-        Handler q = gcc.q(null);
-        this.a = q;
-        j40 j40Var = new j40(this);
-        this.b = j40Var;
-        l40Var.a.registerStreamEventCallback(new i40(q, (byte) 0), j40Var);
+    public /* synthetic */ k40(nz6 nz6Var, xa3 xa3Var, byte b) {
+        this.a = b;
+        this.b = nz6Var;
+        this.c = xa3Var;
     }
 
-    public final void a() {
-        this.c.a.unregisterStreamEventCallback(this.b);
-        this.a.removeCallbacksAndMessages(null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                nz6 nz6Var = this.b;
+                xa3 xa3Var = this.c;
+                synchronized (xa3Var) {
+                }
+                o40 o40Var = (o40) nz6Var.c;
+                String str = ifc.a;
+                mb3 mb3Var = ((q74) o40Var).a.s;
+                uk R = mb3Var.R((s17) mb3Var.d.e);
+                mb3Var.V(R, 1013, new ib3(R, xa3Var, (byte) 15));
+                break;
+            default:
+                nz6 nz6Var2 = this.b;
+                xa3 xa3Var2 = this.c;
+                o40 o40Var2 = (o40) nz6Var2.c;
+                String str2 = ifc.a;
+                mb3 mb3Var2 = ((q74) o40Var2).a.s;
+                uk U = mb3Var2.U();
+                mb3Var2.V(U, 1007, new ib3(U, xa3Var2, (byte) 10));
+                break;
+        }
     }
 }

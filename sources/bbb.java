@@ -1,32 +1,33 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.style.ImageSpan;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class bbb extends ImageSpan {
-    public final /* synthetic */ Drawable a;
+public final class bbb {
+    public final v88 a;
+    public final mn b;
+    public final TextPaint c;
+    public final StaticLayout d;
+    public final float e;
+    public final float f;
+    public float g;
+    public boolean h;
+    public int i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bbb(Drawable drawable, Drawable drawable2) {
-        super(drawable);
-        this.a = drawable2;
-    }
-
-    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        canvas.save();
-        canvas.translate(0.0f, hl.L(1.0f) + ((i5 - i3) / 2));
-        this.a.setAlpha(paint.getAlpha());
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.restore();
-    }
-
-    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (super.getSize(paint, charSequence, i, i2, fontMetricsInt) / 3) << 1;
+    public bbb(x88 x88Var, v88 v88Var) {
+        this.a = v88Var;
+        this.b = new mn(x88Var, 0L, 360L, r53.h);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setTextSize(hm.L(14.0f));
+        textPaint.setColor(-1);
+        textPaint.setShadowLayer(hm.L(3.0f), 0.0f, hm.L(1.0f), 805306368);
+        StaticLayout staticLayout = new StaticLayout(nd6.M0(2131744102, null), textPaint, hm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.d = staticLayout;
+        this.e = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
+        this.f = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
     }
 }

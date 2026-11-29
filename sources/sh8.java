@@ -1,38 +1,23 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
+import android.media.MediaRouter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class sh8 extends zh8 {
-    public final /* synthetic */ uh8 G;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class sh8 extends yx6 {
+    public final MediaRouter.RouteInfo a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sh8(uh8 uh8Var, Context context, int i) {
-        super(context, i, null, null);
-        this.G = uh8Var;
+    public sh8(MediaRouter.RouteInfo routeInfo) {
+        this.a = routeInfo;
     }
 
-    @Override // zh8
-    public final void h(qy qyVar, ActionMode actionMode) {
-        if (qyVar.isFocused() && qyVar.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(R.id.copy) != null) {
-                zu1.E6(menu, this.G.d.f.h, false, true, true, true);
-            }
-        }
+    @Override // yx6
+    public final void f(int i) {
+        this.a.requestSetVolume(i);
     }
 
-    @Override // zh8
-    public final void j(boolean z) {
-        this.G.d.n0(this, z);
-    }
-
-    @Override // zh8
-    public final void k(zh8 zh8Var) {
-        this.G.d.o0(zh8Var);
+    @Override // yx6
+    public final void i(int i) {
+        this.a.requestUpdateVolume(i);
     }
 }

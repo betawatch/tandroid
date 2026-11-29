@@ -1,44 +1,11 @@
 // default package
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class w5f {
-    public static akf j;
-    public static final qmf k;
-    public final String a;
-    public final String b;
-    public final n5f c;
-    public final lja d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new qmf(objArr);
-    }
-
-    public w5f(Context context, lja ljaVar, n5f n5fVar) {
-        this.a = context.getPackageName();
-        this.b = in2.a(context);
-        this.d = ljaVar;
-        this.c = n5fVar;
-        z6f.O3();
-        this.g = "vision-common";
-        ri6.v();
-        this.e = ri6.G(new ug7(this, (byte) 6));
-        ri6.v();
-        ljaVar.getClass();
-        this.f = ri6.G(new z1f(ljaVar, (byte) 1));
-        qmf qmfVar = k;
-        this.h = qmfVar.containsKey("vision-common") ? vs3.d(context, (String) qmfVar.get("vision-common"), false) : -1;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public abstract class w5f {
+    public static void a(View view, float f, float f2, float f3, float f4) {
+        view.setPadding(hm.L(f), hm.L(f2), hm.L(f3), hm.L(f4));
     }
 }

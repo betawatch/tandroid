@@ -1,170 +1,83 @@
 // default package
 
-import android.content.SharedPreferences;
+import android.view.KeyEvent;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.widget.ImageView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w6 implements View.OnClickListener {
+public final /* synthetic */ class w6 implements View.OnKeyListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ w6(byte b, Object obj, boolean z) {
+    public /* synthetic */ w6(Object obj, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = z;
+        this.b = obj;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        q67 q67Var;
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        m8 m8Var;
         byte b = this.a;
-        boolean z = this.b;
-        Object obj = this.c;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                s7 s7Var = (s7) obj;
-                if (s7Var.y() && z) {
-                    if (!s7Var.U) {
-                        s7Var.U = true;
-                        s7Var.r();
-                    }
-                }
-                s6 s6Var = s7Var.c;
-                if (s6Var != null) {
-                    s6Var.o(((Integer) view.getTag()).intValue());
+                r7 r7Var = (r7) obj;
+                if (i == 82 && keyEvent.getRepeatCount() == 0 && keyEvent.getAction() == 1 && (m8Var = r7Var.d) != null && m8Var.isShowing()) {
+                    r7Var.d.d(true);
                     break;
-                } else {
-                    n7 n7Var = s7Var.Q;
-                    if (n7Var != null) {
-                        n7Var.g(((Integer) view.getTag()).intValue());
-                        break;
-                    }
                 }
                 break;
             case 1:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                int i = ChatActivityEnterView.X7;
-                mv1 mv1Var = chatActivityEnterView.p6;
-                chatActivityEnterView.N0 = System.currentTimeMillis();
-                boolean E1 = chatActivityEnterView.E1();
-                if (!z && (q67Var = chatActivityEnterView.M0) != null) {
-                    q67Var.f(!E1);
-                    chatActivityEnterView.M0 = null;
-                    break;
-                } else {
-                    chatActivityEnterView.o6 = !E1;
-                    hl.r(mv1Var);
-                    hl.d3(mv1Var, 500L);
+                zv1 zv1Var = (zv1) obj;
+                zv1Var.getClass();
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) view;
+                if (i == 67 && keyEvent.getAction() == 0 && editTextBoldCursor.length() == 0) {
+                    zv1Var.Ka();
                     break;
                 }
                 break;
             case 2:
-                n12 n12Var = (n12) obj;
-                e eVar = n12Var.Z1;
-                if (n12Var.N2 != 0) {
-                    n12Var.W3.R();
-                    n12Var.dismiss();
-                    break;
-                } else {
-                    HashMap hashMap = new HashMap();
-                    ArrayList arrayList = new ArrayList();
-                    s98 s98Var = new s98(hashMap, arrayList, 0, true, (zu1) eVar);
-                    c12 c12Var = new c12(n12Var, hashMap, arrayList);
-                    l98 l98Var = s98Var.a;
-                    l98Var.t0 = c12Var;
-                    l98 l98Var2 = s98Var.b;
-                    l98Var2.t0 = c12Var;
-                    l98Var.u0 = new v34(s98Var, (byte) 23);
-                    l98Var2.u0 = new kj4((Object) s98Var, (byte) 26);
-                    int i2 = n12Var.P3;
-                    boolean z2 = n12Var.Q3;
-                    l98Var.j0(i2, z2);
-                    l98Var2.j0(i2, z2);
-                    if (z) {
-                        eVar.showAsSheet(s98Var);
-                    } else {
-                        eVar.presentFragment(s98Var);
+                b82 b82Var = (b82) obj;
+                EditTextBoldCursor editTextBoldCursor2 = (EditTextBoldCursor) view;
+                if (i == 67 && keyEvent.getAction() == 0 && editTextBoldCursor2.length() == 0) {
+                    ImageView imageView = b82Var.f;
+                    if (imageView != null) {
+                        imageView.callOnClick();
                     }
-                    n12Var.dismiss();
                     break;
                 }
+                break;
             case 3:
-                oob oobVar = (oob) obj;
-                for (int i3 = 0; i3 < 2; i3++) {
-                    pa2 pa2Var = ((pa2[]) oobVar.b)[i3];
-                    ((oa2) pa2Var.d).a(pa2Var == view, true);
+                hy3 hy3Var = (hy3) obj;
+                if (i == 82 && keyEvent.getRepeatCount() == 0 && keyEvent.getAction() == 1 && hy3Var.isShowing()) {
+                    hy3Var.dismiss();
+                    break;
                 }
-                xea.l1 = z;
-                SharedPreferences.Editor edit = uc7.e1().edit();
-                edit.putBoolean("useThreeLinesLayout", xea.l1);
-                edit.apply();
-                jn7.e().k(3, Boolean.TRUE);
                 break;
             case 4:
-                v56 v56Var = (v56) obj;
-                if (!z) {
-                    wkb wkbVar = v56Var.n;
-                    if (wkbVar == null || !wkbVar.e.h) {
-                        wkb wkbVar2 = (wkb) view;
-                        boolean z3 = wkbVar2.e.h;
-                        wkbVar2.setChecked(!z3);
-                        v56Var.d0(z3);
-                        wkb wkbVar3 = v56Var.n;
-                        if (wkbVar3 != null) {
-                            if (wkbVar2.e.h) {
-                                wkbVar3.setChecked(false);
-                                v56Var.n.setCheckBoxIcon(R.drawable.permission_locked);
-                                v56Var.r.setVisibility(8);
-                                break;
-                            } else if (v56Var.e == null) {
-                                wkbVar3.setCheckBoxIcon(0);
-                                break;
-                            }
-                        }
-                    } else {
-                        int i4 = -v56Var.N;
-                        v56Var.N = i4;
-                        hl.A3(i4, wkbVar, null);
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                o68 o68Var = (o68) obj;
-                boolean z4 = !z;
-                uc7 s1 = uc7.s1(o68Var.m2);
-                if (s1.R3 != z4) {
-                    SharedPreferences.Editor edit2 = s1.Y3.edit();
-                    s1.R3 = z4;
-                    edit2.putBoolean("storyQualityFull", z4).apply();
-                    s1.getNotificationCenter().k(jn7.o3, new Object[0]);
-                }
-                new d31(o68Var.M0, o68Var.l0).I(R.raw.chats_infotip, ob6.M0(!z ? 2131744161 : 2131744164, null), ob6.M0(!z ? 2131744162 : 2131744165, null)).j();
-                j68 j68Var = o68Var.d1;
-                if (j68Var != null) {
-                    j68Var.a();
+                j38 j38Var = (j38) obj;
+                if (i == 67 && j38Var.Z[2].length() == 0) {
+                    j38Var.Z[1].requestFocus();
+                    EditTextBoldCursor editTextBoldCursor3 = j38Var.Z[1];
+                    editTextBoldCursor3.setSelection(editTextBoldCursor3.length());
+                    j38Var.Z[1].dispatchKeyEvent(keyEvent);
                     break;
                 }
                 break;
             default:
-                j68 j68Var2 = (j68) obj;
-                w96 w96Var = w96.N;
-                if (w96Var != null) {
-                    w96Var.D(!z);
-                }
-                j68 j68Var3 = j68Var2.x.d1;
-                if (j68Var3 != null) {
-                    j68Var3.a();
+                fk8 fk8Var = (fk8) obj;
+                EditTextBoldCursor editTextBoldCursor4 = (EditTextBoldCursor) view;
+                if (i == 67 && keyEvent.getAction() == 0 && editTextBoldCursor4.length() == 0) {
+                    ImageView imageView2 = fk8Var.f;
+                    if (imageView2 != null) {
+                        imageView2.callOnClick();
+                    }
                     break;
                 }
                 break;
         }
+        return true;
     }
 }

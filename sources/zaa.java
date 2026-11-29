@@ -1,54 +1,94 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class zaa implements Application.ActivityLifecycleCallbacks {
-    public final yja a;
+public final class zaa implements Iterator, fy2 {
+    public byte a;
+    public Object b;
+    public fy2 c;
 
-    public zaa(yja yjaVar) {
-        yjaVar.getClass();
-        this.a = yjaVar;
+    public final RuntimeException a() {
+        byte b = this.a;
+        if (b == 4) {
+            return new NoSuchElementException();
+        }
+        if (b == 5) {
+            return new IllegalStateException("Iterator has failed.");
+        }
+        return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
+    public final void c(Object obj, zg9 zg9Var) {
+        this.b = obj;
+        this.a = (byte) 3;
+        this.c = zg9Var;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityDestroyed(Activity activity) {
-        activity.getClass();
+    @Override // fy2
+    public final sy2 getContext() {
+        return z34.a;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityPaused(Activity activity) {
-        activity.getClass();
-        this.a.a();
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        byte b;
+        while (true) {
+            b = this.a;
+            if (b != 0) {
+                break;
+            }
+            this.a = (byte) 5;
+            fy2 fy2Var = this.c;
+            fy2Var.getClass();
+            this.c = null;
+            fy2Var.resumeWith(icc.a);
+        }
+        if (b == 1) {
+            throw null;
+        }
+        if (b == 2 || b == 3) {
+            return true;
+        }
+        if (b == 4) {
+            return false;
+        }
+        throw a();
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityResumed(Activity activity) {
-        activity.getClass();
-        this.a.b();
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        if (b == 0 || b == 1) {
+            if (hasNext()) {
+                return next();
+            }
+            no5.n();
+            return null;
+        }
+        if (b == 2) {
+            this.a = (byte) 1;
+            throw null;
+        }
+        if (b != 3) {
+            throw a();
+        }
+        this.a = (byte) 0;
+        Object obj = this.b;
+        this.b = null;
+        return obj;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-        activity.getClass();
-        bundle.getClass();
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStarted(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStopped(Activity activity) {
-        activity.getClass();
+    @Override // fy2
+    public final void resumeWith(Object obj) {
+        w0f.b(obj);
+        this.a = (byte) 4;
     }
 }

@@ -1,47 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ir0 extends gr0 {
+    public final byte a;
+    public final int b;
+    public final int c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class ir0 extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
-    public boolean c;
-
-    public ir0(Context context) {
-        super(context);
-        setPadding(hl.L(22.0f), 0, hl.L(22.0f), 0);
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextSize(1, 16.0f);
-        yob.X(textView, aob.j5, null);
-        textView.setGravity(ob6.a0 ? 5 : 3);
-        addView(textView, tre.t(-1, -2, 51, 0, 7, 0, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 13.0f);
-        yob.X(textView2, aob.q5, null);
-        textView2.setGravity(ob6.a0 ? 5 : 3);
-        addView(textView2, tre.t(-1, -2, 51, 0, 4, 0, 0));
+    /* JADX WARN: Multi-variable type inference failed */
+    public ir0(int i, int i2, int i3) {
+        this.a = i;
+        this.c = i2;
+        this.b = i3;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c) {
-            canvas.drawRect(getPaddingLeft(), getHeight() - 1, getWidth(), getHeight(), aob.j0);
-        }
+    @Override // gr0
+    public final int c() {
+        return this.b;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(56.0f), TLObject.FLAG_30));
+    @Override // gr0
+    public final String d() {
+        return nd6.M0(this.c, null);
     }
 }

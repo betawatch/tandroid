@@ -1,25 +1,21 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class jm9 {
-    public final TL_iv.PageBlock a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public interface jm9 {
+    void a();
 
-    public jm9(TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
-        this.a = pageBlock;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = z2;
-    }
+    void b(int i, int i2);
 
-    public jm9(TL_iv.PageBlock pageBlock, int i, int i2) {
-        this(pageBlock, i, i2, false, false);
-    }
+    void c(TLRPC.Photo photo);
+
+    void d(TLRPC.Document document);
+
+    void e(TLRPC.Document document);
+
+    void f(TLRPC.Document document);
+
+    void g(float f);
 }

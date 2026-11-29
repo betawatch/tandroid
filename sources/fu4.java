@@ -1,6 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public interface fu4 {
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class fu4 implements GestureDetector.OnGestureListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ku4 b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public fu4(ku4 ku4Var, int i) {
+        this.b = ku4Var;
+        this.a = i;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        ku4 ku4Var = this.b;
+        ValueAnimator valueAnimator = ku4Var.d0;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            ku4Var.d0.cancel();
+            ku4Var.d0 = null;
+        }
+        AnimatorSet animatorSet = ku4Var.e0;
+        if (animatorSet != null) {
+            animatorSet.removeAllListeners();
+            ku4Var.e0.cancel();
+            ku4Var.e0 = null;
+        }
+        hm.r(ku4Var.f0);
+        ku4Var.a = true;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+        this.b.g();
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        au4 au4Var = this.b.b;
+        if (this.a == 4) {
+            au4Var.d -= f * 0.5f;
+            au4Var.i -= f2 * 0.05f;
+            return true;
+        }
+        au4Var.d = (f * 0.5f) + au4Var.d;
+        au4Var.i = (f2 * 0.05f) + au4Var.i;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        float measuredWidth = this.b.getMeasuredWidth() / 2.0f;
+        SecureRandom secureRandom = Utilities.b;
+        hm.d3(new eu4(this, ((measuredWidth - motionEvent.getX()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, ((measuredWidth - motionEvent.getY()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, (byte) 0), 16L);
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onShowPress(MotionEvent motionEvent) {
+    }
 }

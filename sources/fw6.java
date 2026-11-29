@@ -1,16 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class fw6 {
-    public final lw6 a;
+public final class fw6 extends yx6 {
+    public final String a;
     public final ew6 b;
-    public dw6 c = dw6.c;
-    public int d;
-    public long e;
 
-    public fw6(lw6 lw6Var, ew6 ew6Var) {
-        this.a = lw6Var;
+    public fw6(String str, ew6 ew6Var) {
+        this.a = str;
         this.b = ew6Var;
+    }
+
+    @Override // yx6
+    public final void f(int i) {
+        ew6 ew6Var;
+        String str = this.a;
+        if (str == null || (ew6Var = this.b) == null) {
+            return;
+        }
+        ew6Var.q(i, str);
+    }
+
+    @Override // yx6
+    public final void i(int i) {
+        ew6 ew6Var;
+        String str = this.a;
+        if (str == null || (ew6Var = this.b) == null) {
+            return;
+        }
+        ew6Var.r(i, str);
     }
 }

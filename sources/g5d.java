@@ -1,23 +1,52 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class g5d extends k4d {
-    @Override // k4d
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 2) {
-            return false;
-        }
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) p4d.a(parcel);
-        p4d.b(parcel);
-        b(bundle);
-        return true;
+public class g5d extends j5d {
+    public final WindowInsets.Builder c;
+
+    public g5d(t5d t5dVar) {
+        super(t5dVar);
+        WindowInsets g = t5dVar.g();
+        this.c = g != null ? vl1.i(g) : vl1.h();
     }
 
-    public abstract void b(Bundle bundle);
+    @Override // j5d
+    public t5d b() {
+        a();
+        t5d h = t5d.h(null, this.c.build());
+        h.a.q(this.b);
+        return h;
+    }
+
+    @Override // j5d
+    public void d(gs5 gs5Var) {
+        this.c.setMandatorySystemGestureInsets(gs5Var.d());
+    }
+
+    @Override // j5d
+    public void e(gs5 gs5Var) {
+        this.c.setStableInsets(gs5Var.d());
+    }
+
+    @Override // j5d
+    public void f(gs5 gs5Var) {
+        this.c.setSystemGestureInsets(gs5Var.d());
+    }
+
+    @Override // j5d
+    public void g(gs5 gs5Var) {
+        this.c.setSystemWindowInsets(gs5Var.d());
+    }
+
+    @Override // j5d
+    public void h(gs5 gs5Var) {
+        this.c.setTappableElementInsets(gs5Var.d());
+    }
+
+    public g5d() {
+        this.c = vl1.h();
+    }
 }

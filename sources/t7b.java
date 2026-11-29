@@ -1,30 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class t7b implements pcc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u7b b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class t7b implements TextWatcher {
+    public final /* synthetic */ NumberTextView a;
+    public final /* synthetic */ s7b b;
 
-    public /* synthetic */ t7b(u7b u7bVar, byte b) {
-        this.a = b;
-        this.b = u7bVar;
+    public t7b(NumberTextView numberTextView, s7b s7bVar) {
+        this.a = numberTextView;
+        this.b = s7bVar;
     }
 
-    @Override // pcc
-    public final void a(Object obj) {
-        byte b = this.a;
-        u7b u7bVar = this.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-        switch (b) {
-            case 0:
-                u7bVar.d(tL_messages_stickerSet);
-                break;
-            default:
-                u7bVar.b(tL_messages_stickerSet);
-                break;
-        }
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
+        this.b.setErrorText(null);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

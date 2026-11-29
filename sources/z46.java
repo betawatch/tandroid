@@ -1,137 +1,104 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
+import android.app.Activity;
+import android.content.ContextWrapper;
+import android.content.Intent;
+import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.lang.ref.WeakReference;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public class z46 extends b89 {
-    public final LinearInterpolator i;
-    public final DecelerateInterpolator j;
-    public final float k;
-    public int l;
-    public int m;
-    public final byte n;
-    public final float o;
-    public int p;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class z46 {
+    protected final d56 mLifecycleFragment;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public z46(Context context, int i) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = 1.0f;
-        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
-        this.n = i;
+    public z46(d56 d56Var) {
+        this.mLifecycleFragment = d56Var;
     }
 
-    @Override // b89
-    public final PointF a(int i) {
-        q79 q79Var = this.c;
-        if (q79Var instanceof x46) {
-            return ((x46) q79Var).D0(i);
-        }
-        return null;
-    }
-
-    @Override // b89
-    public final void d(int i, int i2, a89 a89Var) {
-        if (this.b.y.r() == 0) {
-            h();
-            return;
-        }
-        int i3 = this.l;
-        int i4 = i3 - i;
-        if (i3 * i4 <= 0) {
-            i4 = 0;
-        }
-        this.l = i4;
-        int i5 = this.m;
-        int i6 = i5 - i2;
-        int i7 = i5 * i6 > 0 ? i6 : 0;
-        this.m = i7;
-        if (i4 == 0 && i7 == 0) {
-            PointF a = a(this.a);
-            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
-                a89Var.d = this.a;
-                h();
-            } else {
-                b89.b(a);
-                this.l = (int) (a.x * 10000.0f);
-                this.m = (int) (a.y * 10000.0f);
-                a89Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+    public static d56 getFragment(y46 y46Var) {
+        ncd ncdVar;
+        nvd nvdVar;
+        Activity activity = y46Var.a;
+        if (!(activity instanceof mq4)) {
+            WeakHashMap weakHashMap = ncd.b;
+            WeakReference weakReference = (WeakReference) weakHashMap.get(activity);
+            if (weakReference != null && (ncdVar = (ncd) weakReference.get()) != null) {
+                return ncdVar;
+            }
+            try {
+                ncd ncdVar2 = (ncd) activity.getFragmentManager().findFragmentByTag("LifecycleFragmentImpl");
+                if (ncdVar2 == null || ncdVar2.isRemoving()) {
+                    ncdVar2 = new ncd();
+                    activity.getFragmentManager().beginTransaction().add(ncdVar2, "LifecycleFragmentImpl").commitAllowingStateLoss();
+                }
+                weakHashMap.put(activity, new WeakReference(ncdVar2));
+                return ncdVar2;
+            } catch (ClassCastException e) {
+                et3.f("Fragment with tag LifecycleFragmentImpl is not a LifecycleFragmentImpl", e);
+                return null;
             }
         }
-    }
-
-    @Override // b89
-    public final void f() {
-        this.m = 0;
-        this.l = 0;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0058, code lost:
-    
-        if (r0 >= 0) goto L18;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0077  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0088  */
-    @Override // b89
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, a89 a89Var) {
-        int i;
-        int ceil;
-        q79 q79Var = this.c;
-        if (q79Var != null && q79Var.e()) {
-            r79 r79Var = (r79) view.getLayoutParams();
-            int y = q79.y(view) - ((ViewGroup.MarginLayoutParams) r79Var).topMargin;
-            int v = q79.v(view) + ((ViewGroup.MarginLayoutParams) r79Var).bottomMargin;
-            int B = (q79Var.n - q79Var.B()) - q79Var.E();
-            int i2 = v - y;
-            byte b = this.n;
-            int E = b == 2 ? q79Var.E() + this.p : i2 > B ? 0 : b == 0 ? (B - i2) / 2 : (q79Var.E() + this.p) - hl.L(88.0f);
-            int i3 = i2 + E;
-            i = E - y;
-            if (i <= 0) {
-                i = i3 - v;
-            }
-            ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
-            if (ceil <= 0) {
-                a89Var.b(0, -i, Math.max((int) (this.o * 400.0f), ceil), this.j);
-                return;
-            } else {
-                i();
-                return;
-            }
+        mq4 mq4Var = (mq4) activity;
+        WeakHashMap weakHashMap2 = nvd.m0;
+        nr4 u = mq4Var.u();
+        WeakHashMap weakHashMap3 = nvd.m0;
+        WeakReference weakReference2 = (WeakReference) weakHashMap3.get(mq4Var);
+        if (weakReference2 != null && (nvdVar = (nvd) weakReference2.get()) != null) {
+            return nvdVar;
         }
-        i = 0;
-        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
-        if (ceil <= 0) {
+        try {
+            nvd nvdVar2 = (nvd) u.D("SLifecycleFragmentImpl");
+            if (nvdVar2 == null || nvdVar2.x) {
+                nvdVar2 = new nvd();
+                ke0 ke0Var = new ke0(u);
+                ke0Var.f(0, nvdVar2, "SLifecycleFragmentImpl");
+                ke0Var.e(true, true);
+            }
+            weakHashMap3.put(mq4Var, new WeakReference(nvdVar2));
+            return nvdVar2;
+        } catch (ClassCastException e2) {
+            et3.f("Fragment with tag SLifecycleFragmentImpl is not a SupportLifecycleFragmentImpl", e2);
+            return null;
         }
     }
 
-    @Override // b89
-    public void e() {
+    public Activity getActivity() {
+        Activity e = this.mLifecycleFragment.e();
+        hze.h(e);
+        return e;
     }
 
-    public void i() {
+    public abstract void onStop();
+
+    public void onDestroy() {
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public z46(Context context, int i, float f) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = f;
-        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
-        this.n = i;
+    public void onResume() {
+    }
+
+    public void onStart() {
+    }
+
+    public void onCreate(Bundle bundle) {
+    }
+
+    public void onSaveInstanceState(Bundle bundle) {
+    }
+
+    public void onActivityResult(int i, int i2, Intent intent) {
+    }
+
+    public static d56 getFragment(Activity activity) {
+        return getFragment(new y46(activity));
+    }
+
+    public static d56 getFragment(ContextWrapper contextWrapper) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
     }
 }

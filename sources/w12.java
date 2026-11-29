@@ -1,61 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class w12 extends FrameLayout implements snb {
-    public final vnb a;
-    public final TextView b;
-    public final TextView c;
+public final class w12 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public w12(Context context, vnb vnbVar) {
-        super(context);
-        this.a = vnbVar;
-        setPadding(0, hl.L(42.0f), 0, hl.L(42.0f));
-        setTag(-33024);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, tre.r(-1, -2, 17));
-        de0 de0Var = new de0(context);
-        de0Var.setImageDrawable(new b29(R.raw.utyan_empty, hl.L(120.0f), hl.L(120.0f)));
-        linearLayout.addView(de0Var, tre.t(jn7.E1, jn7.E1, 17, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(hl.o());
-        textView.setGravity(17);
-        TextView m = ik8.m(linearLayout, textView, tre.t(-1, -2, 17, 32, 12, 32, 8), context);
-        this.c = m;
-        m.setTextSize(1, 14.0f);
-        m.setGravity(17);
-        linearLayout.addView(m, tre.t(-1, -2, 17, 32, 0, 32, 0));
-        updateColors();
+    public /* synthetic */ w12(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = obj2;
     }
 
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aob.G6));
-        hashSet.add(Integer.valueOf(aob.y6));
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        int i = aob.G6;
-        vnb vnbVar = this.a;
-        this.b.setTextColor(aob.v0(i, vnbVar));
-        this.c.setTextColor(aob.v0(aob.y6, vnbVar));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.c;
+        int i = this.b;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                o22 o22Var = (o22) obj2;
+                o22Var.v2.setAlpha(0.0f);
+                o22Var.v2.setTranslationY(hm.L(78.0f) + i);
+                z12 z12Var = o22Var.Y1;
+                g22 g22Var = o22Var.v2;
+                Float valueOf = Float.valueOf(1.0f);
+                z12Var.getClass();
+                z12Var.a(g22Var, valueOf);
+                o22Var.U2.setAlpha(0.0f);
+                qsa qsaVar = new qsa((Object) o22Var.w2, (zl4) qsa.p, 0.0f);
+                qsaVar.m.a(0.75f);
+                qsaVar.m.b(500.0f);
+                qsaVar.b(new h20(this, (byte) 3));
+                qsaVar.a(new x21(this, (vr0) obj, (byte) 2));
+                o22Var.q3 = qsaVar;
+                qsaVar.h();
+                break;
+            default:
+                kq kqVar = (kq) obj2;
+                ((u99) kqVar.d).scrollBy(0, i - ((int[]) obj)[0]);
+                kqVar.c = null;
+                break;
+        }
     }
 }

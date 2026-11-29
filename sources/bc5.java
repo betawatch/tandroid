@@ -1,28 +1,28 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class bc5 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ FrameLayout a;
-    public final /* synthetic */ dc5 b;
+public final class bc5 implements RendererCommon.RendererEvents {
+    public final /* synthetic */ ec5 a;
 
-    public bc5(dc5 dc5Var, FrameLayout frameLayout) {
-        this.b = dc5Var;
-        this.a = frameLayout;
+    public bc5(ec5 ec5Var) {
+        this.a = ec5Var;
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        this.a.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-        dc5 dc5Var = this.b;
-        ph1 ph1Var = dc5Var.A0;
-        if (ph1Var == null) {
-            ph1Var = (ph1) dc5Var.C0(dc5Var.a0);
-            dc5Var.A0 = ph1Var;
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        ArrayList arrayList = this.a.m0;
+        for (int i = 0; i < arrayList.size(); i++) {
+            hm.r((Runnable) arrayList.get(i));
+            ((Runnable) arrayList.get(i)).run();
         }
-        ph1Var.f.setOnClickListener(new sa5(this, (byte) 4));
+        arrayList.clear();
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

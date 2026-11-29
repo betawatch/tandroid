@@ -1,171 +1,207 @@
 // default package
 
+import android.content.ComponentName;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class xb9 extends LinearLayout {
-    public static final /* synthetic */ int c = 0;
-    public TLRPC.RequestPeerType a;
-    public ArrayList b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class xb9 extends zx6 implements ServiceConnection {
+    public static final /* synthetic */ int H = 0;
+    public rb9 E;
+    public boolean F;
+    public y89 G;
+    public final ComponentName r;
+    public final tb9 s;
+    public final ArrayList w;
+    public boolean x;
+    public boolean y;
 
-    public final void a(Boolean bool, int i, int i2) {
-        if (bool != null) {
-            boolean booleanValue = bool.booleanValue();
-            ArrayList arrayList = this.b;
-            if (booleanValue) {
-                arrayList.add(yb9.a(hl.S2(ob6.M0(i, null))));
-            } else {
-                arrayList.add(yb9.a(hl.S2(ob6.M0(i2, null))));
+    static {
+        Log.isLoggable("MediaRouteProviderProxy", 3);
+    }
+
+    public xb9(Context context, ComponentName componentName) {
+        super(context, new tk3((Object) componentName, (byte) 20));
+        this.w = new ArrayList();
+        this.r = componentName;
+        this.s = new tb9();
+    }
+
+    @Override // zx6
+    public final xx6 c(String str) {
+        if (str == null) {
+            no5.i("initialMemberRouteId cannot be null.");
+            return null;
+        }
+        ip4 ip4Var = (ip4) this.n;
+        if (ip4Var != null) {
+            List list = ip4Var.b;
+            int size = list.size();
+            for (int i = 0; i < size; i++) {
+                if (((cx6) list.get(i)).d().equals(str)) {
+                    vb9 vb9Var = new vb9(this, str);
+                    this.w.add(vb9Var);
+                    if (this.F) {
+                        vb9Var.b(this.E);
+                    }
+                    r();
+                    return vb9Var;
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override // zx6
+    public final yx6 d(String str) {
+        if (str != null) {
+            return o(str, null);
+        }
+        no5.i("routeId cannot be null");
+        return null;
+    }
+
+    @Override // zx6
+    public final yx6 e(String str, String str2) {
+        if (str == null) {
+            no5.i("routeId cannot be null");
+            return null;
+        }
+        if (str2 != null) {
+            return o(str, str2);
+        }
+        no5.i("routeGroupId cannot be null");
+        return null;
+    }
+
+    @Override // zx6
+    public final void f(ex6 ex6Var) {
+        if (this.F) {
+            rb9 rb9Var = this.E;
+            int i = rb9Var.d;
+            rb9Var.d = i + 1;
+            rb9Var.b(10, i, 0, ex6Var != null ? ex6Var.a : null, null);
+        }
+        r();
+    }
+
+    public final void n() {
+        if (this.y) {
+            return;
+        }
+        Intent intent = new Intent("android.media.MediaRouteProviderService");
+        intent.setComponent(this.r);
+        try {
+            this.y = this.a.bindService(intent, this, Build.VERSION.SDK_INT >= 29 ? 4097 : 1);
+        } catch (SecurityException unused) {
+        }
+    }
+
+    public final wb9 o(String str, String str2) {
+        ip4 ip4Var = (ip4) this.n;
+        if (ip4Var == null) {
+            return null;
+        }
+        List list = ip4Var.b;
+        int size = list.size();
+        for (int i = 0; i < size; i++) {
+            if (((cx6) list.get(i)).d().equals(str)) {
+                wb9 wb9Var = new wb9(this, str, str2);
+                this.w.add(wb9Var);
+                if (this.F) {
+                    wb9Var.b(this.E);
+                }
+                r();
+                return wb9Var;
+            }
+        }
+        return null;
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (this.y) {
+            p();
+            Messenger messenger = iBinder != null ? new Messenger(iBinder) : null;
+            if (messenger != null) {
+                try {
+                    if (messenger.getBinder() != null) {
+                        rb9 rb9Var = new rb9(this, messenger);
+                        int i = rb9Var.d;
+                        rb9Var.d = i + 1;
+                        rb9Var.h = i;
+                        if (rb9Var.b(1, i, 4, null, null)) {
+                            try {
+                                rb9Var.a.getBinder().linkToDeath(rb9Var, 0);
+                                this.E = rb9Var;
+                                return;
+                            } catch (RemoteException unused) {
+                                rb9Var.binderDied();
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                } catch (NullPointerException unused2) {
+                }
+            }
+            Log.e("MediaRouteProviderProxy", this + ": Service returned invalid messenger binder");
+        }
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        p();
+    }
+
+    public final void p() {
+        if (this.E != null) {
+            g(null);
+            this.F = false;
+            ArrayList arrayList = this.w;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                ((sb9) arrayList.get(i)).c();
+            }
+            rb9 rb9Var = this.E;
+            rb9Var.b(2, 0, 0, null, null);
+            rb9Var.b.b.clear();
+            rb9Var.a.getBinder().unlinkToDeath(rb9Var, 0);
+            rb9Var.r.s.post(new qb9(rb9Var, (byte) 0));
+            this.E = null;
+        }
+    }
+
+    public final void q() {
+        if (this.y) {
+            this.y = false;
+            p();
+            try {
+                this.a.unbindService(this);
+            } catch (IllegalArgumentException e) {
+                Log.e("MediaRouteProviderProxy", this + ": unbindService failed", e);
             }
         }
     }
 
-    /* JADX WARN: Type inference failed for: r13v1, types: [boolean] */
-    public void set(TLRPC.RequestPeerType requestPeerType) {
-        ArrayList arrayList = this.b;
-        if (this.a != requestPeerType) {
-            this.a = requestPeerType;
-            removeAllViews();
-            arrayList.clear();
-            if (requestPeerType instanceof TLRPC.TL_requestPeerTypeUser) {
-                a(((TLRPC.TL_requestPeerTypeUser) requestPeerType).premium, 2131747066, 2131747067);
-            } else {
-                boolean z = requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast;
-                if (z) {
-                    a(requestPeerType.has_username, 2131747074, 2131747075);
-                    Boolean bool = requestPeerType.bot_participant;
-                    if (bool != null && bool.booleanValue()) {
-                        arrayList.add(yb9.a(hl.S2(ob6.M0(2131747077, null))));
-                    }
-                    Boolean bool2 = requestPeerType.creator;
-                    if (bool2 != null && bool2.booleanValue()) {
-                        arrayList.add(yb9.a(hl.S2(ob6.M0(2131747076, null))));
-                    }
-                } else {
-                    a(requestPeerType.has_username, 2131747068, 2131747069);
-                    a(requestPeerType.forum, 2131747072, 2131747073);
-                    Boolean bool3 = requestPeerType.bot_participant;
-                    if (bool3 != null && bool3.booleanValue()) {
-                        arrayList.add(yb9.a(hl.S2(ob6.M0(2131747071, null))));
-                    }
-                    Boolean bool4 = requestPeerType.creator;
-                    if (bool4 != null && bool4.booleanValue()) {
-                        arrayList.add(yb9.a(hl.S2(ob6.M0(2131747070, null))));
-                    }
-                }
-                Boolean bool5 = requestPeerType.creator;
-                if (bool5 == null || !bool5.booleanValue()) {
-                    TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.user_admin_rights;
-                    SpannableStringBuilder S2 = hl.S2(ob6.M0(2131747064, null));
-                    SpannableStringBuilder S22 = hl.S2(ob6.M0(2131747065, null));
-                    if (tL_chatAdminRights != null) {
-                        ArrayList arrayList2 = new ArrayList();
-                        if (tL_chatAdminRights.change_info) {
-                            qu6.q(1, z ? ob6.M0(2131751289, null) : ob6.M0(2131751288, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.post_messages && z) {
-                            qu6.q(1, ob6.M0(2131751277, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.edit_messages && z) {
-                            qu6.q(1, ob6.M0(2131751284, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.delete_messages) {
-                            qu6.q(1, ob6.M0(z ? 2131751286 : 2131751281, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.ban_users && !z) {
-                            qu6.q(1, ob6.M0(2131751293, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.invite_users) {
-                            qu6.q(1, ob6.M0(2131751295, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.pin_messages && !z) {
-                            qu6.q(1, ob6.M0(2131751278, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.add_admins) {
-                            qu6.q(1, ob6.M0(2131751296, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.anonymous && !z) {
-                            qu6.q(1, ob6.M0(2131751268, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.manage_call) {
-                            qu6.q(1, ob6.M0(2131744558, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.manage_topics && !z) {
-                            qu6.q(1, ob6.M0(2131748446, null), arrayList2);
-                        }
-                        if (arrayList2.size() == 1) {
-                            arrayList.add(yb9.a(TextUtils.concat(S22, " ", ((yb9) arrayList2.get(0)).b)));
-                        } else if (!arrayList2.isEmpty()) {
-                            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(S2);
-                            valueOf.append((CharSequence) " ");
-                            for (int i = 0; i < arrayList2.size(); i++) {
-                                if (i > 0) {
-                                    valueOf.append((CharSequence) ", ");
-                                }
-                                valueOf.append((CharSequence) ((yb9) arrayList2.get(i)).b.toString().toLowerCase());
-                            }
-                            valueOf.append((CharSequence) ".");
-                            arrayList.add(yb9.a(valueOf));
-                        }
-                    }
-                }
-            }
-            if (arrayList.isEmpty()) {
-                return;
-            }
-            mf5 mf5Var = new mf5(getContext(), 20);
-            mf5Var.setText(ob6.M0(2131747063, null));
-            int i2 = aob.d6;
-            yob.h(i2, null, mf5Var);
-            addView(mf5Var, tre.o(-1, -2));
-            View ak4Var = new ak4(getContext(), 9, (byte) 1);
-            ak4Var.setBackground(null);
-            yob.h(i2, null, ak4Var);
-            addView(ak4Var, tre.o(-1, -2));
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                yb9 yb9Var = (yb9) obj;
-                Context context = getContext();
-                u1 u1Var = new u1((byte) 8, context, false);
-                yob.h(aob.d6, null, u1Var);
-                u1Var.setOrientation(0);
-                ImageView imageView = new ImageView(context);
-                imageView.setScaleType(ImageView.ScaleType.CENTER);
-                imageView.setImageResource(yb9Var.a <= 0 ? R.drawable.list_check : R.drawable.list_circle);
-                yob.s(imageView, aob.L6, null, PorterDuff.Mode.MULTIPLY);
-                u1Var.addView(imageView, tre.q(20, 20, 0.0f, 51, ((yb9Var.a ? 1 : 0) << 4) + 17, -1, 0, 0));
-                TextView textView = new TextView(context);
-                textView.setTextSize(1, 14.0f);
-                yob.X(textView, aob.z6, null);
-                textView.setSingleLine(false);
-                textView.setText(yb9Var.b);
-                u1Var.addView(textView, tre.t(-1, -2, 1, 6, 4, 24, 4));
-                addView(u1Var, tre.o(-1, -2));
-            }
-            int i4 = aob.d6;
-            View ak4Var2 = new ak4(getContext(), 12, (byte) 1);
-            ak4Var2.setBackground(null);
-            yob.h(i4, null, ak4Var2);
-            addView(ak4Var2, tre.o(-1, -2));
-            Drawable W0 = aob.W0(getContext(), R.drawable.greydivider_bottom, aob.b7);
-            View ak4Var3 = new ak4(getContext(), 12, (byte) 1);
-            ak4Var3.setBackground(W0);
-            addView(ak4Var3, tre.o(-1, -2));
+    public final void r() {
+        if (!this.x || (((ex6) this.h) == null && this.w.isEmpty())) {
+            q();
+        } else {
+            n();
         }
+    }
+
+    public final String toString() {
+        return "Service connection " + this.r.flattenToShortString();
     }
 }

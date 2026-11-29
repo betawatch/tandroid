@@ -1,73 +1,13 @@
 // default package
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rp6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ls6 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ boolean d;
+public final class rp6 {
+    public final /* synthetic */ MediaController a;
 
-    public /* synthetic */ rp6(ls6 ls6Var, String str, boolean z, byte b) {
-        this.a = b;
-        this.b = ls6Var;
-        this.c = str;
-        this.d = z;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        SQLiteCursor queryFinalized;
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                this.b.d1(this.c, this.d, false);
-                return;
-            default:
-                ls6 ls6Var = this.b;
-                String str = this.c;
-                SQLiteCursor sQLiteCursor = null;
-                r5 = null;
-                r5 = null;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = null;
-                try {
-                    queryFinalized = ls6Var.getMessagesStorage().b.queryFinalized("SELECT data, date FROM stickers_dice WHERE emoji = ?", str);
-                } catch (Throwable th) {
-                    th = th;
-                    tL_messages_stickerSet = null;
-                }
-                try {
-                    if (queryFinalized.next()) {
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                        if (byteBufferValue != null) {
-                            tL_messages_stickerSet2 = TLRPC.messages_StickerSet.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            byteBufferValue.reuse();
-                        }
-                        i = queryFinalized.intValue(1);
-                    }
-                    queryFinalized.dispose();
-                } catch (Throwable th2) {
-                    th = th2;
-                    tL_messages_stickerSet = tL_messages_stickerSet2;
-                    sQLiteCursor = queryFinalized;
-                    try {
-                        cc4.g(th, true);
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        tL_messages_stickerSet2 = tL_messages_stickerSet;
-                        ls6Var.t1(str, this.d, tL_messages_stickerSet2, true, i);
-                        return;
-                    } finally {
-                    }
-                }
-                ls6Var.t1(str, this.d, tL_messages_stickerSet2, true, i);
-                return;
-        }
+    public rp6(MediaController mediaController) {
+        this.a = mediaController;
     }
 }

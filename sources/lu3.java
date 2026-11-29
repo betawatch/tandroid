@@ -1,434 +1,332 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.graphics.drawable.Drawable;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.media3.decoder.SimpleDecoderOutputBuffer;
-import androidx.media3.decoder.ffmpeg.FfmpegAudioDecoder;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.OnTokenCanceledListener;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.regex.Pattern;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.WriteToSocketDelegate;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.FiltersSetupActivity;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.media.AudioDeviceInfo;
+import android.media.AudioManager;
+import android.os.Build;
+import android.os.PowerManager;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.PhotoViewer;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lu3 implements h69, n7, ncc, fd, b86, dz7, on5, t93, WriteToSocketDelegate, l8, o69, OnTokenCanceledListener, mi0, ta9, t69, OnSuccessListener, nr7, sy4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class lu3 implements SensorEventListener {
+    public byte E;
+    public int F;
+    public int G;
+    public long H;
+    public boolean J;
+    public boolean K;
+    public float M;
+    public final SensorManager a;
+    public final AudioManager b;
+    public final Sensor c;
+    public final Sensor d;
+    public final Sensor e;
+    public final Sensor f;
+    public final PowerManager.WakeLock h;
+    public boolean n;
+    public boolean r;
+    public mic s;
+    public boolean w;
+    public long x;
+    public int y;
+    public long I = 0;
+    public float L = -100.0f;
+    public final float[] N = new float[3];
+    public final float[] O = new float[3];
+    public final float[] P = new float[3];
 
-    public /* synthetic */ lu3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // nr7
-    public final l2d S(View view, l2d l2dVar) {
-        ((hw4) this.b).q1.j(l2dVar);
-        return l2d.b;
-    }
-
-    @Override // dz7
-    public final void a(fz7 fz7Var) {
-        ExternalActionActivity externalActionActivity = (ExternalActionActivity) this.b;
-        ArrayList arrayList = ExternalActionActivity.y;
-        xea.B = false;
-        Intent intent = externalActionActivity.h;
-        if (intent != null) {
-            externalActionActivity.d(intent, externalActionActivity.n, externalActionActivity.w, true, externalActionActivity.r, externalActionActivity.s ? 1 : 0);
-            externalActionActivity.h = null;
-        }
-        externalActionActivity.c.e0();
-        if (hl.O1()) {
-            externalActionActivity.d.e0();
-        }
-        jn7.e().k(jn7.o0, fz7Var);
-    }
-
-    @Override // t93
-    public final void b(u93 u93Var) {
-        ((FfmpegAudioDecoder) this.b).o((SimpleDecoderOutputBuffer) u93Var);
-    }
-
-    @Override // mi0
-    public final long c(long j) {
-        return gcc.j((j * r8.e) / 1000000, 0L, ((gk4) this.b).j - 1);
-    }
-
-    @Override // t69
-    public final boolean e(int i, View view) {
-        wt4 wt4Var = (wt4) this.b;
-        ArrayList arrayList = wt4Var.c0;
-        ArrayList arrayList2 = wt4Var.i0;
-        if (i < 2 || wt4Var.a0 == null || !(view instanceof st4)) {
-            return false;
-        }
-        int i2 = i - 2;
-        if (wt4Var.d0) {
-            if (i2 == 0) {
-                return false;
+    public lu3() {
+        SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
+        this.a = sensorManager;
+        this.c = sensorManager.getDefaultSensor(8);
+        Sensor defaultSensor = sensorManager.getDefaultSensor(10);
+        this.e = defaultSensor;
+        Sensor defaultSensor2 = sensorManager.getDefaultSensor(9);
+        this.f = defaultSensor2;
+        if (defaultSensor == null || defaultSensor2 == null) {
+            if (f21.a) {
+                fd4.b("gravity or linear sensor not found");
             }
-            i2 = i - 3;
-        } else if (wt4Var.e0) {
-            if (i2 >= 0 && i2 < arrayList.size()) {
-                return false;
-            }
-            i2 -= arrayList.size();
+            this.d = sensorManager.getDefaultSensor(1);
+            this.e = null;
+            this.f = null;
         }
-        if (i2 < 0 || i2 >= wt4Var.g0.size()) {
-            return false;
-        }
-        no6 no6Var = (no6) wt4Var.g0.get(i2);
-        if (!arrayList2.isEmpty() || wt4Var.R) {
-            return false;
-        }
-        if (arrayList2.contains(no6Var)) {
-            arrayList2.remove(no6Var);
-        } else {
-            if (arrayList2.size() + 1 > wt4Var.S) {
-                int i3 = -wt4Var.O;
-                wt4Var.O = i3;
-                hl.A3(i3, view, null);
-                yw0.E.a();
-                return true;
-            }
-            arrayList2.add(no6Var);
-        }
-        hl.V3(wt4Var.d);
-        wt4Var.j();
-        return true;
+        this.h = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock2");
+        this.b = (AudioManager) a.b.getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
     }
 
-    @Override // h69
-    public final void f() {
-        ((dw3) this.b).invalidate();
-    }
-
-    @Override // n7
-    public final void g(int i) {
-        ArrayList arrayList;
-        String str;
-        ly3 ly3Var = (ly3) this.b;
-        Pattern pattern = ly3.P1;
-        e eVar = ly3Var.m1;
-        xx3 xx3Var = ly3Var.o1;
-        if (xx3Var == null || (arrayList = xx3Var.b) == null || arrayList.isEmpty()) {
+    public final void a() {
+        mic micVar = this.s;
+        if (micVar == null) {
             return;
         }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) xx3Var.b.get(0);
-        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-        if (stickerSet == null || !stickerSet.emojis) {
-            str = "https://" + uc7.s1(ly3Var.a).N2 + "/addstickers/" + tL_messages_stickerSet.set.short_name;
-        } else {
-            str = "https://" + uc7.s1(ly3Var.a).N2 + "/addemoji/" + tL_messages_stickerSet.set.short_name;
+        micVar.w0(this.r ? 0 : 3);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x02b9  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x02c8  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x02da  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x031b  */
+    /* JADX WARN: Removed duplicated region for block: B:72:? A[ADDED_TO_REGION, RETURN, SYNTHETIC] */
+    @Override // android.hardware.SensorEventListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        Sensor sensor;
+        byte b;
+        byte b2;
+        byte b3;
+        long j;
+        Sensor sensor2;
+        double d;
+        byte b4;
+        byte b5;
+        boolean z;
+        PowerManager.WakeLock wakeLock;
+        if (!this.n || VoIPService.getSharedInstance() != null) {
+            return;
         }
-        String str2 = str;
-        if (i != 1) {
-            if (i == 2) {
-                try {
-                    hl.g(str2);
-                    new d31((FrameLayout) ly3Var.b, ly3Var.J0).k(false).j();
-                    return;
-                } catch (Exception e) {
-                    cc4.g(e, true);
-                    return;
+        int type = sensorEvent.sensor.getType();
+        Sensor sensor3 = this.f;
+        Sensor sensor4 = this.e;
+        float[] fArr = this.P;
+        float[] fArr2 = this.N;
+        Sensor sensor5 = this.d;
+        float[] fArr3 = this.O;
+        if (type == 8) {
+            if (f21.a) {
+                fd4.b("proximity changed to " + sensorEvent.values[0] + " max value = " + sensorEvent.sensor.getMaximumRange());
+            }
+            float f = this.L;
+            float f2 = sensorEvent.values[0];
+            if (f != f2) {
+                this.K = true;
+            }
+            this.L = f2;
+            if (this.K) {
+                this.J = f2 < 5.0f && f2 != this.c.getMaximumRange();
+            }
+            sensor2 = sensor3;
+            b = 1;
+            b2 = 0;
+            b3 = 2;
+            j = 0;
+        } else {
+            Sensor sensor6 = sensorEvent.sensor;
+            if (sensor6 == sensor5) {
+                if (this.I == 0) {
+                    d = 0.9800000190734863d;
+                    b = 1;
+                    b3 = 2;
+                } else {
+                    b = 1;
+                    b3 = 2;
+                    d = 1.0d / (((sensorEvent.timestamp - r8) / 1.0E9d) + 1.0d);
+                }
+                this.I = sensorEvent.timestamp;
+                double d2 = 1.0d - d;
+                float[] fArr4 = sensorEvent.values;
+                j = 0;
+                b2 = 0;
+                float f3 = (float) ((fArr4[0] * d2) + (fArr2[0] * d));
+                fArr2[0] = f3;
+                sensor = sensor3;
+                float f4 = (float) ((fArr4[b == true ? 1 : 0] * d2) + (fArr2[b == true ? 1 : 0] * d));
+                fArr2[b == true ? 1 : 0] = f4;
+                float f5 = (float) ((d2 * fArr4[b3]) + (d * fArr2[b3]));
+                fArr2[b3] = f5;
+                fArr3[0] = (fArr4[0] * 0.19999999f) + (f3 * 0.8f);
+                fArr3[b == true ? 1 : 0] = (fArr4[b == true ? 1 : 0] * 0.19999999f) + (f4 * 0.8f);
+                fArr3[b3] = (fArr4[b3] * 0.19999999f) + (f5 * 0.8f);
+                fArr[0] = fArr4[0] - fArr2[0];
+                fArr[b == true ? 1 : 0] = fArr4[b == true ? 1 : 0] - fArr2[b == true ? 1 : 0];
+                fArr[b3] = fArr4[b3] - fArr2[b3];
+            } else {
+                sensor = sensor3;
+                b = 1;
+                b2 = 0;
+                b3 = 2;
+                j = 0;
+                if (sensor6 == sensor4) {
+                    float[] fArr5 = sensorEvent.values;
+                    fArr[0] = fArr5[0];
+                    fArr[1] = fArr5[1];
+                    fArr[2] = fArr5[2];
+                } else {
+                    sensor2 = sensor;
+                    if (sensor6 == sensor2) {
+                        float[] fArr6 = sensorEvent.values;
+                        float f6 = fArr6[0];
+                        fArr2[0] = f6;
+                        fArr3[0] = f6;
+                        float f7 = fArr6[1];
+                        fArr2[1] = f7;
+                        fArr3[1] = f7;
+                        float f8 = fArr6[2];
+                        fArr2[2] = f8;
+                        fArr3[2] = f8;
+                    }
                 }
             }
-            return;
+            sensor2 = sensor;
         }
-        Context parentActivity = eVar != null ? eVar.getParentActivity() : null;
-        if (parentActivity == null) {
-            parentActivity = ly3Var.getContext();
-        }
-        ay3 ay3Var = new ay3(ly3Var, parentActivity, str2, str2, ly3Var.J0);
-        if (eVar != null) {
-            eVar.showDialog(ay3Var);
-        } else {
-            ay3Var.show();
-        }
-    }
-
-    @Override // sy4
-    public final int h() {
-        return aob.v0(aob.a7, ((bx4) this.b).J0);
-    }
-
-    @Override // b86
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 7:
-                ((bg8) obj).B((nt6) obj2);
-                break;
-            case 8:
-                ((bg8) obj).l((oz) obj2);
-                break;
-            case 9:
-                ((bg8) obj).m((c2c) obj2);
-                break;
-            case 10:
-                ((bg8) obj).x((n43) obj2);
-                break;
-            case 11:
-                ((bg8) obj).B(((n64) obj2).a.Q);
-                break;
-            case 12:
-                ((bg8) obj).L((vf7) obj2);
-                break;
-            default:
-                ((bg8) obj).G((j99) obj2);
-                break;
-        }
-    }
-
-    @Override // ncc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        TLRPC.StickerSet stickerSet;
-        float f;
-        TLRPC.StickerSet stickerSet2;
-        byte b = this.a;
-        Object obj3 = this.b;
-        switch (b) {
-            case 3:
-                o14 o14Var = (o14) obj3;
-                b8c b8cVar = (b8c) obj;
-                View view = (View) obj2;
-                j14 j14Var = o14Var.c;
-                o24 o24Var = o14Var.G;
-                fm0 fm0Var = o24Var.b;
-                Object obj4 = b8cVar.H;
-                if (obj4 instanceof TLRPC.StickerSetCovered) {
-                    h14 h14Var = (h14) b8cVar.I;
-                    long j = o14Var.d;
-                    TLRPC.StickerSet stickerSet3 = ((TLRPC.StickerSetCovered) obj4).set;
-                    long j2 = stickerSet3.id;
-                    if (j == j2) {
-                        o14Var.d = 0L;
-                        stickerSet3 = null;
-                    } else {
-                        o14Var.d = j2;
-                        o14Var.f = h14Var.d;
-                        o14Var.e = stickerSet3;
-                    }
-                    stickerSet = stickerSet3;
+        Sensor sensor7 = sensorEvent.sensor;
+        if (sensor7 == sensor4 || sensor7 == sensor2 || sensor7 == sensor5) {
+            float f9 = (fArr2[b3] * fArr[b3]) + (fArr2[b] * fArr[b]) + (fArr2[b2] * fArr[b2]);
+            int i = this.F;
+            if (i != 6 && ((f9 > 0.0f && this.M > 0.0f) || (f9 < 0.0f && this.M < 0.0f))) {
+                if (f9 > 0.0f) {
+                    b4 = f9 > 15.0f ? b : b2;
+                    b5 = b;
                 } else {
-                    if (obj4 instanceof TLRPC.TL_messages_stickerSet) {
-                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj4;
-                        long j3 = o14Var.d;
-                        TLRPC.StickerSet stickerSet4 = tL_messages_stickerSet.set;
-                        long j4 = stickerSet4.id;
-                        if (j3 == j4) {
-                            o14Var.d = 0L;
-                        } else {
-                            o14Var.d = j4;
-                            o14Var.f = tL_messages_stickerSet.documents;
-                            o14Var.e = stickerSet4;
-                            stickerSet = stickerSet4;
+                    b4 = f9 < -15.0f ? b : b2;
+                    b5 = b3;
+                }
+                byte b6 = this.E;
+                if (b6 != 0 && b6 != b5) {
+                    int i2 = this.y;
+                    if (i2 != 6 || b4 == 0) {
+                        if (b4 == 0) {
+                            this.G++;
+                        }
+                        if (this.G == 10 || i2 != 6 || i != 0) {
+                            this.y = 0;
+                            this.E = (byte) 0;
+                            this.F = 0;
+                            this.G = 0;
+                        }
+                    } else if (i < 6) {
+                        int i3 = i + 1;
+                        this.F = i3;
+                        if (i3 == 6) {
+                            byte b7 = b2;
+                            this.y = b7;
+                            this.E = b7;
+                            this.G = b7;
+                            this.H = System.currentTimeMillis();
+                            boolean z2 = f21.a;
                         }
                     }
-                    stickerSet = null;
-                }
-                int childCount = j14Var.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    ap4 ap4Var = (ap4) j14Var.getChildAt(i);
-                    if (ap4Var != view) {
-                        ap4Var.a(false, true);
-                    }
-                }
-                if (o14Var.d != 0 && o14Var.f.size() < o14Var.e.count) {
-                    ls6 d0 = ls6.d0(o24Var.d1);
-                    TLRPC.StickerSet stickerSet5 = o14Var.e;
-                    TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
-                    tL_inputStickerSetID.id = stickerSet5.id;
-                    tL_inputStickerSetID.access_hash = stickerSet5.access_hash;
-                    TLRPC.TL_messages_stickerSet n0 = d0.n0(tL_inputStickerSetID, false);
-                    if (n0 != null) {
-                        o14Var.f = n0.documents;
-                    }
-                }
-                TLObject tLObject = (TLObject) b8cVar.H;
-                zo4 zo4Var = o24Var.M;
-                ArrayList arrayList = o14Var.f;
-                o24Var.I(zo4Var, tLObject, stickerSet, (arrayList == null || arrayList.isEmpty()) ? null : (TLRPC.Document) o14Var.f.get(0), true, fm0Var.e > 0.0f);
-                ((ap4) view).a(o14Var.d != 0, true);
-                fm0Var.a(o14Var.d != 0, true);
-                o14Var.f();
-                o24Var.W.a();
-                if (o14Var.d != 0) {
-                    j14Var.M1(view);
-                    break;
-                }
-                break;
-            case 4:
-            default:
-                h34 h34Var = (h34) obj3;
-                View view2 = (View) obj2;
-                if (((b8c) obj).d == 1 && h34Var.b != null) {
-                    boolean z = !h34Var.c;
-                    h34Var.c = z;
-                    qo0 qo0Var = h34Var.h;
-                    if (qo0Var != null) {
-                        qo0Var.a(Boolean.valueOf(z), Boolean.valueOf(h34Var.d), Boolean.valueOf(h34Var.e));
-                    }
-                    ((wkb) view2).setChecked(h34Var.c);
-                    h34Var.f.g3.O(true);
-                    break;
-                }
-                break;
-            case 5:
-                j24 j24Var = (j24) obj3;
-                b8c b8cVar2 = (b8c) obj;
-                View view3 = (View) obj2;
-                j14 j14Var2 = j24Var.c;
-                o24 o24Var2 = j24Var.R;
-                fm0 fm0Var2 = o24Var2.a;
-                Object obj5 = b8cVar2.H;
-                if (obj5 instanceof TLRPC.StickerSetCovered) {
-                    h14 h14Var2 = (h14) b8cVar2.I;
-                    long j5 = j24Var.d;
-                    TLRPC.StickerSet stickerSet6 = ((TLRPC.StickerSetCovered) obj5).set;
-                    f = 0.0f;
-                    long j6 = stickerSet6.id;
-                    if (j5 == j6) {
-                        j24Var.d = 0L;
-                        stickerSet6 = null;
-                    } else {
-                        j24Var.d = j6;
-                        j24Var.f = h14Var2.d;
-                        j24Var.e = stickerSet6;
-                    }
-                    stickerSet2 = stickerSet6;
-                } else {
-                    f = 0.0f;
-                    if (obj5 instanceof TLRPC.TL_messages_stickerSet) {
-                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) obj5;
-                        long j7 = j24Var.d;
-                        stickerSet2 = tL_messages_stickerSet2.set;
-                        long j8 = stickerSet2.id;
-                        if (j7 == j8) {
-                            j24Var.d = 0L;
-                        } else {
-                            j24Var.d = j8;
-                            j24Var.f = tL_messages_stickerSet2.documents;
-                            j24Var.e = stickerSet2;
+                } else if (b4 != 0 && i == 0 && (b6 == 0 || b6 == b5)) {
+                    int i4 = this.y;
+                    if (i4 < 6 && !this.J) {
+                        this.E = b5;
+                        int i5 = i4 + 1;
+                        this.y = i5;
+                        if (i5 == 6) {
+                            this.G = 0;
                         }
                     }
-                    stickerSet2 = null;
-                }
-                int childCount2 = j14Var2.getChildCount();
-                for (int i2 = 0; i2 < childCount2; i2++) {
-                    ap4 ap4Var2 = (ap4) j14Var2.getChildAt(i2);
-                    if (ap4Var2 != view3) {
-                        ap4Var2.a(false, true);
+                } else {
+                    if (b4 == 0) {
+                        this.G++;
+                    }
+                    if (b6 != b5 || this.G == 10 || this.y != 6 || i != 0) {
+                        this.F = 0;
+                        this.y = 0;
+                        this.E = (byte) 0;
+                        this.G = 0;
                     }
                 }
-                if (j24Var.d != 0 && j24Var.f.size() < j24Var.e.count) {
-                    ls6 d02 = ls6.d0(o24Var2.d1);
-                    TLRPC.StickerSet stickerSet7 = j24Var.e;
-                    TLRPC.TL_inputStickerSetID tL_inputStickerSetID2 = new TLRPC.TL_inputStickerSetID();
-                    tL_inputStickerSetID2.id = stickerSet7.id;
-                    tL_inputStickerSetID2.access_hash = stickerSet7.access_hash;
-                    TLRPC.TL_messages_stickerSet n02 = d02.n0(tL_inputStickerSetID2, false);
-                    if (n02 != null) {
-                        j24Var.f = n02.documents;
+            }
+            this.M = f9;
+            this.w = (fArr3[b] <= 2.5f || Math.abs(fArr3[b3]) >= 4.0f || Math.abs(fArr3[0]) <= 1.5f) ? false : b;
+        }
+        if (this.F == 6 || this.w) {
+            this.x = System.currentTimeMillis();
+        }
+        if (this.F == 6 || this.w || System.currentTimeMillis() - this.x < 60) {
+            try {
+                for (AudioDeviceInfo audioDeviceInfo : this.b.getDevices(b3)) {
+                    int type2 = audioDeviceInfo.getType();
+                    if ((type2 == 8 || type2 == 7 || type2 == 26 || type2 == 27 || type2 == 4 || type2 == 3) && audioDeviceInfo.isSink()) {
+                        break;
                     }
                 }
-                TLObject tLObject2 = (TLObject) b8cVar2.H;
-                zo4 zo4Var2 = o24Var2.O;
-                ArrayList arrayList2 = j24Var.f;
-                o24Var2.I(zo4Var2, tLObject2, stickerSet2, (arrayList2 == null || arrayList2.isEmpty()) ? null : (TLRPC.Document) j24Var.f.get(0), false, fm0Var2.e > f);
-                ((ap4) view3).a(j24Var.d != 0, true);
-                fm0Var2.a(j24Var.d != 0, true);
-                j24Var.f();
-                o24Var2.H0.a();
-                if (j24Var.d != 0) {
-                    j14Var2.M1(view3);
-                    break;
+            } catch (Exception e) {
+                fd4.g(e, b);
+            }
+            if (!VoIPService.isAnyKindOfCallActive() && !PhotoViewer.r0().V0()) {
+                z = true;
+                wakeLock = this.h;
+                if (wakeLock != null && !Build.MANUFACTURER.equalsIgnoreCase("samsung")) {
+                    if (wakeLock.isHeld()) {
+                        if (z) {
+                            if (f21.a) {
+                                fd4.b("wake lock acquiring");
+                            }
+                            wakeLock.acquire();
+                        }
+                    } else if (!z) {
+                        if (f21.a) {
+                            fd4.b("wake lock releasing");
+                        }
+                        wakeLock.release();
+                    }
                 }
-                break;
+                if (this.J) {
+                    if (z) {
+                        if (!this.r) {
+                            this.r = true;
+                            a();
+                        }
+                        this.F = 0;
+                        this.y = 0;
+                        this.E = (byte) 0;
+                        this.G = 0;
+                    } else if ((sensor5 == null || sensor4 == null) && sensor2 == null && !VoIPService.isAnyKindOfCallActive()) {
+                        if (!this.r) {
+                            this.r = true;
+                            a();
+                        }
+                    }
+                    if (this.H == j || this.F != 6 || Math.abs(System.currentTimeMillis() - this.H) <= 1000) {
+                        return;
+                    }
+                    this.F = 0;
+                    this.y = 0;
+                    this.E = (byte) 0;
+                    this.G = 0;
+                    this.H = j;
+                    return;
+                }
+                if (!this.J && this.r) {
+                    this.r = false;
+                    a();
+                }
+                if (this.H == j) {
+                    return;
+                } else {
+                    return;
+                }
+            }
+        }
+        z = false;
+        wakeLock = this.h;
+        if (wakeLock != null) {
+            if (wakeLock.isHeld()) {
+            }
+        }
+        if (this.J) {
+        }
+        if (!this.J) {
+            this.r = false;
+            a();
+        }
+        if (this.H == j) {
         }
     }
 
-    @Override // ta9
-    public final void n(long j, ey7 ey7Var) {
-        ivd.a(j, ey7Var, ((hr4) this.b).K);
-    }
-
-    @Override // l8
-    public final void o(KeyEvent keyEvent) {
-        he4 he4Var = (he4) this.b;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && he4Var.y.isShowing()) {
-            he4Var.y.d(true);
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnTokenCanceledListener
-    public final void onCanceled() {
-        Runnable runnable = ((Runnable[]) this.b)[0];
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        ((m13) this.b).invoke(obj);
-    }
-
-    @Override // org.telegram.tgnet.WriteToSocketDelegate
-    public final void run() {
-        Utilities.d.c(new jd4((nd4) this.b, (byte) 3));
-    }
-
-    @Override // on5
-    public final void v(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        v94 v94Var = (v94) this.b;
-        if (!z || z2 || v94Var.R < 1.0f) {
-            return;
-        }
-        v94Var.post(new lw3((Object) v94Var, (byte) 13));
-    }
-
-    @Override // fd
-    public final void w(id idVar, int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 4:
-                ls6 d0 = ls6.d0(((g24) obj).w.d1);
-                d0.getConnectionsManager().sendRequest(new TLRPC.TL_messages_clearRecentStickers(), new fp6(d0, (byte) 2));
-                break;
-            case 23:
-                ((bf7) obj).run();
-                break;
-            default:
-                ((by4) obj).F0();
-                break;
-        }
-    }
-
-    @Override // o69
-    public final int run() {
-        return ((FiltersSetupActivity) this.b).x;
-    }
-
-    @Override // on5
-    public final void r(ImageReceiver imageReceiver) {
-    }
-
-    @Override // on5
-    public final void z(int i, Drawable drawable) {
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

@@ -1,35 +1,93 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class y53 extends s18 {
-    public final /* synthetic */ byte c;
-    public final float d;
+import java.io.InputStream;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.tl.TL_wallet;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y53(float f, byte b) {
-        super(0, Float.valueOf(Math.max(f, 0.0f)));
-        this.c = b;
-        switch (b) {
-            case 1:
-                super(2, Float.valueOf(Math.max(f, 0.0f)));
-                this.d = Math.max(f, 0.0f);
-                break;
-            default:
-                this.d = Math.max(f, 0.0f);
-                break;
-        }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class y53 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z53 b;
+    public final /* synthetic */ TL_wallet.currencyRates c;
+
+    public /* synthetic */ y53(z53 z53Var, TL_wallet.currencyRates currencyrates, byte b) {
+        this.a = b;
+        this.b = z53Var;
+        this.c = currencyrates;
     }
 
-    @Override // s18
-    public final String toString() {
-        byte b = this.c;
-        float f = this.d;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b;
+        switch (this.a) {
             case 0:
-                return "[Dash: length=" + f + "]";
+                z53 z53Var = this.b;
+                TL_wallet.currencyRates currencyrates = this.c;
+                boolean z = true;
+                if (currencyrates == null || currencyrates.rates == null) {
+                    b = 1;
+                } else {
+                    try {
+                        InputStream open = a.b.getAssets().open("currencies.json");
+                        try {
+                            String str = ifc.a;
+                            JSONObject jSONObject = new JSONObject(new String(j61.b(open), ll1.a));
+                            ArrayList<TL_wallet.currencyRate> arrayList = currencyrates.rates;
+                            int size = arrayList.size();
+                            int i = 0;
+                            while (i < size) {
+                                TL_wallet.currencyRate currencyrate = arrayList.get(i);
+                                i++;
+                                TL_wallet.currencyRate currencyrate2 = currencyrate;
+                                if (currencyrate2 != null) {
+                                    JSONObject optJSONObject = jSONObject.optJSONObject(currencyrate2.currency);
+                                    if (optJSONObject == null) {
+                                        String str2 = currencyrate2.currency;
+                                        currencyrate2.title = str2;
+                                        currencyrate2.symbol = str2;
+                                        currencyrate2.thousandsSeparator = ",";
+                                        currencyrate2.decimalSeparator = ".";
+                                        currencyrate2.spaceBetween = z;
+                                        currencyrate2.exp = 2;
+                                    } else {
+                                        currencyrate2.title = optJSONObject.optString("title", currencyrate2.currency);
+                                        String optString = optJSONObject.optString("native", currencyrate2.currency);
+                                        currencyrate2.symbol = "AED".equals(currencyrate2.currency) ? "\u20c3" : "GEL".equals(currencyrate2.currency) ? "₾" : ("$".equals(optString) && !"USD".equals(currencyrate2.currency)) || "kr".equals(optString) ? optJSONObject.optString("symbol", currencyrate2.currency) : optString;
+                                        currencyrate2.thousandsSeparator = optJSONObject.optString("thousands_sep", ",");
+                                        currencyrate2.decimalSeparator = optJSONObject.optString("decimal_sep", ".");
+                                        currencyrate2.symbolLeft = optJSONObject.optBoolean("symbol_left");
+                                        currencyrate2.spaceBetween = optJSONObject.optBoolean("space_between");
+                                        currencyrate2.dropZeros = optJSONObject.optBoolean("drop_zeros");
+                                        currencyrate2.exp = optJSONObject.optInt("exp", 2);
+                                        if ("AED".equals(currencyrate2.currency)) {
+                                            currencyrate2.title = currencyrate2.title.replace("United Arab Emirates", "UAE");
+                                        } else if ("USD".equalsIgnoreCase(currencyrate2.currency)) {
+                                            currencyrate2.title = currencyrate2.title.replace("United States", "US");
+                                        }
+                                        z = true;
+                                    }
+                                }
+                            }
+                            open.close();
+                            b = 1;
+                        } finally {
+                        }
+                    } catch (Exception e) {
+                        b = 1;
+                        fd4.g(e, true);
+                    }
+                }
+                hm.c3(new y53(z53Var, currencyrates, b));
+                return;
             default:
-                return "[Gap: length=" + f + "]";
+                z53 z53Var2 = this.b;
+                z53Var2.d = this.c;
+                z53Var2.c = false;
+                z53Var2.b.T();
+                return;
         }
     }
 }

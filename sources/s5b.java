@@ -1,36 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class s5b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v5b b;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+import org.telegram.messenger.ImageReceiver;
 
-    public /* synthetic */ s5b(v5b v5bVar, byte b) {
-        this.a = b;
-        this.b = v5bVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class s5b extends ImageReceiver {
+    public final /* synthetic */ wqb K1;
+    public final /* synthetic */ t5b L1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s5b(t5b t5bVar, wqb wqbVar) {
+        super(null);
+        this.L1 = t5bVar;
+        this.K1 = wqbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        v5b v5bVar = this.b;
-        switch (b) {
-            case 0:
-                v5bVar.u = false;
-                v5bVar.w = true;
-                jn7.f(v5bVar.c).k(jn7.A5, v5bVar, Boolean.FALSE);
-                break;
-            case 1:
-                v5bVar.z = false;
-                break;
-            case 2:
-                v5bVar.k.clear();
-                v5bVar.d(true);
-                break;
-            default:
-                jn7.f(v5bVar.c).k(jn7.A5, v5bVar);
-                break;
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        t5b t5bVar = this.L1;
+        ImageView imageView = t5bVar.K;
+        if ((drawable instanceof BitmapDrawable) && t5bVar.L == 0) {
+            int I0 = hm.I0(((BitmapDrawable) drawable).getBitmap());
+            t5bVar.L = I0;
+            if (I0 == -1 || I0 == 0) {
+                int i3 = brb.q5;
+                wqb wqbVar = this.K1;
+                t5bVar.L = brb.v0(i3, wqbVar);
+                asb.B(imageView, brb.b0(hm.L(12.0f), t5bVar.L), asb.M(i3), wqbVar);
+            } else {
+                imageView.setBackground(brb.b0(hm.L(12.0f), t5bVar.L));
+            }
+            invalidate();
         }
+        return super.h0(drawable, str, i, z, i2);
     }
 }

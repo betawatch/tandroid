@@ -1,40 +1,74 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.SystemClock;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qb4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xb4 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class qb4 {
+    public final bb4 a;
+    public kb4 b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public e g;
 
-    public /* synthetic */ qb4(xb4 xb4Var, byte b) {
-        this.a = b;
-        this.b = xb4Var;
+    public qb4(et3 et3Var, bb4 bb4Var) {
+        this.a = bb4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xb4 xb4Var = this.b;
-        switch (b) {
-            case 0:
-                zb4[] zb4VarArr = xb4Var.c;
-                zb4[] zb4VarArr2 = xb4Var.b;
-                for (int i = 0; i < zb4VarArr2.length; i++) {
-                    if (((ArrayList) zb4VarArr2[i].d).size() > 0 || ((ArrayList) zb4VarArr[i].d).size() > 0) {
-                        cc4.b("download queue: dc" + (i + 1) + " account=" + xb4Var.currentAccount + " small_operations=" + ((ArrayList) zb4VarArr2[i].d).size() + " large_operations=" + ((ArrayList) zb4VarArr[i].d).size());
-                    }
-                }
-                if (f11.a) {
-                    xb4.K.a(xb4Var.I);
-                    xb4.K.d(xb4Var.I, 10000L);
-                    break;
-                }
-                break;
-            default:
-                xb4Var.getNotificationCenter().k(jn7.e5, new Object[0]);
-                break;
+    public final void a(kb4 kb4Var, boolean z, boolean z2) {
+        b();
+        this.b = kb4Var;
+        this.c = SystemClock.uptimeMillis();
+        this.d = z;
+        this.e = z && z2;
+        this.g = null;
+        this.f = true;
+    }
+
+    public final void b() {
+        kb4 kb4Var = this.b;
+        if (kb4Var != null) {
+            this.b = null;
+            Integer valueOf = this.e ? Integer.valueOf((int) (SystemClock.uptimeMillis() - this.c)) : null;
+            String str = this.a.b;
+            if (kb4Var == hb4.h) {
+                hb4.h = null;
+            }
+            kb4Var.i = valueOf;
+            if (str != null) {
+                hb4.e.postRunnable(new ab4(str, kb4Var, (byte) 0));
+            }
+        }
+    }
+
+    public final void c(boolean z, boolean z2, boolean z3, e eVar) {
+        boolean z4 = false;
+        boolean z5 = this.b != null && SystemClock.uptimeMillis() - this.c >= 3600000;
+        kb4 kb4Var = this.b;
+        if (kb4Var != null && (!z || z5)) {
+            this.e = true;
+        }
+        if (kb4Var != null && !z && this.g == null) {
+            this.g = eVar;
+        }
+        e eVar2 = this.g;
+        if (eVar2 != null && eVar != eVar2) {
+            z4 = true;
+        }
+        if (kb4Var != null && this.e && (z5 || (!this.d ? !((!z2 || this.f) && !z4) : !z3))) {
+            b();
+        }
+        this.f = z2;
+    }
+
+    public final void d(long j) {
+        if (this.b != null) {
+            if (!(this.d && this.e) && j >= this.c + 1000) {
+                b();
+            }
         }
     }
 }

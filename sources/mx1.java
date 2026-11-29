@@ -1,69 +1,61 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class mx1 implements View.OnTouchListener {
-    public final /* synthetic */ byte a = 2;
-    public final Rect b = new Rect();
-    public final /* synthetic */ fn7 c;
+public final /* synthetic */ class mx1 implements ofc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
+    public final /* synthetic */ long c;
 
-    public mx1(w78 w78Var) {
-        this.c = w78Var;
+    public /* synthetic */ mx1(ChatActivityEnterView chatActivityEnterView, long j, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+        this.c = j;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        nx1 nx1Var;
-        n8 n8Var;
-        n8 n8Var2;
+    @Override // ofc
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
-        fn7 fn7Var = this.c;
-        Rect rect = this.b;
+        long j = this.c;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) fn7Var;
-                if (motionEvent.getActionMasked() == 0 && (nx1Var = chatActivityEnterView.O0) != null && nx1Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        chatActivityEnterView.O0.dismiss();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                w78 w78Var = (w78) fn7Var;
-                if (motionEvent.getActionMasked() == 0 && (n8Var = w78Var.J) != null && n8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        w78Var.J.d(true);
-                        break;
-                    }
+                Integer num = (Integer) obj2;
+                Integer num2 = (Integer) obj3;
+                Boolean bool = (Boolean) obj4;
+                int i = ChatActivityEnterView.f8;
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                chatActivityEnterView.E1((TL_iv.RichMessage) obj);
+                if (!chatActivityEnterView.c() || num.intValue() != 0) {
+                    chatActivityEnterView.H1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
+                    break;
+                } else {
+                    jk.J(chatActivityEnterView.D3, j, new iy1(chatActivityEnterView), chatActivityEnterView.K4);
+                    break;
                 }
                 break;
             default:
-                l98 l98Var = (l98) fn7Var;
-                if (motionEvent.getActionMasked() == 0 && (n8Var2 = l98Var.n0) != null && n8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        l98Var.n0.d(true);
+                Integer num3 = (Integer) obj2;
+                Integer num4 = (Integer) obj3;
+                Boolean bool2 = (Boolean) obj4;
+                int i2 = ChatActivityEnterView.f8;
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                chatActivityEnterView2.F0.setText((CharSequence) obj);
+                if (chatActivityEnterView2.O2 == null) {
+                    if (!chatActivityEnterView2.c() || num3.intValue() != 0) {
+                        chatActivityEnterView2.H1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
+                        break;
+                    } else {
+                        jk.J(chatActivityEnterView2.D3, j, new fy1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
                         break;
                     }
+                } else {
+                    chatActivityEnterView2.w0();
+                    break;
                 }
                 break;
         }
-        return false;
-    }
-
-    public mx1(l98 l98Var) {
-        this.c = l98Var;
-    }
-
-    public mx1(ChatActivityEnterView chatActivityEnterView) {
-        this.c = chatActivityEnterView;
     }
 }

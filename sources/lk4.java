@@ -1,56 +1,30 @@
 // default package
 
-import android.os.Build;
-import android.util.SparseBooleanArray;
+import android.app.Application;
+import android.content.Context;
+import android.util.Log;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class lk4 {
-    public final SparseBooleanArray a;
+    public final oj4 a;
+    public final uda b;
 
-    public lk4(SparseBooleanArray sparseBooleanArray) {
-        this.a = sparseBooleanArray;
-    }
-
-    public final int a(int i) {
-        SparseBooleanArray sparseBooleanArray = this.a;
-        yve.j(i, sparseBooleanArray.size());
-        return sparseBooleanArray.keyAt(i);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public lk4(oj4 oj4Var, uda udaVar, sy2 sy2Var, sda sdaVar) {
+        oj4Var.getClass();
+        udaVar.getClass();
+        sy2Var.getClass();
+        sdaVar.getClass();
+        this.a = oj4Var;
+        this.b = udaVar;
+        Log.d("FirebaseSessions", "Initializing Firebase Sessions 3.0.8.");
+        oj4Var.a();
+        Context applicationContext = oj4Var.a.getApplicationContext();
+        if (applicationContext instanceof Application) {
+            ((Application) applicationContext).registerActivityLifecycleCallbacks(sdaVar);
+            vxd.b(nhe.a(sy2Var), new kk4(this, sdaVar, null, (byte) 0));
+        } else {
+            Log.e("FirebaseSessions", "Failed to register lifecycle callbacks, unexpected context " + applicationContext.getClass() + '.');
         }
-        if (obj instanceof lk4) {
-            lk4 lk4Var = (lk4) obj;
-            SparseBooleanArray sparseBooleanArray = lk4Var.a;
-            int i = Build.VERSION.SDK_INT;
-            SparseBooleanArray sparseBooleanArray2 = this.a;
-            if (i >= 24) {
-                return sparseBooleanArray2.equals(sparseBooleanArray);
-            }
-            if (sparseBooleanArray2.size() == sparseBooleanArray.size()) {
-                for (int i2 = 0; i2 < sparseBooleanArray2.size(); i2++) {
-                    if (a(i2) == lk4Var.a(i2)) {
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = Build.VERSION.SDK_INT;
-        SparseBooleanArray sparseBooleanArray = this.a;
-        if (i >= 24) {
-            return sparseBooleanArray.hashCode();
-        }
-        int size = sparseBooleanArray.size();
-        for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
-            size = (size * 31) + a(i2);
-        }
-        return size;
     }
 }

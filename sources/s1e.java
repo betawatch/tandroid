@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class s1e implements zq7 {
-    public static final s1e a = new s1e();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)));
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class s1e extends c4 {
+    public static final Parcelable.Creator<s1e> CREATOR = new rxd((byte) 12);
+    public final int a;
+    public final boolean b;
+
+    public s1e(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m1f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        m1f.s(parcel, r);
     }
 }

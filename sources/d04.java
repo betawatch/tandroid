@@ -1,63 +1,89 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
+import android.text.InputFilter;
+import android.text.method.PasswordTransformationMethod;
+import android.text.method.TransformationMethod;
+import android.util.SparseArray;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class d04 extends fic {
-    public final /* synthetic */ o24 x0;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class d04 extends kne {
+    public final TextView a;
+    public final ty3 b;
+    public boolean c = true;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d04(o24 o24Var, Context context) {
-        super(context);
-        this.x0 = o24Var;
+    public d04(TextView textView) {
+        this.a = textView;
+        this.b = new ty3(textView);
     }
 
-    @Override // fic, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.x0.f) {
-            return false;
-        }
-        if (getParent() != null) {
-            getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-        }
-        try {
-            return super.onInterceptTouchEvent(motionEvent);
-        } catch (IllegalArgumentException unused) {
-            return false;
-        }
-    }
-
-    @Override // fic
-    public final void x(int i, boolean z) {
-        o24 o24Var = this.x0;
-        t04 t04Var = o24Var.J;
-        o24Var.Q(i == 1);
-        if (i != getCurrentItem()) {
-            super.x(i, z);
-            return;
-        }
-        if (i != 0) {
-            if (i == 1) {
-                o24Var.i0.A0(0);
-                return;
-            } else {
-                o24Var.E0.A0(1);
-                return;
+    @Override // kne
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        if (!this.c) {
+            SparseArray sparseArray = new SparseArray(1);
+            for (int i = 0; i < inputFilterArr.length; i++) {
+                InputFilter inputFilter = inputFilterArr[i];
+                if (inputFilter instanceof ty3) {
+                    sparseArray.put(i, inputFilter);
+                }
             }
+            if (sparseArray.size() == 0) {
+                return inputFilterArr;
+            }
+            int length = inputFilterArr.length;
+            InputFilter[] inputFilterArr2 = new InputFilter[inputFilterArr.length - sparseArray.size()];
+            int i2 = 0;
+            for (int i3 = 0; i3 < length; i3++) {
+                if (sparseArray.indexOfKey(i3) < 0) {
+                    inputFilterArr2[i2] = inputFilterArr[i3];
+                    i2++;
+                }
+            }
+            return inputFilterArr2;
         }
-        o24Var.R0[1] = 0;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(t04Var, (Property<t04, Float>) ViewGroup.TRANSLATION_Y, 0.0f);
-        ofFloat.setDuration(150L);
-        ofFloat.setInterpolator(k43.h);
-        ofFloat.start();
-        o24Var.E(1, 0);
-        if (t04Var != null) {
-            t04Var.j(0, true);
+        int length2 = inputFilterArr.length;
+        int i4 = 0;
+        while (true) {
+            ty3 ty3Var = this.b;
+            if (i4 >= length2) {
+                InputFilter[] inputFilterArr3 = new InputFilter[inputFilterArr.length + 1];
+                System.arraycopy(inputFilterArr, 0, inputFilterArr3, 0, length2);
+                inputFilterArr3[length2] = ty3Var;
+                return inputFilterArr3;
+            }
+            if (inputFilterArr[i4] == ty3Var) {
+                return inputFilterArr;
+            }
+            i4++;
         }
+    }
+
+    @Override // kne
+    public final void b(boolean z) {
+        if (z) {
+            d();
+        }
+    }
+
+    @Override // kne
+    public final void c(boolean z) {
+        this.c = z;
+        d();
+        TextView textView = this.a;
+        textView.setFilters(a(textView.getFilters()));
+    }
+
+    public final void d() {
+        TextView textView = this.a;
+        TransformationMethod transformationMethod = textView.getTransformationMethod();
+        if (this.c) {
+            if (!(transformationMethod instanceof k04) && !(transformationMethod instanceof PasswordTransformationMethod)) {
+                transformationMethod = new k04(transformationMethod);
+            }
+        } else if (transformationMethod instanceof k04) {
+            transformationMethod = ((k04) transformationMethod).a;
+        }
+        textView.setTransformationMethod(transformationMethod);
     }
 }

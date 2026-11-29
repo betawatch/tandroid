@@ -1,12 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.content.res.XmlResourceParser;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import org.xmlpull.v1.XmlPullParser;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class y4f {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj != obj2) {
-            return obj != null && obj.equals(obj2);
+    public static kq a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
+        kq kqVar;
+        String attributeValue = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
+        byte b = 3;
+        Object obj = null;
+        int i2 = 0;
+        if (attributeValue != null) {
+            TypedValue typedValue = new TypedValue();
+            typedArray.getValue(i, typedValue);
+            int i3 = typedValue.type;
+            if (i3 >= 28 && i3 <= 31) {
+                return new kq(obj, obj, typedValue.data, b);
+            }
+            try {
+                kqVar = kq.g(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
+            } catch (Exception e) {
+                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
+                kqVar = null;
+            }
+            if (kqVar != null) {
+                return kqVar;
+            }
         }
-        return true;
+        return new kq(obj, obj, i2, b);
+    }
+
+    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
+        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            return typedArray.getString(i);
+        }
+        return null;
+    }
+
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        return xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null;
+    }
+
+    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
+        return theme == null ? resources.obtainAttributes(attributeSet, iArr) : theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
     }
 }

@@ -1,45 +1,48 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class k4c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a5c b;
-    public final /* synthetic */ long c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class k4c extends dbc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ k4c(a5c a5cVar, long j, byte b) {
-        this.a = b;
-        this.b = a5cVar;
-        this.c = j;
+    static {
+        dbc.h(new k4c());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        a5c a5cVar = this.b;
-        switch (b) {
-            case 0:
-                jn7.f(a5cVar.currentAccount).k(jn7.O1, Long.valueOf(j));
-                break;
-            default:
-                ArrayList arrayList = (ArrayList) a5cVar.n.S.f(j);
-                if (arrayList != null) {
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        r47 r47Var = (r47) arrayList.get(i);
-                        if (r47Var == null || r47Var.k == null) {
-                            arrayList2.add(null);
-                        } else {
-                            arrayList2.add(a5cVar.getMessagesStorage().e0(r47Var.e1(), r47.B0(r47Var.k)));
-                        }
-                    }
-                    hl.c3(new es6((Object) a5cVar, (Object) arrayList2, (Object) arrayList, (byte) 5));
-                    break;
+    @Override // dbc
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        l4c l4cVar = (l4c) view;
+        boolean z2 = false;
+        if (ebcVar.s) {
+            l4cVar.e();
+        } else {
+            Object obj = ebcVar.H;
+            if (obj == null) {
+                if (ebcVar.C == -2) {
+                    l4cVar.b(ebcVar.r, ebcVar.e);
+                } else {
+                    l4cVar.c((ebcVar.z & 1) != 0, ebcVar.r, ebcVar.e);
                 }
-                break;
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                if (ebcVar.J) {
+                    l4cVar.a(ebcVar.y, (TLRPC.TL_forumTopic) obj, ebcVar.e);
+                } else {
+                    l4cVar.f((TLRPC.TL_forumTopic) obj, ebcVar.e);
+                }
+            }
         }
+        if (sccVar != null && sccVar.k3 && l4cVar.F) {
+            z2 = true;
+        }
+        l4cVar.setReorder(z2);
+    }
+
+    @Override // dbc
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new l4c(i, wqbVar, context);
     }
 }

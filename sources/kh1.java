@@ -1,145 +1,102 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
-import java.util.HashSet;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class kh1 extends FrameLayout implements snb {
-    public ema a;
-    public pkb b;
-    public ul c;
-    public vnb d;
-    public boolean e;
-    public int f;
+public final class kh1 extends FrameLayout {
+    public final int a;
+    public final wqb b;
+    public final df0 c;
+    public final View d;
+    public final View e;
+    public final ImageView f;
+    public final TextView h;
+    public final TextView n;
+    public final ImageView r;
+    public boolean s;
 
-    public final void a(int i, int i2, boolean z) {
-        if (i2 < 0) {
-            b(null);
-        } else if (i2 < 7) {
-            this.f = aob.v0(aob.r8[i2], this.d);
-        } else {
-            uc7 s1 = uc7.s1(i);
-            lc7 lc7Var = z ? s1.F3 : s1.G3;
-            b(lc7Var != null ? lc7Var.d(i2) : null);
-        }
-        invalidate();
-    }
-
-    public final void b(kc7 kc7Var) {
-        vnb vnbVar = this.d;
-        if (kc7Var != null) {
-            this.f = kc7Var.e(0, vnbVar);
-            return;
-        }
-        int i = aob.s8;
-        if (hl.B(aob.v0(i, vnbVar)) > 0.8f) {
-            this.f = aob.v0(aob.n6, vnbVar);
-        } else if (hl.B(aob.v0(i, vnbVar)) < 0.2f) {
-            this.f = aob.p1(0.5f, aob.v0(aob.A8, vnbVar));
-        } else {
-            this.f = aob.v(aob.v0(aob.d6, vnbVar), aob.p1(0.7f, h48.z0(aob.v0(i, vnbVar))));
-        }
-    }
-
-    public final void c(long j, boolean z, boolean z2) {
-        ul ulVar = this.c;
-        if (j == 0) {
-            ulVar.g(null, z2);
-            if (this.b == null) {
-                this.b = new pkb(ob6.M0(2131752277, null), 16.0f, null);
-            }
-        } else {
-            ulVar.j(j, z2);
-            this.b = null;
-        }
-        ulVar.m(z, z2);
-    }
-
-    public final void d(TLRPC.Document document) {
-        ul ulVar = this.c;
-        if (document == null) {
-            ulVar.g(null, false);
-            if (this.b == null) {
-                this.b = new pkb(ob6.M0(2131752277, null), 16.0f, null);
-            }
-        } else {
-            ulVar.i(document, false);
-            this.b = null;
-        }
-        ulVar.m(false, false);
+    public kh1(int i, wqb wqbVar, Context context) {
+        super(context);
+        this.a = i;
+        this.b = wqbVar;
+        df0 df0Var = new df0(context);
+        this.c = df0Var;
+        df0Var.setRoundRadius(hm.L(46.0f));
+        addView(df0Var, dve.d(46, 46.0f, 19, 13.0f, 0.0f, 13.0f, 0.0f));
+        View view = new View(context);
+        this.d = view;
+        int L = hm.L(11.0f);
+        int i2 = brb.d6;
+        Drawable K = brb.K(L, brb.v0(i2, wqbVar));
+        wrb M = asb.M(i2);
+        view.setBackground(K);
+        asb.j(view, K, M, null, wqbVar);
+        addView(view, dve.d(22, 22.0f, 19, 40.0f, 15.0f, 0.0f, 0.0f));
+        View view2 = new View(context);
+        this.e = view2;
+        int L2 = hm.L(9.665f);
+        int i3 = brb.lk;
+        Drawable K2 = brb.K(L2, brb.v0(i3, wqbVar));
+        wrb M2 = asb.M(i3);
+        view2.setBackground(K2);
+        asb.j(view2, K2, M2, null, wqbVar);
+        addView(view2, dve.b(19.33f, 19.33f, 19, 41.33f, 15.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.f = imageView;
+        imageView.setScaleX(0.6f);
+        imageView.setScaleY(0.6f);
+        addView(imageView, dve.b(19.33f, 19.33f, 19, 41.33f, 15.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, dve.d(-1, -2.0f, 55, 66.0f, 8.66f, 10.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.h = textView;
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setTypeface(hm.o());
+        textView.setTextSize(1, 16.0f);
+        asb.X(textView, brb.G6, wqbVar);
+        op7.i(textView);
+        TextView m = um8.m(linearLayout, textView, dve.t(-1, -2, 55, 6, 0, 24, 0), context);
+        this.n = m;
+        m.setMaxLines(1);
+        m.setSingleLine(true);
+        m.setEllipsize(truncateAt);
+        m.setTextSize(1, 14.0f);
+        asb.X(m, brb.z6, wqbVar);
+        linearLayout.addView(m, dve.t(-1, -2, 55, 6, 1, 24, 0));
+        ImageView imageView2 = new ImageView(context);
+        this.r = imageView2;
+        asb.s(imageView2, brb.M6, wqbVar, PorterDuff.Mode.SRC_IN);
+        imageView2.setImageResource(R.drawable.msg_arrowright);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView2, dve.d(24, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        vnb vnbVar = this.d;
         super.dispatchDraw(canvas);
-        f();
-        ul ulVar = this.c;
-        ulVar.k(Integer.valueOf(this.f));
-        pkb pkbVar = this.b;
-        if (pkbVar != null) {
-            canvas2 = canvas;
-            pkbVar.c((getMeasuredWidth() - this.b.j()) - hl.L(19.0f), getMeasuredHeight() / 2.0f, 1.0f, aob.v0(aob.q6, vnbVar), canvas2);
-        } else {
-            canvas2 = canvas;
-            ulVar.draw(canvas2);
+        if (this.s) {
+            canvas.drawRect(hm.L(72.0f), getHeight() - 1, getWidth(), getHeight(), brb.j0);
         }
-        if (this.e) {
-            Paint d = vnbVar != null ? vnbVar.d("paintDivider") : aob.j0;
-            if (d != null) {
-                canvas2.drawLine(ob6.a0 ? 0.0f : hl.L(23.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ob6.a0 ? hl.L(23.0f) : 0), getMeasuredHeight() - 1, d);
-            }
-        }
-    }
-
-    public final void e(int i) {
-        ema emaVar = this.a;
-        if (i <= 0) {
-            emaVar.i(null);
-            return;
-        }
-        emaVar.i(new hc(i, this.d, getContext(), false));
-        emaVar.setDrawablePadding(hl.L(6.0f));
-    }
-
-    public final void f() {
-        ul ulVar = this.c;
-        ulVar.setBounds((getWidth() - ulVar.s) - hl.L(21.0f), (getHeight() - ulVar.s) / 2, getWidth() - hl.L(21.0f), (getHeight() + ulVar.s) / 2);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.b();
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(50.0f), TLObject.FLAG_30));
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        ema emaVar = this.a;
-        if (emaVar != null) {
-            emaVar.setTextColor(aob.v0(aob.G6, this.d));
-        }
-    }
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(58.0f), TLObject.FLAG_30));
     }
 }

@@ -1,203 +1,181 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
-import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.text.method.KeyListener;
-import android.text.method.NumberKeyListener;
-import android.util.AttributeSet;
-import android.view.ActionMode;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.AutoCompleteTextView;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public class ko extends AutoCompleteTextView implements zsb {
-    public static final int[] d = {R.attr.popupBackground};
-    public final lo a;
-    public final qq b;
-    public final qx6 c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ko implements Drawable.Callback {
+    public final /* synthetic */ byte a;
+    public Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ko(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        xsb.a(context);
-        brb.a(getContext(), this);
-        ko9 v = ko9.v(getContext(), attributeSet, d, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        if (((TypedArray) v.c).hasValue(0)) {
-            setDropDownBackgroundDrawable(v.n(0));
-        }
-        v.y();
-        lo loVar = new lo(this);
-        this.a = loVar;
-        loVar.g(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        qq qqVar = new qq(this);
-        this.b = qqVar;
-        qqVar.f(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        qqVar.b();
-        qx6 qx6Var = new qx6(this);
-        this.c = qx6Var;
-        qx6Var.y(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        KeyListener keyListener = getKeyListener();
-        if (keyListener instanceof NumberKeyListener) {
-            return;
-        }
-        boolean isFocusable = super.isFocusable();
-        boolean isClickable = super.isClickable();
-        boolean isLongClickable = super.isLongClickable();
-        int inputType = super.getInputType();
-        KeyListener u = qx6Var.u(keyListener);
-        if (u != keyListener) {
-            super.setKeyListener(u);
-            super.setRawInputType(inputType);
-            super.setFocusable(isFocusable);
-            super.setClickable(isClickable);
-            super.setLongClickable(isLongClickable);
-        }
+    public /* synthetic */ ko(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        lo loVar = this.a;
-        if (loVar != null) {
-            loVar.b();
-        }
-        qq qqVar = this.b;
-        if (qqVar != null) {
-            qqVar.b();
-        }
-    }
-
-    @Override // android.widget.TextView
-    public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return c0f.d(super.getCustomSelectionActionModeCallback());
-    }
-
-    public ColorStateList getSupportBackgroundTintList() {
-        lo loVar = this.a;
-        if (loVar != null) {
-            return loVar.e();
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportBackgroundTintMode() {
-        lo loVar = this.a;
-        if (loVar != null) {
-            return loVar.f();
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportCompoundDrawablesTintList() {
-        return this.b.d();
-    }
-
-    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
-        return this.b.e();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public InputConnection onCreateInputConnection(EditorInfo editorInfo) {
-        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        xqd.a(editorInfo, onCreateInputConnection, this);
-        return this.c.z(onCreateInputConnection, editorInfo);
-    }
-
-    @Override // android.view.View
-    public void setBackgroundDrawable(Drawable drawable) {
-        super.setBackgroundDrawable(drawable);
-        lo loVar = this.a;
-        if (loVar != null) {
-            loVar.h();
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        switch (this.a) {
+            case 0:
+                ((no) this.b).invalidateSelf();
+                break;
+            case 1:
+                ((rm0) this.b).invalidateSelf();
+                break;
+            case 2:
+                ((li2) this.b).invalidateSelf();
+                break;
+            case 3:
+                ((qk2) this.b).invalidateSelf();
+                break;
+            case 4:
+                break;
+            case 5:
+                ((wz4) this.b).c.invalidate();
+                break;
+            case 6:
+                ((yz4) this.b).c.invalidate();
+                break;
+            case 7:
+                dm1 dm1Var = ((vu8) this.b).g;
+                if (dm1Var != null) {
+                    dm1Var.invalidate();
+                    break;
+                }
+                break;
+            case 8:
+                j79 j79Var = (j79) this.b;
+                View view = j79Var.V;
+                if (view != null) {
+                    view.invalidate();
+                    if (j79Var.Q && view.getParent() != null && (view.getParent().getParent() instanceof View)) {
+                        ((View) view.getParent().getParent()).invalidate();
+                        break;
+                    }
+                }
+                break;
+            case 9:
+                ((ji9) this.b).b.invalidate();
+                break;
+            case 10:
+                ((v1a) this.b).b.run();
+                break;
+            case 11:
+                ((gxa) this.b).h.invalidate();
+                break;
+            default:
+                ((u5c) this.b).invalidateSelf();
+                break;
         }
     }
 
-    @Override // android.view.View
-    public void setBackgroundResource(int i) {
-        super.setBackgroundResource(i);
-        lo loVar = this.a;
-        if (loVar != null) {
-            loVar.i(i);
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        switch (this.a) {
+            case 0:
+                ((no) this.b).scheduleSelf(runnable, j);
+                break;
+            case 1:
+                ((rm0) this.b).scheduleSelf(runnable, j);
+                break;
+            case 2:
+                ((li2) this.b).scheduleSelf(runnable, j);
+                break;
+            case 3:
+                ((qk2) this.b).scheduleSelf(runnable, j);
+                break;
+            case 4:
+                Drawable.Callback callback = (Drawable.Callback) this.b;
+                if (callback != null) {
+                    callback.scheduleDrawable(drawable, runnable, j);
+                    break;
+                }
+                break;
+            case 5:
+                ((wz4) this.b).c.invalidate();
+                break;
+            case 6:
+                ((yz4) this.b).c.invalidate();
+                break;
+            case 8:
+                View view = ((j79) this.b).V;
+                if (view != null) {
+                    view.scheduleDrawable(drawable, runnable, j);
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // android.widget.TextView
-    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
-        qq qqVar = this.b;
-        if (qqVar != null) {
-            qqVar.b();
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        switch (this.a) {
+            case 0:
+                ((no) this.b).unscheduleSelf(runnable);
+                break;
+            case 1:
+                ((rm0) this.b).unscheduleSelf(runnable);
+                break;
+            case 2:
+                ((li2) this.b).unscheduleSelf(runnable);
+                break;
+            case 3:
+                ((qk2) this.b).unscheduleSelf(runnable);
+                break;
+            case 4:
+                Drawable.Callback callback = (Drawable.Callback) this.b;
+                if (callback != null) {
+                    callback.unscheduleDrawable(drawable, runnable);
+                    break;
+                }
+                break;
+            case 5:
+                ((wz4) this.b).c.invalidate();
+                break;
+            case 6:
+                ((yz4) this.b).c.invalidate();
+                break;
+            case 8:
+                View view = ((j79) this.b).V;
+                if (view != null) {
+                    view.unscheduleDrawable(drawable, runnable);
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // android.widget.TextView
-    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
-        qq qqVar = this.b;
-        if (qqVar != null) {
-            qqVar.b();
-        }
+    private final void a(Drawable drawable) {
     }
 
-    @Override // android.widget.TextView
-    public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(c0f.e(callback, this));
+    private final void g(Drawable drawable, Runnable runnable) {
     }
 
-    @Override // android.widget.AutoCompleteTextView
-    public void setDropDownBackgroundResource(int i) {
-        setDropDownBackgroundDrawable(yqd.a(getContext(), i));
+    private final void h(Drawable drawable, Runnable runnable) {
     }
 
-    public void setEmojiCompatEnabled(boolean z) {
-        this.c.L(z);
+    private final void i(Drawable drawable, Runnable runnable) {
     }
 
-    @Override // android.widget.TextView
-    public void setKeyListener(KeyListener keyListener) {
-        super.setKeyListener(this.c.u(keyListener));
+    private final void j(Drawable drawable, Runnable runnable) {
     }
 
-    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        lo loVar = this.a;
-        if (loVar != null) {
-            loVar.m(colorStateList);
-        }
+    private final void k(Drawable drawable, Runnable runnable) {
     }
 
-    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        lo loVar = this.a;
-        if (loVar != null) {
-            loVar.n(mode);
-        }
+    private final void b(Drawable drawable, Runnable runnable, long j) {
     }
 
-    @Override // zsb
-    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        qq qqVar = this.b;
-        qqVar.l(colorStateList);
-        qqVar.b();
+    private final void c(Drawable drawable, Runnable runnable, long j) {
     }
 
-    @Override // zsb
-    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        qq qqVar = this.b;
-        qqVar.m(mode);
-        qqVar.b();
+    private final void d(Drawable drawable, Runnable runnable, long j) {
     }
 
-    @Override // android.widget.TextView
-    public final void setTextAppearance(Context context, int i) {
-        super.setTextAppearance(context, i);
-        qq qqVar = this.b;
-        if (qqVar != null) {
-            qqVar.g(context, i);
-        }
+    private final void e(Drawable drawable, Runnable runnable, long j) {
+    }
+
+    private final void f(Drawable drawable, Runnable runnable, long j) {
     }
 }

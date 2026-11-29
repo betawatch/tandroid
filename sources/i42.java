@@ -1,70 +1,86 @@
 // default package
 
-import android.location.Location;
-import android.view.View;
+import android.content.Context;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i42 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s42 b;
+public final class i42 extends v5b {
+    public final /* synthetic */ byte L = 1;
+    public final /* synthetic */ Object M;
 
-    public /* synthetic */ i42(s42 s42Var, byte b) {
-        this.a = b;
-        this.b = s42Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i42(u2c u2cVar, Context context, xl4 xl4Var) {
+        super(context, xl4Var, 0, null);
+        this.M = u2cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Location location;
-        byte b = this.a;
-        s42 s42Var = this.b;
-        switch (b) {
-            case 0:
-            case 3:
-                s42Var.O();
-                break;
-            case 1:
-                s42Var.b0();
-                break;
+    @Override // v5b
+    public final void e(boolean z, boolean z2) {
+        switch (this.L) {
             case 2:
-                double[] dArr = s42Var.b.x4;
-                s42Var.f0(dArr[0], dArr[1]);
-                break;
-            case 4:
-                s42Var.getClass();
-                hl.c3(new i42(s42Var, (byte) 7));
-                break;
-            case 5:
-                vc6 vc6Var = s42Var.L;
-                if (!s42Var.l0) {
-                    x05 x05Var = s42Var.E;
-                    if (x05Var != null && (location = s42Var.j0) != null) {
-                        location.setLatitude(((ak5) x05Var.d().b).a);
-                        s42Var.j0.setLongitude(((ak5) s42Var.E.d().b).b);
-                    }
-                    vc6Var.L(s42Var.j0);
-                    vc6Var.H();
+                super.e(z, z2);
+                u2c u2cVar = (u2c) this.M;
+                w0c w0cVar = u2cVar.n;
+                if (!z2) {
+                    ((TextView) w0cVar.d).animate().cancel();
+                    ((TextView) u2cVar.n.d).setAlpha(z ? 0.0f : 1.0f);
                     break;
                 } else {
-                    s42Var.l0 = false;
+                    ((TextView) w0cVar.d).animate().alpha(z ? 0.0f : 1.0f).start();
                     break;
                 }
-            case 6:
-                View view = s42Var.J;
-                if (view.getTag() == null) {
-                    view.animate().alpha(0.0f).setDuration(180L).start();
-                    break;
-                }
-                break;
-            case 7:
-                View view2 = s42Var.J;
-                view2.setTag(1);
-                view2.animate().alpha(0.0f).setDuration(180L).start();
-                break;
             default:
-                s42Var.f0(0.0d, 0.0d);
+                super.e(z, z2);
                 break;
         }
+    }
+
+    @Override // android.view.View
+    public final float getTranslationY() {
+        switch (this.L) {
+            case 0:
+                return super.getTranslationY() - ((v42) this.M).N;
+            default:
+                return super.getTranslationY();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.L) {
+            case 1:
+                r6a r6aVar = ((n6a) this.M).d;
+                super.onMeasure(i, um8.f(r6aVar.e, r6aVar.n - r6aVar.r.getPaddingTop(), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.L) {
+            case 0:
+                super.setTranslationY(f + ((v42) this.M).N);
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i42(int i, f73 f73Var, n6a n6aVar, Context context) {
+        super(context, null, i, f73Var);
+        this.M = n6aVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i42(v42 v42Var, Context context, xl4 xl4Var, wqb wqbVar) {
+        super(context, xl4Var, 1, wqbVar);
+        this.M = v42Var;
     }
 }

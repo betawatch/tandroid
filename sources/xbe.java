@@ -1,17 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public enum xbe {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4);
+public final class xbe implements et7 {
+    public static final xbe a = new xbe();
 
-    public final byte a;
+    static {
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)));
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    xbe(int i) {
-        this.a = i;
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,48 +1,24 @@
 // default package
 
-import android.graphics.Color;
-import android.opengl.GLES20;
-import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class qca {
-    public int a;
-    public HashMap b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class qca extends gy2 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ rca b;
+    public int c;
 
-    public static void a(int i, int i2) {
-        GLES20.glUniform4f(i, Color.red(i2) / 255.0f, Color.green(i2) / 255.0f, Color.blue(i2) / 255.0f, Color.alpha(i2) / 255.0f);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qca(rca rcaVar, gy2 gy2Var) {
+        super(gy2Var);
+        this.b = rcaVar;
     }
 
-    public static m09 b(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] == 0 && f11.a) {
-            cc4.d(GLES20.glGetShaderInfoLog(glCreateShader));
-        }
-        int i2 = iArr[0];
-        m09 m09Var = new m09((byte) 5);
-        m09Var.b = glCreateShader;
-        m09Var.c = i2;
-        return m09Var;
-    }
-
-    public static void c(int i, int i2, int i3) {
-        if (i != 0) {
-            GLES20.glDeleteShader(i);
-        }
-        if (i2 != 0) {
-            GLES20.glDeleteShader(i2);
-        }
-        if (i3 != 0) {
-            GLES20.glDeleteProgram(i);
-        }
-    }
-
-    public final int d(String str) {
-        return ((Integer) this.b.get(str)).intValue();
+    @Override // qg0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.b.a(this);
     }
 }

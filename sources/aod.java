@@ -1,23 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class aod implements Runnable {
-    public final jtd a;
-    public final prd b;
+public final class aod extends pkd {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-    public aod(jtd jtdVar, prd prdVar) {
-        this.a = jtdVar;
-        this.b = prdVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public aod(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        if (this.a.a == this) {
-            prd prdVar = this.b;
-            if (rod.h.f(this.a, this, jtd.h(prdVar))) {
-                jtd.j(this.a);
-            }
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        mcf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

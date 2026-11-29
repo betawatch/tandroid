@@ -1,42 +1,40 @@
 // default package
 
-import j$.util.Objects;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class cxa {
-    public final long a;
-    public final int b;
+public final class cxa extends zwa {
+    public final boolean c;
+    public final ImageReceiver d;
 
-    public cxa(long j, int i) {
-        this.a = j;
-        this.b = i;
+    public cxa(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = true;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.d = imageReceiver;
+        h2b.e1(imageReceiver, stargiftattributemodel.document, op7.p2);
     }
 
-    public static cxa a(int i, long j) {
-        return new cxa(j, i);
-    }
-
-    public static cxa b(r47 r47Var) {
-        if (r47Var == null) {
-            return null;
+    @Override // zwa
+    public final void a() {
+        if (this.c) {
+            this.d.K();
         }
-        TLRPC.Message message = r47Var.k;
-        return (message == null || !(message.isThreadMessage || r47Var.k3()) || r47Var.k.fwd_from == null) ? new cxa(r47.B0(r47Var.k), r47Var.e1()) : new cxa(r47Var.Z0(), r47Var.k.fwd_from.saved_from_msg_id);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof cxa) {
-            cxa cxaVar = (cxa) obj;
-            if (cxaVar.a == this.a && cxaVar.b == this.b) {
-                return true;
-            }
-        }
-        return false;
+    @Override // zwa
+    public final boolean b() {
+        return this.d.y() != null;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
+    public cxa(df0 df0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = false;
+        this.d = df0Var.getImageReceiver();
     }
 }

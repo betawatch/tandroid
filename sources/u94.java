@@ -1,26 +1,74 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.style.LineHeightSpan;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class u94 implements LineHeightSpan {
-    public final int a;
-    public final int b;
+public final class u94 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ Object d;
 
-    public u94(Paint.FontMetricsInt fontMetricsInt, int i) {
-        this.a = fontMetricsInt.ascent - i;
-        this.b = fontMetricsInt.top - i;
+    public /* synthetic */ u94(Object obj, float f, float f2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override // android.text.style.LineHeightSpan
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (i4 == i3) {
-            return;
+    public final void a() {
+        w94 w94Var = (w94) this.d;
+        if (w94Var.h) {
+            w94Var.d(this.b + this.c, 1.0f);
+            if (w94Var.h) {
+                w94Var.h = false;
+            }
+            w94Var.b.X(w94Var.f, w94Var.a);
         }
-        int i5 = this.a;
-        fontMetricsInt.ascent = i5;
-        fontMetricsInt.top = Math.min(this.b, i5);
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            default:
+                wmc wmcVar = (wmc) this.d;
+                wmcVar.P = false;
+                wmcVar.N = true;
+                wmcVar.a0 = this.b;
+                wmcVar.b0 = this.c;
+                wmcVar.requestLayout();
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
+    }
+
+    private final void b(Animator animator) {
     }
 }

@@ -1,19 +1,27 @@
 // default package
 
-import android.telephony.TelephonyCallback;
-import android.telephony.TelephonyDisplayInfo;
+import android.os.FileObserver;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class il7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
-    public final yv2 a;
+public final class il7 extends FileObserver {
+    public static final Object b = new Object();
+    public static final LinkedHashMap c = new LinkedHashMap();
+    public final CopyOnWriteArrayList a;
 
-    public il7(yv2 yv2Var) {
-        this.a = yv2Var;
+    public il7(String str) {
+        super(str, 128);
+        this.a = new CopyOnWriteArrayList();
     }
 
-    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
-        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
-        this.a.i(overrideNetworkType == 3 || overrideNetworkType == 4 || overrideNetworkType == 5 ? 10 : 5);
+    @Override // android.os.FileObserver
+    public final void onEvent(int i, String str) {
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            ((ws4) it.next()).invoke(str);
+        }
     }
 }

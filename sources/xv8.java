@@ -1,18 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class xv8 extends wo4 {
-    public final /* synthetic */ cw8 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xv8 implements v94, lfc {
+    public final /* synthetic */ xia a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xv8(cw8 cw8Var, zy9 zy9Var) {
-        super(zy9Var);
-        this.b = cw8Var;
+    public /* synthetic */ xv8(xia xiaVar) {
+        this.a = xiaVar;
     }
 
-    @Override // wo4, zy9
-    public final long h() {
-        return this.b.U;
+    @Override // v94
+    public final void B(int i, float f, float f2, w94 w94Var) {
+        this.a.l();
+    }
+
+    @Override // lfc
+    public final Object i(Integer num, Object obj) {
+        xia xiaVar = this.a;
+        xiaVar.i();
+        if (num.intValue() != -1) {
+            return Boolean.FALSE;
+        }
+        xiaVar.h(new yv8(xiaVar, (byte) 1), null);
+        return Boolean.TRUE;
+    }
+
+    @Override // v94
+    public final void X(float f, int i) {
     }
 }

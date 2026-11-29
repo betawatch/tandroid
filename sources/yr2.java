@@ -1,32 +1,49 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.util.Log;
+import com.google.firebase.components.ComponentRegistrar;
+import java.lang.reflect.InvocationTargetException;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class yr2 {
-    public final String a;
-    public String b;
-    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
+public final /* synthetic */ class yr2 implements kz8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public yr2(String str) {
-        this.a = str;
+    public /* synthetic */ yr2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(Runnable runnable) {
-        this.c.addIfAbsent(runnable);
-    }
-
-    public abstract boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue);
-
-    public abstract boolean c(SharedPreferences.Editor editor);
-
-    public abstract void d(SharedPreferences sharedPreferences);
-
-    public final String e() {
-        String str = this.b;
-        return str != null ? str : this.a;
+    @Override // kz8
+    public final Object get() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                try {
+                    Class<?> cls = Class.forName(str);
+                    if (ComponentRegistrar.class.isAssignableFrom(cls)) {
+                        return (ComponentRegistrar) cls.getDeclaredConstructor(null).newInstance(null);
+                    }
+                    throw new xt5("Class " + str + " is not an instance of com.google.firebase.components.ComponentRegistrar");
+                } catch (ClassNotFoundException unused) {
+                    Log.w("ComponentDiscovery", "Class " + str + " is not an found.");
+                    return null;
+                } catch (IllegalAccessException e) {
+                    throw new xt5(te4.y("Could not instantiate ", str, "."), e);
+                } catch (InstantiationException e2) {
+                    throw new xt5(te4.y("Could not instantiate ", str, "."), e2);
+                } catch (NoSuchMethodException e3) {
+                    throw new xt5(b10.i("Could not instantiate ", str), e3);
+                } catch (InvocationTargetException e4) {
+                    throw new xt5(b10.i("Could not instantiate ", str), e4);
+                }
+            case 1:
+                return (ComponentRegistrar) obj;
+            default:
+                return new xn5((oj4) obj);
+        }
     }
 }

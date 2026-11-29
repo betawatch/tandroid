@@ -1,7 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public interface fg0 {
-    void a(ws2 ws2Var);
+import android.content.Context;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class fg0 extends yoa {
+    public final /* synthetic */ byte N0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ fg0(Context context, byte b) {
+        super(context);
+        this.N0 = b;
+    }
+
+    @Override // yoa
+    public final boolean k(CharSequence charSequence) {
+        switch (this.N0) {
+            case 0:
+                return l(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+            case 4:
+                return l(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+            case 5:
+                return l(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+            default:
+                return super.k(charSequence);
+        }
+    }
+
+    @Override // yoa
+    public final boolean l(CharSequence charSequence, boolean z) {
+        switch (this.N0) {
+            case 1:
+                return super.l(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+            case 2:
+                return super.l(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
+            default:
+                return super.l(charSequence, z);
+        }
+    }
+
+    @Override // yoa, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.N0) {
+            case 3:
+                super.onMeasure(i, i2);
+                setPivotY(getMeasuredHeight() / 2.0f);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
 }

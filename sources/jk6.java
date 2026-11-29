@@ -1,95 +1,110 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.SystemClock;
-import android.view.Choreographer;
-import android.view.PixelCopy;
-import android.view.Surface;
-import android.view.SurfaceView;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class jk6 {
-    public final dc6 a;
-    public SurfaceView d;
-    public Bitmap e;
-    public Bitmap f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public long l;
-    public final Handler b = new Handler(Looper.getMainLooper());
-    public final Paint c = new Paint(2);
-    public final jr4 m = new jr4(this, (byte) 1);
-    public final z96 n = new z96(this, (byte) 12);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public class jk6 {
+    public final byte a;
+    public final tk3 b;
+    public final vi7 c;
+    public int d;
+    public int e;
+    public int f;
 
-    public jk6(dc6 dc6Var) {
-        this.a = dc6Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public jk6(int i) {
+        this.a = i;
+        if (i <= 0) {
+            no5.i("maxSize <= 0");
+            throw null;
+        }
+        this.b = new tk3((byte) 16);
+        this.c = new vi7((byte) 21);
     }
 
-    public final void a() {
-        this.l = SystemClock.uptimeMillis() + 1500;
-        if (this.k) {
-            this.b.removeCallbacks(this.n);
-            this.k = false;
-        }
-        b();
-    }
-
-    public final void b() {
-        if (!this.g || this.i || this.d == null || this.j || this.k) {
-            return;
-        }
-        if (SystemClock.uptimeMillis() < this.l) {
-            this.j = true;
-            Choreographer.getInstance().postFrameCallback(this.m);
-        } else {
-            this.k = true;
-            this.b.postDelayed(this.n, 400L);
+    public final Object a(Object obj) {
+        synchronized (this.c) {
+            Object obj2 = ((LinkedHashMap) this.b.b).get(obj);
+            if (obj2 != null) {
+                this.e++;
+                return obj2;
+            }
+            this.f++;
+            return null;
         }
     }
 
-    public final void c() {
-        Surface surface;
-        if (!this.g || this.i) {
-            return;
-        }
-        if (!this.h) {
-            SurfaceView surfaceView = this.d;
-            if (Build.VERSION.SDK_INT >= 24 && surfaceView != null && surfaceView.isAttachedToWindow() && surfaceView.getWidth() > 0 && surfaceView.getHeight() > 0 && (surface = surfaceView.getHolder().getSurface()) != null && surface.isValid()) {
-                int max = Math.max(1, surfaceView.getWidth() / 4);
-                int max2 = Math.max(1, surfaceView.getHeight() / 4);
-                Bitmap bitmap = this.f;
-                if (bitmap == null || bitmap.getWidth() != max || this.f.getHeight() != max2) {
-                    this.f = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
-                }
-                Bitmap bitmap2 = this.f;
-                this.h = true;
-                try {
-                    PixelCopy.request(surfaceView, bitmap2, new pk(this, bitmap2, (byte) 2), this.b);
-                } catch (Exception e) {
-                    this.h = false;
-                    cc4.g(e, true);
-                }
+    public final Object b(Object obj, Object obj2) {
+        Object put;
+        synchronized (this.c) {
+            this.d++;
+            put = ((LinkedHashMap) this.b.b).put(obj, obj2);
+            if (put != null) {
+                this.d--;
             }
         }
-        b();
+        c(this.a);
+        return put;
     }
 
-    public final void d() {
-        if (this.j) {
-            Choreographer.getInstance().removeFrameCallback(this.m);
-            this.j = false;
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x0083, code lost:
+    
+        throw new java.lang.IllegalStateException("LruCache.sizeOf() is reporting inconsistent results!");
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(int i) {
+        while (true) {
+            synchronized (this.c) {
+                if (this.d < 0 || (((LinkedHashMap) this.b.b).isEmpty() && this.d != 0)) {
+                    break;
+                }
+                if (this.d <= i || ((LinkedHashMap) this.b.b).isEmpty()) {
+                    break;
+                }
+                Set entrySet = ((LinkedHashMap) this.b.b).entrySet();
+                entrySet.getClass();
+                Object obj = null;
+                if (entrySet instanceof List) {
+                    List list = (List) entrySet;
+                    if (!list.isEmpty()) {
+                        obj = list.get(0);
+                    }
+                } else {
+                    Iterator it = entrySet.iterator();
+                    if (it.hasNext()) {
+                        obj = it.next();
+                    }
+                }
+                Map.Entry entry = (Map.Entry) obj;
+                if (entry == null) {
+                    return;
+                }
+                Object key = entry.getKey();
+                Object value = entry.getValue();
+                tk3 tk3Var = this.b;
+                key.getClass();
+                ((LinkedHashMap) tk3Var.b).remove(key);
+                int i2 = this.d;
+                value.getClass();
+                this.d = i2 - 1;
+            }
         }
-        if (this.k) {
-            this.b.removeCallbacks(this.n);
-            this.k = false;
+    }
+
+    public final String toString() {
+        String str;
+        synchronized (this.c) {
+            int i = this.e;
+            int i2 = this.f + i;
+            str = "LruCache[maxSize=" + ((int) this.a) + ",hits=" + this.e + ",misses=" + this.f + ",hitRate=" + (i2 != 0 ? (i * 100) / i2 : 0) + "%]";
         }
+        return str;
     }
 }

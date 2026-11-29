@@ -1,43 +1,90 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class q19 extends MetricAffectingSpan implements LineHeightSpan {
-    public r19 a;
+public final class q19 extends View {
+    public final wm a;
+    public final Drawable b;
+    public float c;
+    public boolean d;
 
-    @Override // android.text.style.LineHeightSpan
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        r19 r19Var = this.a;
-        if (r19Var.b) {
-            int i5 = r19Var.f ? 7 : 2;
-            if (i <= r19Var.c) {
-                fontMetricsInt.ascent -= hl.L((r19Var.n ? 2 : 0) + i5);
-                fontMetricsInt.top -= hl.L((this.a.n ? 2 : 0) + i5);
-            }
-            if (i2 >= this.a.d) {
-                float f = i5;
-                fontMetricsInt.descent = hl.L(f) + fontMetricsInt.descent;
-                fontMetricsInt.bottom = hl.L(f) + fontMetricsInt.bottom;
-            }
+    public q19(g29 g29Var, Context context, int i, TLRPC.Document document) {
+        super(context);
+        if (document != null) {
+            this.a = wm.l(g29Var.a, 5, document);
+            this.b = null;
+        } else {
+            this.a = null;
+            Drawable mutate = context.getDrawable(i == 0 ? R.drawable.emoji_tabs_faves : R.drawable.msg_emoji_recent).mutate();
+            this.b = mutate;
+            mutate.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
         }
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        if (textPaint == null) {
-            return;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        wm wmVar = this.a;
+        if (wmVar != null) {
+            wmVar.b(this);
         }
-        textPaint.setTextSize(hl.L(this.a.a ? 16.0f : xea.S0 - 2));
     }
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(hl.L(this.a.a ? 16.0f : xea.S0 - 2));
-        textPaint.setTextScaleX(this.a.a ? 1.1f : 1.0f);
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        wm wmVar = this.a;
+        if (wmVar != null) {
+            wmVar.o(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f = this.d ? 1.0f : 0.0f;
+        float f2 = this.c;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.c;
+                f = te4.A(f, f3, 0.35f, f3);
+            }
+            this.c = f;
+            invalidate();
+        }
+        float interpolation = (1.0f - (r53.g.getInterpolation(this.c) * 0.15f)) * hm.L(26.0f);
+        float f4 = interpolation / 2.0f;
+        int width = (int) ((getWidth() / 2.0f) - f4);
+        int height = (int) ((getHeight() / 2.0f) - f4);
+        Drawable drawable = this.a;
+        if (drawable == null) {
+            drawable = this.b;
+        }
+        if (drawable != null) {
+            drawable.setBounds(width, height, (int) (width + interpolation), (int) (height + interpolation));
+            s19.b(canvas, drawable);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            this.d = true;
+            invalidate();
+        } else if (actionMasked == 1 || actionMasked == 3) {
+            this.d = false;
+            invalidate();
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

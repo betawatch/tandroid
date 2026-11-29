@@ -1,152 +1,84 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class kv4 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public TL_stars.StarGift d;
-    public TL_stars.TL_StarGiftAuctionUserState e;
-    public TL_stars.TL_starGiftAuctionState f;
-    public TL_stars.TL_starGiftAuctionStateFinished g;
-    public ArrayList h;
-    public int i;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class kv4 extends my0 {
+    public final jv4 l1;
+    public ValueAnimator m1;
+    public qsa n1;
+    public Boolean o1;
+    public rfc p1;
 
-    public kv4(int i, TL_stars.StarGift starGift, TL_stars.StarGiftAuctionState starGiftAuctionState, TL_stars.TL_StarGiftAuctionUserState tL_StarGiftAuctionUserState) {
-        this.a = i;
-        this.d = starGift;
-        this.e = tL_StarGiftAuctionUserState;
-        this.b = starGift.id;
-        TLRPC.Document document = starGift.sticker;
-        this.c = document != null ? document.id : 0L;
-        a(starGiftAuctionState);
+    public kv4(Context context, wqb wqbVar, String str, float f) {
+        super(1, wqbVar, context, false);
+        K(-14737633);
+        jv4 jv4Var = new jv4(aec.t0, context, new f73(), f, str);
+        this.l1 = jv4Var;
+        jv4Var.H.setVisibility(8);
+        jv4Var.setMultipleOnClick(false);
+        jv4Var.setOnBackClickListener(new hv4(this, (byte) 0));
+        jv4Var.setOnSelectListener(new iv4((Object) this, (byte) 0));
+        rpa rpaVar = new rpa(context, null);
+        this.b = rpaVar;
+        int i = this.u0;
+        rpaVar.setPadding(i, 0, i, 0);
+        this.b.addView(jv4Var);
     }
 
-    public final boolean a(TL_stars.StarGiftAuctionState starGiftAuctionState) {
-        int i;
-        if (starGiftAuctionState instanceof TL_stars.TL_starGiftAuctionState) {
-            TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = (TL_stars.TL_starGiftAuctionState) starGiftAuctionState;
-            if (f()) {
-                i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            } else {
-                TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState2 = this.f;
-                i = tL_starGiftAuctionState2 != null ? tL_starGiftAuctionState2.version : 0;
-            }
-            if (tL_starGiftAuctionState.version > i) {
-                this.f = tL_starGiftAuctionState;
-                h();
-                return true;
-            }
-        } else if ((starGiftAuctionState instanceof TL_stars.TL_starGiftAuctionStateFinished) && !f()) {
-            this.g = (TL_stars.TL_starGiftAuctionStateFinished) starGiftAuctionState;
-            return true;
-        }
-        return false;
+    @Override // my0
+    public final boolean D() {
+        return !this.l1.x;
     }
 
-    public final long b(int i) {
-        ArrayList<TL_stars.TL_AuctionBidLevel> arrayList;
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
-        if (tL_starGiftAuctionState == null || (arrayList = tL_starGiftAuctionState.bid_levels) == null) {
-            return e();
+    public final void E0(boolean z, hv4 hv4Var) {
+        jv4 jv4Var = this.l1;
+        float translationY = jv4Var.getTranslationY();
+        float height = z ? 0.0f : (this.b.getHeight() - jv4Var.h()) + (hm.n * 2.5f);
+        this.o1 = Boolean.valueOf(z);
+        if (z) {
+            qsa qsaVar = new qsa(jv4Var, qsa.p, height);
+            this.n1 = qsaVar;
+            qsaVar.m.a(0.75f);
+            this.n1.m.b(350.0f);
+            this.n1.a(new kl(this, height, hv4Var));
+            this.n1.h();
+            return;
         }
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel = arrayList.get(i2);
-            i2++;
-            TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel2 = tL_AuctionBidLevel;
-            if (i <= tL_AuctionBidLevel2.pos) {
-                return tL_AuctionBidLevel2.amount;
-            }
-        }
-        return e();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(translationY, height);
+        this.m1 = ofFloat;
+        ofFloat.addUpdateListener(new ah4(this, (byte) 5));
+        this.m1.addListener(new v5(this, hv4Var, (byte) 25));
+        this.m1.setDuration(450L);
+        this.m1.setInterpolator(r53.h);
+        this.m1.start();
     }
 
-    public final int c(int i, long j) {
-        ArrayList<TL_stars.TL_AuctionBidLevel> arrayList;
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
-        if (tL_starGiftAuctionState == null || (arrayList = tL_starGiftAuctionState.bid_levels) == null) {
-            return -1;
-        }
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel = arrayList.get(i3);
-            i3++;
-            TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel2 = tL_AuctionBidLevel;
-            long j2 = tL_AuctionBidLevel2.amount;
-            if (j > j2 || (j == j2 && i <= tL_AuctionBidLevel2.date)) {
-                return tL_AuctionBidLevel2.pos;
-            }
-            i2 = tL_AuctionBidLevel2.pos;
-        }
-        return i2 + 1;
+    public final /* synthetic */ void F0() {
+        super.dismiss();
     }
 
-    public final int d() {
-        TL_stars.TL_StarGiftAuctionUserState tL_StarGiftAuctionUserState = this.e;
-        if (tL_StarGiftAuctionUserState.returned) {
-            return 3;
-        }
-        if (tL_StarGiftAuctionUserState.bid_amount == 0) {
-            return 4;
-        }
-        return this.i <= this.d.gifts_per_round ? 1 : 2;
+    @Override // my0, android.app.Dialog, android.content.DialogInterface, bh0
+    public final void dismiss() {
+        E0(false, new hv4(this, (byte) 1));
+        super.dismiss();
     }
 
-    public final long e() {
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
-        if (tL_starGiftAuctionState != null) {
-            long j = this.e.min_bid_amount;
-            if (j > 0) {
-                return Math.max(tL_starGiftAuctionState.min_bid_amount, j);
-            }
+    @Override // my0, android.app.Dialog, android.view.Window.Callback
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.l1.h()) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        long j2 = this.e.min_bid_amount;
-        if (j2 > 0) {
-            return j2;
-        }
-        if (tL_starGiftAuctionState != null) {
-            return tL_starGiftAuctionState.min_bid_amount;
-        }
-        return 0L;
+        dismiss();
+        return true;
     }
 
-    public final boolean f() {
-        return this.g != null;
-    }
-
-    public final boolean g(int i) {
-        return this.d.auction_start_date > i;
-    }
-
-    public final void h() {
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
-        int i = -1;
-        if (tL_starGiftAuctionState != null) {
-            if (tL_starGiftAuctionState.top_bidders != null) {
-                long e = yac.h(this.a).e();
-                for (int i2 = 0; i2 < this.f.top_bidders.size(); i2++) {
-                    if (e == this.f.top_bidders.get(i2).longValue()) {
-                        i = i2 + 1;
-                        break;
-                    }
-                }
-            }
-            TL_stars.TL_StarGiftAuctionUserState tL_StarGiftAuctionUserState = this.e;
-            long j = tL_StarGiftAuctionUserState.bid_amount;
-            if (j > 0 && !tL_StarGiftAuctionUserState.returned) {
-                i = c(tL_StarGiftAuctionUserState.bid_date, j);
-            }
-        }
-        this.i = i;
+    @Override // my0, android.app.Dialog
+    public final void show() {
+        super.show();
+        E0(true, null);
     }
 }

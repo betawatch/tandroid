@@ -1,23 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class yn5 extends yk6 {
+    public final /* synthetic */ byte g;
+    public final String h;
+    public final String i;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public interface yn5 {
-    void H(float f);
+    public /* synthetic */ yn5(String str, String str2, byte b) {
+        this.g = b;
+        this.h = str;
+        this.i = str2;
+    }
 
-    void O(boolean z, boolean z2);
+    @Override // yk6
+    public final void a(ntd ntdVar) {
+        switch (this.g) {
+            case 0:
+                ntdVar.i(this);
+                break;
+            default:
+                ntdVar.s(this);
+                break;
+        }
+    }
 
-    void T();
-
-    void U(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
-
-    boolean f();
-
-    fd8 getCloseIntoObject();
-
-    String getInitialSearchString();
-
-    boolean x();
+    @Override // yk6
+    public final String f() {
+        byte b = this.g;
+        String str = this.i;
+        String str2 = this.h;
+        switch (b) {
+            case 0:
+                return "destination=" + str2 + ", title=" + str;
+            default:
+                return "destination=" + str2 + ", title=" + str;
+        }
+    }
 }

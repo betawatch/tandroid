@@ -1,77 +1,38 @@
 // default package
 
-import android.os.SystemClock;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class s59 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u59 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class s59 extends df0 {
+    public final /* synthetic */ boolean H;
+    public final /* synthetic */ t59 I;
 
-    public /* synthetic */ s59(u59 u59Var, byte b) {
-        this.a = b;
-        this.b = u59Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public s59(t59 t59Var, Context context, int i) {
+        super(context);
+        this.I = t59Var;
+        this.H = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        u59 u59Var = this.b;
-        switch (b) {
-            case 0:
-                u59Var.s0 = false;
-                u59Var.A0 = false;
-                u59Var.w0 = SystemClock.elapsedRealtime();
-                u59Var.v0 = true;
-                u59Var.x0 = false;
-                u59Var.K.c(false);
-                u59Var.L.c(false);
-                u59Var.M.c(false);
-                ((sab) u59Var.a).e(true);
-                break;
-            case 1:
-                u59Var.R = System.currentTimeMillis();
-                u59Var.S = 0L;
-                u59Var.s0 = true;
-                ((sab) u59Var.a).a.K0.a(0L, true);
-                break;
-            case 2:
-                if (!u59Var.s0 && !u59Var.b()) {
-                    if (!((sab) u59Var.a).a.Y()) {
-                        u59Var.x0 = false;
-                        u59Var.K.c(false);
-                        u59Var.L.c(false);
-                        u59Var.M.c(false);
-                        break;
-                    } else {
-                        u59Var.A0 = true;
-                        u59Var.B0 = true;
-                        ((sab) u59Var.a).f(new s59(u59Var, (byte) 4), true);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                if (!u59Var.s0 && !u59Var.b()) {
-                    xab xabVar = ((sab) u59Var.a).a.C0;
-                    if (xabVar != null) {
-                        xabVar.toggleDual();
-                    }
-                    u59Var.d(360.0f);
-                    u59Var.x0 = false;
-                    u59Var.K.c(false);
-                    u59Var.L.c(false);
-                    u59Var.M.c(false);
-                    break;
-                }
-                break;
-            default:
-                u59Var.R = System.currentTimeMillis();
-                u59Var.s0 = true;
-                t59 t59Var = u59Var.a;
-                u59Var.S = 0L;
-                ((sab) t59Var).a.K0.a(0L, true);
-                break;
+    @Override // df0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        t59 t59Var = this.I;
+        d92 d92Var = t59Var.F;
+        x77 x77Var = t59.I;
+        if (!this.H) {
+            super.onDraw(canvas);
+        } else {
+            d92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            q9b.h(t59Var.E, canvas, getImageReceiver(), d92Var);
         }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.I.F.a(this, motionEvent);
     }
 }

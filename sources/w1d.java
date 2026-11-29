@@ -1,18 +1,18 @@
 // default package
 
-import android.os.Build;
-import android.view.animation.Interpolator;
+import java.net.Socket;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class w1d {
-    public v1d a;
+    public final int a;
+    public final Socket b;
+    public long c = 4194304;
+    public long d = 4194304;
+    public boolean e;
 
-    public w1d(int i, Interpolator interpolator, long j) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            this.a = new u1d(uc3.b(i, interpolator, j));
-        } else {
-            this.a = new s1d(i, interpolator, j);
-        }
+    public w1d(int i, Socket socket) {
+        this.a = i;
+        this.b = socket;
     }
 }

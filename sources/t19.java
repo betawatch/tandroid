@@ -1,12 +1,50 @@
 // default package
 
-import android.R;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* loaded from: classes.dex */
-public abstract class t19 {
-    public static final int[] a = {R.attr.color, R.attr.alpha, R.attr.lStar, org.telegram.messenger.beta.R.attr.alpha, org.telegram.messenger.beta.R.attr.lStar};
-    public static final int[] b = {org.telegram.messenger.beta.R.attr.fontProviderAuthority, org.telegram.messenger.beta.R.attr.fontProviderCerts, org.telegram.messenger.beta.R.attr.fontProviderFallbackQuery, org.telegram.messenger.beta.R.attr.fontProviderFetchStrategy, org.telegram.messenger.beta.R.attr.fontProviderFetchTimeout, org.telegram.messenger.beta.R.attr.fontProviderPackage, org.telegram.messenger.beta.R.attr.fontProviderQuery, org.telegram.messenger.beta.R.attr.fontProviderSystemFontFamily};
-    public static final int[] c = {R.attr.font, R.attr.fontWeight, R.attr.fontStyle, R.attr.ttcIndex, R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.font, org.telegram.messenger.beta.R.attr.fontStyle, org.telegram.messenger.beta.R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.fontWeight, org.telegram.messenger.beta.R.attr.ttcIndex};
-    public static final int[] d = {R.attr.startColor, R.attr.endColor, R.attr.type, R.attr.centerX, R.attr.centerY, R.attr.gradientRadius, R.attr.tileMode, R.attr.centerColor, R.attr.startX, R.attr.startY, R.attr.endX, R.attr.endY};
-    public static final int[] e = {R.attr.color, R.attr.offset};
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class t19 implements kp7 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final int c;
+    public final i45 d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+
+    public t19(int i, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, int i2, i45 i45Var) {
+        this.a = i;
+        this.b = document;
+        this.c = i2;
+        this.d = i45Var;
+        op7.f(i).a(this, op7.Y1);
+        ad4.G(i);
+        if (!ad4.J(document, null, true, true).exists()) {
+            ad4.G(i).X(document, tL_starGiftUnique, 3, 1);
+        }
+        a();
+    }
+
+    public final void a() {
+        if (this.e || this.f) {
+            return;
+        }
+        ad4.G(this.a);
+        if (ad4.J(this.b, null, true, true).exists()) {
+            this.f = true;
+            op7.f(this.a).n(this, op7.Y1);
+            ad4.G(this.a);
+            Utilities.e.c(new lr8(this, ad4.J(this.b, null, true, true), (byte) 23));
+        }
+    }
+
+    @Override // kp7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == op7.Y1) {
+            a();
+        }
+    }
 }

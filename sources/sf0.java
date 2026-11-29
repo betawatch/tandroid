@@ -1,79 +1,26 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Map;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class sf0 implements h73 {
-    private n73 dataSpec;
-    private final boolean isNetwork;
-    private int listenerCount;
-    private final ArrayList<v2c> listeners = new ArrayList<>(1);
+public final class sf0 extends c4 {
+    public static final Parcelable.Creator<sf0> CREATOR = new q6e((byte) 9);
+    public int a;
+    public String b;
+    public String c;
+    public String d;
 
-    public sf0(boolean z) {
-        this.isNetwork = z;
-    }
-
-    @Override // h73
-    public final void addTransferListener(v2c v2cVar) {
-        v2cVar.getClass();
-        if (this.listeners.contains(v2cVar)) {
-            return;
-        }
-        this.listeners.add(v2cVar);
-        this.listenerCount++;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x001f, code lost:
-    
-        if ((r0.h & 8) != 8) goto L11;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void bytesTransferred(int i) {
-        n73 n73Var = this.dataSpec;
-        String str = gcc.a;
-        for (int i2 = 0; i2 < this.listenerCount; i2++) {
-            v2c v2cVar = this.listeners.get(i2);
-            boolean z = this.isNetwork;
-            la3 la3Var = (la3) v2cVar;
-            synchronized (la3Var) {
-                if (z) {
-                    if (n73Var != null) {
-                    }
-                    la3Var.i += i;
-                }
-            }
-        }
-    }
-
-    @Override // h73
-    public Map getResponseHeaders() {
-        return Collections.EMPTY_MAP;
-    }
-
-    public final void transferEnded() {
-        n73 n73Var = this.dataSpec;
-        String str = gcc.a;
-        for (int i = 0; i < this.listenerCount; i++) {
-            ((la3) this.listeners.get(i)).g(n73Var, this.isNetwork);
-        }
-        this.dataSpec = null;
-    }
-
-    public final void transferInitializing(n73 n73Var) {
-        for (int i = 0; i < this.listenerCount; i++) {
-            this.listeners.get(i).getClass();
-        }
-    }
-
-    public final void transferStarted(n73 n73Var) {
-        this.dataSpec = n73Var;
-        for (int i = 0; i < this.listenerCount; i++) {
-            ((la3) this.listeners.get(i)).h(n73Var, this.isNetwork);
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        int i2 = this.a;
+        m1f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        m1f.l(parcel, 3, this.b);
+        m1f.l(parcel, 4, this.c);
+        m1f.l(parcel, 5, this.d);
+        m1f.s(parcel, r);
     }
 }

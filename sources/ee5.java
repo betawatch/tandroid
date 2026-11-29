@@ -1,39 +1,22 @@
 // default package
 
-import android.util.SparseArray;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ee5 {
-    public final x1c a;
-    public final boolean b;
-    public final boolean c;
-    public final vh6 f;
-    public byte[] g;
-    public int h;
-    public int i;
-    public long j;
-    public long l;
-    public long p;
-    public long q;
-    public boolean r;
-    public boolean s;
-    public final SparseArray d = new SparseArray();
-    public final SparseArray e = new SparseArray();
-    public de5 m = new de5();
-    public de5 n = new de5();
-    public boolean k = false;
-    public boolean o = false;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ee5 implements Comparator {
+    public static String a(TLObject tLObject) {
+        if (!(tLObject instanceof TLRPC.User)) {
+            return tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : "";
+        }
+        TLRPC.User user = (TLRPC.User) tLObject;
+        return rw2.m(0, user.first_name, user.last_name);
+    }
 
-    public ee5(x1c x1cVar, boolean z, boolean z2) {
-        this.a = x1cVar;
-        this.b = z;
-        this.c = z2;
-        byte[] bArr = new byte[128];
-        this.g = bArr;
-        this.f = new vh6(bArr, 0, 0);
-        de5 de5Var = this.n;
-        de5Var.b = false;
-        de5Var.a = false;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return a((TLObject) obj).compareTo(a((TLObject) obj2));
     }
 }

@@ -1,65 +1,72 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class lp9 extends Drawable {
-    public static Paint c;
-    public final /* synthetic */ byte a;
-    public Paint b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class lp9 implements Iterator {
+    public byte a;
+    public Object b;
+    public int c;
+    public int d;
+    public final /* synthetic */ mp9 e;
 
-    public /* synthetic */ lp9(byte b) {
-        this.a = b;
+    public lp9(mp9 mp9Var) {
+        this.e = mp9Var;
+        this.c = mp9Var.d;
+        this.d = mp9Var.c;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY() - hl.L(1.0f), (getBounds().width() - hl.L(8.0f)) / 2.0f, this.b);
-                break;
-            default:
-                Rect bounds = getBounds();
-                canvas.drawCircle(bounds.centerX(), bounds.centerY(), Math.max(bounds.width(), bounds.height()) / 2, this.b);
-                break;
+    public final boolean a() {
+        this.a = (byte) 3;
+        int i = this.c;
+        if (i == 0) {
+            this.a = (byte) 2;
+            return false;
         }
+        mp9 mp9Var = this.e;
+        Object[] objArr = mp9Var.a;
+        int i2 = this.d;
+        this.b = objArr[i2];
+        this.a = (byte) 1;
+        this.d = (i2 + 1) % mp9Var.b;
+        this.c = i - 1;
+        return true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                return -2;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
         byte b = this.a;
+        if (b == 0) {
+            return a();
+        }
+        if (b == 1) {
+            return true;
+        }
+        if (b == 2) {
+            return false;
+        }
+        no5.i("hasNext called when the iterator is in the FAILED state.");
+        return false;
     }
 
-    private final void a(int i) {
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        if (b == 1) {
+            this.a = (byte) 0;
+            return this.b;
+        }
+        if (b == 2 || !a()) {
+            no5.n();
+            return null;
+        }
+        this.a = (byte) 0;
+        return this.b;
     }
 
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

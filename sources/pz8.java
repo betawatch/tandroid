@@ -1,48 +1,76 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class pz8 extends dz8 {
-    public final /* synthetic */ rz8 N;
+public final class pz8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qz8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pz8(rz8 rz8Var, Activity activity, int i, oz8 oz8Var) {
-        super(activity, i, oz8Var);
-        this.N = rz8Var;
+    public /* synthetic */ pz8(qz8 qz8Var, byte b) {
+        this.a = b;
+        this.b = qz8Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float height = getHeight();
-        rz8 rz8Var = this.N;
-        float min = Math.min(height, rz8Var.w - (getTranslationY() + getTop()));
-        ny3 ny3Var = rz8Var.y;
-        if (ny3Var != null) {
-            ny3Var.H = min;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        qz8 qz8Var = this.b;
+        switch (b) {
+            case 1:
+                AnimatorSet animatorSet = qz8Var.s;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    qz8Var.s = null;
+                    qz8Var.getClass();
+                    break;
+                }
+                break;
+            case 2:
+                AnimatorSet animatorSet2 = qz8Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    qz8Var.s = null;
+                    break;
+                }
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
-        rz8Var.L = min;
-        if (ny3Var != null) {
-            ny3Var.V = rz8Var.s - ny3Var.getLeft();
-        }
-        super.dispatchDraw(canvas);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        rz8 rz8Var = this.N;
-        g09 g09Var = rz8Var.d;
-        if (g09Var == null || (g09Var.m1 <= 0.5f && g09Var.l1 <= 0.5f)) {
-            return super.dispatchTouchEvent(motionEvent);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        qz8 qz8Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = qz8Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    qz8Var.h = null;
+                }
+                op7.e().k(100, 512);
+                break;
+            case 1:
+                AnimatorSet animatorSet2 = qz8Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    qz8Var.s = null;
+                    if (qz8Var.x) {
+                        qz8Var.setLayerType(0, null);
+                    }
+                }
+                op7.e().k(100, 512);
+                break;
+            default:
+                AnimatorSet animatorSet3 = qz8Var.s;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    qz8Var.s = null;
+                    hm.c3(new aj8(this, (byte) 20));
+                }
+                op7.e().k(100, 512);
+                break;
         }
-        if (motionEvent.getActionMasked() == 1) {
-            g09 g09Var2 = rz8Var.d;
-            g09Var2.m1 = 0.0f;
-            g09Var2.invalidate();
-        }
-        return true;
     }
 }

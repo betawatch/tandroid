@@ -1,28 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ExternalActionActivity;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class c94 extends a8c {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class c94 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int[] c;
 
-    static {
-        a8c.h(new c94());
+    public /* synthetic */ c94(byte b, int i, int[] iArr) {
+        this.a = b;
+        this.b = i;
+        this.c = iArr;
     }
 
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        d94 d94Var = (d94) view;
-        d94Var.a((TLRPC.StickerSetCovered) b8cVar.H, z, b8cVar.u, false);
-        d94Var.f.a(b8cVar.u, false);
-        d94Var.setAddOnClickListener(b8cVar.E);
-    }
-
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new d94(context, vnbVar);
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int[] iArr = this.c;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ExternalActionActivity.y;
+                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+                break;
+            default:
+                String str = LaunchActivity.C1;
+                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+                break;
+        }
     }
 }

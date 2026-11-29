@@ -1,13 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public interface hm6 {
-    void c(of8 of8Var);
-
-    of8 f();
-
-    long g();
-
-    boolean h();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class hm6 {
+    public static gm6 a(Object obj, Object obj2) {
+        gm6 gm6Var = (gm6) obj;
+        gm6 gm6Var2 = (gm6) obj2;
+        if (!gm6Var2.isEmpty()) {
+            if (!gm6Var.a) {
+                gm6Var = gm6Var.c();
+            }
+            gm6Var.b();
+            if (!gm6Var2.isEmpty()) {
+                gm6Var.putAll(gm6Var2);
+            }
+        }
+        return gm6Var;
+    }
 }

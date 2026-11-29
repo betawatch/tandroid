@@ -1,25 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class krd {
-    public static final msd a = new msd();
-    public static final nsd b = new nsd();
+public final class krd extends Throwable {
+    public final /* synthetic */ byte a;
 
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) k4e.l(j, obj);
-        if (list instanceof frd) {
-            unmodifiableList = ((frd) list).g();
-        } else if (msd.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        k4e.d(j, obj, unmodifiableList);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ krd(String str, byte b) {
+        super(str);
+        this.a = b;
     }
 
-    public abstract void b(mnd mndVar, mnd mndVar2, long j);
+    @Override // java.lang.Throwable
+    public final Throwable fillInStackTrace() {
+        byte b = this.a;
+        return this;
+    }
 }

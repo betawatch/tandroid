@@ -1,38 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class bz9 {
-    public static final bz9 c = new bz9(0, 0);
-    public final long a;
-    public final long b;
+import android.view.View;
 
-    public bz9(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class bz9 extends hd3 {
+    @Override // hd3, woa
+    public final boolean r(xa9 xa9Var, b39 b39Var, int i, int i2, int i3, int i4) {
+        hz9 hz9Var;
+        gz9 gz9Var;
+        View view = xa9Var.a;
+        if ((view instanceof hz9) && (gz9Var = (hz9Var = (hz9) view).a) != null) {
+            gz9Var.h = gz9Var.M;
+            gz9Var.f = gz9Var.N;
+            gz9Var.g = gz9Var.O;
+            hz9Var.b.e(true, 0.0f);
+            hz9Var.invalidate();
         }
-        if (obj != null && bz9.class == obj.getClass()) {
-            bz9 bz9Var = (bz9) obj;
-            if (this.a == bz9Var.a && this.b == bz9Var.b) {
-                return true;
-            }
+        int translationX = i + ((int) view.getTranslationX());
+        int translationY = i2 + ((int) view.getTranslationY());
+        R(xa9Var);
+        int i5 = i4 - translationY;
+        if (i3 - translationX != 0) {
+            view.setTranslationX(-r11);
+        } else if (i5 == 0) {
+            v(xa9Var);
+            return false;
         }
-        return false;
+        if (i5 != 0) {
+            view.setTranslationY(-i5);
+        }
+        this.r.add(new gd3(xa9Var, translationX, translationY, i3, i4));
+        return true;
     }
 
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[timeUs=");
-        sb.append(this.a);
-        sb.append(", position=");
-        return qu6.p(sb, this.b, "]");
+    @Override // woa
+    public final boolean t(xa9 xa9Var) {
+        return true;
     }
 }

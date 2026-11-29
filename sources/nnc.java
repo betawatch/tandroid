@@ -1,103 +1,53 @@
 // default package
 
-import org.telegram.ui.Dictation.DictationAsr;
+import android.content.Intent;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nnc implements pcc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ snc b;
-    public final /* synthetic */ String[] c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class nnc implements n4 {
+    public final /* synthetic */ pnc a;
 
-    public /* synthetic */ nnc(snc sncVar, String[] strArr, byte b) {
-        this.a = b;
-        this.b = sncVar;
-        this.c = strArr;
+    public nnc(pnc pncVar) {
+        this.a = pncVar;
     }
 
-    @Override // pcc
-    public final void a(Object obj) {
-        co3 co3Var;
-        co3 co3Var2;
-        vnc vncVar;
-        byte b = this.a;
-        String[] strArr = this.c;
-        snc sncVar = this.b;
-        Integer num = (Integer) obj;
-        switch (b) {
-            case 0:
-                if (num.intValue() != 0) {
-                    String str = strArr[num.intValue() - 1];
-                    nm3 N = DictationAsr.N(str);
-                    boolean z = (N == null || DictationAsr.z(N)) ? false : true;
-                    DictationAsr.b0(str);
-                    DictationAsr.t(N);
-                    if (z && sncVar.c == 2 && sncVar.Y == null && sncVar.g0 == null) {
-                        sncVar.N.clear();
-                        sncVar.q();
-                    }
-                    String L = bn3.L(str);
-                    sncVar.n0 = L;
-                    knc kncVar = sncVar.L;
-                    if (kncVar != null) {
-                        kncVar.setLanguage(L);
-                    }
-                    if (sncVar.c == 2 && (co3Var = sncVar.f) != null) {
-                        co3Var.j(str);
-                    }
-                    sncVar.v();
-                    break;
-                } else {
-                    DictationAsr.c0(true);
-                    break;
+    public final void a() {
+        pnc pncVar = this.a;
+        if (pncVar.p0 != 17) {
+            if (pncVar.b.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
+                pncVar.b.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 101);
+                return;
+            } else {
+                if (VoIPService.getSharedState() != null) {
+                    pncVar.i(new l0c(this, (byte) 29));
+                    return;
                 }
-                break;
-            default:
-                sncVar.getClass();
-                if (num.intValue() != 0) {
-                    String str2 = strArr[num.intValue() - 1];
-                    nm3 N2 = DictationAsr.N(str2);
-                    boolean z2 = (N2 == null || DictationAsr.z(N2)) ? false : true;
-                    DictationAsr.b0(str2);
-                    DictationAsr.t(N2);
-                    if (z2 && sncVar.c == 2 && (vncVar = sncVar.h) != null) {
-                        sncVar.n = "";
-                        if (vncVar.Q1) {
-                            vncVar.y1 = null;
-                        }
-                        vncVar.l0 = "";
-                        vncVar.z1 = -1;
-                        vncVar.m0 = null;
-                        vncVar.p0.clear();
-                        vncVar.V0 = true;
-                        vncVar.E0 = 0.0f;
-                        vncVar.D0 = 0.0f;
-                        vncVar.F0 = 0.0f;
-                        vncVar.G0 = 0.0f;
-                        vncVar.I0 = -1.0f;
-                        vncVar.H0 = -1.0f;
-                        vncVar.K0 = -1.0f;
-                        vncVar.M0 = false;
-                        vncVar.T0 = 0L;
-                        vncVar.U0 = 0.0f;
-                        vncVar.B0 = true;
-                        vncVar.a1 = true;
-                        vncVar.invalidate();
-                    }
-                    vnc vncVar2 = sncVar.h;
-                    if (vncVar2 != null) {
-                        vncVar2.setLanguage(bn3.L(str2));
-                    }
-                    if (sncVar.c == 2 && (co3Var2 = sncVar.f) != null) {
-                        co3Var2.j(str2);
-                    }
-                    sncVar.v();
-                    break;
-                } else {
-                    DictationAsr.c0(true);
-                    break;
-                }
-                break;
+                return;
+            }
+        }
+        Intent intent = new Intent(pncVar.b, (Class<?>) VoIPService.class);
+        intent.putExtra("user_id", pncVar.d.id);
+        intent.putExtra("is_outgoing", true);
+        intent.putExtra("start_incall_activity", false);
+        intent.putExtra("video_call", pncVar.U0);
+        intent.putExtra("can_video_call", pncVar.U0);
+        intent.putExtra("account", pncVar.a);
+        try {
+            pncVar.b.startService(intent);
+        } catch (Throwable th) {
+            fd4.g(th, true);
+        }
+    }
+
+    public final void b() {
+        pnc pncVar = this.a;
+        if (pncVar.p0 == 17) {
+            pncVar.u0.b();
+        } else if (VoIPService.getSharedState() != null) {
+            VoIPService.getSharedState().declineIncomingCall();
+        } else {
+            pncVar.u0.b();
         }
     }
 }

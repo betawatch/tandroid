@@ -1,146 +1,77 @@
 // default package
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class qb7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ f c;
+    public final /* synthetic */ ye7 b;
+    public final /* synthetic */ SparseArray c;
 
-    public /* synthetic */ qb7(int i, f fVar, byte b) {
+    public /* synthetic */ qb7(ye7 ye7Var, SparseArray sparseArray, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = fVar;
+        this.b = ye7Var;
+        this.c = sparseArray;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:35:0x006d  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x00d0  */
-    /* JADX WARN: Type inference failed for: r7v1, types: [int] */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        SQLiteCursor sQLiteCursor;
-        TLRPC.help_AppConfig help_appconfig;
-        NativeByteBuffer byteBufferValue;
-        SQLiteCursor sQLiteCursor2;
-        TLRPC.messages_AvailableEffects messages_availableeffects;
-        NativeByteBuffer byteBufferValue2;
         byte b = this.a;
-        SQLiteCursor sQLiteCursor3 = null;
-        f fVar = this.c;
-        ?? r7 = this.b;
+        SparseArray sparseArray = this.c;
+        ye7 ye7Var = this.b;
+        char c = 2;
         switch (b) {
             case 0:
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = kf7.a0(r7).b;
-                        if (sQLiteDatabase != null) {
-                            sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT data FROM app_config", new Object[0]);
-                            try {
-                                if (!sQLiteCursor.next() || (byteBufferValue = sQLiteCursor.byteBufferValue(0)) == null) {
-                                    help_appconfig = null;
-                                } else {
-                                    help_appconfig = TLRPC.help_AppConfig.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), true);
-                                    byteBufferValue.reuse();
-                                }
-                                if (help_appconfig instanceof TLRPC.TL_help_appConfig) {
-                                    fVar.a(Long.valueOf(r2.hash), (TLRPC.TL_help_appConfig) help_appconfig);
-                                } else {
-                                    fVar.a(0L, null);
-                                }
-                                sQLiteCursor3 = sQLiteCursor;
-                            } catch (Exception e) {
-                                e = e;
-                                cc4.g(e, true);
-                                fVar.a(0L, null);
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                    return;
-                                }
-                                return;
-                            }
-                        }
-                        if (sQLiteCursor3 != null) {
-                            sQLiteCursor3.dispose();
-                            return;
-                        }
-                        return;
-                    } catch (Throwable th) {
-                        th = th;
-                        sQLiteCursor3 = r7;
-                        if (sQLiteCursor3 != null) {
-                            sQLiteCursor3.dispose();
-                        }
-                        throw th;
-                    }
-                } catch (Exception e2) {
-                    e = e2;
-                    sQLiteCursor = null;
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (sQLiteCursor3 != null) {
-                    }
-                    throw th;
+                int i = 0;
+                while (i < sparseArray.size()) {
+                    int keyAt = sparseArray.keyAt(i);
+                    long[] jArr = (long[]) sparseArray.valueAt(i);
+                    ye7Var.getSendMessagesHelper().c0((int) jArr[1]);
+                    op7 notificationCenter = ye7Var.getNotificationCenter();
+                    Integer valueOf = Integer.valueOf((int) jArr[1]);
+                    Integer valueOf2 = Integer.valueOf(keyAt);
+                    Long valueOf3 = Long.valueOf(jArr[0]);
+                    Boolean bool = Boolean.FALSE;
+                    char c2 = c;
+                    Object[] objArr = new Object[7];
+                    objArr[0] = valueOf;
+                    objArr[1] = valueOf2;
+                    objArr[c2] = null;
+                    objArr[3] = valueOf3;
+                    objArr[4] = 0L;
+                    objArr[5] = -1;
+                    objArr[6] = bool;
+                    notificationCenter.k(21, objArr);
+                    op7 notificationCenter2 = ye7Var.getNotificationCenter();
+                    Integer valueOf4 = Integer.valueOf((int) jArr[1]);
+                    Integer valueOf5 = Integer.valueOf(keyAt);
+                    Long valueOf6 = Long.valueOf(jArr[0]);
+                    Object[] objArr2 = new Object[7];
+                    objArr2[0] = valueOf4;
+                    objArr2[1] = valueOf5;
+                    objArr2[c2] = null;
+                    objArr2[3] = valueOf6;
+                    objArr2[4] = 0L;
+                    objArr2[5] = -1;
+                    objArr2[6] = bool;
+                    notificationCenter2.k(22, objArr2);
+                    i++;
+                    c = c2;
                 }
                 break;
             default:
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase2 = kf7.a0(r7).b;
-                        if (sQLiteDatabase2 != null) {
-                            sQLiteCursor2 = sQLiteDatabase2.queryFinalized("SELECT data FROM effects", new Object[0]);
-                            try {
-                                if (!sQLiteCursor2.next() || (byteBufferValue2 = sQLiteCursor2.byteBufferValue(0)) == null) {
-                                    messages_availableeffects = null;
-                                } else {
-                                    messages_availableeffects = TLRPC.messages_AvailableEffects.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), true);
-                                    byteBufferValue2.reuse();
-                                }
-                                if (messages_availableeffects instanceof TLRPC.TL_messages_availableEffects) {
-                                    fVar.a(Long.valueOf(r2.hash), (TLRPC.TL_messages_availableEffects) messages_availableeffects);
-                                } else {
-                                    fVar.a(0L, null);
-                                }
-                                sQLiteCursor3 = sQLiteCursor2;
-                            } catch (Exception e3) {
-                                e = e3;
-                                cc4.g(e, true);
-                                fVar.a(0L, null);
-                                if (sQLiteCursor2 != null) {
-                                    sQLiteCursor2.dispose();
-                                    return;
-                                }
-                                return;
-                            }
-                        }
-                        if (sQLiteCursor3 != null) {
-                            sQLiteCursor3.dispose();
-                            return;
-                        }
-                        return;
-                    } catch (Throwable th3) {
-                        th = th3;
-                        sQLiteCursor3 = r7;
-                        if (sQLiteCursor3 != null) {
-                            sQLiteCursor3.dispose();
-                        }
-                        throw th;
-                    }
-                } catch (Exception e4) {
-                    e = e4;
-                    sQLiteCursor2 = null;
-                } catch (Throwable th4) {
-                    th = th4;
-                    if (sQLiteCursor3 != null) {
-                    }
-                    throw th;
+                for (int i2 = 0; i2 < sparseArray.size(); i2++) {
+                    int keyAt2 = sparseArray.keyAt(i2);
+                    long[] jArr2 = (long[]) sparseArray.valueAt(i2);
+                    ye7Var.getSendMessagesHelper().c0((int) jArr2[1]);
+                    op7 notificationCenter3 = ye7Var.getNotificationCenter();
+                    Integer valueOf7 = Integer.valueOf((int) jArr2[1]);
+                    Integer valueOf8 = Integer.valueOf(keyAt2);
+                    Long valueOf9 = Long.valueOf(jArr2[0]);
+                    Boolean bool2 = Boolean.FALSE;
+                    notificationCenter3.k(21, valueOf7, valueOf8, null, valueOf9, 0L, -1, bool2);
+                    ye7Var.getNotificationCenter().k(22, Integer.valueOf((int) jArr2[1]), Integer.valueOf(keyAt2), null, Long.valueOf(jArr2[0]), 0L, -1, bool2);
                 }
                 break;
         }

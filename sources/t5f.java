@@ -1,17 +1,29 @@
 // default package
 
-import java.util.Iterator;
+import java.io.UnsupportedEncodingException;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class t5f {
-    public static int a(dnd dndVar) {
-        Iterator it = dndVar.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
         }
-        return i;
+        try {
+            return str.getBytes("UTF-8");
+        } catch (UnsupportedEncodingException e) {
+            throw new Error(e);
+        }
+    }
+
+    public static int b(String str) {
+        if (str == null) {
+            return 0;
+        }
+        try {
+            return str.getBytes("UTF-8").length;
+        } catch (UnsupportedEncodingException unused) {
+            throw new RuntimeException();
+        }
     }
 }

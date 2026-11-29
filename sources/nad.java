@@ -1,77 +1,19 @@
 // default package
 
-import android.accounts.Account;
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.text.TextUtils;
+import com.google.android.gms.common.api.Scope;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class nad extends d05 {
-    public final Context F;
-    public final byte G;
-    public final String H;
-    public final boolean I;
-    public final boolean J;
+public abstract class nad {
+    public static final mt5 a;
+    public static final ap b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public nad(int i, k05 k05Var, l05 l05Var, oxb oxbVar, Context context, Looper looper) {
-        super(4, k05Var, l05Var, oxbVar, context, looper);
-        this.F = context;
-        this.G = i;
-        this.H = null;
-        this.I = true;
-        this.J = true;
-    }
-
-    public final Bundle B() {
-        String packageName = this.F.getPackageName();
-        Bundle bundle = new Bundle();
-        bundle.putInt("com.google.android.gms.wallet.EXTRA_ENVIRONMENT", this.G);
-        bundle.putBoolean("com.google.android.gms.wallet.EXTRA_USING_ANDROID_PAY_BRAND", this.J);
-        bundle.putString("androidPackageName", packageName);
-        String str = this.H;
-        if (!TextUtils.isEmpty(str)) {
-            bundle.putParcelable("com.google.android.gms.wallet.EXTRA_BUYER_ACCOUNT", new Account(str, "com.google"));
-        }
-        bundle.putInt("com.google.android.gms.wallet.EXTRA_THEME", this.I ? 1 : 0);
-        return bundle;
-    }
-
-    @Override // hg0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wallet.internal.IOwService");
-        return queryLocalInterface instanceof mhf ? (mhf) queryLocalInterface : new mhf(iBinder);
-    }
-
-    @Override // hg0
-    public final a94[] f() {
-        return qod.b;
-    }
-
-    @Override // hg0
-    public final int i() {
-        return 12600000;
-    }
-
-    @Override // hg0
-    public final String l() {
-        return "com.google.android.gms.wallet.internal.IOwService";
-    }
-
-    @Override // hg0
-    public final String n() {
-        return "com.google.android.gms.wallet.service.BIND";
-    }
-
-    @Override // hg0
-    public final boolean x() {
-        return true;
+    static {
+        yo yoVar = new yo();
+        mt5 mt5Var = new mt5((byte) 2);
+        a = mt5Var;
+        new Scope(1, "profile");
+        new Scope(1, "email");
+        b = new ap("SignIn.API", mt5Var, yoVar);
     }
 }

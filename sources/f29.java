@@ -1,32 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public enum f29 implements kj {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(-257),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(-258),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(-259),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(-262),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(-37),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(-38),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(-39),
-    b(-65535);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class f29 {
+    public final /* synthetic */ i29 a;
 
-    public final int a;
-
-    f29(int i) {
-        this.a = i;
-    }
-
-    @Override // kj
-    public final int a() {
-        return this.a;
+    public f29(i29 i29Var) {
+        this.a = i29Var;
     }
 }

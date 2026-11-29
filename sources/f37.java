@@ -1,151 +1,99 @@
 // default package
 
-import java.util.List;
+import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class f37 implements e74 {
-    public final e74 a;
-    public final t1c b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class f37 implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ kp7 c;
+    public final /* synthetic */ Serializable d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Serializable f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-    public f37(e74 e74Var, t1c t1cVar) {
-        this.a = e74Var;
-        this.b = t1cVar;
+    public /* synthetic */ f37(p37 p37Var, String str, boolean z, TLRPC.User user, String str2, nh7 nh7Var, String str3) {
+        this.c = p37Var;
+        this.d = str;
+        this.b = z;
+        this.g = user;
+        this.e = str2;
+        this.h = nh7Var;
+        this.f = str3;
     }
 
-    @Override // e74
-    public final boolean a(int i, long j) {
-        return this.a.a(i, j);
-    }
-
-    @Override // e74
-    public final void b(long j, long j2, long j3, List list, gm6[] gm6VarArr) {
-        this.a.b(j, j2, j3, list, gm6VarArr);
-    }
-
-    @Override // e74
-    public final t1c c() {
-        return this.b;
-    }
-
-    @Override // e74
-    public final int d() {
-        return this.a.d();
-    }
-
-    @Override // e74
-    public final int e(ko4 ko4Var) {
-        return this.a.u(this.b.a(ko4Var));
-    }
-
-    @Override // e74
-    public final void enable() {
-        this.a.enable();
-    }
-
-    public final boolean equals(Object obj) {
-        if (v(obj) && (obj instanceof f37)) {
-            return this.b.equals(((f37) obj).b);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        boolean[] zArr;
+        byte b = this.a;
+        Object obj = this.h;
+        Object obj2 = this.g;
+        Serializable serializable = this.f;
+        Object obj3 = this.e;
+        Serializable serializable2 = this.d;
+        kp7 kp7Var = this.c;
+        switch (b) {
+            case 0:
+                hm.c3(new ms6((p37) kp7Var, (String) serializable2, this.b, tLObject, (TLRPC.User) obj2, (String) obj3, (nh7) obj, (String) serializable, (byte) 4));
+                break;
+            default:
+                jaa jaaVar = (jaa) kp7Var;
+                ArrayList arrayList = (ArrayList) serializable2;
+                TLObject tLObject2 = (TLObject) obj3;
+                ArrayList arrayList2 = (ArrayList) serializable;
+                ArrayList arrayList3 = (ArrayList) obj2;
+                v9a v9aVar = (v9a) obj;
+                boolean z = this.b;
+                if (tL_error != null && ae4.r(tL_error.text)) {
+                    int c = ae4.c(tL_error.text);
+                    if (arrayList == null) {
+                        if (v9aVar != null) {
+                            if (!((c < 0 || (zArr = v9aVar.s) == null || c >= zArr.length) ? v9aVar.r : zArr[c])) {
+                                if (c < 0) {
+                                    v9aVar.r = true;
+                                } else {
+                                    boolean[] zArr2 = v9aVar.s;
+                                    if (zArr2 == null) {
+                                        zArr2 = new boolean[v9aVar.x.size()];
+                                        v9aVar.s = zArr2;
+                                    }
+                                    zArr2[c] = true;
+                                }
+                                hm.c3(new j45((Object) jaaVar, tLObject2, c, (Object) v9aVar, (Object) arrayList2, z, (byte) 4));
+                                break;
+                            }
+                        }
+                    } else {
+                        ArrayList arrayList4 = new ArrayList(arrayList);
+                        if (c >= 0) {
+                            int i = 0;
+                            while (i < arrayList4.size()) {
+                                arrayList4.set(i, c == i ? arrayList4.get(i) : null);
+                                i++;
+                            }
+                        }
+                        jaaVar.getFileRefController().u(new Object[]{tLObject2, arrayList2, arrayList3, arrayList4, v9aVar, Boolean.valueOf(z)}, arrayList4);
+                        break;
+                    }
+                }
+                hm.c3(new v8a(jaaVar, tL_error, tLObject, z, arrayList2, arrayList3, tLObject2));
+                break;
         }
-        return false;
     }
 
-    @Override // e74
-    public final void f() {
-        this.a.f();
-    }
-
-    @Override // e74
-    public final boolean g(long j, rh2 rh2Var, List list) {
-        return this.a.g(j, rh2Var, list);
-    }
-
-    @Override // e74
-    public final void h(boolean z) {
-        this.a.h(z);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
-
-    @Override // e74
-    public final ko4 i(int i) {
-        return this.b.d[this.a.j(i)];
-    }
-
-    @Override // e74
-    public final int j(int i) {
-        return this.a.j(i);
-    }
-
-    @Override // e74
-    public final int k(long j, List list) {
-        return this.a.k(j, list);
-    }
-
-    @Override // e74
-    public final void l() {
-        this.a.l();
-    }
-
-    @Override // e74
-    public final int length() {
-        return this.a.length();
-    }
-
-    @Override // e74
-    public final int m() {
-        return this.a.m();
-    }
-
-    @Override // e74
-    public final ko4 n() {
-        return this.b.d[this.a.m()];
-    }
-
-    @Override // e74
-    public final int o() {
-        return this.a.o();
-    }
-
-    @Override // e74
-    public final boolean p(int i, long j) {
-        return this.a.p(i, j);
-    }
-
-    @Override // e74
-    public final void q(float f) {
-        this.a.q(f);
-    }
-
-    @Override // e74
-    public final Object r() {
-        return this.a.r();
-    }
-
-    @Override // e74
-    public final void s() {
-        this.a.s();
-    }
-
-    @Override // e74
-    public final void t() {
-        this.a.t();
-    }
-
-    @Override // e74
-    public final int u(int i) {
-        return this.a.u(i);
-    }
-
-    public final boolean v(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof f37) {
-            return this.a.equals(((f37) obj).a);
-        }
-        return false;
+    public /* synthetic */ f37(jaa jaaVar, ArrayList arrayList, TLObject tLObject, ArrayList arrayList2, ArrayList arrayList3, v9a v9aVar, boolean z) {
+        this.c = jaaVar;
+        this.d = arrayList;
+        this.e = tLObject;
+        this.f = arrayList2;
+        this.g = arrayList3;
+        this.h = v9aVar;
+        this.b = z;
     }
 }

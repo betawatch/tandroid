@@ -1,34 +1,109 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mlc implements Runnable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class mlc extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TLObject b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ Runnable e;
+    public final /* synthetic */ xlc b;
 
-    public /* synthetic */ mlc(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
+    public /* synthetic */ mlc(xlc xlcVar, byte b) {
         this.a = b;
-        this.b = tLObject;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.e = runnable;
+        this.b = xlcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xlc xlcVar = this.b;
+        switch (b) {
             case 0:
-                VoIPService.lambda$startConferenceGroupCall$51(this.b, this.c, this.d, this.e);
+                View[] viewArr = xlcVar.e;
+                View[] viewArr2 = xlcVar.e;
+                if (viewArr[1] != null) {
+                    xlcVar.H();
+                    xlcVar.h.put(xlcVar.f[1], viewArr2[1]);
+                    xlcVar.removeView(viewArr2[1]);
+                    xlcVar.G(viewArr2[0], 0.0f);
+                    viewArr2[1] = null;
+                }
+                xlcVar.T = null;
+                xlcVar.y(true);
+                nlc nlcVar = xlcVar.N;
+                if (nlcVar != null) {
+                    nlcVar.w.invalidate();
+                    xlcVar.N.w.j1();
+                    xlcVar.N.invalidate();
+                }
+                xlcVar.v();
+                xlcVar.K.e();
+                break;
+            case 1:
+                xlcVar.x = null;
+                View[] viewArr3 = xlcVar.e;
+                if (viewArr3[1] != null) {
+                    if (!xlcVar.G) {
+                        xlcVar.H();
+                    }
+                    xlcVar.h.put(xlcVar.f[1], viewArr3[1]);
+                    xlcVar.removeView(viewArr3[1]);
+                    viewArr3[1].setVisibility(8);
+                    viewArr3[1] = null;
+                }
+                xlcVar.y = false;
+                xlcVar.J = false;
+                nlc nlcVar2 = xlcVar.N;
+                if (nlcVar2 != null) {
+                    nlcVar2.setEnabled(true);
+                }
+                xlcVar.y(false);
+                xlcVar.v();
+                xlcVar.K.e();
+                break;
+            case 2:
+                xlcVar.x = null;
+                View[] viewArr4 = xlcVar.e;
+                View view = viewArr4[1];
+                if (view != null) {
+                    xlcVar.removeView(view);
+                    viewArr4[1] = null;
+                }
+                xlcVar.y = false;
+                nlc nlcVar3 = xlcVar.N;
+                if (nlcVar3 != null) {
+                    nlcVar3.setEnabled(true);
+                    nlc nlcVar4 = xlcVar.N;
+                    nlcVar4.K = false;
+                    nlcVar4.a = 1.0f;
+                    nlcVar4.w.j1();
+                    xlcVar.N.invalidate();
+                    break;
+                }
                 break;
             default:
-                VoIPService.lambda$startConferenceGroupCall$43(this.b, this.c, this.d, this.e);
+                xlcVar.x = null;
+                View[] viewArr5 = xlcVar.e;
+                if (viewArr5[1] != null) {
+                    if (!xlcVar.G) {
+                        xlcVar.H();
+                    }
+                    xlcVar.h.put(xlcVar.f[1], viewArr5[1]);
+                    xlcVar.removeView(viewArr5[1]);
+                    viewArr5[1].setVisibility(8);
+                    viewArr5[1] = null;
+                }
+                xlcVar.y = false;
+                xlcVar.J = false;
+                nlc nlcVar5 = xlcVar.N;
+                if (nlcVar5 != null) {
+                    nlcVar5.setEnabled(true);
+                }
+                xlcVar.y(false);
+                xlcVar.v();
+                xlcVar.K.e();
                 break;
         }
     }

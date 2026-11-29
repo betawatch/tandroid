@@ -1,33 +1,43 @@
 // default package
 
-import androidx.appcompat.widget.SearchView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class sw9 implements Runnable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class sw9 implements rfc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ SearchView b;
+    public final /* synthetic */ ww9 b;
 
-    public /* synthetic */ sw9(SearchView searchView, byte b) {
+    public /* synthetic */ sw9(ww9 ww9Var, byte b) {
         this.a = b;
-        this.b = searchView;
+        this.b = ww9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // rfc
+    public final void a(Object obj) {
         byte b = this.a;
-        SearchView searchView = this.b;
+        ww9 ww9Var = this.b;
         switch (b) {
             case 0:
-                searchView.r();
-                break;
-            default:
-                v43 v43Var = searchView.i0;
-                if (v43Var instanceof gfb) {
-                    v43Var.b(null);
+                vw9 vw9Var = (vw9) obj;
+                ww9Var.I = null;
+                ww9Var.F = vw9Var;
+                ww9Var.E = vw9Var != null;
+                ww9Var.a();
+                ww9Var.invalidate();
+                bdb bdbVar = ww9Var.b;
+                if (bdbVar != null) {
+                    bdbVar.run();
                     break;
                 }
                 break;
+            default:
+                e eVar = (e) obj;
+                vw9 vw9Var2 = ww9Var.F;
+                if (vw9Var2 != null || eVar == null) {
+                    vw9Var2.c(eVar);
+                    break;
+                }
         }
     }
 }

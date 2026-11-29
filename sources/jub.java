@@ -1,25 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public enum jub extends rwb {
-    public jub() {
-        super("ScriptDataLessthanSign", 16);
-    }
+import android.os.Handler;
+import android.os.Looper;
 
-    @Override // rwb
-    public final void c(bub bubVar, ik1 ik1Var) {
-        char d = ik1Var.d();
-        if (d == '!') {
-            bubVar.h("<!");
-            bubVar.c = rwb.J;
-        } else if (d == '/') {
-            bubVar.e();
-            bubVar.c = rwb.H;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class jub {
+    public static final Handler a = new Handler(Looper.getMainLooper());
+
+    public static void a(Runnable runnable) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            runnable.run();
         } else {
-            bubVar.h("<");
-            ik1Var.q();
-            bubVar.c = rwb.f;
+            a.post(runnable);
         }
     }
 }

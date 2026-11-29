@@ -1,25 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class v0a extends cl8 {
-    public final /* synthetic */ w0a N;
+public final class v0a extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SecretMediaViewer b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v0a(w0a w0aVar, Context context) {
-        super(2, null, context);
-        this.N = w0aVar;
+    public /* synthetic */ v0a(SecretMediaViewer secretMediaViewer, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        w0a w0aVar = this.N;
-        if (w0aVar.getParent() instanceof View) {
-            ((View) w0aVar.getParent()).invalidate();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        SecretMediaViewer secretMediaViewer = this.b;
+        switch (b) {
+            case 0:
+                Runnable runnable = secretMediaViewer.n0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.n0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                AnimatorSet animatorSet = secretMediaViewer.H;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    secretMediaViewer.G.setVisibility(8);
+                    secretMediaViewer.H = null;
+                    secretMediaViewer.Z.scrollTo(0, 0);
+                    break;
+                }
+                break;
+            case 2:
+                Runnable runnable2 = secretMediaViewer.n0;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    secretMediaViewer.n0 = null;
+                    break;
+                }
+                break;
+            default:
+                secretMediaViewer.J0 = null;
+                secretMediaViewer.e.invalidate();
+                break;
         }
     }
 }

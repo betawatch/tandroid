@@ -1,12 +1,27 @@
 // default package
 
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ph extends TextView {
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(pv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+public final /* synthetic */ class ph implements js7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int[] b;
+
+    public /* synthetic */ ph(int[] iArr, byte b) {
+        this.a = b;
+        this.b = iArr;
+    }
+
+    @Override // js7
+    public final String c(int i) {
+        byte b = this.a;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                int i2 = iArr[i];
+                return i2 == 0 ? nd6.M0(2131753810, null) : i2 < 10080 ? nd6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? nd6.G(i2 / 10080, "Weeks", new Object[0]) : i2 < 525600 ? nd6.G(i2 / 44640, "Months", new Object[0]) : nd6.G(i2 / 525600, "Years", new Object[0]);
+            default:
+                int i3 = iArr[i];
+                return i3 == 0 ? nd6.M0(2131748029, null) : i3 < 60 ? nd6.G(i3, "Minutes", new Object[0]) : i3 < 1440 ? nd6.G(i3 / 60, "Hours", new Object[0]) : i3 < 10080 ? nd6.G(i3 / 1440, "Days", new Object[0]) : i3 < 44640 ? nd6.G(i3 / 10080, "Weeks", new Object[0]) : i3 < 525600 ? nd6.G(i3 / 44640, "Months", new Object[0]) : nd6.G(i3 / 525600, "Years", new Object[0]);
+        }
     }
 }

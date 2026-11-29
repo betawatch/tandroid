@@ -1,52 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.view.View;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.attribute.FileAttribute;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class nk4 extends View {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rk4 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ nk4(rk4 rk4Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = rk4Var;
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.a;
-        rk4 rk4Var = this.b;
-        switch (b) {
-            case 0:
-                rk4Var.q.reset();
-                rk4Var.b(canvas, true);
-                break;
-            default:
-                Matrix matrix = rk4Var.q;
-                matrix.reset();
-                matrix.postTranslate(-getX(), (-getY()) + hl.m);
-                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
-                rk4Var.b(canvas, false);
-                break;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class nk4 {
+    public static w93 a(lba lbaVar, ha9 ha9Var, dy2 dy2Var, us4 us4Var) {
+        c44 c44Var = c44.a;
+        byte b = 3;
+        fy2 fy2Var = null;
+        try {
+            System.loadLibrary("datastore_shared_counter");
+            return new w93(new ee4(lbaVar, new t93(dy2Var, (byte) 1), us4Var), an2.a(new ij1(c44Var, fy2Var, b)), ha9Var, dy2Var);
+        } catch (SecurityException | UnsatisfiedLinkError unused) {
+            return new w93(new ee4(lbaVar, ce4.c, us4Var), an2.a(new ij1(c44Var, fy2Var, b)), ha9Var, dy2Var);
         }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                this.b.g();
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+    public static void b(File file) {
+        File parentFile = file.getParentFile();
+        if (parentFile != null) {
+            if (parentFile.exists() && !parentFile.isDirectory() && pt5.a(parentFile.getName(), "firebaseSessions") && !parentFile.delete()) {
+                bh.f(parentFile, "Failed to delete conflicting file: ");
+                return;
+            }
+            if (parentFile.isDirectory()) {
+                return;
+            }
+            if (Build.VERSION.SDK_INT < 26) {
+                if (parentFile.mkdirs() || parentFile.isDirectory()) {
+                    return;
+                }
+                bh.f(parentFile, "Failed to create directory: ");
+                return;
+            }
+            try {
+                Files.createDirectories(parentFile.toPath(), new FileAttribute[0]);
+            } catch (Exception e) {
+                throw new IOException("Failed to create directory: " + parentFile, e);
+            }
         }
     }
 }

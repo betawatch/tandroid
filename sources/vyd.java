@@ -1,12 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class vyd {
-    public final mnd a;
-    public final wyd b;
+public final class vyd implements et7 {
+    public static final vyd a = new vyd();
 
-    public vyd(mnd mndVar, String str, Object[] objArr) {
-        this.a = mndVar;
-        this.b = new wyd(mndVar.getClass(), str, objArr);
+    static {
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)));
+    }
+
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

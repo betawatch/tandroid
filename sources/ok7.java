@@ -1,108 +1,46 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.Closeable;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
-import java.net.ServerSocket;
-import java.net.Socket;
-import java.net.URLDecoder;
-import java.nio.charset.Charset;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import java.util.regex.Pattern;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class ok7 {
-    public static final Logger d;
-    public volatile ServerSocket a;
-    public Thread b;
-    public zg2 c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ok7 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uk7 b;
 
-    static {
-        Pattern.compile("([ |\t]*Content-Disposition[ |\t]*:)(.*)", 2);
-        Pattern.compile("([ |\t]*content-type[ |\t]*:)(.*)", 2);
-        Pattern.compile("[ |\t]*([a-zA-Z]*)[ |\t]*=[ |\t]*['|\"]([^\"^']*)['|\"]");
-        d = Logger.getLogger(ok7.class.getName());
+    public /* synthetic */ ok7(uk7 uk7Var, byte b) {
+        this.a = b;
+        this.b = uk7Var;
     }
 
-    public static String a(String str) {
-        try {
-            return URLDecoder.decode(str, "UTF8");
-        } catch (UnsupportedEncodingException e) {
-            d.log(Level.WARNING, "Encoding not supported, ignored", (Throwable) e);
-            return null;
-        }
-    }
-
-    public static mk7 b(int i, String str, String str2) {
-        byte[] bArr;
-        ik7 ik7Var = new ik7(str);
-        if (str2 == null) {
-            return new mk7(i, str, new ByteArrayInputStream(new byte[0]), 0L);
-        }
-        String str3 = ik7Var.b;
-        try {
-            if (!Charset.forName(str3 == null ? "US-ASCII" : str3).newEncoder().canEncode(str2) && str3 == null) {
-                ik7Var = new ik7(str + "; charset=UTF-8");
-            }
-            String str4 = ik7Var.b;
-            bArr = str2.getBytes(str4 != null ? str4 : "US-ASCII");
-        } catch (UnsupportedEncodingException e) {
-            d.log(Level.SEVERE, "encoding problem, responding nothing", (Throwable) e);
-            bArr = new byte[0];
-        }
-        return new mk7(i, ik7Var.a, new ByteArrayInputStream(bArr), bArr.length);
-    }
-
-    public static final void c(Object obj) {
-        if (obj != null) {
-            try {
-                if (obj instanceof Closeable) {
-                    ((Closeable) obj).close();
-                } else if (obj instanceof Socket) {
-                    ((Socket) obj).close();
-                } else {
-                    if (!(obj instanceof ServerSocket)) {
-                        throw new IllegalArgumentException("Unknown object to close");
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        uk7 uk7Var = this.b;
+        switch (b) {
+            case 0:
+                tk7 tk7Var = uk7Var.l2;
+                HashSet hashSet = uk7Var.Y1;
+                if (hashSet.size() != 0 && tk7Var != null) {
+                    ArrayList arrayList = new ArrayList();
+                    for (TLRPC.User user : uk7Var.d2.values()) {
+                        if (hashSet.contains(Long.valueOf(user.id))) {
+                            arrayList.add(Long.valueOf(user.id));
+                        }
                     }
-                    ((ServerSocket) obj).close();
+                    tk7Var.a(arrayList);
+                    uk7Var.dismiss();
+                    break;
                 }
-            } catch (IOException e) {
-                d.log(Level.SEVERE, "Could not close", (Throwable) e);
-            }
-        }
-    }
-
-    public static boolean f(mk7 mk7Var) {
-        String str = mk7Var.b;
-        if (str != null) {
-            return str.toLowerCase().contains("text/") || str.toLowerCase().contains("/json");
-        }
-        return false;
-    }
-
-    public abstract mk7 d(kk7 kk7Var);
-
-    public final void e() {
-        this.a = new ServerSocket();
-        this.a.setReuseAddress(true);
-        q6 q6Var = new q6(this);
-        Thread thread = new Thread(q6Var);
-        this.b = thread;
-        thread.setDaemon(true);
-        this.b.setName("NanoHttpd Main Listener");
-        this.b.start();
-        while (!q6Var.b && ((IOException) q6Var.c) == null) {
-            try {
-                Thread.sleep(10L);
-            } catch (Throwable unused) {
-            }
-        }
-        IOException iOException = (IOException) q6Var.c;
-        if (iOException != null) {
-            throw iOException;
+                break;
+            default:
+                uk7Var.Y1.clear();
+                uk7Var.T1.d.b(true);
+                uk7Var.c1(true, false);
+                break;
         }
     }
 }

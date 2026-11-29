@@ -1,16 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class w1a extends zb3 {
-    public final /* synthetic */ b2a F;
-
-    public w1a(b2a b2aVar) {
-        this.F = b2aVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class w1a extends qd0 implements x1a {
+    @Override // x1a
+    public final long a() {
+        return -1L;
     }
 
-    @Override // zb3
-    public final void P(f89 f89Var) {
-        this.F.b1();
+    @Override // x1a
+    public final long b() {
+        return 0L;
+    }
+
+    @Override // x1a
+    public final long f(long j) {
+        return 0L;
+    }
+
+    @Override // x1a
+    public final int g() {
+        return -2147483647;
     }
 }

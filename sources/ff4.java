@@ -1,30 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ff4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hf4 b;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ ff4(hf4 hf4Var, byte b) {
-        this.a = b;
-        this.b = hf4Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public abstract class ff4 extends FrameLayout {
+    public float[] E;
+    public FrameLayout a;
+    public yoa b;
+    public yoa c;
+    public ImageView d;
+    public ef4 e;
+    public xb f;
+    public xb h;
+    public TextView n;
+    public e r;
+    public String s;
+    public float w;
+    public ValueAnimator x;
+    public m8 y;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r3v0, types: [android.widget.FrameLayout] */
+    /* JADX WARN: Type inference failed for: r3v1, types: [android.view.View] */
+    /* JADX WARN: Type inference failed for: r3v9, types: [android.view.View] */
+    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
+        float f = 0.0f;
+        float f2 = 0.0f;
+        while (frameLayout != frameLayout2) {
+            float y = frameLayout.getY() + f;
+            f2 += frameLayout.getX();
+            if (frameLayout instanceof ScrollView) {
+                y -= frameLayout.getScrollY();
+            }
+            f = y;
+            if (!(frameLayout.getParent() instanceof View)) {
+                break;
+            }
+            frameLayout = (View) frameLayout.getParent();
+            if (!(frameLayout instanceof ViewGroup)) {
+                return;
+            }
+        }
+        fArr[0] = f2 - frameLayout2.getPaddingLeft();
+        fArr[1] = f - frameLayout2.getPaddingTop();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hf4 hf4Var = this.b;
-        switch (b) {
-            case 0:
-                hf4Var.d();
-                break;
-            case 1:
-                hf4Var.a();
-                break;
-            default:
-                hf4Var.b(hf4Var.E);
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(127.0f), TLObject.FLAG_30));
     }
 }

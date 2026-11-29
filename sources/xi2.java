@@ -1,27 +1,85 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class xi2 implements yma {
-    public final /* synthetic */ vi2 a;
-    public final /* synthetic */ zi2 b;
+import android.os.Bundle;
+import java.util.ArrayList;
 
-    public xi2(zi2 zi2Var, vi2 vi2Var) {
-        this.b = zi2Var;
-        this.a = vi2Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class xi2 {
+    public ArrayList a;
+
+    public xi2(wi2 wi2Var) {
+        ArrayList arrayList = new ArrayList(1);
+        this.a = arrayList;
+        arrayList.add(wi2Var);
     }
 
-    @Override // yma
-    public final void j(int i) {
-        zi2 zi2Var = this.b;
-        zi2Var.t1 = i;
-        zi2Var.F0(true);
+    public final void a(ArrayList arrayList) {
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str = (String) obj;
+            if (str == null) {
+                no5.i("category must not be null");
+                return;
+            }
+            ArrayList arrayList2 = this.a;
+            if (arrayList2 == null) {
+                arrayList2 = new ArrayList();
+                this.a = arrayList2;
+            }
+            if (!arrayList2.contains(str)) {
+                this.a.add(str);
+            }
+        }
     }
 
-    @Override // yma
-    public final void m() {
-        int measuredHeight = this.b.n1.getMeasuredHeight();
-        vi2 vi2Var = this.a;
-        vi2Var.z(0 - vi2Var.getScrollX(), measuredHeight - vi2Var.getScrollY(), false);
+    public final ay6 b() {
+        if (this.a == null) {
+            return ay6.c;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("controlCategories", this.a);
+        return new ay6(bundle, this.a);
+    }
+
+    public final wi2 c(int i) {
+        return (wi2) this.a.get(i);
+    }
+
+    public final ArrayList d(int i, int i2, int i3, boolean z) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = this.a;
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        int size = arrayList3.size();
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList3.get(i4);
+            i4++;
+            int[] iArr = (int[]) obj;
+            if (!z || iArr[2] != 0) {
+                if (i3 != 0) {
+                    if (iArr[2] <= i3) {
+                        arrayList.add(iArr);
+                        arrayList2.remove(iArr);
+                    }
+                } else if (iArr[0] == i) {
+                    if (i2 != 0 && iArr[1] != i2) {
+                    }
+                    arrayList.add(iArr);
+                    arrayList2.remove(iArr);
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public /* synthetic */ xi2(ArrayList arrayList) {
+        this.a = arrayList;
     }
 }

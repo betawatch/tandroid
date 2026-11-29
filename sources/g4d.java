@@ -1,94 +1,82 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import android.os.SystemClock;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class g4d extends b4d implements Set, j$.util.Set {
-    public static final Object[] w;
-    public static final g4d x;
-    public transient f4d n;
-    public final transient Object[] r;
-    public final transient Object[] s;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class g4d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
 
-    static {
-        Object[] objArr = new Object[0];
-        w = objArr;
-        x = new g4d(objArr, objArr);
+    public /* synthetic */ g4d(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 
-    public g4d(Object[] objArr, Object[] objArr2) {
-        super((byte) 0);
-        this.r = objArr;
-        this.s = objArr2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        int length = this.s.length;
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (set.size() == 0) {
-                    return containsAll(set);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                z zVar = (z) this.c;
+                boolean z = this.b;
+                if (!zVar.A && zVar.v != 0) {
+                    zVar.v = 0L;
+                    boolean z2 = false;
+                    zVar.o.set(false);
+                    zVar.U = "Widget engine stopped";
+                    y3d y3dVar = zVar.R;
+                    if (y3dVar != null) {
+                        if (!z) {
+                            long elapsedRealtime = SystemClock.elapsedRealtime();
+                            if (elapsedRealtime - y3dVar.C > 60000) {
+                                y3dVar.C = elapsedRealtime;
+                                y3dVar.B = 0;
+                            }
+                            if (y3dVar.n) {
+                                int i = y3dVar.B;
+                                y3dVar.B = i + 1;
+                                if (i < 2) {
+                                    z2 = true;
+                                }
+                            }
+                            y3dVar.n();
+                            if (y3dVar.d != null) {
+                                i7f.l(y3dVar, z2);
+                            } else if (z2) {
+                                y3dVar.a();
+                            }
+                            if (!z2) {
+                                y3dVar.g("Widget engine stopped");
+                                break;
+                            }
+                        } else {
+                            if (y3dVar.n && y3dVar.m && !y3dVar.o) {
+                                z2 = true;
+                            }
+                            y3dVar.n();
+                            if (z2) {
+                                if (y3dVar.d == null) {
+                                    y3dVar.a();
+                                    break;
+                                } else {
+                                    i7f.l(y3dVar, true);
+                                    break;
+                                }
+                            }
+                        }
+                    }
                 }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
+                break;
+            default:
+                mz7 mz7Var = (mz7) this.c;
+                if (!this.b) {
+                    mz7Var.N0.setVisibility(8);
+                    break;
+                }
+                break;
         }
-        return false;
-    }
-
-    @Override // b4d
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override // b4d
-    public final int i() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        f4d f4dVar = this.n;
-        if (f4dVar == null) {
-            c4d c4dVar = e4d.n;
-            f4dVar = f4d.s;
-            this.n = f4dVar;
-        }
-        return f4dVar.listIterator(0);
-    }
-
-    @Override // b4d
-    public final int j() {
-        return 0;
-    }
-
-    @Override // b4d
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return 0;
     }
 }

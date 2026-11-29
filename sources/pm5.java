@@ -1,12 +1,26 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class pm5 {
+    public final arb a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public boolean e;
+    public lh h;
+    public rv1 i;
+    public rv1 j;
+    public uv1 k;
+    public xv1 m;
+    public boolean f = true;
+    public boolean g = true;
+    public short l = 200;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class pm5 extends jq {
-    @Override // jq
-    public final int q(Object obj) {
-        return in5.Z((BitmapDrawable) obj);
+    public pm5(arb arbVar, int i, boolean z, boolean z2) {
+        this.a = arbVar;
+        this.b = i;
+        this.c = z;
+        this.d = z2;
     }
 }

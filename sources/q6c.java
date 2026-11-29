@@ -1,29 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class q6c {
-    public final String a;
-    public final float b;
-    public final float c;
-    public final int d;
-    public final int e;
-    public final float f;
-    public final float g;
-    public final int h;
-    public final float i;
-    public final int j;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    public q6c(String str, float f, float f2, int i, int i2, float f3, float f4, int i3, float f5, int i4) {
-        this.a = str;
-        this.b = f;
-        this.c = f2;
-        this.d = i;
-        this.e = i2;
-        this.f = f3;
-        this.g = f4;
-        this.h = i3;
-        this.i = f5;
-        this.j = i4;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class q6c extends View {
+    public final /* synthetic */ byte a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ q6c(Context context, byte b) {
+        super(context);
+        this.a = b;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                canvas.drawLine(nd6.a0 ? 0.0f : hm.L(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (nd6.a0 ? hm.L(20.0f) : 0), getMeasuredHeight() - 1, brb.j0);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (hm.q.y * 0.4f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 }

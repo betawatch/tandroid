@@ -1,57 +1,52 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public class m09 {
-    public static final m09 d;
-    public final /* synthetic */ byte a;
-    public int b;
-    public int c;
+public final class m09 extends c4 {
+    public static final Parcelable.Creator<m09> CREATOR = new vcd((byte) 28);
+    public final p09 a;
+    public final t61 b;
 
-    static {
-        int i = 0;
-        d = new m09(i, i, (byte) 0);
+    public m09(String str, int i) {
+        hze.h(str);
+        try {
+            this.a = p09.a(str);
+            try {
+                this.b = t61.a(i);
+            } catch (s61 e) {
+                throw new IllegalArgumentException(e);
+            }
+        } catch (o09 e2) {
+            throw new IllegalArgumentException(e2);
+        }
     }
 
-    public /* synthetic */ m09(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof m09)) {
+            return false;
+        }
+        m09 m09Var = (m09) obj;
+        return this.a.equals(m09Var.a) && this.b.equals(m09Var.b);
     }
 
-    public final int a() {
-        int i = this.c;
-        if (i == 2) {
-            return 10;
-        }
-        if (i == 5) {
-            return 11;
-        }
-        if (i == 29) {
-            return 12;
-        }
-        if (i != 42) {
-            return i != 22 ? i != 23 ? 0 : 15 : TLObject.FLAG_30;
-        }
-        return 16;
-    }
-
-    public final int b() {
-        return this.b | this.c;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder(m09.class.getSimpleName());
-                sb.append("[position = ");
-                sb.append(this.b);
-                sb.append(", length = ");
-                return uh9.l(sb, this.c, "]");
-            default:
-                return super.toString();
-        }
+        return b10.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        this.a.getClass();
+        m1f.l(parcel, 2, "public-key");
+        m1f.i(parcel, 3, Integer.valueOf(this.b.a.a()));
+        m1f.s(parcel, r);
     }
 }

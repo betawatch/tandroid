@@ -1,27 +1,105 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class jg0 extends BasePendingResult implements kg0 {
-    public final xn o;
-    public final zn p;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public abstract class jg0 extends ViewGroup implements opa {
+    public boolean a;
+    public gg0 b;
+    public int c;
+    public p1 d;
+    public Runnable e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jg0(zn znVar, o6d o6dVar) {
-        super(o6dVar);
-        xve.i(o6dVar, "GoogleApiClient must not be null");
-        xve.i(znVar, "Api must not be null");
-        this.o = znVar.b;
-        this.p = znVar;
+    public jg0(Context context) {
+        super(context);
+        this.a = false;
+        this.b = null;
+        this.c = 0;
+        this.d = null;
+        setWillNotDraw(false);
+        setFocusable(true);
+        setHapticFeedbackEnabled(true);
     }
 
-    public abstract void n(d05 d05Var);
+    public static float r(Drawable drawable, float f, float f2, float f3) {
+        float intrinsicWidth = (drawable.getIntrinsicWidth() * f3) / drawable.getIntrinsicHeight();
+        int i = (int) f;
+        int i2 = (int) f2;
+        drawable.setBounds(i, i2, ((int) intrinsicWidth) + i, ((int) f3) + i2);
+        return intrinsicWidth;
+    }
 
-    public final void o(Status status) {
-        xve.a("Failed result must not be success", !status.b());
-        a(d(status));
+    public static void s(int i, int i2, Drawable drawable) {
+        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
+    }
+
+    public static void u(Drawable drawable, float f, float f2) {
+        int i = (int) f;
+        int i2 = (int) f2;
+        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
+    }
+
+    @Override // opa
+    public final void d(Runnable runnable) {
+        this.e = runnable;
+    }
+
+    public int getBoundsLeft() {
+        return 0;
+    }
+
+    public int getBoundsRight() {
+        return getWidth();
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.view.View, jpb
+    public void invalidate() {
+        Runnable runnable = this.e;
+        if (runnable != null) {
+            runnable.run();
+        }
+        super.invalidate();
+    }
+
+    public final void o() {
+        this.a = false;
+        gg0 gg0Var = this.b;
+        if (gg0Var != null) {
+            removeCallbacks(gg0Var);
+        }
+        p1 p1Var = this.d;
+        if (p1Var != null) {
+            removeCallbacks(p1Var);
+        }
+    }
+
+    public void p() {
+        super.invalidate();
+    }
+
+    public boolean q() {
+        return true;
+    }
+
+    public final void v() {
+        if (this.a) {
+            return;
+        }
+        this.a = true;
+        p1 p1Var = this.d;
+        if (p1Var == null) {
+            p1Var = new p1(this, (byte) 7);
+            this.d = p1Var;
+        }
+        postDelayed(p1Var, ViewConfiguration.getTapTimeout());
     }
 }

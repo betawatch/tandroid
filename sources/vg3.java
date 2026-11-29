@@ -1,36 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vg3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uj3 b;
-    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
-    public final /* synthetic */ LaunchActivity d;
+public final class vg3 extends ReplacementSpan {
+    public final int a;
 
-    public /* synthetic */ vg3(uj3 uj3Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity, byte b) {
-        this.a = b;
-        this.b = uj3Var;
-        this.c = tL_attachMenuBot;
-        this.d = launchActivity;
+    public vg3(int i) {
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        LaunchActivity launchActivity = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        uj3 uj3Var = this.b;
-        switch (b) {
-            case 0:
-                uj3Var.d4(tL_attachMenuBot, launchActivity);
-                break;
-            default:
-                uj3Var.b4(tL_attachMenuBot, launchActivity);
-                break;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt == null) {
+            fontMetricsInt = paint.getFontMetricsInt();
         }
+        if (fontMetricsInt != null) {
+            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
+            fontMetricsInt.descent = i3;
+            fontMetricsInt.bottom = i3;
+            fontMetricsInt.ascent = -1;
+            fontMetricsInt.top = -1;
+        }
+        return this.a;
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

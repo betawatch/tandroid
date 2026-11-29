@@ -1,46 +1,193 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.messenger.a;
+import org.telegram.ui.web.HttpGetFileTask;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class pi0 extends xtb {
-    public final int c;
-    public final int d;
+public final class pi0 {
+    public static pi0 m;
+    public String a;
+    public int b;
+    public String c;
+    public String d;
+    public long e;
+    public String f;
+    public boolean h;
+    public boolean j;
+    public float k;
+    public HttpGetFileTask l;
+    public boolean g = true;
+    public final ni0 i = new ni0(this, (byte) 0);
 
-    public pi0(xtb xtbVar, int i, int i2) {
-        super(xtbVar);
-        this.c = i;
-        this.d = i2;
-    }
-
-    @Override // xtb
-    public final void a(qj0 qj0Var, byte[] bArr) {
-        int i = 0;
-        while (true) {
-            int i2 = this.d;
-            if (i >= i2) {
-                return;
-            }
-            if (i == 0 || (i == 31 && i2 <= 62)) {
-                qj0Var.b(31, 5);
-                if (i2 > 62) {
-                    qj0Var.b(i2 - 31, 16);
-                } else if (i == 0) {
-                    qj0Var.b(Math.min(i2, 31), 5);
-                } else {
-                    qj0Var.b(i2 - 31, 5);
-                }
-            }
-            qj0Var.b(bArr[this.c + i], 8);
-            i++;
+    public pi0() {
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("beta", 0);
+        this.a = sharedPreferences.getString("version", null);
+        this.b = sharedPreferences.getInt("versionCode", 0);
+        this.c = sharedPreferences.getString("changelog", null);
+        this.d = sharedPreferences.getString("path", null);
+        this.e = sharedPreferences.getLong("lastCheck", 0L);
+        if (d() >= this.b || !(TextUtils.isEmpty(this.d) || new File(this.d).exists())) {
+            this.a = null;
+            this.b = 0;
+            this.d = null;
+            this.c = null;
+            this.e = 0L;
+            f();
         }
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("<");
-        sb.append(this.c);
-        sb.append("::");
-        sb.append((r1 + this.d) - 1);
-        sb.append('>');
-        return sb.toString();
+    public static String c() {
+        try {
+            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
+        } catch (Exception e) {
+            fd4.g(e, true);
+            return "";
+        }
+    }
+
+    public static int d() {
+        try {
+            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
+        } catch (Exception e) {
+            fd4.g(e, true);
+            return 0;
+        }
+    }
+
+    public static pi0 e() {
+        pi0 pi0Var = m;
+        if (pi0Var != null) {
+            return pi0Var;
+        }
+        pi0 pi0Var2 = new pi0();
+        m = pi0Var2;
+        return pi0Var2;
+    }
+
+    public final void a(Runnable runnable, boolean z) {
+        long j;
+        if (this.h) {
+            return;
+        }
+        if (this.g) {
+            z = true;
+        }
+        if (!z) {
+            long currentTimeMillis = System.currentTimeMillis() - this.e;
+            if (a.x) {
+                j = 86400000;
+            } else {
+                boolean z2 = f21.a;
+                j = 1200000;
+            }
+            if (currentTimeMillis < j) {
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            }
+        }
+        this.h = true;
+        this.g = false;
+        new ik5(new y0(this, runnable, (byte) 4)).execute("null");
+    }
+
+    public final void b(boolean z) {
+        if (this.j || !TextUtils.isEmpty(this.d)) {
+            return;
+        }
+        final byte b = 1;
+        this.j = true;
+        this.k = 0.0f;
+        final byte b2 = 0;
+        op7.e().k(op7.U4, new Object[0]);
+        if (!TextUtils.isEmpty(this.f)) {
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new rfc(this) { // from class: oi0
+                public final /* synthetic */ pi0 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // rfc
+                public final void a(Object obj) {
+                    byte b3 = b2;
+                    pi0 pi0Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            hm.c3(new x30(pi0Var, (File) obj, (byte) 7));
+                            break;
+                        default:
+                            pi0Var.k = ((Float) obj).floatValue();
+                            op7.e().k(op7.U4, new Object[0]);
+                            break;
+                    }
+                }
+            }, new rfc(this) { // from class: oi0
+                public final /* synthetic */ pi0 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // rfc
+                public final void a(Object obj) {
+                    byte b3 = b;
+                    pi0 pi0Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            hm.c3(new x30(pi0Var, (File) obj, (byte) 7));
+                            break;
+                        default:
+                            pi0Var.k = ((Float) obj).floatValue();
+                            op7.e().k(op7.U4, new Object[0]);
+                            break;
+                    }
+                }
+            }).setOverrideExtension("apk");
+            this.l = overrideExtension;
+            overrideExtension.execute(this.f);
+        } else if (z) {
+            this.j = false;
+        } else {
+            a(new ni0(this, (byte) 1), true);
+        }
+    }
+
+    public final void f() {
+        SharedPreferences.Editor edit = a.b.getSharedPreferences("beta", 0).edit();
+        if (TextUtils.isEmpty(this.a)) {
+            edit.remove("version");
+        } else {
+            edit.putString("version", this.a);
+        }
+        if (TextUtils.isEmpty(this.c)) {
+            edit.remove("changelog");
+        } else {
+            edit.putString("changelog", this.c);
+        }
+        int i = this.b;
+        if (i == 0) {
+            edit.remove("versionCode");
+        } else {
+            edit.putInt("versionCode", i);
+        }
+        if (TextUtils.isEmpty(this.d)) {
+            edit.remove("path");
+        } else {
+            edit.putString("path", this.d);
+        }
+        long j = this.e;
+        if (j == 0) {
+            edit.remove("lastCheck");
+        } else {
+            edit.putLong("lastCheck", j);
+        }
+        edit.apply();
     }
 }

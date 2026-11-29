@@ -1,61 +1,59 @@
 // default package
 
-import android.os.Build;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bd3 implements pj8 {
-    public final /* synthetic */ ld3 a;
-    public final /* synthetic */ gd3 b;
+public final class bd3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ hd3 c;
 
-    public /* synthetic */ bd3(ld3 ld3Var, gd3 gd3Var) {
-        this.a = ld3Var;
-        this.b = gd3Var;
+    public /* synthetic */ bd3(hd3 hd3Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = hd3Var;
+        this.b = arrayList;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0064, code lost:
-    
-        if (r7.b != false) goto L37;
-     */
-    @Override // pj8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean apply(Object obj) {
-        Boolean bool;
-        moa moaVar;
-        ko4 ko4Var = (ko4) obj;
-        ld3 ld3Var = this.a;
-        ld3Var.getClass();
-        if (this.b.A0 && ((bool = ld3Var.k) == null || !bool.booleanValue())) {
-            int i = ko4Var.N;
-            if (i != -1 && i > 2) {
-                String str = ko4Var.t;
-                if (str != null) {
-                    switch (str) {
-                        case "audio/eac3-joc":
-                        case "audio/ac3":
-                        case "audio/ac4":
-                        case "audio/eac3":
-                            if (Build.VERSION.SDK_INT >= 32) {
-                                moa moaVar2 = ld3Var.i;
-                                if (moaVar2 != null) {
-                                    break;
-                                }
-                            }
-                            break;
-                        default:
-                            if (Build.VERSION.SDK_INT >= 32 || (moaVar = ld3Var.i) == null || !moaVar.b || !moaVar.c() || !ld3Var.i.d() || !ld3Var.i.a(ld3Var.j, ko4Var)) {
-                                return false;
-                            }
-                            break;
-                    }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.b;
+        hd3 hd3Var = this.c;
+        switch (b) {
+            case 0:
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    gd3 gd3Var = (gd3) obj;
+                    hd3Var.C(gd3Var.a, gd3Var);
+                    hd3Var.w.add(gd3Var);
                 }
-                if (Build.VERSION.SDK_INT >= 32) {
+                arrayList.clear();
+                hd3Var.u.remove(arrayList);
+                break;
+            default:
+                int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
+                    i2 = Math.min(i2, ((xa9) arrayList.get(size2)).b());
                 }
-                return false;
-            }
+                for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
+                    xa9 xa9Var = (xa9) arrayList.get(size3);
+                    View view = xa9Var.a;
+                    ViewPropertyAnimator animate = view.animate();
+                    hd3Var.y.add(xa9Var);
+                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(hd3Var.h()).setStartDelay((xa9Var.b() - i2) * hd3Var.D).setInterpolator(hd3Var.h);
+                    animate.setUpdateListener(new zc3(hd3Var, xa9Var, (byte) 1));
+                    animate.setListener(new cd3(hd3Var, xa9Var, view, animate)).start();
+                }
+                arrayList.clear();
+                hd3Var.t.remove(arrayList);
+                break;
         }
-        return true;
     }
 }

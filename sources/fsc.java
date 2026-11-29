@@ -1,40 +1,39 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.content.Intent;
+import android.net.Uri;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class fsc implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ pcc c;
-    public final /* synthetic */ String d;
+public final /* synthetic */ class fsc implements fe, pfc, qfc {
+    public final /* synthetic */ ytc a;
 
-    public /* synthetic */ fsc(WalletEngine2 walletEngine2, pcc pccVar, String str) {
-        this.b = walletEngine2;
-        this.c = pccVar;
-        this.d = str;
+    public /* synthetic */ fsc(ytc ytcVar) {
+        this.a = ytcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        pcc pccVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$getTransactionByHash$42(str, pccVar);
-                break;
-            default:
-                walletEngine2.lambda$previewSignMessage$10(pccVar, str);
-                break;
+    @Override // qfc
+    public final Boolean d(ebc ebcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.c0(ebcVar, view));
+    }
+
+    @Override // pfc
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.b0((ebc) obj, (View) obj2);
+    }
+
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        ytc ytcVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            ytcVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
-    }
-
-    public /* synthetic */ fsc(WalletEngine2 walletEngine2, String str, pcc pccVar) {
-        this.b = walletEngine2;
-        this.d = str;
-        this.c = pccVar;
     }
 }

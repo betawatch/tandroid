@@ -10,7 +10,7 @@ import android.widget.Button;
 import org.telegram.tgnet.TLObject;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public class ColorPicker$RadioButton extends View {
     public final Paint a;
@@ -57,25 +57,25 @@ public class ColorPicker$RadioButton extends View {
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        float L = hl.L(15.0f);
+        float L = hm.L(15.0f);
         float measuredWidth = getMeasuredWidth() * 0.5f;
         float measuredHeight = getMeasuredHeight() * 0.5f;
         int i = this.e;
         Paint paint = this.a;
         paint.setColor(i);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.L(3.0f));
+        paint.setStrokeWidth(hm.L(3.0f));
         paint.setAlpha(Math.round(this.c * 255.0f));
         canvas.drawCircle(measuredWidth, measuredHeight, L - (paint.getStrokeWidth() * 0.5f), paint);
-        paint.setAlpha(jn7.d4);
+        paint.setAlpha(op7.d4);
         paint.setStyle(Paint.Style.FILL);
-        canvas.drawCircle(measuredWidth, measuredHeight, L - (hl.L(5.0f) * this.c), paint);
+        canvas.drawCircle(measuredWidth, measuredHeight, L - (hm.L(5.0f) * this.c), paint);
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setText(ob6.M0(2131751980, null));
+        accessibilityNodeInfo.setText(nd6.M0(2131751948, null));
         accessibilityNodeInfo.setClassName(Button.class.getName());
         accessibilityNodeInfo.setChecked(this.d);
         accessibilityNodeInfo.setCheckable(true);
@@ -84,7 +84,7 @@ public class ColorPicker$RadioButton extends View {
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hl.L(30.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(30.0f), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hm.L(30.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(30.0f), TLObject.FLAG_30));
     }
 
     public void setCheckedState(float f) {

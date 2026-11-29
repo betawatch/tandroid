@@ -1,52 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public enum fub extends rwb {
-    public fub() {
-        super("RCDATAEndTagName", 12);
-    }
+public abstract class fub {
+    public static final ThreadLocal a = new ThreadLocal();
 
-    public static void e(bub bubVar, ik1 ik1Var) {
-        bubVar.h("</".concat(bubVar.h.toString()));
-        ik1Var.q();
-        bubVar.c = rwb.c;
-    }
-
-    @Override // rwb
-    public final void c(bub bubVar, ik1 ik1Var) {
-        if (ik1Var.o()) {
-            String e = ik1Var.e();
-            bubVar.i.y(e);
-            bubVar.h.append(e);
-            return;
+    public static d64 a() {
+        ThreadLocal threadLocal = a;
+        d64 d64Var = (d64) threadLocal.get();
+        if (d64Var != null) {
+            return d64Var;
         }
-        char d = ik1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            if (bubVar.n()) {
-                bubVar.c = rwb.X;
-                return;
-            } else {
-                e(bubVar, ik1Var);
-                return;
-            }
-        }
-        if (d == '/') {
-            if (bubVar.n()) {
-                bubVar.c = rwb.f0;
-                return;
-            } else {
-                e(bubVar, ik1Var);
-                return;
-            }
-        }
-        if (d != '>') {
-            e(bubVar, ik1Var);
-        } else if (!bubVar.n()) {
-            e(bubVar, ik1Var);
-        } else {
-            bubVar.k();
-            bubVar.c = rwb.a;
-        }
+        ql0 ql0Var = new ql0(Thread.currentThread());
+        threadLocal.set(ql0Var);
+        return ql0Var;
     }
 }

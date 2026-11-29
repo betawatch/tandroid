@@ -1,62 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class ll2 {
+    public final String a;
+    public final String b;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ll2 extends FrameLayout {
-    public final in a;
-    public final View b;
-    public final vnb c;
-
-    public ll2(Context context, vnb vnbVar) {
-        super(context);
-        this.c = vnbVar;
-        in inVar = new in(context, false, false, false);
-        this.a = inVar;
-        int i = aob.G6;
-        yob.U(inVar, i, vnbVar);
-        inVar.setTextSize(hl.L(14.0f));
-        inVar.setGravity(ob6.a0 ? 5 : 3);
-        inVar.setImportantForAccessibility(2);
-        inVar.setOnWidthUpdatedListener(new vd2(this, (byte) 7));
-        addView(inVar, tre.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
-        View view = new View(context);
-        this.b = view;
-        Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
-        yob.x(this, mutate, i, vnbVar, PorterDuff.Mode.MULTIPLY);
-        view.setBackground(mutate);
-        addView(view, tre.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
+    public ll2(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    public final void a() {
-        float c = this.a.getDrawable().c() + hl.L(1.0f);
-        boolean z = ob6.a0;
-        View view = this.b;
-        if (z) {
-            view.setTranslationX(-c);
-        } else {
-            view.setTranslationX(c);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ll2)) {
+            return false;
         }
+        ll2 ll2Var = (ll2) obj;
+        return this.a.equals(ll2Var.a) && this.b.equals(ll2Var.b);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(46.0f), TLObject.FLAG_30));
-        a();
-    }
-
-    public void setColor(int i) {
-        vnb vnbVar = this.c;
-        int v0 = aob.v0(i, vnbVar);
-        yob.U(this.a, i, vnbVar);
-        this.b.getBackground().setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

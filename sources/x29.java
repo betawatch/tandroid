@@ -1,244 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.res.AssetFileDescriptor;
-import android.content.res.Resources;
-import android.net.Uri;
-import android.text.TextUtils;
-import java.io.EOFException;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.nio.channels.FileChannel;
-import java.util.List;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class x29 extends sf0 {
-    public final Context a;
-    public n73 b;
-    public AssetFileDescriptor c;
-    public FileInputStream d;
-    public long e;
-    public boolean f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class x29 extends Drawable {
+    private static Path c;
+    public final Paint a = new Paint(3);
+    public Bitmap b;
 
-    public x29(Context context) {
-        super(false);
-        this.a = context.getApplicationContext();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        if (bounds.isEmpty()) {
+            return;
+        }
+        Bitmap bitmap = this.b;
+        if (bitmap == null || bitmap.getWidth() != bounds.width() || this.b.getHeight() != bounds.height()) {
+            this.b = Bitmap.createBitmap(bounds.width(), bounds.height(), Bitmap.Config.ARGB_8888);
+            Path path = new Path();
+            Matrix matrix = new Matrix();
+            matrix.setScale(bounds.width() / 52.0f, bounds.height() / 52.0f);
+            Path path2 = c;
+            if (path2 == null) {
+                path2 = rye.d("M25.0339 38.8535L16.4947 44.2223C15.6075 44.7802 14.4361 44.5131 13.8782 43.6258C13.6038 43.1893 13.5188 42.6601 13.6426 42.1598L15.0264 36.5704C15.4811 34.7334 16.7041 33.1809 18.3835 32.3088L26.359 28.1671C26.7894 27.9436 26.9572 27.4137 26.7337 26.9833C26.5595 26.6481 26.1903 26.4617 25.8172 26.5208L16.9312 27.9261C14.8088 28.2617 12.6463 27.6475 11.0173 26.2465L7.5978 23.3054C6.8032 22.622 6.71306 21.4239 7.39646 20.6293C7.7225 20.2503 8.18486 20.0153 8.68322 19.9753L18.8056 19.1622C19.5221 19.1046 20.1443 18.6473 20.4134 17.9809L24.2843 8.39097C24.6766 7.41912 25.7823 6.94929 26.7542 7.34157C27.232 7.53443 27.6108 7.91321 27.8037 8.39097L31.6745 17.9809C31.9435 18.6473 32.5659 19.1046 33.2822 19.1622L43.4582 19.9795C44.5029 20.0634 45.2817 20.9784 45.1978 22.023C45.1582 22.5159 44.9279 22.9737 44.5559 23.2992L36.7229 30.1527C36.1947 30.6149 35.9647 31.3308 36.125 32.0141L38.5201 42.2261C38.7594 43.2465 38.1263 44.2677 37.106 44.507C36.6119 44.6228 36.0921 44.536 35.6626 44.2659L27.054 38.8535C26.4366 38.4654 25.6513 38.4654 25.0339 38.8535Z");
+                c = path2;
+            }
+            path2.transform(matrix, path);
+            Paint paint = new Paint(1);
+            paint.setColor(-1);
+            new Canvas(this.b).drawPath(path, paint);
+        }
+        canvas.drawBitmap(this.b, bounds.left, bounds.top, this.a);
     }
 
-    @Deprecated
-    public static Uri buildRawResourceUri(int i) {
-        return Uri.parse("rawresource:///" + i);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return hm.L(18.0f);
     }
 
-    @Override // h73
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                FileInputStream fileInputStream = this.d;
-                if (fileInputStream != null) {
-                    fileInputStream.close();
-                }
-                this.d = null;
-                try {
-                    try {
-                        AssetFileDescriptor assetFileDescriptor = this.c;
-                        if (assetFileDescriptor != null) {
-                            assetFileDescriptor.close();
-                        }
-                    } catch (IOException e) {
-                        throw new w29(null, e, 2000);
-                    }
-                } finally {
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                }
-            } catch (IOException e2) {
-                throw new w29(null, e2, 2000);
-            }
-        } catch (Throwable th) {
-            this.d = null;
-            try {
-                try {
-                    AssetFileDescriptor assetFileDescriptor2 = this.c;
-                    if (assetFileDescriptor2 != null) {
-                        assetFileDescriptor2.close();
-                    }
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                    throw th;
-                } catch (IOException e3) {
-                    throw new w29(null, e3, 2000);
-                }
-            } finally {
-                this.c = null;
-                if (this.f) {
-                    this.f = false;
-                    transferEnded();
-                }
-            }
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return hm.L(18.0f);
     }
 
-    @Override // h73
-    public final Uri getUri() {
-        n73 n73Var = this.b;
-        if (n73Var != null) {
-            return n73Var.a;
-        }
-        return null;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
     }
 
-    @Override // h73
-    public final long open(n73 n73Var) {
-        Resources resourcesForApplication;
-        int parseInt;
-        int i;
-        Resources resources;
-        long j;
-        this.b = n73Var;
-        transferInitializing(n73Var);
-        Uri uri = n73Var.a;
-        long j2 = n73Var.f;
-        long j3 = n73Var.e;
-        Uri normalizeScheme = uri.normalizeScheme();
-        boolean equals = TextUtils.equals("rawresource", normalizeScheme.getScheme());
-        Context context = this.a;
-        if (equals) {
-            resources = context.getResources();
-            List<String> pathSegments = normalizeScheme.getPathSegments();
-            if (pathSegments.size() != 1) {
-                throw new w29("rawresource:// URI must have exactly one path element, found " + pathSegments.size(), null, 2000);
-            }
-            try {
-                i = Integer.parseInt(pathSegments.get(0));
-            } catch (NumberFormatException unused) {
-                throw new w29("Resource identifier must be an integer.", null, 1004);
-            }
-        } else {
-            if (!TextUtils.equals("android.resource", normalizeScheme.getScheme())) {
-                throw new w29("Unsupported URI scheme (" + normalizeScheme.getScheme() + "). Only android.resource is supported.", null, 1004);
-            }
-            String path = normalizeScheme.getPath();
-            path.getClass();
-            if (path.startsWith("/")) {
-                path = path.substring(1);
-            }
-            String packageName = TextUtils.isEmpty(normalizeScheme.getHost()) ? context.getPackageName() : normalizeScheme.getHost();
-            if (packageName.equals(context.getPackageName())) {
-                resourcesForApplication = context.getResources();
-            } else {
-                try {
-                    resourcesForApplication = context.getPackageManager().getResourcesForApplication(packageName);
-                } catch (PackageManager.NameNotFoundException e) {
-                    throw new w29("Package in android.resource:// URI not found. Check http://g.co/dev/packagevisibility.", e, 2005);
-                }
-            }
-            if (path.matches("\\d+")) {
-                try {
-                    parseInt = Integer.parseInt(path);
-                } catch (NumberFormatException unused2) {
-                    throw new w29("Resource identifier must be an integer.", null, 1004);
-                }
-            } else {
-                parseInt = resourcesForApplication.getIdentifier(qd4.y(packageName, ":", path), "raw", null);
-                if (parseInt == 0) {
-                    throw new w29("Resource not found.", null, 2005);
-                }
-            }
-            i = parseInt;
-            resources = resourcesForApplication;
-        }
-        try {
-            AssetFileDescriptor openRawResourceFd = resources.openRawResourceFd(i);
-            if (openRawResourceFd == null) {
-                throw new w29("Resource is compressed: " + normalizeScheme, null, 2000);
-            }
-            this.c = openRawResourceFd;
-            long length = openRawResourceFd.getLength();
-            FileInputStream fileInputStream = new FileInputStream(this.c.getFileDescriptor());
-            this.d = fileInputStream;
-            try {
-                if (length != -1 && j3 > length) {
-                    throw new w29(null, null, 2008);
-                }
-                long startOffset = this.c.getStartOffset();
-                long skip = fileInputStream.skip(startOffset + j3) - startOffset;
-                if (skip != j3) {
-                    throw new w29(null, null, 2008);
-                }
-                if (length == -1) {
-                    FileChannel channel = fileInputStream.getChannel();
-                    if (channel.size() == 0) {
-                        this.e = -1L;
-                        j = -1;
-                    } else {
-                        j = channel.size() - channel.position();
-                        this.e = j;
-                        if (j < 0) {
-                            throw new w29(null, null, 2008);
-                        }
-                    }
-                } else {
-                    j = length - skip;
-                    this.e = j;
-                    if (j < 0) {
-                        throw new k73(2008);
-                    }
-                }
-                if (j2 != -1) {
-                    this.e = j == -1 ? j2 : Math.min(j, j2);
-                }
-                this.f = true;
-                transferStarted(n73Var);
-                return j2 != -1 ? j2 : this.e;
-            } catch (w29 e2) {
-                throw e2;
-            } catch (IOException e3) {
-                throw new w29(null, e3, 2000);
-            }
-        } catch (Resources.NotFoundException e4) {
-            throw new w29(null, e4, 2005);
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
     }
 
-    @Override // z63
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        long j = this.e;
-        if (j != 0) {
-            if (j != -1) {
-                try {
-                    i2 = (int) Math.min(j, i2);
-                } catch (IOException e) {
-                    throw new w29(null, e, 2000);
-                }
-            }
-            FileInputStream fileInputStream = this.d;
-            String str = gcc.a;
-            int read = fileInputStream.read(bArr, i, i2);
-            long j2 = this.e;
-            if (read != -1) {
-                if (j2 != -1) {
-                    this.e = j2 - read;
-                }
-                bytesTransferred(read);
-                return read;
-            }
-            if (j2 != -1) {
-                throw new w29("End of stream reached having not read sufficient data.", new EOFException(), 2000);
-            }
-        }
-        return -1;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

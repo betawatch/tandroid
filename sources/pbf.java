@@ -1,51 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class pbf extends ljf {
-    private static final pbf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private ojf zzg;
-    private ojf zzh;
-    private tjf zzi;
-    private tjf zzj;
-    private int zzk;
+public final class pbf {
+    public final mbf a;
+    public final Integer b;
 
-    static {
-        pbf pbfVar = new pbf();
-        zzb = pbfVar;
-        ljf.e(pbf.class, pbfVar);
+    public /* synthetic */ pbf(nmb nmbVar) {
+        this.a = (mbf) nmbVar.b;
+        this.b = (Integer) nmbVar.c;
     }
 
-    public pbf() {
-        mjf mjfVar = mjf.d;
-        this.zzg = mjfVar;
-        this.zzh = mjfVar;
-        hlf hlfVar = hlf.d;
-        this.zzi = hlfVar;
-        this.zzj = hlfVar;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof pbf)) {
+            return false;
+        }
+        pbf pbfVar = (pbf) obj;
+        return fye.a(this.a, pbfVar.a) && fye.a(this.b, pbfVar.b) && fye.a(null, null) && fye.a(null, null);
     }
 
-    @Override // ljf
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new ilf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001င\u0000\u0002᠌\u0001\u0003\u0016\u0004\u0016\u0005\u001a\u0006\u001a\u0007᠌\u0002", new Object[]{"zzd", "zze", "zzf", z6f.s, "zzg", "zzh", "zzi", "zzj", "zzk", rj2.r});
-        }
-        if (i2 == 3) {
-            return new pbf();
-        }
-        if (i2 == 4) {
-            return new lde(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

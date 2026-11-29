@@ -1,98 +1,93 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class yu5 extends yfb implements is4 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ av5 c;
-    public final /* synthetic */ zj8 d;
-    public final /* synthetic */ Long e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class yu5 extends xec {
+    public float f;
+    public float h;
+    public final Paint n;
+    public float r;
+    public gq9 s;
+    public final /* synthetic */ gv5 w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yu5(av5 av5Var, zj8 zj8Var, Long l, zw2 zw2Var, byte b) {
-        super(2, zw2Var);
-        this.a = b;
-        this.c = av5Var;
-        this.d = zj8Var;
-        this.e = l;
+    public yu5(gv5 gv5Var, Context context) {
+        super(gv5Var, context);
+        this.w = gv5Var;
+        this.n = new Paint();
     }
 
-    @Override // qf0
-    public final zw2 create(Object obj, zw2 zw2Var) {
-        switch (this.a) {
-            case 0:
-                return new yu5(this.c, this.d, this.e, zw2Var, (byte) 0);
-            default:
-                return new yu5(this.c, this.d, this.e, zw2Var, (byte) 1);
+    @Override // xec, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        gv5 gv5Var = this.w;
+        gv5Var.P1.setTranslationY(hm.L(64.0f) + hm.L(6.0f) + (gv5Var.x1 - gv5Var.t0));
+        float f = gv5Var.i2 + gv5Var.o2;
+        v5b v5bVar = gv5Var.t1;
+        if (v5bVar.getVisibility() != 0) {
+            this.f = f;
+            this.h = f;
+        } else {
+            float f2 = this.h;
+            if (f2 != f) {
+                this.h = f;
+                this.r = (f - this.f) * 0.10666667f;
+            } else {
+                f = f2;
+            }
+        }
+        float f3 = this.f;
+        if (f3 != f) {
+            float f4 = this.r;
+            float f5 = f3 + f4;
+            this.f = f5;
+            if (f4 > 0.0f && f5 > f) {
+                this.f = f;
+            } else if (f4 >= 0.0f || f5 >= f) {
+                invalidate();
+            } else {
+                this.f = f;
+            }
+        }
+        v5bVar.setTranslationY(gv5Var.x1 + this.f);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        gv5 gv5Var = this.w;
+        if (view != gv5Var.P1) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        canvas.clipRect(0.0f, view.getY() - hm.L(4.0f), getMeasuredWidth(), view.getY() + gv5Var.e2 + 1.0f);
+        canvas.drawColor(co2.p(brb.w0(null, brb.d6, false), (int) (gv5Var.b2 * 255.0f)));
+        int p = co2.p(brb.w0(null, brb.d7, false), (int) (gv5Var.b2 * 255.0f));
+        Paint paint = this.n;
+        paint.setColor(p);
+        canvas.drawRect(0.0f, view.getY() + gv5Var.e2, getMeasuredWidth(), view.getY() + gv5Var.e2 + 1.0f, paint);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        gq9 gq9Var = this.s;
+        if (gq9Var != null) {
+            ((dhc) gq9Var.b).b = true;
         }
     }
 
-    @Override // is4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        g9c g9cVar = g9c.a;
-        ux2 ux2Var = (ux2) obj;
-        zw2 zw2Var = (zw2) obj2;
-        switch (b) {
-        }
-        return ((yu5) create(ux2Var, zw2Var)).invokeSuspend(g9cVar);
-    }
-
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Long l = this.e;
-        zj8 zj8Var = this.d;
-        av5 av5Var = this.c;
-        vx2 vx2Var = vx2.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (!z) {
-                    ixe.b(obj);
-                    mm4 data = av5Var.c.a.getData();
-                    this.b = true;
-                    obj = qme.b(data, this);
-                    if (obj == vx2Var) {
-                        return vx2Var;
-                    }
-                } else {
-                    if (!z) {
-                        grb.i("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    ixe.b(obj);
-                }
-                sj7 sj7Var = (sj7) obj;
-                if (sj7Var == null) {
-                    return l;
-                }
-                zj8Var.getClass();
-                Object obj2 = sj7Var.a.get(zj8Var);
-                if (obj2 instanceof byte[]) {
-                    byte[] bArr = (byte[]) obj2;
-                    obj2 = Arrays.copyOf(bArr, bArr.length);
-                }
-                return obj2 != null ? obj2 : l;
-            default:
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        ixe.b(obj);
-                        return obj;
-                    }
-                    grb.i("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                ixe.b(obj);
-                xj8 xj8Var = av5Var.c;
-                zu5 zu5Var = new zu5(zj8Var, l, null);
-                this.b = true;
-                Object a = xj8Var.a(new wj8(zu5Var, null, (byte) 1), this);
-                return a == vx2Var ? vx2Var : a;
+    @Override // android.view.ViewGroup
+    public final void onViewAdded(View view) {
+        if (view == this.w.n2 && this.s == null) {
+            this.s = new gq9(view);
         }
     }
 }

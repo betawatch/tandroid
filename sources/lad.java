@@ -1,30 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class lad extends zjf {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class lad extends tb9 {
+    public final Context a;
+    public final /* synthetic */ a25 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public lad(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lad(a25 a25Var, Context context) {
+        super(Looper.myLooper() == null ? Looper.getMainLooper() : Looper.myLooper(), (byte) 1);
+        this.b = a25Var;
+        this.a = context.getApplicationContext();
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        j7f.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
+            sb.append("Don't know how to handle this message: ");
+            sb.append(i);
+            Log.w("GoogleApiAvailability", sb.toString());
+            return;
+        }
+        int i2 = b25.a;
+        a25 a25Var = this.b;
+        Context context = this.a;
+        int c = a25Var.c(context, i2);
+        int i3 = u25.e;
+        if (c == 1 || c == 2 || c == 3 || c == 9) {
+            Intent a = a25Var.a(c, context, "n");
+            a25Var.g(context, c, a == null ? null : PendingIntent.getActivity(context, 0, a, 201326592));
+        }
     }
 }

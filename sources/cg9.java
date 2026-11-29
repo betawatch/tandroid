@@ -1,29 +1,54 @@
 // default package
 
-import android.text.Editable;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cg9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fg9 b;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public interface cg9 {
-    boolean F(dg9 dg9Var);
+    public /* synthetic */ cg9(fg9 fg9Var, byte b) {
+        this.a = b;
+        this.b = fg9Var;
+    }
 
-    void G();
-
-    void M(CharSequence charSequence);
-
-    void Q(Editable editable);
-
-    void U(dg9 dg9Var);
-
-    boolean W(boolean z);
-
-    void e(dg9 dg9Var);
-
-    boolean i();
-
-    void l(int i, int i2);
-
-    void s(dg9 dg9Var, int i, int i2);
-
-    boolean w(dg9 dg9Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        fg9 fg9Var = this.b;
+        switch (b) {
+            case 0:
+                yf9 yf9Var = fg9Var.c;
+                if (!yf9Var.k.isEmpty()) {
+                    yf9Var.k.clear();
+                    yf9Var.p();
+                    break;
+                }
+                break;
+            case 1:
+                yf9 yf9Var2 = fg9Var.c;
+                if (!yf9Var2.l.isEmpty()) {
+                    yf9Var2.l.clear();
+                    yf9Var2.p();
+                    break;
+                }
+                break;
+            case 2:
+                yf9 yf9Var3 = fg9Var.c;
+                if (!yf9Var3.m.isEmpty()) {
+                    yf9Var3.m.clear();
+                    yf9Var3.p();
+                    break;
+                }
+                break;
+            case 3:
+                fg9Var.c.t(xf9.a);
+                break;
+            case 4:
+                fg9Var.c.t(xf9.b);
+                break;
+            default:
+                fg9Var.c.t(xf9.c);
+                break;
+        }
+    }
 }

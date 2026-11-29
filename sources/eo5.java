@@ -1,39 +1,19 @@
 // default package
 
-import java.util.Set;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class eo5 extends lp {
-    public final i99 D() {
-        if (this.b == 0) {
-            return i99.r;
-        }
-        return new i99(this.b, (Object[]) this.c);
+public final class eo5 extends si7 implements do5 {
+    public final da4 f;
+
+    public eo5(qk6 qk6Var, Executor executor, da4 da4Var) {
+        super(qk6Var, executor);
+        this.f = da4Var;
     }
 
-    public final void F(t1c t1cVar, String str) {
-        super.x(t1cVar, str);
-    }
-
-    public final void G(Set set) {
-        super.y(set);
-    }
-
-    @Override // lp
-    public final to5 e() {
-        throw new UnsupportedOperationException("Not supported for bimaps");
-    }
-
-    @Override // lp
-    public final lp x(Object obj, Object obj2) {
-        super.x(obj, obj2);
-        return this;
-    }
-
-    @Override // lp
-    public final lp y(Set set) {
-        super.y(set);
-        return this;
+    @Override // dw7
+    public final da4[] a() {
+        return new da4[]{this.f};
     }
 }

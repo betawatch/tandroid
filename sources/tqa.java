@@ -1,112 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import androidx.appcompat.widget.ActionBarContextView;
-import java.lang.ref.WeakReference;
+import java.net.InetAddress;
+import java.net.Socket;
+import java.net.UnknownHostException;
+import java.util.Arrays;
+import javax.net.SocketFactory;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class tqa extends g9 implements d27 {
-    public Context c;
-    public ActionBarContextView d;
-    public lh2 e;
-    public WeakReference f;
-    public boolean h;
-    public f27 n;
+public final class tqa {
+    public final SocketFactory a;
+    public final ra b;
+    public final short c;
+    public int d = 1;
+    public short e = 250;
+    public boolean f;
+    public Socket g;
 
-    @Override // d27
-    public final boolean B(f27 f27Var, MenuItem menuItem) {
-        return ((u8a) this.e.b).B(this, menuItem);
+    /* JADX WARN: Multi-variable type inference failed */
+    public tqa(SocketFactory socketFactory, ra raVar, int i, tze tzeVar, SSLSocketFactory sSLSocketFactory) {
+        this.a = socketFactory;
+        this.b = raVar;
+        this.c = i;
     }
 
-    @Override // d27
-    public final void Q1(f27 f27Var) {
-        h();
-        c9 c9Var = this.d.d;
-        if (c9Var != null) {
-            c9Var.l();
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00aa  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a() {
+        InetAddress[] inetAddressArr;
+        String str = "";
+        int i = this.d;
+        short s = this.e;
+        SocketFactory socketFactory = this.a;
+        ra raVar = this.b;
+        vqa vqaVar = new vqa(socketFactory, raVar, this.c, i, s);
+        UnknownHostException unknownHostException = null;
+        try {
+            inetAddressArr = InetAddress.getAllByName(raVar.a);
+            try {
+                Arrays.sort(inetAddressArr, new lw6((byte) 9));
+            } catch (UnknownHostException e) {
+                e = e;
+                unknownHostException = e;
+                if (inetAddressArr != null) {
+                }
+                if (unknownHostException == null) {
+                }
+                throw new z1d(44, "Failed to resolve hostname " + raVar + ": " + unknownHostException.getMessage(), unknownHostException);
+            }
+        } catch (UnknownHostException e2) {
+            e = e2;
+            inetAddressArr = null;
         }
-    }
-
-    @Override // g9
-    public final void b() {
-        if (this.h) {
-            return;
+        if (inetAddressArr != null || inetAddressArr.length <= 0) {
+            if (unknownHostException == null) {
+                unknownHostException = new UnknownHostException("No IP addresses found");
+            }
+            throw new z1d(44, "Failed to resolve hostname " + raVar + ": " + unknownHostException.getMessage(), unknownHostException);
         }
-        this.h = true;
-        this.e.F(this);
-    }
-
-    @Override // g9
-    public final View c() {
-        WeakReference weakReference = this.f;
-        if (weakReference != null) {
-            return (View) weakReference.get();
+        try {
+            Socket a = vqaVar.a(inetAddressArr);
+            this.g = a;
+            if (a instanceof SSLSocket) {
+                SSLSocket sSLSocket = (SSLSocket) a;
+                String str2 = raVar.a;
+                if (!this.f || rt7.a.verify(str2, sSLSocket.getSession())) {
+                    return;
+                }
+                try {
+                    str = " (" + sSLSocket.getSession().getPeerPrincipal().toString() + ")";
+                } catch (Exception unused) {
+                }
+                throw new wj5(49, b10.j("The certificate of the peer", str, " does not match the expected hostname (", str2, ")"));
+            }
+        } catch (Exception e3) {
+            throw new z1d(44, "Failed to connect to '" + raVar + "': " + e3.getMessage(), e3);
         }
-        return null;
-    }
-
-    @Override // g9
-    public final f27 d() {
-        return this.n;
-    }
-
-    @Override // g9
-    public final tfb e() {
-        return new tfb(this.d.getContext());
-    }
-
-    @Override // g9
-    public final CharSequence f() {
-        return this.d.getSubtitle();
-    }
-
-    @Override // g9
-    public final CharSequence g() {
-        return this.d.getTitle();
-    }
-
-    @Override // g9
-    public final void h() {
-        this.e.M(this, this.n);
-    }
-
-    @Override // g9
-    public final boolean i() {
-        return this.d.J;
-    }
-
-    @Override // g9
-    public final void l(View view) {
-        this.d.setCustomView(view);
-        this.f = view != null ? new WeakReference(view) : null;
-    }
-
-    @Override // g9
-    public final void m(int i) {
-        n(this.c.getString(i));
-    }
-
-    @Override // g9
-    public final void n(CharSequence charSequence) {
-        this.d.setSubtitle(charSequence);
-    }
-
-    @Override // g9
-    public final void o(int i) {
-        p(this.c.getString(i));
-    }
-
-    @Override // g9
-    public final void p(CharSequence charSequence) {
-        this.d.setTitle(charSequence);
-    }
-
-    @Override // g9
-    public final void q(boolean z) {
-        this.a = z;
-        this.d.setTitleOptional(z);
     }
 }

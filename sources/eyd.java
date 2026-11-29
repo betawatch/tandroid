@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
 /* loaded from: classes.dex */
-public final class eyd implements zq7 {
-    public static final eyd a = new eyd();
+public abstract class eyd {
+    public static final yxd a;
+    public static final yxd b;
 
     static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)));
-    }
-
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+        yxd yxdVar = null;
+        try {
+            yxdVar = (yxd) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw null;
+        a = yxdVar;
+        b = new yxd();
     }
 }

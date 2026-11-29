@@ -1,61 +1,133 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class cv1 extends FrameLayout {
-    public final vnb a;
-    public bv1 b;
-    public ey2 c;
-    public boolean d;
+public final class cv1 extends l11 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ jg0 e;
+    public final /* synthetic */ Object f;
 
-    public cv1(Context context, vnb vnbVar) {
-        super(context);
-        this.a = vnbVar;
+    public /* synthetic */ cv1(Object obj, jg0 jg0Var, byte b) {
+        this.d = b;
+        this.f = obj;
+        this.e = jg0Var;
     }
 
-    public final void a(int i, boolean z) {
-        if (this.c == null) {
-            ey2 ey2Var = new ey2(getContext(), this.a);
-            this.c = ey2Var;
-            ey2Var.setReverse(this.d);
-            addView(this.c, tre.e(-1, 28, 48));
+    @Override // l11
+    public final void c(boolean z) {
+        byte b = this.d;
+        byte b2 = 7;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    hm.d3(new zp1(((jv1) obj).a, b2), 250L);
+                    break;
+                }
+                break;
+            case 1:
+                if (!z) {
+                    hm.d3(new zp1(((jv1) obj).a, b2), 250L);
+                    break;
+                }
+                break;
+            case 2:
+                if (!z) {
+                    hm.d3(new zp1(((jv1) obj).a, b2), 250L);
+                    break;
+                }
+                break;
+            case 3:
+                if (!z) {
+                    hm.d3(new zp1(((jv1) obj).a, b2), 250L);
+                    break;
+                }
+                break;
+            case 4:
+                if (!z) {
+                    hm.d3(new zp1(((jv1) obj).a, b2), 250L);
+                    break;
+                }
+                break;
+            case 5:
+                if (!z) {
+                    hm.d3(new zp1(((jv1) obj).a, b2), 250L);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    hm.d3(new vj1(this, (dm1) this.e, (byte) 22), 250L);
+                    break;
+                }
+                break;
         }
-        this.c.a.c(i, z);
     }
 
-    public final void b(boolean z, boolean z2) {
-        super.setEnabled(z);
-        this.b.e(z, z2);
-    }
-
-    public final void c(boolean z, boolean z2) {
-        bv1 bv1Var = this.b;
-        if (bv1Var.d == null) {
-            if (!z) {
-                return;
-            }
-            di2 di2Var = new di2(hl.L(18.0f), hl.L(1.7f), -9079435);
-            bv1Var.e = di2Var;
-            di2Var.f = 90.0f;
-            ImageView imageView = new ImageView(bv1Var.getContext());
-            bv1Var.d = imageView;
-            imageView.setBackground(bv1Var.e);
-            bv1Var.d.setVisibility(8);
-            bv1Var.addView(bv1Var.d, tre.e(46, 46, 17));
+    @Override // l11
+    public final void d() {
+        byte b = this.d;
+        jg0 jg0Var = this.e;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                zv1 zv1Var = ((jv1) obj).a;
+                bd2 bd2Var = (bd2) jg0Var;
+                zv1Var.oc = bd2Var.getMessageObject().e1();
+                zv1Var.pc = 2;
+                zv1Var.qc = null;
+                bd2Var.invalidate();
+                break;
+            case 1:
+                zv1 zv1Var2 = ((jv1) obj).a;
+                bd2 bd2Var2 = (bd2) jg0Var;
+                zv1Var2.oc = bd2Var2.getMessageObject().e1();
+                zv1Var2.pc = 2;
+                zv1Var2.qc = null;
+                bd2Var2.invalidate();
+                break;
+            case 2:
+                zv1 zv1Var3 = ((jv1) obj).a;
+                bd2 bd2Var3 = (bd2) jg0Var;
+                zv1Var3.oc = bd2Var3.getMessageObject().e1();
+                zv1Var3.pc = 2;
+                zv1Var3.qc = null;
+                bd2Var3.invalidate();
+                break;
+            case 3:
+                zv1 zv1Var4 = ((jv1) obj).a;
+                bd2 bd2Var4 = (bd2) jg0Var;
+                zv1Var4.oc = bd2Var4.getMessageObject().e1();
+                zv1Var4.pc = 2;
+                zv1Var4.qc = null;
+                bd2Var4.invalidate();
+                break;
+            case 4:
+                zv1 zv1Var5 = ((jv1) obj).a;
+                bd2 bd2Var5 = (bd2) jg0Var;
+                zv1Var5.oc = bd2Var5.getMessageObject().e1();
+                zv1Var5.pc = 2;
+                zv1Var5.qc = null;
+                bd2Var5.invalidate();
+                break;
+            case 5:
+                zv1 zv1Var6 = ((jv1) obj).a;
+                bd2 bd2Var6 = (bd2) jg0Var;
+                zv1Var6.oc = bd2Var6.getMessageObject().e1();
+                zv1Var6.pc = 2;
+                zv1Var6.qc = null;
+                bd2Var6.invalidate();
+                break;
+            default:
+                iu1 iu1Var = ((du1) obj).a;
+                dm1 dm1Var = (dm1) jg0Var;
+                iu1Var.R.oc = dm1Var.getMessageObject().e1();
+                zv1 zv1Var7 = iu1Var.R;
+                zv1Var7.pc = 4;
+                zv1Var7.qc = null;
+                dm1Var.getMessageObject().r = true;
+                dm1Var.invalidate();
+                break;
         }
-        fm0 fm0Var = bv1Var.a;
-        if (!fm0Var.f && fm0Var.e == 0.0f) {
-            bv1Var.e.c = -1L;
-        }
-        fm0Var.a(z, z2);
-    }
-
-    @Override // android.view.View
-    public void setEnabled(boolean z) {
-        b(z, false);
     }
 }

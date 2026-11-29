@@ -1,25 +1,28 @@
 // default package
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class xze {
-    public static final Object a(Task task, nq5 nq5Var) {
-        if (!task.isComplete()) {
-            va1 va1Var = new va1(1, xpe.a(nq5Var));
-            va1Var.s();
-            task.addOnCompleteListener(no3.b, new j09(va1Var, (byte) 18));
-            return va1Var.q();
+public final class xze extends zye {
+    @Override // zye
+    public final void a(nve nveVar, nve nveVar2, long j) {
+        kxe kxeVar = (kxe) j8f.l(nveVar, j);
+        kxe kxeVar2 = (kxe) j8f.l(nveVar2, j);
+        int size = kxeVar.size();
+        int size2 = kxeVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!kxeVar.zza()) {
+                kxeVar = kxeVar.zza(size2 + size);
+            }
+            kxeVar.addAll(kxeVar2);
         }
-        Exception exception = task.getException();
-        if (exception != null) {
-            throw exception;
+        if (size > 0) {
+            kxeVar2 = kxeVar;
         }
-        if (!task.isCanceled()) {
-            return task.getResult();
-        }
-        throw new CancellationException("Task " + task + " was cancelled normally.");
+        j8f.d(j, nveVar, kxeVar2);
+    }
+
+    @Override // zye
+    public final void b(long j, Object obj) {
+        ((kxe) j8f.l(obj, j)).zzb();
     }
 }

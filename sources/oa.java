@@ -9,60 +9,60 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final class oa extends FrameLayout {
-    public final ema a;
+    public final yoa a;
     public final ImageView b;
 
-    public oa(Context context, vnb vnbVar) {
+    public oa(Context context, wqb wqbVar) {
         super(context);
-        ema emaVar = new ema(context);
-        this.a = emaVar;
-        emaVar.setTextSize(16);
-        emaVar.setGravity(ob6.a0 ? 5 : 3);
-        int i = aob.L6;
-        yob.W(emaVar, i, vnbVar);
-        emaVar.setTag(Integer.valueOf(i));
-        addView(emaVar);
+        yoa yoaVar = new yoa(context);
+        this.a = yoaVar;
+        yoaVar.setTextSize(16);
+        yoaVar.setGravity(nd6.a0 ? 5 : 3);
+        int i = brb.L6;
+        asb.W(yoaVar, i, wqbVar);
+        yoaVar.setTag(Integer.valueOf(i));
+        addView(yoaVar);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         addView(imageView);
-        emaVar.l(ob6.M0(2131753596, null), false);
+        yoaVar.l(nd6.M0(2131753564, null), false);
         Drawable drawable = getResources().getDrawable(R.drawable.poll_add_circle);
         Drawable drawable2 = getResources().getDrawable(R.drawable.poll_add_plus);
-        int i2 = aob.N6;
+        int i2 = brb.N6;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        yob.x(this, drawable, i2, vnbVar, mode);
-        yob.x(this, drawable2, aob.k7, vnbVar, mode);
-        imageView.setImageDrawable(new zm2(drawable, drawable2));
-        yob.h(aob.h5, vnbVar, this);
+        asb.x(this, drawable, i2, wqbVar, mode);
+        asb.x(this, drawable2, brb.k7, wqbVar, mode);
+        imageView.setImageDrawable(new go2(drawable, drawable2));
+        asb.h(brb.h5, wqbVar, this);
     }
 
     @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int L;
         int i5 = i3 - i;
-        ema emaVar = this.a;
-        int textHeight = ((i4 - i2) - emaVar.getTextHeight()) / 2;
-        boolean z2 = ob6.a0;
+        yoa yoaVar = this.a;
+        int textHeight = ((i4 - i2) - yoaVar.getTextHeight()) / 2;
+        boolean z2 = nd6.a0;
         ImageView imageView = this.b;
         if (z2) {
-            L = (getMeasuredWidth() - emaVar.getMeasuredWidth()) - hl.L(imageView.getVisibility() == 0 ? 68.0f : 23.0f);
+            L = (getMeasuredWidth() - yoaVar.getMeasuredWidth()) - hm.L(imageView.getVisibility() == 0 ? 68.0f : 23.0f);
         } else {
-            L = hl.L(imageView.getVisibility() == 0 ? 68.0f : 23.0f);
+            L = hm.L(imageView.getVisibility() == 0 ? 68.0f : 23.0f);
         }
-        emaVar.layout(L, textHeight, emaVar.getMeasuredWidth() + L, emaVar.getMeasuredHeight() + textHeight);
-        int L2 = !ob6.a0 ? hl.L(24.0f) : (i5 - imageView.getMeasuredWidth()) - hl.L(24.0f);
+        yoaVar.layout(L, textHeight, yoaVar.getMeasuredWidth() + L, yoaVar.getMeasuredHeight() + textHeight);
+        int L2 = !nd6.a0 ? hm.L(24.0f) : (i5 - imageView.getMeasuredWidth()) - hm.L(24.0f);
         imageView.layout(L2, 0, imageView.getMeasuredWidth() + L2, imageView.getMeasuredHeight());
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i);
-        this.a.measure(ik8.f(94.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hl.L(20.0f), TLObject.FLAG_30));
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hl.L(50.0f), TLObject.FLAG_30));
-        setMeasuredDimension(size, hl.L(50.0f));
+        this.a.measure(um8.f(94.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hm.L(20.0f), TLObject.FLAG_30));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hm.L(50.0f), TLObject.FLAG_30));
+        setMeasuredDimension(size, hm.L(50.0f));
     }
 }

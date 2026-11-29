@@ -1,6 +1,93 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.Arrays;
+
 /* loaded from: classes.dex */
-public final class d6e extends ase {
+public final class d6e {
+    public static final d6e e = new d6e(0, new int[0], new Object[0], false);
+    public int a;
+    public int[] b;
+    public Object[] c;
+    public boolean d;
+
+    public d6e(int i, int[] iArr, Object[] objArr, boolean z) {
+        this.a = i;
+        this.b = iArr;
+        this.c = objArr;
+        this.d = z;
+    }
+
+    public static d6e b() {
+        return new d6e(0, new int[8], new Object[8], true);
+    }
+
+    public final void a(int i, Object obj) {
+        if (!this.d) {
+            w3d.b();
+            return;
+        }
+        int i2 = this.a;
+        int[] iArr = this.b;
+        if (i2 == iArr.length) {
+            int i3 = i2 + (i2 < 4 ? 8 : i2 >> 1);
+            this.b = Arrays.copyOf(iArr, i3);
+            this.c = Arrays.copyOf(this.c, i3);
+        }
+        int[] iArr2 = this.b;
+        int i4 = this.a;
+        iArr2[i4] = i;
+        this.c[i4] = obj;
+        this.a = i4 + 1;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !(obj instanceof d6e)) {
+            return false;
+        }
+        d6e d6eVar = (d6e) obj;
+        int i = this.a;
+        if (i == d6eVar.a) {
+            int[] iArr = this.b;
+            int[] iArr2 = d6eVar.b;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= i) {
+                    Object[] objArr = this.c;
+                    Object[] objArr2 = d6eVar.c;
+                    int i3 = this.a;
+                    for (int i4 = 0; i4 < i3; i4++) {
+                        if (objArr[i4].equals(objArr2[i4])) {
+                        }
+                    }
+                    return true;
+                }
+                if (iArr[i2] != iArr2[i2]) {
+                    break;
+                }
+                i2++;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        int i2 = (i + 527) * 31;
+        int[] iArr = this.b;
+        int i3 = 17;
+        int i4 = 17;
+        for (int i5 = 0; i5 < i; i5++) {
+            i4 = (i4 * 31) + iArr[i5];
+        }
+        int i6 = (i2 + i4) * 31;
+        Object[] objArr = this.c;
+        int i7 = this.a;
+        for (int i8 = 0; i8 < i7; i8++) {
+            i3 = (i3 * 31) + objArr[i8].hashCode();
+        }
+        return i6 + i3;
+    }
 }

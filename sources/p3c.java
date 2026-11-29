@@ -1,42 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class p3c extends View {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class p3c {
+    public static WeakReference d;
+    public final SharedPreferences a;
+    public gq9 b;
+    public final ScheduledThreadPoolExecutor c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ p3c(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public p3c(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.c = scheduledThreadPoolExecutor;
+        this.a = sharedPreferences;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                canvas.drawLine(ob6.a0 ? 0.0f : hl.L(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ob6.a0 ? hl.L(20.0f) : 0), getMeasuredHeight() - 1, aob.j0);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+    public final synchronized a1c a() {
+        a1c a1cVar;
+        String w = this.b.w();
+        Pattern pattern = a1c.d;
+        a1cVar = null;
+        if (!TextUtils.isEmpty(w)) {
+            String[] split = w.split("!", -1);
+            if (split.length == 2) {
+                a1cVar = new a1c(split[0], split[1]);
+            }
         }
+        return a1cVar;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (hl.q.y * 0.4f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
+    public final synchronized void b() {
+        this.b = gq9.l(this.a, this.c);
+    }
+
+    public final synchronized void c(a1c a1cVar) {
+        this.b.z(a1cVar.c);
     }
 }

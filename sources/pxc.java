@@ -1,85 +1,55 @@
 // default package
 
+import android.content.Intent;
+import android.net.Uri;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class pxc {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e;
-    public boolean f;
-    public boolean g;
-    public TLRPC.WebPage h;
-    public boolean i;
-    public TLRPC.TL_webPage j;
-    public int k;
-    public om1 l;
-    public final ArrayList m = new ArrayList();
+public final /* synthetic */ class pxc implements ym3, fe {
+    public final /* synthetic */ rxc a;
 
-    public pxc(int i) {
-        this.a = i;
+    public /* synthetic */ pxc(rxc rxcVar) {
+        this.a = rxcVar;
     }
 
-    public final void a() {
-        om1 om1Var;
-        if (this.c) {
+    @Override // ym3
+    public final void a(zj6 zj6Var, ArrayList arrayList) {
+        rxc rxcVar = this.a;
+        ArrayList arrayList2 = rxcVar.s;
+        if (rxcVar.r) {
             return;
         }
-        this.c = true;
-        if (!this.g) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
-        }
-        if (this.i || (om1Var = this.l) == null) {
-            return;
-        }
-        om1Var.run();
-    }
-
-    public final TLRPC.WebPage b() {
-        TLRPC.WebPage webPage;
-        if (!xea.t0 && (webPage = this.h) != null) {
-            return webPage;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            return tL_webPage;
-        }
-        return null;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
+        arrayList2.clear();
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((Runnable) obj).run();
+            zm3 zm3Var = (zm3) obj;
+            TLObject tLObject = zm3Var.a;
+            if ((tLObject instanceof TLRPC.User) && rxc.e0((TLRPC.User) tLObject)) {
+                arrayList2.add((TLRPC.User) zm3Var.a);
+            }
+        }
+        wa waVar = rxcVar.a;
+        if (waVar != null) {
+            waVar.g3.O(true);
         }
     }
 
-    public final void d(nv0 nv0Var) {
-        if (this.c) {
-            return;
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        rxc rxcVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            rxcVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            rxc.o(tL_webPage);
-            this.j = null;
-        }
-        this.i = false;
-        this.d = nv0Var.getUrl();
-        this.e = nv0Var.getProgress();
-        this.f = nv0Var.b;
-        om1 om1Var = this.l;
-        if (om1Var != null) {
-            om1Var.run();
-        }
-        this.l = rxc.e(nv0Var, new oxc(this, (byte) 1));
     }
 }

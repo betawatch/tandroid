@@ -1,67 +1,114 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sva implements pcc {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ jxa b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ pcc d;
-    public final /* synthetic */ boolean[] e;
-    public final /* synthetic */ pcc f;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ sva(jxa jxaVar, int i, pcc pccVar, boolean[] zArr, pcc pccVar2) {
-        this.b = jxaVar;
-        this.c = i;
-        this.d = pccVar;
-        this.e = zArr;
-        this.f = pccVar2;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class sva implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sxa b;
+
+    public /* synthetic */ sva(sxa sxaVar, byte b) {
+        this.a = b;
+        this.b = sxaVar;
     }
 
-    @Override // pcc
-    public final void a(Object obj) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        pcc pccVar = this.f;
-        boolean[] zArr = this.e;
-        pcc pccVar2 = this.d;
-        int i = this.c;
-        jxa jxaVar = this.b;
-        Boolean bool = (Boolean) obj;
+        final sxa sxaVar = this.b;
         switch (b) {
             case 0:
-                zArr[0] = true;
-                if (i > 0) {
-                    jxaVar.P();
-                }
-                if (pccVar2 != null) {
-                    pccVar2.a(bool.booleanValue() ? "paid" : "failed");
-                }
-                if (pccVar != null) {
-                    pccVar.a(Boolean.TRUE);
-                    break;
-                }
+                sxaVar.getClass();
+                final byte b2 = 1;
+                hm.c3(new Runnable() { // from class: lua
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        sxa sxaVar2 = sxaVar;
+                        switch (b3) {
+                            case 0:
+                                eua euaVar = sxaVar2.s3;
+                                sxaVar2.p3 = false;
+                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
+                                    v31 Z = sxaVar2.j().Z(tL_error2);
+                                    Z.u = true;
+                                    Z.j();
+                                    break;
+                                } else {
+                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
+                                    ye7.t1(sxaVar2.a).k4(paymentForm.users, false);
+                                    sxaVar2.q3 = paymentForm;
+                                    hm.r(euaVar);
+                                    hm.c3(euaVar);
+                                    break;
+                                }
+                            default:
+                                sxaVar2.p3 = false;
+                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
+                                    v31 Z2 = sxaVar2.j().Z(tL_error2);
+                                    Z2.u = true;
+                                    Z2.j();
+                                    break;
+                                } else {
+                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
+                                    ye7.t1(sxaVar2.a).k4(paymentForm2.users, false);
+                                    sxaVar2.q3 = paymentForm2;
+                                    sxaVar2.f2();
+                                    break;
+                                }
+                        }
+                    }
+                });
                 break;
             default:
-                if (i > 0) {
-                    jxaVar.P();
-                }
-                if (pccVar2 != null) {
-                    pccVar2.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                if (pccVar != null) {
-                    pccVar.a(bool.booleanValue() ? "paid" : "failed");
-                    break;
-                }
+                final byte b3 = 0;
+                hm.c3(new Runnable() { // from class: lua
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        sxa sxaVar2 = sxaVar;
+                        switch (b32) {
+                            case 0:
+                                eua euaVar = sxaVar2.s3;
+                                sxaVar2.p3 = false;
+                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
+                                    v31 Z = sxaVar2.j().Z(tL_error2);
+                                    Z.u = true;
+                                    Z.j();
+                                    break;
+                                } else {
+                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
+                                    ye7.t1(sxaVar2.a).k4(paymentForm.users, false);
+                                    sxaVar2.q3 = paymentForm;
+                                    hm.r(euaVar);
+                                    hm.c3(euaVar);
+                                    break;
+                                }
+                            default:
+                                sxaVar2.p3 = false;
+                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
+                                    v31 Z2 = sxaVar2.j().Z(tL_error2);
+                                    Z2.u = true;
+                                    Z2.j();
+                                    break;
+                                } else {
+                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
+                                    ye7.t1(sxaVar2.a).k4(paymentForm2.users, false);
+                                    sxaVar2.q3 = paymentForm2;
+                                    sxaVar2.f2();
+                                    break;
+                                }
+                        }
+                    }
+                });
                 break;
         }
-    }
-
-    public /* synthetic */ sva(jxa jxaVar, boolean[] zArr, int i, pcc pccVar, pcc pccVar2) {
-        this.b = jxaVar;
-        this.e = zArr;
-        this.c = i;
-        this.d = pccVar;
-        this.f = pccVar2;
     }
 }

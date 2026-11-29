@@ -1,50 +1,25 @@
 // default package
 
-import android.os.Build;
-import java.lang.Thread;
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ek extends d2 implements kx2 {
-    private volatile Object _preHandler;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ek extends FrameLayout {
+    public final /* synthetic */ ai2[] a;
 
-    public ek() {
-        super(qf5.b);
-        this._preHandler = this;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ek(Context context, ai2[] ai2VarArr) {
+        super(context);
+        this.a = ai2VarArr;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x002c, code lost:
-    
-        if (java.lang.reflect.Modifier.isStatic(r0.getModifiers()) == false) goto L13;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(Throwable th) {
-        Method method;
-        int i = Build.VERSION.SDK_INT;
-        if (26 > i || i >= 28) {
-            return;
-        }
-        Object obj = this._preHandler;
-        if (obj != this) {
-            method = (Method) obj;
-        } else {
-            try {
-                method = Thread.class.getDeclaredMethod("getUncaughtExceptionPreHandler", null);
-                if (Modifier.isPublic(method.getModifiers())) {
-                }
-            } catch (Throwable unused) {
-            }
-            method = null;
-            this._preHandler = method;
-        }
-        Object invoke = method != null ? method.invoke(null, null) : null;
-        Thread.UncaughtExceptionHandler uncaughtExceptionHandler = invoke instanceof Thread.UncaughtExceptionHandler ? (Thread.UncaughtExceptionHandler) invoke : null;
-        if (uncaughtExceptionHandler != null) {
-            uncaughtExceptionHandler.uncaughtException(Thread.currentThread(), th);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ai2[] ai2VarArr = this.a;
+        if (ai2VarArr[0] != null) {
+            setMeasuredDimension(getMeasuredWidth(), hm.L(7.0f) + ai2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
         }
     }
 }

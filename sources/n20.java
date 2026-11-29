@@ -1,87 +1,93 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.util.Log;
-import java.io.File;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class n20 implements gjf {
-    public long a;
-    public Object b;
-    public Object c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class n20 extends t49 {
+    public final /* synthetic */ i30 E;
+    public float r;
+    public float s;
+    public boolean w;
+    public final p1 x;
+    public final /* synthetic */ float y;
 
-    public n20(File file, long j, byte[] bArr) {
-        this.b = file;
-        this.a = j;
-        this.c = bArr == null ? null : (byte[]) bArr.clone();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n20(i30 i30Var, Activity activity, float f) {
+        super(activity);
+        this.E = i30Var;
+        this.y = f;
+        this.x = new p1(this, (byte) 3);
     }
 
-    public static String b(long j, String str, String str2) {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("token", str);
-            jSONObject.put("appVersion", str2);
-            jSONObject.put("timestamp", j);
-            return jSONObject.toString();
-        } catch (JSONException e) {
-            Log.w("FirebaseMessaging", "Failed to encode token: " + e);
-            return null;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.addAction(16);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0027, code lost:
+    
+        if (r5 != 3) goto L19;
+     */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        i30 i30Var = this.E;
+        n20 n20Var = i30Var.E1;
+        if (i30Var.M1.x || i30Var.A2 == -1) {
+            return false;
         }
-    }
-
-    public static n20 c(String str) {
-        Object obj = null;
-        if (TextUtils.isEmpty(str)) {
-            return null;
+        float rawX = motionEvent.getRawX();
+        float rawY = motionEvent.getRawY();
+        int action = motionEvent.getAction();
+        p1 p1Var = this.x;
+        if (action == 0) {
+            this.w = false;
+            this.r = rawX;
+            this.s = rawY;
+            hm.d3(p1Var, 300L);
+            if (getBackground() != null) {
+                getBackground().setHotspot(this.r, this.s);
+            }
+            setPressed(true);
+            return true;
         }
-        if (!str.startsWith("{")) {
-            return new n20(0L, str, obj);
+        if (action != 1) {
+            if (action == 2) {
+                float f = rawX - this.r;
+                float f2 = rawY - this.s;
+                float f3 = (f2 * f2) + (f * f);
+                float f4 = this.y;
+                if (f3 > f4 * f4 && !this.w) {
+                    hm.r(p1Var);
+                    setPressed(false);
+                }
+            }
+            return true;
         }
-        try {
-            JSONObject jSONObject = new JSONObject(str);
-            return new n20(jSONObject.getLong("timestamp"), jSONObject.getString("token"), jSONObject.getString("appVersion"));
-        } catch (JSONException e) {
-            Log.w("FirebaseMessaging", "Failed to parse token: " + e);
-            return null;
+        if (!this.w && motionEvent.getAction() == 1 && isPressed()) {
+            MediaController.z().X(false);
+            n20Var.setProgress(0.0f);
+            n20Var.d();
         }
-    }
-
-    public final o20 a() {
-        Object obj;
-        if (!((asb) this.b).p() && (obj = this.c) != null) {
-            yve.f(((asb) this.b).b(obj) != -1);
+        hm.r(p1Var);
+        if (i30Var.C2 > 0) {
+            MediaController.z().o0(true, 1.0f);
+            if (MediaController.z().G()) {
+                i30Var.E2 = 0L;
+                i30Var.H2.run();
+            }
         }
-        return new o20(this);
-    }
-
-    @Override // gjf
-    public final rx zza() {
-        mre mreVar = (mre) this.b;
-        daf dafVar = (daf) this.c;
-        long j = this.a;
-        oxb oxbVar = new oxb();
-        oxbVar.c = m9f.b;
-        htd htdVar = new htd((byte) 10);
-        htdVar.d = mreVar.e.a();
-        htdVar.b = dafVar;
-        htdVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        oxbVar.e = new cgf(htdVar);
-        return new rx(oxbVar, 0);
-    }
-
-    public n20() {
-        this.a = 0L;
-        this.b = asb.a;
-        this.c = null;
-    }
-
-    public /* synthetic */ n20(long j, Object obj, Object obj2) {
-        this.b = obj;
-        this.c = obj2;
-        this.a = j;
+        i30Var.A2 = 0;
+        setPressed(false);
+        i30Var.C2 = 0;
+        i30Var.B2 = -1.0f;
+        return true;
     }
 }

@@ -1,11 +1,85 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class gf8 extends kf8 {
-    @Override // kf8
-    public void u(if8 if8Var, dv6 dv6Var) {
-        super.u(if8Var, dv6Var);
-        dv6Var.a.putInt("deviceType", if8Var.a.getDeviceType());
+import android.content.Context;
+import android.widget.FrameLayout;
+import androidx.core.widget.NestedScrollView;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class gf8 extends xpb {
+    public boolean a;
+    public float b;
+    public NestedScrollView c;
+    public FrameLayout d;
+
+    public gf8(Context context) {
+        super(context);
+        this.a = false;
+        this.b = 1.0f;
+    }
+
+    public final void b(int i, boolean z) {
+        super.setVisibility(i);
+        if (this.a && z) {
+            this.c.setVisibility(i);
+        }
+    }
+
+    @Override // android.view.View
+    public float getAlpha() {
+        return this.a ? this.b : super.getAlpha();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.d == null || getParent() != this.d) {
+            return;
+        }
+        this.a = true;
+        this.c.setVisibility(getVisibility());
+        this.c.setAlpha(this.b);
+        super.setAlpha(1.0f);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.a) {
+            this.a = false;
+            this.c.setVisibility(8);
+            super.setAlpha(this.b);
+        }
+    }
+
+    @Override // android.view.View
+    public void setAlpha(float f) {
+        this.b = f;
+        if (this.a) {
+            this.c.setAlpha(f);
+        } else {
+            super.setAlpha(f);
+        }
+    }
+
+    public void setContainer(FrameLayout frameLayout) {
+        this.d = frameLayout;
+    }
+
+    public void setScrollView(NestedScrollView nestedScrollView) {
+        this.c = nestedScrollView;
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        if (this.a) {
+            this.c.invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        b(i, true);
     }
 }

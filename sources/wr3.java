@@ -1,53 +1,65 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.e;
-import org.webrtc.DtmfSender;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
+import android.os.SystemClock;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wr3 implements NativeLifecycleLock.NativePointerCallable, fd, NativeLifecycleLock.NativeCallable {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class wr3 {
+    public static double a;
+    public static long b;
+    public static final int[] c = new int[0];
+    public static final long[] d = new long[0];
+    public static final Object[] e = new Object[0];
 
-    public /* synthetic */ wr3(int i, int i2, Object obj) {
-        this.c = obj;
-        this.a = i;
-        this.b = i2;
+    public static final int a(int i, int i2, int[] iArr) {
+        iArr.getClass();
+        int i3 = i - 1;
+        int i4 = 0;
+        while (i4 <= i3) {
+            int i5 = (i4 + i3) >>> 1;
+            int i6 = iArr[i5];
+            if (i6 < i2) {
+                i4 = i5 + 1;
+            } else {
+                if (i6 <= i2) {
+                    return i5;
+                }
+                i3 = i5 - 1;
+            }
+        }
+        return ~i4;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        Boolean lambda$startRtcEventLog$39;
-        lambda$startRtcEventLog$39 = ((PeerConnection) this.c).lambda$startRtcEventLog$39(this.a, this.b);
-        return lambda$startRtcEventLog$39;
+    public static final int b(long[] jArr, int i, long j) {
+        jArr.getClass();
+        int i2 = i - 1;
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) >>> 1;
+            long j2 = jArr[i4];
+            if (j2 < j) {
+                i3 = i4 + 1;
+            } else {
+                if (j2 <= j) {
+                    return i4;
+                }
+                i2 = i4 - 1;
+            }
+        }
+        return ~i3;
     }
 
-    @Override // fd
-    public final void w(id idVar, int i) {
-        e eVar = (e) this.c;
-        l01 g = idVar.g(-1, true, true);
-        g.d();
-        TL_payments.TL_resolveStarGiftOffer tL_resolveStarGiftOffer = new TL_payments.TL_resolveStarGiftOffer();
-        tL_resolveStarGiftOffer.offer_msg_id = this.a;
-        int i2 = this.b;
-        ConnectionsManager.getInstance(i2).sendRequestTyped(tL_resolveStarGiftOffer, new f(i2, eVar, g, idVar));
+    public static synchronized long c() {
+        synchronized (wr3.class) {
+            if (b == 0 || SystemClock.elapsedRealtime() - b > 60000) {
+                return tb3.d(a.b).b();
+            }
+            return (long) a;
+        }
     }
 
-    public /* synthetic */ wr3(int i, int i2, e eVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = eVar;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$insertDtmf$1;
-        lambda$insertDtmf$1 = DtmfSender.lambda$insertDtmf$1((String) this.c, this.a, this.b, j);
-        return lambda$insertDtmf$1;
+    public static boolean d() {
+        return c() >= 3000000;
     }
 }

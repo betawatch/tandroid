@@ -1,244 +1,113 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Rect;
+import android.content.Intent;
+import android.content.LocusId;
+import android.content.pm.ShortcutInfo;
 import android.os.Build;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.os.PersistableBundle;
+import android.text.TextUtils;
 import java.util.Arrays;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class bna extends FrameLayout implements snb {
-    public final vnb a;
-    public final in b;
-    public final in c;
-    public final in d;
-    public final bz0 e;
-    public int f;
-    public int h;
-    public pcc n;
-    public ana r;
-    public CharSequence s;
-    public float w;
-    public float x;
-    public ValueAnimator y;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class bna {
+    public final cna a;
 
-    public bna(Context context, vnb vnbVar) {
-        super(context);
-        this.h = TLObject.FLAG_31;
-        this.x = -1.0f;
-        this.a = vnbVar;
-        in inVar = new in(context, true, true, true);
-        this.b = inVar;
-        k43 k43Var = k43.h;
-        inVar.b(0.3f, 220L, k43Var);
-        inVar.setTextSize(hl.L(13.0f));
-        int i = aob.y6;
-        yob.U(inVar, i, vnbVar);
-        inVar.setGravity(3);
-        inVar.setEmojiCacheType(19);
-        inVar.setEmojiColor(-1);
-        inVar.setImportantForAccessibility(2);
-        addView(inVar, tre.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
-        in inVar2 = new in(context, false, true, true);
-        this.c = inVar2;
-        inVar2.b(0.3f, 220L, k43Var);
-        inVar2.setTextSize(hl.L(13.0f));
-        inVar2.setGravity(17);
-        yob.U(inVar2, aob.I6, vnbVar);
-        inVar2.setEmojiColor(-1);
-        inVar2.setEmojiCacheType(19);
-        inVar2.setImportantForAccessibility(2);
-        addView(inVar2, tre.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
-        in inVar3 = new in(context, true, true, true);
-        this.d = inVar3;
-        inVar3.b(0.3f, 220L, k43Var);
-        inVar3.setTextSize(hl.L(13.0f));
-        inVar3.setGravity(5);
-        inVar3.setTextColor(aob.v0(i, vnbVar));
-        inVar3.setEmojiColor(-1);
-        inVar3.setEmojiCacheType(19);
-        inVar3.setImportantForAccessibility(2);
-        addView(inVar3, tre.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
-        bz0 bz0Var = new bz0(context, false, vnbVar, (byte) 2);
-        this.e = bz0Var;
-        bz0Var.setReportChanges(true);
-        bz0Var.setDelegate(new j09((Object) this, (byte) 14));
-        addView(bz0Var, tre.d(-1, 38.0f, 55, 6.0f, 30.0f, 6.0f, 0.0f));
-    }
-
-    public static int[] a(int[] iArr, int i) {
-        boolean z = false;
-        int i2 = 0;
-        for (int i3 : iArr) {
-            if (i3 <= i) {
-                i2++;
-                if (i3 == i) {
-                    z = true;
-                }
+    public bna(Context context, ShortcutInfo shortcutInfo) {
+        k98[] k98VarArr;
+        String string;
+        cna cnaVar = new cna();
+        this.a = cnaVar;
+        cnaVar.a = context;
+        cnaVar.b = shortcutInfo.getId();
+        shortcutInfo.getPackage();
+        Intent[] intents = shortcutInfo.getIntents();
+        cnaVar.c = (Intent[]) Arrays.copyOf(intents, intents.length);
+        cnaVar.d = shortcutInfo.getActivity();
+        cnaVar.e = shortcutInfo.getShortLabel();
+        cnaVar.f = shortcutInfo.getLongLabel();
+        cnaVar.g = shortcutInfo.getDisabledMessage();
+        if (Build.VERSION.SDK_INT >= 28) {
+            shortcutInfo.getDisabledReason();
+        } else {
+            shortcutInfo.isEnabled();
+        }
+        cnaVar.j = shortcutInfo.getCategories();
+        PersistableBundle extras = shortcutInfo.getExtras();
+        yf6 yf6Var = null;
+        if (extras == null || !extras.containsKey("extraPersonCount")) {
+            k98VarArr = null;
+        } else {
+            int i = extras.getInt("extraPersonCount");
+            k98VarArr = new k98[i];
+            int i2 = 0;
+            while (i2 < i) {
+                StringBuilder sb = new StringBuilder("extraPerson_");
+                int i3 = i2 + 1;
+                sb.append(i3);
+                PersistableBundle persistableBundle = extras.getPersistableBundle(sb.toString());
+                String string2 = persistableBundle.getString("name");
+                String string3 = persistableBundle.getString("uri");
+                String string4 = persistableBundle.getString("key");
+                boolean z = persistableBundle.getBoolean("isBot");
+                boolean z2 = persistableBundle.getBoolean("isImportant");
+                k98 k98Var = new k98();
+                k98Var.a = string2;
+                k98Var.b = null;
+                k98Var.c = string3;
+                k98Var.d = string4;
+                k98Var.e = z;
+                k98Var.f = z2;
+                k98VarArr[i2] = k98Var;
+                i2 = i3;
             }
         }
-        if (!z) {
-            i2++;
+        cnaVar.i = k98VarArr;
+        shortcutInfo.getUserHandle();
+        shortcutInfo.getLastChangedTimestamp();
+        int i4 = Build.VERSION.SDK_INT;
+        if (i4 >= 30) {
+            shortcutInfo.isCached();
         }
-        if (i2 == iArr.length) {
-            return iArr;
-        }
-        int[] iArr2 = new int[i2];
-        int i4 = 0;
-        for (int i5 : iArr) {
-            if (i5 <= i) {
-                iArr2[i4] = i5;
-                i4++;
+        shortcutInfo.isDynamic();
+        shortcutInfo.isPinned();
+        shortcutInfo.isDeclaredInManifest();
+        shortcutInfo.isImmutable();
+        shortcutInfo.isEnabled();
+        shortcutInfo.hasKeyFieldsOnly();
+        cna cnaVar2 = this.a;
+        if (i4 < 29) {
+            PersistableBundle extras2 = shortcutInfo.getExtras();
+            if (extras2 != null && (string = extras2.getString("extraLocusId")) != null) {
+                yf6Var = new yf6(string);
             }
-        }
-        if (!z) {
-            iArr2[i4] = i;
-        }
-        return iArr2;
-    }
-
-    public final float b(int i) {
-        ana anaVar = this.r;
-        if (anaVar.c != null) {
-            int i2 = 1;
-            while (true) {
-                ana anaVar2 = this.r;
-                int[] iArr = anaVar2.c;
-                if (i2 >= iArr.length) {
-                    anaVar = anaVar2;
-                    break;
-                }
-                int i3 = iArr[i2 - 1];
-                int i4 = iArr[i2];
-                if (i >= i3 && i <= i4) {
-                    return (1.0f / (iArr.length - 1)) * ((Math.round(((i - i3) / (i4 - i3)) * anaVar2.d) / this.r.d) + r4);
-                }
-                i2++;
+        } else if (shortcutInfo.getLocusId() != null) {
+            LocusId locusId = shortcutInfo.getLocusId();
+            oze.a(locusId, "locusId cannot be null");
+            String id = locusId.getId();
+            if (TextUtils.isEmpty(id)) {
+                no5.i("id cannot be empty");
+                throw null;
             }
+            yf6Var = new yf6(id);
         }
-        return Utilities.l((i - anaVar.b()) / (this.r.a() - this.r.b()));
+        cnaVar2.k = yf6Var;
+        this.a.m = shortcutInfo.getRank();
+        this.a.n = shortcutInfo.getExtras();
     }
 
-    public final int c(int i) {
-        if (this.r.c != null) {
-            int i2 = 1;
-            while (true) {
-                int[] iArr = this.r.c;
-                if (i2 >= iArr.length) {
-                    break;
-                }
-                int i3 = i2 - 1;
-                int i4 = iArr[i3];
-                int i5 = iArr[i2];
-                if (i >= i4 && i <= i5) {
-                    return i3;
-                }
-                i2++;
-            }
+    public final cna a() {
+        cna cnaVar = this.a;
+        if (TextUtils.isEmpty(cnaVar.e)) {
+            no5.i("Shortcut must have a non-empty label");
+            return null;
         }
-        return i;
-    }
-
-    public final void d(int i, ana anaVar, pcc pccVar) {
-        this.f = i;
-        this.r = anaVar;
-        this.n = pccVar;
-        this.e.e(false, b(i));
-        e(i, false);
-    }
-
-    public final void e(int i, boolean z) {
-        ana anaVar = this.r;
-        if (anaVar == null || anaVar.e == null) {
-            return;
+        Intent[] intentArr = cnaVar.c;
+        if (intentArr != null && intentArr.length != 0) {
+            return cnaVar;
         }
-        in inVar = this.b;
-        inVar.a();
-        in inVar2 = this.d;
-        inVar2.a();
-        in inVar3 = this.c;
-        inVar3.a();
-        inVar3.c((CharSequence) this.r.e.g(0, Integer.valueOf(i)), z, true);
-        inVar.c((CharSequence) this.r.e.g(-1, Integer.valueOf(this.r.b())), z, true);
-        inVar2.c((CharSequence) this.r.e.g(1, Integer.valueOf(this.r.a())), z, true);
-        inVar2.c.v(aob.v0(i >= this.r.a() ? aob.I6 : aob.y6, this.a), z);
-        inVar2.invalidate();
-        float f = i >= this.r.a() ? 1.0f : 0.0f;
-        if (Math.abs(this.x - f) >= 0.01f) {
-            ValueAnimator valueAnimator = this.y;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.y = null;
-            }
-            this.x = f;
-            if (z) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, f);
-                this.y = ofFloat;
-                ofFloat.addUpdateListener(new ija(this, (byte) 2));
-                this.y.addListener(new u7(this, f, (byte) 7));
-                this.y.setDuration(240L);
-                this.y.start();
-                return;
-            }
-            ColorMatrix colorMatrix = new ColorMatrix();
-            this.w = f;
-            colorMatrix.setSaturation(f);
-            if (aob.I.o()) {
-                hl.h(colorMatrix, (1.0f - this.w) * (-0.3f));
-            }
-            inVar2.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(75.0f), TLObject.FLAG_30));
-        if (Build.VERSION.SDK_INT >= 29) {
-            setSystemGestureExclusionRects(Arrays.asList(new Rect(0, 0, hl.L(80.0f), getMeasuredHeight()), new Rect(getMeasuredWidth() - hl.L(80.0f), 0, getMeasuredWidth(), getMeasuredHeight())));
-        }
-    }
-
-    public void setLabel(CharSequence charSequence) {
-        this.s = charSequence;
-    }
-
-    public void setMinValueAllowed(int i) {
-        this.h = i;
-        if (this.f < i) {
-            this.f = i;
-        }
-        if (this.r == null) {
-            return;
-        }
-        this.e.setMinProgress(b(i));
-        e(this.f, false);
-        invalidate();
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        in inVar;
-        try {
-            ana anaVar = this.r;
-            if (anaVar == null || (inVar = this.d) == null) {
-                return;
-            }
-            inVar.c.v(aob.v0(this.f >= anaVar.a() ? aob.I6 : aob.y6, this.a), false);
-            inVar.invalidate();
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
-    }
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
+        no5.i("Shortcut must have an intent");
+        return null;
     }
 }

@@ -1,45 +1,24 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.view.animation.Interpolator;
+import java.util.Collections;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public enum pd9 implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0("discouraged"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1("preferred"),
-    b("required");
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class pd9 implements Iterable {
+    public final z86 a;
 
-    public static final Parcelable.Creator<pd9> CREATOR = new ced((byte) 5);
-    public final String a;
-
-    pd9(String str) {
-        this.a = str;
+    public pd9(od9 od9Var, Interpolator interpolator, long j) {
+        this.a = new z86(new do4(this, od9Var, false, (byte) 23), interpolator, j);
     }
 
-    public static pd9 a(String str) {
-        for (pd9 pd9Var : values()) {
-            if (str.equals(pd9Var.a)) {
-                return pd9Var;
-            }
-        }
-        throw new od9(qd4.y("Resident key requirement ", str, " not supported"));
+    public final void h(Object obj, boolean z) {
+        this.a.m(obj != null ? Collections.singletonList(obj) : null, z);
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return this.a.b.iterator();
     }
 }

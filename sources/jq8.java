@@ -1,24 +1,47 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ProfileActivity;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class jq8 extends xra {
+    public final /* synthetic */ byte a;
+    public final long b;
+    public final long c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class jq8 extends et8 {
-    public final /* synthetic */ ProfileActivity t1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jq8(ProfileActivity profileActivity, Context context, long j, a aVar, zp8 zp8Var, iq8 iq8Var, at8 at8Var, ws8 ws8Var) {
-        super(context, j, aVar, zp8Var, iq8Var, at8Var, ws8Var);
-        this.t1 = profileActivity;
+    public jq8(long j, long j2, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = j;
+                this.c = j2;
+                break;
+            default:
+                this.b = j2;
+                this.c = j;
+                break;
+        }
     }
 
-    @Override // et8
-    public final void setCustomAvatarProgress(float f) {
-        ProfileActivity profileActivity = this.t1;
-        profileActivity.t5 = f;
-        profileActivity.I1();
+    public static long d(long j, n08 n08Var) {
+        long A = n08Var.A();
+        if ((128 & A) != 0) {
+            return ((((A & 1) << 32) | n08Var.C()) + j) & 8589934591L;
+        }
+        return -9223372036854775807L;
+    }
+
+    @Override // xra
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("SCTE-35 PrivateCommand { ptsAdjustment=");
+                sb.append(this.b);
+                sb.append(", identifier= ");
+                return ow6.p(sb, this.c, " }");
+            default:
+                StringBuilder sb2 = new StringBuilder("SCTE-35 TimeSignalCommand { ptsTime=");
+                sb2.append(this.b);
+                sb2.append(", playbackPositionUs= ");
+                return ow6.p(sb2, this.c, " }");
+        }
     }
 }

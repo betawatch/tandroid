@@ -1,43 +1,50 @@
 // default package
 
-import org.telegram.ui.DataSettingsActivity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class b73 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ DataSettingsActivity b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class b73 implements r7d {
+    public Context a;
 
-    public /* synthetic */ b73(DataSettingsActivity dataSettingsActivity, byte b) {
-        this.a = b;
-        this.b = dataSettingsActivity;
+    public b73(Context context) {
+        this.a = context;
     }
 
-    /* JADX WARN: Type inference failed for: r9v3, types: [boolean] */
-    @Override // java.lang.Runnable
-    public final void run() {
-        ?? r9;
-        byte b = this.a;
-        DataSettingsActivity dataSettingsActivity = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                dataSettingsActivity.getMediaDataController().G(true);
-                break;
-            case 1:
-                dataSettingsActivity.X = true;
-                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
-                    dataSettingsActivity.r0(r9 == true ? 1 : 0);
-                    break;
-                }
-                break;
-            default:
-                z61.k0 = null;
-                DataSettingsActivity dataSettingsActivity2 = this.b;
-                b73 b73Var = new b73(dataSettingsActivity2, b2);
-                hl.d3(b73Var, 100L);
-                z61.c0(new p4c((Object) dataSettingsActivity2, (Object) b73Var, System.currentTimeMillis(), (byte) 1));
-                break;
+    @Override // v7d
+    public final Object a() {
+        return this.a;
+    }
+
+    public final c73 b() {
+        Context context = this.a;
+        if (context == null) {
+            throw new IllegalStateException(Context.class.getCanonicalName() + " must be set");
         }
+        c73 c73Var = new c73();
+        c73Var.a = xq3.a(jhd.a);
+        js5 js5Var = new js5(context);
+        c73Var.b = js5Var;
+        c73Var.c = xq3.a(new do4((Object) js5Var, (Object) new h33(js5Var, (byte) 0), (byte) 11));
+        js5 js5Var2 = c73Var.b;
+        c73Var.d = new et8((Object) js5Var2, (byte) 9);
+        jz8 a = xq3.a(new pk4(c73Var.d, xq3.a(new h33(js5Var2, (byte) 1)), (byte) 23));
+        c73Var.e = a;
+        iaf iafVar = new iaf((byte) 25);
+        js5 js5Var3 = c73Var.b;
+        gq9 gq9Var = new gq9((Object) js5Var3, (Object) a, (Object) iafVar, (byte) 3);
+        jz8 jz8Var = c73Var.a;
+        jz8 jz8Var2 = c73Var.c;
+        hn2 hn2Var = new hn2(jz8Var, jz8Var2, gq9Var, a, a, (byte) 5);
+        ds2 ds2Var = new ds2();
+        ds2Var.a = js5Var3;
+        ds2Var.b = jz8Var2;
+        ds2Var.c = a;
+        ds2Var.d = gq9Var;
+        ds2Var.e = jz8Var;
+        ds2Var.f = a;
+        ds2Var.h = a;
+        c73Var.f = xq3.a(new gq9((Object) hn2Var, (Object) ds2Var, (Object) new t1d(jz8Var, a, gq9Var, a, (byte) 19), (byte) 10));
+        return c73Var;
     }
 }

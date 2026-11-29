@@ -1,47 +1,29 @@
 // default package
 
-import java.util.ArrayList;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class zz9 extends zo {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ n1a d;
+public final class zz9 extends na9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hk3 b;
 
-    public /* synthetic */ zz9(n1a n1aVar, byte b) {
-        this.c = b;
-        this.d = n1aVar;
+    public /* synthetic */ zz9(hk3 hk3Var, byte b) {
+        this.a = b;
+        this.b = hk3Var;
     }
 
-    @Override // zo
-    public final int i(int i) {
-        int i2;
-        byte b = this.c;
-        n1a n1aVar = this.d;
+    @Override // na9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        hk3 hk3Var = this.b;
         switch (b) {
             case 0:
-                return (n1aVar.x0.indexOfKey(i) >= 0 || n1aVar.A0.indexOfKey(i) >= 0 || i == n1aVar.f || i == n1aVar.E || i == n1aVar.n || i == n1aVar.h || i == n1aVar.w || i == n1aVar.a || i == n1aVar.y) ? n1aVar.s0.J : ((i < n1aVar.F || i >= n1aVar.G) && !n1aVar.R) ? 5 : 8;
+                hk3Var.U();
+                break;
             default:
-                x0a x0aVar = n1aVar.r0;
-                int d = x0aVar.d(i);
-                if (d == 6) {
-                    return n1aVar.s0.J;
-                }
-                if (d == 5) {
-                    return 8;
-                }
-                n1a n1aVar2 = x0aVar.s;
-                if (n1aVar2.a0 == 14) {
-                    ArrayList arrayList = n1aVar2.D1;
-                    if (arrayList != null && i >= (i2 = x0aVar.c) && i - i2 < arrayList.size()) {
-                        return 8;
-                    }
-                } else {
-                    if (i > x0aVar.c && (i - r0) - 1 < n1aVar2.E1.size()) {
-                        return 8;
-                    }
-                }
-                return 5;
+                hk3Var.U();
+                break;
         }
     }
 }

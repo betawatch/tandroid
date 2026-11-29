@@ -1,73 +1,116 @@
 // default package
 
-import java.util.Random;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class o3d extends Random {
-    public long a;
-    public long b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class o3d {
+    public long A;
+    public boolean B;
+    public boolean C;
+    public int D;
+    public int E;
+    public int F;
+    public int G;
+    public double H;
+    public double I;
+    public double J;
+    public long K;
+    public boolean L;
+    public int M;
+    public boolean N;
+    public final Runnable O;
+    public final String a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
+    public final boolean i;
+    public final boolean j;
+    public final boolean k;
+    public final long l;
+    public final String m;
+    public final long n;
+    public final boolean o;
+    public ss0 p;
+    public String q;
+    public String r;
+    public long s;
+    public TLRPC.TL_messageMediaWidget t;
+    public String u;
+    public y3d v;
+    public fp9 w;
+    public final ArrayList x;
+    public fp9 y;
+    public int z;
 
-    @Override // java.util.Random
-    public final int next(int i) {
-        return ((int) nextLong()) >>> (32 - i);
-    }
-
-    @Override // java.util.Random
-    public final boolean nextBoolean() {
-        return nextLong() >= 0;
-    }
-
-    @Override // java.util.Random
-    public final void nextBytes(byte[] bArr) {
-        int length = bArr.length;
-        int i = 0;
-        while (i < length) {
-            long nextLong = (int) nextLong();
-            int min = Math.min(length - i, 8);
-            while (true) {
-                int i2 = min - 1;
-                if (min > 0) {
-                    bArr[i] = (byte) nextLong;
-                    nextLong >>>= 8;
-                    i++;
-                    min = i2;
+    public o3d(String str, int i, long j, int i2, long j2, TLRPC.TL_messageMediaWidget tL_messageMediaWidget, boolean z) {
+        this.x = new ArrayList();
+        this.O = new boc(this, (byte) 26);
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
+        this.n = j2;
+        this.e = Math.max(0, tL_messageMediaWidget.width);
+        this.f = Math.max(0, tL_messageMediaWidget.height);
+        this.g = tL_messageMediaWidget.payload;
+        this.k = z;
+        boolean z2 = !z && tL_messageMediaWidget.is_copy;
+        this.h = z2;
+        this.i = !z && tL_messageMediaWidget.can_query && i2 > 0;
+        this.j = !z && tL_messageMediaWidget.background_query && i2 > 0;
+        this.l = tL_messageMediaWidget.widget_id;
+        String str2 = null;
+        if (!z && !z2) {
+            if (fh3.D(j)) {
+                str2 = "private";
+            } else {
+                TLRPC.Chat N0 = ye7.t1(i).N0(Long.valueOf(-j));
+                if (N0 != null) {
+                    str2 = !de2.T(N0) ? "group" : N0.megagroup ? "supergroup" : "channel";
                 }
             }
         }
+        this.m = str2;
+        this.t = tL_messageMediaWidget;
+        this.q = r3d.D(tL_messageMediaWidget.chat_data);
+        this.r = r3d.D(tL_messageMediaWidget.public_data);
+        this.s = tL_messageMediaWidget.public_data_hash;
+        this.o = false;
     }
 
-    @Override // java.util.Random
-    public final double nextDouble() {
-        return (nextLong() >>> 11) * 1.1102230246251565E-16d;
+    public final String a() {
+        long j = this.c;
+        return r3d.C(this.b, this.d, j);
     }
 
-    @Override // java.util.Random
-    public final float nextFloat() {
-        return (((int) nextLong()) >>> 8) * 5.9604645E-8f;
-    }
-
-    @Override // java.util.Random
-    public final int nextInt() {
-        return (int) nextLong();
-    }
-
-    @Override // java.util.Random
-    public final long nextLong() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = j + j2;
-        long j4 = j2 ^ j;
-        this.a = (Long.rotateLeft(j, 55) ^ j4) ^ (j4 << 14);
-        this.b = Long.rotateLeft(j4, 36);
-        return j3;
-    }
-
-    @Override // java.util.Random
-    public final void setSeed(long j) {
-        if (this.a == 0 && this.b == 0) {
-            return;
-        }
-        xi4.l("No seed set");
+    public o3d(String str, int i, long j, TL_bots.TL_botProfileWidget tL_botProfileWidget) {
+        this.x = new ArrayList();
+        this.O = new boc(this, (byte) 26);
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = 0;
+        this.n = j;
+        this.e = 0;
+        this.f = 0;
+        this.g = tL_botProfileWidget.payload;
+        this.k = false;
+        this.h = false;
+        this.i = tL_botProfileWidget.can_query;
+        this.j = tL_botProfileWidget.background_query;
+        this.l = 0L;
+        this.m = null;
+        this.t = null;
+        this.q = r3d.D(tL_botProfileWidget.chat_data);
+        this.r = r3d.D(tL_botProfileWidget.public_data);
+        this.s = tL_botProfileWidget.public_data_hash;
+        this.o = true;
     }
 }

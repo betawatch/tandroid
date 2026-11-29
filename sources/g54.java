@@ -1,39 +1,23 @@
 // default package
 
-import java.util.Map;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class g54 {
-    public final String a;
-    public final long b;
-    public final Map c;
+public final class g54 extends rr5 {
+    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
 
-    public g54(String str, long j, Map map) {
-        map.getClass();
-        this.a = str;
-        this.b = j;
-        this.c = map;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // rr5
+    public final yk6 b() {
+        String a = a(e);
+        if (a != null) {
+            return e(xj5.a(a));
         }
-        if (!(obj instanceof g54)) {
-            return false;
-        }
-        g54 g54Var = (g54) obj;
-        return this.a.equals(g54Var.a) && this.b == g54Var.b && ur5.a(this.c, g54Var.c);
+        return null;
     }
 
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        long j = this.b;
-        return this.c.hashCode() + ((hashCode + ((int) (j ^ (j >>> 32)))) * 31);
-    }
-
-    public final String toString() {
-        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
+    @Override // rr5
+    public final char c() {
+        return '&';
     }
 }

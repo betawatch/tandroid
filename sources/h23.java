@@ -1,9 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public interface h23 {
-    void B(Object obj);
+import android.os.Bundle;
 
-    void onResult(Object obj);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class h23 {
+    public final Bundle a;
+    public final Bundle b;
+    public final f23 c;
+
+    public h23(Bundle bundle, Bundle bundle2, f23 f23Var) {
+        this.a = bundle;
+        this.b = bundle2;
+        this.c = f23Var;
+        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
+        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", false);
+        bundle2.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
+    }
 }

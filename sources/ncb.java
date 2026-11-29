@@ -1,94 +1,30 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class ncb extends mcb {
-    public final z9b a;
-    public final TL_stories.TL_mediaAreaSuggestedReaction b;
-    public final p39 c;
-    public final /* synthetic */ qcb d;
+public final /* synthetic */ class ncb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pcb b;
 
-    public ncb(qcb qcbVar, TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction) {
-        this.d = qcbVar;
-        z9b z9bVar = new z9b(null);
-        this.a = z9bVar;
-        p39 p39Var = new p39(null);
-        this.c = p39Var;
-        this.b = tL_mediaAreaSuggestedReaction;
-        if (tL_mediaAreaSuggestedReaction.flipped) {
-            z9bVar.b(true, false);
-        }
-        if (tL_mediaAreaSuggestedReaction.dark) {
-            z9bVar.a();
-        }
-        p39Var.i = true;
-        p39Var.e(w49.d(tL_mediaAreaSuggestedReaction.reaction));
+    public /* synthetic */ ncb(pcb pcbVar, byte b) {
+        this.a = b;
+        this.b = pcbVar;
     }
 
-    @Override // mcb
-    public final void a(Canvas canvas, float f) {
-        p39 p39Var = this.c;
-        wl wlVar = p39Var.b;
-        ImageReceiver imageReceiver = wlVar != null ? wlVar.k : p39Var.a;
-        if (imageReceiver != null && imageReceiver.D() && imageReceiver.C()) {
-            b29 y = imageReceiver.y();
-            if (y == null || !y.t()) {
-                qcb qcbVar = this.d;
-                double d = qcbVar.b;
-                double d2 = qcbVar.d;
-                TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction = this.b;
-                TL_stories.MediaAreaCoordinates mediaAreaCoordinates = tL_mediaAreaSuggestedReaction.coordinates;
-                float f2 = (float) (((mediaAreaCoordinates.x * d2) / 100.0d) + d);
-                double d3 = qcbVar.c;
-                double d4 = qcbVar.e;
-                float f3 = (float) (((mediaAreaCoordinates.y * d4) / 100.0d) + d3);
-                float f4 = ((float) ((d2 * mediaAreaCoordinates.w) / 100.0d)) / 2.0f;
-                float f5 = ((float) ((d4 * mediaAreaCoordinates.h) / 100.0d)) / 2.0f;
-                z9b z9bVar = this.a;
-                z9bVar.setBounds((int) (f2 - f4), (int) (f3 - f5), (int) (f4 + f2), (int) (f5 + f3));
-                z9bVar.e = (int) (255.0f * f);
-                canvas.save();
-                double d5 = tL_mediaAreaSuggestedReaction.coordinates.rotation;
-                if (d5 != 0.0d) {
-                    canvas.rotate((float) d5, f2, f3);
-                }
-                Rect rect = hl.Q;
-                float height = (z9bVar.getBounds().height() * 0.61f) / 2.0f;
-                rect.set((int) (z9bVar.getBounds().centerX() - height), (int) (z9bVar.getBounds().centerY() - height), (int) (z9bVar.getBounds().centerX() + height), (int) (z9bVar.getBounds().centerY() + height));
-                z9bVar.c(1.0f);
-                z9bVar.draw(canvas);
-                p39Var.c(rect);
-                p39Var.h = f;
-                p39Var.d(z9bVar.a == 1 ? -1 : -16777216);
-                p39Var.a(canvas);
-                canvas.restore();
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        pcb pcbVar = this.b;
+        switch (b) {
+            case 0:
+                pcbVar.b(valueAnimator);
+                break;
+            default:
+                pcbVar.getClass();
+                pcbVar.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
         }
-    }
-
-    @Override // mcb
-    public final void b(boolean z) {
-        this.c.b(z);
-    }
-
-    @Override // mcb
-    public final void c(View view) {
-        p39 p39Var = this.c;
-        if (p39Var.f == view) {
-            return;
-        }
-        if (!p39Var.g) {
-            p39Var.f = view;
-            return;
-        }
-        p39Var.b(false);
-        p39Var.f = view;
-        p39Var.b(true);
     }
 }

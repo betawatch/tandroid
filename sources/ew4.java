@@ -1,247 +1,202 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ew4 {
+    public final dw4 a;
+    public final int[] b;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ew4 implements xy1 {
-    public final /* synthetic */ TL_stars.TL_starGiftUnique a;
-    public final /* synthetic */ hw4 b;
-
-    public ew4(hw4 hw4Var, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        this.b = hw4Var;
-        this.a = tL_starGiftUnique;
-    }
-
-    @Override // xy1
-    public final int E0() {
-        return 0;
-    }
-
-    @Override // xy1
-    public final TL_stories.StoryItem F0() {
-        return null;
-    }
-
-    @Override // xy1
-    public final boolean H0(long j) {
-        return false;
-    }
-
-    @Override // xy1
-    public final boolean L0() {
-        return false;
-    }
-
-    @Override // xy1
-    public final ou1 R() {
-        return null;
-    }
-
-    @Override // xy1
-    public final void R0(CharSequence charSequence, boolean z, boolean z2) {
-        b(charSequence);
-    }
-
-    @Override // xy1
-    public final boolean T0() {
-        return false;
-    }
-
-    public final void b(CharSequence charSequence) {
-        int i;
-        hw4 hw4Var = this.b;
-        in inVar = hw4Var.v1;
-        hw4Var.l1.a(this.a, yac.h(hw4Var.a).e(), hw4Var.r1.getTextWithEntities(), ob6.M0(2131749690, null), true);
-        int codePointCount = Character.codePointCount(charSequence, 0, charSequence.length());
-        hw4Var.z1 = codePointCount;
-        int i2 = hw4Var.y1;
-        if (i2 <= 0 || (i = i2 - codePointCount) > 15) {
-            inVar.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new cn2(this, (byte) 25));
+    public ew4(dw4 dw4Var, int[] iArr) {
+        if (iArr.length == 0) {
+            vr8.c();
+            throw null;
+        }
+        this.a = dw4Var;
+        int length = iArr.length;
+        int i = 1;
+        if (length <= 1 || iArr[0] != 0) {
+            this.b = iArr;
             return;
         }
-        if (i < -9999) {
-            i = -9999;
+        while (i < length && iArr[i] == 0) {
+            i++;
         }
-        inVar.c(ob6.E(i, ','), inVar.getVisibility() == 0, true);
-        if (inVar.getVisibility() != 0) {
-            inVar.setVisibility(0);
-            inVar.setAlpha(0.0f);
-            inVar.setScaleX(0.5f);
-            inVar.setScaleY(0.5f);
+        if (i == length) {
+            this.b = new int[]{0};
+            return;
         }
-        inVar.animate().setListener(null).cancel();
-        inVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+        int i2 = length - i;
+        int[] iArr2 = new int[i2];
+        this.b = iArr2;
+        System.arraycopy(iArr, i, iArr2, 0, i2);
+    }
+
+    public final ew4 a(ew4 ew4Var) {
+        dw4 dw4Var = ew4Var.a;
+        dw4 dw4Var2 = this.a;
+        if (!dw4Var2.equals(dw4Var)) {
+            no5.i("GenericGFPolys do not have same GenericGF field");
+            return null;
+        }
+        if (e()) {
+            return ew4Var;
+        }
+        if (ew4Var.e()) {
+            return this;
+        }
+        int[] iArr = ew4Var.b;
+        int[] iArr2 = this.b;
+        if (iArr2.length > iArr.length) {
+            iArr = iArr2;
+            iArr2 = iArr;
+        }
+        int[] iArr3 = new int[iArr.length];
+        int length = iArr.length - iArr2.length;
+        System.arraycopy(iArr, 0, iArr3, 0, length);
+        for (int i = length; i < iArr.length; i++) {
+            iArr3[i] = iArr2[i - length] ^ iArr[i];
+        }
+        return new ew4(dw4Var2, iArr3);
+    }
+
+    public final int b(int i) {
+        if (i == 0) {
+            return c(0);
+        }
+        int[] iArr = this.b;
+        if (i != 1) {
+            int i2 = iArr[0];
+            int length = iArr.length;
+            for (int i3 = 1; i3 < length; i3++) {
+                i2 = this.a.c(i, i2) ^ iArr[i3];
+            }
+            return i2;
+        }
+        int i4 = 0;
+        for (int i5 : iArr) {
+            dw4 dw4Var = dw4.h;
+            i4 ^= i5;
+        }
+        return i4;
+    }
+
+    public final int c(int i) {
+        return this.b[(r1.length - 1) - i];
+    }
+
+    public final int d() {
+        return this.b.length - 1;
+    }
+
+    public final boolean e() {
+        return this.b[0] == 0;
+    }
+
+    public final ew4 f(int i) {
+        dw4 dw4Var = this.a;
+        if (i == 0) {
+            return dw4Var.c;
+        }
+        if (i == 1) {
+            return this;
+        }
+        int[] iArr = this.b;
+        int length = iArr.length;
+        int[] iArr2 = new int[length];
+        for (int i2 = 0; i2 < length; i2++) {
+            iArr2[i2] = dw4Var.c(iArr[i2], i);
+        }
+        return new ew4(dw4Var, iArr2);
+    }
+
+    public final ew4 g(ew4 ew4Var) {
+        dw4 dw4Var = ew4Var.a;
+        dw4 dw4Var2 = this.a;
+        if (!dw4Var2.equals(dw4Var)) {
+            no5.i("GenericGFPolys do not have same GenericGF field");
+            return null;
+        }
+        if (e() || ew4Var.e()) {
+            return dw4Var2.c;
+        }
+        int[] iArr = this.b;
+        int length = iArr.length;
+        int[] iArr2 = ew4Var.b;
+        int length2 = iArr2.length;
+        int[] iArr3 = new int[(length + length2) - 1];
+        for (int i = 0; i < length; i++) {
+            int i2 = iArr[i];
+            for (int i3 = 0; i3 < length2; i3++) {
+                int i4 = i + i3;
+                iArr3[i4] = iArr3[i4] ^ dw4Var2.c(i2, iArr2[i3]);
+            }
+        }
+        return new ew4(dw4Var2, iArr3);
+    }
+
+    public final ew4 h(int i, int i2) {
         if (i < 0) {
-            yob.U(inVar, aob.p7, hw4Var.J0);
-        } else {
-            yob.U(inVar, aob.y6, hw4Var.J0);
+            vr8.c();
+            return null;
         }
+        dw4 dw4Var = this.a;
+        if (i2 == 0) {
+            return dw4Var.c;
+        }
+        int[] iArr = this.b;
+        int length = iArr.length;
+        int[] iArr2 = new int[i + length];
+        for (int i3 = 0; i3 < length; i3++) {
+            iArr2[i3] = dw4Var.c(iArr[i3], i2);
+        }
+        return new ew4(dw4Var, iArr2);
     }
 
-    @Override // xy1
-    public final void d1(CharSequence charSequence) {
-        b(charSequence);
-    }
-
-    @Override // xy1
-    public final boolean e0() {
-        return true;
-    }
-
-    @Override // xy1
-    public final boolean e1() {
-        return false;
-    }
-
-    @Override // xy1
-    public final boolean g() {
-        return false;
-    }
-
-    @Override // xy1
-    public final int j() {
-        return 0;
-    }
-
-    @Override // xy1
-    public final TLRPC.Peer k() {
-        return null;
-    }
-
-    @Override // xy1
-    public final TLRPC.TL_channels_sendAsPeers y() {
-        return null;
-    }
-
-    @Override // xy1
-    public final void B1() {
-    }
-
-    @Override // xy1
-    public final void C() {
-    }
-
-    @Override // xy1
-    public final void D1() {
-    }
-
-    @Override // xy1
-    public final void J() {
-    }
-
-    @Override // xy1
-    public final void O1() {
-    }
-
-    @Override // xy1
-    public final void P1() {
-    }
-
-    @Override // xy1
-    public final void S0() {
-    }
-
-    @Override // xy1
-    public final void S1() {
-    }
-
-    @Override // xy1
-    public final void V() {
-    }
-
-    @Override // xy1
-    public final void W0() {
-    }
-
-    @Override // xy1
-    public final void X0() {
-    }
-
-    @Override // xy1
-    public final void Z0() {
-    }
-
-    @Override // xy1
-    public final void a() {
-    }
-
-    @Override // xy1
-    public final void e() {
-    }
-
-    @Override // xy1
-    public final void f0() {
-    }
-
-    @Override // xy1
-    public final void g1() {
-    }
-
-    @Override // xy1
-    public final void i0() {
-    }
-
-    @Override // xy1
-    public final void n() {
-    }
-
-    @Override // xy1
-    public final void p1() {
-    }
-
-    @Override // xy1
-    public final void s() {
-    }
-
-    @Override // xy1
-    public final void t0() {
-    }
-
-    @Override // xy1
-    public final void w() {
-    }
-
-    @Override // xy1
-    public final void C1(int i) {
-    }
-
-    @Override // xy1
-    public final void D(boolean z) {
-    }
-
-    @Override // xy1
-    public final void E1(boolean z) {
-    }
-
-    @Override // xy1
-    public final void o(float f) {
-    }
-
-    @Override // xy1
-    public final void p(boolean z) {
-    }
-
-    @Override // xy1
-    public final void z0(int i) {
-    }
-
-    @Override // xy1
-    public final void B(float f, int i) {
-    }
-
-    @Override // xy1
-    public final void b1(View view, CharSequence charSequence, boolean z) {
-    }
-
-    @Override // xy1
-    public final void x(CharSequence charSequence, boolean z, int i, int i2, long j) {
-    }
-
-    @Override // xy1
-    public final void H1(int i, int i2, int i3, long j, long j2, boolean z) {
+    public final String toString() {
+        if (e()) {
+            return "0";
+        }
+        StringBuilder sb = new StringBuilder(d() << 3);
+        for (int d = d(); d >= 0; d--) {
+            int c = c(d);
+            if (c != 0) {
+                if (c < 0) {
+                    if (d == d()) {
+                        sb.append("-");
+                    } else {
+                        sb.append(" - ");
+                    }
+                    c = -c;
+                } else if (sb.length() > 0) {
+                    sb.append(" + ");
+                }
+                if (d == 0 || c != 1) {
+                    dw4 dw4Var = this.a;
+                    if (c == 0) {
+                        dw4Var.getClass();
+                        vr8.c();
+                        return null;
+                    }
+                    int i = dw4Var.b[c];
+                    if (i == 0) {
+                        sb.append('1');
+                    } else if (i == 1) {
+                        sb.append('a');
+                    } else {
+                        sb.append("a^");
+                        sb.append(i);
+                    }
+                }
+                if (d != 0) {
+                    if (d == 1) {
+                        sb.append('x');
+                    } else {
+                        sb.append("x^");
+                        sb.append(d);
+                    }
+                }
+            }
+        }
+        return sb.toString();
     }
 }

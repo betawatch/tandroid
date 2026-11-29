@@ -1,166 +1,187 @@
 // default package
 
-import java.io.Serializable;
-import org.telegram.tgnet.TLObject;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.WindowManager;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class xm4 implements nm4 {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ nm4 b;
-    public final /* synthetic */ Serializable c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class xm4 extends lw4 {
+    public float a;
+    public float b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ an4 d;
 
-    public xm4(nm4 nm4Var, p89 p89Var) {
-        this.b = nm4Var;
-        this.c = p89Var;
+    public xm4(an4 an4Var, int i) {
+        this.d = an4Var;
+        this.c = i;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x006a, code lost:
-    
-        if (r11.c(r10, r0) == r3) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:?, code lost:
-    
-        return r3;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0054, code lost:
-    
-        if (r11 != r3) goto L19;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x002c  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0072  */
-    /* JADX WARN: Removed duplicated region for block: B:17:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x005e  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x006e  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x0043  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0094  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00a1  */
-    /* JADX WARN: Type inference failed for: r9v14 */
-    @Override // nm4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object c(Object obj, zw2 zw2Var) {
-        wm4 wm4Var;
-        int i;
-        cn4 cn4Var;
-        Object obj2;
-        int i2;
-        ?? r9;
-        xm4 xm4Var;
-        byte b = this.a;
-        Object obj3 = g9c.a;
-        Object obj4 = vx2.a;
-        boolean z = true;
-        switch (b) {
-            case 0:
-                try {
-                    if (zw2Var instanceof wm4) {
-                        wm4Var = (wm4) zw2Var;
-                        int i3 = wm4Var.d;
-                        if ((i3 & TLObject.FLAG_31) != 0) {
-                            wm4Var.d = i3 - TLObject.FLAG_31;
-                            Object obj5 = wm4Var.b;
-                            i = wm4Var.d;
-                            if (i != 0) {
-                                ixe.b(obj5);
-                                nm4 nm4Var = this.b;
-                                wm4Var.a = this;
-                                wm4Var.d = 1;
-                                Object c = nm4Var.c(obj, wm4Var);
-                                this = c;
-                                if (c == obj4) {
-                                    obj3 = obj4;
-                                    this = c;
-                                }
-                            } else {
-                                if (i != 1) {
-                                    grb.i("call to 'resume' before 'invoke' with coroutine");
-                                    return null;
-                                }
-                                xm4 xm4Var2 = wm4Var.a;
-                                ixe.b(obj5);
-                                this = xm4Var2;
-                            }
-                            return obj3;
-                        }
-                    }
-                    if (i != 0) {
-                    }
-                    return obj3;
-                } catch (Throwable th) {
-                    ((p89) this.c).a = th;
-                    throw th;
+    @Override // lw4
+    public final boolean a() {
+        an4 an4Var = this.d;
+        return (an4Var.d || an4Var.N || an4Var.K || !an4Var.c()) ? false : true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onDoubleTap(MotionEvent motionEvent) {
+        an4 an4Var = this.d;
+        thc thcVar = an4Var.I;
+        ug8 ug8Var = an4Var.b;
+        if (an4Var.b() && an4Var.c()) {
+            boolean z = motionEvent.getX() >= ((float) an4Var.A) * 0.5f;
+            long duration = ug8Var.getDuration();
+            long k = ug8Var.k();
+            long j = (z ? 10000 : -10000) + k;
+            if (j > duration) {
+                j = duration;
+            } else if (j < 0) {
+                if (j >= -9000) {
+                    j = 0;
                 }
-                wm4Var = new wm4(this, zw2Var);
-                Object obj52 = wm4Var.b;
-                i = wm4Var.d;
-            default:
-                if (zw2Var instanceof cn4) {
-                    cn4Var = (cn4) zw2Var;
-                    int i4 = cn4Var.c;
-                    if ((i4 & TLObject.FLAG_31) != 0) {
-                        cn4Var.c = i4 - TLObject.FLAG_31;
-                        obj2 = cn4Var.b;
-                        i2 = cn4Var.c;
-                        if (i2 != 0) {
-                            ixe.b(obj2);
-                            v73 v73Var = (v73) this.c;
-                            cn4Var.a = this;
-                            cn4Var.e = obj;
-                            cn4Var.c = 1;
-                            obj2 = v73Var.invoke(obj, cn4Var);
-                            this = this;
-                            break;
-                        } else {
-                            if (i2 != 1) {
-                                if (i2 != 2) {
-                                    grb.i("call to 'resume' before 'invoke' with coroutine");
-                                    return null;
-                                }
-                                xm4 xm4Var3 = cn4Var.a;
-                                ixe.b(obj2);
-                                xm4Var = xm4Var3;
-                                if (z) {
-                                    return obj3;
-                                }
-                                throw new j1(xm4Var);
-                            }
-                            obj = cn4Var.e;
-                            xm4 xm4Var4 = cn4Var.a;
-                            ixe.b(obj2);
-                            r9 = xm4Var4;
-                        }
-                        if (!((Boolean) obj2).booleanValue()) {
-                            nm4 nm4Var2 = r9.b;
-                            cn4Var.a = r9;
-                            cn4Var.e = null;
-                            cn4Var.c = 2;
-                            xm4Var = r9;
-                            break;
-                        } else {
-                            z = false;
-                            xm4Var = r9;
-                        }
-                        if (z) {
-                        }
+                return true;
+            }
+            if (k != j) {
+                thcVar.c(true);
+                thcVar.b(!z);
+                long j2 = thcVar.o + 10000;
+                thcVar.o = j2;
+                thcVar.p = nd6.G((int) (j2 / 1000), "Seconds", new Object[0]);
+                ug8Var.g(j);
+                thcVar.e(0L);
+                an4Var.L = j / duration;
+                zc zcVar = an4Var.q;
+                if (zcVar != null) {
+                    zcVar.invalidate();
+                }
+                tm4 tm4Var = an4Var.o;
+                if (tm4Var != null) {
+                    tm4Var.invalidate();
+                }
+                if (!an4Var.x) {
+                    an4Var.x = true;
+                    an4Var.q(true);
+                    if (!an4Var.z) {
+                        an4Var.z = true;
+                        hm.d3(an4Var.V, 2500L);
                     }
                 }
-                cn4Var = new cn4(this, zw2Var);
-                obj2 = cn4Var.b;
-                i2 = cn4Var.c;
-                if (i2 != 0) {
-                }
-                if (!((Boolean) obj2).booleanValue()) {
-                }
-                if (z) {
-                }
+                return true;
+            }
         }
+        return false;
     }
 
-    public xm4(v73 v73Var, nm4 nm4Var) {
-        this.c = v73Var;
-        this.b = nm4Var;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        an4 an4Var = this.d;
+        if (an4Var.x) {
+            for (int i = 1; i < an4Var.k.getChildCount(); i++) {
+                View childAt = an4Var.k.getChildAt(i);
+                if (childAt.dispatchTouchEvent(motionEvent)) {
+                    an4Var.w = childAt;
+                    return true;
+                }
+            }
+        }
+        this.a = an4Var.E;
+        this.b = an4Var.F;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        an4 an4Var = this.d;
+        if (an4Var.d && an4Var.u && an4Var.h() > 0.0f && Math.abs(f) > hm.L(800.0f)) {
+            if ((f < 0.0f) == ((((float) an4Var.A) / 2.0f) + an4Var.E < ((float) hm.q.x) / 2.0f)) {
+                an4Var.o();
+                return true;
+            }
+        }
+        if (!an4Var.u || an4Var.v) {
+            return false;
+        }
+        qsa qsaVar = an4Var.G;
+        qsaVar.a = f;
+        qsaVar.b = an4Var.E;
+        qsaVar.c = true;
+        qsaVar.m.i = an4.p((f / 7.0f) + r6, an4Var.A);
+        an4Var.G.h();
+        qsa qsaVar2 = an4Var.H;
+        qsaVar2.a = f2;
+        qsaVar2.b = an4Var.F;
+        qsaVar2.c = true;
+        qsaVar2.m.i = an4.e((f2 / 10.0f) + r6, an4Var.B);
+        an4Var.H.h();
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        an4 an4Var = this.d;
+        WindowManager.LayoutParams layoutParams = an4Var.f;
+        if (!an4Var.u && an4Var.y == null && !an4Var.v) {
+            float abs = Math.abs(f);
+            float f3 = this.c;
+            if (abs >= f3 || Math.abs(f2) >= f3) {
+                an4Var.u = true;
+                an4Var.G.d();
+                an4Var.H.d();
+                an4Var.R = false;
+                an4Var.b.S();
+                hm.r(an4Var.T);
+            }
+        }
+        if (an4Var.u && motionEvent != null) {
+            float rawX = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
+            float rawY = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
+            an4Var.F = rawY;
+            qsa qsaVar = an4Var.G;
+            if (qsaVar.f) {
+                qsaVar.m.i = rawX;
+            } else {
+                an4Var.E = rawX;
+                layoutParams.x = (int) rawX;
+            }
+            layoutParams.y = (int) rawY;
+            an4Var.v();
+            if (an4Var.d) {
+                an4Var.j.setAlpha(1.0f - (owe.a(an4Var.h() / (an4Var.A / 2.0f), 0.0f, 1.0f) * 0.5f));
+            }
+        }
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
+        an4 an4Var = this.d;
+        um4 um4Var = an4Var.V;
+        if (an4Var.d) {
+            an4Var.r();
+            return true;
+        }
+        if (an4Var.y == null) {
+            if (an4Var.z) {
+                hm.r(um4Var);
+                an4Var.z = false;
+            }
+            boolean z = !an4Var.x;
+            an4Var.x = z;
+            an4Var.q(z);
+            if (an4Var.x) {
+                hm.d3(um4Var, 2500L);
+                an4Var.z = true;
+            }
+        }
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        if (a()) {
+            return super.onSingleTapUp(motionEvent);
+        }
+        onSingleTapConfirmed(motionEvent);
+        return true;
     }
 }

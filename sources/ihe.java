@@ -1,32 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public enum ihe implements sse {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(5),
-    n(6),
-    r(7),
-    s(8),
-    w(9),
-    x(10),
-    y(11),
-    E(12),
-    F(13);
+public final class ihe implements et7 {
+    public static final ihe a = new ihe();
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    ihe(int i) {
-        this.a = i;
+    static {
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + ihe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

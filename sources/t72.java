@@ -1,53 +1,19 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class t72 extends hd3 {
+    public final /* synthetic */ d82 F;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class t72 implements k32 {
-    public final /* synthetic */ n12 a;
-    public final /* synthetic */ v72 b;
-
-    public t72(v72 v72Var, n12 n12Var) {
-        this.b = v72Var;
-        this.a = n12Var;
+    public t72(d82 d82Var) {
+        this.F = d82Var;
     }
 
-    @Override // k32
-    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        pi9 pi9Var = this.b.r;
-        if (!arrayList.isEmpty()) {
-            pi9Var.Y1((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            r47 r47Var = (r47) arrayList3.get(0);
-            pi9Var.getClass();
-            if (r47Var != null && r47Var.F0() != null) {
-                TLRPC.Document F0 = r47Var.F0();
-                TLRPC.Message message = r47Var.k;
-                pi9Var.Z1(F0, message != null ? message.attachPath : null);
-            }
+    @Override // hd3
+    public final void P(xa9 xa9Var) {
+        if (xa9Var.b() == 0) {
+            d82 d82Var = this.F;
+            d82Var.b.I1(d82Var, 0);
         }
-        this.a.a(true);
-    }
-
-    @Override // k32
-    public final void z() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.b.Z1.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
-    }
-
-    @Override // k32
-    public final void S() {
-    }
-
-    @Override // k32
-    public final void m(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

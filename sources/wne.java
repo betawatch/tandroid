@@ -1,69 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class wne extends s6e {
-    private static final wne zzb;
-    private int zzd;
-    private int zze;
-    private int zzg;
-    private int zzi;
-    private String zzf = "";
-    private String zzh = "";
+public final class wne implements et7 {
+    public static final wne a = new wne();
 
     static {
-        wne wneVar = new wne();
-        zzb = wneVar;
-        s6e.k(wne.class, wneVar);
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static /* synthetic */ void n(wne wneVar, String str) {
-        wneVar.zzd |= 8;
-        wneVar.zzh = str;
-    }
-
-    public static /* synthetic */ void o(wne wneVar, String str) {
-        str.getClass();
-        wneVar.zzd |= 2;
-        wneVar.zzf = str;
-    }
-
-    public static /* synthetic */ void p(wne wneVar, int i) {
-        wneVar.zzd |= 16;
-        wneVar.zzi = i;
-    }
-
-    public static void q(wne wneVar, int i) {
-        wneVar.zzg = xnb.e(i);
-        wneVar.zzd |= 4;
-    }
-
-    public static /* synthetic */ void r(wne wneVar, int i) {
-        wneVar.zzd |= 1;
-        wneVar.zze = i;
-    }
-
-    public static dne s() {
-        return (dne) zzb.f();
-    }
-
-    @Override // s6e
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new lfe(zzb, "\u0004\u0005\u0000\u0001\u0001\u0007\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001\u0004᠌\u0002\u0005ဈ\u0003\u0007င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", ovd.d, "zzh", "zzi"});
-        }
-        if (i2 == 3) {
-            return new wne();
-        }
-        if (i2 == 4) {
-            return new dne(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

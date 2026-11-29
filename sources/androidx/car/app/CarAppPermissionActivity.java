@@ -7,12 +7,12 @@ import android.os.Bundle;
 import android.util.Log;
 import androidx.car.app.IOnRequestPermissionsListener;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public class CarAppPermissionActivity extends pq2 {
+public class CarAppPermissionActivity extends vr2 {
     public static final /* synthetic */ int K = 0;
 
-    @Override // pq2, oq2, android.app.Activity
+    @Override // vr2, ur2, android.app.Activity
     public final void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         try {
@@ -43,7 +43,7 @@ public class CarAppPermissionActivity extends pq2 {
         IOnRequestPermissionsListener asInterface = IOnRequestPermissionsListener.Stub.asInterface(extras.getBinder("androidx.car.app.action.EXTRA_ON_REQUEST_PERMISSIONS_RESULT_LISTENER_KEY"));
         String[] stringArray = extras.getStringArray("androidx.car.app.action.EXTRA_PERMISSIONS_KEY");
         if (asInterface != null && stringArray != null) {
-            t(new h01(this, asInterface, (byte) 5), new t9((byte) 0)).a(stringArray);
+            t(new h11(this, asInterface, (byte) 5), new t9((byte) 0)).a(stringArray);
         } else {
             Log.e("CarApp", "Intent to request permissions is missing the callback binder");
             finish();

@@ -1,134 +1,158 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Locale;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.SweepGradient;
+import android.os.Build;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class kp9 extends e {
-    public static final int[] d = {750000, 1000000, 1200000, 2000000};
-    public final /* synthetic */ byte a;
-    public d79 b;
-    public c79 c;
+public final class kp9 {
+    public static float i;
+    public static float j;
+    public final Paint a = new Paint(1);
+    public final Paint b;
+    public final SweepGradient[] c;
+    public int d;
+    public final Matrix e;
+    private final Path f;
+    public final RectF g;
+    public final RectF h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kp9(Bundle bundle, byte b) {
-        super(bundle);
-        this.a = b;
+    public kp9() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new SweepGradient[4];
+        this.d = -1;
+        this.e = new Matrix();
+        this.f = new Path();
+        this.g = new RectF();
+        this.h = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    public static String a0(int i) {
-        if (i % 1000000 == 0) {
-            return (i / 1000000) + " Mbps";
-        }
-        if (i > 1000000) {
-            return String.format(Locale.US, "%.1f Mbps", Float.valueOf(i / 1000000.0f));
-        }
-        return (i / 1000) + " kbps";
-    }
-
-    public final void b0(int i) {
-        if (i != 1) {
-            if (MediaController.v0(this.currentAccount) && i == 2) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                alertDialog$Builder.a.S = ob6.M0(2131753915, null);
-                alertDialog$Builder.e(new CharSequence[]{ob6.M0(2131753914, null), ob6.M0(2131753913, null)}, new s20(this, (byte) 0));
-                showDialog(alertDialog$Builder.a);
-                return;
-            }
+    public final void a(float f, float f2, int i2, Canvas canvas, RectF rectF) {
+        float f3;
+        float f4;
+        float f5 = 0.004f;
+        if (f2 <= 0.004f || u19.a(f, f2, i2, canvas, rectF)) {
             return;
         }
-        im0 im0Var = phd.b;
-        boolean z = !MediaController.v0(this.currentAccount);
-        synchronized (im0Var) {
-            im0Var.d = z;
-            im0Var.c = true;
-            im0Var.b = true;
-            aca.a.edit().putBoolean("audio_recorder_v2_enabled", z).apply();
+        int i3 = this.d;
+        float[][] fArr = okd.a;
+        int i4 = 4;
+        SweepGradient[] sweepGradientArr = this.c;
+        int i5 = 1;
+        if (i3 != 1) {
+            this.d = 1;
+            int i6 = 0;
+            while (i6 < i4) {
+                float[] fArr2 = fArr[i6];
+                int[] iArr = new int[73];
+                float f6 = f5;
+                float[] fArr3 = new float[73];
+                int i7 = i4;
+                int i8 = 0;
+                for (int i9 = 73; i8 < i9; i9 = 73) {
+                    int i10 = i5;
+                    double radians = Math.toRadians(i8 * 5);
+                    int[] iArr2 = iArr;
+                    SweepGradient[] sweepGradientArr2 = sweepGradientArr;
+                    float pow = (float) Math.pow(Math.abs(Math.cos(radians)), fArr2[6]);
+                    float f7 = (((float) Math.sin(radians)) < 0.0f ? fArr2[11] : fArr2[12]) / 100.0f;
+                    iArr2[i8] = ((int) ((Math.max(0.0f, Math.min(1.0f, (((fArr2[5] / 100.0f) - f7) * pow) + f7)) * 255.0f) + 0.5f)) << 24;
+                    fArr3[i8] = i8 / 72.0f;
+                    i8++;
+                    i5 = i10;
+                    iArr = iArr2;
+                    sweepGradientArr = sweepGradientArr2;
+                }
+                SweepGradient[] sweepGradientArr3 = sweepGradientArr;
+                sweepGradientArr3[i6] = new SweepGradient(0.0f, 0.0f, iArr, fArr3);
+                i6++;
+                f5 = f6;
+                i4 = i7;
+                sweepGradientArr = sweepGradientArr3;
+            }
         }
-        ((t20) this.c).f();
-    }
-
-    public final void c0(int i, CharSequence[] charSequenceArr, iy8 iy8Var) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = ob6.M0(i, null);
-        id idVar = alertDialog$Builder.a;
-        idVar.S = M0;
-        alertDialog$Builder.e(charSequenceArr, new oh((Object) this, (Object) iy8Var, (byte) 10));
-        showDialog(idVar);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        byte b = 0;
-        switch (this.a) {
-            case 0:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-                this.simpleActionBar.setTitle(ob6.M0(2131745712, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new rn8(this, (byte) 11));
-                FrameLayout frameLayout = new FrameLayout(context);
-                this.fragmentView = frameLayout;
-                d79 d79Var = new d79(context, null);
-                this.b = d79Var;
-                d79Var.s1();
-                this.b.setSectionsDrawBackground(true);
-                this.b.setLayoutManager(new x46());
-                this.b.setVerticalScrollBarEnabled(false);
-                d79 d79Var2 = this.b;
-                ox0 ox0Var = new ox0(context);
-                this.c = ox0Var;
-                d79Var2.setAdapter(ox0Var);
-                this.b.setOnItemClickListener(new t39(this, (byte) 3));
-                frameLayout.addView(this.b, tre.c(-1.0f, -1));
-                break;
-            default:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-                this.simpleActionBar.setTitle(ob6.M0(2131753912, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new s8(this, (byte) 4));
-                FrameLayout frameLayout2 = new FrameLayout(context);
-                this.fragmentView = frameLayout2;
-                d79 d79Var3 = new d79(context, null);
-                this.b = d79Var3;
-                d79Var3.setSectionsDrawBackground(true);
-                this.b.s1();
-                this.b.setLayoutManager(new x46());
-                this.b.setVerticalScrollBarEnabled(false);
-                d79 d79Var4 = this.b;
-                t20 t20Var = new t20(this, context, b);
-                this.c = t20Var;
-                d79Var4.setAdapter(t20Var);
-                this.b.setOnItemClickListener(new u(this, (byte) 5));
-                frameLayout2.addView(this.b, tre.c(-1.0f, -1));
-                break;
+        float f8 = f5;
+        int i11 = i4;
+        SweepGradient[] sweepGradientArr4 = sweepGradientArr;
+        int i12 = i5;
+        float[] fArr4 = fArr[i2];
+        float f9 = i;
+        float f10 = j;
+        float N = hm.N(fArr4[8]);
+        RectF rectF2 = this.g;
+        rectF2.set(rectF);
+        rectF2.inset(N, N);
+        float max = Math.max(0.0f, f - N);
+        Matrix matrix = this.e;
+        matrix.setRotate(f9);
+        matrix.postScale(rectF2.width() / Math.max(1.0f, rectF2.height()), 1.0f);
+        matrix.postTranslate(rectF2.centerX(), rectF2.centerY());
+        float N2 = hm.N(fArr4[i11]);
+        RectF rectF3 = this.h;
+        if (N2 > 0.05f) {
+            sweepGradientArr4[i2].setLocalMatrix(matrix);
+            SweepGradient sweepGradient = sweepGradientArr4[i2];
+            Paint paint = this.b;
+            paint.setShader(sweepGradient);
+            paint.setColor(-1);
+            paint.setAlpha((int) (f2 * 255.0f));
+            paint.setStrokeWidth(N2);
+            rectF3.set(rectF2);
+            float f11 = (-N2) / 2.0f;
+            rectF3.inset(f11, f11);
+            float f12 = (N2 / 2.0f) + max;
+            canvas.drawRoundRect(rectF3, f12, f12, paint);
+            paint.setShader(null);
         }
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final d79 getListViewForSimpleGlass() {
-        switch (this.a) {
+        double radians2 = Math.toRadians(f9);
+        float f13 = (float) (-Math.sin(radians2));
+        float cos = (float) Math.cos(radians2);
+        float N3 = hm.N(fArr4[0]);
+        float N4 = hm.N(fArr4[2]);
+        float min = Math.min(1.0f, (fArr4[i12] / 100.0f) * (f10 + 1.0f));
+        float min2 = Math.min(1.0f, (1.0f - f10) * (fArr4[3] / 100.0f));
+        int i13 = Build.VERSION.SDK_INT >= 29 ? i12 : 0;
+        float min3 = Math.min(max, Math.min(rectF2.width(), rectF2.height()) / 2.0f);
+        int i14 = 0;
+        for (int i15 = 2; i14 < i15; i15 = 2) {
+            if (i14 == 0) {
+                f3 = N3;
+                f4 = min;
+            } else {
+                f3 = -N4;
+                f4 = min2;
+            }
+            if (f4 > f8 && Math.abs(f3) >= 0.1f) {
+                rectF3.set(rectF2);
+                rectF3.offset(f13 * f3, f3 * cos);
+                this.f.rewind();
+                this.f.addRoundRect(rectF3, min3, min3, Path.Direction.CW);
+                canvas.save();
+                y00.d(canvas, this.f);
+                Paint paint2 = this.a;
+                if (i13 != 0) {
+                    int round = Math.round(Math.min(1.0f, f4) * 255.0f);
+                    paint2.setColor((round << 16) | (-16777216) | (round << 8) | round);
+                    paint2.setAlpha((int) (f2 * 255.0f));
+                    y00.u(i12, paint2);
+                } else {
+                    paint2.setColor(-1);
+                    paint2.setAlpha((int) (f4 * 255.0f * f2));
+                }
+                canvas.drawRoundRect(rectF2, min3, min3, paint2);
+                if (i13 != 0) {
+                    y00.u(0, paint2);
+                }
+                canvas.restore();
+            }
+            i14++;
         }
-        return this.b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        byte b = this.a;
-        return true;
     }
 }

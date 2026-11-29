@@ -1,66 +1,37 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.io.UnsupportedEncodingException;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class nre extends u3d implements IInterface {
-    public final int b;
+public enum nre implements yed {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(8),
+    b(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF69(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF78(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF91(9);
 
-    public nre(byte[] bArr) {
-        super("com.google.android.gms.common.internal.ICertData", (byte) 6);
-        xve.b(bArr.length == 25);
-        this.b = Arrays.hashCode(bArr);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    nre(int i) {
+        this.a = i;
     }
 
-    public static byte[] U(String str) {
-        try {
-            return str.getBytes("ISO-8859-1");
-        } catch (UnsupportedEncodingException e) {
-            hz6.e(e);
-            return null;
-        }
-    }
-
-    public abstract byte[] T();
-
-    @Override // u3d
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            br7 br7Var = new br7(T());
-            parcel2.writeNoException();
-            dld.b(parcel2, br7Var);
-            return true;
-        }
-        if (i != 2) {
-            return false;
-        }
-        parcel2.writeNoException();
-        parcel2.writeInt(this.b);
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof nre) {
-            try {
-                nre nreVar = (nre) obj;
-                if (nreVar.b == this.b) {
-                    return Arrays.equals(T(), (byte[]) br7.U(new br7(nreVar.T())));
-                }
-            } catch (RemoteException e) {
-                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
-                return false;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b;
+    @Override // yed
+    public final int zza() {
+        return this.a;
     }
 }

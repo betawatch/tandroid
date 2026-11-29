@@ -1,54 +1,34 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class qk7 extends eu7 implements Serializable {
-    public static final qk7 b = new qk7(0);
-    public static final qk7 c = new qk7(1);
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class qk7 extends o5a {
+    public final /* synthetic */ byte n;
 
-    public /* synthetic */ qk7(byte b2) {
-        this.a = b2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qk7(Context context, wqb wqbVar, byte b) {
+        super(context, wqbVar);
+        this.n = b;
     }
 
-    @Override // eu7
-    public final eu7 a() {
-        switch (this.a) {
+    @Override // o5a
+    public final int getHeaderHeight() {
+        switch (this.n) {
             case 0:
-                return c;
-            default:
-                return b;
-        }
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Comparable comparable = (Comparable) obj;
-                Comparable comparable2 = (Comparable) obj2;
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
-            default:
-                Comparable comparable3 = (Comparable) obj;
-                Comparable comparable4 = (Comparable) obj2;
-                comparable3.getClass();
-                if (comparable3 == comparable4) {
-                    return 0;
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
+                    break;
                 }
-                return comparable4.compareTo(comparable3);
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "Ordering.natural()";
             default:
-                return "Ordering.natural().reverse()";
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
+                    break;
+                }
         }
+        return hm.L(54.0f);
     }
 }

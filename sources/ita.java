@@ -1,9 +1,88 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public interface ita {
-    void b(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ita implements yf3 {
+    public final char a;
+    public int b = 0;
+    public final LinkedList c = new LinkedList();
+
+    public ita(char c) {
+        this.a = c;
+    }
+
+    @Override // yf3
+    public final void a(rnb rnbVar, rnb rnbVar2, int i) {
+        yf3 yf3Var;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                yf3Var = (yf3) linkedList.getFirst();
+                break;
+            } else {
+                yf3Var = (yf3) it.next();
+                if (yf3Var.c() <= i) {
+                    break;
+                }
+            }
+        }
+        yf3Var.a(rnbVar, rnbVar2, i);
+    }
+
+    @Override // yf3
+    public final char b() {
+        return this.a;
+    }
+
+    @Override // yf3
+    public final int c() {
+        return this.b;
+    }
+
+    @Override // yf3
+    public final int d(xf3 xf3Var, xf3 xf3Var2) {
+        yf3 yf3Var;
+        int i = xf3Var.g;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                yf3Var = (yf3) linkedList.getFirst();
+                break;
+            }
+            yf3Var = (yf3) it.next();
+            if (yf3Var.c() <= i) {
+                break;
+            }
+        }
+        return yf3Var.d(xf3Var, xf3Var2);
+    }
+
+    @Override // yf3
+    public final char e() {
+        return this.a;
+    }
+
+    public final void f(yf3 yf3Var) {
+        int c = yf3Var.c();
+        LinkedList linkedList = this.c;
+        ListIterator listIterator = linkedList.listIterator();
+        while (listIterator.hasNext()) {
+            int c2 = ((yf3) listIterator.next()).c();
+            if (c > c2) {
+                listIterator.previous();
+                listIterator.add(yf3Var);
+                return;
+            } else if (c == c2) {
+                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
+            }
+        }
+        linkedList.add(yf3Var);
+        this.b = c;
+    }
 }

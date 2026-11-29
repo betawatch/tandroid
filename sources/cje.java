@@ -1,81 +1,69 @@
 // default package
 
-import java.math.RoundingMode;
+import android.hardware.biometrics.BiometricPrompt;
+import android.os.Build;
+import android.security.identity.IdentityCredential;
+import android.security.keystore.KeyGenParameterSpec;
+import android.util.Log;
+import java.io.IOException;
+import java.security.InvalidAlgorithmParameterException;
+import java.security.InvalidKeyException;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.NoSuchProviderException;
+import java.security.Signature;
+import java.security.UnrecoverableKeyException;
+import java.security.cert.CertificateException;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.Mac;
+import javax.crypto.NoSuchPaddingException;
+import javax.crypto.SecretKey;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class cje {
-    public static boolean a(double d) {
-        if (hje.b(d)) {
-            return d == 0.0d || 52 - Long.numberOfTrailingZeros(hje.a(d)) <= Math.getExponent(d);
+    public static hk0 a() {
+        try {
+            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
+            keyStore.load(null);
+            KeyGenParameterSpec.Builder b = o53.b("androidxBiometric", 3);
+            o53.d(b);
+            o53.e(b);
+            KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
+            o53.c(keyGenerator, o53.a(b));
+            keyGenerator.generateKey();
+            SecretKey secretKey = (SecretKey) keyStore.getKey("androidxBiometric", null);
+            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
+            cipher.init(1, secretKey);
+            return new hk0(cipher);
+        } catch (IOException | InvalidAlgorithmParameterException | InvalidKeyException | KeyStoreException | NoSuchAlgorithmException | NoSuchProviderException | UnrecoverableKeyException | CertificateException | NoSuchPaddingException e) {
+            Log.w("CryptoObjectUtils", "Failed to create fake crypto object.", e);
+            return null;
         }
-        return false;
     }
 
-    public static boolean b(double d) {
-        if (d > 0.0d && hje.b(d)) {
-            long a = hje.a(d);
-            if ((a & (a - 1)) == 0) {
-                return true;
-            }
+    public static BiometricPrompt.CryptoObject b(hk0 hk0Var) {
+        IdentityCredential identityCredential;
+        if (hk0Var == null) {
+            return null;
         }
-        return false;
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0070  */
-    /* JADX WARN: Removed duplicated region for block: B:28:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int c(double d) {
-        boolean b;
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        yve.e("x must be positive and finite", d > 0.0d && hje.b(d));
-        int exponent = Math.getExponent(d);
-        if (Math.getExponent(d) < -1022) {
-            return c(d * 4.503599627370496E15d) - 52;
+        Cipher cipher = hk0Var.b;
+        if (cipher != null) {
+            return p53.b(cipher);
         }
-        switch (up3.a[roundingMode.ordinal()]) {
-            case 1:
-                cte.b(b(d));
-                return !r2 ? exponent + 1 : exponent;
-            case 2:
-                if (!r2) {
-                }
-                break;
-            case 3:
-                r2 = !b(d);
-                if (!r2) {
-                }
-                break;
-            case 4:
-                r2 = exponent < 0;
-                b = b(d);
-                r2 &= !b;
-                if (!r2) {
-                }
-                break;
-            case 5:
-                r2 = exponent >= 0;
-                b = b(d);
-                r2 &= !b;
-                if (!r2) {
-                }
-                break;
-            case 6:
-            case 7:
-            case 8:
-                double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
-                if (longBitsToDouble * longBitsToDouble > 2.0d) {
-                    r2 = true;
-                }
-                if (!r2) {
-                }
-                break;
-            default:
-                lq5.f();
-                return 0;
+        Signature signature = hk0Var.a;
+        if (signature != null) {
+            return p53.a(signature);
         }
+        Mac mac = hk0Var.c;
+        if (mac != null) {
+            return p53.c(mac);
+        }
+        if (Build.VERSION.SDK_INT < 30 || (identityCredential = hk0Var.d) == null) {
+            return null;
+        }
+        return q53.a(identityCredential);
     }
 }

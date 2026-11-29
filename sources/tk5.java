@@ -1,20 +1,45 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
+import android.os.IBinder;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class tk5 {
-    public final e a;
-    public boolean b;
-    public boolean c;
-    public boolean d = true;
-    public boolean e;
-    public ActionBarPopupWindow$ActionBarPopupWindowLayout f;
-    public boolean g;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class tk5 implements vk5 {
+    public IBinder a;
 
-    public tk5(e eVar) {
-        this.a = eVar;
+    public final boolean a(w63 w63Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
+            obtain.writeStrongBinder(w63Var);
+            this.a.transact(3, obtain, obtain2, 0);
+            obtain2.readException();
+            return obtain2.readInt() != 0;
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
+    }
+
+    public final boolean b() {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
+            obtain.writeLong(0L);
+            this.a.transact(2, obtain, obtain2, 0);
+            obtain2.readException();
+            return obtain2.readInt() != 0;
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
     }
 }

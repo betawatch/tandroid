@@ -1,106 +1,39 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.c;
+import android.text.Spanned;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hc2 implements pcc {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hc2 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Spanned b;
 
-    public /* synthetic */ hc2(fu5 fu5Var, int i, long j, long j2, zu1 zu1Var, vnb vnbVar) {
-        this.e = fu5Var;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.f = zu1Var;
-        this.g = vnbVar;
+    public /* synthetic */ hc2(Spanned spanned, byte b) {
+        this.a = b;
+        this.b = spanned;
     }
 
-    @Override // pcc
-    public final void a(Object obj) {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int spanStart;
+        int spanStart2;
         byte b = this.a;
-        int i = this.b;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
+        Spanned spanned = this.b;
         switch (b) {
             case 0:
-                zu1 zu1Var = (zu1) obj3;
-                vnb vnbVar = (vnb) obj2;
-                Integer num = (Integer) obj;
-                ((fu5) obj4).u();
-                int intValue = num.intValue();
-                long j = this.c;
-                long j2 = this.d;
-                if (intValue != 0) {
-                    ip7.n(i).H(j, num.intValue(), j2);
-                    if (d31.a(zu1Var)) {
-                        d31.z(zu1Var, 5, num.intValue(), vnbVar).j();
-                        break;
-                    }
-                } else {
-                    if (uc7.s1(i).p2(j, j2, null)) {
-                        ip7.n(i).G(j, j2, false);
-                    }
-                    if (d31.a(zu1Var)) {
-                        d31.z(zu1Var, 4, num.intValue(), vnbVar).j();
-                        break;
-                    }
-                }
+                spanStart = spanned.getSpanStart((ql2) obj2);
+                spanStart2 = spanned.getSpanStart((ql2) obj);
+                break;
+            case 1:
+                spanStart = spanned.getSpanStart((hpb) obj2);
+                spanStart2 = spanned.getSpanStart((hpb) obj);
                 break;
             default:
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj4;
-                String str = (String) obj3;
-                xra xraVar = (xra) obj2;
-                if (!((Boolean) obj).booleanValue()) {
-                    it7.v(tL_starGiftUnique, ob6.a0(null, null, 2131749581, str));
-                    break;
-                } else {
-                    xraVar.run();
-                    jxa.v(i, false).O(tL_starGiftUnique.slug);
-                    long j3 = this.c;
-                    if (j3 == 0) {
-                        jxa.v(i, false).M(this.d);
-                        c C = c.C(i);
-                        String str2 = tL_starGiftUnique.gift_address;
-                        a25 a25Var = C.B;
-                        hl.r(a25Var);
-                        C.y = str2;
-                        C.z = null;
-                        C.A = 0;
-                        C.A().d();
-                        C.G().g();
-                        C.J();
-                        int i2 = C.A;
-                        long[] jArr = c.U;
-                        if (i2 < 7) {
-                            C.A = i2 + 1;
-                            hl.d3(a25Var, jArr[i2]);
-                        }
-                        it7.v(tL_starGiftUnique, ob6.a0(null, null, 2131749625, str));
-                        break;
-                    } else {
-                        jxa.v(i, false).M(j3);
-                        it7.v(tL_starGiftUnique, ob6.a0(null, null, 2131749624, str, wf3.r(i, j3)));
-                        break;
-                    }
-                }
+                spanStart = spanned.getSpanStart((ym9) obj2);
+                spanStart2 = spanned.getSpanStart((ym9) obj);
+                break;
         }
-    }
-
-    public /* synthetic */ hc2(TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, xra xraVar, int i, long j, long j2) {
-        this.e = tL_starGiftUnique;
-        this.f = str;
-        this.g = xraVar;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
+        return spanStart - spanStart2;
     }
 }

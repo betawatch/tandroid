@@ -1,104 +1,25 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class uxb extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public float b;
-    public boolean c;
-    public Object d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ uxb(Context context, byte b) {
-        super(context);
-        this.a = b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public enum uxb extends szb {
+    public uxb() {
+        super("ScriptDataEscapedEndTagOpen", 25);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f = 1.0f;
-        switch (this.a) {
-            case 0:
-                float f2 = ((1.0f - this.b) * 0.2f) + 0.8f;
-                canvas.save();
-                canvas.scale(f2, f2, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f);
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                if (isPressed()) {
-                    float f3 = this.b;
-                    if (f3 != 1.0f) {
-                        this.b = Utilities.i(f3 + 0.16f, 1.0f, 0.0f);
-                        invalidate();
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                boolean z = this.c;
-                float f4 = this.b;
-                if (z) {
-                    float f5 = f4 + 0.013333334f;
-                    this.b = f5;
-                    if (f5 > 1.0f) {
-                        this.c = false;
-                        this.b = 1.0f;
-                    } else {
-                        f = f5;
-                    }
-                } else {
-                    f = f4 - 0.013333334f;
-                    this.b = f;
-                    if (f < 0.0f) {
-                        this.c = true;
-                        this.b = 0.0f;
-                        f = 0.0f;
-                    }
-                }
-                ((TextView) this.d).setTranslationX(k43.f.getInterpolation(f) * hl.L(8.0f) * (ob6.a0 ? -1 : 1));
-                invalidate();
-                break;
+    @Override // szb
+    public final void c(cxb cxbVar, il1 il1Var) {
+        if (!il1Var.o()) {
+            cxbVar.h("</");
+            cxbVar.c = szb.L;
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        switch (this.a) {
-            case 0:
-                super.setPressed(z);
-                if (this.c != z) {
-                    this.c = z;
-                    invalidate();
-                    if (z && (valueAnimator = (ValueAnimator) this.d) != null) {
-                        valueAnimator.removeAllListeners();
-                        ((ValueAnimator) this.d).cancel();
-                    }
-                    if (!z) {
-                        float f = this.b;
-                        if (f != 0.0f) {
-                            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                            this.d = ofFloat;
-                            ofFloat.addUpdateListener(new ija(this, (byte) 28));
-                            ((ValueAnimator) this.d).addListener(new omb(this, (byte) 4));
-                            c00.o(5.0f, (ValueAnimator) this.d);
-                            ((ValueAnimator) this.d).setDuration(350L);
-                            ((ValueAnimator) this.d).start();
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                super.setPressed(z);
-                break;
-        }
+        cxbVar.d(false);
+        xwb xwbVar = cxbVar.i;
+        char i = il1Var.i();
+        xwbVar.getClass();
+        xwbVar.y(String.valueOf(i));
+        cxbVar.h.append(il1Var.i());
+        cxbVar.a(szb.Q);
     }
 }

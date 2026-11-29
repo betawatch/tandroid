@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Locale;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 final class zzqs extends zzqv {
     private final byte[] zzc;
@@ -14,7 +14,7 @@ final class zzqs extends zzqv {
         int length = bArr.length;
         if (((length - i2) | i2) < 0) {
             Locale locale = Locale.US;
-            lq5.j(c00.h(length, i2, "Array range is invalid. Buffer.length=", ", offset=0, length="));
+            no5.i(b10.h(length, i2, "Array range is invalid. Buffer.length=", ", offset=0, length="));
             throw null;
         }
         this.zzc = bArr;

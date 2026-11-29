@@ -1,47 +1,36 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class v10 extends AnimatorListenerAdapter {
+public final /* synthetic */ class v10 implements kfc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ j20 b;
+    public final /* synthetic */ i30 b;
 
-    public /* synthetic */ v10(j20 j20Var, byte b) {
+    public /* synthetic */ v10(i30 i30Var, byte b) {
         this.a = b;
-        this.b = j20Var;
+        this.b = i30Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 2:
-                this.b.v2 = null;
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // kfc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        j20 j20Var = this.b;
+        i30 i30Var = this.b;
         switch (b) {
             case 0:
-                j20Var.f2 = false;
+                i30Var.R1 = !((Boolean) obj2).booleanValue();
+                MediaController z = MediaController.z();
+                v7 v7Var = i30Var.Q1;
+                float floatValue = ((Float) obj).floatValue();
+                v7Var.getClass();
+                z.o0(true, (floatValue * 2.8f) + 0.2f);
                 break;
-            case 1:
-                j20Var.b2.setVisibility(4);
-                j20Var.c2.setImageBitmap(null);
-                j20Var.f2 = false;
+            default:
+                i30Var.b2.setBackground(new BitmapDrawable((Bitmap) obj));
                 break;
         }
-    }
-
-    private final void a(Animator animator) {
     }
 }

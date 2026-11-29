@@ -1,45 +1,38 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.ViewGroup;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class n91 implements VideoSink {
+public final /* synthetic */ class n91 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ViewGroup b;
+    public final /* synthetic */ ka1 b;
 
-    public /* synthetic */ n91(ViewGroup viewGroup, byte b) {
+    public /* synthetic */ n91(ka1 ka1Var, byte b) {
         this.a = b;
-        this.b = viewGroup;
+        this.b = ka1Var;
     }
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         switch (this.a) {
             case 0:
-                boolean z = SystemClock.elapsedRealtime() - ((o91) this.b).r > 1000;
-                ((o91) this.b).r = SystemClock.elapsedRealtime();
-                ((o91) this.b).s = videoFrame.getRotatedWidth();
-                ((o91) this.b).w = videoFrame.getRotatedHeight();
-                ((o91) this.b).b.d.onFrame(videoFrame);
-                if (z && !((o91) this.b).x) {
-                    ((o91) this.b).x = true;
-                    hl.c3(((o91) this.b).y);
+                Long l = (Long) view.getTag();
+                ka1 ka1Var = this.b;
+                be2 h1 = ka1Var.getMessagesController().h1(l.longValue(), false, null);
+                TLRPC.Chat N0 = ka1Var.getMessagesController().N0(l);
+                ka1Var.M = N0;
+                if (h1 == null) {
+                    ka1Var.N = l;
+                    ka1Var.getMessagesController().f3(0, l.longValue(), true);
+                    break;
+                } else {
+                    aoc.l(N0, null, false, null, ka1Var.getParentActivity(), ka1Var, ka1Var.getAccountInstance());
                     break;
                 }
-                break;
             default:
-                ((bb5) this.b).s = SystemClock.elapsedRealtime();
-                ((bb5) this.b).w = videoFrame.getRotatedWidth();
-                ((bb5) this.b).x = videoFrame.getRotatedHeight();
-                hmc hmcVar = ((bb5) this.b).c;
-                if (hmcVar != null) {
-                    hmcVar.d.onFrame(videoFrame);
-                    break;
-                }
+                ka1.k0(this.b);
                 break;
         }
     }

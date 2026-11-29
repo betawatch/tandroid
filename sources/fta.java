@@ -1,102 +1,15 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class fta extends vic {
-    public final /* synthetic */ wua W;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fta(wua wuaVar, Context context) {
-        super(context, null);
-        this.W = wuaVar;
-    }
-
-    @Override // vic
-    public final void G(View view, float f) {
-        View view2;
-        mx4 mx4Var;
-        mx4 mx4Var2;
-        hta htaVar;
-        hta htaVar2;
-        hta htaVar3;
-        if (getMeasuredWidth() <= 0) {
-            view.setTranslationX(f);
-            return;
+public class fta extends m66 {
+    public fta(nl1 nl1Var) {
+        super(nl1Var, false, null);
+        this.c.setStyle(Paint.Style.FILL);
+        if (pg0.B1) {
+            this.c.setAntiAlias(false);
         }
-        float i = Utilities.i(f / getMeasuredWidth(), 1.0f, -1.0f);
-        wua wuaVar = this.W;
-        view.setTranslationX(((-i) * 2.0f * wuaVar.u0) + f);
-        view.setPivotX(i <= 0.0f ? view.getMeasuredWidth() : 0.0f);
-        view.setCameraDistance(view.getMeasuredHeight() * 3.4f);
-        view.setScaleX(1.0f - Math.abs(0.25f * i));
-        view.setRotationY(i * 10.0f);
-        if (view instanceof FrameLayout) {
-            FrameLayout frameLayout = (FrameLayout) view;
-            if (frameLayout.getChildCount() > 0) {
-                view2 = frameLayout.getChildAt(0);
-                mx4Var = wuaVar.X1;
-                if (mx4Var != null && view2 == mx4Var.T1 && (htaVar3 = mx4Var.Z1) != null) {
-                    htaVar3.invalidate();
-                }
-                if (view2 == wuaVar.T1 && (htaVar2 = wuaVar.Z1) != null) {
-                    htaVar2.invalidate();
-                }
-                mx4Var2 = wuaVar.Y1;
-                if (mx4Var2 == null && view2 == mx4Var2.T1 && (htaVar = mx4Var2.Z1) != null) {
-                    htaVar.invalidate();
-                    return;
-                }
-                return;
-            }
-        }
-        view2 = null;
-        mx4Var = wuaVar.X1;
-        if (mx4Var != null) {
-            htaVar3.invalidate();
-        }
-        if (view2 == wuaVar.T1) {
-            htaVar2.invalidate();
-        }
-        mx4Var2 = wuaVar.Y1;
-        if (mx4Var2 == null) {
-        }
-    }
-
-    /* JADX WARN: Type inference failed for: r1v1, types: [boolean] */
-    @Override // vic
-    public final void H() {
-        super.H();
-        int i = this.b;
-        wua wuaVar = this.W;
-        if (i != wuaVar.C1(false)) {
-            hl.c3(new q38((byte) 19, (Object) this, this.b > wuaVar.C1(false)));
-        }
-    }
-
-    @Override // vic
-    public final boolean c(MotionEvent motionEvent) {
-        yta ytaVar = this.W.W2;
-        return ytaVar == null || ytaVar.c(0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        wua wuaVar = this.W;
-        canvas.clipRect(wuaVar.u0, -getHeight(), getWidth() - wuaVar.u0, getHeight() << 1);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // vic
-    public final float getAvailableTranslationX() {
-        return Math.max(1, getMeasuredWidth() - (this.W.u0 << 1));
     }
 }

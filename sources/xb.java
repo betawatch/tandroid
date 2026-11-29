@@ -9,7 +9,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final class xb extends TextView {
     public final /* synthetic */ byte a;
@@ -25,7 +25,7 @@ public final class xb extends TextView {
         switch (this.a) {
             case 0:
                 super.dispatchDraw(canvas);
-                canvas.drawCircle(hl.L(3.5f), hl.L(11.5f), hl.L(2.5f), getPaint());
+                canvas.drawCircle(hm.L(3.5f), hm.L(11.5f), hm.L(2.5f), getPaint());
                 break;
             default:
                 super.dispatchDraw(canvas);
@@ -81,7 +81,7 @@ public final class xb extends TextView {
         int i3 = 0;
         switch (this.a) {
             case 14:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), hl.L(220.0f)), View.MeasureSpec.getMode(i)), i2);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), hm.L(220.0f)), View.MeasureSpec.getMode(i)), i2);
                 break;
             case 15:
                 if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE && getLayout() != null) {
@@ -135,10 +135,10 @@ public final class xb extends TextView {
                 }
                 break;
             case 19:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - hl.L(8.0f)) / 2, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(42.0f), TLObject.FLAG_30));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - hm.L(8.0f)) / 2, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(42.0f), TLObject.FLAG_30));
                 break;
             case 20:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - hl.L(8.0f)) / 2, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(42.0f), TLObject.FLAG_30));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - hm.L(8.0f)) / 2, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(42.0f), TLObject.FLAG_30));
                 break;
             case 21:
             case 26:
@@ -150,21 +150,21 @@ public final class xb extends TextView {
                 break;
             case 23:
                 if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-                    i = ik8.f(52.0f, View.MeasureSpec.getSize(i), TLObject.FLAG_31);
+                    i = um8.f(52.0f, View.MeasureSpec.getSize(i), TLObject.FLAG_31);
                 }
                 super.onMeasure(i, i2);
                 break;
             case 24:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(100.0f), TLObject.FLAG_31));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(100.0f), TLObject.FLAG_31));
                 break;
             case 25:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(View.MeasureSpec.getSize(i2), hl.L(100.0f)), TLObject.FLAG_31));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(View.MeasureSpec.getSize(i2), hm.L(100.0f)), TLObject.FLAG_31));
                 break;
             case 27:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(100.0f), TLObject.FLAG_31));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(100.0f), TLObject.FLAG_31));
                 break;
             case 28:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(100.0f), TLObject.FLAG_31));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(100.0f), TLObject.FLAG_31));
                 break;
         }
     }
@@ -173,16 +173,16 @@ public final class xb extends TextView {
     public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
         switch (this.a) {
             case 10:
-                super.setText(pv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 break;
             case 13:
-                super.setText(pv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 break;
             case 21:
-                super.setText(pv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 break;
             case 26:
-                super.setText(pv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 break;
             default:
                 super.setText(charSequence, bufferType);

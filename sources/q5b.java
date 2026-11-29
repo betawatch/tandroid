@@ -1,132 +1,147 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.animation.AccelerateInterpolator;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class q5b extends v5b {
-    public final String C;
-    public final String D;
-    public final TL_stories.MediaArea E;
-    public final ArrayList F;
-    public boolean G;
-    public String H;
-    public int I;
-    public int J;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class q5b extends FrameLayout {
+    public df0 a;
+    public TLRPC.Document b;
+    public Object c;
+    public long d;
+    public boolean e;
+    public float f;
+    public boolean h;
+    public on8 n;
+    public boolean r;
+    public boolean s;
+    public wqb w;
 
-    public q5b(int i, String str, String str2) {
-        super(i, 0L, 3, -1, null);
-        this.F = new ArrayList();
-        this.H = "";
-        this.C = str2;
-        this.D = str;
-        this.E = null;
+    static {
+        new AccelerateInterpolator(0.5f);
     }
 
-    @Override // v5b
-    public final r47 f(int i) {
-        if (i < 0) {
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean drawChild = super.drawChild(canvas, view, j);
+        df0 df0Var = this.a;
+        if (view == df0Var) {
+            boolean z = this.e;
+            float f = 1.0f;
+            float f2 = 0.8f;
+            if ((z && this.f != 0.8f) || (!z && this.f != 1.0f)) {
+                long currentTimeMillis = System.currentTimeMillis();
+                long j2 = currentTimeMillis - this.d;
+                this.d = currentTimeMillis;
+                if (this.e) {
+                    float f3 = this.f;
+                    if (f3 != 0.8f) {
+                        f = f3 - (j2 / 400.0f);
+                        this.f = f;
+                        if (f < 0.8f) {
+                            this.f = 0.8f;
+                            f = f2;
+                        }
+                        df0Var.setScaleX(f);
+                        df0Var.setScaleY(this.f);
+                        df0Var.invalidate();
+                        invalidate();
+                    }
+                }
+                f2 = (j2 / 400.0f) + this.f;
+                this.f = f2;
+                if (f2 > 1.0f) {
+                    this.f = 1.0f;
+                    df0Var.setScaleX(f);
+                    df0Var.setScaleY(this.f);
+                    df0Var.invalidate();
+                    invalidate();
+                }
+                f = f2;
+                df0Var.setScaleX(f);
+                df0Var.setScaleY(this.f);
+                df0Var.invalidate();
+                invalidate();
+            }
+        }
+        return drawChild;
+    }
+
+    public Object getParentObject() {
+        return this.c;
+    }
+
+    public o67 getSendAnimationData() {
+        df0 df0Var = this.a;
+        ImageReceiver imageReceiver = df0Var.getImageReceiver();
+        if (!imageReceiver.E()) {
             return null;
         }
-        ArrayList arrayList = this.i;
-        if (i < arrayList.size()) {
-            return (r47) arrayList.get(i);
+        o67 o67Var = new o67();
+        df0Var.getLocationInWindow(new int[2]);
+        o67Var.a = imageReceiver.r() + r2[0];
+        o67Var.b = imageReceiver.s() + r2[1];
+        o67Var.c = imageReceiver.N0;
+        return o67Var;
+    }
+
+    public TLRPC.Document getSticker() {
+        return this.b;
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.b == null) {
+            return;
         }
-        return null;
-    }
-
-    @Override // v5b
-    public final int g() {
-        return this.J;
-    }
-
-    @Override // v5b
-    public final ArrayList h() {
-        return this.F;
-    }
-
-    @Override // v5b
-    public final int i() {
-        return this.i.size();
-    }
-
-    @Override // v5b
-    public final boolean k() {
-        return this.G;
-    }
-
-    @Override // v5b
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // v5b
-    public final boolean q(int i, List list, boolean z) {
-        if (this.G || this.H == null) {
-            return false;
-        }
-        TL_stories.TL_stories_searchPosts tL_stories_searchPosts = new TL_stories.TL_stories_searchPosts();
-        tL_stories_searchPosts.offset = this.H;
-        tL_stories_searchPosts.limit = i;
-        String str = this.C;
-        if (str != null) {
-            tL_stories_searchPosts.flags |= 1;
-            tL_stories_searchPosts.hashtag = str;
-        }
-        TL_stories.MediaArea mediaArea = this.E;
-        if (mediaArea != null) {
-            tL_stories_searchPosts.flags |= 2;
-            tL_stories_searchPosts.area = mediaArea;
-        }
-        this.G = true;
-        String str2 = this.D;
-        boolean isEmpty = TextUtils.isEmpty(str2);
-        TLObject tLObject = null;
-        int i2 = this.c;
-        if (!isEmpty) {
-            TLObject c2 = uc7.s1(i2).c2(str2);
-            if (c2 == null) {
-                uc7.s1(i2).a2().a(str2, null, new g32(this, z, i, list));
-                return true;
+        String str = null;
+        for (int i = 0; i < this.b.attributes.size(); i++) {
+            TLRPC.DocumentAttribute documentAttribute = this.b.attributes.get(i);
+            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
+                String str2 = documentAttribute.alt;
+                str = (str2 == null || str2.length() <= 0) ? null : documentAttribute.alt;
             }
-            tLObject = c2;
         }
-        if (tLObject != null) {
-            tL_stories_searchPosts.flags |= 4;
-            tL_stories_searchPosts.peer = uc7.k1(tLObject);
+        if (str != null) {
+            StringBuilder l = b10.l(str, " ");
+            l.append(nd6.M0(2131753897, null));
+            accessibilityNodeInfo.setText(l.toString());
+        } else {
+            accessibilityNodeInfo.setText(nd6.M0(2131753897, null));
         }
-        this.I = ConnectionsManager.getInstance(i2).sendRequest(tL_stories_searchPosts, new yp9(this, (byte) 10));
-        return true;
+        accessibilityNodeInfo.setEnabled(true);
     }
 
-    @Override // v5b
-    public final boolean r(int i) {
-        return false;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + hm.L(76.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(78.0f), TLObject.FLAG_30));
     }
 
-    public q5b(int i, TL_stories.MediaArea mediaArea) {
-        super(i, 0L, 3, -1, null);
-        this.F = new ArrayList();
-        this.H = "";
-        this.C = null;
-        this.D = null;
-        this.E = mediaArea;
+    public void setClearsInputField(boolean z) {
+        this.h = z;
     }
 
-    @Override // v5b
-    public final void j() {
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        df0 df0Var = this.a;
+        if ((df0Var.getImageReceiver().f1 != 0) != z) {
+            df0Var.getImageReceiver().f1 = z ? 1 : 0;
+            df0Var.invalidate();
+        }
+        super.setPressed(z);
     }
 
-    @Override // v5b
-    public final void s() {
-    }
-
-    @Override // v5b
-    public final void x() {
+    public void setScaled(boolean z) {
+        this.e = z;
+        this.d = System.currentTimeMillis();
+        invalidate();
     }
 }

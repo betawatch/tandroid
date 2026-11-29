@@ -1,62 +1,86 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class jsc extends a8c {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class jsc implements rfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ytc b;
 
-    static {
-        a8c.h(new jsc());
+    public /* synthetic */ jsc(ytc ytcVar, byte b) {
+        this.a = b;
+        this.b = ytcVar;
     }
 
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        ksc kscVar = (ksc) view;
-        wsc wscVar = kscVar.y0;
-        if (wscVar != null) {
-            wscVar.h.remove(kscVar);
+    @Override // rfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        byte b2 = 3;
+        ytc ytcVar = this.b;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) obj;
+                ytcVar.E0.setClickable(!bool.booleanValue());
+                ytcVar.F0.setClickable(!bool.booleanValue());
+                if (bool.booleanValue()) {
+                    ytcVar.f0 = 1;
+                    ytcVar.s0.setPosition(1);
+                    ytcVar.s0.post(new gsc(ytcVar, b2));
+                    break;
+                }
+                break;
+            case 1:
+                ytcVar.l0 = ((String) obj).trim().toLowerCase(Locale.ROOT);
+                scc[] sccVarArr = ytcVar.u0;
+                scc sccVar = sccVarArr[1];
+                if (sccVar != null) {
+                    ytc.c1(sccVar, true);
+                    sccVarArr[1].x0(0);
+                    sccVarArr[1].post(new gsc(ytcVar, b2));
+                    break;
+                }
+                break;
+            case 2:
+                float floatValue = ((Float) obj).floatValue();
+                if (ytcVar.D0 != floatValue) {
+                    ytcVar.D0 = floatValue;
+                    float x = bq1.x(floatValue, 0.6f, 1.0f, 0.0f);
+                    int i = 0;
+                    while (true) {
+                        int childCount = ytcVar.C0.getChildCount();
+                        qrb qrbVar = ytcVar.C0;
+                        if (i >= childCount) {
+                            qrbVar.setImportantForAccessibility(floatValue != 0.0f ? 4 : 0);
+                            ytcVar.C0.requestLayout();
+                            break;
+                        } else {
+                            View childAt = qrbVar.getChildAt(i);
+                            childAt.setAlpha(x);
+                            childAt.setPivotY(0.0f);
+                            childAt.setScaleY(1.0f - floatValue);
+                            i++;
+                        }
+                    }
+                }
+                break;
+            case 3:
+                ytcVar.F0((String) obj);
+                break;
+            default:
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!ytcVar.isFinished) {
+                    if (user != null) {
+                        ytcVar.presentFragment(new jxc(user));
+                        break;
+                    } else {
+                        hm.c3(new gsc(ytcVar, (byte) 9));
+                        break;
+                    }
+                }
+                break;
         }
-        ValueAnimator valueAnimator = kscVar.B0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        kscVar.z0 = 1.0f;
-        kscVar.E.setAlpha(1.0f);
-        kscVar.x0 = (TL_wallet.nftItem) b8cVar.H;
-        kscVar.y0 = (wsc) b8cVar.I;
-        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
-        savedStarGift.gift = kscVar.x0.gift;
-        kscVar.k(false, true, 0.0f);
-        kscVar.i(savedStarGift, true, false);
-        wsc wscVar2 = kscVar.y0;
-        if (wscVar2 != null) {
-            wscVar2.i(kscVar);
-        }
-    }
-
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        ksc kscVar = new ksc(i, vnbVar, context);
-        kscVar.z0 = 1.0f;
-        kscVar.setStateListAnimator(null);
-        kscVar.setWillNotDraw(false);
-        return kscVar;
-    }
-
-    @Override // a8c
-    public final boolean e(b8c b8cVar, b8c b8cVar2) {
-        return TextUtils.equals(((TL_wallet.nftItem) b8cVar.H).address, ((TL_wallet.nftItem) b8cVar2.H).address);
-    }
-
-    @Override // a8c
-    public final boolean f() {
-        return true;
     }
 }

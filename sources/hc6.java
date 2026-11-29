@@ -1,51 +1,23 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.net.Uri;
+import java.util.Map;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class hc6 extends v79 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uc6 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class hc6 {
+    public long a;
+    public v83 b;
+    public long c;
+    public Uri d;
+    public Map e = gc9.h;
+    public long f;
+    public long g;
 
-    public /* synthetic */ hc6(uc6 uc6Var, byte b) {
-        this.a = b;
-        this.b = uc6Var;
-    }
-
-    @Override // v79
-    public final void a(RecyclerView recyclerView, int i) {
-        byte b = this.a;
-        uc6 uc6Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1 && uc6Var.u0 && uc6Var.v0) {
-                    hl.t1(uc6Var.getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            default:
-                boolean z = i != 0;
-                uc6Var.N = z;
-                if (!z && uc6Var.I != null) {
-                    uc6Var.I = null;
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // v79
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                uc6 uc6Var = this.b;
-                uc6Var.N0(false);
-                if (uc6Var.I != null) {
-                    uc6Var.K += i2;
-                    break;
-                }
-                break;
-        }
+    public hc6(long j, v83 v83Var, long j2) {
+        this.a = j;
+        this.b = v83Var;
+        this.d = v83Var.a;
+        this.c = j2;
     }
 }

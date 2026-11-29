@@ -1,67 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class wme extends s6e {
-    private static final wme zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private int zzg;
-    private int zzh;
-
-    static {
-        wme wmeVar = new wme();
-        zzb = wmeVar;
-        s6e.k(wme.class, wmeVar);
+public abstract class wme {
+    public static final long a(long j) {
+        long j2 = (j << 1) + 1;
+        int i = kt3.d;
+        int i2 = mt3.a;
+        return j2;
     }
 
-    public static void o(wme wmeVar, uoe uoeVar) {
-        wmeVar.zzh = uoeVar.a;
-        wmeVar.zzd |= 2;
+    public static final long b(long j) {
+        long j2 = j << 1;
+        int i = kt3.d;
+        int i2 = mt3.a;
+        return j2;
     }
 
-    public static /* synthetic */ void p(wme wmeVar, wse wseVar) {
-        wmeVar.zzf = wseVar;
-        wmeVar.zze = 4;
-    }
-
-    public static /* synthetic */ void q(wme wmeVar, uve uveVar) {
-        wmeVar.zzf = uveVar;
-        wmeVar.zze = 3;
-    }
-
-    public static /* synthetic */ void r(wme wmeVar, int i) {
-        wmeVar.zzg = i - 1;
-        wmeVar.zzd |= 1;
-    }
-
-    public static eme s() {
-        return (eme) zzb.f();
-    }
-
-    @Override // s6e
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static final long c(int i, ot3 ot3Var) {
+        if (ot3Var.compareTo(ot3.d) > 0) {
+            return d(i, ot3Var);
         }
-        if (i2 == 2) {
-            return new lfe(zzb, "\u0004\u0005\u0001\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005᠌\u0001", new Object[]{"zzf", "zze", "zzd", "zzg", ovd.c, cre.class, uve.class, wse.class, "zzh", ovd.e});
-        }
-        if (i2 == 3) {
-            return new wme();
-        }
-        if (i2 == 4) {
-            return new eme(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        return b(TimeUnit.NANOSECONDS.convert(i, ot3Var.a));
     }
 
-    public final wse n() {
-        return this.zze == 4 ? (wse) this.zzf : wse.o();
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0035, code lost:
+    
+        if (r5 > 4611686018427387903L) goto L12;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final long d(long j, ot3 ot3Var) {
+        TimeUnit timeUnit = ot3Var.a;
+        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
+        long convert = timeUnit.convert(4611686018426999999L, timeUnit2);
+        if ((-convert) <= j && j <= convert) {
+            return b(timeUnit2.convert(j, timeUnit));
+        }
+        long convert2 = TimeUnit.MILLISECONDS.convert(j, timeUnit);
+        long j2 = convert2 >= -4611686018427387903L ? 4611686018427387903L : -4611686018427387903L;
+        convert2 = j2;
+        return a(convert2);
     }
 }

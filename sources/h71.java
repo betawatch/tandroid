@@ -1,92 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class h71 extends nic {
-    public n8 a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ vy4 c;
-    public final /* synthetic */ e d;
-    public final /* synthetic */ wka e;
-    public final /* synthetic */ w71 f;
+public final /* synthetic */ class h71 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z71 b;
+    public final /* synthetic */ p c;
+    public final /* synthetic */ p71 d;
 
-    public h71(w71 w71Var, Context context, vy4 vy4Var, e eVar, wka wkaVar) {
-        this.f = w71Var;
-        this.b = context;
-        this.c = vy4Var;
-        this.d = eVar;
-        this.e = wkaVar;
+    public /* synthetic */ h71(z71 z71Var, p pVar, p71 p71Var, byte b) {
+        this.a = b;
+        this.b = z71Var;
+        this.c = pVar;
+        this.d = p71Var;
     }
 
-    @Override // nic
-    public final void b(View view, int i, int i2) {
-        w71 w71Var = this.f;
-        d79 a = w71Var.a(view);
-        ArrayList arrayList = w71Var.f;
-        a.setAdapter(((u71) arrayList.get(i)).c);
-        if (((u71) arrayList.get(i)).b == 1 || ((u71) arrayList.get(i)).b == 4) {
-            view.getContext();
-            a.setLayoutManager(new u55(3));
-        } else {
-            view.getContext();
-            a.setLayoutManager(new x46());
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                Utilities.e.c(new h71(this.b, this.c, this.d, (byte) 1));
+                break;
+            default:
+                this.b.g0(this.c, this.d);
+                break;
         }
-        a.setTag(Integer.valueOf(((u71) arrayList.get(i)).b));
-        view.setTag(Integer.valueOf(((u71) arrayList.get(i)).b));
-        if (this.e != null) {
-            ((h79) w71Var.n).M(view);
-        }
-    }
-
-    @Override // nic
-    public final View d(int i) {
-        Context context = this.b;
-        d79 d79Var = new d79(context, null);
-        vy4 vy4Var = this.c;
-        if (vy4Var != null) {
-            vy4Var.b(d79Var);
-        }
-        zb3 zb3Var = (zb3) d79Var.getItemAnimator();
-        zb3Var.C = false;
-        zb3Var.m = false;
-        d79Var.setClipToPadding(false);
-        if (i != 1 && i != 4 && vy4Var != null) {
-            d79Var.setSections(false);
-        }
-        d79Var.setCaptureSectionsDecoratorAllowed(true);
-        w71 w71Var = this.f;
-        if (i == 1) {
-            d79Var.setPadding(hl.L(2.0f), 0, 0, w71Var.w);
-        } else {
-            d79Var.setPadding(0, 0, 0, w71Var.w);
-        }
-        d79Var.setOnItemClickListener(new g71(this, d79Var));
-        d79Var.setOnItemLongClickListener(new ie((Object) this, (Object) d79Var, (Object) this.d, (byte) 9));
-        return this.e == null ? d79Var : new v71(d79Var, context);
-    }
-
-    @Override // nic
-    public final int e() {
-        return this.f.f.size();
-    }
-
-    @Override // nic
-    public final int f(int i) {
-        return ((u71) this.f.f.get(i)).b;
-    }
-
-    @Override // nic
-    public final CharSequence g(int i) {
-        return ((u71) this.f.f.get(i)).a;
-    }
-
-    @Override // nic
-    public final int h(int i) {
-        return ((u71) this.f.f.get(i)).b;
     }
 }

@@ -1,13 +1,25 @@
 // default package
 
-import android.graphics.RectF;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class bgb {
-    public final RectF a;
+public final class bgb implements dz5 {
+    public static final bgb a = new bgb();
+    public static final cp8 b = new cp8("kotlin.String", bp8.f);
 
-    public bgb(RectF rectF) {
-        this.a = rectF;
+    @Override // dz5
+    public final void b(c40 c40Var, Object obj) {
+        String str = (String) obj;
+        str.getClass();
+        c40Var.k(str);
+    }
+
+    @Override // dz5
+    public final Object c(hof hofVar) {
+        return hofVar.m();
+    }
+
+    @Override // dz5
+    public final hba d() {
+        return b;
     }
 }

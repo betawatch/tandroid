@@ -1,74 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class mx implements pe3 {
-    public final char a;
+import android.app.Activity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.o;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public mx(byte b) {
-        this('*');
-        switch (b) {
-            case 1:
-                this('_');
-                break;
-            default:
-                break;
-        }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class mx extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public boolean c;
+    public final boolean d;
+
+    public mx(o oVar, Activity activity, boolean z) {
+        super(activity);
+        this.d = z;
+        setTag(90);
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        te4.u(12.0f, z ? 2131746613 : 2131746614, 1, textView, null);
+        textView.setGravity(17);
+        textView.setPadding(hm.L(18.0f), 0, hm.L(18.0f), 0);
+        addView(textView, dve.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        textView2.setTextSize(1, 12.0f);
+        textView2.setGravity(19);
+        textView2.setPadding(hm.L(18.0f), 0, hm.L(18.0f), 0);
+        addView(textView2, dve.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
     }
 
-    @Override // pe3
-    public final void a(qkb qkbVar, qkb qkbVar2, int i) {
-        String.valueOf(this.a);
-        p24 p24Var = i == 1 ? new p24((byte) 0) : new p24((byte) 3);
-        yi6 yi6Var = (yi6) qkbVar.f;
-        while (yi6Var != null && yi6Var != qkbVar2) {
-            yi6 yi6Var2 = (yi6) yi6Var.f;
-            p24Var.b(yi6Var);
-            yi6Var = yi6Var2;
-        }
-        p24Var.g();
-        yi6 yi6Var3 = (yi6) qkbVar.f;
-        p24Var.f = yi6Var3;
-        if (yi6Var3 != null) {
-            yi6Var3.e = p24Var;
-        }
-        p24Var.e = qkbVar;
-        qkbVar.f = p24Var;
-        yi6 yi6Var4 = (yi6) qkbVar.b;
-        p24Var.b = yi6Var4;
-        if (((yi6) p24Var.f) == null) {
-            yi6Var4.d = p24Var;
-        }
-    }
-
-    @Override // pe3
-    public final char b() {
-        return this.a;
-    }
-
-    @Override // pe3
-    public final int c() {
-        return 1;
-    }
-
-    @Override // pe3
-    public final int d(oe3 oe3Var, oe3 oe3Var2) {
-        if (oe3Var.d || oe3Var2.c) {
-            int i = oe3Var2.h;
-            if (i % 3 != 0 && (oe3Var.h + i) % 3 == 0) {
-                return 0;
-            }
-        }
-        return (oe3Var.g < 2 || oe3Var2.g < 2) ? 1 : 2;
-    }
-
-    @Override // pe3
-    public final char e() {
-        return this.a;
-    }
-
-    public mx(char c) {
-        this.a = c;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(44.0f), TLObject.FLAG_30));
     }
 }

@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class toe implements zq7 {
-    public static final toe a = new toe();
-
-    static {
-        xnb.y(xnb.p(xmd.class, new skd(1)));
+public final class toe extends f8e {
+    public final void c(mqe mqeVar) {
+        b();
+        fpe.q((fpe) this.b, (fre) mqeVar.a());
     }
 
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public final void d(vye vyeVar) {
+        b();
+        fpe.s((fpe) this.b, (dze) vyeVar.a());
     }
 }

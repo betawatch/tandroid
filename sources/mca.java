@@ -1,27 +1,63 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class mca extends e {
-    @Override // org.telegram.ui.ActionBar.e
-    public final Context getContext() {
-        return hl.W(LaunchActivity.H1);
+public final class mca {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final String b;
+    public final Bundle c;
+
+    static {
+        String str = ifc.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final int getCurrentAccount() {
-        return this.currentAccount;
+    public mca(String str, int i, Bundle bundle) {
+        boolean z = true;
+        if (i >= 0 && i != 1) {
+            z = false;
+        }
+        kze.f(z);
+        this.a = i;
+        this.b = str;
+        this.c = bundle;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final Activity getParentActivity() {
-        Activity W = hl.W(a.b);
-        return W == null ? LaunchActivity.H1 : W;
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(d, this.a);
+        bundle.putString(e, this.b);
+        Bundle bundle2 = this.c;
+        if (!bundle2.isEmpty()) {
+            bundle.putBundle(f, bundle2);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof mca)) {
+            return false;
+        }
+        mca mcaVar = (mca) obj;
+        return this.a == mcaVar.a && Objects.equals(this.b, mcaVar.b);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), this.b);
+    }
+
+    public mca(int i) {
+        this("no error message provided", i, Bundle.EMPTY);
     }
 }

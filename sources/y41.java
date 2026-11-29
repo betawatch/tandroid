@@ -1,110 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public class y41 extends p66 {
-    public final Path M;
-    public final RectF N;
-    public z41 O;
-    public z41 P;
+public final class y41 {
+    public static volatile y41[] g = new y41[4];
+    public static final Object[] h = new Object[4];
+    public final int a;
+    public long b;
+    public TL_account.connectedBots c;
+    public final ArrayList d = new ArrayList();
+    public boolean e;
+    public boolean f;
 
-    public y41(Context context) {
-        super(context, null);
-        this.M = new Path();
-        this.N = new RectF();
+    static {
+        for (int i = 0; i < 4; i++) {
+            h[i] = new Object();
+        }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.P == null || getMeasuredWidth() <= 0) {
+    public y41(int i) {
+        this.a = i;
+    }
+
+    public static y41 a(int i) {
+        y41 y41Var;
+        y41 y41Var2 = g[i];
+        if (y41Var2 != null) {
+            return y41Var2;
+        }
+        synchronized (h[i]) {
+            y41Var = g[i];
+            if (y41Var == null) {
+                y41[] y41VarArr = g;
+                y41 y41Var3 = new y41(i);
+                y41VarArr[i] = y41Var3;
+                y41Var = y41Var3;
+            }
+        }
+        return y41Var;
+    }
+
+    public final void b() {
+        this.f = false;
+        c(null);
+    }
+
+    public final void c(rfc rfcVar) {
+        boolean z;
+        if (rfcVar != null) {
+            this.d.add(rfcVar);
+        }
+        if (this.e) {
             return;
         }
-        SpannableString spannableString = new SpannableString(" btn");
-        spannableString.setSpan(this.P, 1, spannableString.length(), 33);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(TextUtils.ellipsize(getText(), getPaint(), (((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - this.P.a()) - hl.L(4.0f), TextUtils.TruncateAt.END));
-        spannableStringBuilder.append((CharSequence) spannableString);
-        setText(spannableStringBuilder);
-        this.P = null;
+        if (System.currentTimeMillis() - this.b > 60000 || !(z = this.f)) {
+            this.e = true;
+            ConnectionsManager.getInstance(this.a).sendRequest(new TL_account.getConnectedBots(), new zf(this, (byte) 8));
+        } else if (z) {
+            d();
+        }
     }
 
-    @Override // p66, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        z41 z41Var;
-        Runnable runnable;
-        z41 z41Var2;
-        Layout layout;
-        int action = motionEvent.getAction();
-        float x = motionEvent.getX() - getPaddingLeft();
-        int y = ((int) motionEvent.getY()) - getPaddingTop();
-        if ((getText() instanceof Spanned) && (layout = getLayout()) != null && y >= 0 && y < layout.getHeight()) {
-            int lineForVertical = layout.getLineForVertical(y);
-            Spanned spanned = (Spanned) getText();
-            z41[] z41VarArr = (z41[]) spanned.getSpans(layout.getLineStart(lineForVertical), layout.getLineEnd(lineForVertical), z41.class);
-            for (int i = 0; i < z41VarArr.length; i++) {
-                z41Var = z41VarArr[i];
-                int spanStart = spanned.getSpanStart(z41Var);
-                int spanEnd = spanned.getSpanEnd(z41Var);
-                Path path = this.M;
-                layout.getSelectionPath(spanStart, spanEnd, path);
-                RectF rectF = this.N;
-                path.computeBounds(rectF, true);
-                if (rectF.contains(x, y)) {
-                    break;
+    public final void d() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i >= arrayList.size()) {
+                arrayList.clear();
+                op7.f(this.a).k(op7.c4, new Object[0]);
+                return;
+            } else {
+                if (arrayList.get(i) != null) {
+                    ((rfc) arrayList.get(i)).a(this.c);
                 }
+                i++;
             }
         }
-        z41Var = null;
-        if (action == 0) {
-            this.O = z41Var;
-            if (z41Var != null) {
-                v41 v41Var = z41Var.e;
-                if (v41Var == null) {
-                    v41Var = new v41(this);
-                    z41Var.e = v41Var;
-                }
-                v41Var.c(true);
-                return true;
-            }
-        } else if (action == 1 || action == 3) {
-            z41 z41Var3 = this.O;
-            if (z41Var3 != null) {
-                v41 v41Var2 = z41Var3.e;
-                if (v41Var2 == null) {
-                    v41Var2 = new v41(this);
-                    z41Var3.e = v41Var2;
-                }
-                v41Var2.c(false);
-                if (action == 1 && (runnable = this.O.d) != null) {
-                    runnable.run();
-                }
-            }
-            this.O = null;
-        } else if (action == 2 && (z41Var2 = this.O) != null && z41Var2 != z41Var) {
-            v41 v41Var3 = z41Var2.e;
-            if (v41Var3 == null) {
-                v41Var3 = new v41(this);
-                z41Var2.e = v41Var3;
-            }
-            v41Var3.c(false);
-            this.O = null;
-        }
-        return this.O != null || super.onTouchEvent(motionEvent);
-    }
-
-    public y41(Context context, vnb vnbVar) {
-        super(context, vnbVar);
-        this.M = new Path();
-        this.N = new RectF();
     }
 }

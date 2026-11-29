@@ -1,27 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class zj8 {
-    public final String a;
+import android.animation.ValueAnimator;
 
-    public zj8(String str) {
-        str.getClass();
-        this.a = str;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zj8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ik8 b;
+
+    public /* synthetic */ zj8(ik8 ik8Var, byte b) {
+        this.a = b;
+        this.b = ik8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof zj8)) {
-            return false;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ik8 ik8Var = this.b;
+        switch (b) {
+            case 0:
+                ik8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                ik8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
         }
-        return ur5.a(this.a, ((zj8) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a;
     }
 }

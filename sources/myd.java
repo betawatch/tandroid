@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.List;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class myd implements zq7 {
-    public static final myd a = new myd();
-
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class myd {
+    public static String a(String str) {
+        List list = null;
+        if (str != null) {
+            return ufb.s(new ufb(str, list));
         }
-        throw null;
+        no5.i("applicationId cannot be null");
+        return null;
     }
 }

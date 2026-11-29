@@ -1,70 +1,126 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.lang.reflect.Field;
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class edc implements ez9 {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final int f;
+public abstract class edc {
+    public final Unsafe a;
 
-    public edc(long[] jArr, long[] jArr2, long j, long j2, long j3) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
-        this.f = cue.a(j3 - j2, j);
+    public double A(Object obj, long j) {
+        return this.a.getDouble(obj, j);
     }
 
-    @Override // ez9
-    public final long a() {
-        return this.e;
+    public byte B(long j, Object obj) {
+        return this.a.getByte(obj, j);
     }
 
-    @Override // ez9
-    public final long b() {
-        return this.d;
+    public boolean a(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
     }
 
-    @Override // zy9
-    public final boolean c() {
-        return true;
+    public double b(long j, Object obj) {
+        return this.a.getDouble(obj, j);
     }
 
-    @Override // zy9
-    public final boolean d() {
-        return false;
+    public float c(long j, Object obj) {
+        return this.a.getFloat(obj, j);
     }
 
-    @Override // zy9
-    public final yy9 e(long j) {
-        long[] jArr = this.a;
-        int f = gcc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long[] jArr2 = this.b;
-        bz9 bz9Var = new bz9(j2, jArr2[f]);
-        if (j2 >= j || f == jArr.length - 1) {
-            return new yy9(bz9Var, bz9Var);
+    public void d(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
+    }
+
+    public void e(long j, Object obj, byte b) {
+        this.a.putByte(obj, j, b);
+    }
+
+    public void f(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    public void g(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    public boolean h() {
+        Unsafe unsafe = this.a;
+        if (unsafe == null) {
+            return false;
         }
-        int i = f + 1;
-        return new yy9(bz9Var, new bz9(jArr[i], jArr2[i]));
+        try {
+            Class<?> cls = unsafe.getClass();
+            cls.getMethod("objectFieldOffset", Field.class);
+            cls.getMethod("arrayBaseOffset", Class.class);
+            cls.getMethod("arrayIndexScale", Class.class);
+            Class<?> cls2 = Long.TYPE;
+            cls.getMethod("getInt", Object.class, cls2);
+            cls.getMethod("putInt", Object.class, cls2, Integer.TYPE);
+            cls.getMethod("getLong", Object.class, cls2);
+            cls.getMethod("putLong", Object.class, cls2, cls2);
+            cls.getMethod("getObject", Object.class, cls2);
+            cls.getMethod("putObject", Object.class, cls2, Object.class);
+            return true;
+        } catch (Throwable th) {
+            fdc.i(th);
+            return false;
+        }
     }
 
-    @Override // ez9
-    public final long f(long j) {
-        return this.a[gcc.f(this.b, j, true)];
+    public abstract boolean i();
+
+    public byte j(long j, Object obj) {
+        return this.a.getByte(obj, j);
     }
 
-    @Override // ez9
-    public final int g() {
-        return this.f;
+    public abstract double k(Object obj, long j);
+
+    public void l(long j, Object obj, byte b) {
+        this.a.putByte(obj, j, b);
     }
 
-    @Override // zy9
-    public final long h() {
-        return this.c;
+    public void m(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    public void n(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    public void o(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
+    }
+
+    public abstract float p(Object obj, long j);
+
+    public boolean q(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
+    }
+
+    public float r(long j, Object obj) {
+        return this.a.getFloat(obj, j);
+    }
+
+    public abstract void s(Object obj, long j, boolean z);
+
+    public double t(long j, Object obj) {
+        return this.a.getDouble(obj, j);
+    }
+
+    public abstract void u(Object obj, long j, byte b);
+
+    public abstract void v(Object obj, long j, double d);
+
+    public abstract void w(Object obj, long j, float f);
+
+    public abstract boolean x(Object obj, long j);
+
+    public boolean y(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
+    }
+
+    public float z(long j, Object obj) {
+        return this.a.getFloat(obj, j);
     }
 }

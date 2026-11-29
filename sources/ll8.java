@@ -1,32 +1,45 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
+import android.view.View;
+import android.widget.RelativeLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.PopupNotificationActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ll8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PremiumPreviewFragment b;
+public final class ll8 extends RelativeLayout {
+    public final /* synthetic */ PopupNotificationActivity a;
 
-    public /* synthetic */ ll8(PremiumPreviewFragment premiumPreviewFragment, byte b) {
-        this.a = b;
-        this.b = premiumPreviewFragment;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ll8(PopupNotificationActivity popupNotificationActivity, PopupNotificationActivity popupNotificationActivity2) {
+        super(popupNotificationActivity2);
+        this.a = popupNotificationActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        PremiumPreviewFragment premiumPreviewFragment = this.b;
-        switch (b) {
-            case 0:
-                premiumPreviewFragment.a.postOnAnimation(new ll8(premiumPreviewFragment, (byte) 2));
-                break;
-            case 1:
-                premiumPreviewFragment.getMediaDataController().T0(false);
-                break;
-            default:
-                premiumPreviewFragment.m0();
-                break;
+    @Override // android.widget.RelativeLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getTag() instanceof String) {
+                int left = childAt.getLeft();
+                PopupNotificationActivity popupNotificationActivity = this.a;
+                childAt.layout(left, hm.L(3.0f) + popupNotificationActivity.b.getTop(), childAt.getRight(), popupNotificationActivity.b.getBottom());
+            }
+        }
+    }
+
+    @Override // android.widget.RelativeLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        PopupNotificationActivity popupNotificationActivity = this.a;
+        int measuredWidth = popupNotificationActivity.b.getMeasuredWidth();
+        int measuredHeight = popupNotificationActivity.b.getMeasuredHeight();
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt.getTag() instanceof String) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight - hm.L(3.0f), TLObject.FLAG_30));
+            }
         }
     }
 }

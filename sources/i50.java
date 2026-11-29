@@ -1,13 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class i50 implements zq7 {
-    public static final i50 a = new i50();
-    public static final sa4 b = sa4.c("logRequest");
+import android.media.AudioTrack;
+import android.media.AudioTrack$StreamEventCallback;
 
-    @Override // l34
-    public final void a(Object obj, Object obj2) {
-        ((ar7) obj2).a(b, ((y70) ((bh0) obj)).a);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class i50 extends AudioTrack$StreamEventCallback {
+    public final /* synthetic */ j50 a;
+
+    public i50(j50 j50Var) {
+        this.a = j50Var;
+    }
+
+    public final void onDataRequest(AudioTrack audioTrack, int i) {
+        this.a.c.i.e(-1, new w00((byte) 4));
+    }
+
+    public final void onPresentationEnded(AudioTrack audioTrack) {
+        this.a.c.i.e(-1, new w00((byte) 5));
+    }
+
+    public final void onTearDown(AudioTrack audioTrack) {
+        this.a.c.i.e(-1, new w00((byte) 4));
     }
 }

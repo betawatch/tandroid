@@ -1,40 +1,45 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class dr2 implements i8a {
-    public final i8a a;
-    public final po5 b;
+public final class dr2 implements fy2 {
+    public static final dr2 b = new dr2(0);
+    public static final dr2 c = new dr2(1);
+    public final /* synthetic */ byte a;
 
-    public dr2(i8a i8aVar, List list) {
-        this.a = i8aVar;
-        this.b = po5.q(list);
+    public /* synthetic */ dr2(byte b2) {
+        this.a = b2;
     }
 
-    @Override // i8a
-    public final boolean e() {
-        return this.a.e();
+    @Override // fy2
+    public final sy2 getContext() {
+        switch (this.a) {
+            case 0:
+                throw new IllegalStateException("This continuation is already complete");
+            default:
+                return z34.a;
+        }
     }
 
-    @Override // i8a
-    public final long h() {
-        return this.a.h();
+    @Override // fy2
+    public final void resumeWith(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new IllegalStateException("This continuation is already complete");
+            default:
+                return;
+        }
     }
 
-    @Override // i8a
-    public final boolean s(xa6 xa6Var) {
-        return this.a.s(xa6Var);
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "This continuation is already complete";
+            default:
+                return super.toString();
+        }
     }
 
-    @Override // i8a
-    public final long t() {
-        return this.a.t();
-    }
-
-    @Override // i8a
-    public final void u(long j) {
-        this.a.u(j);
+    private final void a(Object obj) {
     }
 }

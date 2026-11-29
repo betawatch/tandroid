@@ -1,37 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class qlb extends ju3 {
-    public final /* synthetic */ rlb i2;
+public class qlb {
+    public int a;
+    public int b;
+    public int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qlb(rlb rlbVar, Context context) {
-        super(context);
-        this.i2 = rlbVar;
+    public qlb() {
+        c();
     }
 
-    @Override // cu3, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        g44 g44Var = this.i2.J;
-        if (g44Var == null || g44Var.getVisibility() != 0) {
-            return false;
+    public int a(zlb zlbVar, slb slbVar, llb llbVar, int i, boolean z) {
+        return this.a - llbVar.a(slbVar, i);
+    }
+
+    public void b(int i, int i2) {
+        this.a = Math.max(this.a, i);
+        this.b = Math.max(this.b, i2);
+    }
+
+    public void c() {
+        this.a = TLObject.FLAG_31;
+        this.b = TLObject.FLAG_31;
+        this.c = 2;
+    }
+
+    public int d(boolean z) {
+        if (!z) {
+            int i = this.c;
+            llb llbVar = zlb.U;
+            if ((i & 2) != 0) {
+                return 100000;
+            }
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // cu3, android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.i2.m();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.i2.m();
+        return this.a + this.b;
     }
 }

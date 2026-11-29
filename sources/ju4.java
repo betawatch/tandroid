@@ -1,200 +1,149 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.SurfaceTexture;
+import android.opengl.GLUtils;
+import javax.microedition.khronos.egl.EGL10;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.egl.EGLContext;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
+import javax.microedition.khronos.opengles.GL10;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class ju4 extends p3 {
-    private static final int MEMOIZED_SERIALIZED_SIZE_MASK = Integer.MAX_VALUE;
-    private static final int MUTABLE_FLAG_MASK = Integer.MIN_VALUE;
-    static final int UNINITIALIZED_HASH_CODE = 0;
-    static final int UNINITIALIZED_SERIALIZED_SIZE = Integer.MAX_VALUE;
-    private static Map<Object, ju4> defaultInstanceMap = new ConcurrentHashMap();
-    private int memoizedSerializedSize;
-    protected s9c unknownFields;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ju4 extends Thread {
+    public final SurfaceTexture a;
+    public volatile boolean b;
+    public boolean c;
+    public final /* synthetic */ ku4 d;
 
-    public ju4() {
-        this.memoizedHashCode = 0;
-        this.memoizedSerializedSize = -1;
-        this.unknownFields = s9c.f;
+    public ju4(ku4 ku4Var, SurfaceTexture surfaceTexture) {
+        this.d = ku4Var;
+        this.a = surfaceTexture;
     }
 
-    public static ju4 d(Class cls) {
-        ju4 ju4Var = defaultInstanceMap.get(cls);
-        if (ju4Var == null) {
+    public final void a() {
+        ku4 ku4Var;
+        au4 au4Var;
+        ku4 ku4Var2 = this.d;
+        EGL10 egl10 = (EGL10) EGLContext.getEGL();
+        ku4Var2.r = egl10;
+        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY);
+        ku4Var2.f = eglGetDisplay;
+        EGLDisplay eGLDisplay = EGL10.EGL_NO_DISPLAY;
+        EGL10 egl102 = ku4Var2.r;
+        if (eglGetDisplay == eGLDisplay) {
+            xjc.e(GLUtils.getEGLErrorString(egl102.eglGetError()), "eglGetDisplay failed ");
+            return;
+        }
+        if (!egl102.eglInitialize(eglGetDisplay, new int[2])) {
+            xjc.e(GLUtils.getEGLErrorString(ku4Var2.r.eglGetError()), "eglInitialize failed ");
+            return;
+        }
+        byte b = 1;
+        int[] iArr = new int[1];
+        EGLConfig[] eGLConfigArr = new EGLConfig[1];
+        int[] iArr2 = h44.l(ku4Var2.getContext()).h() ? new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 16, 12344} : new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 16, 12326, 0, 12338, 1, 12337, ku4Var2.getMsaaSamples(), 12344};
+        ku4Var2.s = null;
+        if (!h44.l(ku4Var2.getContext()).h() && ku4Var2.r.eglChooseConfig(ku4Var2.f, iArr2, eGLConfigArr, 1, iArr) && iArr[0] != 0) {
+            ku4Var2.s = eGLConfigArr[0];
+        } else if (!ku4Var2.r.eglChooseConfig(ku4Var2.f, new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 16, 12326, 0, 12344}, eGLConfigArr, 1, iArr)) {
+            d32.e(GLUtils.getEGLErrorString(ku4Var2.r.eglGetError()), "eglChooseConfig failed ");
+            return;
+        } else if (iArr[0] > 0) {
+            ku4Var2.s = eGLConfigArr[0];
+        }
+        EGLConfig eGLConfig = ku4Var2.s;
+        if (eGLConfig == null) {
+            qj4.k("eglConfig not initialized");
+            return;
+        }
+        int i = ku4Var2.T == 4 ? 3 : 2;
+        EGL10 egl103 = ku4Var2.r;
+        EGLDisplay eGLDisplay2 = ku4Var2.f;
+        EGLContext eGLContext = EGL10.EGL_NO_CONTEXT;
+        EGLContext eglCreateContext = egl103.eglCreateContext(eGLDisplay2, eGLConfig, eGLContext, new int[]{12440, i, 12344});
+        ku4Var2.n = eglCreateContext;
+        if (eglCreateContext == null || eglCreateContext == eGLContext) {
+            w3d.g(ku4Var2.r.eglGetError(), "eglCreateContext failed: ");
+            return;
+        }
+        ku4Var2.c();
+        ku4Var2.h = ku4Var2.r.eglCreateWindowSurface(ku4Var2.f, ku4Var2.s, ku4Var2.c, null);
+        ku4Var2.c();
+        EGLSurface eGLSurface = ku4Var2.h;
+        if (eGLSurface == null || eGLSurface == EGL10.EGL_NO_SURFACE) {
+            int eglGetError = ku4Var2.r.eglGetError();
+            if (eglGetError != 12299) {
+                xjc.e(GLUtils.getEGLErrorString(eglGetError), "eglCreateWindowSurface failed ");
+                return;
+            }
+            fd4.d("eglCreateWindowSurface returned EGL10.EGL_BAD_NATIVE_WINDOW");
+        } else if (!ku4Var2.r.eglMakeCurrent(ku4Var2.f, eGLSurface, eGLSurface, ku4Var2.n)) {
+            xjc.e(GLUtils.getEGLErrorString(ku4Var2.r.eglGetError()), "eglMakeCurrent failed ");
+            return;
+        } else {
+            ku4Var2.c();
+            ku4Var2.w = (GL10) ku4Var2.n.getGL();
+            ku4Var2.c();
+        }
+        this.d.d();
+        long nanoTime = System.nanoTime();
+        while (!this.b) {
+            synchronized (this.d) {
+                if (this.d.I && (au4Var = (ku4Var = this.d).b) != null) {
+                    ku4Var.f(au4Var);
+                    this.d.I = false;
+                }
+            }
+            ku4 ku4Var3 = this.d;
+            if (ku4Var3.b != null && !ku4Var3.H) {
+                long nanoTime2 = System.nanoTime();
+                this.d.e((nanoTime2 - nanoTime) / 1.0E9f);
+                if (!this.c) {
+                    this.c = true;
+                    hm.c3(new iu4(this, b));
+                }
+                nanoTime = nanoTime2;
+            }
             try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                ju4Var = defaultInstanceMap.get(cls);
-            } catch (ClassNotFoundException e) {
-                su3.f("Class initialization cannot fail.", e);
-                return null;
+                ku4 ku4Var4 = this.d;
+                if (ku4Var4.b == null || ku4Var4.H) {
+                    Thread.sleep(100L);
+                } else {
+                    long nanoTime3 = this.d.x - (System.nanoTime() - nanoTime);
+                    if (nanoTime3 > 0) {
+                        Thread.sleep(nanoTime3 / 1000000, (int) (nanoTime3 % 1000000));
+                    }
+                }
+            } catch (InterruptedException unused) {
             }
         }
-        if (ju4Var != null) {
-            return ju4Var;
-        }
-        try {
-            ju4 ju4Var2 = (ju4) ((ju4) dac.a.allocateInstance(cls)).c(6);
-            if (ju4Var2 != null) {
-                defaultInstanceMap.put(cls, ju4Var2);
-                return ju4Var2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r4v4, types: [ku4] */
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        synchronized (this.d.d) {
+            if (this.b) {
+                return;
             }
-            grb.g();
-            return null;
-        } catch (InstantiationException e2) {
-            vr9.l(e2);
-            return null;
-        }
-    }
-
-    public static Object e(Method method, ju4 ju4Var, Object... objArr) {
-        try {
-            return method.invoke(ju4Var, objArr);
-        } catch (IllegalAccessException e) {
-            grb.j("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
+            ku4 ku4Var = this.d;
+            ku4Var.c = this.a;
+            ku4Var.I = true;
+            try {
+                try {
+                    a();
+                } catch (Exception e) {
+                    if (!this.b) {
+                        fd4.g(e, true);
+                        hm.c3(new iu4(this, (byte) 0));
+                    }
+                }
+            } finally {
+                this.d.i();
             }
-            if (cause instanceof Error) {
-                throw ((Error) cause);
-            }
-            grb.j("Unexpected exception thrown by generated accessor method.", cause);
-            return null;
         }
-    }
-
-    public static final boolean f(ju4 ju4Var, boolean z) {
-        byte byteValue = ((Byte) ju4Var.c(1)).byteValue();
-        if (byteValue == 1) {
-            return true;
-        }
-        if (byteValue == 0) {
-            return false;
-        }
-        ow8 ow8Var = ow8.c;
-        ow8Var.getClass();
-        boolean d = ow8Var.a(ju4Var.getClass()).d(ju4Var);
-        if (z) {
-            ju4Var.c(2);
-        }
-        return d;
-    }
-
-    public static void j(Class cls, ju4 ju4Var) {
-        ju4Var.h();
-        defaultInstanceMap.put(cls, ju4Var);
-    }
-
-    @Override // p3
-    public final int a(fu9 fu9Var) {
-        int h;
-        int h2;
-        if (g()) {
-            if (fu9Var == null) {
-                ow8 ow8Var = ow8.c;
-                ow8Var.getClass();
-                h2 = ow8Var.a(getClass()).h(this);
-            } else {
-                h2 = fu9Var.h(this);
-            }
-            if (h2 >= 0) {
-                return h2;
-            }
-            grb.i(uh9.k(h2, "serialized size must be non-negative, was "));
-            return 0;
-        }
-        int i = this.memoizedSerializedSize;
-        if ((i & ConnectionsManager.DEFAULT_DATACENTER_ID) != Integer.MAX_VALUE) {
-            return i & ConnectionsManager.DEFAULT_DATACENTER_ID;
-        }
-        if (fu9Var == null) {
-            ow8 ow8Var2 = ow8.c;
-            ow8Var2.getClass();
-            h = ow8Var2.a(getClass()).h(this);
-        } else {
-            h = fu9Var.h(this);
-        }
-        k(h);
-        return h;
-    }
-
-    @Override // p3
-    public final void b(xk2 xk2Var) {
-        ow8 ow8Var = ow8.c;
-        ow8Var.getClass();
-        fu9 a = ow8Var.a(getClass());
-        z8d z8dVar = xk2Var.a;
-        if (z8dVar == null) {
-            z8dVar = new z8d(xk2Var);
-        }
-        a.g(this, z8dVar);
-    }
-
-    public abstract Object c(int i);
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        ow8 ow8Var = ow8.c;
-        ow8Var.getClass();
-        return ow8Var.a(getClass()).e(this, (ju4) obj);
-    }
-
-    public final boolean g() {
-        return (this.memoizedSerializedSize & Integer.MIN_VALUE) != 0;
-    }
-
-    public final void h() {
-        this.memoizedSerializedSize &= ConnectionsManager.DEFAULT_DATACENTER_ID;
-    }
-
-    public final int hashCode() {
-        if (g()) {
-            ow8 ow8Var = ow8.c;
-            ow8Var.getClass();
-            return ow8Var.a(getClass()).f(this);
-        }
-        int i = this.memoizedHashCode;
-        if (i != 0) {
-            return i;
-        }
-        ow8 ow8Var2 = ow8.c;
-        ow8Var2.getClass();
-        int f = ow8Var2.a(getClass()).f(this);
-        this.memoizedHashCode = f;
-        return f;
-    }
-
-    public final ju4 i() {
-        return (ju4) c(4);
-    }
-
-    public final void k(int i) {
-        if (i >= 0) {
-            this.memoizedSerializedSize = (this.memoizedSerializedSize & Integer.MIN_VALUE) | (i & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        } else {
-            grb.i(uh9.k(i, "serialized size must be non-negative, was "));
-        }
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        char[] cArr = e47.a;
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        e47.c(this, sb, 0);
-        return sb.toString();
     }
 }

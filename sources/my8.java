@@ -1,25 +1,18 @@
 // default package
 
-import android.graphics.PointF;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class my8 extends zp4 {
+    public final /* synthetic */ ry8 b;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class my8 {
-    public final String a;
-    public final PointF[] b;
-    public final float c;
-    public final float d;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public my8(ry8 ry8Var, s1a s1aVar) {
+        super(s1aVar);
+        this.b = ry8Var;
+    }
 
-    public my8(String str, PointF[] pointFArr) {
-        this.a = str;
-        this.b = pointFArr;
-        float f = 0.0f;
-        float f2 = 0.0f;
-        for (PointF pointF : pointFArr) {
-            f += pointF.x;
-            f2 += pointF.y;
-        }
-        this.c = f / pointFArr.length;
-        this.d = f2 / pointFArr.length;
+    @Override // zp4, s1a
+    public final long h() {
+        return this.b.U;
     }
 }

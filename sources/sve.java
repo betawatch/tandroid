@@ -1,20 +1,23 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class sve {
-    public static final void a(int i, int i2, o8a o8aVar) {
-        o8aVar.getClass();
-        ArrayList arrayList = new ArrayList();
-        int i3 = i2 & (~i);
-        for (int i4 = 0; i4 < 32; i4++) {
-            if ((i3 & 1) != 0) {
-                arrayList.add(o8aVar.g(i4));
-            }
-            i3 >>>= 1;
-        }
-        throw new jg7(o8aVar.a(), arrayList);
+    public static lr2 a(String str, String str2) {
+        ab0 ab0Var = new ab0(str, str2);
+        kr2 b = lr2.b(ab0.class);
+        b.e = true;
+        b.f = new jr2(ab0Var, (byte) 1);
+        return b.b();
+    }
+
+    public static lr2 b(String str, et3 et3Var) {
+        kr2 b = lr2.b(ab0.class);
+        b.e = true;
+        b.a(zf3.b(Context.class));
+        b.f = new z44(str, et3Var, (byte) 16);
+        return b.b();
     }
 }

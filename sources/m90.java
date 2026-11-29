@@ -1,38 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.List;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class m90 extends zz2 {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final boolean d;
+public final class m90 {
+    public String a;
+    public String b;
+    public String c;
+    public long d;
+    public Long e;
+    public boolean f;
+    public o90 g;
+    public na0 h;
+    public ma0 i;
+    public r90 j;
+    public List k;
+    public int l;
+    public byte m;
 
-    public m90(int i, String str, String str2, boolean z) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final n90 a() {
+        String str;
+        String str2;
+        o90 o90Var;
+        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (o90Var = this.g) != null) {
+            return new n90(str, str2, this.c, this.d, this.e, this.f, o90Var, this.h, this.i, this.j, this.k, this.l);
         }
-        if (obj instanceof zz2) {
-            m90 m90Var = (m90) ((zz2) obj);
-            if (this.a == m90Var.a && this.b.equals(m90Var.b) && this.c.equals(m90Var.c) && this.d == m90Var.d) {
-                return true;
-            }
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" generator");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ (this.d ? 1231 : 1237);
-    }
-
-    public final String toString() {
-        return "OperatingSystem{platform=" + this.a + ", version=" + this.b + ", buildVersion=" + this.c + ", jailbroken=" + this.d + "}";
+        if (this.b == null) {
+            sb.append(" identifier");
+        }
+        if ((this.m & 1) == 0) {
+            sb.append(" startedAt");
+        }
+        if ((this.m & 2) == 0) {
+            sb.append(" crashed");
+        }
+        if (this.g == null) {
+            sb.append(" app");
+        }
+        if ((this.m & 4) == 0) {
+            sb.append(" generatorType");
+        }
+        okb.g(ht2.o("Missing required properties:", sb));
+        return null;
     }
 }

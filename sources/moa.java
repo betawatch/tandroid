@@ -1,115 +1,186 @@
 // default package
 
 import android.content.Context;
-import android.media.AudioFormat;
-import android.media.AudioManager;
-import android.media.Spatializer;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import j$.util.Objects;
-import java.util.List;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class moa {
-    public final Spatializer a;
-    public final boolean b;
-    public final Handler c;
-    public final loa d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class moa extends r7 {
+    public final loa A0;
+    public boolean B0;
+    public n7 C0;
+    public boolean D0;
+    public boolean E0;
 
-    public moa(Context context, Runnable runnable, Boolean bool) {
-        AudioManager e = context == null ? null : j00.e(context);
-        if (e == null || (bool != null && bool.booleanValue())) {
-            this.a = null;
-            this.b = false;
-            this.c = null;
-            this.d = null;
-            return;
-        }
-        Spatializer spatializer = e.getSpatializer();
-        this.a = spatializer;
-        this.b = spatializer.getImmersiveAudioLevel() != 0;
-        Looper myLooper = Looper.myLooper();
-        myLooper.getClass();
-        Handler handler = new Handler(myLooper);
-        this.c = handler;
-        loa loaVar = new loa(runnable);
-        this.d = loaVar;
-        spatializer.addOnSpatializerStateChangedListener(new i40(handler, (byte) 0), loaVar);
+    public moa(Context context, loa loaVar, int i, int i2, boolean z, wqb wqbVar) {
+        super(context, null, i, i2, z, wqbVar);
+        this.D0 = true;
+        this.E0 = true;
+        this.A0 = loaVar;
+        setDelegate(new ioa(loaVar));
     }
 
-    public final boolean a(oz ozVar, ko4 ko4Var) {
-        int i;
-        if (this.a == null || !this.b || !c() || !d()) {
-            return false;
+    @Override // r7
+    public final void F() {
+        n7 n7Var = this.C0;
+        if (n7Var != null) {
+            n7Var.k(getSearchField());
         }
-        String str = ko4Var.t;
-        int i2 = ko4Var.N;
-        if (Objects.equals(str, "audio/eac3-joc")) {
-            if (i2 == 16) {
-                i = 12;
+    }
+
+    @Override // r7
+    public final void G(boolean z) {
+        this.A0.a.G(z, true);
+    }
+
+    @Override // r7
+    public final r7 K(n7 n7Var) {
+        this.C0 = n7Var;
+        return this;
+    }
+
+    @Override // r7
+    public final r7 M() {
+        N();
+        return this;
+    }
+
+    @Override // r7
+    public final r7 N() {
+        this.B0 = true;
+        this.A0.a.setSearchItem(this);
+        return this;
+    }
+
+    @Override // r7
+    public final void P(CharSequence charSequence, boolean z) {
+        this.A0.a.setSearchFieldText(charSequence);
+    }
+
+    @Override // r7
+    public final boolean T(boolean z) {
+        eoa eoaVar = this.A0.a;
+        if (!eoaVar.L) {
+            return eoaVar.G(z, true);
+        }
+        eoaVar.p(z);
+        return false;
+    }
+
+    public final void X() {
+        if (this.D0) {
+            return;
+        }
+        super.setVisibility(8);
+    }
+
+    public final void Y(boolean z, boolean z2) {
+        boolean z3 = this.D0;
+        loa loaVar = this.A0;
+        if (z3 == z) {
+            if (!z && !z2 && getVisibility() != 8) {
+                super.setVisibility(8);
+                loaVar.f = true;
+                loaVar.requestLayout();
+                return;
+            } else {
+                if (!z || getVisibility() == 0) {
+                    return;
+                }
+                super.setVisibility(0);
+                return;
             }
-            i = i2;
-        } else if (Objects.equals(str, "audio/iamf")) {
-            if (i2 == -1) {
-                i = 6;
-            }
-            i = i2;
+        }
+        this.D0 = z;
+        if (z) {
+            setEnabled(this.E0);
+            super.setVisibility(0);
         } else {
-            if (Objects.equals(str, "audio/ac4") && (i2 == 18 || i2 == 21)) {
-                i = 24;
+            this.E0 = isEnabled();
+            setEnabled(false);
+            if (!z2 || !isLaidOut() || !loaVar.isLaidOut()) {
+                super.setVisibility(8);
             }
-            i = i2;
         }
-        int i3 = ko4Var.O;
-        if (i3 == -1 || i2 != i) {
-            i3 = gcc.t(i);
+        if (!z2 || !loaVar.a.A()) {
+            loaVar.f = true;
         }
-        if (i3 == 0) {
-            return false;
-        }
-        AudioFormat.Builder channelMask = new AudioFormat.Builder().setEncoding(2).setChannelMask(i3);
-        int i4 = ko4Var.P;
-        if (i4 != -1) {
-            channelMask.setSampleRate(i4);
-        }
-        Spatializer spatializer = this.a;
-        spatializer.getClass();
-        return spatializer.canBeSpatialized(ozVar.b(), channelMask.build());
+        loaVar.requestLayout();
     }
 
-    public final List b() {
-        if (this.a == null || !this.b || !c() || !d()) {
-            no5 no5Var = po5.b;
-            return j99.e;
-        }
-        if (Build.VERSION.SDK_INT < 36) {
-            return po5.u(Integer.valueOf(jn7.a4));
-        }
-        Spatializer spatializer = this.a;
-        spatializer.getClass();
-        return spatializer.getSpatializedChannelMasks();
+    public loa getParentMenu() {
+        return this.A0;
     }
 
-    public final boolean c() {
-        Spatializer spatializer = this.a;
-        return spatializer != null && spatializer.isAvailable();
+    @Override // r7
+    public EditTextBoldCursor getSearchField() {
+        return this.A0.a.getSearchField();
     }
 
-    public final boolean d() {
-        Spatializer spatializer = this.a;
-        return spatializer != null && spatializer.isEnabled();
+    public n7 getSearchListener() {
+        return this.C0;
     }
 
-    public final void e() {
-        loa loaVar;
-        Handler handler;
-        Spatializer spatializer = this.a;
-        if (spatializer == null || (loaVar = this.d) == null || (handler = this.c) == null) {
+    @Override // r7
+    public ooa getSubMenuOverlay() {
+        return this.A0.a.getMenuOverlay();
+    }
+
+    @Override // r7
+    public m47 getSubMenuOverlayHost() {
+        return this.A0.a;
+    }
+
+    @Override // r7
+    public final boolean j() {
+        loa loaVar = this.A0;
+        return !loaVar.b || loaVar.a.z();
+    }
+
+    @Override // r7
+    public final void o() {
+        this.A0.a.setSearchFieldText("");
+    }
+
+    @Override // r7
+    public void setSearchFieldCaption(CharSequence charSequence) {
+        this.A0.a.setSearchFieldCaption(charSequence);
+    }
+
+    @Override // r7
+    public void setSearchFieldHint(CharSequence charSequence) {
+        this.A0.a.setSearchFieldHint(charSequence);
+        setContentDescription(charSequence);
+    }
+
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        loa loaVar = this.A0;
+        if (loaVar == null || i == 4) {
+            super.setVisibility(i);
             return;
         }
-        spatializer.removeOnSpatializerStateChangedListener(loaVar);
-        handler.removeCallbacksAndMessages(null);
+        boolean z = false;
+        boolean z2 = i == 0;
+        eoa eoaVar = loaVar.a;
+        if (loaVar.isLaidOut() && eoaVar.A() && (!loaVar.b || (eoaVar.z() && eoaVar.getActionModeFactor() > 0.0f))) {
+            z = true;
+        }
+        Y(z2, z);
+    }
+
+    @Override // r7
+    public final boolean v() {
+        return this.B0;
+    }
+
+    @Override // r7
+    public final boolean w() {
+        return this.A0.a.L;
+    }
+
+    @Override // r7
+    public final boolean x() {
+        return this.A0.a.L;
     }
 }

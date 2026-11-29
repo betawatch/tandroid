@@ -1,44 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class d9f {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = i9f.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    lq5.j(uh9.k(i2, "negative size: "));
-                    return;
-                }
-                a = i9f.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
-    }
+public final class d9f {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final hnd e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    public static void b(int i, int i2) {
-        if (i < 0 || i > i2) {
-            su3.g(d(i, i2, "index"));
-        }
-    }
-
-    public static void c(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : i9f.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
-    }
-
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return i9f.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return i9f.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        lq5.j(uh9.k(i2, "negative size: "));
-        return null;
+    public /* synthetic */ d9f(p0f p0fVar) {
+        this.a = p0fVar.a;
+        this.b = p0fVar.b;
+        this.c = p0fVar.c;
+        this.d = p0fVar.d;
+        this.e = (hnd) p0fVar.k;
+        this.f = p0fVar.e;
+        this.g = p0fVar.f;
+        this.h = p0fVar.g;
+        this.i = p0fVar.h;
+        this.j = p0fVar.i;
+        this.k = p0fVar.j;
     }
 }

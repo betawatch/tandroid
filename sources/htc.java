@@ -1,26 +1,18 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class htc extends c4 {
-    public static final Parcelable.Creator<htc> CREATOR = new t4f((byte) 9);
-    public String a;
-    public String b;
-    public prb c;
-    public rac d;
-    public rac e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class htc {
+    public final /* synthetic */ TL_stars.TL_starGiftUnique a;
+    public final /* synthetic */ TL_wallet.nftItem b;
+    public final /* synthetic */ ytc c;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.l(parcel, 2, this.a);
-        bye.l(parcel, 3, this.b);
-        bye.k(parcel, 4, this.c, i);
-        bye.k(parcel, 5, this.d, i);
-        bye.k(parcel, 6, this.e, i);
-        bye.s(parcel, r);
+    public htc(ytc ytcVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem) {
+        this.c = ytcVar;
+        this.a = tL_starGiftUnique;
+        this.b = nftitem;
     }
 }

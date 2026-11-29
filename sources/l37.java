@@ -1,69 +1,52 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public abstract class l37 extends FrameLayout implements snb {
-    public TLRPC.User a;
-    public p66 b;
-    public tk4 c;
-    public boolean d;
-    public int e;
+public final class l37 implements Runnable {
+    public final /* synthetic */ TLRPC.Chat a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ zj6 e;
+    public final /* synthetic */ ye7 f;
+    public final /* synthetic */ p37 h;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        p66 p66Var = this.b;
-        tk4 tk4Var = this.c;
-        View view = (View) getParent();
-        if (view != null && view.getWidth() > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(hl.L(36.0f), TLObject.FLAG_30);
-        this.d = true;
-        boolean z = tk4Var.getVisibility() == 0;
-        p66Var.setVisibility(8);
-        if (z) {
-            tk4Var.setVisibility(8);
-        }
-        super.onMeasure(i, makeMeasureSpec);
-        if (z) {
-            tk4Var.getLayoutParams().width = getMeasuredWidth();
-            tk4Var.setVisibility(0);
-        }
-        p66Var.setVisibility(0);
-        p66Var.getLayoutParams().width = getMeasuredWidth() - hl.L(24.0f);
-        this.d = false;
-        super.onMeasure(i, makeMeasureSpec);
+    public l37(p37 p37Var, TLRPC.Chat chat, String str, long j, ArrayList arrayList, zj6 zj6Var, ye7 ye7Var) {
+        this.h = p37Var;
+        this.a = chat;
+        this.b = str;
+        this.c = j;
+        this.d = arrayList;
+        this.e = zj6Var;
+        this.f = ye7Var;
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.d) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        p37 p37Var = this.h;
+        if (p37Var.F != this) {
             return;
         }
-        super.requestLayout();
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        try {
-            int w0 = aob.w0(null, aob.I5, false);
-            if (w0 != this.e) {
-                this.e = w0;
-                aob.F1(getBackground(), w0, true);
-            }
-            invalidate();
-        } catch (Exception e) {
-            cc4.g(e, true);
+        TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
+        tL_channels_getParticipants.channel = ye7.j1(this.a);
+        tL_channels_getParticipants.limit = 20;
+        tL_channels_getParticipants.offset = 0;
+        TLRPC.TL_channelParticipantsMentions tL_channelParticipantsMentions = new TLRPC.TL_channelParticipantsMentions();
+        int i = tL_channelParticipantsMentions.flags;
+        tL_channelParticipantsMentions.flags = i | 1;
+        tL_channelParticipantsMentions.q = this.b;
+        long j = this.c;
+        if (j != 0) {
+            tL_channelParticipantsMentions.flags = i | 3;
+            tL_channelParticipantsMentions.top_msg_id = (int) j;
         }
-    }
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
+        tL_channels_getParticipants.filter = tL_channelParticipantsMentions;
+        int i2 = p37Var.j0 + 1;
+        p37Var.j0 = i2;
+        p37Var.k0 = ConnectionsManager.getInstance(p37Var.f).sendRequest(tL_channels_getParticipants, new ev0((Object) this, i2, (Object) this.d, (Object) this.e, (Object) this.f, (byte) 8));
     }
 }

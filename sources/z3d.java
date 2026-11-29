@@ -1,6 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class z3d extends RuntimeException {
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class z3d {
+    public Canvas a;
+    public int b;
+    public Object c;
+    public int d;
+    public int e;
+    public Bitmap f;
+    public final Matrix g = new Matrix();
+    public float h;
+    public hn2 i;
 }

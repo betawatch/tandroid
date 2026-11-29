@@ -1,27 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class rh2 implements oa6 {
-    public final long a = ja6.h.getAndIncrement();
-    public final n73 b;
-    public final byte c;
-    public final ko4 d;
-    public final int e;
-    public final Object f;
-    public final long h;
-    public final long n;
-    public final b2b r;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class rh2 extends kj2 {
+    public final /* synthetic */ byte i = 1;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public rh2(h73 h73Var, n73 n73Var, int i, ko4 ko4Var, int i2, Object obj, long j, long j2, String str) {
-        this.r = new b2b(h73Var);
-        this.b = n73Var;
-        this.c = i;
-        this.d = ko4Var;
-        this.e = i2;
-        this.f = obj;
-        this.h = j;
-        this.n = j2;
+    public /* synthetic */ rh2(float f, float f2, int i) {
+        super(f, f2, i);
+    }
+
+    @Override // kj2, android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.i) {
+            case 0:
+                return (int) ((this.b * 2.0f) + this.a);
+            default:
+                return hm.L(26.0f);
+        }
+    }
+
+    @Override // kj2, android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.i) {
+            case 0:
+                return (int) ((this.b * 2.0f) + this.a);
+            default:
+                return hm.L(26.0f);
+        }
+    }
+
+    public /* synthetic */ rh2(int i) {
+        super(i);
     }
 }

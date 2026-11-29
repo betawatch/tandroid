@@ -1,94 +1,41 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.R;
+import android.content.Context;
+import android.util.AttributeSet;
+import android.view.View;
+import java.lang.reflect.Constructor;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class cs extends la {
-    public final /* synthetic */ ds d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class cs {
+    public static final Class[] b = {Context.class, AttributeSet.class};
+    public static final int[] c = {R.attr.onClick};
+    public static final int[] d = {R.attr.accessibilityHeading};
+    public static final int[] e = {R.attr.accessibilityPaneTitle};
+    public static final int[] f = {R.attr.screenReaderFocusable};
+    public static final String[] g = {"android.widget.", "android.view.", "android.webkit."};
+    public static final poa h = new poa(0);
+    public final Object[] a = new Object[2];
 
-    public cs(ds dsVar) {
-        this.d = dsVar;
-    }
-
-    @Override // c79
-    public final boolean D(f89 f89Var) {
-        int i = f89Var.f;
-        return (i == 2 || i == 0) ? false : true;
-    }
-
-    @Override // j79
-    public final int b() {
-        return this.d.h.size();
-    }
-
-    @Override // j79
-    public final int d(int i) {
-        ArrayList arrayList = this.d.h;
-        if (i < 0 || i >= arrayList.size()) {
-            return 0;
-        }
-        return ((bs) arrayList.get(i)).a;
-    }
-
-    @Override // j79
-    public final void t(f89 f89Var, int i) {
-        boolean z;
-        if (i < 0 || i >= this.d.h.size()) {
-            return;
-        }
-        bs bsVar = (bs) this.d.h.get(i);
-        int i2 = i + 1;
-        int i3 = 0;
-        boolean z2 = i2 < this.d.h.size() && ((bs) this.d.h.get(i2)).a == bsVar.a;
-        int i4 = f89Var.f;
-        if (i4 == 0) {
-            ((mf5) f89Var.a).setText(bsVar.c);
-            return;
-        }
-        if (i4 == 2) {
-            ilb ilbVar = (ilb) f89Var.a;
-            if (TextUtils.isEmpty(bsVar.c)) {
-                ilbVar.setFixedSize(12);
-                ilbVar.setText(null);
-                return;
-            } else {
-                ilbVar.setFixedSize(0);
-                ilbVar.setText(bsVar.c);
-                return;
-            }
-        }
-        if (i4 == 1) {
-            wkb wkbVar = (wkb) f89Var.a;
-            byte b = bsVar.d;
-            if (b == 1) {
-                z = this.d.d.keep_archived_unmuted;
-                wkbVar.setCheckBoxIcon(0);
-            } else if (b == 4) {
-                z = this.d.d.keep_archived_folders;
-                wkbVar.setCheckBoxIcon(0);
-            } else {
-                if (b != 7) {
-                    return;
+    public final View a(Context context, String str, String str2) {
+        String concat;
+        poa poaVar = h;
+        Constructor constructor = (Constructor) poaVar.get(str);
+        if (constructor == null) {
+            if (str2 != null) {
+                try {
+                    concat = str2.concat(str);
+                } catch (Exception unused) {
+                    return null;
                 }
-                ds dsVar = this.d;
-                boolean z3 = dsVar.d.archive_and_mute_new_noncontact_peers;
-                if (!dsVar.getUserConfig().p() && !this.d.getMessagesController().l4.T0.f) {
-                    i3 = R.drawable.permission_locked;
-                }
-                wkbVar.setCheckBoxIcon(i3);
-                z = z3;
+            } else {
+                concat = str;
             }
-            wkbVar.f(bsVar.c, z, z2);
+            constructor = Class.forName(concat, false, context.getClassLoader()).asSubclass(View.class).getConstructor(b);
+            poaVar.put(str, constructor);
         }
-    }
-
-    @Override // j79
-    public final f89 x(ViewGroup viewGroup, int i) {
-        ds dsVar = this.d;
-        return new n69(i == 0 ? new mf5(dsVar.getParentActivity()) : i == 1 ? new wkb(dsVar.getParentActivity()) : new ilb(dsVar.getParentActivity()));
+        constructor.setAccessible(true);
+        return (View) constructor.newInstance(this.a);
     }
 }

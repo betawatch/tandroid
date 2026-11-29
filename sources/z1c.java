@@ -1,48 +1,18 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class z1c extends hw5 {
+    public final /* synthetic */ u2c T;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class z1c {
-    public static final String c;
-    public static final String d;
-    public final t1c a;
-    public final po5 b;
-
-    static {
-        String str = gcc.a;
-        c = "0";
-        d = "1";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z1c(u2c u2cVar, t2c t2cVar) {
+        super(t2cVar);
+        this.T = u2cVar;
     }
 
-    public z1c(t1c t1cVar, List list) {
-        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= t1cVar.a)) {
-            throw new IndexOutOfBoundsException();
-        }
-        this.a = t1cVar;
-        this.b = po5.q(list);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && z1c.class == obj.getClass()) {
-            z1c z1cVar = (z1c) obj;
-            if (this.a.equals(z1cVar.a) && this.b.equals(z1cVar.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    public z1c(t1c t1cVar, int i) {
-        this(t1cVar, po5.u(Integer.valueOf(i)));
+    @Override // hw5
+    public final boolean r() {
+        return this.T.y > 0;
     }
 }

@@ -10,10 +10,10 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public abstract class hb {
-    public static final k43 w = bb2.V;
+    public static final r53 w = fc2.V;
     public final FrameLayout a;
     public FrameLayout b;
     public ViewGroup c;
@@ -32,14 +32,14 @@ public abstract class hb {
     public int i = -1;
     public int j = -1;
     public int k = -1;
-    public final pn n = new pn(null);
+    public final qo n = new qo((int[]) null);
     public final ArrayList o = new ArrayList();
     public final gb t = new gb(this, 0);
     public final boolean u = true;
 
     public hb(FrameLayout frameLayout) {
         this.a = frameLayout;
-        hl.c3(new c1(this, (byte) 7));
+        hm.c3(new c1(this, (byte) 7));
     }
 
     public static Activity a(Context context) {
@@ -66,7 +66,7 @@ public abstract class hb {
             while (true) {
                 view2 = null;
                 if (view != null) {
-                    if (!(view.getParent() instanceof dr3)) {
+                    if (!(view.getParent() instanceof ls3)) {
                         if (!(view.getParent() instanceof View)) {
                             break;
                         } else {
@@ -135,7 +135,7 @@ public abstract class hb {
         this.d.requestLayout();
         boolean z = this.s;
         e(0.0f, z ? 1.0f : 0.0f, z);
-        if (!(this instanceof p82)) {
+        if (!(this instanceof s92)) {
             this.a.setTranslationY(0.0f);
         }
         f();

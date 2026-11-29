@@ -1,66 +1,23 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class x47 extends vic {
-    public final /* synthetic */ s57 W;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public interface x47 {
+    boolean b(ahb ahbVar);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x47(s57 s57Var, Context context, o57 o57Var) {
-        super(context, o57Var);
-        this.W = s57Var;
-    }
+    boolean c();
 
-    @Override // vic, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        int i = 0;
-        while (true) {
-            View[] viewArr = this.W.f.e;
-            if (i >= viewArr.length) {
-                z = false;
-                break;
-            }
-            View view = viewArr[i];
-            if (view != null) {
-                m57 m57Var = (m57) view;
-                if (m57Var.a == 0) {
-                    z = m57Var.e.i;
-                    break;
-                }
-            }
-            i++;
-        }
-        if (z) {
-            return false;
-        }
-        return C(motionEvent);
-    }
+    boolean e(h47 h47Var);
 
-    @Override // vic
-    public final void v() {
-        View view = this.e[0];
-        if (view instanceof m57) {
-            ((m57) view).e.U();
-        }
-    }
+    void f(d47 d47Var, boolean z);
 
-    @Override // vic
-    public final void x(boolean z) {
-        s57 s57Var = this.W;
-        s57Var.e.setSelectedTab(s57Var.f.getPositionAnimated());
-        View[] viewArr = this.e;
-        View view = viewArr[0];
-        if (view instanceof m57) {
-            ((m57) view).e.F();
-        }
-        View view2 = viewArr[1];
-        if (view2 instanceof m57) {
-            ((m57) view2).e.F();
-        }
-    }
+    void h(w47 w47Var);
+
+    boolean i(h47 h47Var);
+
+    void j();
+
+    void k(Context context, d47 d47Var);
 }

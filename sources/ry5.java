@@ -1,82 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import java.util.Date;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ry5 extends a44 {
-    public final Paint h;
-    public long n;
-    public float r;
-    public float s;
-    public final /* synthetic */ hc8 w;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ry5 implements r44 {
+    public static final py5 f;
+    public static final py5 h;
+    public final HashMap a;
+    public final HashMap b;
+    public final oy5 c;
+    public boolean d;
+    public static final oy5 e = new oy5((byte) 0);
+    public static final qy5 n = new qy5();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ry5(hc8 hc8Var, Context context, kj4 kj4Var) {
-        super(context, kj4Var);
-        this.w = hc8Var;
-        Paint paint = new Paint();
-        this.h = paint;
-        setWillNotDraw(false);
-        paint.setStrokeWidth(hl.L(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-1);
+    /* JADX WARN: Type inference failed for: r0v1, types: [py5] */
+    /* JADX WARN: Type inference failed for: r0v2, types: [py5] */
+    static {
+        final byte b = 0;
+        f = new agc() { // from class: py5
+            @Override // q44
+            public final void a(Object obj, Object obj2) {
+                switch (b) {
+                    case 0:
+                        ((bgc) obj2).b((String) obj);
+                        break;
+                    default:
+                        ((bgc) obj2).c(((Boolean) obj).booleanValue());
+                        break;
+                }
+            }
+        };
+        final byte b2 = 1;
+        h = new agc() { // from class: py5
+            @Override // q44
+            public final void a(Object obj, Object obj2) {
+                switch (b2) {
+                    case 0:
+                        ((bgc) obj2).b((String) obj);
+                        break;
+                    default:
+                        ((bgc) obj2).c(((Boolean) obj).booleanValue());
+                        break;
+                }
+            }
+        };
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        int i2;
-        Canvas canvas2;
-        super.onDraw(canvas);
-        long min = Math.min(16L, System.currentTimeMillis() - this.n);
-        this.n = System.currentTimeMillis();
-        hc8 hc8Var = this.w;
-        h44 h44Var = hc8Var.C0;
-        if (h44Var == null || h44Var.r || !h44Var.n) {
-            i = 0;
-            i2 = 0;
-        } else {
-            i = h44Var.getStickyX();
-            i2 = hc8Var.C0.getStickyY();
-        }
-        float f = this.r;
-        if (i != 0) {
-            if (f != 1.0f) {
-                this.r = qu6.z(min, 150.0f, f, 1.0f);
-                invalidate();
-            }
-        } else if (f != 0.0f) {
-            this.r = bp1.x(min, 150.0f, f, 0.0f);
-            invalidate();
-        }
-        float f2 = this.s;
-        if (i2 != 0) {
-            if (f2 != 1.0f) {
-                this.s = qu6.z(min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
-        } else if (f2 != 0.0f) {
-            this.s = bp1.x(min, 150.0f, f2, 0.0f);
-            invalidate();
-        }
-        float f3 = this.s;
-        Paint paint = this.h;
-        if (f3 != 0.0f) {
-            paint.setAlpha((int) (f3 * 255.0f));
-            float measuredHeight = getMeasuredHeight() / 2.0f;
-            canvas2 = canvas;
-            canvas2.drawLine(0.0f, measuredHeight, getMeasuredWidth(), measuredHeight, paint);
-        } else {
-            canvas2 = canvas;
-        }
-        float f4 = this.r;
-        if (f4 != 0.0f) {
-            paint.setAlpha((int) (f4 * 255.0f));
-            float measuredWidth = getMeasuredWidth() / 2.0f;
-            canvas2.drawLine(measuredWidth, 0.0f, measuredWidth, getMeasuredHeight(), paint);
-        }
+    public ry5() {
+        HashMap hashMap = new HashMap();
+        this.a = hashMap;
+        HashMap hashMap2 = new HashMap();
+        this.b = hashMap2;
+        this.c = e;
+        this.d = false;
+        hashMap2.put(String.class, f);
+        hashMap.remove(String.class);
+        hashMap2.put(Boolean.class, h);
+        hashMap.remove(Boolean.class);
+        hashMap2.put(Date.class, n);
+        hashMap.remove(Date.class);
+    }
+
+    @Override // r44
+    public final r44 a(Class cls, et7 et7Var) {
+        this.a.put(cls, et7Var);
+        this.b.remove(cls);
+        return this;
     }
 }

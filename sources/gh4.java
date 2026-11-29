@@ -1,54 +1,68 @@
 // default package
 
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
 import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class gh4 extends ka {
-    public CharSequence c;
-    public ac7 d;
-    public TLRPC.TL_dialogFilterSuggested e;
+public final class gh4 {
+    public int a;
+    public CharSequence b;
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public final /* synthetic */ kh4 h;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof gh4)) {
-            return false;
-        }
-        gh4 gh4Var = (gh4) obj;
-        int i = gh4Var.a;
-        int i2 = this.a;
-        if (i != i2) {
-            return false;
-        }
-        if ((i2 == 0 || i2 == 4 || i2 == 3 || i2 == 6) && !TextUtils.equals(this.c, gh4Var.c)) {
-            return false;
-        }
-        int i3 = this.a;
-        if (i3 == 2) {
-            ac7 ac7Var = this.d;
-            boolean z = ac7Var == null;
-            ac7 ac7Var2 = gh4Var.d;
-            if (z != (ac7Var2 == null)) {
-                return false;
+    public gh4(kh4 kh4Var, int i, CharSequence charSequence, boolean z) {
+        this.h = kh4Var;
+        this.a = i;
+        this.b = charSequence;
+        this.g = z;
+    }
+
+    public final int a(boolean z) {
+        int i;
+        int i2;
+        CharSequence charSequence = this.b;
+        kh4 kh4Var = this.h;
+        int ceil = (int) Math.ceil(ei5.h(charSequence, kh4Var.b));
+        this.c = ceil;
+        int i3 = 0;
+        if (z) {
+            i = kh4Var.K.m(this.a);
+            if (i < 0) {
+                i = 0;
             }
-            if (ac7Var != null && ac7Var.a != ac7Var2.a) {
-                return false;
+            if (z) {
+                this.d = i;
             }
+        } else {
+            i = this.d;
         }
-        if (i3 == 5) {
-            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested = this.e;
-            boolean z2 = tL_dialogFilterSuggested == null;
-            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested2 = gh4Var.e;
-            if (z2 != (tL_dialogFilterSuggested2 == null)) {
-                return false;
+        if (i > 0) {
+            i2 = hm.L(-2.0f) + hm.L(10.0f) + Math.max(hm.L(7.333f), (int) Math.ceil(kh4Var.c.measureText(String.format("%d", Integer.valueOf(i)))));
+        } else {
+            if (!this.e && kh4Var.n) {
+                i3 = hm.L(12.333f);
             }
-            if (tL_dialogFilterSuggested != null && tL_dialogFilterSuggested.filter.id != tL_dialogFilterSuggested2.filter.id) {
-                return false;
-            }
+            i2 = i3;
         }
-        return true;
+        return Math.max(hm.L(16.0f), ceil + i2);
+    }
+
+    public final void b(String str) {
+        TextPaint textPaint = this.h.b;
+        if (TextUtils.equals(this.b, str)) {
+            return;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
+        this.b = spannableStringBuilder;
+        CharSequence m = uw3.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0);
+        this.b = m;
+        this.b = s67.A5(m, null, textPaint.getFontMetricsInt(), false);
+        this.g = false;
     }
 }

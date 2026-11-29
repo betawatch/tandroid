@@ -1,21 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class gp5 implements hp5 {
-    public final qm7 a;
+import android.graphics.BitmapShader;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-    public gp5(qm7 qm7Var) {
-        this.a = qm7Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class gp5 {
+    public Paint A;
+    private Path B;
+    public boolean a;
+    public float b;
+    public long c;
+    public int d;
+    public BitmapShader e;
+    public ln f;
+    public q49 g;
+    public int[] h;
+    public BitmapShader i;
+    public Drawable j;
+    public BitmapShader k;
+    public Drawable l;
+    public Drawable m;
+    public BitmapShader n;
+    public Drawable o;
+    public float p;
+    public float q;
+    public BitmapShader r;
+    public float s;
+    public float t;
+    public float u;
+    public float v;
+    public boolean w;
+    public Drawable x;
+    public RectF y;
+    public ColorFilter z;
+
+    public final void c() {
+        this.f = null;
+        this.g = null;
+        for (int i = 0; i < 4; i++) {
+            int[] iArr = this.h;
+            iArr[i] = iArr[i];
+        }
+        this.j = null;
+        this.i = null;
+        this.l = null;
+        this.k = null;
+        this.m = null;
+        this.n = null;
+        this.e = null;
+        this.o = null;
+        this.x = null;
+        this.z = null;
     }
 
-    @Override // hp5
-    public final qm7 b() {
-        return this.a;
-    }
-
-    @Override // hp5
-    public final boolean isActive() {
-        return false;
+    public final void d(Rect rect) {
+        if (rect != null) {
+            this.u = rect.left;
+            this.v = rect.top;
+            this.t = rect.width();
+            this.s = rect.height();
+        }
     }
 }

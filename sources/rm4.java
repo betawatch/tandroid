@@ -1,130 +1,63 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class rm4 implements mm4 {
-    public final /* synthetic */ wz4 a;
-    public final /* synthetic */ x73 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class rm4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ an4 b;
 
-    public rm4(wz4 wz4Var, x73 x73Var) {
-        this.a = wz4Var;
-        this.b = x73Var;
+    public /* synthetic */ rm4(an4 an4Var, byte b) {
+        this.a = b;
+        this.b = an4Var;
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(9:0|1|(5:(2:3|(9:5|6|7|(1:(1:(1:(5:12|13|14|15|16)(2:22|23))(2:24|25))(2:26|27))(2:38|39)|28|30|31|(3:33|15|16)|34))|30|31|(0)|34)|45|6|7|(0)(0)|28|(1:(0))) */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x005b, code lost:
-    
-        if (r10.k(r9, r0) != r6) goto L27;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0081, code lost:
-    
-        r9 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x0082, code lost:
-    
-        r10 = new irb(r9);
-        r9 = r8.b;
-        r0.d = r9;
-        r0.e = null;
-        r0.b = 2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0096, code lost:
-    
-        if (xle.a(r10, r9, r9, r0) == r6) goto L40;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:?, code lost:
-    
-        throw r9;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x0074  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x004c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0024  */
-    @Override // mm4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object k(nm4 nm4Var, zw2 zw2Var) {
-        qm4 qm4Var;
-        int i;
-        vx2 vx2Var;
-        gs9 gs9Var;
-        gs9 gs9Var2;
-        x73 x73Var;
-        try {
-            if (zw2Var instanceof qm4) {
-                qm4Var = (qm4) zw2Var;
-                int i2 = qm4Var.b;
-                if ((i2 & TLObject.FLAG_31) != 0) {
-                    qm4Var.b = i2 - TLObject.FLAG_31;
-                    Object obj = qm4Var.a;
-                    i = qm4Var.b;
-                    vx2Var = vx2.a;
-                    if (i != 0) {
-                        ixe.b(obj);
-                        wz4 wz4Var = this.a;
-                        qm4Var.d = this;
-                        qm4Var.e = nm4Var;
-                        qm4Var.b = 1;
-                    } else {
-                        if (i != 1) {
-                            if (i == 2) {
-                                Throwable th = (Throwable) qm4Var.d;
-                                ixe.b(obj);
-                                throw th;
-                            }
-                            if (i != 3) {
-                                grb.i("call to 'resume' before 'invoke' with coroutine");
-                                return null;
-                            }
-                            gs9Var2 = (gs9) qm4Var.d;
-                            try {
-                                ixe.b(obj);
-                                gs9Var2.releaseIntercepted();
-                                return g9c.a;
-                            } catch (Throwable th2) {
-                                th = th2;
-                                gs9Var2.releaseIntercepted();
-                                throw th;
-                            }
-                        }
-                        nm4Var = qm4Var.e;
-                        this = (rm4) qm4Var.d;
-                        ixe.b(obj);
-                    }
-                    gs9Var = new gs9(nm4Var, qm4Var.getContext());
-                    x73Var = this.b;
-                    qm4Var.d = gs9Var;
-                    qm4Var.e = null;
-                    qm4Var.b = 3;
-                    if (x73Var.a(gs9Var, null, qm4Var) != vx2Var) {
-                        gs9Var2 = gs9Var;
-                        gs9Var2.releaseIntercepted();
-                        return g9c.a;
-                    }
-                    return vx2Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = 0;
+        byte b2 = 1;
+        an4 an4Var = this.b;
+        switch (b) {
+            case 0:
+                ImageView imageView = an4Var.n;
+                if (imageView != null) {
+                    imageView.setVisibility(8);
+                    an4Var.n.setImageDrawable(null);
+                    break;
                 }
-            }
-            x73Var = this.b;
-            qm4Var.d = gs9Var;
-            qm4Var.e = null;
-            qm4Var.b = 3;
-            if (x73Var.a(gs9Var, null, qm4Var) != vx2Var) {
-            }
-            return vx2Var;
-        } catch (Throwable th3) {
-            th = th3;
-            gs9Var2 = gs9Var;
-            gs9Var2.releaseIntercepted();
-            throw th;
+                break;
+            case 1:
+                ImageView imageView2 = an4Var.n;
+                if (imageView2 != null) {
+                    imageView2.setVisibility(8);
+                    an4Var.n.setImageDrawable(null);
+                    break;
+                }
+                break;
+            case 2:
+                if (an4Var.b() && an4Var.c()) {
+                    float f = an4Var.S[0];
+                    if (an4Var.b.F(f >= ((float) an4Var.A) * 0.5f, f, an4Var.J) && !an4Var.x) {
+                        an4Var.x = true;
+                        an4Var.q(true);
+                        if (!an4Var.z) {
+                            an4Var.z = true;
+                            hm.d3(an4Var.V, 1500L);
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 3:
+                hm.c3(new rm4(an4Var, objArr == true ? 1 : 0));
+                break;
+            default:
+                an4Var.getClass();
+                hm.c3(new rm4(an4Var, b2));
+                break;
         }
-        qm4Var = new qm4(this, zw2Var);
-        Object obj2 = qm4Var.a;
-        i = qm4Var.b;
-        vx2Var = vx2.a;
-        if (i != 0) {
-        }
-        gs9Var = new gs9(nm4Var, qm4Var.getContext());
     }
 }

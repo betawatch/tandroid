@@ -1,52 +1,68 @@
 // default package
 
-import android.graphics.RectF;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class y66 implements Comparable {
-    public final Object a;
-    public int b;
-    public final adc c;
-    public final adc d;
-    public final bdc e;
-    public final adc f;
-    public boolean h = false;
+public final class y66 implements Iterator {
+    public final CharSequence a;
+    public byte b;
+    public int c;
+    public int d;
+    public int e;
 
-    public y66(int i, Object obj, boolean z) {
-        this.a = obj;
-        this.b = i;
-        this.d = new adc(z ? 1.0f : 0.0f);
-        this.c = new adc(i);
-        this.e = new bdc();
-        this.f = new adc(0.0f);
-        a(false);
+    public y66(CharSequence charSequence) {
+        this.a = charSequence;
     }
 
-    public final void a(boolean z) {
-        this.c.c(z);
-        this.d.c(z);
-        this.e.c(z);
-        this.f.c(z);
-        Object obj = this.a;
-        if (obj instanceof bdc) {
-            ((bdc) obj).c(z);
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        int i;
+        int i2;
+        byte b = this.b;
+        if (b != 0) {
+            return b == 1;
         }
+        if (this.e < 0) {
+            this.b = (byte) 2;
+            return false;
+        }
+        CharSequence charSequence = this.a;
+        int length = charSequence.length();
+        int length2 = charSequence.length();
+        for (int i3 = this.c; i3 < length2; i3++) {
+            char charAt = charSequence.charAt(i3);
+            if (charAt == '\n' || charAt == '\r') {
+                i = (charAt == '\r' && (i2 = i3 + 1) < charSequence.length() && charSequence.charAt(i2) == '\n') ? 2 : 1;
+                length = i3;
+                this.b = (byte) 1;
+                this.e = i;
+                this.d = length;
+                return true;
+            }
+        }
+        i = -1;
+        this.b = (byte) 1;
+        this.e = i;
+        this.d = length;
+        return true;
     }
 
-    public final RectF b() {
-        bdc bdcVar = this.e;
-        RectF rectF = bdcVar.e;
-        rectF.set(bdcVar.a.a, bdcVar.b.a, bdcVar.c.a, bdcVar.d.a);
-        return rectF;
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            no5.n();
+            return null;
+        }
+        this.b = (byte) 0;
+        int i = this.d;
+        int i2 = this.c;
+        this.c = this.e + i;
+        return this.a.subSequence(i2, i).toString();
     }
 
-    public final float c() {
-        return ete.a(this.d.a, 0.0f, 1.0f);
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.b, ((y66) obj).b);
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

@@ -1,62 +1,84 @@
 // default package
 
-import java.util.Arrays;
+import android.view.KeyEvent;
+import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class sj1 extends wl5 implements rj1 {
-    public final String b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final wl5[] g;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class sj1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public sj1(String str, int i, int i2, long j, long j2, wl5[] wl5VarArr) {
-        super("CHAP");
-        String str2;
-        yve.f(i <= i2);
-        this.b = str;
-        this.c = i;
-        this.d = i2;
-        int length = wl5VarArr.length;
-        int i3 = 0;
-        while (true) {
-            if (i3 >= length) {
-                str2 = null;
+    public /* synthetic */ sj1(mx3 mx3Var, boolean z, TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults, String str) {
+        this.a = (byte) 4;
+        this.c = mx3Var;
+        this.b = z;
+        this.d = tL_messages_getInlineBotResults;
+        this.e = str;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.e;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                hm.c3(new q9a((KeyEvent.Callback) obj3, tL_error, obj, obj2, this.b, tLObject, (byte) 2));
                 break;
-            }
-            wl5 wl5Var = wl5VarArr[i3];
-            if (wl5Var instanceof jlb) {
-                jlb jlbVar = (jlb) wl5Var;
-                po5 po5Var = jlbVar.c;
-                if (jlbVar.a.equals("TIT2") && !po5Var.isEmpty()) {
-                    str2 = (String) po5Var.get(0);
-                    break;
-                }
-            }
-            i3++;
+            case 1:
+                hm.c3(new zc7(obj3, obj, (Object) tLObject, obj2, this.b, (byte) 7));
+                break;
+            case 2:
+                hm.c3(new q9a((va2) obj3, (TLRPC.TL_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
+                break;
+            case 3:
+                hm.c3(new q9a((p23) obj3, tLObject, (c61) obj, this.b, (HashSet) obj2, tL_error));
+                break;
+            case 4:
+                hm.c3(new zc7(obj3, (Object) tLObject, this.b, obj, obj2, (byte) 11));
+                break;
+            case 5:
+                hm.c3(new zc7(obj3, obj, this.b, obj2, (Object) tLObject, (byte) 12));
+                break;
+            case 6:
+                hm.c3(new zc7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 13));
+                break;
+            default:
+                hm.c3(new q9a((KeyEvent.Callback) obj3, tL_error, obj2, obj, this.b, tLObject, (byte) 12));
+                break;
         }
-        if (str2 != null) {
-            new xy5(null, str2);
-        }
-        this.e = j;
-        this.f = j2;
-        this.g = wl5VarArr;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || sj1.class != obj.getClass()) {
-            return false;
-        }
-        sj1 sj1Var = (sj1) obj;
-        return this.c == sj1Var.c && this.d == sj1Var.d && this.e == sj1Var.e && this.f == sj1Var.f && this.b.equals(sj1Var.b) && Arrays.equals(this.g, sj1Var.g);
+    public /* synthetic */ sj1(sxa sxaVar, k65 k65Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+        this.a = (byte) 7;
+        this.c = sxaVar;
+        this.e = k65Var;
+        this.d = twoStepVerificationActivity;
+        this.b = z;
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + ((((((((527 + this.c) * 31) + this.d) * 31) + ((int) this.e)) * 31) + ((int) this.f)) * 31);
+    public /* synthetic */ sj1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = z;
+    }
+
+    public /* synthetic */ sj1(Object obj, Object obj2, boolean z, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
+        this.e = obj3;
     }
 }

@@ -1,202 +1,91 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.os.Build;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public abstract class qb0 extends FrameLayout {
-    public final pb0 E;
-    public wl a;
-    public wl b;
-    public de0 c;
-    public de0 d;
-    public o15 e;
-    public o15 f;
-    public final TextView h;
-    public final TLRPC.TL_emojiList n;
-    public final int r;
-    public int s;
-    public int w;
-    public float x;
-    public boolean y;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class qb0 {
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final boolean e;
+    public final int f;
 
-    public qb0(Context context) {
-        super(context);
-        int i = yac.t0;
-        this.r = i;
-        this.s = 0;
-        this.w = 0;
-        this.x = 1.0f;
-        this.E = new pb0((t52) this);
-        TLRPC.TL_emojiList a = a(i);
-        this.n = a;
-        this.c = new de0(context);
-        this.d = new de0(context);
-        addView(this.c, tre.e(50, 50, 1));
-        addView(this.d, tre.e(50, 50, 1));
-        if (!a.document_id.isEmpty()) {
-            wl wlVar = new wl(4, i, a.document_id.get(0).longValue());
-            this.a = wlVar;
-            this.c.setAnimatedEmojiDrawable(wlVar);
-            b();
+    public qb0(int i, int i2, int i3, long j, long j2, boolean z) {
+        String str = Build.MODEL;
+        String str2 = Build.MANUFACTURER;
+        String str3 = Build.PRODUCT;
+        this.a = i;
+        if (str == null) {
+            w3d.j("Null model");
+            throw null;
         }
-        int[] iArr = ob0.d0[this.s];
-        int i2 = iArr[0];
-        int i3 = iArr[1];
-        int i4 = iArr[2];
-        int i5 = iArr[3];
-        o15 o15Var = new o15();
-        this.e = o15Var;
-        o15Var.d(i2, i3, i4, i5);
-        TextView textView = new TextView(context);
-        this.h = textView;
-        textView.setTextSize(1, 12.0f);
-        yob.X(textView, aob.J7, null);
-        textView.setTypeface(hl.o());
-        textView.setGravity(17);
-        textView.setText(ob6.M0(2131743452, null));
-        addView(textView, tre.d(-1, 28.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
-    }
-
-    public static TLRPC.TL_emojiList a(int i) {
-        TLRPC.TL_emojiList tL_emojiList = ls6.d0(i).N1;
-        if (tL_emojiList != null && !tL_emojiList.document_id.isEmpty()) {
-            return tL_emojiList;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
+        this.e = z;
+        this.f = i3;
+        if (str2 == null) {
+            w3d.j("Null manufacturer");
+            throw null;
         }
-        ArrayList t0 = ls6.d0(i).t0(5);
-        TLRPC.TL_emojiList tL_emojiList2 = new TLRPC.TL_emojiList();
-        if (t0.isEmpty()) {
-            ArrayList arrayList = ls6.d0(i).t0[1];
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i2);
-                TLRPC.Document document = stickerSetCovered.cover;
-                if (document != null) {
-                    tL_emojiList2.document_id.add(Long.valueOf(document.id));
-                } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
-                    TLRPC.TL_stickerSetFullCovered tL_stickerSetFullCovered = (TLRPC.TL_stickerSetFullCovered) stickerSetCovered;
-                    if (!tL_stickerSetFullCovered.documents.isEmpty()) {
-                        tL_emojiList2.document_id.add(Long.valueOf(tL_stickerSetFullCovered.documents.get(0).id));
-                    }
-                }
-            }
-        } else {
-            for (int i3 = 0; i3 < t0.size(); i3++) {
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) t0.get(i3);
-                if (!tL_messages_stickerSet.documents.isEmpty()) {
-                    tL_emojiList2.document_id.add(Long.valueOf(tL_messages_stickerSet.documents.get(Math.abs(((int) Utilities.c.nextLong()) % tL_messages_stickerSet.documents.size())).id));
-                }
-            }
-        }
-        return tL_emojiList2;
-    }
-
-    public final void b() {
-        if (this.y) {
+        if (str3 != null) {
             return;
         }
-        int i = this.w + 1;
-        TLRPC.TL_emojiList tL_emojiList = this.n;
-        if (i > tL_emojiList.document_id.size() - 1) {
-            this.y = true;
-            return;
+        w3d.j("Null modelClass");
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        wl wlVar = new wl(4, this.r, tL_emojiList.document_id.get(i).longValue());
-        this.b = wlVar;
-        wlVar.m = true;
-        wlVar.u();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        o15 o15Var = this.e;
-        if (o15Var != null) {
-            o15Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        if (!(obj instanceof qb0)) {
+            return false;
         }
-        o15 o15Var2 = this.f;
-        if (o15Var2 != null) {
-            o15Var2.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        qb0 qb0Var = (qb0) obj;
+        if (this.a != qb0Var.a) {
+            return false;
         }
-        float f = this.x;
-        if (f == 1.0f) {
-            this.e.c.setAlpha(jn7.d4);
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.e.c);
-            this.c.setAlpha(1.0f);
-            this.c.setScaleX(1.0f);
-            this.c.setScaleY(1.0f);
-            this.d.setAlpha(0.0f);
-        } else {
-            float interpolation = k43.f.getInterpolation(f);
-            this.e.c.setAlpha(jn7.d4);
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.e.c);
-            this.f.c.setAlpha((int) (255.0f * interpolation));
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.f.c);
-            this.x += 0.064f;
-            float f2 = 1.0f - interpolation;
-            this.c.setAlpha(f2);
-            this.c.setScaleX(f2);
-            this.c.setScaleY(f2);
-            this.c.setPivotY(0.0f);
-            this.d.setAlpha(interpolation);
-            this.d.setScaleX(interpolation);
-            this.d.setScaleY(interpolation);
-            this.d.setPivotY(r1.getMeasuredHeight());
-            if (this.x > 1.0f) {
-                this.x = 1.0f;
-                this.e = this.f;
-                de0 de0Var = this.c;
-                this.c = this.d;
-                this.d = de0Var;
-            }
-            invalidate();
+        String str = Build.MODEL;
+        if (!str.equals(str) || this.b != qb0Var.b || this.c != qb0Var.c || this.d != qb0Var.d || this.e != qb0Var.e || this.f != qb0Var.f) {
+            return false;
         }
-        super.dispatchDraw(canvas);
+        String str2 = Build.MANUFACTURER;
+        if (!str2.equals(str2)) {
+            return false;
+        }
+        String str3 = Build.PRODUCT;
+        return str3.equals(str3);
     }
 
-    public wl getAnimatedEmoji() {
-        return this.a;
+    public final int hashCode() {
+        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ Build.MODEL.hashCode()) * 1000003) ^ this.b) * 1000003;
+        long j = this.c;
+        int i = (hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        long j2 = this.d;
+        return ((((((((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ (this.e ? 1231 : 1237)) * 1000003) ^ this.f) * 1000003) ^ Build.MANUFACTURER.hashCode()) * 1000003) ^ Build.PRODUCT.hashCode();
     }
 
-    public jb0 getBackgroundGradient() {
-        jb0 jb0Var = new jb0();
-        int[] iArr = ob0.d0[this.s];
-        jb0Var.c = iArr[0];
-        jb0Var.d = iArr[1];
-        jb0Var.e = iArr[2];
-        jb0Var.f = iArr[3];
-        return jb0Var;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        hl.d3(this.E, 1000L);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        hl.r(this.E);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int top = (int) (this.h.getTop() * 0.7f);
-        int i3 = (int) ((r3 - top) * 0.7f);
-        ViewGroup.LayoutParams layoutParams = this.c.getLayoutParams();
-        this.c.getLayoutParams().height = top;
-        layoutParams.width = top;
-        ViewGroup.LayoutParams layoutParams2 = this.d.getLayoutParams();
-        this.d.getLayoutParams().height = top;
-        layoutParams2.width = top;
-        ((FrameLayout.LayoutParams) this.c.getLayoutParams()).topMargin = i3;
-        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).topMargin = i3;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("DeviceData{arch=");
+        sb.append(this.a);
+        sb.append(", model=");
+        sb.append(Build.MODEL);
+        sb.append(", availableProcessors=");
+        sb.append(this.b);
+        sb.append(", totalRam=");
+        sb.append(this.c);
+        sb.append(", diskSpace=");
+        sb.append(this.d);
+        sb.append(", isEmulator=");
+        sb.append(this.e);
+        sb.append(", state=");
+        sb.append(this.f);
+        sb.append(", manufacturer=");
+        sb.append(Build.MANUFACTURER);
+        sb.append(", modelClass=");
+        return b10.k(sb, Build.PRODUCT, "}");
     }
 }

@@ -1,42 +1,22 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
+import android.net.Uri;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class uu6 extends Animation {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ View d;
+public final class uu6 {
+    public UUID a;
+    public Uri b;
+    public boolean d;
+    public boolean f;
+    public kq5 g;
+    public byte[] h;
+    public oq5 c = gc9.h;
+    public boolean e = true;
 
-    public /* synthetic */ uu6(int i, int i2, View view, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = view;
-    }
-
-    @Override // android.view.animation.Animation
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        View view = this.d;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                bv6.o(i2 - ((int) ((i2 - i) * f)), view);
-                break;
-            default:
-                int i3 = i + ((int) ((i2 - i) * f));
-                int i4 = wv6.k0;
-                ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-                layoutParams.height = i3;
-                view.setLayoutParams(layoutParams);
-                break;
-        }
+    public uu6() {
+        iq5 iq5Var = kq5.b;
+        this.g = bc9.e;
     }
 }

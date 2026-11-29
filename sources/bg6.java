@@ -1,28 +1,25 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public enum bg6 implements az8 {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4),
+    h(5),
+    n(6);
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class bg6 implements View.OnAttachStateChangeListener {
-    public boolean b;
-    public final /* synthetic */ cg6 d;
-    public long a = System.currentTimeMillis();
-    public final ag6 c = new ag6(this, (byte) 0);
+    public final byte a;
 
-    public bg6(cg6 cg6Var) {
-        this.d = cg6Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    bg6(int i) {
+        this.a = i;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.b = true;
-        view.post(this.c);
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        this.b = false;
-        view.removeCallbacks(this.c);
+    @Override // az8
+    public final int a() {
+        return this.a;
     }
 }

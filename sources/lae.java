@@ -1,48 +1,19 @@
 // default package
 
-import android.accounts.Account;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class lae extends c4 {
-    public static final Parcelable.Creator<lae> CREATOR = new g3e(19);
-    public final wwe[] a;
-    public final String b;
-    public final boolean c;
-    public final Account d;
+public final class lae implements et7 {
+    public static final lae a = new lae();
 
-    public lae(wwe[] wweVarArr, String str, boolean z, Account account) {
-        this.a = wweVarArr;
-        this.b = str;
-        this.c = z;
-        this.d = account;
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof lae) {
-            lae laeVar = (lae) obj;
-            if (vue.a(this.b, laeVar.b) && vue.a(Boolean.valueOf(this.c), Boolean.valueOf(laeVar.c)) && vue.a(this.d, laeVar.d) && Arrays.equals(this.a, laeVar.a)) {
-                return true;
-            }
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.o(parcel, 1, this.a, i);
-        bye.l(parcel, 2, this.b);
-        bye.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        bye.k(parcel, 4, this.d, i);
-        bye.s(parcel, r);
+        throw null;
     }
 }

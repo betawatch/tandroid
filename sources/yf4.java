@@ -1,42 +1,32 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class yf4 extends y46 {
-    public final /* synthetic */ of2 r;
+public final class yf4 extends FrameLayout {
+    public ImageView a;
+    public TextView b;
+    public int c;
+    public boolean d;
+    public Boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yf4(of2 of2Var, Context context) {
-        super(context);
-        this.r = of2Var;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        TextView textView = this.b;
+        super.onDraw(canvas);
+        if (this.d) {
+            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), brb.j0);
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
-    
-        if ((hl.L(21.0f) + r6.getRight()) > ((fg4) r5.r.J).getMeasuredWidth()) goto L12;
-     */
-    @Override // y46, b89
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, a89 a89Var) {
-        int j = j(o(), view);
-        if (j > 0 || (j == 0 && view.getLeft() - hl.L(21.0f) < 0)) {
-            j += hl.L(60.0f);
-        } else {
-            if (j >= 0) {
-                if (j == 0) {
-                }
-            }
-            j -= hl.L(60.0f);
-        }
-        int k = k(p(), view);
-        int max = Math.max(jn7.J2, m((int) Math.sqrt((k * k) + (j * j))));
-        if (max > 0) {
-            a89Var.b(-j, -k, max, this.j);
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(48.0f), TLObject.FLAG_30));
     }
 }

@@ -1,35 +1,97 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ax4 extends a8c {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class ax4 implements kfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    static {
-        a8c.h(new ax4());
+    public /* synthetic */ ax4(Object obj, long j, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+        this.d = obj2;
     }
 
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        e3a e3aVar = (e3a) view;
-        e3aVar.setUser((TLRPC.User) b8cVar.H);
-        CharSequence charSequence = b8cVar.n;
-        if (charSequence != null) {
-            e3aVar.setSubtitle(charSequence);
-            e3aVar.setSubtitleColorKey(aob.r5);
+    @Override // kfc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        TLRPC.Updates updates = null;
+        long j = this.b;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                ((nh) obj3).a(((gx4) obj4).b(j), (TLRPC.TL_error) obj2);
+                break;
+            case 1:
+                fy5 fy5Var = (fy5) obj4;
+                TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = (TLRPC.TL_messages_importChatInvite) obj3;
+                TLRPC.ChatInviteJoinResult chatInviteJoinResult = (TLRPC.ChatInviteJoinResult) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultOk) {
+                    updates = ((TLRPC.TL_chatInviteJoinResultOk) chatInviteJoinResult).updates;
+                    ye7.t1(fy5Var.a).Z3(updates, false);
+                } else if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultWebView) {
+                    hm.c3(new ay5(fy5Var, (TLRPC.TL_chatInviteJoinResultWebView) chatInviteJoinResult, this.b, (byte) 1));
+                }
+                hm.c3(new y75(fy5Var, tL_error, updates, tL_messages_importChatInvite, (byte) 8));
+                break;
+            case 2:
+                ye7 ye7Var = (ye7) obj4;
+                iq2 iq2Var = (iq2) obj3;
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (bool != null) {
+                    ye7Var.f3(0, j, true);
+                }
+                iq2Var.a(bool, tL_error2);
+                break;
+            case 3:
+                ye7 ye7Var2 = (ye7) obj4;
+                iq2 iq2Var2 = (iq2) obj3;
+                TLRPC.Bool bool2 = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (bool2 != null) {
+                    ye7Var2.f3(0, j, true);
+                }
+                iq2Var2.a(bool2, tL_error3);
+                break;
+            case 4:
+                kj6 kj6Var = (kj6) obj3;
+                TLRPC.auth_Authorization auth_authorization = (TLRPC.auth_Authorization) obj;
+                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
+                ((ie) obj4).dismiss();
+                if (tL_error4 == null) {
+                    kj6Var.a(Long.valueOf(j), auth_authorization, null);
+                    break;
+                } else {
+                    kj6Var.a(Long.valueOf(j), null, tL_error4.text);
+                    break;
+                }
+            case 5:
+                gg9 gg9Var = (gg9) obj4;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+                vwa vwaVar = (vwa) obj;
+                l11 l11Var = (l11) obj2;
+                l11Var.d();
+                e0b.u(gg9Var.a, vwaVar.a).f(vwaVar.b, tL_starGiftUnique, this.b, null, true, new p((Object) gg9Var, (Object) l11Var, (Object) tL_starGiftUnique, (byte) 25));
+                break;
+            default:
+                ((t1b) obj4).Z0((ebc) obj3, this.b, (Boolean) obj, (String) obj2);
+                break;
         }
-        e3aVar.setOptions(b8cVar.E);
-        e3aVar.setDivider(z);
     }
 
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        e3a e3aVar = new e3a(context, false, false, vnbVar, false);
-        e3aVar.setCellBackgroundVisible(false);
-        return e3aVar;
+    public /* synthetic */ ax4(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
     }
 }

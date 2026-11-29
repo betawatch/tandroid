@@ -1,89 +1,96 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.beta.R;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class b1c extends q9c {
-    public final pm3 n3;
-    public final mm o3;
-    public Drawable p3;
-    public int q3;
-    public final Paint r3;
+public final class b1c extends FrameLayout implements tqb {
+    public final df0 a;
+    public final TextView b;
+    public TLRPC.TL_forumTopic c;
+    public boolean d;
 
-    public b1c(Activity activity, int i, y0c y0cVar, t0c t0cVar, t0c t0cVar2, vnb vnbVar) {
-        super(activity, i, 0, false, y0cVar, t0cVar, t0cVar2, vnbVar);
-        this.n3 = new pm3((byte) 7);
-        this.o3 = new mm(320L, this, k43.h);
-        this.r3 = new Paint(1);
+    public b1c(Context context) {
+        super(context);
+        df0 df0Var = new df0(context);
+        this.a = df0Var;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        te4.w(textView, brb.G6, null, 1, 16.0f);
+        if (nd6.a0) {
+            addView(df0Var, dve.d(30, 30.0f, 21, 12.0f, 0.0f, 12.0f, 0.0f));
+            addView(textView, dve.d(-1, -2.0f, 21, 12.0f, 0.0f, 56.0f, 0.0f));
+        } else {
+            addView(df0Var, dve.d(30, 30.0f, 16, 12.0f, 0.0f, 12.0f, 0.0f));
+            addView(textView, dve.d(-1, -2.0f, 16, 56.0f, 0.0f, 12.0f, 0.0f));
+        }
     }
 
-    @Override // q9c, d79, android.view.ViewGroup, android.view.View
+    @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.o3.d(canScrollVertically(-1));
-        if (d > 0.0f) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), jn7.d4, 31);
+        super.dispatchDraw(canvas);
+        if (this.d) {
+            int L = hm.L(56.0f);
+            if (nd6.a0) {
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - L, getMeasuredHeight() - 1, brb.j0);
+            } else {
+                canvas.drawLine(L, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, brb.j0);
+            }
+        }
+    }
+
+    public TLRPC.TL_forumTopic getTopic() {
+        return this.c;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(48.0f), TLObject.FLAG_30));
+    }
+
+    public void setTopic(TLRPC.TL_forumTopic tL_forumTopic) {
+        this.c = tL_forumTopic;
+        boolean isEmpty = TextUtils.isEmpty(tL_forumTopic.searchQuery);
+        String str = tL_forumTopic.title;
+        TextView textView = this.b;
+        if (isEmpty) {
+            textView.setText(hm.A2(str));
         } else {
-            canvas2 = canvas;
+            textView.setText(hm.u1(hm.A2(str), tL_forumTopic.searchQuery, null));
         }
-        float height = getHeight();
-        float f = 0.0f;
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof k1c) {
-                k1c k1cVar = (k1c) childAt;
-                if (k1cVar.F) {
-                    if (height > k1cVar.getY()) {
-                        height = k1cVar.getY();
-                        RecyclerView.S(k1cVar);
-                    }
-                    if (f < k1cVar.getY() + k1cVar.getHeight()) {
-                        f = k1cVar.getY() + k1cVar.getHeight();
-                        RecyclerView.S(k1cVar);
-                    }
+        df0 df0Var = this.a;
+        up4.q(df0Var, tL_forumTopic, false, false, null);
+        if (df0Var == null || df0Var.getImageReceiver() == null || !(df0Var.getImageReceiver().t() instanceof tp4)) {
+            return;
+        }
+        ((tp4) df0Var.getImageReceiver().t()).a(brb.w0(null, brb.c9, false));
+    }
+
+    @Override // tqb
+    public final void updateColors() {
+        df0 df0Var = this.a;
+        if (df0Var != null) {
+            try {
+                if (df0Var.getImageReceiver() == null || !(df0Var.getImageReceiver().t() instanceof tp4)) {
+                    return;
                 }
+                ((tp4) df0Var.getImageReceiver().t()).a(brb.w0(null, brb.c9, false));
+                df0Var.invalidate();
+            } catch (Exception e) {
+                fd4.g(e, true);
             }
         }
-        if (f > height) {
-            int i2 = aob.s9;
-            vnb vnbVar = this.o2;
-            int v0 = aob.v0(i2, vnbVar);
-            Paint paint = this.r3;
-            paint.setColor(v0);
-            RectF rectF = hl.P;
-            rectF.set((getWidth() - hl.L(56.0f)) / 2.0f, height, (hl.L(56.0f) + getWidth()) / 2.0f, f);
-            canvas2.drawRoundRect(rectF, hl.L(6.0f), hl.L(6.0f), paint);
-            if (this.p3 == null) {
-                this.p3 = getContext().getResources().getDrawable(R.drawable.msg_limit_pin).mutate();
-            }
-            int v02 = aob.v0(aob.b9, vnbVar);
-            if (this.q3 != v02) {
-                Drawable drawable = this.p3;
-                this.q3 = v02;
-                drawable.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
-            }
-            this.p3.setBounds((int) (rectF.left + hl.L(4.0f)), (int) (rectF.top + hl.L(2.66f)), (int) (rectF.left + hl.L(13.66f)), (int) (rectF.top + hl.L(12.32f)));
-            this.p3.draw(canvas2);
-        }
-        super.dispatchDraw(canvas2);
-        if (d > 0.0f) {
-            canvas2.save();
-            RectF rectF2 = hl.P;
-            rectF2.set(0.0f, 0.0f, getWidth(), hl.L(12.0f));
-            this.n3.r(canvas2, rectF2, 1, d);
-            canvas2.restore();
-            canvas2.restore();
-        }
+    }
+
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

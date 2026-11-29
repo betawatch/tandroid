@@ -1,66 +1,20 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class e16 {
+    public final s5f a;
+    public final eee b;
+    public final u64 c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e16 implements ff7 {
-    public final /* synthetic */ LaunchActivity a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ uj3 c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ ArrayList e;
-    public final /* synthetic */ Uri f;
-    public final /* synthetic */ id h;
-
-    public /* synthetic */ e16(LaunchActivity launchActivity, int i, uj3 uj3Var, boolean z, ArrayList arrayList, Uri uri, id idVar) {
-        this.a = launchActivity;
-        this.b = i;
-        this.c = uj3Var;
-        this.d = z;
-        this.e = arrayList;
-        this.f = uri;
-        this.h = idVar;
-    }
-
-    @Override // ff7
-    public final void run(long j) {
-        id idVar = this.h;
-        String str = LaunchActivity.C1;
-        LaunchActivity launchActivity = this.a;
-        if (j != 0) {
-            Bundle l = bs2.l("scrollToTopOnResume", true);
-            if (!hl.O1()) {
-                jn7.f(this.b).k(jn7.s, new Object[0]);
-            }
-            if (wf3.D(j)) {
-                l.putLong("user_id", j);
-            } else {
-                l.putLong("chat_id", -j);
-            }
-            zu1 zu1Var = new zu1(l);
-            zu1Var.O9 = true;
-            wk5 N = launchActivity.N();
-            uj3 uj3Var = this.c;
-            ((ActionBarLayout) N).U(zu1Var, uj3Var != null || this.d, uj3Var == null);
-        } else {
-            ArrayList arrayList = this.e;
-            launchActivity.X = arrayList;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                launchActivity.X = arrayList;
-            }
-            arrayList.add(0, this.f);
-            launchActivity.j0(true);
+    public e16(eee eeeVar, u64 u64Var) {
+        s5f a;
+        this.b = eeeVar;
+        this.c = u64Var;
+        eeeVar.getClass();
+        synchronized (e7f.class) {
+            a = e7f.a(new h4f("language-id"));
         }
-        try {
-            idVar.dismiss();
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
+        this.a = a;
     }
 }

@@ -1,184 +1,37 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.Arrays;
-import java.util.List;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class wg0 implements e74 {
-    public static final ta g = new ta(7);
-    public final t1c a;
-    public final int b;
-    public final int[] c;
-    public final ko4[] d;
-    public final long[] e;
-    public int f;
+public final class wg0 extends xg0 {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public wg0(String str, String str2) {
+        super(new ug0(str, r3), (Character) '=');
+        char[] charArray = str2.toCharArray();
+        kze.f(charArray.length == 64);
+    }
 
-    public wg0(int i, t1c t1cVar, int[] iArr) {
-        ko4[] ko4VarArr;
+    @Override // xg0
+    public final void b(StringBuilder sb, byte[] bArr, int i) {
         int i2 = 0;
-        yve.p(iArr.length > 0);
-        t1cVar.getClass();
-        this.a = t1cVar;
-        int length = iArr.length;
-        this.b = length;
-        this.d = new ko4[length];
-        int i3 = 0;
-        while (true) {
-            int length2 = iArr.length;
-            ko4VarArr = this.d;
-            if (i3 >= length2) {
-                break;
-            }
-            ko4VarArr[i3] = t1cVar.d[iArr[i3]];
-            i3++;
+        kze.n(0, i, bArr.length);
+        for (int i3 = i; i3 >= 3; i3 -= 3) {
+            int i4 = i2 + 2;
+            int i5 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8);
+            i2 += 3;
+            int i6 = i5 | (bArr[i4] & 255);
+            ug0 ug0Var = this.a;
+            char[] cArr = ug0Var.b;
+            char[] cArr2 = ug0Var.b;
+            sb.append(cArr[i6 >>> 18]);
+            sb.append(cArr2[(i6 >>> 12) & 63]);
+            sb.append(cArr2[(i6 >>> 6) & 63]);
+            sb.append(cArr2[i6 & 63]);
         }
-        Arrays.sort(ko4VarArr, g);
-        this.c = new int[this.b];
-        while (true) {
-            int i4 = this.b;
-            if (i2 >= i4) {
-                this.e = new long[i4];
-                return;
-            } else {
-                this.c[i2] = t1cVar.a(this.d[i2]);
-                i2++;
-            }
+        if (i2 < i) {
+            a(i2, i - i2, sb, bArr);
         }
-    }
-
-    @Override // e74
-    public final boolean a(int i, long j) {
-        return this.e[i] > j;
-    }
-
-    @Override // e74
-    public final t1c c() {
-        return this.a;
-    }
-
-    @Override // e74
-    public final int e(ko4 ko4Var) {
-        for (int i = 0; i < this.b; i++) {
-            if (this.d[i] == ko4Var) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && getClass() == obj.getClass()) {
-            wg0 wg0Var = (wg0) obj;
-            if (this.a.equals(wg0Var.a) && Arrays.equals(this.c, wg0Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // e74
-    public final void f() {
-        Arrays.fill(this.e, 0L);
-    }
-
-    @Override // e74
-    public final boolean g(long j, rh2 rh2Var, List list) {
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.f;
-        if (i != 0) {
-            return i;
-        }
-        int hashCode = Arrays.hashCode(this.c) + (System.identityHashCode(this.a) * 31);
-        this.f = hashCode;
-        return hashCode;
-    }
-
-    @Override // e74
-    public final ko4 i(int i) {
-        return this.d[i];
-    }
-
-    @Override // e74
-    public final int j(int i) {
-        return this.c[i];
-    }
-
-    @Override // e74
-    public int k(long j, List list) {
-        return list.size();
-    }
-
-    @Override // e74
-    public final int length() {
-        return this.c.length;
-    }
-
-    @Override // e74
-    public final int m() {
-        return this.c[d()];
-    }
-
-    @Override // e74
-    public final ko4 n() {
-        return this.d[d()];
-    }
-
-    @Override // e74
-    public final boolean p(int i, long j) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean a = a(i, elapsedRealtime);
-        int i2 = 0;
-        while (i2 < this.b && !a) {
-            a = (i2 == i || a(i2, elapsedRealtime)) ? false : true;
-            i2++;
-        }
-        if (!a) {
-            return false;
-        }
-        long[] jArr = this.e;
-        jArr[i] = Math.max(jArr[i], gcc.a(elapsedRealtime, j));
-        return true;
-    }
-
-    @Override // e74
-    public final int u(int i) {
-        for (int i2 = 0; i2 < this.b; i2++) {
-            if (this.c[i2] == i) {
-                return i2;
-            }
-        }
-        return -1;
-    }
-
-    @Override // e74
-    public void enable() {
-    }
-
-    @Override // e74
-    public void l() {
-    }
-
-    @Override // e74
-    public final void s() {
-    }
-
-    @Override // e74
-    public final void t() {
-    }
-
-    @Override // e74
-    public final void h(boolean z) {
-    }
-
-    @Override // e74
-    public void q(float f) {
     }
 }

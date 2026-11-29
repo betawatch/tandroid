@@ -1,27 +1,34 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class vja {
-    public static final vja a;
-    public static final vja b;
-    public static final /* synthetic */ vja[] c;
+import android.animation.ValueAnimator;
 
-    static {
-        vja vjaVar = new vja("GENERAL", 0);
-        a = vjaVar;
-        vja vjaVar2 = new vja("FALLBACK", 1);
-        b = vjaVar2;
-        c = new vja[]{vjaVar, vjaVar2};
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class vja implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uka b;
+    public final /* synthetic */ zla c;
+
+    public /* synthetic */ vja(zla zlaVar, uka ukaVar, byte b) {
+        this.a = b;
+        this.c = zlaVar;
+        this.b = ukaVar;
     }
 
-    public static vja valueOf(String str) {
-        return (vja) Enum.valueOf(vja.class, str);
-    }
-
-    public static vja[] values() {
-        return (vja[]) c.clone();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        uka ukaVar = this.b;
+        zla zlaVar = this.c;
+        switch (b) {
+            case 0:
+                zlaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ukaVar.h.invalidate();
+                break;
+            default:
+                zlaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ukaVar.h.invalidate();
+                break;
+        }
     }
 }

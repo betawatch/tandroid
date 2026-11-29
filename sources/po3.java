@@ -1,50 +1,83 @@
 // default package
 
-import java.io.EOFException;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.icu.util.ULocale;
+import android.os.Build;
+import android.provider.Settings;
+import android.text.TextUtils;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.view.inputmethod.InputMethodSubtype;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class po3 implements x1c {
-    public final byte[] a = new byte[TLObject.FLAG_12];
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public abstract class po3 {
+    public static final HashMap a = new HashMap();
 
-    @Override // x1c
-    public final void b(ey7 ey7Var, int i, int i2) {
-        ey7Var.O(i);
-    }
-
-    @Override // x1c
-    public final int c(z63 z63Var, int i, boolean z) {
-        byte[] bArr = this.a;
-        int read = z63Var.read(bArr, 0, Math.min(bArr.length, i));
-        if (read != -1) {
-            return read;
+    public static void a(LinkedHashMap linkedHashMap, Locale locale) {
+        if (locale != null) {
+            String language = locale.getLanguage();
+            if (TextUtils.isEmpty(language) || "und".equals(language) || linkedHashMap.containsKey(language)) {
+                return;
+            }
+            String country = locale.getCountry();
+            if (TextUtils.isEmpty(country) && Build.VERSION.SDK_INT >= 24) {
+                country = ULocale.addLikelySubtags(a3.a(language)).getCountry();
+            }
+            if (country == null) {
+                country = "";
+            }
+            linkedHashMap.put(language, new Locale(language, country).toLanguageTag());
         }
-        if (z) {
-            return -1;
+    }
+
+    public static void b(LinkedHashMap linkedHashMap, Context context) {
+        try {
+            InputMethodManager inputMethodManager = (InputMethodManager) context.getSystemService("input_method");
+            if (inputMethodManager != null) {
+                a(linkedHashMap, d(inputMethodManager.getCurrentInputMethodSubtype()));
+                String string = Settings.Secure.getString(context.getContentResolver(), "default_input_method");
+                for (InputMethodInfo inputMethodInfo : inputMethodManager.getEnabledInputMethodList()) {
+                    if (TextUtils.equals(inputMethodInfo.getId(), string)) {
+                        Iterator<InputMethodSubtype> it = inputMethodManager.getEnabledInputMethodSubtypeList(inputMethodInfo, true).iterator();
+                        while (it.hasNext()) {
+                            a(linkedHashMap, d(it.next()));
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
-        throw new EOFException();
     }
 
-    @Override // x1c
-    public final /* synthetic */ void e(int i, ey7 ey7Var) {
-        xnb.b(this, ey7Var, i);
+    public static ArrayList c(Context context, long j) {
+        ArrayList arrayList = (ArrayList) a.get(Long.valueOf(j));
+        if (arrayList != null && !arrayList.isEmpty()) {
+            return new ArrayList(arrayList);
+        }
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        b(linkedHashMap, context);
+        return new ArrayList(linkedHashMap.values());
     }
 
-    @Override // x1c
-    public final int f(z63 z63Var, int i, boolean z) {
-        return c(z63Var, i, z);
-    }
-
-    @Override // x1c
-    public final void d(long j) {
-    }
-
-    @Override // x1c
-    public final void g(ko4 ko4Var) {
-    }
-
-    @Override // x1c
-    public final void a(long j, int i, int i2, int i3, w1c w1cVar) {
+    public static Locale d(InputMethodSubtype inputMethodSubtype) {
+        if (inputMethodSubtype == null || !"keyboard".equals(inputMethodSubtype.getMode())) {
+            return null;
+        }
+        String languageTag = Build.VERSION.SDK_INT >= 24 ? inputMethodSubtype.getLanguageTag() : null;
+        if (TextUtils.isEmpty(languageTag)) {
+            String locale = inputMethodSubtype.getLocale();
+            languageTag = locale == null ? null : locale.replace('_', '-');
+        }
+        if (TextUtils.isEmpty(languageTag)) {
+            return null;
+        }
+        return Locale.forLanguageTag(languageTag);
     }
 }

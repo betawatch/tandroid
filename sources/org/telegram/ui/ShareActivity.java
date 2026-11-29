@@ -13,17 +13,17 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public class ShareActivity extends Activity {
     public static final /* synthetic */ int b = 0;
-    public kea a;
+    public dha a;
 
     @Override // android.app.Activity
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
-        hl.v(this, getResources().getConfiguration());
-        hl.r3(getWindow());
+        hm.v(this, getResources().getConfiguration());
+        hm.r3(getWindow());
         requestWindowFeature(1);
         setTheme(R.style.Theme_TMessages_Transparent);
         super.onCreate(bundle);
@@ -56,16 +56,16 @@ public class ShareActivity extends Activity {
         TLdeserialize.readAttachPath(serializedData, 0L);
         serializedData.cleanup();
         String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-        r47 r47Var = new r47(yac.t0, TLdeserialize, false, true);
-        r47Var.k.with_my_score = true;
+        s67 s67Var = new s67(aec.t0, TLdeserialize, false, true);
+        s67Var.k.with_my_score = true;
         try {
-            kea H0 = kea.H0(this, r47Var, null, false, string2);
+            dha H0 = dha.H0(this, s67Var, null, false, string2);
             this.a = H0;
             H0.setCanceledOnTouchOutside(true);
-            this.a.setOnDismissListener(new dl8(this, (byte) 7));
+            this.a.setOnDismissListener(new pn8(this, (byte) 7));
             this.a.show();
         } catch (Exception e) {
-            cc4.g(e, true);
+            fd4.g(e, true);
             finish();
         }
     }
@@ -74,14 +74,14 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            kea keaVar = this.a;
-            if (keaVar == null || !keaVar.isShowing()) {
+            dha dhaVar = this.a;
+            if (dhaVar == null || !dhaVar.isShowing()) {
                 return;
             }
             this.a.dismiss();
             this.a = null;
         } catch (Exception e) {
-            cc4.g(e, true);
+            fd4.g(e, true);
         }
     }
 }

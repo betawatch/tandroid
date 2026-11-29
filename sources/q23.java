@@ -1,74 +1,56 @@
 // default package
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.CancellationSignal;
-import android.os.Parcel;
-import android.os.ResultReceiver;
 import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import java.util.Collections;
-import java.util.LinkedHashSet;
-import java.util.Set;
-import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class q23 {
-    public static final l23 a = new l23();
-    public static final Set b;
-    public static final boolean c;
-    public static final /* synthetic */ int d = 0;
+public final /* synthetic */ class q23 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o33 b;
 
-    static {
-        Set set;
-        Integer[] numArr = {7, 20};
-        int length = numArr.length;
-        if (length == 0) {
-            set = a34.a;
-        } else if (length != 1) {
-            set = new LinkedHashSet(uk6.b(numArr.length));
-            for (Integer num : numArr) {
-                set.add(num);
-            }
-        } else {
-            set = Collections.singleton(numArr[0]);
-            set.getClass();
-        }
-        b = set;
-        c = true;
+    public /* synthetic */ q23(o33 o33Var, byte b) {
+        this.a = b;
+        this.b = o33Var;
     }
 
-    public static void a(ResultReceiver resultReceiver, Intent intent, String str) {
-        resultReceiver.getClass();
-        intent.putExtra("TYPE", str);
-        intent.putExtra("ACTIVITY_REQUEST_CODE", c ? 1 : 0);
-        intent.putExtra("RESULT_RECEIVER", c(resultReceiver));
-        intent.setFlags(65536);
-    }
-
-    public static boolean b(Bundle bundle, is4 is4Var, Executor executor, h23 h23Var, CancellationSignal cancellationSignal) {
-        executor.getClass();
-        h23Var.getClass();
-        if (!bundle.getBoolean("FAILURE_RESPONSE")) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        o33 o33Var = this.b;
+        switch (b) {
+            case 0:
+                o33Var.a(new a23((CharSequence) null, (byte) 2));
+                break;
+            case 1:
+                o33Var.a(new a23((CharSequence) null, (byte) 2));
+                break;
+            case 2:
+                o33Var.onResult(null);
+                break;
+            case 3:
+                CredentialProviderPlayServicesImpl.onCreateCredential$lambda$5$lambda$4(o33Var);
+                break;
+            case 4:
+                CredentialProviderPlayServicesImpl.onGetCredential$lambda$3$lambda$2(o33Var);
+                break;
+            case 5:
+                CredentialProviderPlayServicesImpl.onGetCredential$lambda$1$lambda$0(o33Var);
+                break;
+            case 6:
+                o33Var.onResult(null);
+                break;
+            case 7:
+                CredentialProviderPlayServicesImpl.onClearCredential$lambda$7$lambda$6(o33Var);
+                break;
+            case 8:
+                o33Var.onResult(null);
+                break;
+            case 9:
+                o33Var.a(new pw4("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                break;
+            default:
+                o33Var.a(new pw4("No provider data returned.", (byte) 2));
+                break;
         }
-        Object invoke = is4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
-        CredentialProviderPlayServicesImpl.Companion.getClass();
-        if (d33.a(cancellationSignal)) {
-            return true;
-        }
-        executor.execute(new bv2((Object) h23Var, invoke, (byte) 18));
-        return true;
-    }
-
-    public static ResultReceiver c(ResultReceiver resultReceiver) {
-        Parcel obtain = Parcel.obtain();
-        obtain.getClass();
-        resultReceiver.getClass();
-        resultReceiver.writeToParcel(obtain, 0);
-        obtain.setDataPosition(0);
-        ResultReceiver resultReceiver2 = (ResultReceiver) ResultReceiver.CREATOR.createFromParcel(obtain);
-        obtain.recycle();
-        return resultReceiver2;
     }
 }

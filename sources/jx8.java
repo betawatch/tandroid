@@ -1,440 +1,373 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.net.Uri;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
-import android.util.Base64;
-import j$.util.Objects;
-import java.io.UnsupportedEncodingException;
-import java.net.IDN;
-import java.net.URLEncoder;
-import java.util.Locale;
-import java.util.regex.Pattern;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class jx8 {
-    public static final Pattern g = Pattern.compile("[A-Za-z0-9][A-Za-z0-9_-]*(/[A-Za-z0-9][A-Za-z0-9_-]*)*");
-    public static final Pattern h = Pattern.compile("[A-Za-z0-9_-]+");
-    public static final jx8 i = a().c();
-    public final int a;
-    public final String b;
-    public final int c;
-    public final String d;
-    public final String e;
-    public final String f;
+public class jx8 extends View {
+    public final v51 E;
+    public int F;
+    public boolean G;
+    public float H;
+    public int I;
+    public boolean J;
+    public RadialGradient K;
+    public float L;
+    public final Paint M;
+    public final Matrix N;
+    public jm0 O;
+    public float P;
+    public float Q;
+    public final PorterDuffColorFilter a;
+    public final PorterDuffColorFilter b;
+    public qnb c;
+    public qnb d;
+    public jx8 e;
+    public jx8 f;
+    public final Paint h;
+    public final Paint n;
+    private final Path r;
+    public final Drawable s;
+    public final RectF w;
+    public final Paint x;
+    private final Path y;
 
-    public jx8(m66 m66Var) {
-        int i2 = m66Var.a;
-        this.a = i2;
-        this.b = (String) m66Var.c;
-        if (i2 == 3) {
-            this.f = (String) m66Var.f;
-            this.c = 0;
-            this.d = "";
-            this.e = "";
-            return;
-        }
-        if (i2 == 2) {
-            this.f = (String) m66Var.f;
-            this.c = m66Var.b;
-            this.d = "";
-            this.e = "";
-            return;
-        }
-        if (i2 != 1) {
-            iy8.d();
-            throw null;
-        }
-        this.f = "";
-        this.c = m66Var.b;
-        this.d = (String) m66Var.d;
-        this.e = (String) m66Var.e;
+    public jx8(Context context) {
+        super(context);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        this.a = new PorterDuffColorFilter(-1, mode);
+        this.b = new PorterDuffColorFilter(-16777216, mode);
+        this.h = new Paint();
+        Paint paint = new Paint();
+        this.n = paint;
+        Path path = new Path();
+        this.r = path;
+        this.w = new RectF();
+        this.x = new Paint(1);
+        this.y = new Path();
+        this.E = new v51(this);
+        this.F = -1;
+        this.M = new Paint(1);
+        this.N = new Matrix();
+        this.s = b10.e(context, R.drawable.files_music);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        path.moveTo(0.0f, -hm.N(3.33f));
+        path.lineTo(hm.N(3.16f), 0.0f);
+        path.lineTo(0.0f, hm.N(3.33f));
+        setColor(null);
+        e("Author", " - Title");
     }
 
-    public static m66 a() {
-        m66 m66Var = new m66();
-        m66Var.a = 1;
-        m66Var.c = "";
-        m66Var.d = "";
-        m66Var.e = "";
-        m66Var.f = "";
-        return m66Var;
+    public final void a() {
+        boolean z = this.H < 0.8f && hm.B(this.I) > 0.72f;
+        this.F = z ? -16777216 : -1;
+        this.s.setColorFilter(z ? this.b : this.a);
+        this.h.setColor(this.F);
+        this.n.setColor(brb.p1(0.85f, this.F));
+        invalidate();
     }
 
-    public static String b(String str) {
-        if (!TextUtils.isEmpty(str) && h.matcher(str).matches()) {
-            try {
-                byte[] decode = Base64.decode(str, 11);
-                if (decode.length >= 17 && (decode[0] & 255) == 112) {
-                    char[] cArr = new char[(decode.length - 1) << 1];
-                    char[] cArr2 = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
-                    for (int i2 = 1; i2 < decode.length; i2++) {
-                        byte b = decode[i2];
-                        int i3 = (i2 - 1) << 1;
-                        cArr[i3] = cArr2[(b & 255) >>> 4];
-                        cArr[i3 + 1] = cArr2[b & 15];
-                    }
-                    String str2 = new String(cArr);
-                    if (!h(str2)) {
-                        return null;
-                    }
-                    if (Base64.encodeToString(decode, 11).equals(str)) {
-                        return str2;
-                    }
-                }
-            } catch (IllegalArgumentException unused) {
+    public void b(Canvas canvas, float f) {
+        float height = getHeight() / 2.0f;
+        int L = hm.L(13.0f);
+        int i = (int) height;
+        int i2 = L / 2;
+        int i3 = i - i2;
+        int i4 = i + i2;
+        Drawable drawable = this.s;
+        drawable.setBounds(0, i3, L, i4);
+        drawable.draw(canvas);
+        canvas.translate(hm.L(16.6f), 0.0f);
+        this.c.c(0.0f, height, f, this.F, canvas);
+        canvas.translate(this.c.j(), 0.0f);
+        this.d.c(0.0f, height, f * 0.85f, this.F, canvas);
+        canvas.translate(this.d.j(), 0.0f);
+        float N = hm.N(1.16f);
+        Paint paint = this.n;
+        paint.setStrokeWidth(N);
+        canvas.translate(hm.N(4.8f), height);
+        canvas.drawPath(this.r, paint);
+    }
+
+    public float c(float f) {
+        float max = Math.max(0.0f, ((f - hm.L(16.0f)) - hm.L(16.6f)) - hm.L(8.0f));
+        qnb qnbVar = this.c;
+        qnbVar.p = max / 2.0f;
+        this.d.p = Math.max(0.0f, max - qnbVar.j());
+        return this.d.j() + this.c.j() + hm.L(16.6f) + hm.L(8.0f);
+    }
+
+    public final void d(int i, boolean z) {
+        jx8 jx8Var = this.e;
+        if (jx8Var != null) {
+            jx8Var.d(i, z);
+        }
+        if (this.I == i && this.J == z) {
+            return;
+        }
+        this.I = i;
+        this.J = z;
+        this.K = null;
+        this.x.setColor(i);
+        a();
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (Utilities.l(this.Q / hm.L(21.0f)) <= 0.0f) {
+            return false;
+        }
+        int action = motionEvent.getAction();
+        RectF rectF = this.w;
+        v51 v51Var = this.E;
+        if (action == 0) {
+            v51Var.c(rectF.contains(motionEvent.getX(), motionEvent.getY()));
+        } else if (motionEvent.getAction() == 2 && v51Var.i) {
+            if (!rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                v51Var.c(false);
+            }
+        } else if (motionEvent.getAction() == 3) {
+            v51Var.c(false);
+        } else if (motionEvent.getAction() == 1) {
+            if (v51Var.i) {
+                performClick();
+            }
+            v51Var.c(false);
+        }
+        return v51Var.i;
+    }
+
+    public final void e(String str, String str2) {
+        this.c = new qnb(str, 11.0f, hm.o());
+        this.d = new qnb(str2, 11.0f, null);
+        setContentDescription(nd6.M0(2131754794, null) + " " + ((Object) str) + " — " + ((Object) str2));
+    }
+
+    public final void f(float f, float f2) {
+        jx8 jx8Var = this.e;
+        if (jx8Var != null) {
+            jx8Var.f(f, f2);
+        }
+        this.Q = f2;
+        setTranslationY(f - hm.L(12.0f));
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float c;
+        float width;
+        if (this.c == null || this.d == null) {
+            return;
+        }
+        float l = Utilities.l(this.Q / hm.L(21.0f));
+        float a = this.E.a(0.02f);
+        if (l <= 0.0f) {
+            jm0 jm0Var = this.O;
+            if (jm0Var != null) {
+                jm0Var.setAlpha(0);
+                return;
+            }
+            return;
+        }
+        int width2 = getWidth() - (hm.L(12.0f) << 1);
+        jx8 jx8Var = this.e;
+        if (jx8Var == null) {
+            jx8Var = this.f;
+        }
+        if (jx8Var == null || jx8Var.getVisibility() != 0) {
+            c = c(width2) + hm.L(16.0f);
+            width = (getWidth() - c) / 2.0f;
+        } else {
+            jx8 jx8Var2 = this.f;
+            if (jx8Var2 == null) {
+                jx8Var2 = this;
+            }
+            jx8 jx8Var3 = this.e;
+            if (jx8Var3 == null) {
+                jx8Var3 = this;
+            }
+            float f = width2;
+            c = jx8Var3.c(f / 2.0f) + hm.L(16.0f);
+            float c2 = jx8Var2.c(Math.max(0.0f, (f - c) - hm.L(6.0f))) + hm.L(16.0f);
+            width = (((getWidth() - c2) - hm.L(6.0f)) - c) / 2.0f;
+            if (this.f != null) {
+                width += c2 + hm.L(6.0f);
+            } else {
+                c = c2;
             }
         }
-        return null;
+        RectF rectF = this.w;
+        rectF.set(width, hm.L(10.0f), c + width, (hm.L(17.0f) * l) + hm.L(10.0f));
+        canvas.save();
+        canvas.scale(a, a, rectF.centerX(), getHeight() / 2.0f);
+        if (this.O != null) {
+            float height = rectF.height() / 2.0f;
+            if (this.P != height) {
+                this.P = height;
+                this.O.s(height);
+            }
+            this.O.setBounds((int) rectF.left, (int) rectF.top, (int) Math.ceil(rectF.right), (int) Math.ceil(rectF.bottom));
+            this.O.setAlpha((int) (255.0f * l));
+            this.O.draw(canvas);
+        } else {
+            float f2 = this.J ? 0.1f : 1.0f;
+            Paint paint = this.x;
+            paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+            int alpha = paint.getAlpha();
+            paint.setAlpha((int) (alpha * l * f2));
+            canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint);
+            paint.setAlpha(alpha);
+            if (this.J && this.I != 0) {
+                RadialGradient radialGradient = this.K;
+                Paint paint2 = this.M;
+                if (radialGradient == null || this.L != rectF.width()) {
+                    this.L = rectF.width();
+                    RadialGradient radialGradient2 = new RadialGradient(rectF.width() / 2.0f, hm.L(17.0f) / 2.0f, rectF.width() * 0.65f, brb.p1(0.8f, this.I), this.I, Shader.TileMode.CLAMP);
+                    this.K = radialGradient2;
+                    paint2.setShader(radialGradient2);
+                }
+                float f3 = rectF.left;
+                float f4 = rectF.top;
+                Matrix matrix = this.N;
+                matrix.setTranslate(f3, f4);
+                this.K.setLocalMatrix(matrix);
+                paint2.setAlpha((int) (255.0f * l));
+                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
+            }
+        }
+        this.y.rewind();
+        this.y.addRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.y);
+        canvas.translate(rectF.left + hm.L(8.0f), 0.0f);
+        b(canvas, l);
+        canvas.restore();
+        canvas.restore();
     }
 
-    public static jx8 c(SharedPreferences sharedPreferences) {
-        String string = sharedPreferences.getString("proxy_ip", "");
-        String string2 = sharedPreferences.getString("proxy_user", "");
-        String string3 = sharedPreferences.getString("proxy_pass", "");
-        String string4 = sharedPreferences.getString("proxy_secret", "");
-        int i2 = sharedPreferences.getInt("proxy_port", 1080);
-        int i3 = 2;
-        int F = ik8.F(TextUtils.isEmpty(string4) ? 1 : 2);
-        if (F == 1) {
-            i3 = 1;
-        } else if (F != 2) {
-            i3 = 0;
-        }
-        int f = f(sharedPreferences.getInt("proxy_type", i3));
-        m66 a = a();
-        if (string == null) {
-            string = "";
-        }
-        a.c = string;
-        if (string2 == null) {
-            string2 = "";
-        }
-        a.d = string2;
-        if (string3 == null) {
-            string3 = "";
-        }
-        a.e = string3;
-        a.f = string4 != null ? string4 : "";
-        a.b = i2;
-        a.o(f);
-        return a.c();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(37.0f), TLObject.FLAG_30));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00ea  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x010f  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x011c  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x0127  */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x012c  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x0135 A[Catch: Exception -> 0x013c, TRY_LEAVE, TryCatch #1 {Exception -> 0x013c, blocks: (B:4:0x0005, B:6:0x000b, B:8:0x0016, B:10:0x001e, B:12:0x0026, B:14:0x0032, B:16:0x003a, B:18:0x0042, B:20:0x004a, B:22:0x0052, B:27:0x005d, B:29:0x0065, B:30:0x00b5, B:32:0x00bd, B:34:0x00c5, B:36:0x00cb, B:37:0x00cf, B:77:0x00dc, B:41:0x00e2, B:44:0x00ec, B:47:0x00f7, B:51:0x00fe, B:55:0x0104, B:59:0x0110, B:62:0x011d, B:65:0x0128, B:68:0x012d, B:70:0x0135, B:83:0x0072, B:85:0x0078, B:87:0x0084, B:89:0x008c, B:92:0x0094, B:94:0x009a, B:97:0x00a4, B:99:0x00ac), top: B:3:0x0005 }] */
+    @Override // android.view.View
+    public void setAlpha(float f) {
+        super.setAlpha(f);
+        jx8 jx8Var = this.e;
+        if (jx8Var != null) {
+            jx8Var.setAlpha(f);
+        }
+    }
+
+    public void setColor(oe7 oe7Var) {
+        this.G = oe7Var != null;
+        jx8 jx8Var = this.e;
+        if (jx8Var != null) {
+            jx8Var.setColor(oe7Var);
+        }
+        invalidate();
+    }
+
+    public void setGlassFactory(lm0 lm0Var) {
+        jx8 jx8Var = this.e;
+        if (jx8Var != null) {
+            jx8Var.setGlassFactory(lm0Var);
+        }
+        this.O = lm0Var != null ? lm0Var.c(this, fv8.o, false) : null;
+        this.P = 0.0f;
+        invalidate();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x0054, code lost:
+    
+        if (android.text.TextUtils.isEmpty(r0) != false) goto L27;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static jx8 d(Uri uri) {
-        String path;
-        int parseInt;
-        String queryParameter;
-        String queryParameter2;
-        String queryParameter3;
-        if (uri == null) {
-            return null;
-        }
-        try {
-            String scheme = uri.getScheme();
-            if (scheme == null) {
-                return null;
-            }
-            int i2 = 2;
-            if (scheme.equalsIgnoreCase("http") || scheme.equalsIgnoreCase("https")) {
-                String host = uri.getHost();
-                if (host == null) {
-                    return null;
-                }
-                String lowerCase = host.toLowerCase();
-                if ((!lowerCase.equals("telegram.me") && !lowerCase.equals("t.me") && !lowerCase.equals("telegram.dog")) || (path = uri.getPath()) == null) {
-                    return null;
-                }
-                if (path.startsWith("/socks")) {
-                    i2 = 1;
-                } else if (!path.startsWith("/proxy")) {
-                    if (!path.startsWith("/webproxy")) {
-                        return null;
-                    }
-                    i2 = 3;
-                }
-            } else {
-                if (!scheme.equalsIgnoreCase("tg")) {
-                    return null;
-                }
-                String uri2 = uri.toString();
-                if (uri2.startsWith("tg://socks") || uri2.startsWith("tg:socks")) {
-                    i2 = 1;
-                } else if (!uri2.startsWith("tg://proxy") && !uri2.startsWith("tg:proxy")) {
-                    if (!uri2.startsWith("tg://webproxy") && !uri2.startsWith("tg:webproxy")) {
-                        return null;
-                    }
-                    i2 = 3;
-                }
-                int indexOf = uri2.indexOf(63);
-                if (indexOf < 0) {
-                    return null;
-                }
-                uri = Uri.parse("tg://telegram.org/".concat(uri2.substring(indexOf)));
-            }
-            String queryParameter4 = uri.getQueryParameter("server");
-            if (queryParameter4 == null) {
-                queryParameter4 = uri.getQueryParameter("host");
-            }
-            if (i2 != 3 && hl.w(queryParameter4)) {
-                queryParameter4 = IDN.toASCII(queryParameter4, 1);
-            }
-            String queryParameter5 = uri.getQueryParameter("port");
-            if (!TextUtils.isEmpty(queryParameter5)) {
-                try {
-                    parseInt = Integer.parseInt(queryParameter5);
-                } catch (NumberFormatException unused) {
-                }
-                queryParameter = uri.getQueryParameter("secret");
-                if (i2 == 3) {
-                    if (queryParameter4 != null && queryParameter4.indexOf(47) >= 0) {
-                        queryParameter = b(queryParameter);
-                        if (queryParameter == null) {
-                            return null;
-                        }
-                    } else if (!h(queryParameter)) {
-                        return null;
-                    }
-                }
-                m66 a = a();
-                a.o(i2);
-                if (queryParameter4 == null) {
-                    queryParameter4 = "";
-                }
-                a.c = queryParameter4;
-                a.b = parseInt;
-                queryParameter2 = uri.getQueryParameter("user");
-                if (queryParameter2 == null) {
-                    queryParameter2 = "";
-                }
-                a.d = queryParameter2;
-                queryParameter3 = uri.getQueryParameter("pass");
-                if (queryParameter3 == null) {
-                    queryParameter3 = "";
-                }
-                a.e = queryParameter3;
-                if (queryParameter == null) {
-                    queryParameter = "";
-                }
-                a.f = queryParameter;
-                jx8 c = a.c();
-                if (i2 == 3) {
-                    if (!c.g()) {
-                        return null;
-                    }
-                }
-                return c;
-            }
-            parseInt = 0;
-            queryParameter = uri.getQueryParameter("secret");
-            if (i2 == 3) {
-            }
-            m66 a2 = a();
-            a2.o(i2);
-            if (queryParameter4 == null) {
-            }
-            a2.c = queryParameter4;
-            a2.b = parseInt;
-            queryParameter2 = uri.getQueryParameter("user");
-            if (queryParameter2 == null) {
-            }
-            a2.d = queryParameter2;
-            queryParameter3 = uri.getQueryParameter("pass");
-            if (queryParameter3 == null) {
-            }
-            a2.e = queryParameter3;
-            if (queryParameter == null) {
-            }
-            a2.f = queryParameter;
-            jx8 c2 = a2.c();
-            if (i2 == 3) {
-            }
-            return c2;
-        } catch (Exception unused2) {
-            return null;
-        }
-    }
-
-    public static int f(int i2) {
-        if (i2 != 0) {
-            if (i2 == 1) {
-                return 2;
-            }
-            if (i2 == 2) {
-                return 3;
-            }
-        }
-        return 1;
-    }
-
-    public static boolean h(String str) {
-        if (str != null) {
-            if (str.length() == 32) {
-                for (int i2 = 0; i2 < str.length(); i2++) {
-                    if (Character.digit(str.charAt(i2), 16) < 0) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-            if (str.length() == 34 && str.regionMatches(true, 0, "dd", 0, 2)) {
-                for (int i3 = 2; i3 < str.length(); i3++) {
-                    if (Character.digit(str.charAt(i3), 16) < 0) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final String e() {
-        String str = this.e;
-        String str2 = this.d;
-        String str3 = this.b;
-        String str4 = this.f;
-        int i2 = this.a;
-        int F = ik8.F(i2);
-        StringBuilder sb = F != 1 ? F != 2 ? new StringBuilder("https://t.me/socks?") : new StringBuilder("https://t.me/webproxy?") : new StringBuilder("https://t.me/proxy?");
-        try {
-            sb.append("server=");
-            sb.append(URLEncoder.encode(str3, "UTF-8"));
-            if (i2 != 3) {
-                sb.append("&port=");
-                sb.append(this.c);
-            }
-            if (!TextUtils.isEmpty(str2)) {
-                sb.append("&user=");
-                sb.append(URLEncoder.encode(str2, "UTF-8"));
-            }
-            if (!TextUtils.isEmpty(str)) {
-                sb.append("&pass=");
-                sb.append(URLEncoder.encode(str, "UTF-8"));
-            }
-            if (!TextUtils.isEmpty(str4)) {
-                if (i2 == 3) {
-                    if ((str3 != null && str3.indexOf(47) >= 0) && h(str4)) {
-                        int length = str4.length() / 2;
-                        byte[] bArr = new byte[length];
-                        for (int i3 = 0; i3 < length; i3++) {
-                            int i4 = i3 << 1;
-                            bArr[i3] = (byte) ((Character.digit(str4.charAt(i4), 16) << 4) | Character.digit(str4.charAt(i4 + 1), 16));
-                        }
-                        byte[] bArr2 = new byte[length + 1];
-                        bArr2[0] = 112;
-                        System.arraycopy(bArr, 0, bArr2, 1, length);
-                        str4 = Base64.encodeToString(bArr2, 11);
-                    }
-                }
-                sb.append("&secret=");
-                sb.append(URLEncoder.encode(str4, "UTF-8"));
-            }
-        } catch (UnsupportedEncodingException unused) {
-        }
-        return sb.toString();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof jx8)) {
-            return false;
-        }
-        jx8 jx8Var = (jx8) obj;
-        return this.c == jx8Var.c && this.a == jx8Var.a && Objects.equals(this.b, jx8Var.b) && Objects.equals(this.d, jx8Var.d) && Objects.equals(this.e, jx8Var.e) && Objects.equals(this.f, jx8Var.f);
-    }
-
-    public final boolean g() {
-        boolean z;
+    public void setMusicDocument(TLRPC.Document document) {
         String str;
         String str2;
-        String str3 = this.b;
-        if (!TextUtils.isEmpty(str3)) {
-            if (this.a == 3) {
-                if (!TextUtils.isEmpty(str3)) {
-                    int indexOf = str3.indexOf(47);
-                    if (indexOf >= 0) {
-                        str = str3.substring(0, indexOf);
-                        str2 = str3.substring(indexOf + 1);
-                    } else {
-                        str = str3;
-                        str2 = null;
-                    }
-                    if (!TextUtils.isEmpty(str) && str.indexOf(58) < 0 && str.indexOf(63) < 0 && str.indexOf(35) < 0 && (str2 == null || (str2.length() <= 128 && g.matcher(str2).matches()))) {
-                        try {
-                            z = str.equals(IDN.toASCII(str, 3).toLowerCase(Locale.US));
-                        } catch (IllegalArgumentException unused) {
+        int i = 0;
+        if (document != null) {
+            for (int i2 = 0; i2 < document.attributes.size(); i2++) {
+                TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i2);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeAudio) && !documentAttribute.voice) {
+                    str = documentAttribute.performer;
+                    break;
+                }
+            }
+        }
+        str = null;
+        if (document != null) {
+            while (true) {
+                if (i < document.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute2 = document.attributes.get(i);
+                    if (documentAttribute2 instanceof TLRPC.TL_documentAttributeAudio) {
+                        str2 = documentAttribute2.title;
+                        if (str2 == null || str2.length() == 0) {
+                            str2 = ad4.B(document);
                         }
-                        return z && h(this.f);
+                    } else {
+                        i++;
                     }
+                } else {
+                    str2 = ad4.B(document);
                 }
-                z = false;
-                if (z) {
-                    return false;
-                }
-            }
-            if (this.c > 0) {
-                return true;
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(ik8.b(this.a), this.b, Integer.valueOf(this.c), this.d, this.e, this.f);
-    }
-
-    public final void i(SharedPreferences.Editor editor) {
-        int i2 = this.a;
-        int F = ik8.F(i2);
-        editor.putInt("proxy_type", F != 1 ? F != 2 ? 0 : 2 : 1);
-        editor.putString("proxy_ip", this.b);
-        int F2 = ik8.F(i2);
-        int i3 = this.c;
-        if (F2 == 0) {
-            editor.putInt("proxy_port", i3);
-            editor.remove("proxy_secret");
-            String str = this.e;
-            if (TextUtils.isEmpty(str)) {
-                editor.remove("proxy_pass");
-            } else {
-                editor.putString("proxy_pass", str);
-            }
-            String str2 = this.d;
+        str2 = null;
+        if (TextUtils.isEmpty(str)) {
             if (TextUtils.isEmpty(str2)) {
-                editor.remove("proxy_user");
-                return;
+                str = nd6.M0(2131753861, null);
+                str2 = " - ".concat(nd6.M0(2131753860, null));
             } else {
-                editor.putString("proxy_user", str2);
-                return;
+                str = "";
             }
+        } else if (TextUtils.isEmpty(str2)) {
+            str2 = "";
+        } else {
+            str2 = " - " + ((Object) str2);
         }
-        String str3 = this.f;
-        if (F2 == 1) {
-            editor.putString("proxy_secret", str3);
-            editor.putInt("proxy_port", i3);
-            editor.remove("proxy_pass");
-            editor.remove("proxy_user");
-            return;
+        e(str, str2);
+    }
+
+    public void setParentExpanded(float f) {
+        jx8 jx8Var = this.e;
+        if (jx8Var != null) {
+            jx8Var.setParentExpanded(f);
         }
-        if (F2 != 2) {
-            return;
+        if (this.H != f) {
+            this.H = f;
+            a();
+            invalidate();
         }
-        editor.putString("proxy_secret", str3);
-        editor.remove("proxy_port");
-        editor.remove("proxy_pass");
-        editor.remove("proxy_user");
+    }
+
+    public void setTrailingView(jx8 jx8Var) {
+        this.e = jx8Var;
+        jx8Var.f = this;
+        invalidate();
+        jx8Var.invalidate();
     }
 }

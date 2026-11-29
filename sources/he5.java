@@ -1,243 +1,126 @@
 // default package
 
-import java.util.Collections;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class he5 implements av3 {
-    public final oz9 a;
-    public String b;
-    public x1c c;
-    public ge5 d;
-    public boolean e;
-    public long l;
-    public final boolean[] f = new boolean[3];
-    public final yj7 g = new yj7(32);
-    public final yj7 h = new yj7(33);
-    public final yj7 i = new yj7(34);
-    public final yj7 j = new yj7(39);
-    public final yj7 k = new yj7(40);
-    public long m = -9223372036854775807L;
-    public final ey7 n = new ey7();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class he5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ je5 b;
+    public final /* synthetic */ String c;
 
-    public he5(oz9 oz9Var) {
-        this.a = oz9Var;
+    public /* synthetic */ he5(je5 je5Var, String str, byte b) {
+        this.a = b;
+        this.b = je5Var;
+        this.c = str;
     }
 
-    public final void a(int i, int i2, long j, long j2) {
-        lo loVar = this.a.d;
-        ge5 ge5Var = this.d;
-        boolean z = this.e;
-        if (ge5Var.j && ge5Var.g) {
-            ge5Var.m = ge5Var.c;
-            ge5Var.j = false;
-        } else if (ge5Var.h || ge5Var.g) {
-            if (z && ge5Var.i) {
-                ge5Var.a(i + ((int) (j - ge5Var.b)));
-            }
-            ge5Var.k = ge5Var.b;
-            ge5Var.l = ge5Var.e;
-            ge5Var.m = ge5Var.c;
-            ge5Var.i = true;
-        }
-        if (!this.e) {
-            yj7 yj7Var = this.g;
-            yj7Var.b(i2);
-            yj7 yj7Var2 = this.h;
-            yj7Var2.b(i2);
-            yj7 yj7Var3 = this.i;
-            yj7Var3.b(i2);
-            if (yj7Var.c && yj7Var2.c && yj7Var3.c) {
-                String str = this.b;
-                int i3 = yj7Var.e;
-                byte[] bArr = new byte[yj7Var2.e + i3 + yj7Var3.e];
-                System.arraycopy(yj7Var.d, 0, bArr, 0, i3);
-                System.arraycopy(yj7Var2.d, 0, bArr, yj7Var.e, yj7Var2.e);
-                System.arraycopy(yj7Var3.d, 0, bArr, yj7Var.e + yj7Var2.e, yj7Var3.e);
-                String str2 = null;
-                dk7 i4 = rfd.i(yj7Var2.d, 3, yj7Var2.e, null);
-                ak7 ak7Var = i4.b;
-                if (ak7Var != null) {
-                    str2 = rk2.a(ak7Var.a, ak7Var.c, ak7Var.d, ak7Var.f, ak7Var.b, ak7Var.e);
-                }
-                jo4 jo4Var = new jo4();
-                jo4Var.a = str;
-                jo4Var.r = eg7.n("video/mp2t");
-                jo4Var.s = eg7.n("video/hevc");
-                jo4Var.k = str2;
-                jo4Var.z = i4.e;
-                jo4Var.A = i4.f;
-                jo4Var.C = i4.g;
-                jo4Var.D = i4.h;
-                jo4Var.K = new bm2(i4.k, i4.l, i4.m, null, i4.c + 8, i4.d + 8);
-                jo4Var.H = i4.i;
-                jo4Var.u = i4.j;
-                jo4Var.L = i4.a + 1;
-                jo4Var.v = Collections.singletonList(bArr);
-                ko4 ko4Var = new ko4(jo4Var);
-                this.c.g(ko4Var);
-                int i5 = ko4Var.v;
-                yve.p(i5 != -1);
-                loVar.l(i5);
-                this.e = true;
-            }
-        }
-        yj7 yj7Var4 = this.j;
-        boolean b = yj7Var4.b(i2);
-        ey7 ey7Var = this.n;
-        if (b) {
-            ey7Var.L(rfd.m(yj7Var4.e, yj7Var4.d), yj7Var4.d);
-            ey7Var.O(5);
-            loVar.a(j2, ey7Var);
-        }
-        yj7 yj7Var5 = this.k;
-        if (yj7Var5.b(i2)) {
-            ey7Var.L(rfd.m(yj7Var5.e, yj7Var5.d), yj7Var5.d);
-            ey7Var.O(5);
-            loVar.a(j2, ey7Var);
-        }
-    }
-
-    @Override // av3
-    public final void b(ey7 ey7Var) {
-        int i;
-        this.c.getClass();
-        String str = gcc.a;
-        while (ey7Var.a() > 0) {
-            int i2 = ey7Var.b;
-            int i3 = ey7Var.c;
-            byte[] bArr = ey7Var.a;
-            this.l += ey7Var.a();
-            this.c.e(ey7Var.a(), ey7Var);
-            while (i2 < i3) {
-                int b = rfd.b(bArr, i2, i3, this.f);
-                if (b == i3) {
-                    c(i2, i3, bArr);
-                    return;
-                }
-                int i4 = (bArr[b + 3] & 126) >> 1;
-                if (b <= 0 || bArr[b - 1] != 0) {
-                    i = 3;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r15v1, types: [nd6] */
+    /* JADX WARN: Type inference failed for: r3v0 */
+    /* JADX WARN: Type inference failed for: r3v2, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r3v4 */
+    /* JADX WARN: Type inference failed for: r9v1 */
+    /* JADX WARN: Type inference failed for: r9v2 */
+    /* JADX WARN: Type inference failed for: r9v5 */
+    /* JADX WARN: Type inference failed for: r9v7 */
+    @Override // java.lang.Runnable
+    public final void run() {
+        String K;
+        String str;
+        ?? r3 = 0;
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                je5 je5Var = this.b;
+                String str2 = this.c;
+                je5Var.getClass();
+                hm.c3(new he5(je5Var, str2, b));
+                break;
+            case 1:
+                je5 je5Var2 = this.b;
+                String str3 = this.c;
+                ky9 ky9Var = je5Var2.f;
+                le5 le5Var = je5Var2.J;
+                ky9Var.g(str3, true, le5Var.P || le5Var.Q, true, false, 0L, false, 0, 0);
+                aq3 aq3Var = Utilities.g;
+                he5 he5Var = new he5(je5Var2, str3, (byte) 2);
+                je5Var2.h = he5Var;
+                aq3Var.c(he5Var);
+                break;
+            default:
+                je5 je5Var3 = this.b;
+                String str4 = this.c;
+                ArrayList arrayList = je5Var3.r;
+                String lowerCase = str4.trim().toLowerCase();
+                if (!lowerCase.isEmpty()) {
+                    String S0 = nd6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.isEmpty()) {
+                        S0 = null;
+                    }
+                    int i = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    int i2 = 0;
+                    while (i2 < arrayList.size()) {
+                        TLObject tLObject = (TLObject) arrayList.get(i2);
+                        boolean z = tLObject instanceof TLRPC.User;
+                        if (z) {
+                            TLRPC.User user = (TLRPC.User) tLObject;
+                            str = rw2.m(r3, user.first_name, user.last_name).toLowerCase();
+                            K = nec.p(user);
+                        } else if (tLObject instanceof TLRPC.Chat) {
+                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                            String str5 = chat.title;
+                            K = de2.K(chat, r3);
+                            str = str5;
+                        } else {
+                            i2++;
+                            r3 = 0;
+                        }
+                        String S02 = nd6.D0().S0(str, true, r3);
+                        if (str.equals(S02)) {
+                            S02 = null;
+                        }
+                        boolean z2 = r3;
+                        int i3 = r3;
+                        while (true) {
+                            if (i3 < i) {
+                                String str6 = strArr[i3];
+                                ?? r9 = (str.startsWith(str6) || mk9.t(" ", str6, str) || (S02 != null && (S02.startsWith(str6) || mk9.t(" ", str6, S02)))) ? 1 : (K == null || !K.startsWith(str6)) ? z2 : 2;
+                                if (r9 != 0) {
+                                    if (r9 != 1) {
+                                        arrayList3.add(hm.r0(b10.i("@", K), null, "@" + str6));
+                                    } else if (z) {
+                                        TLRPC.User user2 = (TLRPC.User) tLObject;
+                                        arrayList3.add(hm.r0(user2.first_name, user2.last_name, str6));
+                                    } else if (tLObject instanceof TLRPC.Chat) {
+                                        arrayList3.add(hm.r0(((TLRPC.Chat) tLObject).title, null, str6));
+                                    }
+                                    arrayList2.add(tLObject);
+                                } else {
+                                    z2 = r9;
+                                    i3++;
+                                }
+                            }
+                        }
+                        i2++;
+                        r3 = 0;
+                    }
+                    hm.c3(new wf4(je5Var3, arrayList2, arrayList3, (byte) 24));
+                    break;
                 } else {
-                    b--;
-                    i = 4;
+                    hm.c3(new wf4(je5Var3, new ArrayList(), new ArrayList(), (byte) 24));
+                    break;
                 }
-                int i5 = b;
-                int i6 = i;
-                int i7 = i5 - i2;
-                if (i7 > 0) {
-                    c(i2, i5, bArr);
-                }
-                int i8 = i3 - i5;
-                long j = this.l - i8;
-                a(i8, i7 < 0 ? -i7 : 0, j, this.m);
-                i(i8, i4, j, this.m);
-                i2 = i5 + i6;
-            }
         }
-    }
-
-    public final void c(int i, int i2, byte[] bArr) {
-        ge5 ge5Var = this.d;
-        if (ge5Var.f) {
-            int i3 = ge5Var.d;
-            int i4 = (i + 2) - i3;
-            if (i4 < i2) {
-                ge5Var.g = (bArr[i4] & 128) != 0;
-                ge5Var.f = false;
-            } else {
-                ge5Var.d = (i2 - i) + i3;
-            }
-        }
-        if (!this.e) {
-            this.g.a(i, i2, bArr);
-            this.h.a(i, i2, bArr);
-            this.i.a(i, i2, bArr);
-        }
-        this.j.a(i, i2, bArr);
-        this.k.a(i, i2, bArr);
-    }
-
-    @Override // av3
-    public final void d() {
-        this.l = 0L;
-        this.m = -9223372036854775807L;
-        rfd.a(this.f);
-        this.g.c();
-        this.h.c();
-        this.i.c();
-        this.j.c();
-        this.k.c();
-        this.a.d.d(0);
-        ge5 ge5Var = this.d;
-        if (ge5Var != null) {
-            ge5Var.f = false;
-            ge5Var.g = false;
-            ge5Var.h = false;
-            ge5Var.i = false;
-            ge5Var.j = false;
-        }
-    }
-
-    @Override // av3
-    public final void f() {
-        this.c.getClass();
-        String str = gcc.a;
-        this.a.d.d(0);
-        a(0, 0, this.l, this.m);
-        i(0, 48, this.l, this.m);
-    }
-
-    @Override // av3
-    public final void g(int i, long j) {
-        this.m = j;
-    }
-
-    @Override // av3
-    public final void h(g84 g84Var, l6c l6cVar) {
-        l6cVar.a();
-        l6cVar.b();
-        this.b = l6cVar.e;
-        l6cVar.b();
-        x1c e0 = g84Var.e0(l6cVar.d, 2);
-        this.c = e0;
-        this.d = new ge5(e0);
-        this.a.b(g84Var, l6cVar);
-    }
-
-    public final void i(int i, int i2, long j, long j2) {
-        ge5 ge5Var = this.d;
-        boolean z = this.e;
-        ge5Var.g = false;
-        ge5Var.h = false;
-        ge5Var.e = j2;
-        ge5Var.d = 0;
-        ge5Var.b = j;
-        if (i2 >= 32 && i2 != 40) {
-            if (ge5Var.i && !ge5Var.j) {
-                if (z) {
-                    ge5Var.a(i);
-                }
-                ge5Var.i = false;
-            }
-            if ((32 <= i2 && i2 <= 35) || i2 == 39) {
-                ge5Var.h = !ge5Var.j;
-                ge5Var.j = true;
-            }
-        }
-        boolean z2 = i2 >= 16 && i2 <= 21;
-        ge5Var.c = z2;
-        ge5Var.f = z2 || i2 <= 9;
-        if (!this.e) {
-            this.g.d(i2);
-            this.h.d(i2);
-            this.i.d(i2);
-        }
-        this.j.d(i2);
-        this.k.d(i2);
-    }
-
-    @Override // av3
-    public final void e() {
     }
 }

@@ -1,101 +1,214 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public interface xy1 {
-    void B(float f, int i);
+public final class xy1 implements TextWatcher {
+    public boolean a;
+    public boolean b;
+    public String c;
+    public boolean d;
+    public boolean e;
+    public final /* synthetic */ ChatActivityEnterView f;
 
-    void B1();
+    public xy1(ChatActivityEnterView chatActivityEnterView) {
+        this.f = chatActivityEnterView;
+    }
 
-    void C();
+    /* JADX WARN: Removed duplicated region for block: B:42:0x0113  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0120  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x012a  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0170  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x017d  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x0185  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x01a0  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        ry1 ry1Var;
+        cy1 cy1Var;
+        int i = ChatActivityEnterView.f8;
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        chatActivityEnterView.K();
+        if (this.d) {
+            return;
+        }
+        if (this.c != null) {
+            this.d = true;
+            editable.replace(0, editable.length(), this.c);
+            this.c = null;
+            this.d = false;
+            return;
+        }
+        if (chatActivityEnterView.H3 == 0) {
+            if (this.b) {
+                chatActivityEnterView.G1();
+                this.b = false;
+            }
+            if (this.a) {
+                for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                    editable.removeSpan(imageSpan);
+                }
+                uw3.m(editable, chatActivityEnterView.F0.getPaint().getFontMetricsInt(), false, null, 0);
+                this.a = false;
+            }
+        }
+        int codePointCount = Character.codePointCount(editable, 0, editable.length());
+        chatActivityEnterView.e0 = codePointCount;
+        int i2 = chatActivityEnterView.d0;
+        if (i2 > 0) {
+            int i3 = i2 - codePointCount;
+            if (i3 <= (chatActivityEnterView.b8 ? 5 : 100)) {
+                if (i3 < -9999) {
+                    i3 = -9999;
+                }
+                chatActivityEnterView.Y();
+                NumberTextView numberTextView = chatActivityEnterView.c0;
+                numberTextView.a(i3, numberTextView.getVisibility() == 0);
+                if (chatActivityEnterView.c0.getVisibility() != 0) {
+                    chatActivityEnterView.c0.setVisibility(0);
+                    chatActivityEnterView.c0.setAlpha(0.0f);
+                    chatActivityEnterView.c0.setScaleX(0.5f);
+                    chatActivityEnterView.c0.setScaleY(0.5f);
+                }
+                chatActivityEnterView.c0.animate().setListener(null).cancel();
+                chatActivityEnterView.c0.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+                NumberTextView numberTextView2 = chatActivityEnterView.c0;
+                if (i3 >= 0) {
+                    numberTextView2.setTextColor(chatActivityEnterView.J0(brb.y6));
+                    z = true;
+                    if (chatActivityEnterView.f4 != z) {
+                        chatActivityEnterView.f4 = z;
+                        cy1Var.invalidate();
+                    }
+                    ry1Var = chatActivityEnterView.n0;
+                    if (ry1Var != null) {
+                    }
+                    chatActivityEnterView.I();
+                    if (chatActivityEnterView.P2) {
+                        chatActivityEnterView.p0 = true;
+                        if (this.e) {
+                        }
+                    }
+                    chatActivityEnterView.f2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
+                    chatActivityEnterView.M(true);
+                    chatActivityEnterView.m2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
+                }
+                numberTextView2.setTextColor(chatActivityEnterView.J0(brb.p7));
+                z = false;
+                if (chatActivityEnterView.f4 != z && (cy1Var = chatActivityEnterView.u2) != null) {
+                    chatActivityEnterView.f4 = z;
+                    cy1Var.invalidate();
+                }
+                ry1Var = chatActivityEnterView.n0;
+                if (ry1Var != null) {
+                    ry1Var.c();
+                }
+                chatActivityEnterView.I();
+                if (chatActivityEnterView.P2 && !chatActivityEnterView.p0 && !ye7.t1(chatActivityEnterView.R).N3() && !aec.h(chatActivityEnterView.R).p() && chatActivityEnterView.e0 > ye7.t1(chatActivityEnterView.R).m4.o1.f() && chatActivityEnterView.e0 < ye7.t1(chatActivityEnterView.R).m4.p1.f()) {
+                    chatActivityEnterView.p0 = true;
+                    if (this.e) {
+                        chatActivityEnterView.h2();
+                    } else {
+                        hm.d3(new zo1(this, (byte) 16), 300L);
+                    }
+                }
+                chatActivityEnterView.f2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
+                chatActivityEnterView.M(true);
+                chatActivityEnterView.m2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
+            }
+        }
+        NumberTextView numberTextView3 = chatActivityEnterView.c0;
+        if (numberTextView3 != null) {
+            numberTextView3.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new c91(this, (byte) 11));
+        }
+        z = true;
+        if (chatActivityEnterView.f4 != z) {
+        }
+        ry1Var = chatActivityEnterView.n0;
+        if (ry1Var != null) {
+        }
+        chatActivityEnterView.I();
+        if (chatActivityEnterView.P2) {
+        }
+        chatActivityEnterView.f2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
+        chatActivityEnterView.M(true);
+        chatActivityEnterView.m2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
+    }
 
-    void C1(int i);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (this.d) {
+            return;
+        }
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        if (!chatActivityEnterView.u3 || chatActivityEnterView.s0()) {
+            return;
+        }
+        this.c = charSequence.toString();
+    }
 
-    void D(boolean z);
-
-    void D1();
-
-    int E0();
-
-    void E1(boolean z);
-
-    TL_stories.StoryItem F0();
-
-    boolean H0(long j);
-
-    void H1(int i, int i2, int i3, long j, long j2, boolean z);
-
-    void J();
-
-    boolean L0();
-
-    void O1();
-
-    void P1();
-
-    ou1 R();
-
-    void R0(CharSequence charSequence, boolean z, boolean z2);
-
-    void S0();
-
-    void S1();
-
-    boolean T0();
-
-    void V();
-
-    void W0();
-
-    void X0();
-
-    void Z0();
-
-    void a();
-
-    void b1(View view, CharSequence charSequence, boolean z);
-
-    void d1(CharSequence charSequence);
-
-    void e();
-
-    boolean e0();
-
-    boolean e1();
-
-    void f0();
-
-    boolean g();
-
-    void g1();
-
-    void i0();
-
-    int j();
-
-    TLRPC.Peer k();
-
-    void n();
-
-    void o(float f);
-
-    void p(boolean z);
-
-    void p1();
-
-    void s();
-
-    void t0();
-
-    void w();
-
-    void x(CharSequence charSequence, boolean z, int i, int i2, long j);
-
-    TLRPC.TL_channels_sendAsPeers y();
-
-    void z0(int i);
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (this.d) {
+            return;
+        }
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        mz1 mz1Var = chatActivityEnterView.V0;
+        boolean z = (mz1Var == null ? ye7.e1().getInt("selected_page", 0) : mz1Var.getCurrentPage()) != 0 && (chatActivityEnterView.y3 || chatActivityEnterView.z3);
+        boolean isEmpty = TextUtils.isEmpty(charSequence);
+        if (i2 != 0 ? isEmpty : !isEmpty) {
+            if (z) {
+                chatActivityEnterView.Q1(false, true);
+            }
+        }
+        if (chatActivityEnterView.U != chatActivityEnterView.F0.getLineCount()) {
+            this.e = (chatActivityEnterView.F0.getLineCount() >= 4) != (chatActivityEnterView.U >= 4);
+            if (!chatActivityEnterView.T && chatActivityEnterView.F0.getMeasuredWidth() > 0) {
+                chatActivityEnterView.j1(chatActivityEnterView.U, chatActivityEnterView.F0.getLineCount());
+            }
+            int lineCount = chatActivityEnterView.F0.getLineCount();
+            chatActivityEnterView.U = lineCount;
+            chatActivityEnterView.f2((lineCount <= 2 || charSequence == null || TextUtils.isEmpty(charSequence.toString().trim())) ? false : true);
+            chatActivityEnterView.m2((chatActivityEnterView.U <= 2 || charSequence == null || TextUtils.isEmpty(charSequence.toString().trim())) ? false : true);
+        } else {
+            this.e = false;
+        }
+        if (chatActivityEnterView.H3 == 1) {
+            return;
+        }
+        if (chatActivityEnterView.q3 && !chatActivityEnterView.D0 && !chatActivityEnterView.E0 && !chatActivityEnterView.G3 && !chatActivityEnterView.M2 && chatActivityEnterView.O2 == null && i3 > i2 && charSequence.length() > 0 && charSequence.length() == i + i3 && charSequence.charAt(charSequence.length() - 1) == '\n') {
+            this.b = true;
+        }
+        chatActivityEnterView.M2 = false;
+        chatActivityEnterView.P(true);
+        CharSequence m1 = hm.m1(charSequence.toString());
+        if (chatActivityEnterView.O3 != null && !chatActivityEnterView.G3) {
+            int i4 = i3 + 1;
+            if (i2 > i4 || i3 - i2 > 2 || TextUtils.isEmpty(charSequence)) {
+                chatActivityEnterView.N3 = true;
+            }
+            chatActivityEnterView.O3.L0(charSequence, i2 > i4 || i3 - i2 > 2, false);
+        }
+        if (chatActivityEnterView.H3 != 2 && i3 - i2 > 1) {
+            this.a = true;
+        }
+        if (chatActivityEnterView.O2 == null && !chatActivityEnterView.W2 && m1.length() != 0 && chatActivityEnterView.r3 < System.currentTimeMillis() - 5000 && !chatActivityEnterView.G3) {
+            chatActivityEnterView.r3 = System.currentTimeMillis();
+            xz1 xz1Var = chatActivityEnterView.O3;
+            if (xz1Var != null) {
+                xz1Var.o1();
+            }
+        }
+        chatActivityEnterView.O2();
+    }
 }

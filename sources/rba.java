@@ -1,90 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class rba extends LinearLayout implements snb {
-    public final vnb a;
-    public final n57 b;
-    public final FrameLayout c;
-    public final ImageView d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public boolean n;
-    public boolean r;
+public final class rba implements View.OnClickListener {
+    public final /* synthetic */ TLRPC.TL_authorization a;
+    public final /* synthetic */ yba b;
 
-    public rba(Context context, vnb vnbVar) {
-        super(context);
-        this.n = true;
-        this.a = vnbVar;
-        setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        n57 n57Var = new n57((byte) 1);
-        this.b = n57Var;
-        frameLayout.setBackground(n57Var);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, tre.e(24, 24, 17));
-        LinearLayout j = uh9.j(context, 1);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView m = ik8.m(j, textView, tre.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
-        this.f = m;
-        m.setTextSize(1, 13.0f);
-        TextView m2 = ik8.m(j, m, tre.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2), context);
-        this.h = m2;
-        m2.setTextSize(1, 16.0f);
-        if (ob6.a0) {
-            addView(m2, tre.t(-2, -2, 16, 20, 0, 0, 0));
-            addView(j, tre.q(0, -2, 1.0f, 23, 20, 0, 18, 0));
-            addView(frameLayout, tre.t(28, 28, 21, 0, 0, 18, 0));
-        } else {
-            addView(frameLayout, tre.t(28, 28, 19, 18, 0, 0, 0));
-            addView(j, tre.q(0, -2, 1.0f, 23, 18, 0, 20, 0));
-            addView(m2, tre.t(-2, -2, 16, 0, 0, 20, 0));
-        }
-        updateColors();
+    public rba(yba ybaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = ybaVar;
+        this.a = tL_authorization;
     }
 
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aob.G6));
-        hashSet.add(Integer.valueOf(aob.y6));
-        hashSet.add(Integer.valueOf(aob.n6));
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(this.r ? 60.0f : 50.0f), TLObject.FLAG_30));
-    }
-
-    public void setValue(CharSequence charSequence) {
-        int i = !TextUtils.isEmpty(charSequence) ? 0 : 8;
-        TextView textView = this.h;
-        textView.setVisibility(i);
-        textView.setText(charSequence);
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        int i = aob.G6;
-        vnb vnbVar = this.a;
-        this.e.setTextColor(aob.v0(i, vnbVar));
-        this.f.setTextColor(aob.v0(aob.y6, vnbVar));
-        this.h.setTextColor(aob.v0(aob.n6, vnbVar));
-        this.b.b = this.n && (vnbVar == null ? aob.I.o() : vnbVar.a());
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        this.b.E0(this.a.country);
     }
 }

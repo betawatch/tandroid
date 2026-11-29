@@ -1,50 +1,51 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class x75 extends TextView {
-    public final RectF a;
-    public final Paint b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class x75 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-    public x75(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.FILL);
-        paint.setColor(-16711936);
+    public /* synthetic */ x75(nd6 nd6Var, boolean z, int i) {
+        this.a = (byte) 1;
+        this.d = nd6Var;
+        this.b = z;
+        this.c = i;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        canvas.drawRoundRect(rectF, hl.L(8.0f), hl.L(8.0f), this.b);
-        super.dispatchDraw(canvas);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                hm.c3(new pt1(obj, (Object) tLObject, this.c, this.b, (byte) 4));
+                break;
+            case 1:
+                nd6 nd6Var = (nd6) obj;
+                if (tLObject instanceof Vector) {
+                    hm.c3(new pt1((Object) nd6Var, tLObject, this.b, this.c, (byte) 6));
+                    break;
+                }
+                break;
+            default:
+                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
+                break;
+        }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.b;
-        paint.setColor(-16711936);
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        canvas.drawRoundRect(rectF, hl.L(8.0f), hl.L(8.0f), paint);
-        super.onDraw(canvas);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
+    public /* synthetic */ x75(kp7 kp7Var, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = kp7Var;
+        this.c = i;
+        this.b = z;
     }
 }

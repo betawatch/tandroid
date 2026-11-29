@@ -11,7 +11,7 @@ import java.util.Map;
 import ru.noties.jlatexmath.JLatexMathAndroid;
 import ru.noties.jlatexmath.awt.Font;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public class DefaultTeXFont implements TeXFont {
     protected static final int BOT = 3;
@@ -63,7 +63,7 @@ public class DefaultTeXFont implements TeXFont {
                 return;
             }
         }
-        da3.b(DefaultTeXFontParser.RESOURCE_NAME, DefaultTeXFontParser.GEN_SET_EL, DefaultTeXFontParser.MUFONTID_ATTR, "contains an unknown font id!");
+        lb3.c(DefaultTeXFontParser.RESOURCE_NAME, DefaultTeXFontParser.GEN_SET_EL, DefaultTeXFontParser.MUFONTID_ATTR, "contains an unknown font id!");
     }
 
     public DefaultTeXFont(float f) {
@@ -491,9 +491,9 @@ public class DefaultTeXFont implements TeXFont {
     }
 
     public static void addAlphabet(Character.UnicodeBlock unicodeBlock, String str) {
-        String j = c00.j("fonts/", str, "/language_", str, ".xml");
-        String j2 = c00.j("fonts/", str, "/symbols_", str, ".xml");
-        String j3 = c00.j("fonts/", str, "/mappings_", str, ".xml");
+        String j = b10.j("fonts/", str, "/language_", str, ".xml");
+        String j2 = b10.j("fonts/", str, "/symbols_", str, ".xml");
+        String j3 = b10.j("fonts/", str, "/mappings_", str, ".xml");
         try {
             addAlphabet(unicodeBlock, JLatexMathAndroid.getResourceAsStream(j), j, JLatexMathAndroid.getResourceAsStream(j2), j2, JLatexMathAndroid.getResourceAsStream(j3), j3);
         } catch (FontAlreadyLoadedException unused) {

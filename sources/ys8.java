@@ -1,78 +1,24 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ys8 implements dic {
-    public final /* synthetic */ jq8 a;
+public final class ys8 extends tv8 {
+    public final /* synthetic */ ProfileActivity t1;
 
-    public ys8(jq8 jq8Var) {
-        this.a = jq8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ys8(ProfileActivity profileActivity, Context context, long j, a aVar, os8 os8Var, xs8 xs8Var, pv8 pv8Var, lv8 lv8Var) {
+        super(context, j, aVar, os8Var, xs8Var, pv8Var, lv8Var);
+        this.t1 = profileActivity;
     }
 
-    @Override // dic
-    public final void a(int i) {
-        jq8 jq8Var = this.a;
-        int i2 = jq8Var.p1;
-        boolean z = i >= i2;
-        if (i != i2) {
-            jq8Var.p1 = i;
-        }
-        dc7 dc7Var = jq8Var.T0;
-        if (dc7Var != null) {
-            dt8 dt8Var = jq8Var.E0;
-            dc7Var.b(i - (dt8Var != null ? dt8Var.j() : 0), z);
-        }
-    }
-
-    @Override // dic
-    public final void b(float f, int i, int i2) {
-        jn5 jn5Var;
-        jq8 jq8Var = this.a;
-        jq8Var.B(f, i);
-        if (i2 == 0) {
-            int k = jq8Var.E0.k(i);
-            jq8Var.getCurrentItemView();
-            int childCount = jq8Var.getChildCount();
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = jq8Var.getChildAt(i3);
-                if (childAt instanceof de0) {
-                    dt8 dt8Var = jq8Var.E0;
-                    int k2 = dt8Var.k(dt8Var.d.indexOf(childAt));
-                    ImageReceiver imageReceiver = ((de0) childAt).getImageReceiver();
-                    boolean z = imageReceiver.u0;
-                    if (k2 >= 0 && k2 < jq8Var.X0.size()) {
-                        if (k2 == k) {
-                            if (!z) {
-                                imageReceiver.u0 = true;
-                                imageReceiver.w0(false);
-                            }
-                            jn5 jn5Var2 = (jn5) jq8Var.X0.get(k2);
-                            if (jn5Var2 != null) {
-                                xb4 G = xb4.G(jq8Var.M0);
-                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = jn5Var2.f;
-                                if (tL_fileLocationToBeDeprecated != null) {
-                                    xb4.K.c(new vx3(G, tL_fileLocationToBeDeprecated, (byte) 18));
-                                }
-                            }
-                        } else if (z) {
-                            lm m = imageReceiver.m();
-                            if (m != null && (jn5Var = (jn5) jq8Var.X0.get(k2)) != null) {
-                                m.y(jn5Var.j, false, true);
-                            }
-                            imageReceiver.u0 = false;
-                            imageReceiver.x0();
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    @Override // dic
-    public final void c(int i) {
+    @Override // tv8
+    public final void setCustomAvatarProgress(float f) {
+        ProfileActivity profileActivity = this.t1;
+        profileActivity.y5 = f;
+        profileActivity.J1();
     }
 }

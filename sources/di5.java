@@ -1,57 +1,300 @@
 // default package
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.nio.charset.Charset;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Outline;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import androidx.appcompat.widget.ActionBarContainer;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class di5 {
-    public static final Map a;
-    public static final Pattern b;
+public final class di5 extends Drawable {
+    public final /* synthetic */ byte a;
+    public final Object b;
 
-    static {
-        HashMap hashMap = new HashMap();
-        try {
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(di5.class.getResourceAsStream("/org/commonmark/internal/util/entities.properties"), Charset.forName("UTF-8")));
-            while (true) {
-                try {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        bufferedReader.close();
-                        hashMap.put("NewLine", "\n");
-                        a = hashMap;
-                        b = Pattern.compile("^&#[Xx]?");
-                        return;
+    public di5(Context context) {
+        this.a = (byte) 3;
+        this.b = new Drawable[]{r4, context.getResources().getDrawable(R.drawable.verified_check).mutate()};
+        Drawable e = b10.e(context, R.drawable.verified_area);
+        e.setColorFilter(new PorterDuffColorFilter(-9063442, PorterDuff.Mode.MULTIPLY));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                canvas.save();
+                ei5 ei5Var = (ei5) obj;
+                canvas.drawPath(ei5Var.F0, ei5Var.c0);
+                canvas.restore();
+                break;
+            case 1:
+                ActionBarContainer actionBarContainer = (ActionBarContainer) obj;
+                if (actionBarContainer.h) {
+                    Drawable drawable = actionBarContainer.f;
+                    if (drawable != null) {
+                        drawable.draw(canvas);
+                        break;
                     }
-                    if (readLine.length() != 0) {
-                        int indexOf = readLine.indexOf("=");
-                        hashMap.put(readLine.substring(0, indexOf), readLine.substring(indexOf + 1));
+                } else {
+                    Drawable drawable2 = actionBarContainer.d;
+                    if (drawable2 != null) {
+                        drawable2.draw(canvas);
                     }
-                } finally {
+                    Drawable drawable3 = actionBarContainer.e;
+                    if (drawable3 != null && actionBarContainer.n) {
+                        drawable3.draw(canvas);
+                        break;
+                    }
                 }
-            }
-        } catch (IOException e) {
-            su3.f("Failed reading data for HTML named character references", e);
+                break;
+            case 2:
+                canvas.save();
+                canvas.translate(0.0f, hm.L(1.0f));
+                wx0 wx0Var = (wx0) obj;
+                wx0Var.N0.setBounds(getBounds());
+                wx0Var.N0.draw(canvas);
+                canvas.restore();
+                break;
+            case 3:
+                Drawable[] drawableArr = (Drawable[]) obj;
+                for (int i = 0; i < drawableArr.length; i++) {
+                    drawableArr[i].setBounds(getBounds());
+                    drawableArr[i].draw(canvas);
+                }
+                break;
+            case 4:
+                mn8 mn8Var = (mn8) obj;
+                Rect bounds = getBounds();
+                mn8Var.d(bounds.left, 0.0f, bounds.top, bounds.right, 0.0f, bounds.bottom);
+                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), Math.min(getBounds().width(), getBounds().height()) / 2.0f, mn8Var.f);
+                break;
+            case 5:
+                canvas.save();
+                qw3 qw3Var = (qw3) obj;
+                if (qw3Var.getBounds() != null) {
+                    canvas.scale(0.8333333f, 0.8333333f, qw3Var.getBounds().centerX(), qw3Var.getBounds().centerY());
+                }
+                qw3Var.draw(canvas);
+                canvas.restore();
+                break;
+            case 6:
+                canvas.save();
+                canvas.translate(getBounds().left, getBounds().top);
+                ((heb) obj).draw(canvas);
+                canvas.restore();
+                break;
+            case 7:
+                ImageReceiver imageReceiver = (ImageReceiver) obj;
+                imageReceiver.j0(getBounds());
+                imageReceiver.h(canvas, null);
+                break;
+            default:
+                ((qnb) obj).c(getBounds().centerX() - (((qnb) obj).c / 2.0f), getBounds().centerY(), 1.0f, brb.w0(null, brb.G6, false), canvas);
+                break;
         }
     }
 
-    public static String a(String str) {
-        Matcher matcher = b.matcher(str);
-        if (!matcher.find()) {
-            String str2 = (String) a.get(bs2.n(1, 1, str));
-            return str2 != null ? str2 : str;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 2:
+                return hm.L(20.0f);
+            case 3:
+                return ((Drawable[]) this.b)[0].getIntrinsicHeight();
+            case 4:
+            case 5:
+            default:
+                return super.getIntrinsicHeight();
+            case 6:
+                return ((heb) this.b).getHeight();
+            case 7:
+                return hm.L(30.0f);
         }
-        try {
-            int parseInt = Integer.parseInt(str.substring(matcher.end(), str.length() - 1), matcher.end() == 2 ? 10 : 16);
-            return parseInt == 0 ? "�" : new String(Character.toChars(parseInt));
-        } catch (IllegalArgumentException unused) {
-            return "�";
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 2:
+                return hm.L(20.0f);
+            case 3:
+                return ((Drawable[]) this.b)[0].getIntrinsicWidth();
+            case 4:
+            case 5:
+            default:
+                return super.getIntrinsicWidth();
+            case 6:
+                return ((heb) this.b).getWidth();
+            case 7:
+                return hm.L(30.0f);
         }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -2;
+            case 1:
+                return 0;
+            case 2:
+            case 3:
+            case 4:
+                return -2;
+            case 5:
+                return ((qw3) this.b).getOpacity();
+            case 6:
+            case 7:
+            default:
+                return -2;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void getOutline(Outline outline) {
+        switch (this.a) {
+            case 1:
+                ActionBarContainer actionBarContainer = (ActionBarContainer) this.b;
+                if (!actionBarContainer.h) {
+                    Drawable drawable = actionBarContainer.d;
+                    if (drawable != null) {
+                        drawable.getOutline(outline);
+                        break;
+                    }
+                } else if (actionBarContainer.f != null) {
+                    actionBarContainer.d.getOutline(outline);
+                    break;
+                }
+                break;
+            default:
+                super.getOutline(outline);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 2:
+                ((wx0) obj).N0.setAlpha(i);
+                break;
+            case 3:
+                int i2 = 0;
+                while (true) {
+                    Drawable[] drawableArr = (Drawable[]) obj;
+                    if (i2 >= drawableArr.length) {
+                        break;
+                    } else {
+                        drawableArr[i2].setAlpha(i);
+                        i2++;
+                    }
+                }
+            case 5:
+                ((qw3) obj).setAlpha(i);
+                break;
+            case 7:
+                ((ImageReceiver) obj).setAlpha(i / 255.0f);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(Rect rect) {
+        switch (this.a) {
+            case 5:
+                ((qw3) this.b).setBounds(rect);
+                break;
+            default:
+                super.setBounds(rect);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 2:
+                ((wx0) obj).N0.setColorFilter(colorFilter);
+                break;
+            case 5:
+                ((qw3) obj).setColorFilter(colorFilter);
+                break;
+            case 7:
+                ((ImageReceiver) obj).p1 = colorFilter;
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 5:
+                ((qw3) this.b).setBounds(i, i2, i3, i4);
+                break;
+            default:
+                super.setBounds(i, i2, i3, i4);
+                break;
+        }
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(int i) {
+    }
+
+    private final void d(int i) {
+    }
+
+    private final void e(int i) {
+    }
+
+    private final void f(ColorFilter colorFilter) {
+    }
+
+    private final void g(ColorFilter colorFilter) {
+    }
+
+    private final void h(ColorFilter colorFilter) {
+    }
+
+    private final void i(ColorFilter colorFilter) {
+    }
+
+    private final void j(ColorFilter colorFilter) {
+    }
+
+    private final void k(ColorFilter colorFilter) {
+    }
+
+    public di5(ActionBarContainer actionBarContainer) {
+        this.a = (byte) 1;
+        this.b = actionBarContainer;
+    }
+
+    public /* synthetic */ di5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public di5(String str) {
+        this.a = (byte) 8;
+        this.b = new qnb(str.substring(0, !str.isEmpty() ? 1 : 0), 14.0f, hm.o());
     }
 }

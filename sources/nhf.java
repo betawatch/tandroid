@@ -1,55 +1,22 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class nhf extends c4 {
-    public static final Parcelable.Creator<nhf> CREATOR = new t4f((byte) 24);
-    public final boolean a;
-    public final ArrayList b;
+public abstract class nhf {
+    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
+    public static final HashMap b = new HashMap(10);
 
-    public nhf(ArrayList arrayList, boolean z) {
-        this.a = z;
-        this.b = arrayList;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    static {
+        int i = 0;
+        while (true) {
+            String[] strArr = a;
+            if (i >= 10) {
+                return;
+            }
+            b.put(strArr[i], Integer.valueOf(i));
+            i++;
         }
-        if (obj == null || nhf.class != obj.getClass()) {
-            return false;
-        }
-        nhf nhfVar = (nhf) obj;
-        if (this.a != nhfVar.a) {
-            return false;
-        }
-        Object obj2 = nhfVar.b;
-        ArrayList arrayList = this.b;
-        if (arrayList != obj2) {
-            return arrayList != null && arrayList.equals(obj2);
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
-    }
-
-    public final String toString() {
-        return "AppWearDetailsParcelable{isWatchface=" + this.a + ", watchfaceCategories=" + String.valueOf(this.b) + "}";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        bye.n(parcel, 2, this.b);
-        bye.s(parcel, r);
     }
 }

@@ -1,39 +1,44 @@
 // default package
 
+import android.util.Pair;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_update;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class j5a implements Runnable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class j5a implements rfc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ r7a b;
-    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ l5a b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ j5a(r7a r7aVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, long j, byte b) {
+    public /* synthetic */ j5a(l5a l5aVar, boolean z, byte b) {
         this.a = b;
-        this.b = r7aVar;
-        this.c = tL_updateNewChannelMessage;
-        this.d = j;
+        this.b = l5aVar;
+        this.c = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // rfc
+    public final void a(Object obj) {
         byte b = this.a;
-        long j = this.d;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        r7a r7aVar = this.b;
+        boolean z = this.c;
+        l5a l5aVar = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                r7aVar.getMessagesStorage().e2(-j, arrayList, true, -1, 0, false, null);
+                List list = (List) obj;
+                ArrayList arrayList = l5aVar.b2;
+                if (z) {
+                    l5aVar.c2.addAll(list);
+                }
+                if (l5aVar.m2 == 1) {
+                    arrayList.clear();
+                    arrayList.addAll(list);
+                    l5aVar.j1(true, true);
+                    l5aVar.f1(true);
+                    break;
+                }
                 break;
             default:
-                ArrayList arrayList2 = new ArrayList();
-                arrayList2.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                r7aVar.getMessagesStorage().e2(-j, arrayList2, true, -1, 0, false, null);
+                l5aVar.a1(z, (Pair) obj);
                 break;
         }
     }

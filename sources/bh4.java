@@ -1,36 +1,30 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.FiltersSetupActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bh4 implements Runnable {
+public final /* synthetic */ class bh4 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ FiltersSetupActivity b;
+    public final /* synthetic */ ih4 b;
 
-    public /* synthetic */ bh4(FiltersSetupActivity filtersSetupActivity, byte b) {
+    public /* synthetic */ bh4(ih4 ih4Var, byte b) {
         this.a = b;
-        this.b = filtersSetupActivity;
+        this.b = ih4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        FiltersSetupActivity filtersSetupActivity = this.b;
+        ih4 ih4Var = this.b;
         switch (b) {
             case 0:
-                filtersSetupActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
-                break;
-            case 1:
-                filtersSetupActivity.a.g1(new lu3(filtersSetupActivity, (byte) 20), 700, true);
-                break;
-            case 2:
-                filtersSetupActivity.showDialog(new xk8((e) filtersSetupActivity, 9, true));
+                ih4Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ih4Var.invalidate();
                 break;
             default:
-                filtersSetupActivity.getMessagesController().k3(true, null);
+                ih4Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ih4Var.invalidate();
                 break;
         }
     }

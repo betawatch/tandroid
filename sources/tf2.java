@@ -1,21 +1,24 @@
 // default package
 
-import android.app.Activity;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class tf2 extends by4 {
-    public final /* synthetic */ bg2 m1;
+public final class tf2 {
+    public final j04 a;
+    public Drawable b;
+    public int c;
+    public boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tf2(bg2 bg2Var, Activity activity, bg2 bg2Var2) {
-        super(activity, bg2Var2);
-        this.m1 = bg2Var;
+    public tf2(j04 j04Var) {
+        this.a = j04Var;
     }
 
-    @Override // by4
-    public final void F0() {
-        bg2 bg2Var = this.m1;
-        bg2Var.getMessagesController().Q(bg2Var.getParentActivity(), bg2Var.n, bg2Var, new rd1(this, (byte) 27));
+    public final String a() {
+        j04 j04Var = this.a;
+        if (j04Var == null || j04Var.a) {
+            return null;
+        }
+        return j04Var.e;
     }
 }

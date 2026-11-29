@@ -1,82 +1,71 @@
 // default package
 
-import java.lang.ref.Reference;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.Semaphore;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.CheckBoxSquare;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class q89 implements Iterator {
-    public int a;
-    public Object b;
-    public final /* synthetic */ r89 c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class q89 extends FrameLayout {
+    public final k86 a;
+    public final n86 b;
+    public final CheckBoxSquare c;
 
-    public q89(r89 r89Var) {
-        this.c = r89Var;
-        this.a = r89Var.b.size();
+    public q89(Context context, wqb wqbVar) {
+        super(context);
+        CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, context, false);
+        this.c = checkBoxSquare;
+        checkBoxSquare.setDuplicateParentStateEnabled(false);
+        checkBoxSquare.setFocusable(false);
+        checkBoxSquare.setFocusableInTouchMode(false);
+        checkBoxSquare.setClickable(false);
+        addView(checkBoxSquare, dve.d(18, 18.0f, (nd6.a0 ? 5 : 3) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        k86 k86Var = new k86(this);
+        this.a = k86Var;
+        n86 n86Var = new n86(context, k86Var, wqbVar);
+        this.b = n86Var;
+        asb.X(n86Var, brb.G6, wqbVar);
+        asb.G(n86Var, brb.J6, wqbVar);
+        n86Var.setTextSize(1, 15.0f);
+        n86Var.setMaxLines(2);
+        n86Var.setGravity((nd6.a0 ? 5 : 3) | 16);
+        n86Var.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z = nd6.a0;
+        addView(n86Var, dve.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 16.0f : 58.0f, 21.0f, z ? 58.0f : 16.0f, 21.0f));
+        setWillNotDraw(false);
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        Object obj;
-        int i;
-        synchronized (this.c.b) {
-            this.b = null;
-            while (true) {
-                obj = this.b;
-                if (obj != null || (i = this.a) <= 0) {
-                    break;
-                }
-                ArrayList arrayList = this.c.b;
-                int i2 = i - 1;
-                this.a = i2;
-                Reference reference = (Reference) arrayList.get(i2);
-                Object obj2 = reference.get();
-                if (obj2 != null && !this.c.c.contains(reference)) {
-                    this.b = obj2;
-                    obj = obj2;
-                    break;
-                }
-            }
-            if (obj == null) {
-                r89 r89Var = this.c;
-                if (r89Var.a) {
-                    ArrayList arrayList2 = r89Var.b;
-                    ArrayList arrayList3 = r89Var.d;
-                    ArrayList arrayList4 = r89Var.c;
-                    if (!r89Var.e) {
-                        throw new IllegalStateException();
-                    }
-                    r89Var.e = false;
-                    if (!arrayList4.isEmpty()) {
-                        arrayList2.removeAll(arrayList4);
-                        arrayList4.clear();
-                    }
-                    if (!arrayList3.isEmpty()) {
-                        arrayList2.addAll(arrayList3);
-                        arrayList3.clear();
-                    }
-                }
-            }
-        }
-        if (this.b != null) {
-            return true;
-        }
-        Semaphore semaphore = this.c.f;
-        if (semaphore != null) {
-            semaphore.release();
-        }
-        return false;
+    public CheckBoxSquare getCheckBox() {
+        return this.c;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        Object obj = this.b;
-        if (obj != null) {
-            return obj;
+    public TextView getTextView() {
+        return this.b;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        k86 k86Var = this.a;
+        if (k86Var != null) {
+            canvas.save();
+            n86 n86Var = this.b;
+            canvas.translate(n86Var.getLeft(), n86Var.getTop());
+            if (k86Var.g(canvas)) {
+                invalidate();
+            }
+            canvas.restore();
         }
-        lq5.n();
-        return null;
+    }
+
+    public void setChecked(boolean z) {
+        this.c.a(z, true);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

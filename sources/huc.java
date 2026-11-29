@@ -1,69 +1,54 @@
 // default package
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.text.TextUtils;
-import android.view.View;
+import android.content.Context;
+import android.graphics.Canvas;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class huc implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ muc b;
+public final class huc extends jo {
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ kuc w;
 
-    public /* synthetic */ huc(muc mucVar, byte b) {
-        this.a = b;
-        this.b = mucVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ huc(kuc kucVar, Context context, byte b) {
+        super(context, false, true, true, true, true);
+        this.s = b;
+        this.w = kucVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        muc mucVar = this.b;
+    public final /* synthetic */ void e(Canvas canvas) {
+        super.onDraw(canvas);
+    }
+
+    public final /* synthetic */ void f(Canvas canvas) {
+        super.onDraw(canvas);
+    }
+
+    @Override // jo, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.s;
+        byte b2 = 19;
+        kuc kucVar = this.w;
         switch (b) {
             case 0:
-                if (mucVar.y != null) {
-                    hl.t1(mucVar.O);
-                    mucVar.l0(mucVar.y, null);
-                    break;
-                }
-                break;
-            case 1:
-                if (mucVar.y != null) {
-                    hl.t1(mucVar.O);
-                    mucVar.l0(mucVar.y, null);
-                    break;
-                }
-                break;
-            case 2:
-                ClipboardManager clipboardManager = (ClipboardManager) mucVar.getParentActivity().getSystemService("clipboard");
-                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
-                    ClipData primaryClip = clipboardManager.getPrimaryClip();
-                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
-                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(mucVar.getParentActivity());
-                        if (!TextUtils.isEmpty(coerceToText)) {
-                            mucVar.O.setText(coerceToText.toString().trim());
-                            m7 m7Var = mucVar.O;
-                            m7Var.setSelection(m7Var.length());
-                            break;
-                        } else {
-                            mucVar.T = false;
-                            mucVar.o0(true);
-                            break;
-                        }
-                    } else {
-                        mucVar.T = false;
-                        mucVar.o0(true);
-                        break;
-                    }
-                } else {
-                    mucVar.T = false;
-                    mucVar.o0(true);
-                    break;
-                }
+                float c = getDrawable().c();
+                float a = kucVar.a();
+                float min = (((c > 0.0f ? Math.min(1.0f, kucVar.V / c) : 1.0f) - a) * kucVar.U) + a;
+                kucVar.b = min;
+                int save = canvas.save();
+                canvas.scale(min, min, 0.0f, getHeight() / 2.0f);
+                float e = (1.0f - kucVar.U) * kucVar.g0.e(false, kucVar.e0);
+                io drawable = getDrawable();
+                Objects.requireNonNull(drawable);
+                kucVar.c(e, new lrb(drawable, b2), new xmc((Object) this, (Object) canvas, (byte) 17));
+                canvas.restoreToCount(save);
                 break;
             default:
-                mucVar.h0();
+                float e2 = (1.0f - kucVar.U) * kucVar.g0.e(false, kucVar.e0);
+                io drawable2 = getDrawable();
+                Objects.requireNonNull(drawable2);
+                kucVar.c(e2, new lrb(drawable2, b2), new xmc((Object) this, (Object) canvas, (byte) 18));
                 break;
         }
     }

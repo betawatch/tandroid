@@ -1,36 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class spa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tpa b;
-    public final /* synthetic */ int c;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.View;
 
-    public /* synthetic */ spa(tpa tpaVar, int i, byte b) {
-        this.a = b;
-        this.b = tpaVar;
-        this.c = i;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public abstract class spa extends rpa {
+    public Activity m0;
+    public final Rect n0;
+    public int o0;
+    public boolean p0;
+
+    public spa(Context context, Activity activity) {
+        super(context, null);
+        this.n0 = new Rect();
+        setActivity(activity);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        int i = this.c;
-        tpa tpaVar = this.b;
-        switch (b) {
-            case 0:
-                tpaVar.post(new spa(tpaVar, i, b2));
-                break;
-            default:
-                if (i == tpaVar.h) {
-                    tpaVar.f = false;
-                    tpaVar.d = true;
-                    tpaVar.b();
-                    break;
-                }
-                break;
+    @Override // rpa
+    public int Q() {
+        View rootView = getRootView();
+        Rect rect = this.n0;
+        getWindowVisibleDisplayFrame(rect);
+        if (this.p0) {
+            return ((rootView.getHeight() - (rect.top != 0 ? hm.m : 0)) - hm.o1(rootView)) - (rect.bottom - rect.top);
         }
+        int height = (this.m0.getWindow().getDecorView().getHeight() - hm.o1(rootView)) - rootView.getBottom();
+        if (height <= Math.max(hm.L(10.0f), hm.m)) {
+            return 0;
+        }
+        return height;
+    }
+
+    @Override // rpa
+    public void R() {
+        if (this.n == null && this.r.isEmpty()) {
+            return;
+        }
+        this.o0 = Q();
+        Point point = hm.q;
+        post(new z58((byte) 16, (Object) this, point.x > point.y));
+    }
+
+    @Override // rpa
+    public int getKeyboardHeight() {
+        return this.o0;
+    }
+
+    @Override // rpa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        R();
+    }
+
+    public void setActivity(Activity activity) {
+        this.m0 = activity;
+    }
+
+    public void setWithoutWindow(boolean z) {
+        this.p0 = z;
     }
 }

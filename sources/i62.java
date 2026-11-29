@@ -1,193 +1,96 @@
 // default package
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ObjectAnimator;
+import android.util.Property;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class i62 implements p14 {
-    public final /* synthetic */ a72 a;
+public final class i62 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
 
-    public i62(a72 a72Var) {
-        this.a = a72Var;
+    public /* synthetic */ i62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
+        this.a = b;
+        this.b = chatAttachAlertPhotoLayout;
     }
 
-    @Override // p14
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // p14
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // p14
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // p14
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // p14
-    public final int f() {
-        return 0;
-    }
-
-    @Override // p14
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // p14
-    public final void j(int i) {
-        boolean z = i != 0;
-        a72 a72Var = this.a;
-        a72Var.i1 = z;
-        a72Var.b.o3.requestLayout();
-    }
-
-    @Override // p14
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // p14
-    public final boolean l() {
-        EditTextBoldCursor editField;
-        zh8 zh8Var = this.a.h1;
-        if (zh8Var == null || (editField = zh8Var.getEditField()) == null) {
-            return false;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        switch (b) {
+            case 0:
+                ImageView imageView = chatAttachAlertPhotoLayout.s0;
+                t62 t62Var = chatAttachAlertPhotoLayout.Q;
+                imageView.setImageResource((t62Var == null || !t62Var.isFrontface()) ? R.drawable.camera_revert2 : R.drawable.camera_revert1);
+                ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) View.SCALE_X, 1.0f).setDuration(100L).start();
+                break;
+            case 1:
+                chatAttachAlertPhotoLayout.n0 = null;
+                break;
+            case 2:
+                chatAttachAlertPhotoLayout.k1.e();
+                chatAttachAlertPhotoLayout.e0 = false;
+                t62 t62Var2 = chatAttachAlertPhotoLayout.Q;
+                if (t62Var2 != null) {
+                    t62Var2.invalidateOutline();
+                    chatAttachAlertPhotoLayout.Q.invalidate();
+                }
+                if (chatAttachAlertPhotoLayout.c0) {
+                    chatAttachAlertPhotoLayout.b.W3.m0();
+                }
+                t62 t62Var3 = chatAttachAlertPhotoLayout.Q;
+                if (t62Var3 != null) {
+                    t62Var3.setSystemUiVisibility(1028);
+                }
+                j62 j62Var = chatAttachAlertPhotoLayout.F;
+                if (j62Var != null) {
+                    j62Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                a7d a7dVar = chatAttachAlertPhotoLayout.m0;
+                chatAttachAlertPhotoLayout.k1.e();
+                chatAttachAlertPhotoLayout.p1 = false;
+                chatAttachAlertPhotoLayout.setAlertKeepScreenOn(false);
+                chatAttachAlertPhotoLayout.setCameraOpenProgress(0.0f);
+                chatAttachAlertPhotoLayout.e0 = false;
+                j62 j62Var2 = chatAttachAlertPhotoLayout.F;
+                if (j62Var2 != null) {
+                    j62Var2.invalidate();
+                }
+                t62 t62Var4 = chatAttachAlertPhotoLayout.Q;
+                if (t62Var4 != null) {
+                    t62Var4.invalidateOutline();
+                    chatAttachAlertPhotoLayout.Q.invalidate();
+                }
+                chatAttachAlertPhotoLayout.c0 = false;
+                zd zdVar = chatAttachAlertPhotoLayout.k0;
+                if (zdVar != null) {
+                    zdVar.setVisibility(8);
+                }
+                if (a7dVar != null) {
+                    a7dVar.setVisibility(8);
+                    a7dVar.setTag(null);
+                }
+                j62 j62Var3 = chatAttachAlertPhotoLayout.r;
+                if (j62Var3 != null) {
+                    j62Var3.setVisibility(8);
+                }
+                t62 t62Var5 = chatAttachAlertPhotoLayout.Q;
+                if (t62Var5 != null) {
+                    t62Var5.setFpsLimit(30);
+                    chatAttachAlertPhotoLayout.Q.setSystemUiVisibility(1024);
+                    break;
+                }
+                break;
         }
-        editField.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override // p14
-    public final void m(String str) {
-        EditTextBoldCursor editField;
-        zh8 zh8Var = this.a.h1;
-        if (zh8Var == null || (editField = zh8Var.getEditField()) == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = pv3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
-            editField.setText(editField.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
-    }
-
-    @Override // p14
-    public final void n() {
-        a72 a72Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, a72Var.a, a72Var.getContext());
-        String M0 = ob6.M0(2131752033, null);
-        id idVar = alertDialog$Builder.a;
-        idVar.S = M0;
-        idVar.U = ob6.M0(2131752034, null);
-        alertDialog$Builder.j(ob6.M0(2131752064, null), new rd1(this, (byte) 20));
-        alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override // p14
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // p14
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        EditTextBoldCursor editField;
-        zh8 zh8Var = this.a.h1;
-        if (zh8Var == null || (editField = zh8Var.getEditField()) == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            hm hmVar = document != null ? new hm(document, editField.getPaint().getFontMetricsInt()) : new hm(j, editField.getPaint().getFontMetricsInt());
-            hmVar.cacheType = 3;
-            spannableString.setSpan(hmVar, 0, spannableString.length(), 33);
-            editField.setText(editField.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
-    }
-
-    @Override // p14
-    public final boolean z() {
-        return this.a.i1;
-    }
-
-    @Override // p14
-    public final void p() {
-    }
-
-    @Override // p14
-    public final void t() {
-    }
-
-    @Override // p14
-    public final void v() {
-    }
-
-    @Override // p14
-    public final void g(d6c d6cVar) {
-    }
-
-    @Override // p14
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // p14
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // p14
-    public final void r(int i) {
-    }
-
-    @Override // p14
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override // p14
-    public final void y(long j) {
-    }
-
-    @Override // p14
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // p14
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // p14
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // p14
-    public final void x(View view, TLRPC.Document document, String str, Object obj, n47 n47Var, boolean z, int i) {
     }
 }

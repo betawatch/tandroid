@@ -1,40 +1,63 @@
 // default package
 
-import java.io.Serializable;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class u24 implements mx2, Serializable {
-    public static final u24 a = new u24();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public interface u24 {
+    boolean A();
 
-    @Override // mx2
-    public final kx2 get(lx2 lx2Var) {
-        lx2Var.getClass();
-        return null;
-    }
+    long a();
 
-    public final int hashCode() {
-        return 0;
-    }
+    boolean b();
 
-    @Override // mx2
-    public final mx2 minusKey(lx2 lx2Var) {
-        lx2Var.getClass();
-        return this;
-    }
+    boolean c();
 
-    @Override // mx2
-    public final mx2 plus(mx2 mx2Var) {
-        mx2Var.getClass();
-        return mx2Var;
-    }
+    void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z);
 
-    public final String toString() {
-        return "EmptyCoroutineContext";
-    }
+    void e(Object obj, Object obj2);
 
-    @Override // mx2
-    public final Object fold(Object obj, is4 is4Var) {
-        return obj;
-    }
+    int f();
+
+    void g(e9c e9cVar);
+
+    boolean h();
+
+    void i(TLRPC.StickerSetCovered stickerSetCovered);
+
+    void j(int i);
+
+    boolean k();
+
+    boolean l();
+
+    void m(String str);
+
+    void n();
+
+    float o();
+
+    void p();
+
+    void q(TLRPC.StickerSetCovered stickerSetCovered);
+
+    void r(int i);
+
+    void s(ArrayList arrayList);
+
+    void t();
+
+    void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2);
+
+    void v();
+
+    void w(long j, TLRPC.Document document, String str, boolean z);
+
+    void x(View view, TLRPC.Document document, String str, Object obj, o67 o67Var, boolean z, int i);
+
+    void y(long j);
+
+    boolean z();
 }

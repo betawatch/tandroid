@@ -1,82 +1,32 @@
 // default package
 
-import java.util.Map;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class bed extends n3 {
-    public final Object b;
-    public int c;
-    public final /* synthetic */ lp2 d;
+public final class bed extends c4 {
+    public static final Parcelable.Creator<bed> CREATOR = new vcd((byte) 14);
+    public final boolean a;
 
-    public bed(lp2 lp2Var, int i) {
-        super((byte) 1, false);
-        this.d = lp2Var;
-        Object[] objArr = lp2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
-        this.c = i;
+    public bed(boolean z) {
+        this.a = z;
     }
 
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        lp2 lp2Var = this.d;
-        if (i != -1 && i < lp2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = lp2Var.d;
-            objArr.getClass();
-            if (l8f.a(obj, objArr[i2])) {
-                return;
-            }
-        }
-        Object obj2 = lp2.w;
-        this.c = lp2Var.x(obj);
+    public final boolean equals(Object obj) {
+        return (obj instanceof bed) && this.a == ((bed) obj).a;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        lp2 lp2Var = this.d;
-        Map n = lp2Var.n();
-        if (n != null) {
-            return n.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        Object[] objArr = lp2Var.e;
-        objArr.getClass();
-        return objArr[i];
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        lp2 lp2Var = this.d;
-        Map n = lp2Var.n();
-        Object obj2 = this.b;
-        if (n != null) {
-            return n.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            lp2Var.put(obj2, obj);
-            return null;
-        }
-        Object[] objArr = lp2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        int i2 = this.c;
-        Object[] objArr2 = lp2Var.e;
-        objArr2.getClass();
-        objArr2[i2] = obj;
-        return obj3;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        m1f.s(parcel, r);
     }
 }

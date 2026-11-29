@@ -1,20 +1,19 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class c7e implements ie9 {
-    public final Status a;
-    public final int b;
+public final class c7e implements et7 {
+    public static final c7e a = new c7e();
 
-    public c7e(Status status, int i) {
-        this.a = status;
-        this.b = i;
+    static {
+        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)), 3)));
     }
 
-    @Override // ie9
-    public final Status a() {
-        return this.a;
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

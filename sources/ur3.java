@@ -1,21 +1,39 @@
 // default package
 
-import android.widget.AbsListView;
-import java.lang.reflect.Field;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ur3 implements qr3 {
+    public long a;
+    public long b;
+    public final String c;
+    public final /* synthetic */ vr3 d;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class ur3 {
-    public static final Field a;
+    public ur3(vr3 vr3Var, String str) {
+        this.d = vr3Var;
+        this.c = str;
+    }
 
-    static {
-        Field field = null;
-        try {
-            field = AbsListView.class.getDeclaredField("mIsChildViewEnabled");
-            field.setAccessible(true);
-        } catch (NoSuchFieldException e) {
-            e.printStackTrace();
-        }
-        a = field;
+    @Override // qr3
+    public final int getObserverTag() {
+        return 0;
+    }
+
+    @Override // qr3
+    public final void h(long j, long j2) {
+        this.b = j;
+        this.a = j2;
+        this.d.b();
+    }
+
+    @Override // qr3
+    public final void A(boolean z) {
+    }
+
+    @Override // qr3
+    public final void N(String str) {
+    }
+
+    @Override // qr3
+    public final void l(long j, long j2) {
     }
 }

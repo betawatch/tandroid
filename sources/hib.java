@@ -1,185 +1,98 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TableRow;
-import android.widget.TextView;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class hib extends FrameLayout {
-    public final TableRow E;
-    public final TextView a;
-    public final TextView b;
-    public final TextView c;
-    public final TextView d;
-    public final TextView e;
-    public final de0 f;
-    public final de0 h;
-    public final vnb n;
-    public final Paint r;
-    public final Path s;
-    public final RectF w;
-    public final FrameLayout x;
-    public final FrameLayout y;
+public final class hib extends Drawable {
+    public boolean a;
+    public final mn b;
+    public final Drawable c;
+    public final Drawable d;
+    public int e = op7.d4;
 
-    public hib(Context context, vnb vnbVar) {
-        super(context);
-        float f;
-        int i;
-        float f2;
-        int i2;
-        boolean z;
-        Paint paint = new Paint();
-        this.r = paint;
-        this.s = new Path();
-        this.w = new RectF();
-        paint.setStyle(Paint.Style.STROKE);
-        this.n = vnbVar;
-        TextView a = a(ob6.M0(2131753516, null), false);
-        TextView a2 = a(ob6.M0(2131753172, null), false);
-        TextView a3 = a(ob6.M0(2131753494, null), false);
-        TextView a4 = a(ob6.M0(2131753315, null), false);
-        TextView a5 = a(ob6.M0(2131753533, null), false);
-        TextView a6 = a(null, true);
-        this.a = a6;
-        TextView a7 = a(null, true);
-        this.b = a7;
-        TextView a8 = a(null, false);
-        this.c = a8;
-        TextView a9 = a(null, true);
-        this.d = a9;
-        TextView a10 = a(null, false);
-        this.e = a10;
-        de0 de0Var = new de0(context);
-        this.f = de0Var;
-        de0Var.setRoundRadius(hl.L(12.0f));
-        de0 de0Var2 = new de0(context);
-        this.h = de0Var2;
-        de0Var2.setRoundRadius(hl.L(12.0f));
-        TableRow tableRow = new TableRow(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.x = frameLayout;
-        boolean z2 = ob6.a0;
-        if (z2) {
-            i = 5;
-            f = 0.0f;
-        } else {
-            f = 12.0f;
-            i = 3;
-        }
-        frameLayout.addView(de0Var, tre.d(24, 24.0f, i, f, 0.0f, z2 ? 12.0f : 0.0f, 0.0f));
-        boolean z3 = ob6.a0;
-        frameLayout.addView(a6, tre.d(-2, -2.0f, (z3 ? 5 : 3) | 16, z3 ? 0.0f : 29.0f, 0.0f, z3 ? 29.0f : 0.0f, 0.0f));
-        TableRow.LayoutParams layoutParams = new TableRow.LayoutParams(-2, -2, ob6.a0 ? 1.0f : 0.0f);
-        layoutParams.gravity = 16;
-        if (ob6.a0) {
-            tableRow.addView(frameLayout, layoutParams);
-            tableRow.addView(a, new TableRow.LayoutParams(-2, -2));
-        } else {
-            tableRow.addView(a, new TableRow.LayoutParams(-2, -2));
-            tableRow.addView(frameLayout, layoutParams);
-        }
-        frameLayout.setPadding(0, hl.L(6.0f), 0, hl.L(6.0f));
-        TableRow tableRow2 = new TableRow(context);
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.y = frameLayout2;
-        boolean z4 = ob6.a0;
-        if (z4) {
-            i2 = 5;
-            f2 = 0.0f;
-        } else {
-            f2 = 12.0f;
-            i2 = 3;
-        }
-        frameLayout2.addView(de0Var2, tre.d(24, 24.0f, i2, f2, 0.0f, z4 ? 12.0f : 0.0f, 0.0f));
-        boolean z5 = ob6.a0;
-        frameLayout2.addView(a7, tre.d(-2, -2.0f, (z5 ? 5 : 3) | 16, z5 ? 0.0f : 29.0f, 0.0f, z5 ? 29.0f : 0.0f, 0.0f));
-        TableRow.LayoutParams layoutParams2 = new TableRow.LayoutParams(-2, -2, ob6.a0 ? 1.0f : 0.0f);
-        layoutParams2.gravity = 16;
-        if (ob6.a0) {
-            tableRow2.addView(frameLayout2, layoutParams2);
-            tableRow2.addView(a2, new TableRow.LayoutParams(-2, -2));
-        } else {
-            tableRow2.addView(a2, new TableRow.LayoutParams(-2, -2));
-            tableRow2.addView(frameLayout2, layoutParams2);
-        }
-        frameLayout2.setPadding(0, hl.L(6.0f), 0, hl.L(6.0f));
-        TableRow tableRow3 = new TableRow(context);
-        if (ob6.a0) {
-            tableRow3.addView(a8, new TableRow.LayoutParams(-2, -2, 1.0f));
-            tableRow3.addView(a3, new TableRow.LayoutParams(-2, -2));
-        } else {
-            tableRow3.addView(a3, new TableRow.LayoutParams(-2, -2));
-            tableRow3.addView(a8, new TableRow.LayoutParams(-2, -2));
-        }
-        TableRow tableRow4 = new TableRow(context);
-        this.E = tableRow4;
-        if (ob6.a0) {
-            tableRow4.addView(a9, new TableRow.LayoutParams(-2, -2, 1.0f));
-            tableRow4.addView(a4, new TableRow.LayoutParams(-2, -2));
-        } else {
-            tableRow4.addView(a4, new TableRow.LayoutParams(-2, -2));
-            tableRow4.addView(a9, new TableRow.LayoutParams(-2, -2));
-        }
-        TableRow tableRow5 = new TableRow(context);
-        if (ob6.a0) {
-            tableRow5.addView(a10, new TableRow.LayoutParams(-2, -2, 1.0f));
-            tableRow5.addView(a5, new TableRow.LayoutParams(-2, -2));
-        } else {
-            tableRow5.addView(a5, new TableRow.LayoutParams(-2, -2));
-            tableRow5.addView(a10, new TableRow.LayoutParams(-2, -2));
-        }
-        fib fibVar = new fib(this, context, vnbVar);
-        fibVar.addView(tableRow);
-        fibVar.addView(tableRow2);
-        fibVar.addView(tableRow3);
-        fibVar.addView(tableRow4);
-        fibVar.addView(tableRow5);
-        if (ob6.a0) {
-            z = true;
-            fibVar.setColumnShrinkable(0, true);
-        } else {
-            z = true;
-            fibVar.setColumnShrinkable(1, true);
-        }
-        addView(fibVar, tre.c(-2.0f, -1));
-        fibVar.setOutlineProvider(new yi((byte) 18));
-        fibVar.setClipToOutline(z);
-        setPaddingRelative(hl.L(14.0f), hl.L(18.0f), hl.L(14.0f), 0);
+    public hib(bd2 bd2Var) {
+        this.b = new mn(420L, bd2Var, r53.h);
+        this.c = bd2Var.getContext().getResources().getDrawable(R.drawable.summary_arrow);
+        this.d = bd2Var.getContext().getResources().getDrawable(R.drawable.summary_stars);
     }
 
-    public final TextView a(String str, boolean z) {
-        TextView textView;
-        int i;
-        vnb vnbVar = this.n;
-        if (z) {
-            textView = new p66(getContext(), vnbVar);
-            yob.G(textView, aob.J6, vnbVar);
-            i = aob.m5;
-        } else {
-            textView = new TextView(getContext());
-            i = aob.j5;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        Drawable drawable = this.d;
+        drawable.setBounds(bounds);
+        drawable.setAlpha(this.e);
+        drawable.draw(canvas);
+        float d = this.b.d(this.a);
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float width = getBounds().width();
+        canvas.save();
+        if (d < 0.5f) {
+            float abs = Math.abs(d - 0.5f) + 0.5f;
+            canvas.scale(abs, abs, centerX, centerY);
         }
-        yob.X(textView, i, vnbVar);
-        textView.setTextSize(1, 14.0f);
-        if (!z) {
-            textView.setGravity(ob6.a0 ? 5 : 3);
+        canvas.save();
+        if (d > 0.5f) {
+            float abs2 = Math.abs(d - 0.5f) + 0.5f;
+            float f = -abs2;
+            float f2 = width * 0.32f;
+            canvas.scale(f, f, getBounds().left + f2, getBounds().bottom - f2);
+            float f3 = 1.0f - abs2;
+            canvas.translate((-width) * f3 * 0.4f, f3 * width * 0.4f);
         }
-        if (str == null) {
-            textView.setSingleLine(true);
-            textView.setEllipsize(TextUtils.TruncateAt.END);
-            textView.setPadding(hl.L(14.0f), 0, hl.L(14.0f), 0);
-            return textView;
+        Rect bounds2 = getBounds();
+        Drawable drawable2 = this.c;
+        drawable2.setBounds(bounds2);
+        drawable2.setAlpha(this.e);
+        drawable2.draw(canvas);
+        canvas.restore();
+        canvas.save();
+        if (d > 0.5f) {
+            float f4 = -(Math.abs(d - 0.5f) + 0.5f);
+            float f5 = 0.32f * width;
+            canvas.scale(f4, f4, getBounds().right - f5, getBounds().top + f5);
         }
-        textView.setTypeface(hl.o());
-        textView.setText(str);
-        yob.h(aob.e7, vnbVar, textView);
-        textView.setPadding(hl.L(ob6.a0 ? 32.0f : 12.0f), hl.L(11.0f), hl.L(ob6.a0 ? 12.0f : 32.0f), hl.L(11.0f));
-        return textView;
+        canvas.rotate(180.0f, centerX, centerY);
+        if (d > 0.5f) {
+            float abs3 = 1.0f - (Math.abs(d - 0.5f) + 0.5f);
+            canvas.translate((-width) * abs3 * 0.4f, width * abs3 * 0.4f);
+        }
+        drawable2.setBounds(getBounds());
+        drawable2.setAlpha(this.e);
+        drawable2.draw(canvas);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.c.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.c.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.e = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
     }
 }

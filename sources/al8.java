@@ -1,113 +1,61 @@
 // default package
 
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public class al8 {
-    public final vnb a;
-    public LinearGradient d;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public boolean m;
-    public boolean n;
-    public float b = 0.5f;
-    public float c = 0.5f;
-    public final Matrix e = new Matrix();
-    public final Paint f = new Paint(1);
-    public final int[] l = new int[5];
-    public float o = 1.0f;
-    public float p = 1.5f;
-    public float q = 0.0f;
-    public final int k = -1;
+public final class al8 extends u99 {
+    public final f35 f3;
+    public long g3;
+    public final /* synthetic */ gl8 h3;
 
-    public al8(int i, int i2, int i3, int i4, vnb vnbVar) {
-        this.a = vnbVar;
-        this.g = i;
-        this.h = i2;
-        this.i = i3;
-        this.j = i4;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public al8(gl8 gl8Var, Context context) {
+        super(context, null);
+        this.h3 = gl8Var;
+        this.f3 = new f35(8);
     }
 
-    public final void a() {
-        LinearGradient linearGradient;
-        int b = b(this.g);
-        int b2 = b(this.h);
-        int i = this.i;
-        int b3 = i < 0 ? 0 : b(i);
-        int i2 = this.j;
-        int b4 = i2 < 0 ? 0 : b(i2);
-        int i3 = this.k;
-        int b5 = i3 < 0 ? 0 : b(i3);
-        LinearGradient linearGradient2 = this.d;
-        int[] iArr = this.l;
-        if (linearGradient2 != null && iArr[0] == b && iArr[1] == b2 && iArr[2] == b3 && iArr[3] == b4 && iArr[4] == b5) {
-            return;
+    @Override // u99
+    public final boolean G0(float f) {
+        return f >= ((float) (this.h3.y1 + hm.m));
+    }
+
+    @Override // u99, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        gl8 gl8Var = this.h3;
+        if (gl8Var.F1) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long abs = Math.abs(this.g3 - elapsedRealtime);
+            if (abs > 17) {
+                abs = 16;
+            }
+            this.g3 = elapsedRealtime;
+            gl8Var.D1 = ow6.d(abs, gl8Var.E1, 1800.0f, gl8Var.D1);
+            while (true) {
+                f = gl8Var.D1;
+                float f2 = gl8Var.E1 * 2.0f;
+                if (f < f2) {
+                    break;
+                } else {
+                    gl8Var.D1 = f - f2;
+                }
+            }
+            gl8Var.C1.setTranslate(f, 0.0f);
+            gl8Var.B1.setLocalMatrix(gl8Var.C1);
+            j1();
+            invalidate();
         }
-        iArr[0] = b;
-        iArr[1] = b2;
-        iArr[2] = b3;
-        iArr[3] = b4;
-        iArr[4] = b5;
-        if (b3 == 0) {
-            linearGradient = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1]}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-            this.d = linearGradient;
-        } else if (b4 == 0) {
-            LinearGradient linearGradient3 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2]}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP);
-            this.d = linearGradient3;
-            linearGradient = linearGradient3;
-        } else if (b5 == 0) {
-            LinearGradient linearGradient4 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3]}, new float[]{0.0f, 0.5f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
-            this.d = linearGradient4;
-            linearGradient = linearGradient4;
-        } else {
-            LinearGradient linearGradient5 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3], iArr[4]}, new float[]{0.0f, 0.425f, 0.655f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
-            this.d = linearGradient5;
-            linearGradient = linearGradient5;
-        }
-        linearGradient.setLocalMatrix(this.e);
-        this.f.setShader(this.d);
-    }
-
-    public final int b(int i) {
-        int c = c(i);
-        if (!this.n) {
-            return c;
-        }
-        return Color.argb(Color.alpha(c), Color.red(c) - 15, Color.green(c) - 15, Color.blue(c) - 15);
-    }
-
-    public int c(int i) {
-        return aob.v0(i, this.a);
-    }
-
-    public final void d(int i, float f, int i2, int i3, float f2, int i4) {
-        a();
-        boolean z = this.m;
-        Matrix matrix = this.e;
-        int i5 = i4 - i2;
-        if (z) {
-            matrix.reset();
-            matrix.postScale((i3 - i) / 100.0f, i5 / 100.0f, this.b * 100.0f, this.c * 100.0f);
-            matrix.postTranslate(f, f2);
-            this.d.setLocalMatrix(matrix);
-            return;
-        }
-        a();
-        matrix.reset();
-        matrix.postScale((i3 - i) / 100.0f, (i5 << 1) / 100.0f, 75.0f, 50.0f);
-        matrix.postTranslate(f, (-r9) + f2);
-        this.d.setLocalMatrix(matrix);
-    }
-
-    public final void e(RectF rectF) {
-        d((int) rectF.left, 0.0f, (int) rectF.top, (int) rectF.right, 0.0f, (int) rectF.bottom);
+        super.dispatchDraw(canvas);
+        int measuredHeight = getMeasuredHeight() - hm.n;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight2 = getMeasuredHeight();
+        f35 f35Var = this.f3;
+        f35Var.setBounds(0, measuredHeight, measuredWidth, measuredHeight2);
+        f35Var.b(brb.v0(brb.i5, this.o2));
+        f35Var.draw(canvas);
     }
 }

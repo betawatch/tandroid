@@ -1,204 +1,1669 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeSet;
-import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
+import j$.util.Objects;
+import java.lang.reflect.Array;
+import java.math.RoundingMode;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class bjd {
-    public static final void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            Iterator it = ((List) obj).iterator();
-            while (it.hasNext()) {
-                a(sb, i, str, it.next());
-            }
-            return;
-        }
-        if (obj instanceof Map) {
-            Iterator it2 = ((Map) obj).entrySet().iterator();
-            while (it2.hasNext()) {
-                a(sb, i, str, (Map.Entry) it2.next());
-            }
-            return;
-        }
-        sb.append('\n');
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            sb.append(' ');
-        }
-        sb.append(str);
-        if (obj instanceof String) {
-            sb.append(": \"");
-            vhd vhdVar = vhd.c;
-            sb.append(g6f.a(new vhd(((String) obj).getBytes(vnd.a))));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof vhd) {
-            sb.append(": \"");
-            sb.append(g6f.a((vhd) obj));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof mnd) {
-            sb.append(" {");
-            b((mnd) obj, sb, i + 2);
-            sb.append("\n");
-            while (i2 < i) {
-                sb.append(' ');
-                i2++;
-            }
-        } else {
-            if (!(obj instanceof Map.Entry)) {
-                sb.append(": ");
-                sb.append(obj.toString());
-                return;
-            }
-            sb.append(" {");
-            Map.Entry entry = (Map.Entry) obj;
-            int i4 = i + 2;
-            a(sb, i4, "key", entry.getKey());
-            a(sb, i4, "value", entry.getValue());
-            sb.append("\n");
-            while (i2 < i) {
-                sb.append(' ');
-                i2++;
-            }
-        }
-        sb.append("}");
+    public static final byte[] a = {0, 0, 0, 1};
+    public static final float[] b = {1.0f, 1.0f, 1.0909091f, 0.90909094f, 1.4545455f, 1.2121212f, 2.1818182f, 1.8181819f, 2.909091f, 2.4242425f, 1.6363636f, 1.3636364f, 1.939394f, 1.6161616f, 1.3333334f, 1.5f, 2.0f};
+    public static final Object c = new Object();
+    public static int[] d = new int[10];
+
+    public static void a(boolean[] zArr) {
+        zArr[0] = false;
+        zArr[1] = false;
+        zArr[2] = false;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x01e5, code lost:
-    
-        if (((java.lang.Float) r7).floatValue() == 0.0f) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:106:0x01f7, code lost:
-    
-        if (((java.lang.Double) r7).doubleValue() == 0.0d) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:86:0x01c6, code lost:
-    
-        if (((java.lang.Boolean) r7).booleanValue() == false) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:94:0x022a, code lost:
-    
-        r9 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:98:0x01d4, code lost:
-    
-        if (((java.lang.Integer) r7).intValue() == 0) goto L112;
-     */
+    public static int b(byte[] bArr, int i, int i2, boolean[] zArr) {
+        int i3 = i2 - i;
+        kze.p(i3 >= 0);
+        if (i3 == 0) {
+            return i2;
+        }
+        if (zArr[0]) {
+            a(zArr);
+            return i - 3;
+        }
+        if (i3 > 1 && zArr[1] && bArr[i] == 1) {
+            a(zArr);
+            return i - 2;
+        }
+        if (i3 > 2 && zArr[2] && bArr[i] == 0 && bArr[i + 1] == 1) {
+            a(zArr);
+            return i - 1;
+        }
+        int i4 = i2 - 1;
+        int i5 = i + 2;
+        while (i5 < i4) {
+            byte b2 = bArr[i5];
+            if ((b2 & 254) == 0) {
+                int i6 = i5 - 2;
+                if (bArr[i6] == 0 && bArr[i5 - 1] == 0 && b2 == 1) {
+                    a(zArr);
+                    return i6;
+                }
+                i5 -= 2;
+            }
+            i5 += 3;
+        }
+        zArr[0] = i3 <= 2 ? !(i3 != 2 ? !(zArr[1] && bArr[i4] == 1) : !(zArr[2] && bArr[i2 + (-2)] == 0 && bArr[i4] == 1)) : bArr[i2 + (-3)] == 0 && bArr[i2 + (-2)] == 0 && bArr[i4] == 1;
+        zArr[1] = i3 <= 1 ? zArr[2] && bArr[i4] == 0 : bArr[i2 + (-2)] == 0 && bArr[i4] == 0;
+        zArr[2] = bArr[i4] == 0;
+        return i2;
+    }
+
+    public static String c(np4 np4Var) {
+        String str = np4Var.t;
+        String str2 = np4Var.l;
+        if (Objects.equals(str, "video/dolby-vision") && str2 != null) {
+            if (str2.startsWith("dva1") || str2.startsWith("dvav")) {
+                return "video/avc";
+            }
+            if (str2.startsWith("dvh1") || str2.startsWith("dvhe")) {
+                return "video/hevc";
+            }
+        }
+        return np4Var.t;
+    }
+
+    public static boolean d(byte[] bArr, int i, np4 np4Var) {
+        int i2;
+        if (Objects.equals(np4Var.t, "video/avc")) {
+            byte b2 = bArr[4];
+            if (((b2 & 96) >> 5) == 0 && ((i2 = b2 & 31) == 1 || i2 == 9 || i2 == 14)) {
+                return false;
+            }
+        } else if (Objects.equals(np4Var.t, "video/hevc")) {
+            rd0 f = f(new mu4(bArr, 4, i + 4));
+            int i3 = f.a;
+            if (i3 == 35) {
+                return false;
+            }
+            if (i3 <= 14 && i3 % 2 == 0 && f.c == np4Var.M - 1) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static int e(np4 np4Var) {
+        String c2 = c(np4Var);
+        if (Objects.equals(c2, "video/avc")) {
+            return 1;
+        }
+        return (Objects.equals(c2, "video/hevc") || Objects.equals(c2, "video/vvc")) ? 2 : 0;
+    }
+
+    public static rd0 f(mu4 mu4Var) {
+        mu4Var.k();
+        return new rd0(mu4Var.f(6), mu4Var.f(6), mu4Var.f(3) - 1);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x005f  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x0077  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void b(mnd mndVar, StringBuilder sb, int i) {
-        Object b;
-        String c;
-        boolean equals;
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        TreeSet treeSet = new TreeSet();
-        for (Method method : mndVar.getClass().getDeclaredMethods()) {
-            hashMap2.put(method.getName(), method);
-            if (method.getParameterTypes().length == 0) {
-                hashMap.put(method.getName(), method);
-                if (method.getName().startsWith("get")) {
-                    treeSet.add(method.getName());
+    public static fm7 g(mu4 mu4Var, boolean z, int i, fm7 fm7Var) {
+        int[] iArr;
+        int i2;
+        int i3;
+        int i4;
+        boolean z2;
+        boolean z3;
+        int i5;
+        int i6;
+        int[] iArr2 = new int[6];
+        if (z) {
+            int f = mu4Var.f(2);
+            z3 = mu4Var.e();
+            i5 = mu4Var.f(5);
+            i6 = 0;
+            for (int i7 = 0; i7 < 32; i7++) {
+                if (mu4Var.e()) {
+                    i6 |= 1 << i7;
                 }
             }
-        }
-        Iterator it = treeSet.iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            Object obj = "";
-            String replaceFirst = str.replaceFirst("get", "");
-            boolean z = true;
-            if (replaceFirst.endsWith("List") && !replaceFirst.endsWith("OrBuilderList") && !replaceFirst.equals("List")) {
-                String valueOf = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
-                String n = bs2.n(4, 1, replaceFirst);
-                String concat = n.length() != 0 ? valueOf.concat(n) : new String(valueOf);
-                Method method2 = (Method) hashMap.get(str);
-                if (method2 != null && method2.getReturnType().equals(List.class)) {
-                    c = c(concat);
-                    b = mnd.b(method2, mndVar, new Object[0]);
-                    a(sb, i, c, b);
-                }
+            for (int i8 = 0; i8 < 6; i8++) {
+                iArr2[i8] = mu4Var.f(8);
             }
-            if (replaceFirst.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !replaceFirst.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL)) {
-                String valueOf2 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
-                String n2 = bs2.n(3, 1, replaceFirst);
-                String concat2 = n2.length() != 0 ? valueOf2.concat(n2) : new String(valueOf2);
-                Method method3 = (Method) hashMap.get(str);
-                if (method3 != null && method3.getReturnType().equals(Map.class) && !method3.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method3.getModifiers())) {
-                    a(sb, i, c(concat2), mnd.b(method3, mndVar, new Object[0]));
-                }
-            }
-            if (((Method) hashMap2.get(replaceFirst.length() != 0 ? "set".concat(replaceFirst) : new String("set"))) != null) {
-                if (replaceFirst.endsWith("Bytes")) {
-                    String n3 = bs2.n(5, 0, replaceFirst);
-                    if (!hashMap.containsKey(n3.length() != 0 ? "get".concat(n3) : new String("get"))) {
+            i2 = f;
+        } else {
+            if (fm7Var == null) {
+                iArr = iArr2;
+                i2 = 0;
+                i3 = 0;
+                i4 = 0;
+                z2 = false;
+                int f2 = mu4Var.f(8);
+                int i9 = 0;
+                for (int i10 = 0; i10 < i; i10++) {
+                    if (mu4Var.e()) {
+                        i9 += 88;
+                    }
+                    if (mu4Var.e()) {
+                        i9 += 8;
                     }
                 }
-                String valueOf3 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
-                String substring = replaceFirst.substring(1);
-                String concat3 = substring.length() != 0 ? valueOf3.concat(substring) : new String(valueOf3);
-                Method method4 = (Method) hashMap.get(replaceFirst.length() != 0 ? "get".concat(replaceFirst) : new String("get"));
-                Method method5 = (Method) hashMap.get(replaceFirst.length() != 0 ? "has".concat(replaceFirst) : new String("has"));
-                if (method4 != null) {
-                    b = mnd.b(method4, mndVar, new Object[0]);
-                    if (method5 == null) {
-                        if (!(b instanceof Boolean)) {
-                            if (!(b instanceof Integer)) {
-                                if (!(b instanceof Float)) {
-                                    if (!(b instanceof Double)) {
-                                        if (!(b instanceof String)) {
-                                            if (b instanceof vhd) {
-                                                obj = vhd.c;
-                                            } else {
-                                                equals = !(b instanceof zdd) ? false : false;
-                                            }
-                                        }
-                                        equals = b.equals(obj);
-                                    }
-                                }
-                            }
-                        }
-                        if (equals) {
-                            z = false;
-                        }
-                    } else {
-                        z = ((Boolean) mnd.b(method5, mndVar, new Object[0])).booleanValue();
-                    }
-                    if (z) {
-                        c = c(concat3);
-                        a(sb, i, c, b);
-                    }
+                mu4Var.l(i9);
+                if (i > 0) {
+                    mu4Var.l((8 - i) << 1);
                 }
+                return new fm7(i2, i3, i4, f2, z2, iArr);
             }
+            int i11 = fm7Var.a;
+            z3 = fm7Var.b;
+            i5 = fm7Var.c;
+            i6 = fm7Var.d;
+            iArr2 = fm7Var.e;
+            i2 = i11;
         }
-        t2e t2eVar = mndVar.zzjp;
-        if (t2eVar != null) {
-            for (int i2 = 0; i2 < t2eVar.a; i2++) {
-                a(sb, i, String.valueOf(t2eVar.b[i2] >>> 3), t2eVar.c[i2]);
-            }
+        iArr = iArr2;
+        z2 = z3;
+        i3 = i5;
+        i4 = i6;
+        int f22 = mu4Var.f(8);
+        int i92 = 0;
+        while (i10 < i) {
         }
+        mu4Var.l(i92);
+        if (i > 0) {
+        }
+        return new fm7(i2, i3, i4, f22, z2, iArr);
     }
 
-    public static final String c(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (Character.isUpperCase(charAt)) {
-                sb.append("_");
+    public static g40 h(int i, int i2, byte[] bArr) {
+        int i3 = i + 2;
+        do {
+            i2--;
+            if (bArr[i2] != 0) {
+                if (i2 <= i3) {
+                    return null;
+                }
+                mu4 mu4Var = new mu4(bArr, i3, i2 + 1);
+                while (mu4Var.c(16)) {
+                    int f = mu4Var.f(8);
+                    int i4 = 0;
+                    while (f == 255) {
+                        i4 += op7.d4;
+                        f = mu4Var.f(8);
+                    }
+                    int i5 = i4 + f;
+                    int f2 = mu4Var.f(8);
+                    int i6 = 0;
+                    while (f2 == 255) {
+                        i6 += op7.d4;
+                        f2 = mu4Var.f(8);
+                    }
+                    int i7 = i6 + f2;
+                    if (i7 == 0 || !mu4Var.c(i7)) {
+                        return null;
+                    }
+                    if (i5 == 176) {
+                        int g = mu4Var.g();
+                        boolean e = mu4Var.e();
+                        int g2 = e ? mu4Var.g() : 0;
+                        int g3 = mu4Var.g();
+                        int i8 = -1;
+                        for (int i9 = 0; i9 <= g3; i9++) {
+                            i8 = mu4Var.g();
+                            mu4Var.g();
+                            int f3 = mu4Var.f(6);
+                            if (f3 == 63) {
+                                return null;
+                            }
+                            mu4Var.f(f3 == 0 ? Math.max(0, g - 30) : Math.max(0, (f3 + g) - 31));
+                            if (e) {
+                                int f4 = mu4Var.f(6);
+                                if (f4 == 63) {
+                                    return null;
+                                }
+                                mu4Var.f(f4 == 0 ? Math.max(0, g2 - 30) : Math.max(0, (f4 + g2) - 31));
+                            }
+                            if (mu4Var.e()) {
+                                mu4Var.l(10);
+                            }
+                        }
+                        return new g40(i8);
+                    }
+                    mu4Var.l(i7 << 3);
+                }
+                return null;
             }
-            sb.append(Character.toLowerCase(charAt));
+        } while (i2 > i3);
+        return null;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x004e  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0076  */
+    /* JADX WARN: Removed duplicated region for block: B:171:0x02f8  */
+    /* JADX WARN: Removed duplicated region for block: B:177:0x0313  */
+    /* JADX WARN: Removed duplicated region for block: B:220:0x03d4  */
+    /* JADX WARN: Removed duplicated region for block: B:222:0x0140  */
+    /* JADX WARN: Removed duplicated region for block: B:225:0x00be  */
+    /* JADX WARN: Removed duplicated region for block: B:242:0x0056  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x011f  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0159  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x01b0  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x01ce  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static im7 i(byte[] bArr, int i, int i2, t1d t1dVar) {
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int g;
+        int i7;
+        int g2;
+        int i8;
+        int i9;
+        int i10;
+        int g3;
+        int i11;
+        fm7 fm7Var;
+        int i12;
+        int i13;
+        int i14;
+        int i15;
+        int i16;
+        byte b2;
+        int i17;
+        int i18;
+        int i19;
+        byte b3;
+        gm7 gm7Var;
+        int i20;
+        int i21;
+        int i22;
+        do4 do4Var;
+        rd0 f = f(new mu4(bArr, i, i2));
+        mu4 mu4Var = new mu4(bArr, i + 2, i2);
+        int i23 = 4;
+        mu4Var.l(4);
+        int f2 = mu4Var.f(3);
+        int i24 = f.b;
+        boolean z = i24 != 0 && f2 == 7;
+        if (t1dVar != null) {
+            kq5 kq5Var = (kq5) t1dVar.b;
+            if (!kq5Var.isEmpty()) {
+                i3 = ((em7) kq5Var.get(Math.min(i24, kq5Var.size() - 1))).a;
+                fm7 fm7Var2 = null;
+                if (z) {
+                    mu4Var.k();
+                    fm7Var2 = g(mu4Var, true, f2, null);
+                } else if (t1dVar != null) {
+                    gm7 gm7Var2 = (gm7) t1dVar.c;
+                    int[] iArr = gm7Var2.b;
+                    kq5 kq5Var2 = gm7Var2.a;
+                    int i25 = iArr[i3];
+                    if (kq5Var2.size() > i25) {
+                        fm7Var2 = (fm7) kq5Var2.get(i25);
+                    }
+                }
+                mu4Var.g();
+                if (z) {
+                    int g4 = mu4Var.g();
+                    if (g4 == 3) {
+                        mu4Var.k();
+                    }
+                    int g5 = mu4Var.g();
+                    int g6 = mu4Var.g();
+                    if (mu4Var.e()) {
+                        int g7 = mu4Var.g();
+                        int g8 = mu4Var.g();
+                        int g9 = mu4Var.g();
+                        int g10 = mu4Var.g();
+                        i4 = g5 - ((g7 + g8) * ((g4 == 1 || g4 == 2) ? 2 : 1));
+                        i5 = g6 - ((g9 + g10) * (g4 == 1 ? 2 : 1));
+                    } else {
+                        i4 = g5;
+                        i5 = g6;
+                    }
+                    i6 = i5;
+                    g = mu4Var.g();
+                    i7 = i4;
+                    g2 = mu4Var.g();
+                    i8 = g6;
+                    i9 = g5;
+                } else {
+                    int f3 = mu4Var.e() ? mu4Var.f(8) : -1;
+                    if (t1dVar != null && (do4Var = (do4) t1dVar.d) != null) {
+                        kq5 kq5Var3 = (kq5) do4Var.b;
+                        if (f3 == -1) {
+                            f3 = ((int[]) do4Var.c)[i3];
+                        }
+                        if (f3 != -1 && kq5Var3.size() > f3) {
+                            hm7 hm7Var = (hm7) kq5Var3.get(f3);
+                            int i26 = hm7Var.a;
+                            i7 = hm7Var.d;
+                            int i27 = hm7Var.e;
+                            g = hm7Var.b;
+                            g2 = hm7Var.c;
+                            i6 = i27;
+                            i8 = i6;
+                            i9 = i7;
+                        }
+                    }
+                    g = 0;
+                    g2 = 0;
+                    i7 = 0;
+                    i9 = 0;
+                    i6 = 0;
+                    i8 = 0;
+                }
+                int g11 = mu4Var.g();
+                if (z) {
+                    i10 = -1;
+                    for (int i28 = mu4Var.e() ? 0 : f2; i28 <= f2; i28++) {
+                        mu4Var.g();
+                        i10 = Math.max(mu4Var.g(), i10);
+                        mu4Var.g();
+                    }
+                } else {
+                    i10 = -1;
+                }
+                mu4Var.g();
+                mu4Var.g();
+                mu4Var.g();
+                mu4Var.g();
+                mu4Var.g();
+                mu4Var.g();
+                if (mu4Var.e()) {
+                    int i29 = 6;
+                    if (z ? mu4Var.e() : false) {
+                        mu4Var.l(6);
+                    } else if (mu4Var.e()) {
+                        int i30 = 0;
+                        while (i30 < i23) {
+                            int i31 = 0;
+                            while (i31 < i29) {
+                                if (mu4Var.e()) {
+                                    int min = Math.min(64, 1 << ((i30 << 1) + 4));
+                                    if (i30 > 1) {
+                                        mu4Var.h();
+                                    }
+                                    for (int i32 = 0; i32 < min; i32++) {
+                                        mu4Var.h();
+                                    }
+                                } else {
+                                    mu4Var.g();
+                                }
+                                i31 += i30 == 3 ? 3 : 1;
+                                i29 = 6;
+                            }
+                            i30++;
+                            i23 = 4;
+                            i29 = 6;
+                        }
+                    }
+                }
+                mu4Var.l(2);
+                if (mu4Var.e()) {
+                    mu4Var.l(8);
+                    mu4Var.g();
+                    mu4Var.g();
+                    mu4Var.k();
+                }
+                g3 = mu4Var.g();
+                int[] iArr2 = new int[0];
+                int[] iArr3 = new int[0];
+                i11 = 0;
+                int i33 = -1;
+                int i34 = -1;
+                while (i11 < g3) {
+                    if (i11 == 0 || !mu4Var.e()) {
+                        i20 = g3;
+                        i21 = i3;
+                        i22 = i11;
+                        int g12 = mu4Var.g();
+                        i33 = mu4Var.g();
+                        int[] iArr4 = new int[g12];
+                        int i35 = 0;
+                        while (i35 < g12) {
+                            iArr4[i35] = (i35 > 0 ? iArr4[i35 - 1] : 0) - (mu4Var.g() + 1);
+                            mu4Var.k();
+                            i35++;
+                        }
+                        int[] iArr5 = new int[i33];
+                        int i36 = 0;
+                        while (i36 < i33) {
+                            iArr5[i36] = mu4Var.g() + 1 + (i36 > 0 ? iArr5[i36 - 1] : 0);
+                            mu4Var.k();
+                            i36++;
+                        }
+                        i34 = g12;
+                        iArr2 = iArr4;
+                        iArr3 = iArr5;
+                    } else {
+                        i20 = g3;
+                        int i37 = i34 + i33;
+                        int g13 = (1 - ((mu4Var.e() ? 1 : 0) << 1)) * (mu4Var.g() + 1);
+                        i21 = i3;
+                        int i38 = i37 + 1;
+                        i22 = i11;
+                        boolean[] zArr = new boolean[i38];
+                        for (int i39 = 0; i39 <= i37; i39++) {
+                            if (mu4Var.e()) {
+                                zArr[i39] = true;
+                            } else {
+                                zArr[i39] = mu4Var.e();
+                            }
+                        }
+                        int[] iArr6 = new int[i38];
+                        int[] iArr7 = new int[i38];
+                        int i40 = 0;
+                        for (int i41 = i33 - 1; i41 >= 0; i41--) {
+                            int i42 = iArr3[i41] + g13;
+                            if (i42 < 0 && zArr[i34 + i41]) {
+                                iArr6[i40] = i42;
+                                i40++;
+                            }
+                        }
+                        if (g13 < 0 && zArr[i37]) {
+                            iArr6[i40] = g13;
+                            i40++;
+                        }
+                        int i43 = i40;
+                        int[] iArr8 = iArr2;
+                        for (int i44 = 0; i44 < i34; i44++) {
+                            int i45 = iArr8[i44] + g13;
+                            if (i45 < 0 && zArr[i44]) {
+                                iArr6[i43] = i45;
+                                i43++;
+                            }
+                        }
+                        int[] copyOf = Arrays.copyOf(iArr6, i43);
+                        int i46 = 0;
+                        for (int i47 = i34 - 1; i47 >= 0; i47--) {
+                            int i48 = iArr8[i47] + g13;
+                            if (i48 > 0 && zArr[i47]) {
+                                iArr7[i46] = i48;
+                                i46++;
+                            }
+                        }
+                        if (g13 > 0 && zArr[i37]) {
+                            iArr7[i46] = g13;
+                            i46++;
+                        }
+                        int i49 = i43;
+                        int i50 = i46;
+                        for (int i51 = 0; i51 < i33; i51++) {
+                            int i52 = iArr3[i51] + g13;
+                            if (i52 > 0 && zArr[i34 + i51]) {
+                                iArr7[i50] = i52;
+                                i50++;
+                            }
+                        }
+                        iArr3 = Arrays.copyOf(iArr7, i50);
+                        i33 = i50;
+                        i34 = i49;
+                        iArr2 = copyOf;
+                    }
+                    i11 = i22 + 1;
+                    g3 = i20;
+                    i3 = i21;
+                }
+                int i53 = i3;
+                if (mu4Var.e()) {
+                    int g14 = mu4Var.g();
+                    for (int i54 = 0; i54 < g14; i54++) {
+                        mu4Var.l(g11 + 5);
+                    }
+                }
+                mu4Var.l(2);
+                float f4 = 1.0f;
+                if (mu4Var.e()) {
+                    fm7Var = fm7Var2;
+                    i12 = g;
+                    i13 = i7;
+                    i14 = i9;
+                    i15 = i8;
+                    i16 = -1;
+                    b2 = -1;
+                    i17 = -1;
+                } else {
+                    if (mu4Var.e()) {
+                        int f5 = mu4Var.f(8);
+                        if (f5 == 255) {
+                            int f6 = mu4Var.f(16);
+                            int f7 = mu4Var.f(16);
+                            if (f6 != 0 && f7 != 0) {
+                                f4 = f6 / f7;
+                            }
+                        } else if (f5 < 17) {
+                            f4 = b[f5];
+                        } else {
+                            b10.p(f5, "Unexpected aspect_ratio_idc value: ", "NalUnitUtil");
+                        }
+                    }
+                    if (mu4Var.e()) {
+                        mu4Var.k();
+                    }
+                    if (mu4Var.e()) {
+                        mu4Var.l(3);
+                        b3 = mu4Var.e() ? (byte) 1 : (byte) 2;
+                        if (mu4Var.e()) {
+                            int f8 = mu4Var.f(8);
+                            int f9 = mu4Var.f(8);
+                            mu4Var.l(8);
+                            i18 = in2.f(f8);
+                            i19 = in2.g(f9);
+                        } else {
+                            i18 = -1;
+                            i19 = -1;
+                        }
+                    } else {
+                        if (t1dVar != null && (gm7Var = (gm7) t1dVar.e) != null) {
+                            kq5 kq5Var4 = gm7Var.a;
+                            int i55 = gm7Var.b[i53];
+                            if (kq5Var4.size() > i55) {
+                                jm7 jm7Var = (jm7) kq5Var4.get(i55);
+                                int i56 = jm7Var.a;
+                                byte b4 = jm7Var.b;
+                                i19 = jm7Var.c;
+                                i18 = i56;
+                                b3 = b4;
+                            }
+                        }
+                        i18 = -1;
+                        i19 = -1;
+                        b3 = -1;
+                    }
+                    if (mu4Var.e()) {
+                        mu4Var.g();
+                        mu4Var.g();
+                    }
+                    mu4Var.k();
+                    if (mu4Var.e()) {
+                        i6 <<= 1;
+                    }
+                    i16 = i18;
+                    i17 = i19;
+                    b2 = b3;
+                    fm7Var = fm7Var2;
+                    i12 = g;
+                    i13 = i7;
+                    i14 = i9;
+                    i15 = i8;
+                }
+                return new im7(f2, fm7Var, i12, g2, i13, i6, i14, i15, f4, i10, i16, b2, i17);
+            }
         }
-        return sb.toString();
+        i3 = 0;
+        fm7 fm7Var22 = null;
+        if (z) {
+        }
+        mu4Var.g();
+        if (z) {
+        }
+        int g112 = mu4Var.g();
+        if (z) {
+        }
+        mu4Var.g();
+        mu4Var.g();
+        mu4Var.g();
+        mu4Var.g();
+        mu4Var.g();
+        mu4Var.g();
+        if (mu4Var.e()) {
+        }
+        mu4Var.l(2);
+        if (mu4Var.e()) {
+        }
+        g3 = mu4Var.g();
+        int[] iArr22 = new int[0];
+        int[] iArr32 = new int[0];
+        i11 = 0;
+        int i332 = -1;
+        int i342 = -1;
+        while (i11 < g3) {
+        }
+        int i532 = i3;
+        if (mu4Var.e()) {
+        }
+        mu4Var.l(2);
+        float f42 = 1.0f;
+        if (mu4Var.e()) {
+        }
+        return new im7(f2, fm7Var, i12, g2, i13, i6, i14, i15, f42, i10, i16, b2, i17);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0111  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static t1d j(int i, int i2, byte[] bArr) {
+        int[] iArr;
+        int[] iArr2;
+        gm7 gm7Var;
+        int i3;
+        int i4;
+        int i5;
+        bc9 bc9Var;
+        boolean[][] zArr;
+        boolean[][] zArr2;
+        int[] iArr3;
+        int[] iArr4;
+        int i6;
+        int i7;
+        boolean e;
+        int i8;
+        int i9;
+        int i10;
+        boolean e2;
+        int i11;
+        int i12;
+        boolean z;
+        boolean z2;
+        mu4 mu4Var = new mu4(bArr, i, i2);
+        f(mu4Var);
+        mu4Var.l(4);
+        boolean e3 = mu4Var.e();
+        boolean e4 = mu4Var.e();
+        int f = mu4Var.f(6);
+        int i13 = f + 1;
+        int f2 = mu4Var.f(3);
+        mu4Var.l(17);
+        fm7 g = g(mu4Var, true, f2, null);
+        for (int i14 = mu4Var.e() ? 0 : f2; i14 <= f2; i14++) {
+            mu4Var.g();
+            mu4Var.g();
+            mu4Var.g();
+        }
+        int f3 = mu4Var.f(6);
+        int g2 = mu4Var.g() + 1;
+        int i15 = 6;
+        gm7 gm7Var2 = new gm7(kq5.u(g), new int[1], (byte) 0);
+        boolean z3 = i13 >= 2 && g2 >= 2;
+        boolean z4 = e3 && e4;
+        int i16 = f3 + 1;
+        boolean z5 = i16 >= i13;
+        if (!z3 || !z4 || !z5) {
+            return new t1d(null, gm7Var2, null, null);
+        }
+        Class cls = Integer.TYPE;
+        int[][] iArr5 = (int[][]) Array.newInstance((Class<?>) cls, g2, i16);
+        int i17 = 1;
+        int[] iArr6 = new int[g2];
+        int[] iArr7 = new int[g2];
+        iArr5[0][0] = 0;
+        iArr6[0] = 1;
+        iArr7[0] = 0;
+        for (int i18 = 1; i18 < g2; i18++) {
+            int i19 = 0;
+            for (int i20 = 0; i20 <= f3; i20++) {
+                if (mu4Var.e()) {
+                    iArr5[i18][i19] = i20;
+                    iArr7[i18] = i20;
+                    i19++;
+                }
+                iArr6[i18] = i19;
+            }
+        }
+        if (mu4Var.e()) {
+            mu4Var.l(64);
+            if (mu4Var.e()) {
+                mu4Var.g();
+            }
+            int g3 = mu4Var.g();
+            int i21 = 0;
+            while (i21 < g3) {
+                mu4Var.g();
+                if (i21 == 0 || mu4Var.e()) {
+                    boolean e5 = mu4Var.e();
+                    boolean e6 = mu4Var.e();
+                    z2 = e5;
+                    z = e6;
+                    if (e5 || e6) {
+                        e = mu4Var.e();
+                        if (e) {
+                            mu4Var.l(19);
+                        }
+                        mu4Var.l(8);
+                        if (e) {
+                            mu4Var.l(4);
+                        }
+                        mu4Var.l(15);
+                        i9 = e5;
+                        i8 = e6;
+                        i10 = 0;
+                        while (i10 <= f2) {
+                            boolean e7 = mu4Var.e();
+                            if (!e7) {
+                                e7 = mu4Var.e();
+                            }
+                            if (e7) {
+                                mu4Var.g();
+                                e2 = false;
+                            } else {
+                                e2 = mu4Var.e();
+                            }
+                            if (e2) {
+                                i11 = i21;
+                                i12 = 0;
+                            } else {
+                                i11 = i21;
+                                i12 = mu4Var.g();
+                            }
+                            int[][] iArr8 = iArr5;
+                            int i22 = i9 + i8;
+                            int[] iArr9 = iArr7;
+                            int i23 = 0;
+                            while (i23 < i22) {
+                                int i24 = i22;
+                                for (int i25 = 0; i25 <= i12; i25++) {
+                                    mu4Var.g();
+                                    mu4Var.g();
+                                    if (e) {
+                                        mu4Var.g();
+                                        mu4Var.g();
+                                    }
+                                    mu4Var.k();
+                                }
+                                i23++;
+                                i22 = i24;
+                            }
+                            i10++;
+                            i21 = i11;
+                            iArr5 = iArr8;
+                            iArr7 = iArr9;
+                        }
+                        i21++;
+                    }
+                } else {
+                    z2 = false;
+                    z = false;
+                }
+                e = false;
+                i9 = z2;
+                i8 = z;
+                i10 = 0;
+                while (i10 <= f2) {
+                }
+                i21++;
+            }
+        }
+        int[][] iArr10 = iArr5;
+        int[] iArr11 = iArr7;
+        if (!mu4Var.e()) {
+            return new t1d(null, gm7Var2, null, null);
+        }
+        int i26 = mu4Var.d;
+        if (i26 > 0) {
+            mu4Var.l(8 - i26);
+        }
+        fm7 g4 = g(mu4Var, false, f2, g);
+        boolean e8 = mu4Var.e();
+        boolean[] zArr3 = new boolean[16];
+        int i27 = 0;
+        for (int i28 = 0; i28 < 16; i28++) {
+            boolean e9 = mu4Var.e();
+            zArr3[i28] = e9;
+            if (e9) {
+                i27++;
+            }
+        }
+        if (i27 == 0 || !zArr3[1]) {
+            return new t1d(null, gm7Var2, null, null);
+        }
+        int[] iArr12 = new int[i27];
+        for (int i29 = 0; i29 < i27 - (e8 ? 1 : 0); i29++) {
+            iArr12[i29] = mu4Var.f(3);
+        }
+        int[] iArr13 = new int[i27 + 1];
+        if (e8) {
+            int i30 = 1;
+            while (true) {
+                iArr = iArr13;
+                if (i30 >= i27) {
+                    break;
+                }
+                for (int i31 = 0; i31 < i30; i31++) {
+                    iArr[i30] = iArr12[i31] + 1 + iArr[i30];
+                }
+                i30++;
+                iArr13 = iArr;
+            }
+            iArr[i27] = 6;
+        } else {
+            iArr = iArr13;
+        }
+        int[][] iArr14 = (int[][]) Array.newInstance((Class<?>) cls, i13, i27);
+        int[] iArr15 = new int[i13];
+        iArr15[0] = 0;
+        boolean e10 = mu4Var.e();
+        int i32 = 1;
+        while (i32 < i13) {
+            int i33 = i32;
+            if (e10) {
+                iArr15[i33] = mu4Var.f(i15);
+            } else {
+                iArr15[i33] = i33;
+            }
+            int i34 = 0;
+            if (e8) {
+                while (i34 < i27) {
+                    iArr14[i33][i34] = (iArr15[i33] & ((1 << iArr[r31]) - 1)) >> iArr[i34];
+                    i34++;
+                }
+            } else {
+                while (i34 < i27) {
+                    int i35 = i34;
+                    iArr14[i33][i35] = mu4Var.f(iArr12[i34] + 1);
+                    i34 = i35 + 1;
+                }
+            }
+            i32 = i33 + 1;
+            i15 = 6;
+        }
+        int[] iArr16 = new int[i16];
+        int i36 = 1;
+        int i37 = 0;
+        while (i37 < i13) {
+            iArr16[iArr15[i37]] = -1;
+            int[] iArr17 = iArr16;
+            int i38 = 0;
+            int i39 = 0;
+            while (i38 < 16) {
+                if (zArr3[i38]) {
+                    if (i38 == i17) {
+                        iArr17[iArr15[i37]] = iArr14[i37][i39];
+                    }
+                    i39++;
+                }
+                i38++;
+                i17 = 1;
+            }
+            if (i37 > 0) {
+                while (true) {
+                    if (i7 >= i37) {
+                        i36++;
+                        break;
+                    }
+                    i7 = iArr17[iArr15[i37]] != iArr17[iArr15[i7]] ? i7 + 1 : 0;
+                }
+            }
+            i37++;
+            iArr16 = iArr17;
+            i17 = 1;
+        }
+        int[] iArr18 = iArr16;
+        int f4 = mu4Var.f(4);
+        if (i36 < 2 || f4 == 0) {
+            return new t1d(null, gm7Var2, null, null);
+        }
+        int[] iArr19 = new int[i36];
+        for (int i40 = 0; i40 < i36; i40++) {
+            iArr19[i40] = mu4Var.f(f4);
+        }
+        int[] iArr20 = new int[i16];
+        for (int i41 = 0; i41 < i13; i41++) {
+            iArr20[Math.min(iArr15[i41], f3)] = i41;
+        }
+        hq5 p = kq5.p();
+        int i42 = 0;
+        while (i42 <= f3) {
+            int[] iArr21 = iArr20;
+            int i43 = i36;
+            int min = Math.min(iArr18[i42], i43 - 1);
+            p.c(new em7(iArr21[i42], min >= 0 ? iArr19[min] : -1));
+            i42++;
+            iArr20 = iArr21;
+            iArr15 = iArr15;
+            i36 = i43;
+        }
+        int[] iArr22 = iArr15;
+        bc9 f5 = p.f();
+        if (((em7) f5.get(0)).b == -1) {
+            return new t1d(null, gm7Var2, null, null);
+        }
+        int i44 = 1;
+        while (true) {
+            if (i44 > f3) {
+                i44 = -1;
+                break;
+            }
+            if (((em7) f5.get(i44)).b != -1) {
+                break;
+            }
+            i44++;
+        }
+        if (i44 == -1) {
+            return new t1d(null, gm7Var2, null, null);
+        }
+        Class cls2 = Boolean.TYPE;
+        boolean[][] zArr4 = (boolean[][]) Array.newInstance((Class<?>) cls2, i13, i13);
+        boolean[][] zArr5 = (boolean[][]) Array.newInstance((Class<?>) cls2, i13, i13);
+        for (int i45 = 1; i45 < i13; i45++) {
+            for (int i46 = 0; i46 < i45; i46++) {
+                boolean[] zArr6 = zArr4[i45];
+                boolean[] zArr7 = zArr5[i45];
+                boolean e11 = mu4Var.e();
+                zArr7[i46] = e11;
+                zArr6[i46] = e11;
+            }
+        }
+        for (int i47 = 1; i47 < i13; i47++) {
+            int i48 = 0;
+            while (i48 < f) {
+                boolean[][] zArr8 = zArr4;
+                int i49 = 0;
+                while (true) {
+                    if (i49 < i47) {
+                        boolean[] zArr9 = zArr5[i47];
+                        if (zArr9[i49] && zArr5[i49][i48]) {
+                            zArr9[i48] = true;
+                            break;
+                        }
+                        i49++;
+                    }
+                }
+                i48++;
+                zArr4 = zArr8;
+            }
+        }
+        boolean[][] zArr10 = zArr4;
+        int[] iArr23 = new int[i16];
+        for (int i50 = 0; i50 < i13; i50++) {
+            int i51 = 0;
+            for (int i52 = 0; i52 < i50; i52++) {
+                i51 += zArr10[i50][i52] ? 1 : 0;
+            }
+            iArr23[iArr22[i50]] = i51;
+        }
+        int i53 = 0;
+        for (int i54 = 0; i54 < i13; i54++) {
+            if (iArr23[iArr22[i54]] == 0) {
+                i53++;
+            }
+        }
+        if (i53 > 1) {
+            return new t1d(null, gm7Var2, null, null);
+        }
+        int[] iArr24 = new int[i13];
+        int[] iArr25 = new int[g2];
+        if (mu4Var.e()) {
+            iArr2 = iArr23;
+            int i55 = 0;
+            while (i55 < i13) {
+                int i56 = i55;
+                iArr24[i56] = mu4Var.f(3);
+                i55 = i56 + 1;
+            }
+        } else {
+            iArr2 = iArr23;
+            Arrays.fill(iArr24, 0, i13, f2);
+        }
+        int i57 = 0;
+        while (i57 < g2) {
+            int i58 = i57;
+            boolean[][] zArr11 = zArr5;
+            int[] iArr26 = iArr24;
+            int i59 = 0;
+            for (int i60 = 0; i60 < iArr6[i58]; i60++) {
+                i59 = Math.max(i59, iArr26[((em7) f5.get(iArr10[i58][i60])).a]);
+            }
+            iArr25[i58] = i59 + 1;
+            i57 = i58 + 1;
+            zArr5 = zArr11;
+            iArr24 = iArr26;
+        }
+        boolean[][] zArr12 = zArr5;
+        if (mu4Var.e()) {
+            int i61 = 0;
+            while (i61 < f) {
+                int i62 = i61 + 1;
+                int i63 = i62;
+                while (i63 < i13) {
+                    if (zArr10[i63][i61]) {
+                        i6 = f;
+                        mu4Var.l(3);
+                    } else {
+                        i6 = f;
+                    }
+                    i63++;
+                    f = i6;
+                }
+                i61 = i62;
+            }
+        }
+        mu4Var.k();
+        int g5 = mu4Var.g() + 1;
+        hq5 p2 = kq5.p();
+        p2.c(g);
+        if (g5 > 1) {
+            p2.c(g4);
+            for (int i64 = 2; i64 < g5; i64++) {
+                g4 = g(mu4Var, mu4Var.e(), f2, g4);
+                p2.c(g4);
+            }
+        }
+        bc9 f6 = p2.f();
+        int g6 = mu4Var.g() + g2;
+        if (g6 > g2) {
+            return new t1d(null, gm7Var2, null, null);
+        }
+        int f7 = mu4Var.f(2);
+        boolean[][] zArr13 = (boolean[][]) Array.newInstance((Class<?>) cls2, g6, i16);
+        int[] iArr27 = new int[g6];
+        int i65 = 0;
+        int[] iArr28 = new int[g6];
+        int i66 = 0;
+        while (i66 < g2) {
+            iArr27[i66] = i65;
+            iArr28[i66] = iArr11[i66];
+            int i67 = i66;
+            if (f7 == 0) {
+                zArr2 = zArr13;
+                iArr3 = iArr27;
+                iArr4 = iArr25;
+                Arrays.fill(zArr13[i67], i65, iArr6[i67], true);
+                iArr3[i67] = iArr6[i67];
+            } else {
+                zArr2 = zArr13;
+                iArr3 = iArr27;
+                iArr4 = iArr25;
+                if (f7 == 1) {
+                    int i68 = iArr11[i67];
+                    for (int i69 = 0; i69 < iArr6[i67]; i69++) {
+                        zArr2[i67][i69] = iArr10[i67][i69] == i68;
+                    }
+                    iArr3[i67] = 1;
+                } else {
+                    i65 = 0;
+                    zArr2[0][0] = true;
+                    iArr3[0] = 1;
+                    i66 = i67 + 1;
+                    zArr13 = zArr2;
+                    iArr27 = iArr3;
+                    iArr25 = iArr4;
+                }
+            }
+            i65 = 0;
+            i66 = i67 + 1;
+            zArr13 = zArr2;
+            iArr27 = iArr3;
+            iArr25 = iArr4;
+        }
+        boolean[][] zArr14 = zArr13;
+        int[] iArr29 = iArr27;
+        int[] iArr30 = iArr25;
+        int[] iArr31 = new int[i16];
+        int i70 = 2;
+        int[] iArr32 = new int[2];
+        iArr32[1] = i16;
+        iArr32[i65] = g6;
+        boolean[][] zArr15 = (boolean[][]) Array.newInstance((Class<?>) cls2, iArr32);
+        int i71 = 1;
+        int i72 = 0;
+        while (i71 < g6) {
+            if (f7 == i70) {
+                for (int i73 = 0; i73 < iArr6[i71]; i73++) {
+                    zArr14[i71][i73] = mu4Var.e();
+                    int i74 = iArr29[i71];
+                    boolean z6 = zArr14[i71][i73];
+                    iArr29[i71] = i74 + (z6 ? 1 : 0);
+                    if (z6) {
+                        iArr28[i71] = iArr10[i71][i73];
+                    }
+                }
+            }
+            if (i72 == 0 && iArr10[i71][0] == 0 && zArr14[i71][0]) {
+                for (int i75 = 1; i75 < iArr6[i71]; i75++) {
+                    if (iArr10[i71][i75] == i44 && zArr14[i71][i44]) {
+                        i72 = i71;
+                    }
+                }
+            }
+            int i76 = 0;
+            while (i76 < iArr6[i71]) {
+                if (g5 > 1) {
+                    zArr15[i71][i76] = zArr14[i71][i76];
+                    bc9Var = f6;
+                    zArr = zArr15;
+                    RoundingMode roundingMode = RoundingMode.CEILING;
+                    int c2 = qme.c(g5);
+                    if (!zArr[i71][i76]) {
+                        int i77 = ((em7) f5.get(iArr10[i71][i76])).a;
+                        int i78 = 0;
+                        while (true) {
+                            if (i78 >= i76) {
+                                break;
+                            }
+                            int i79 = i78;
+                            if (zArr12[i77][((em7) f5.get(iArr10[i71][i79])).a]) {
+                                zArr[i71][i76] = true;
+                                break;
+                            }
+                            i78 = i79 + 1;
+                        }
+                    }
+                    if (zArr[i71][i76]) {
+                        if (i72 <= 0 || i71 != i72) {
+                            mu4Var.l(c2);
+                        } else {
+                            iArr31[i76] = mu4Var.f(c2);
+                        }
+                    }
+                } else {
+                    bc9Var = f6;
+                    zArr = zArr15;
+                }
+                i76++;
+                f6 = bc9Var;
+                zArr15 = zArr;
+            }
+            bc9 bc9Var2 = f6;
+            boolean[][] zArr16 = zArr15;
+            if (iArr29[i71] == 1 && iArr2[iArr28[i71]] > 0) {
+                mu4Var.k();
+            }
+            i71++;
+            f6 = bc9Var2;
+            zArr15 = zArr16;
+            i70 = 2;
+        }
+        bc9 bc9Var3 = f6;
+        boolean[][] zArr17 = zArr15;
+        if (i72 == 0) {
+            return new t1d(null, gm7Var2, null, null);
+        }
+        int g7 = mu4Var.g();
+        int i80 = g7 + 1;
+        qzd.b(i80, "expectedSize");
+        qzd.b(i80, "initialCapacity");
+        int[] iArr33 = new int[i13];
+        Object[] objArr = new Object[i80];
+        int i81 = 0;
+        int i82 = 0;
+        boolean z7 = false;
+        while (i81 < i80) {
+            int i83 = i81;
+            int f8 = mu4Var.f(16);
+            int f9 = mu4Var.f(16);
+            boolean z8 = z7;
+            if (mu4Var.e()) {
+                i3 = mu4Var.f(2);
+                if (i3 == 3) {
+                    mu4Var.k();
+                }
+                i4 = mu4Var.f(4);
+                i5 = mu4Var.f(4);
+            } else {
+                i3 = 0;
+                i4 = 0;
+                i5 = 0;
+            }
+            if (mu4Var.e()) {
+                int g8 = mu4Var.g();
+                int g9 = mu4Var.g();
+                int g10 = mu4Var.g();
+                int g11 = mu4Var.g();
+                f8 -= (g8 + g9) * ((i3 == 1 || i3 == 2) ? 2 : 1);
+                f9 -= (g10 + g11) * (i3 == 1 ? 2 : 1);
+            }
+            hm7 hm7Var = new hm7(i3, i4, i5, f8, f9);
+            int b2 = dq5.b(objArr.length, i82 + 1);
+            if (b2 > objArr.length || z8) {
+                objArr = Arrays.copyOf(objArr, b2);
+                z7 = false;
+            } else {
+                z7 = z8;
+            }
+            objArr[i82] = hm7Var;
+            i82++;
+            i81 = i83 + 1;
+        }
+        if (i80 <= 1 || !mu4Var.e()) {
+            for (int i84 = 1; i84 < i13; i84++) {
+                iArr33[i84] = Math.min(i84, g7);
+            }
+        } else {
+            RoundingMode roundingMode2 = RoundingMode.CEILING;
+            int c3 = qme.c(i80);
+            for (int i85 = 1; i85 < i13; i85++) {
+                iArr33[i85] = mu4Var.f(c3);
+            }
+        }
+        do4 do4Var = new do4(kq5.o(i82, objArr), iArr33);
+        mu4Var.l(2);
+        for (int i86 = 1; i86 < i13; i86++) {
+            if (iArr2[iArr22[i86]] == 0) {
+                mu4Var.k();
+            }
+        }
+        for (int i87 = 1; i87 < g6; i87++) {
+            boolean e12 = mu4Var.e();
+            int i88 = 0;
+            while (i88 < iArr30[i87]) {
+                if ((i88 <= 0 || !e12) ? i88 == 0 : mu4Var.e()) {
+                    for (int i89 = 0; i89 < iArr6[i87]; i89++) {
+                        if (zArr17[i87][i89]) {
+                            mu4Var.g();
+                        }
+                    }
+                    mu4Var.g();
+                    mu4Var.g();
+                }
+                i88++;
+            }
+        }
+        int g12 = mu4Var.g() + 2;
+        if (mu4Var.e()) {
+            mu4Var.l(g12);
+        } else {
+            for (int i90 = 1; i90 < i13; i90++) {
+                for (int i91 = 0; i91 < i90; i91++) {
+                    if (zArr10[i90][i91]) {
+                        mu4Var.l(g12);
+                    }
+                }
+            }
+        }
+        int g13 = mu4Var.g();
+        for (int i92 = 1; i92 <= g13; i92++) {
+            mu4Var.l(8);
+        }
+        if (mu4Var.e()) {
+            int i93 = mu4Var.d;
+            if (i93 > 0) {
+                mu4Var.l(8 - i93);
+            }
+            if (!mu4Var.e() ? mu4Var.e() : true) {
+                mu4Var.k();
+            }
+            boolean e13 = mu4Var.e();
+            boolean e14 = mu4Var.e();
+            if (e13 || e14) {
+                for (int i94 = 0; i94 < g2; i94++) {
+                    for (int i95 = 0; i95 < iArr30[i94]; i95++) {
+                        boolean e15 = e13 ? mu4Var.e() : false;
+                        boolean e16 = e14 ? mu4Var.e() : false;
+                        if (e15) {
+                            mu4Var.l(32);
+                        }
+                        if (e16) {
+                            mu4Var.l(18);
+                        }
+                    }
+                }
+            }
+            boolean e17 = mu4Var.e();
+            int f10 = e17 ? mu4Var.f(4) + 1 : i13;
+            qzd.b(f10, "expectedSize");
+            qzd.b(f10, "initialCapacity");
+            int[] iArr34 = new int[i13];
+            Object[] objArr2 = new Object[f10];
+            int i96 = 0;
+            int i97 = 0;
+            boolean z9 = false;
+            while (i96 < f10) {
+                mu4Var.l(3);
+                int i98 = mu4Var.e() ? 1 : 2;
+                int f11 = in2.f(mu4Var.f(8));
+                boolean z10 = e17;
+                int g14 = in2.g(mu4Var.f(8));
+                mu4Var.l(8);
+                jm7 jm7Var = new jm7(f11, i98, g14);
+                int b3 = dq5.b(objArr2.length, i97 + 1);
+                if (b3 > objArr2.length || z9) {
+                    objArr2 = Arrays.copyOf(objArr2, b3);
+                    z9 = false;
+                }
+                objArr2[i97] = jm7Var;
+                i96++;
+                i97++;
+                e17 = z10;
+            }
+            if (e17 && f10 > 1) {
+                for (int i99 = 0; i99 < i13; i99++) {
+                    iArr34[i99] = mu4Var.f(4);
+                }
+            }
+            gm7Var = new gm7(kq5.o(i97, objArr2), iArr34, (byte) 1);
+        } else {
+            gm7Var = null;
+        }
+        return new t1d(f5, new gm7(bc9Var3, iArr31, (byte) 0), do4Var, gm7Var);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:101:0x024f  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x010a  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x011c  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x017a  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x01b7  */
+    /* JADX WARN: Removed duplicated region for block: B:69:0x01c0  */
+    /* JADX WARN: Removed duplicated region for block: B:77:0x01f6  */
+    /* JADX WARN: Removed duplicated region for block: B:80:0x0202  */
+    /* JADX WARN: Removed duplicated region for block: B:83:0x020d  */
+    /* JADX WARN: Removed duplicated region for block: B:86:0x0216  */
+    /* JADX WARN: Removed duplicated region for block: B:91:0x0229  */
+    /* JADX WARN: Removed duplicated region for block: B:99:0x01ed  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static lm7 k(int i, int i2, byte[] bArr) {
+        int g;
+        int g2;
+        boolean z;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        boolean z2;
+        boolean e;
+        int i8;
+        int i9;
+        int i10;
+        int i11;
+        int i12;
+        int i13;
+        float f;
+        int i14;
+        int i15;
+        int i16;
+        boolean e2;
+        boolean e3;
+        int i17;
+        mu4 mu4Var = new mu4(bArr, i + 1, i2);
+        int f2 = mu4Var.f(8);
+        int f3 = mu4Var.f(8);
+        int f4 = mu4Var.f(8);
+        int g3 = mu4Var.g();
+        if (f2 == 100 || f2 == 110 || f2 == 122 || f2 == 244 || f2 == 44 || f2 == 83 || f2 == 86 || f2 == 118 || f2 == 128 || f2 == 138) {
+            g = mu4Var.g();
+            boolean e4 = g == 3 ? mu4Var.e() : false;
+            int g4 = mu4Var.g();
+            g2 = mu4Var.g();
+            mu4Var.k();
+            if (mu4Var.e()) {
+                int i18 = g != 3 ? 8 : 12;
+                int i19 = 0;
+                while (i19 < i18) {
+                    if (mu4Var.e()) {
+                        int i20 = i19 < 6 ? 16 : 64;
+                        int i21 = 8;
+                        int i22 = 8;
+                        for (int i23 = 0; i23 < i20; i23++) {
+                            if (i21 != 0) {
+                                i21 = ((mu4Var.h() + i22) + 256) % 256;
+                            }
+                            if (i21 != 0) {
+                                i22 = i21;
+                            }
+                        }
+                    }
+                    i19++;
+                }
+            }
+            z = e4;
+            i3 = g4;
+        } else {
+            g = 1;
+            i3 = 0;
+            z = false;
+            g2 = 0;
+        }
+        int g5 = mu4Var.g() + 4;
+        int g6 = mu4Var.g();
+        if (g6 == 0) {
+            i7 = mu4Var.g() + 4;
+            i4 = f2;
+            i5 = g6;
+            i6 = g2;
+        } else {
+            if (g6 == 1) {
+                boolean e5 = mu4Var.e();
+                mu4Var.h();
+                mu4Var.h();
+                i4 = f2;
+                long g7 = mu4Var.g();
+                i5 = g6;
+                for (int i24 = 0; i24 < g7; i24++) {
+                    mu4Var.g();
+                }
+                i6 = g2;
+                z2 = e5;
+                i7 = 0;
+                mu4Var.g();
+                mu4Var.k();
+                int g8 = mu4Var.g() + 1;
+                int g9 = mu4Var.g() + 1;
+                e = mu4Var.e();
+                int i25 = 2 - (e ? 1 : 0);
+                int i26 = g9 * i25;
+                if (!e) {
+                    mu4Var.k();
+                }
+                mu4Var.k();
+                int i27 = g8 << 4;
+                int i28 = i26 << 4;
+                if (mu4Var.e()) {
+                    int g10 = mu4Var.g();
+                    int g11 = mu4Var.g();
+                    int g12 = mu4Var.g();
+                    int g13 = mu4Var.g();
+                    if (g == 0) {
+                        i17 = 1;
+                    } else {
+                        i17 = g == 3 ? 1 : 2;
+                        i25 *= g == 1 ? 2 : 1;
+                    }
+                    i27 -= (g10 + g11) * i17;
+                    i28 -= (g12 + g13) * i25;
+                }
+                int i29 = i28;
+                int i30 = i27;
+                int i31 = i4;
+                int i32 = ((i31 != 44 || i31 == 86 || i31 == 100 || i31 == 110 || i31 == 122 || i31 == 244) && (f3 & 16) != 0) ? 0 : 16;
+                int i33 = -1;
+                float f5 = 1.0f;
+                if (mu4Var.e()) {
+                    i8 = g5;
+                    i9 = i6;
+                    i10 = i32;
+                    i11 = -1;
+                    i12 = -1;
+                    i13 = i7;
+                    f = 1.0f;
+                    i14 = -1;
+                } else {
+                    if (mu4Var.e()) {
+                        int f6 = mu4Var.f(8);
+                        if (f6 == 255) {
+                            int f7 = mu4Var.f(16);
+                            int f8 = mu4Var.f(16);
+                            if (f7 != 0 && f8 != 0) {
+                                f5 = f7 / f8;
+                            }
+                        } else if (f6 < 17) {
+                            f5 = b[f6];
+                        } else {
+                            i8 = g5;
+                            b10.p(f6, "Unexpected aspect_ratio_idc value: ", "NalUnitUtil");
+                            if (mu4Var.e()) {
+                                mu4Var.k();
+                            }
+                            if (mu4Var.e()) {
+                                i15 = -1;
+                                i16 = -1;
+                            } else {
+                                mu4Var.l(3);
+                                i15 = mu4Var.e() ? 1 : 2;
+                                if (mu4Var.e()) {
+                                    int f9 = mu4Var.f(8);
+                                    int f10 = mu4Var.f(8);
+                                    mu4Var.l(8);
+                                    i33 = in2.f(f9);
+                                    i16 = in2.g(f10);
+                                } else {
+                                    i16 = -1;
+                                }
+                            }
+                            if (mu4Var.e()) {
+                                mu4Var.g();
+                                mu4Var.g();
+                            }
+                            if (mu4Var.e()) {
+                                mu4Var.l(65);
+                            }
+                            e2 = mu4Var.e();
+                            if (e2) {
+                                l(mu4Var);
+                            }
+                            e3 = mu4Var.e();
+                            if (e3) {
+                                l(mu4Var);
+                            }
+                            if (!e2 || e3) {
+                                mu4Var.k();
+                            }
+                            mu4Var.k();
+                            if (mu4Var.e()) {
+                                mu4Var.k();
+                                mu4Var.g();
+                                mu4Var.g();
+                                mu4Var.g();
+                                mu4Var.g();
+                                i32 = mu4Var.g();
+                                mu4Var.g();
+                            }
+                            int i34 = i33;
+                            i13 = i7;
+                            f = f5;
+                            i14 = i34;
+                            i11 = i15;
+                            i12 = i16;
+                            i9 = i6;
+                            i10 = i32;
+                        }
+                    }
+                    i8 = g5;
+                    if (mu4Var.e()) {
+                    }
+                    if (mu4Var.e()) {
+                    }
+                    if (mu4Var.e()) {
+                    }
+                    if (mu4Var.e()) {
+                    }
+                    e2 = mu4Var.e();
+                    if (e2) {
+                    }
+                    e3 = mu4Var.e();
+                    if (e3) {
+                    }
+                    if (!e2) {
+                    }
+                    mu4Var.k();
+                    mu4Var.k();
+                    if (mu4Var.e()) {
+                    }
+                    int i342 = i33;
+                    i13 = i7;
+                    f = f5;
+                    i14 = i342;
+                    i11 = i15;
+                    i12 = i16;
+                    i9 = i6;
+                    i10 = i32;
+                }
+                return new lm7(i31, f3, f4, g3, i30, i29, f, i3, i9, z, e, i8, i5, i13, z2, i14, i11, i12, i10);
+            }
+            i4 = f2;
+            i5 = g6;
+            i6 = g2;
+            i7 = 0;
+        }
+        z2 = false;
+        mu4Var.g();
+        mu4Var.k();
+        int g82 = mu4Var.g() + 1;
+        int g92 = mu4Var.g() + 1;
+        e = mu4Var.e();
+        int i252 = 2 - (e ? 1 : 0);
+        int i262 = g92 * i252;
+        if (!e) {
+        }
+        mu4Var.k();
+        int i272 = g82 << 4;
+        int i282 = i262 << 4;
+        if (mu4Var.e()) {
+        }
+        int i292 = i282;
+        int i302 = i272;
+        int i312 = i4;
+        if (i312 != 44) {
+        }
+        int i332 = -1;
+        float f52 = 1.0f;
+        if (mu4Var.e()) {
+        }
+        return new lm7(i312, f3, f4, g3, i302, i292, f, i3, i9, z, e, i8, i5, i13, z2, i14, i11, i12, i10);
+    }
+
+    public static void l(mu4 mu4Var) {
+        int g = mu4Var.g() + 1;
+        mu4Var.l(8);
+        for (int i = 0; i < g; i++) {
+            mu4Var.g();
+            mu4Var.g();
+            mu4Var.k();
+        }
+        mu4Var.l(20);
+    }
+
+    public static int m(int i, byte[] bArr) {
+        int i2;
+        synchronized (c) {
+            int i3 = 0;
+            int i4 = 0;
+            while (i3 < i) {
+                while (true) {
+                    if (i3 >= i - 2) {
+                        i3 = i;
+                        break;
+                    }
+                    if (bArr[i3] == 0 && bArr[i3 + 1] == 0 && bArr[i3 + 2] == 3) {
+                        break;
+                    }
+                    i3++;
+                }
+                if (i3 < i) {
+                    int[] iArr = d;
+                    if (iArr.length <= i4) {
+                        iArr = Arrays.copyOf(iArr, iArr.length << 1);
+                        d = iArr;
+                    }
+                    iArr[i4] = i3;
+                    i3 += 3;
+                    i4++;
+                }
+            }
+            i2 = i - i4;
+            int i5 = 0;
+            int i6 = 0;
+            for (int i7 = 0; i7 < i4; i7++) {
+                int i8 = d[i7] - i6;
+                System.arraycopy(bArr, i6, bArr, i5, i8);
+                int i9 = i5 + i8;
+                int i10 = i9 + 1;
+                bArr[i9] = 0;
+                i5 = i9 + 2;
+                bArr[i10] = 0;
+                i6 += i8 + 3;
+            }
+            System.arraycopy(bArr, i6, bArr, i5, i2 - i5);
+        }
+        return i2;
     }
 }

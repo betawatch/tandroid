@@ -1,20 +1,11 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class vod {
-    public static final vod a;
-    public static final /* synthetic */ vod[] b;
+public abstract class vod {
+    public static final /* synthetic */ int a = 0;
 
     static {
-        vod vodVar = new vod("DEFAULT", 0);
-        a = vodVar;
-        b = new vod[]{vodVar, new vod("SIGNED", 1), new vod("FIXED", 2)};
-    }
-
-    public static vod[] values() {
-        return (vod[]) b.clone();
+        vod.class.getClassLoader();
     }
 }

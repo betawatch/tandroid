@@ -1,88 +1,60 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.RemoteException;
+import com.google.android.gms.maps.model.LatLng;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class o25 implements icc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class o25 {
+    public final cn6 a;
 
-    public /* synthetic */ o25(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = z;
+    public o25(cn6 cn6Var) {
+        this.a = cn6Var;
     }
 
-    @Override // icc
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                c cVar = (c) this.c;
-                c35 c35Var = (c35) this.d;
-                icc iccVar = (icc) this.e;
-                boolean z = this.b;
-                TL_wallet.proofChallenge proofchallenge = (TL_wallet.proofChallenge) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (proofchallenge != null) {
-                    int currentTime = ConnectionsManager.getInstance(cVar.a).getCurrentTime();
-                    StringBuilder sb = new StringBuilder("received proof challenge, expires at ");
-                    bs2.w(sb, proofchallenge.expires, ", now = ", currentTime, ", expires in ");
-                    sb.append(proofchallenge.expires - currentTime);
-                    sb.append("s");
-                    c.P(sb.toString());
-                    Utilities.d.c(new q25(cVar, z, c35Var, proofchallenge, currentTime, iccVar));
-                    break;
-                } else {
-                    c35Var.close();
-                    iccVar.a(null, tL_error == null ? "NULL_ERROR" : tL_error.text);
-                    break;
-                }
-            default:
-                a55 a55Var = (a55) this.c;
-                gt gtVar = (gt) this.d;
-                w45 w45Var = (w45) this.e;
-                boolean z2 = this.b;
-                c35 c35Var2 = (c35) obj;
-                String str = (String) obj2;
-                if (c35Var2 != null && str == null) {
-                    c35 b = c35Var2.b();
-                    v35 v35Var = new v35(b, gtVar, (byte) 4);
-                    String str2 = w45Var.e;
-                    TL_wallet.tonConnectSession tonconnectsession = w45Var.a;
-                    if (!"sendTransaction".equals(str2) || !uc7.s1(a55Var.a).Y3.contains(a55.k(tonconnectsession.id, w45Var.b).concat(".transfer"))) {
-                        s45 s45Var = new s45(a55Var, w45Var, v35Var, z2, b);
-                        if (!tonconnectsession.closed) {
-                            TL_wallet.tonConnectRegisterKey tonconnectregisterkey = new TL_wallet.tonConnectRegisterKey();
-                            tonconnectregisterkey.session_id = tonconnectsession.id;
-                            tonconnectregisterkey.client_id = tonconnectsession.client_id;
-                            a55Var.f.sendRequestTyped(tonconnectregisterkey, new ic((byte) 0), new nu0((Object) v35Var, (Object) b, (Object) w45Var, (Object) s45Var, (byte) 10));
-                            break;
-                        } else {
-                            s45Var.a(null);
-                            break;
-                        }
-                    } else {
-                        a55Var.B(w45Var, b, v35Var);
-                        break;
-                    }
-                } else {
-                    if (str == null) {
-                        str = "Recovery phrase is unavailable";
-                    }
-                    gtVar.a(str);
-                    break;
-                }
-                break;
+    public final ul5 a() {
+        cn6 cn6Var = this.a;
+        cn6Var.getClass();
+        try {
+            qpf qpfVar = (qpf) cn6Var.a;
+            Parcel Q = qpfVar.Q(qpfVar.R(), 4);
+            Parcelable.Creator<LatLng> creator = LatLng.CREATOR;
+            int i = sod.a;
+            LatLng createFromParcel = Q.readInt() == 0 ? null : creator.createFromParcel(Q);
+            Q.recycle();
+            return new ul5(createFromParcel.a, createFromParcel.b);
+        } catch (RemoteException e) {
+            w3d.k(e);
+            return null;
+        }
+    }
+
+    public final void b(ul5 ul5Var) {
+        LatLng latLng = new LatLng(ul5Var.a, ul5Var.b);
+        cn6 cn6Var = this.a;
+        cn6Var.getClass();
+        try {
+            qpf qpfVar = (qpf) cn6Var.a;
+            Parcel R = qpfVar.R();
+            sod.b(R, latLng);
+            qpfVar.V(R, 3);
+        } catch (RemoteException e) {
+            w3d.k(e);
+        }
+    }
+
+    public final void c(float f) {
+        cn6 cn6Var = this.a;
+        cn6Var.getClass();
+        try {
+            qpf qpfVar = (qpf) cn6Var.a;
+            Parcel R = qpfVar.R();
+            R.writeFloat(f);
+            qpfVar.V(R, 22);
+        } catch (RemoteException e) {
+            w3d.k(e);
         }
     }
 }

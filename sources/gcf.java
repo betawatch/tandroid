@@ -1,50 +1,67 @@
 // default package
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class gcf extends d05 {
-    @Override // hg0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public abstract class gcf {
+    public ojf a(ujf ujfVar) {
+        ojf ojfVar;
+        ojf ojfVar2 = ojf.d;
+        synchronized (ujfVar) {
+            ojfVar = ujfVar.b;
+            if (ojfVar != ojfVar2) {
+                ujfVar.b = ojfVar2;
+            }
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
-        return queryLocalInterface instanceof ghf ? (ghf) queryLocalInterface : new ghf(iBinder, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
+        return ojfVar;
     }
 
-    @Override // hg0
-    public final a94[] f() {
-        return new a94[]{sid.b, sid.a};
+    public sjf b(ujf ujfVar) {
+        sjf sjfVar;
+        sjf sjfVar2 = sjf.c;
+        synchronized (ujfVar) {
+            sjfVar = ujfVar.c;
+            if (sjfVar != sjfVar2) {
+                ujfVar.c = sjfVar2;
+            }
+        }
+        return sjfVar;
     }
 
-    @Override // hg0
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        bundle.putString("FIDO2_ACTION_START_SERVICE", "com.google.android.gms.fido.fido2.regular.START");
-        return bundle;
+    public void c(sjf sjfVar, sjf sjfVar2) {
+        sjfVar.b = sjfVar2;
     }
 
-    @Override // hg0
-    public final int i() {
-        return 13000000;
+    public void d(sjf sjfVar, Thread thread) {
+        sjfVar.a = thread;
     }
 
-    @Override // hg0
-    public final String l() {
-        return "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService";
+    public boolean e(ujf ujfVar, ojf ojfVar, ojf ojfVar2) {
+        synchronized (ujfVar) {
+            if (ujfVar.b != ojfVar) {
+                return false;
+            }
+            ujfVar.b = ojfVar2;
+            return true;
+        }
     }
 
-    @Override // hg0
-    public final String n() {
-        return "com.google.android.gms.fido.fido2.regular.START";
+    public boolean f(ujf ujfVar, Object obj, Object obj2) {
+        synchronized (ujfVar) {
+            if (ujfVar.a != obj) {
+                return false;
+            }
+            ujfVar.a = obj2;
+            return true;
+        }
     }
 
-    @Override // hg0
-    public final boolean x() {
-        return true;
+    public boolean g(ujf ujfVar, sjf sjfVar, sjf sjfVar2) {
+        synchronized (ujfVar) {
+            if (ujfVar.c != sjfVar) {
+                return false;
+            }
+            ujfVar.c = sjfVar2;
+            return true;
+        }
     }
 }

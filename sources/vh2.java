@@ -1,80 +1,165 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class vh2 implements at9 {
-    public final wh2 a;
-    public final ys9 b;
-    public final int c;
-    public boolean d;
-    public final /* synthetic */ wh2 e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.Components.CheckBoxBase;
 
-    public vh2(wh2 wh2Var, wh2 wh2Var2, ys9 ys9Var, int i) {
-        this.e = wh2Var;
-        this.a = wh2Var2;
-        this.b = ys9Var;
-        this.c = i;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public class vh2 extends View {
+    public final CheckBoxBase a;
+    public Drawable b;
+    public int c;
+
+    public vh2(int i, wqb wqbVar, Context context) {
+        super(context);
+        this.a = new CheckBoxBase(i, wqbVar, this);
     }
 
-    @Override // at9
-    public final int a() {
-        return 0;
+    public final void a(boolean z, boolean z2) {
+        this.a.f(-1, z, z2);
     }
 
-    public final void b() {
-        if (this.d) {
+    public final void b(int i, int i2, int i3) {
+        this.a.h(i, i2, i3);
+    }
+
+    public CheckBoxBase getCheckBoxBase() {
+        return this.a;
+    }
+
+    public boolean getDrawUnchecked() {
+        return this.a.z;
+    }
+
+    public float getProgress() {
+        return this.a.getProgress();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.l = true;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.l = false;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.b == null) {
+            this.a.a(canvas);
             return;
         }
-        wh2 wh2Var = this.e;
-        lp lpVar = wh2Var.h;
-        int[] iArr = wh2Var.b;
-        int i = this.c;
-        lpVar.i(iArr[i], wh2Var.c[i], 0, null, wh2Var.K);
-        this.d = true;
+        int measuredWidth = getMeasuredWidth() >> 1;
+        int measuredHeight = getMeasuredHeight() >> 1;
+        Drawable drawable = this.b;
+        drawable.setBounds(bq1.A(2, measuredWidth, drawable), bq1.y(2, measuredHeight, this.b), bq1.w(2, measuredWidth, this.b), bq1.i(2, measuredHeight, this.b));
+        this.b.draw(canvas);
+        Paint paint = new Paint();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(hm.L(1.2f));
+        paint.setColor(brb.w0(null, brb.U6, false));
+        canvas.drawCircle(measuredWidth, measuredHeight, measuredWidth - hm.L(1.5f), paint);
     }
 
-    @Override // at9
-    public final int i(ym4 ym4Var, s93 s93Var, int i) {
-        wh2 wh2Var = this.e;
-        if (wh2Var.y()) {
-            return -3;
-        }
-        pg0 pg0Var = wh2Var.M;
-        ys9 ys9Var = this.b;
-        if (pg0Var != null && pg0Var.e(this.c + 1) <= ys9Var.v()) {
-            return -3;
-        }
-        b();
-        return ys9Var.F(ym4Var, s93Var, i, wh2Var.S);
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.a.q);
     }
 
-    @Override // at9
-    public final boolean k() {
-        wh2 wh2Var = this.e;
-        return !wh2Var.y() && this.b.A(wh2Var.S);
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.e(0, 0, i3 - i, i4 - i2);
     }
 
-    @Override // at9
-    public final int o(long j) {
-        wh2 wh2Var = this.e;
-        if (wh2Var.y()) {
-            return 0;
+    public void setCirclePaintProvider(fw4 fw4Var) {
+        CheckBoxBase checkBoxBase = this.a;
+        if (checkBoxBase.G == fw4Var) {
+            return;
         }
-        boolean z = wh2Var.S;
-        ys9 ys9Var = this.b;
-        int x = ys9Var.x(j, z);
-        pg0 pg0Var = wh2Var.M;
-        if (pg0Var != null) {
-            x = Math.min(x, pg0Var.e(this.c + 1) - ys9Var.v());
-        }
-        ys9Var.L(x);
-        if (x > 0) {
-            b();
-        }
-        return x;
+        checkBoxBase.G = fw4Var;
+        checkBoxBase.b();
     }
 
-    @Override // at9
-    public final void g() {
+    public void setDrawBackgroundAsArc(int i) {
+        this.a.d(i);
+    }
+
+    public void setDrawUnchecked(boolean z) {
+        this.a.k(z);
+    }
+
+    public void setDuration(long j) {
+        this.a.H = j;
+    }
+
+    @Override // android.view.View
+    public void setEnabled(boolean z) {
+        CheckBoxBase checkBoxBase = this.a;
+        if (checkBoxBase.k != z) {
+            checkBoxBase.k = z;
+            checkBoxBase.b();
+        }
+        super.setEnabled(z);
+    }
+
+    public void setForbidden(boolean z) {
+        CheckBoxBase checkBoxBase = this.a;
+        if (checkBoxBase.n == z) {
+            return;
+        }
+        checkBoxBase.n = z;
+        checkBoxBase.b();
+    }
+
+    public void setIcon(int i) {
+        if (i != this.c) {
+            this.c = i;
+            if (i == 0) {
+                this.b = null;
+                return;
+            }
+            Drawable mutate = getContext().getDrawable(i).mutate();
+            this.b = mutate;
+            asb.x(this, mutate, brb.U6, null, PorterDuff.Mode.MULTIPLY);
+        }
+    }
+
+    public void setNum(int i) {
+        String str;
+        CheckBoxBase checkBoxBase = this.a;
+        if (i >= 0) {
+            checkBoxBase.getClass();
+            str = String.valueOf(i + 1);
+        } else {
+            str = checkBoxBase.p != null ? checkBoxBase.C : null;
+        }
+        String str2 = checkBoxBase.C;
+        if (str2 == null) {
+            if (str == null) {
+                return;
+            }
+        } else if (str2.equals(str)) {
+            return;
+        }
+        checkBoxBase.C = str;
+        checkBoxBase.b();
+    }
+
+    public void setProgressDelegate(xh2 xh2Var) {
+        this.a.D = xh2Var;
     }
 }

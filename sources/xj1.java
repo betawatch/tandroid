@@ -1,48 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class xj1 {
-    public static final char[] a = new char[jn7.B1];
-    public static final byte[] b = new byte[jn7.J1];
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 
-    static {
-        int i = 0;
-        for (int i2 = 0; i2 < 32; i2++) {
-        }
-        a('b', 8);
-        a('t', 9);
-        a('n', 10);
-        a('f', 12);
-        a('r', 13);
-        a('/', 47);
-        a('\"', 34);
-        a('\\', 92);
-        while (true) {
-            byte[] bArr = b;
-            if (i >= 33) {
-                bArr[9] = 3;
-                bArr[10] = 3;
-                bArr[13] = 3;
-                bArr[32] = 3;
-                bArr[44] = 4;
-                bArr[58] = 5;
-                bArr[123] = 6;
-                bArr[125] = 7;
-                bArr[91] = 8;
-                bArr[93] = 9;
-                bArr[34] = 1;
-                bArr[92] = 2;
-                return;
-            }
-            bArr[i] = Byte.MAX_VALUE;
-            i++;
-        }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class xj1 implements TextWatcher {
+    public final /* synthetic */ jk1 a;
+
+    public xj1(jk1 jk1Var) {
+        this.a = jk1Var;
     }
 
-    public static void a(char c, int i) {
-        if (c != 'u') {
-            a[c] = (char) i;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        jk1 jk1Var = this.a;
+        oj1 oj1Var = jk1Var.f1;
+        wc wcVar = jk1Var.O0;
+        if (jk1Var.L0) {
+            return;
         }
+        long parseLong = TextUtils.isEmpty(editable) ? 0L : Long.parseLong(editable.toString());
+        jk1Var.N0 = parseLong;
+        long j = jk1Var.D0.amount;
+        if (parseLong > j) {
+            jk1Var.N0 = j;
+            jk1Var.L0 = true;
+            wcVar.setText(Long.toString(j));
+            wcVar.setSelection(wcVar.getText().length());
+            jk1Var.L0 = false;
+        }
+        jk1Var.M0 = jk1Var.N0 == jk1Var.D0.amount;
+        hm.r(oj1Var);
+        oj1Var.run();
+        jk1Var.M0 = false;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

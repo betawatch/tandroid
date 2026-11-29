@@ -1,27 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a66 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e66 b;
+import android.view.View;
+import java.util.ArrayList;
 
-    public /* synthetic */ a66(e66 e66Var, byte b) {
-        this.a = b;
-        this.b = e66Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class a66 implements View.OnClickListener {
+    public final /* synthetic */ b66 a;
+
+    public a66(b66 b66Var) {
+        this.a = b66Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e66 e66Var = this.b;
-        switch (b) {
-            case 0:
-                e66Var.b();
-                break;
-            default:
-                e66Var.c();
-                break;
-        }
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        kb kbVar = (kb) view.getParent();
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(kbVar.getCurrentChannel());
+        j66 j66Var = this.a.c;
+        int i = j66.R2;
+        j66Var.p1(arrayList);
     }
 }

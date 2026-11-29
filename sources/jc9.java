@@ -1,39 +1,21 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.widget.LinearLayout;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jc9 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nd9 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class jc9 implements Executor {
+    public final /* synthetic */ ExecutorService a;
+    public final /* synthetic */ no5 b;
 
-    public /* synthetic */ jc9(nd9 nd9Var, byte b) {
-        this.a = b;
-        this.b = nd9Var;
+    public jc9(ExecutorService executorService, no5 no5Var) {
+        this.a = executorService;
+        this.b = no5Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        nd9 nd9Var = this.b;
-        switch (b) {
-            case 0:
-                nd9Var.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nd9Var.t0();
-                break;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nd9Var.U = floatValue;
-                nd9Var.S.setAlpha(floatValue);
-                nd9Var.S.setScaleX(hl.R1(0.6f, 1.0f, floatValue));
-                nd9Var.S.setScaleY(hl.R1(0.6f, 1.0f, floatValue));
-                nd9Var.S.setVisibility(floatValue > 0.0f ? 0 : 4);
-                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) nd9Var.S.getLayoutParams();
-                layoutParams.rightMargin = hl.U1(floatValue, -nd9Var.S.getMeasuredWidth(), hl.L(-4.0f));
-                nd9Var.S.setLayoutParams(layoutParams);
-                break;
-        }
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 }

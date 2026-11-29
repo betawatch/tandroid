@@ -1,63 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class uve extends s6e {
-    private static final uve zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
-    private int zzi;
+public final class uve implements et7 {
+    public static final uve a = new uve();
 
     static {
-        uve uveVar = new uve();
-        zzb = uveVar;
-        s6e.k(uve.class, uveVar);
+        yqb.y(yqb.p(gqd.class, new bod(1)));
     }
 
-    public static /* synthetic */ void n(uve uveVar, boolean z) {
-        uveVar.zzd |= 8;
-        uveVar.zzh = z;
-    }
-
-    public static /* synthetic */ void o(uve uveVar) {
-        uveVar.zzd |= 16;
-        uveVar.zzi = 0;
-    }
-
-    public static /* synthetic */ void p(uve uveVar, long j) {
-        uveVar.zzd |= 4;
-        uveVar.zzg = j;
-    }
-
-    public static /* synthetic */ void q(uve uveVar) {
-        uveVar.zzd |= 2;
-        uveVar.zzf = true;
-    }
-
-    public static mve r() {
-        return (mve) zzb.f();
-    }
-
-    @Override // s6e
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new lfe(zzb, "\u0004\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
-        }
-        if (i2 == 3) {
-            return new uve();
-        }
-        if (i2 == 4) {
-            return new mve(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

@@ -1,46 +1,31 @@
 // default package
 
-import android.view.View;
-import android.widget.AdapterView;
-import androidx.appcompat.widget.SearchView;
+import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class n76 implements AdapterView.OnItemSelectedListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class n76 extends u1 {
+    public final /* synthetic */ byte b = 1;
 
-    public /* synthetic */ n76(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ n76(Context context) {
+        super(context, (byte) 9);
     }
 
-    @Override // android.widget.AdapterView.OnItemSelectedListener
-    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
-        vr3 vr3Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.b) {
             case 0:
-                if (i != -1 && (vr3Var = ((s76) obj).c) != null) {
-                    vr3Var.setListSelectionHidden(false);
-                    break;
-                }
+                super.dispatchDraw(canvas);
                 break;
             default:
-                ((SearchView) obj).n(i);
+                super.dispatchDraw(canvas);
+                invalidate();
                 break;
         }
     }
 
-    @Override // android.widget.AdapterView.OnItemSelectedListener
-    public final void onNothingSelected(AdapterView adapterView) {
-        byte b = this.a;
-    }
-
-    private final void a(AdapterView adapterView) {
-    }
-
-    private final void b(AdapterView adapterView) {
+    public n76(t76 t76Var, Context context) {
+        super(context, (byte) 9);
     }
 }

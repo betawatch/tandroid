@@ -1,29 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class k80 extends hz2 {
-    public final l80 a;
+public final class k80 implements et7 {
+    public static final k80 a = new k80();
 
-    public k80(l80 l80Var) {
-        this.a = l80Var;
+    static {
+        vb4.c("clientMetrics");
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // q44
+    public final void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (!(obj instanceof hz2)) {
-            return false;
-        }
-        return this.a.equals(((k80) ((hz2) obj)).a);
-    }
-
-    public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ProfilingManagerInfo{profilingTrigger=" + this.a + "}";
+        throw null;
     }
 }

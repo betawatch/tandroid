@@ -1,46 +1,27 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
 public final class mna {
-    public final long a;
-    public final long b;
-    public final int c;
+    public static final mna a;
+    public static final mna b;
+    public static final /* synthetic */ mna[] c;
 
-    public mna(long j, int i, long j2) {
-        yve.f(j < j2);
-        this.a = j;
-        this.b = j2;
-        this.c = i;
+    static {
+        mna mnaVar = new mna("DEFAULT", 0);
+        a = mnaVar;
+        mna mnaVar2 = new mna("RECORDING", 1);
+        b = mnaVar2;
+        c = new mna[]{mnaVar, mnaVar2};
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && mna.class == obj.getClass()) {
-            mna mnaVar = (mna) obj;
-            if (this.a == mnaVar.a && this.b == mnaVar.b && this.c == mnaVar.c) {
-                return true;
-            }
-        }
-        return false;
+    public static mna valueOf(String str) {
+        return (mna) Enum.valueOf(mna.class, str);
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        String str = gcc.a;
-        Locale locale = Locale.US;
-        StringBuilder o = ik8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
-        o.append(this.b);
-        o.append(", speedDivisor=");
-        o.append(this.c);
-        return o.toString();
+    public static mna[] values() {
+        return (mna[]) c.clone();
     }
 }

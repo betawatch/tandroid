@@ -1,42 +1,45 @@
 // default package
 
-import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class s92 implements r69 {
-    public final /* synthetic */ u92 a;
+public final class s92 extends hb {
+    public final /* synthetic */ su x;
 
-    public s92(u92 u92Var) {
-        this.a = u92Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s92(su suVar, su suVar2) {
+        super(suVar2);
+        this.x = suVar;
     }
 
-    @Override // r69
-    public final void e(int i, View view) {
-        TLRPC.TL_username tL_username;
-        u92 u92Var = this.a;
-        v92 v92Var = u92Var.i3;
-        if (!(view instanceof re1) || (tL_username = ((re1) view).w) == null) {
-            return;
+    @Override // hb
+    public final boolean b() {
+        boolean z;
+        boolean z2;
+        w92 w92Var = (w92) this.x.c;
+        qm5 parentLayout = w92Var.getParentLayout();
+        z = ((e) w92Var).inPreviewMode;
+        if (z || hm.O1()) {
+            return false;
         }
-        if (tL_username.editable) {
-            if (v92Var.fragmentView instanceof ScrollView) {
-                v92Var.a.smoothScrollTo(0, v92Var.E.getTop() - hl.L(128.0f));
-            }
-            v92Var.b.requestFocus();
-            hl.E3(v92Var.b);
-            return;
+        z2 = ((e) w92Var).inBubbleMode;
+        return (z2 || hm.E || parentLayout == null) ? false : true;
+    }
+
+    @Override // hb
+    public final void e(float f, float f2, boolean z) {
+        w92 w92Var = (w92) this.x.c;
+        if (w92Var.getParentLayout() != null) {
+            boolean z2 = ((ActionBarLayout) w92Var.getParentLayout()).n;
         }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, v92Var.getResourceProvider(), u92Var.getContext());
-        String M0 = ob6.M0(tL_username.active ? 2131743319 : 2131743326, null);
-        id idVar = alertDialog$Builder.a;
-        idVar.S = M0;
-        idVar.U = ob6.M0(tL_username.active ? 2131743318 : 2131743325, null);
-        alertDialog$Builder.j(ob6.M0(tL_username.active ? 2131749079 : 2131745081, null), new ie((Object) this, (Object) tL_username, (Object) view, (byte) 27));
-        alertDialog$Builder.g(ob6.M0(2131752570, null), new c22((byte) 7));
-        alertDialog$Builder.o();
+    }
+
+    @Override // hb
+    public final void g(int i, boolean z) {
+        w92 w92Var = (w92) this.x.c;
+        w92Var.w.setVisibility(0);
+        w92Var.w.animate().alpha(!z ? 1.0f : 0.0f).withEndAction(new zdc((byte) 10, this, z)).start();
     }
 }

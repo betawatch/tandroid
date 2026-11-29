@@ -1,70 +1,42 @@
 // default package
 
-import android.media.MediaDataSource;
-import android.net.Uri;
-import java.io.IOException;
+import android.app.Activity;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class q7b extends MediaDataSource {
-    public final Uri a;
-    public final long b;
-    public volatile hd4 c;
-    public long d = -1;
-    public volatile boolean e;
+public final class q7b extends t99 {
+    public final Activity c;
+    public final /* synthetic */ r7b d;
 
-    public q7b(long j, Uri uri) {
-        this.a = uri;
-        this.b = j;
+    public q7b(r7b r7bVar, Activity activity) {
+        this.d = r7bVar;
+        this.c = activity;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.e = true;
-        hd4 hd4Var = this.c;
-        if (hd4Var != null) {
-            try {
-                hd4Var.close();
-            } catch (Throwable unused) {
-            }
-        }
+    @Override // t99
+    public final boolean D(xa9 xa9Var) {
+        return false;
     }
 
-    @Override // android.media.MediaDataSource
-    public final long getSize() {
-        return this.b;
+    @Override // aa9
+    public final int b() {
+        return this.d.c.size();
     }
 
-    @Override // android.media.MediaDataSource
-    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
-        if (this.e) {
-            throw new IOException("closed");
-        }
-        if (j >= this.b) {
-            return -1;
-        }
-        if (i2 == 0) {
-            return 0;
-        }
-        if (this.c == null || j != this.d) {
-            hd4 hd4Var = this.c;
-            this.c = null;
-            if (hd4Var != null) {
-                hd4Var.close();
-            }
-            hd4 hd4Var2 = new hd4();
-            hd4Var2.open(new n73(j, this.a));
-            this.c = hd4Var2;
-            this.d = j;
-        }
-        int read = this.c.read(bArr, i, i2);
-        if (this.e) {
-            throw new IOException("closed");
-        }
-        if (read <= 0) {
-            return read == 0 ? 0 : -1;
-        }
-        this.d += read;
-        return read;
+    @Override // aa9
+    public final void t(xa9 xa9Var, int i) {
+        et etVar = (et) xa9Var.a;
+        ArrayList arrayList = this.d.c;
+        etVar.b((TLRPC.StickerSetCovered) arrayList.get(i), i != arrayList.size() - 1);
+    }
+
+    @Override // aa9
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        et etVar = new et(this.c, false);
+        etVar.setLayoutParams(new ja9(-1, hm.L(82.0f)));
+        return new e99(etVar);
     }
 }

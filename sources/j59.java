@@ -1,100 +1,79 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
+import android.media.Rating;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class j59 extends ny0 {
-    public final ArrayList S1;
-    public final ArrayList T1;
-    public final TLRPC.Chat U1;
-    public final i15 V1;
-    public i59 W1;
-    public e59 X1;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class j59 implements Parcelable {
+    public static final Parcelable.Creator<j59> CREATOR = new jz6((byte) 12);
+    public final int a;
+    public final float b;
+    public Rating c;
 
-    public j59(e eVar, TL_stories.TL_premium_myBoosts tL_premium_myBoosts, TLRPC.Chat chat) {
-        super(eVar, false);
-        this.S1 = new ArrayList();
-        this.T1 = new ArrayList();
-        this.u1 = 0.3f;
-        this.U1 = chat;
-        ArrayList<TL_stories.TL_myBoost> arrayList = tL_premium_myBoosts.my_boosts;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            TL_stories.TL_myBoost tL_myBoost = arrayList.get(i);
-            i++;
-            TL_stories.TL_myBoost tL_myBoost2 = tL_myBoost;
-            TLRPC.Peer peer = tL_myBoost2.peer;
-            if (peer != null && wf3.n(peer) != (-chat.id)) {
-                this.T1.add(tL_myBoost2);
-            }
+    public j59(int i, float f) {
+        this.a = i;
+        this.b = f;
+    }
+
+    public static j59 c(float f) {
+        if (f >= 0.0f && f <= 100.0f) {
+            return new j59(6, f);
         }
-        dr0 dr0Var = new dr0(getContext(), this.J0, this.n1);
-        dr0Var.setClickable(true);
-        dr0Var.setOrientation(1);
-        dr0Var.setPadding(hl.L(8.0f), hl.L(8.0f), hl.L(8.0f), hl.L(8.0f));
-        yob.h(aob.h5, this.J0, dr0Var);
-        i15 i15Var = new i15(getContext(), this.J0);
-        this.V1 = i15Var;
-        i15Var.k();
-        i15Var.setCounterColor(-6785796);
-        i15Var.setOnClickListener(new jy8(this, chat, (byte) 2));
-        dr0Var.addView(i15Var, tre.r(-1, 48, 87));
-        ViewGroup viewGroup = this.b;
-        int i2 = this.u0;
-        viewGroup.addView(dr0Var, tre.f(-2.0f, -1, 87, i2, 0, i2, 0));
-        d79 d79Var = this.n1;
-        int i3 = this.u0;
-        d79Var.setPadding(i3, 0, i3, hl.L(64.0f));
-        this.n1.setOnItemClickListener(new l0(this, chat, (byte) 20));
-        J();
-        X0();
-        Z0(false);
-        v21.a(this.c, new d59());
+        rid.c("Rating", "Invalid percentage-based rating value");
+        return null;
     }
 
-    @Override // ny0
-    public final c79 H0(d79 d79Var) {
-        return new f59(this);
-    }
-
-    @Override // ny0
-    public final CharSequence K0() {
-        return ob6.M0(2131753314, null);
-    }
-
-    public final void Z0(boolean z) {
-        i15 i15Var = this.V1;
-        i15Var.setShowZero(false);
-        ArrayList arrayList = this.S1;
-        if (arrayList.size() > 1) {
-            i15Var.i(ob6.M0(2131753309, null), z, true);
+    public static j59 d(float f, int i) {
+        float f2;
+        if (i == 3) {
+            f2 = 3.0f;
+        } else if (i == 4) {
+            f2 = 4.0f;
         } else {
-            i15Var.i(ob6.M0(2131753314, null), z, true);
+            if (i != 5) {
+                rid.c("Rating", "Invalid rating style (" + i + ") for a star rating");
+                return null;
+            }
+            f2 = 5.0f;
         }
-        i15Var.c(arrayList.size(), z);
-        i15Var.setEnabled(arrayList.size() > 0);
+        if (f >= 0.0f && f <= f2) {
+            return new j59(i, f);
+        }
+        rid.c("Rating", "Trying to set out of range star-based rating");
+        return null;
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.X1 = new e59(this);
+    public final float a() {
+        int i = this.a;
+        if ((i == 3 || i == 4 || i == 5) && b()) {
+            return this.b;
+        }
+        return -1.0f;
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.X1.cancel();
+    public final boolean b() {
+        return this.b >= 0.0f;
     }
 
-    @Override // nx0
-    public final void x() {
-        this.X1.start();
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return this.a;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Rating:style=");
+        sb.append(this.a);
+        sb.append(" rating=");
+        float f = this.b;
+        sb.append(f < 0.0f ? "unrated" : String.valueOf(f));
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeFloat(this.b);
     }
 }

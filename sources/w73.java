@@ -1,138 +1,55 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.concurrent.CancellationException;
-import sun.misc.Unsafe;
+import org.webrtc.DataChannel;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class w73 extends yfb implements is4 {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class w73 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable {
     public final /* synthetic */ byte a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ DataChannel b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ w73(Object obj, zw2 zw2Var, byte b) {
-        super(2, zw2Var);
+    public /* synthetic */ w73(DataChannel dataChannel, byte b) {
         this.a = b;
-        this.c = obj;
+        this.b = dataChannel;
     }
 
-    @Override // qf0
-    public final zw2 create(Object obj, zw2 zw2Var) {
+    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
+    public final Object call() {
+        DataChannel.State lambda$state$4;
+        String lambda$label$2;
+        Integer lambda$id$3;
+        Long lambda$bufferedAmount$5;
         byte b = this.a;
-        Object obj2 = this.c;
+        DataChannel dataChannel = this.b;
         switch (b) {
-            case 0:
-                w73 w73Var = new w73((i0b) obj2, zw2Var, (byte) 0);
-                w73Var.b = obj;
-                return w73Var;
             case 1:
-                w73 w73Var2 = new w73((gq2) obj2, zw2Var, (byte) 1);
-                w73Var2.b = obj;
-                return w73Var2;
+                lambda$state$4 = dataChannel.lambda$state$4();
+                return lambda$state$4;
             case 2:
-                w73 w73Var3 = new w73((ur4) obj2, zw2Var, (byte) 2);
-                w73Var3.b = obj;
-                return w73Var3;
             default:
-                w73 w73Var4 = new w73((Set) obj2, zw2Var, (byte) 3);
-                w73Var4.b = obj;
-                return w73Var4;
+                lambda$bufferedAmount$5 = dataChannel.lambda$bufferedAmount$5();
+                return lambda$bufferedAmount$5;
+            case 3:
+                lambda$label$2 = dataChannel.lambda$label$2();
+                return lambda$label$2;
+            case 4:
+                lambda$id$3 = dataChannel.lambda$id$3();
+                return lambda$id$3;
         }
     }
 
-    @Override // is4
-    public final Object invoke(Object obj, Object obj2) {
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
         byte b = this.a;
-        g9c g9cVar = g9c.a;
+        DataChannel dataChannel = this.b;
         switch (b) {
             case 0:
-                return ((w73) create((i0b) obj, (zw2) obj2)).invokeSuspend(g9cVar);
-            case 1:
-                ((w73) create((ux2) obj, (zw2) obj2)).invokeSuspend(g9cVar);
-                return g9cVar;
-            case 2:
-                ((w73) create((sj7) obj, (zw2) obj2)).invokeSuspend(g9cVar);
-                return g9cVar;
+                dataChannel.lambda$close$6();
+                break;
             default:
-                return ((w73) create((sj7) obj, (zw2) obj2)).invokeSuspend(g9cVar);
-        }
-    }
-
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        Unsafe unsafe;
-        long j;
-        int intVolatile;
-        byte b = this.a;
-        g9c g9cVar = g9c.a;
-        boolean z = false;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ixe.b(obj);
-                i0b i0bVar = (i0b) this.b;
-                if ((i0bVar instanceof k63) && i0bVar.a <= ((i0b) obj2).a) {
-                    z = true;
-                }
-                return Boolean.valueOf(z);
-            case 1:
-                ixe.b(obj);
-                mx2 c = ((ux2) this.b).c();
-                gq2 gq2Var = (gq2) obj2;
-                try {
-                    frb frbVar = new frb();
-                    frbVar.f = gqe.c(gqe.b(c), true, frbVar);
-                    try {
-                        do {
-                            unsafe = fx.a;
-                            j = frb.h;
-                            intVolatile = unsafe.getIntVolatile(frbVar, j);
-                            if (intVolatile != 0) {
-                                if (intVolatile != 2 && intVolatile != 3) {
-                                    frb.n(intVolatile);
-                                    throw null;
-                                }
-                            }
-                            gq2Var.invoke();
-                            return g9cVar;
-                        } while (!unsafe.compareAndSwapInt(frbVar, j, intVolatile, 0));
-                        gq2Var.invoke();
-                        return g9cVar;
-                    } finally {
-                        frbVar.m();
-                    }
-                } catch (InterruptedException e) {
-                    throw new CancellationException("Blocking call was interrupted due to parent cancellation").initCause(e);
-                }
-            case 2:
-                ixe.b(obj);
-                ((ur4) obj2).invoke((sj7) this.b);
-                return g9cVar;
-            default:
-                ixe.b(obj);
-                Set keySet = ((sj7) this.b).a().keySet();
-                ArrayList arrayList = new ArrayList(ul2.c(keySet, 10));
-                Iterator it = keySet.iterator();
-                while (it.hasNext()) {
-                    arrayList.add(((zj8) it.next()).a);
-                }
-                Set set = (Set) obj2;
-                if (set != qja.a) {
-                    if (!set.isEmpty()) {
-                        Iterator it2 = set.iterator();
-                        while (it2.hasNext()) {
-                            if (!arrayList.contains((String) it2.next())) {
-                            }
-                        }
-                    }
-                    return Boolean.valueOf(z);
-                }
-                z = true;
-                return Boolean.valueOf(z);
+                dataChannel.lambda$unregisterObserver$1();
+                break;
         }
     }
 }

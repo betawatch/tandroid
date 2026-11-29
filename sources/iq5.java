@@ -1,20 +1,17 @@
 // default package
 
-import android.content.ClipDescription;
-import android.net.Uri;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class iq5 extends v2 {
+    public final kq5 d;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public interface iq5 {
-    Uri e();
+    public iq5(kq5 kq5Var, int i) {
+        super(kq5Var.size(), i);
+        this.d = kq5Var;
+    }
 
-    void g();
-
-    ClipDescription getDescription();
-
-    Uri h();
-
-    Object j();
-
-    void n();
+    @Override // v2
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
 }

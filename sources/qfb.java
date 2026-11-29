@@ -1,40 +1,42 @@
 // default package
 
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.content.Context;
-import android.content.DialogInterface;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public class qfb extends tf3 {
-    public AlertDialog B0;
-    public DialogInterface.OnCancelListener C0;
-    public AlertDialog D0;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class qfb extends ip5 {
+    public final ArrayList a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
 
-    @Override // tf3
-    public final Dialog P() {
-        AlertDialog alertDialog = this.B0;
-        if (alertDialog != null) {
-            return alertDialog;
+    public qfb(TL_stories.StoryItem storyItem) {
+        for (int i = 0; i < storyItem.media_areas.size(); i++) {
+            if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new nfb(this, (TL_stories.TL_mediaAreaSuggestedReaction) storyItem.media_areas.get(i)));
+            } else if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaWeather) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new pfb(this, (TL_stories.TL_mediaAreaWeather) storyItem.media_areas.get(i)));
+            }
         }
-        this.s0 = false;
-        AlertDialog alertDialog2 = this.D0;
-        if (alertDialog2 != null) {
-            return alertDialog2;
-        }
-        Context n = n();
-        xve.h(n);
-        AlertDialog create = new AlertDialog.Builder(n).create();
-        this.D0 = create;
-        return create;
     }
 
-    @Override // tf3, android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.C0;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
+    @Override // ip5
+    public final void a(ImageReceiver imageReceiver) {
+        ArrayList arrayList = this.a;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((mfb) arrayList.get(i)).c(imageReceiver.e);
+                ((mfb) arrayList.get(i)).b(true);
+            }
         }
     }
 }

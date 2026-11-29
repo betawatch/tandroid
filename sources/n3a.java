@@ -1,29 +1,39 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class n3a {
-    public boolean a = true;
-    public boolean b;
-    public String c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class n3a extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p3a b;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && n3a.class == obj.getClass()) {
-                n3a n3aVar = (n3a) obj;
-                boolean z = (TextUtils.isEmpty(this.c) && TextUtils.isEmpty(n3aVar.c)) || Objects.equals(this.c, n3aVar.c);
-                if (this.a != n3aVar.a || this.b != n3aVar.b || !z) {
-                }
-            }
-            return false;
-        }
-        return true;
+    public /* synthetic */ n3a(p3a p3aVar, byte b) {
+        this.a = b;
+        this.b = p3aVar;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        p3a p3aVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                p3aVar.J = null;
+                break;
+            case 1:
+                super.onAnimationEnd(animator);
+                p3aVar.J = null;
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                p3aVar.O = 0.0f;
+                p3aVar.J = null;
+                p3aVar.N = false;
+                p3aVar.d(true, false);
+                break;
+        }
     }
 }

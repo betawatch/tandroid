@@ -1,29 +1,21 @@
 // default package
 
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class oy0 implements InvocationHandler {
-    public final FeatureFlagHolderBoundaryInterface a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class oy0 extends View {
+    public int a;
 
-    public oy0(FeatureFlagHolderBoundaryInterface featureFlagHolderBoundaryInterface) {
-        this.a = featureFlagHolderBoundaryInterface;
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 
-    @Override // java.lang.reflect.InvocationHandler
-    public final Object invoke(Object obj, Method method, Object[] objArr) {
-        FeatureFlagHolderBoundaryInterface featureFlagHolderBoundaryInterface = this.a;
-        try {
-            return Class.forName(method.getDeclaringClass().getName(), true, featureFlagHolderBoundaryInterface.getClass().getClassLoader()).getDeclaredMethod(method.getName(), method.getParameterTypes()).invoke(featureFlagHolderBoundaryInterface, objArr);
-        } catch (InvocationTargetException e) {
-            throw e.getTargetException();
-        } catch (ReflectiveOperationException e2) {
-            vr9.k("Reflection failed for method ", method, e2);
-            return null;
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
     }
 }

@@ -1,27 +1,27 @@
 // default package
 
-import android.content.ContentResolver;
-import android.database.ContentObserver;
-import android.net.Uri;
-import android.os.Handler;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uz implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e00 b;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class uz extends ContentObserver {
-    public final ContentResolver a;
-    public final Uri b;
-    public final /* synthetic */ vz c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uz(vz vzVar, Handler handler, ContentResolver contentResolver, Uri uri) {
-        super(handler);
-        this.c = vzVar;
-        this.a = contentResolver;
-        this.b = uri;
+    public /* synthetic */ uz(e00 e00Var, byte b) {
+        this.a = b;
+        this.b = e00Var;
     }
 
-    @Override // android.database.ContentObserver
-    public final void onChange(boolean z) {
-        this.c.l();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e00 e00Var = this.b;
+        switch (b) {
+            case 0:
+                e00Var.onBackPressed();
+                break;
+            default:
+                e00Var.b1();
+                break;
+        }
     }
 }

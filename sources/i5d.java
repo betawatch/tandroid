@@ -1,19 +1,22 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class i5d implements m5d, IInterface {
-    public final IBinder a;
-
-    public i5d(IBinder iBinder) {
-        this.a = iBinder;
+public final class i5d extends h5d {
+    public i5d() {
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    @Override // h5d, j5d
+    public void c(int i, gs5 gs5Var) {
+        this.c.setInsets(s5d.a(i), gs5Var.d());
+    }
+
+    @Override // h5d, j5d
+    public void i(int i, boolean z) {
+        this.c.setVisible(s5d.a(i), z);
+    }
+
+    public i5d(t5d t5dVar) {
+        super(t5dVar);
     }
 }

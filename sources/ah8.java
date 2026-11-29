@@ -1,23 +1,54 @@
 // default package
 
-import android.view.View;
+import android.os.Bundle;
+import android.os.Looper;
+import j$.util.DesugarCollections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ah8 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ bh8 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ah8 {
+    public byte a;
+    public Object b;
+    public Object c;
 
-    public ah8(bh8 bh8Var) {
-        this.a = bh8Var;
+    public ah8() {
+        this.b = DesugarCollections.synchronizedMap(new qt(0));
+        this.a = (byte) 0;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.a.c.e();
+    public final void a(String str, z46 z46Var) {
+        Map map = (Map) this.b;
+        if (map.containsKey(str)) {
+            no5.i(ow6.o("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
+            return;
+        }
+        map.put(str, z46Var);
+        if (this.a > 0) {
+            new tb9(Looper.getMainLooper(), (byte) 4).post(new uz1((Object) this, (Object) z46Var, (Object) str, (byte) 5));
+        }
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        this.a.c.f();
+    public final void b(Bundle bundle) {
+        this.a = (byte) 1;
+        this.c = bundle;
+        for (Map.Entry entry : ((Map) this.b).entrySet()) {
+            ((z46) entry.getValue()).onCreate(bundle != null ? bundle.getBundle((String) entry.getKey()) : null);
+        }
+    }
+
+    public final void c(Bundle bundle) {
+        if (bundle != null) {
+            for (Map.Entry entry : ((Map) this.b).entrySet()) {
+                Bundle bundle2 = new Bundle();
+                ((z46) entry.getValue()).onSaveInstanceState(bundle2);
+                bundle.putBundle((String) entry.getKey(), bundle2);
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public ah8(int i) {
+        this.a = i;
     }
 }

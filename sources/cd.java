@@ -1,70 +1,25 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_agent;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cd implements ViewTreeObserver.OnScrollChangedListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class cd extends dbc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ cd(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        dbc.h(new cd());
     }
 
-    @Override // android.view.ViewTreeObserver.OnScrollChangedListener
-    public final void onScrollChanged() {
-        zt5 zt5Var;
-        byte b = this.a;
-        boolean z = false;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                id idVar = ((dd) obj).d;
-                idVar.i(0, idVar.f != null && idVar.w.getScrollY() > idVar.x.getTop());
-                if (idVar.u0 != null) {
-                    if (idVar.w.getHeight() + idVar.w.getScrollY() < idVar.x.getBottom()) {
-                        z = true;
-                    }
-                }
-                idVar.i(1, z);
-                idVar.w.invalidate();
-                break;
-            case 1:
-                ((re4) obj).run();
-                break;
-            case 2:
-                fu5 fu5Var = (fu5) obj;
-                if (fu5Var.k0 != null && (zt5Var = fu5Var.m) != null && zt5Var.isShowing()) {
-                    int[] iArr = new int[2];
-                    fu5Var.k0.getLocationOnScreen(iArr);
-                    int i = iArr[0];
-                    int[] iArr2 = fu5Var.n0;
-                    if (i != iArr2[0] || iArr[1] != iArr2[1]) {
-                        iArr2[0] = i;
-                        iArr2[1] = iArr[1];
-                        fu5Var.P();
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                wsc wscVar = (wsc) obj;
-                if (wscVar.i1) {
-                    wscVar.f0();
-                    break;
-                }
-                break;
-            default:
-                zuc zucVar = (zuc) obj;
-                PopupWindow popupWindow = zucVar.s;
-                if (popupWindow != null && popupWindow.isShowing()) {
-                    zucVar.c();
-                    break;
-                }
-                break;
-        }
+    @Override // dbc
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        ((dd) view).a((TL_agent.agentProvider) ebcVar.H, null, false, ebcVar.e, ebcVar.A == 1, z);
+    }
+
+    @Override // dbc
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new dd(i, wqbVar, context);
     }
 }

@@ -1,63 +1,72 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.SystemClock;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Iterator;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class jq5 {
-    public volatile Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
+public final class jq5 extends kq5 {
+    public final transient int c;
+    public final transient int d;
+    public final /* synthetic */ kq5 e;
 
-    public jq5(int i, Bitmap bitmap) {
-        xve.h(bitmap);
-        this.a = bitmap;
-        this.b = bitmap.getWidth();
-        this.c = bitmap.getHeight();
-        boolean z = true;
-        if (i != 0 && i != 90 && i != 180 && i != 270) {
-            z = false;
-        }
-        xve.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
-        this.d = i;
+    public jq5(kq5 kq5Var, int i, int i2) {
+        this.e = kq5Var;
+        this.c = i;
+        this.d = i2;
     }
 
-    public static jq5 a(int i, Bitmap bitmap) {
-        w5f a;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        jq5 jq5Var = new jq5(i, bitmap);
-        int height = bitmap.getHeight();
-        int width = bitmap.getWidth();
-        int allocationByteCount = bitmap.getAllocationByteCount();
-        synchronized (q6f.class) {
-            a = q6f.a(new b5f());
-        }
-        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
-        lqe lqeVar = lqe.b;
-        Task task = a.e;
-        long elapsedRealtime3 = SystemClock.elapsedRealtime();
-        HashMap hashMap = a.i;
-        if (hashMap.get(lqeVar) != null && elapsedRealtime3 - ((Long) hashMap.get(lqeVar)).longValue() <= 30000) {
-            return jq5Var;
-        }
-        hashMap.put(lqeVar, Long.valueOf(elapsedRealtime3));
-        gd4 gd4Var = new gd4();
-        gd4Var.c = eoe.b;
-        gd4Var.b = fpe.b;
-        gd4Var.d = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        gd4Var.f = Integer.valueOf(height & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        gd4Var.e = Integer.valueOf(width & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        gd4Var.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
-        gd4Var.g = Integer.valueOf(i & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        ope opeVar = new ope(gd4Var);
-        htd htdVar = new htd((byte) 7);
-        htdVar.d = opeVar;
-        xnb.c(1, new uy1(a, new zhc(htdVar), task.isSuccessful() ? (String) task.getResult() : v26.c.a(a.g)));
-        return jq5Var;
+    @Override // java.util.List
+    public final Object get(int i) {
+        kze.j(i, this.d);
+        return this.e.get(i + this.c);
+    }
+
+    @Override // kq5, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override // eq5
+    public final Object[] j() {
+        return this.e.j();
+    }
+
+    @Override // eq5
+    public final int k() {
+        return this.e.l() + this.c + this.d;
+    }
+
+    @Override // eq5
+    public final int l() {
+        return this.e.l() + this.c;
+    }
+
+    @Override // kq5, java.util.List
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // eq5
+    public final boolean m() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
+    }
+
+    @Override // kq5, java.util.List
+    /* renamed from: x */
+    public final kq5 subList(int i, int i2) {
+        kze.n(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override // kq5, java.util.List
+    public final /* bridge */ /* synthetic */ ListIterator listIterator(int i) {
+        return listIterator(i);
     }
 }

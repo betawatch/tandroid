@@ -1,230 +1,197 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
-import org.telegram.ui.ActionBar.e;
+import android.text.TextUtils;
+import android.util.Base64;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class gd implements vnb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public abstract class gd {
+    public static final LongSparseArray a = new LongSparseArray();
+    public static final LongSparseArray b = new LongSparseArray();
 
-    public /* synthetic */ gd(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // vnb
-    public final boolean a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-            case 1:
-            case 2:
-            default:
-                return aob.I.o();
-            case 3:
-                return ((h48) obj).T;
-            case 4:
-                return ((lqb) obj).f.a.a();
+    public static TL_aicompose.AiComposeTone a(int i, TL_aicompose.InputAiComposeTone inputAiComposeTone) {
+        if (inputAiComposeTone == null) {
+            return null;
         }
+        ArrayList arrayList = ye7.t1(i).R1().b;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
+            if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneID) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) && ((TL_aicompose.inputAiComposeToneID) inputAiComposeTone).id == ((TL_aicompose.TL_aiComposeTone) aiComposeTone).id) {
+                return aiComposeTone;
+            }
+            if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneSlug) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) && TextUtils.equals(((TL_aicompose.inputAiComposeToneSlug) inputAiComposeTone).slug, ((TL_aicompose.TL_aiComposeTone) aiComposeTone).slug)) {
+                return aiComposeTone;
+            }
+            if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneDefault) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeToneDefault) && TextUtils.equals(((TL_aicompose.inputAiComposeToneDefault) inputAiComposeTone).tone, ((TL_aicompose.TL_aiComposeToneDefault) aiComposeTone).tone)) {
+                return aiComposeTone;
+            }
+        }
+        return null;
     }
 
-    @Override // vnb
-    public final void b(float f, float f2, int i, int i2) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            default:
-                aob.q(f, f2, i, i2);
-                break;
-            case 4:
-                rpb rpbVar = ((lqb) this.b).f.a;
-                if (rpbVar == null) {
-                    aob.q(f, f2, i, i2);
-                    break;
+    public static fd b(int i, long j) {
+        fd fdVar;
+        if (j == 0) {
+            return null;
+        }
+        if (!fh3.B(j)) {
+            iu6 d0 = iu6.d0(i);
+            d0.k();
+            TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) d0.r1.f(j);
+            if (inputaicomposestyle != null) {
+                fd fdVar2 = new fd();
+                fdVar2.c = TextUtils.isEmpty(inputaicomposestyle.to_lang) ? null : inputaicomposestyle.to_lang;
+                TL_aicompose.InputAiComposeTone d = d(inputaicomposestyle.tone);
+                fdVar2.d = d;
+                fdVar2.b = inputaicomposestyle.emojify;
+                fdVar2.f = fdVar2.c == null ? 1 : 0;
+                TL_aicompose.AiComposeTone a2 = a(i, d);
+                String str = (a2 == null || TextUtils.isEmpty(a2.title)) ? null : a2.title;
+                String str2 = fdVar2.c;
+                if (str2 != null) {
+                    String F0 = s6c.F0(s6c.K0(str2, null, null));
+                    if (str != null) {
+                        F0 = te4.y(str, " ", F0);
+                    }
+                    fdVar2.e = F0;
                 } else {
-                    rpbVar.b(f, f2, i, i2);
-                    break;
+                    if (str == null) {
+                        str = nd6.M0(2131754960, null);
+                    }
+                    fdVar2.e = str;
                 }
+                if (fdVar2.b) {
+                    fdVar2.e = b10.k(new StringBuilder(), fdVar2.e, " + Emoji");
+                }
+                return fdVar2;
+            }
         }
-    }
-
-    @Override // vnb
-    public final ColorFilter c() {
-        byte b = this.a;
-        return aob.v3;
-    }
-
-    @Override // vnb
-    public final Paint d(String str) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            default:
-                return aob.T0(str);
-            case 3:
-                return aob.T0(str);
-            case 4:
-                return ((lqb) this.b).f.a.d(str);
+        LongSparseArray longSparseArray = a;
+        long j2 = (j << 3) + i;
+        LongSparseArray longSparseArray2 = b;
+        if (longSparseArray2.get(j2) != null) {
+            fdVar = (fd) longSparseArray.get(j2);
+        } else {
+            String string = a.b.getSharedPreferences("anim_ai_always", 0).getString(c(i, j), null);
+            if (string != null) {
+                try {
+                    SerializedData serializedData = new SerializedData(Base64.decode(string, 2));
+                    fdVar = new fd();
+                    serializedData.readInt32(false);
+                    fdVar.f = serializedData.readInt32(false);
+                    fdVar.a = serializedData.readBool(false);
+                    fdVar.b = serializedData.readBool(false);
+                    fdVar.c = serializedData.readBool(false) ? serializedData.readString(false) : null;
+                    fdVar.e = serializedData.readString(false);
+                    if (serializedData.readBool(false)) {
+                        fdVar.d = TL_aicompose.InputAiComposeTone.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                    }
+                    serializedData.cleanup();
+                } catch (Throwable unused) {
+                }
+                longSparseArray.put(j2, fdVar);
+                longSparseArray2.put(j2, Boolean.TRUE);
+            }
+            fdVar = null;
+            longSparseArray.put(j2, fdVar);
+            longSparseArray2.put(j2, Boolean.TRUE);
         }
-    }
-
-    @Override // vnb
-    public final boolean e() {
-        byte b = this.a;
-        return xea.D0;
-    }
-
-    @Override // vnb
-    public final int f(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((id) obj).e(i);
-            case 1:
-                return ((e) obj).getThemedColor(i);
-            case 2:
-                return ((zu1) obj).getThemedColor(i);
-            case 3:
-                return h(i);
-            case 4:
-                return ((lqb) obj).f.a.h(i);
-            default:
-                return ((l9c) obj).I(i);
+        if (fdVar == null) {
+            return null;
         }
-    }
-
-    @Override // vnb
-    public final boolean g() {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-                return false;
-            case 4:
-                return ((lqb) this.b).f.a.g();
-            default:
-                return false;
+        if (fdVar.a || fh3.B(j)) {
+            return fdVar;
         }
+        return null;
     }
 
-    @Override // vnb
-    public final Drawable getDrawable(String str) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-            case 1:
-            case 2:
-                return null;
-            case 3:
-                h48 h48Var = (h48) obj;
-                if (str.equals("drawableMsgIn")) {
-                    return h48Var.x;
-                }
-                if (str.equals("drawableMsgInSelected")) {
-                    return h48Var.y;
-                }
-                vnb vnbVar = h48Var.s;
-                return vnbVar != null ? vnbVar.getDrawable(str) : aob.P0(str);
-            case 4:
-                pqb pqbVar = ((lqb) obj).f;
-                if (str.equals("drawableMsgOut")) {
-                    return pqbVar.T;
-                }
-                if (str.equals("drawableMsgOutSelected")) {
-                    return pqbVar.U;
-                }
-                if (str.equals("drawableMsgOutMedia")) {
-                    return pqbVar.V;
-                }
-                if (str.equals("drawableMsgOutMediaSelected")) {
-                    return pqbVar.W;
-                }
-                rpb rpbVar = pqbVar.a;
-                return rpbVar != null ? rpbVar.getDrawable(str) : aob.P0(str);
-            default:
-                return null;
+    public static String c(int i, long j) {
+        return i + "_" + j;
+    }
+
+    public static TL_aicompose.InputAiComposeTone d(TL_aicompose.InputAiComposeTone inputAiComposeTone) {
+        if (((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneDefault) && TextUtils.isEmpty(((TL_aicompose.inputAiComposeToneDefault) inputAiComposeTone).tone)) || (inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneSingleUse)) {
+            return null;
         }
+        return inputAiComposeTone;
     }
 
-    @Override // vnb
-    public final int h(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((id) obj).e(i);
-            case 1:
-                return ((e) obj).getThemedColor(i);
-            case 2:
-                return ((zu1) obj).getThemedColor(i);
-            case 3:
-                h48 h48Var = (h48) obj;
-                SparseIntArray sparseIntArray = h48Var.w;
-                int indexOfKey = sparseIntArray.indexOfKey(i);
-                if (indexOfKey >= 0) {
-                    return sparseIntArray.valueAt(indexOfKey);
+    public static void e(int i, long j, fd fdVar) {
+        TL_aicompose.inputAiComposeStyle inputaicomposestyle;
+        if (j != 0) {
+            byte b2 = 0;
+            boolean z = fdVar != null && (fdVar.a || fh3.B(j));
+            fd fdVar2 = z ? fdVar : null;
+            LongSparseArray longSparseArray = a;
+            LongSparseArray longSparseArray2 = b;
+            long j2 = (j << 3) + i;
+            if (fdVar2 != null || longSparseArray2.get(j2) == null || longSparseArray.get(j2) != null) {
+                longSparseArray.put(j2, fdVar2);
+                longSparseArray2.put(j2, Boolean.TRUE);
+                if (fdVar2 == null) {
+                    a.b.getSharedPreferences("anim_ai_always", 0).edit().remove(c(i, j)).apply();
+                } else {
+                    SerializedData serializedData = new SerializedData();
+                    serializedData.writeInt32(1);
+                    serializedData.writeInt32(fdVar2.f);
+                    serializedData.writeBool(fdVar2.a);
+                    serializedData.writeBool(fdVar2.b);
+                    serializedData.writeBool(fdVar2.c != null);
+                    String str = fdVar2.c;
+                    if (str != null) {
+                        serializedData.writeString(str);
+                    }
+                    String str2 = fdVar2.e;
+                    if (str2 == null) {
+                        str2 = "";
+                    }
+                    serializedData.writeString(str2);
+                    TL_aicompose.InputAiComposeTone d = d(fdVar2.d);
+                    serializedData.writeBool(d != null);
+                    if (d != null) {
+                        d.serializeToStream(serializedData);
+                    }
+                    a.b.getSharedPreferences("anim_ai_always", 0).edit().putString(c(i, j), Base64.encodeToString(serializedData.toByteArray(), 2)).apply();
+                    serializedData.cleanup();
                 }
-                vnb vnbVar = h48Var.s;
-                return vnbVar != null ? vnbVar.h(i) : aob.w0(null, i, false);
-            case 4:
-                return ((lqb) obj).f.a.h(i);
-            default:
-                return ((l9c) obj).I(i);
+            }
+            if (fh3.B(j)) {
+                return;
+            }
+            iu6 d0 = iu6.d0(i);
+            if (fdVar == null || z) {
+                inputaicomposestyle = null;
+            } else {
+                inputaicomposestyle = new TL_aicompose.inputAiComposeStyle();
+                inputaicomposestyle.tone = d(fdVar.d);
+                inputaicomposestyle.to_lang = TextUtils.isEmpty(fdVar.c) ? null : fdVar.c;
+                inputaicomposestyle.emojify = fdVar.b;
+            }
+            if (fh3.B(j)) {
+                return;
+            }
+            TLRPC.InputPeer k1 = d0.getMessagesController().k1(j);
+            d0.k();
+            TL_aicompose.inputAiComposeStyle inputaicomposestyle2 = (TL_aicompose.inputAiComposeStyle) d0.r1.f(j);
+            TL_aicompose.inputAiComposeStyle inputaicomposestyle3 = iu6.A0(inputaicomposestyle) ? null : inputaicomposestyle;
+            if (iu6.j(inputaicomposestyle2, inputaicomposestyle3)) {
+                return;
+            }
+            d0.G1(j, inputaicomposestyle3);
+            TL_aicompose.setChatStyle setchatstyle = new TL_aicompose.setChatStyle();
+            setchatstyle.peer = k1;
+            setchatstyle.style = inputaicomposestyle3;
+            d0.getConnectionsManager().sendRequestTyped(setchatstyle, new lc(b2), new hn3(d0, j, inputaicomposestyle3, inputaicomposestyle2));
         }
-    }
-
-    @Override // vnb
-    public final void i(int i, int i2) {
-        byte b = this.a;
-    }
-
-    @Override // vnb
-    public final int j(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((id) obj).e(i);
-            case 1:
-                return ((e) obj).getThemedColor(i);
-            case 2:
-                return ((zu1) obj).getThemedColor(i);
-            case 3:
-                return h(i);
-            case 4:
-                return ((lqb) obj).f.a.j(i);
-            default:
-                return ((l9c) obj).I(i);
-        }
-    }
-
-    private final void k(int i, int i2) {
-    }
-
-    private final void l(int i, int i2) {
-    }
-
-    private final void m(int i, int i2) {
-    }
-
-    private final void n(int i, int i2) {
-    }
-
-    private final void o(int i, int i2) {
-    }
-
-    private final void p(int i, int i2) {
     }
 }

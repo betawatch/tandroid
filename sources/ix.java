@@ -1,39 +1,26 @@
 // default package
 
-import org.telegram.ui.NotificationsSettingsActivity;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ix implements Runnable {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ Object c;
+public final class ix extends j32 {
+    public boolean d0;
 
-    public /* synthetic */ ix(Object obj, byte b) {
-        this.a = b;
-        this.c = obj;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        this.d0 = true;
+        setOffsetY(View.MeasureSpec.getSize(i2) * 0.4f);
+        this.d0 = false;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i2) - hm.L(56.0f)) - hm.m, TLObject.FLAG_30));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                this.b = false;
-                break;
-            case 1:
-                if (!this.b) {
-                    this.b = true;
-                    ((zu1) obj).presentFragment(new NotificationsSettingsActivity());
-                    break;
-                }
-                break;
-            default:
-                hq7 hq7Var = (hq7) obj;
-                hq7Var.a(this.b);
-                hq7Var.postDelayed(this, hq7Var.N);
-                break;
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.d0) {
+            return;
         }
+        super.requestLayout();
     }
 }

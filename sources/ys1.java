@@ -1,21 +1,20 @@
 // default package
 
-import android.app.Activity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ys1 extends kg5 {
-    public final /* synthetic */ zu1 X0;
+public final class ys1 extends yw3 {
+    public final /* synthetic */ zv1 O;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ys1(zu1 zu1Var, Activity activity) {
-        super(activity, 3);
-        this.X0 = zu1Var;
+    public ys1(zv1 zv1Var, zv1 zv1Var2, FrameLayout frameLayout, wr1 wr1Var, int i, long j, long j2) {
+        super(zv1Var2, frameLayout, wr1Var, i, j, j2);
+        this.O = zv1Var;
     }
 
-    @Override // kg5, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        setTranslationY(((-getTop()) - hl.L(120.0f)) + this.X0.R1);
+    @Override // yw3
+    public final void h() {
+        this.O.dd();
     }
 }

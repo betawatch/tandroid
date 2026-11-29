@@ -1,20 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.os.IBinder;
+import android.os.Parcel;
+import android.support.v4.media.session.PlaybackStateCompat;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class cm5 extends d05 {
-    @Override // hg0
-    public final a94[] f() {
-        return cjd.c;
+public final class cm5 implements em5 {
+    public IBinder a;
+
+    @Override // em5
+    public final void N(PlaybackStateCompat playbackStateCompat) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(1);
+            playbackStateCompat.writeToParcel(obtain, 0);
+            this.a.transact(3, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
     }
 
-    @Override // hg0
-    public final boolean p() {
-        return true;
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 
-    @Override // hg0
-    public final boolean x() {
-        return true;
+    @Override // em5
+    public final void g(int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(i);
+            this.a.transact(9, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // em5
+    public final void i(int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(i);
+            this.a.transact(12, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
     }
 }

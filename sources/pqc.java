@@ -1,107 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
+import android.util.Log;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class pqc extends FrameLayout implements snb {
-    public final vnb a;
-    public final x0 b;
-    public final TextView[] c;
-    public int d;
-    public boolean e;
-    public final mm f;
-    public final Paint h;
+public final /* synthetic */ class pqc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wqc b;
 
-    public pqc(Context context, CharSequence[] charSequenceArr, sh9 sh9Var, vnb vnbVar) {
-        super(context);
-        this.d = 0;
-        this.e = false;
-        this.h = new Paint(1);
-        this.a = vnbVar;
-        x0 x0Var = new x0(this, context, vnbVar);
-        this.b = x0Var;
-        this.f = new mm(new oqc(this, (byte) 0), 420L, k43.h);
-        x0Var.setOrientation(0);
-        x0Var.setPadding(hl.L(3.0f), hl.L(3.0f), hl.L(3.0f), hl.L(3.0f));
-        this.c = new TextView[charSequenceArr.length];
-        int i = 0;
-        while (i < charSequenceArr.length) {
-            TextView textView = new TextView(context);
-            textView.setPadding(hl.L(12.0f), hl.L(6.0f), hl.L(12.0f), hl.L(6.0f));
-            textView.setTypeface(hl.o());
-            textView.setTextSize(1, 14.0f);
-            textView.setText(charSequenceArr[i]);
-            textView.setOnClickListener(new ae((Object) this, (Object) sh9Var, i, (byte) 20));
-            iye.a(textView);
-            this.b.addView(textView, tre.q(-2, -2, 0.0f, 19, i == 0 ? 0 : 3, 0, 0, 0));
-            this.c[i] = textView;
-            i++;
+    public /* synthetic */ pqc(wqc wqcVar, byte b) {
+        this.a = b;
+        this.b = wqcVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wqc wqcVar = this.b;
+        switch (b) {
+            case 0:
+                if (wqcVar.c == 2) {
+                    if (wqcVar.y != 0) {
+                        StringBuilder sb = new StringBuilder("self-check ok: chunks=");
+                        sb.append(wqcVar.y);
+                        sb.append(" in=");
+                        sb.append(wqcVar.w);
+                        sb.append("B out=");
+                        sb.append(wqcVar.x);
+                        sb.append("B (ratio ");
+                        sb.append(wqcVar.x > 0 ? String.format(Locale.US, "%.2f", Double.valueOf(wqcVar.w / wqcVar.x)) : "-");
+                        sb.append(", expect 3.00 at 48 kHz) source=");
+                        byte b2 = wqcVar.F;
+                        ht2.x(sb, b2 == 1 ? "MediaController" : b2 == 2 ? "AudioRecorderV2" : "none", "VoiceLive");
+                        break;
+                    } else {
+                        Log.w("VoiceLive", "SELF-CHECK FAILED: no PCM from the recorder tap 1.5 s after lock (neither MediaController nor AudioCapture fed it)");
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                wqcVar.n("field send preview");
+                break;
+            case 2:
+                if (wqcVar.c == 2) {
+                    wqcVar.v();
+                    break;
+                }
+                break;
+            default:
+                wqcVar.u();
+                zv1 zv1Var = wqcVar.b.a.E3;
+                if (zv1Var != null) {
+                    zv1Var.presentFragment(new rra());
+                    break;
+                }
+                break;
         }
-        addView(this.b, tre.e(-2, -2, 17));
-        updateColors();
-    }
-
-    public final void a() {
-        int i = 0;
-        float e = this.f.e(false, this.d);
-        while (true) {
-            TextView[] textViewArr = this.c;
-            if (i >= textViewArr.length) {
-                this.b.invalidate();
-                return;
-            }
-            float l = Utilities.l(1.0f - Math.abs(e - i));
-            TextView textView = textViewArr[i];
-            int i2 = aob.z6;
-            vnb vnbVar = this.a;
-            textView.setTextColor(vm2.f(l, aob.v0(i2, vnbVar), aob.v0(aob.Fi, vnbVar)));
-            i++;
-        }
-    }
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aob.z6));
-        hashSet.add(Integer.valueOf(aob.Fi));
-        hashSet.add(Integer.valueOf(aob.d6));
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        x0 x0Var;
-        if (this.e && view == (x0Var = this.b)) {
-            float N = hl.N(1.67f);
-            float N2 = hl.N(0.67f);
-            Paint paint = this.h;
-            paint.setShadowLayer(N, 0.0f, N2, 520093696);
-            paint.setColor(aob.v0(aob.d6, this.a));
-            RectF rectF = hl.P;
-            rectF.set(x0Var.getX(), x0Var.getY(), x0Var.getX() + x0Var.getWidth(), x0Var.getY() + x0Var.getHeight());
-            canvas.drawRoundRect(rectF, hl.L(18.0f), hl.L(18.0f), paint);
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public void setSelected(int i) {
-        if (this.d == i) {
-            return;
-        }
-        this.d = i;
-        a();
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        a();
-        this.b.setBackground(this.e ? null : aob.b0(hl.L(18.0f), aob.v0(aob.d6, this.a)));
     }
 }

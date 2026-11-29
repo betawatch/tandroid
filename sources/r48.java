@@ -1,34 +1,35 @@
 // default package
 
-import org.webrtc.AudioTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-import org.webrtc.VideoTrack;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class r48 implements NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class r48 implements h58 {
+    public final /* synthetic */ p a;
 
-    public /* synthetic */ r48(long j, String str, byte b) {
-        this.a = b;
-        this.b = j;
-        this.c = str;
+    public r48(p pVar) {
+        this.a = pVar;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        AudioTrack lambda$createAudioTrack$6;
-        VideoTrack lambda$createVideoTrack$3;
-        switch (this.a) {
-            case 0:
-                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
-                return lambda$createAudioTrack$6;
-            default:
-                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
-                return lambda$createVideoTrack$3;
-        }
+    @Override // h58
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        return false;
+    }
+
+    @Override // h58
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+        p pVar = this.a;
+        pVar.J0 = tL_payments_validateRequestedInfo;
+        pVar.H0(tL_payments_validateRequestedInfo.info);
+    }
+
+    @Override // h58
+    public final void b() {
+    }
+
+    @Override // h58
+    public final void a(TL_account.Password password) {
     }
 }

@@ -1,38 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class nff extends ljf {
-    private static final nff zzb;
-    private int zzd;
-    private int zze;
-    private long zzf;
-    private long zzg;
+public final class nff {
+    public final String a;
+    public long b;
+    public int c;
+    public long d;
+    public long e;
 
-    static {
-        nff nffVar = new nff();
-        zzb = nffVar;
-        ljf.e(nff.class, nffVar);
-    }
-
-    @Override // ljf
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new ilf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", sae.x, "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new nff();
-        }
-        if (i2 == 4) {
-            return new mdf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    public nff(String str) {
+        this.a = str;
     }
 }

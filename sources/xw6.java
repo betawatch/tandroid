@@ -1,49 +1,37 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.widget.SeekBar;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class xw6 {
-    public final ry6 a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final ww6 e;
-    public final Bundle f;
+public final class xw6 implements SeekBar.OnSeekBarChangeListener {
+    public final e14 a = new e14(this, 27);
+    public final /* synthetic */ zw6 b;
 
-    public xw6(ry6 ry6Var, int i, int i2, boolean z, ww6 ww6Var, Bundle bundle) {
-        this.a = ry6Var;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = ww6Var;
-        this.f = bundle;
+    public xw6(zw6 zw6Var) {
+        this.b = zw6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof xw6)) {
-            return false;
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
+        if (z) {
+            gy6 gy6Var = (gy6) seekBar.getTag();
+            short s = zw6.G0;
+            gy6Var.j(i);
         }
-        if (this == obj) {
-            return true;
+    }
+
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onStartTrackingTouch(SeekBar seekBar) {
+        zw6 zw6Var = this.b;
+        if (zw6Var.d0 != null) {
+            zw6Var.b0.removeCallbacks(this.a);
         }
-        xw6 xw6Var = (xw6) obj;
-        ww6 ww6Var = xw6Var.e;
-        ww6 ww6Var2 = this.e;
-        return (ww6Var2 == null && ww6Var == null) ? this.a.equals(xw6Var.a) : Objects.equals(ww6Var2, ww6Var);
+        zw6Var.d0 = (gy6) seekBar.getTag();
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.e, this.a);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("ControllerInfo {pkg=");
-        ry6 ry6Var = this.a;
-        sb.append(ry6Var.a.a);
-        sb.append(", uid=");
-        return uh9.l(sb, ry6Var.a.c, "}");
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onStopTrackingTouch(SeekBar seekBar) {
+        this.b.b0.postDelayed(this.a, 500L);
     }
 }

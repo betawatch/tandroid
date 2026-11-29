@@ -1,43 +1,60 @@
 // default package
 
-import android.location.Address;
-import android.location.Geocoder;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.ui.ThemeActivity;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iob implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ThemeActivity b;
+public final class iob extends job {
+    public Drawable E;
+    public int F;
+    public boolean G;
+    public final wqb x;
+    public ColorDrawable y;
 
-    public /* synthetic */ iob(ThemeActivity themeActivity, byte b) {
-        this.a = b;
-        this.b = themeActivity;
+    public iob(Context context, wqb wqbVar) {
+        super(context, wqbVar);
+        this.x = wqbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        ThemeActivity themeActivity = this.b;
-        switch (b) {
-            case 0:
-                themeActivity.b.g1(new job(themeActivity, b2), 700, true);
-                break;
-            default:
-                String str = null;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(aob.x, aob.y, 1);
-                    if (fromLocation.size() > 0) {
-                        str = fromLocation.get(0).getLocality();
-                    }
-                } catch (Exception unused) {
+    public void setBackground(boolean z) {
+        Context context = getContext();
+        int i = z ? R.drawable.greydivider_bottom : R.drawable.greydivider;
+        int i2 = brb.b7;
+        wqb wqbVar = this.x;
+        Drawable V0 = brb.V0(context, i, brb.v0(i2, wqbVar));
+        ColorDrawable colorDrawable = new ColorDrawable(brb.v0(brb.a7, wqbVar));
+        this.y = colorDrawable;
+        this.E = V0;
+        go2 go2Var = new go2(colorDrawable, V0, 0, 0);
+        go2Var.x = true;
+        setBackground(go2Var);
+    }
+
+    @Override // job, tqb
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            ColorDrawable colorDrawable = this.y;
+            wqb wqbVar = this.x;
+            if (colorDrawable != null) {
+                colorDrawable.setColor(brb.v0(brb.a7, wqbVar));
+            }
+            if (this.E != null) {
+                int v0 = brb.v0(brb.b7, wqbVar);
+                if (v0 == this.F && this.G) {
+                    return;
                 }
-                hl.c3(new hab((Object) themeActivity, (Object) str, (byte) 5));
-                break;
+                this.F = v0;
+                this.G = true;
+                this.E.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
+            }
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
     }
 }

@@ -1,221 +1,198 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
+import android.content.res.Resources;
 import android.graphics.Typeface;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Trace;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class uac extends FrameLayout implements snb {
-    public final vnb a;
-    public final de0 b;
-    public final ff0 c;
-    public final ema d;
-    public final ImageView e;
-    public final rb0 f;
-    public String h;
-    public int n;
-    public final int r;
-    public int s;
-    public int w;
-    public final boolean x;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class uac {
+    public static final a5f a;
+    public static final jk6 b;
 
-    public uac(Context context, vnb vnbVar) {
-        super(context);
-        this.r = yac.t0;
-        this.x = true;
-        this.a = vnbVar;
-        this.s = aob.v0(aob.y6, vnbVar);
-        this.w = aob.v0(aob.n6, vnbVar);
-        this.f = new rb0((vnb) null);
-        de0 de0Var = new de0(context);
-        this.b = de0Var;
-        de0Var.setRoundRadius(hl.L(24.0f));
-        boolean z = ob6.a0;
-        addView(de0Var, tre.d(48, 48.0f, (z ? 5 : 3) | 48, z ? 0.0f : 11.0f, 11.0f, z ? 11.0f : 0.0f, 0.0f));
-        ff0 ff0Var = new ff0(context, (byte) 5);
-        this.c = ff0Var;
-        jn7.i(ff0Var);
-        yob.W(ff0Var, aob.G6, vnbVar);
-        ff0Var.setTextSize(17);
-        ff0Var.setGravity((ob6.a0 ? 5 : 3) | 48);
-        boolean z2 = ob6.a0;
-        addView(ff0Var, tre.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 28.0f : 72.0f, 14.5f, z2 ? 72.0f : 28.0f, 0.0f));
-        ema emaVar = new ema(context);
-        this.d = emaVar;
-        emaVar.setTextSize(14);
-        emaVar.setGravity((ob6.a0 ? 5 : 3) | 48);
-        boolean z3 = ob6.a0;
-        addView(emaVar, tre.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 28.0f : 72.0f, 37.5f, z3 ? 72.0f : 28.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.e = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        yob.s(imageView, aob.m6, vnbVar, PorterDuff.Mode.MULTIPLY);
-        imageView.setVisibility(8);
-        boolean z4 = ob6.a0;
-        addView(imageView, tre.d(-2, -2.0f, (z4 ? 5 : 3) | 16, z4 ? 0.0f : 16.0f, 0.0f, z4 ? 16.0f : 0.0f, 0.0f));
+    static {
+        a4f.a("TypefaceCompat static init");
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 29) {
+            a = new zac();
+        } else if (i >= 28) {
+            a = new yac();
+        } else if (i >= 26) {
+            a = new xac();
+        } else {
+            if (i >= 24) {
+                if (wac.c == null) {
+                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
+                } else {
+                    a = new wac();
+                }
+            }
+            a = new vac();
+        }
+        b = new jk6(16);
+        Trace.endSection();
     }
 
-    public final void a(String str, TLObject tLObject) {
-        TLRPC.Chat chat;
-        TLRPC.User user;
-        TLRPC.UserStatus userStatus;
-        de0 de0Var = this.b;
-        ema emaVar = this.d;
-        ff0 ff0Var = this.c;
-        if (tLObject == null && str == null) {
-            this.h = null;
-            ff0Var.k("");
-            emaVar.l("", false);
-            de0Var.setImageDrawable(null);
-            return;
-        }
-        this.h = str;
-        if (tLObject instanceof TLRPC.User) {
-            user = (TLRPC.User) tLObject;
-            chat = null;
-        } else if (tLObject instanceof TLRPC.Chat) {
-            chat = (TLRPC.Chat) tLObject;
-            user = null;
-        } else {
-            chat = null;
-            user = null;
-        }
-        rb0 rb0Var = this.f;
-        if (user != null) {
-            rb0Var.q(user);
-        } else if (chat != null) {
-            rb0Var.p(chat);
-        } else {
-            rb0Var.j(this.n, "#", null, null);
-        }
-        ff0Var.k(user != null ? lbc.r(user) : chat.title);
-        if (this.h != null) {
-            emaVar.setTextColor(this.s);
-            emaVar.l(this.h, false);
-            if (de0Var != null) {
-                de0Var.f(user, rb0Var);
-            }
-        } else if (user != null) {
-            if (user.bot) {
-                emaVar.setTextColor(this.s);
-                if (user.bot_chat_history) {
-                    emaVar.l(ob6.M0(2131752927, null), false);
-                } else {
-                    emaVar.l(ob6.M0(2131752928, null), false);
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0028, code lost:
+    
+        if (r1.equals(r5) == false) goto L13;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static Typeface a(Context context, ep4 ep4Var, Resources resources, int i, String str, int i2, int i3, ir irVar) {
+        Typeface a2;
+        Typeface typeface;
+        List unmodifiableList;
+        Typeface typeface2;
+        byte b2 = 18;
+        if (ep4Var instanceof hp4) {
+            hp4 hp4Var = (hp4) ep4Var;
+            String str2 = hp4Var.e;
+            a2 = null;
+            byte b3 = 0;
+            if (str2 != null && !str2.isEmpty()) {
+                typeface = Typeface.create(str2, 0);
+                Typeface create = Typeface.create(Typeface.DEFAULT, 0);
+                if (typeface != null) {
                 }
+            }
+            typeface = null;
+            if (typeface != null) {
+                new Handler(Looper.getMainLooper()).post(new d29(irVar, typeface, b2));
+                return typeface;
+            }
+            byte b4 = 1;
+            boolean z = hp4Var.d == 0;
+            int i4 = hp4Var.c;
+            Handler handler = new Handler(Looper.getMainLooper());
+            dr8 dr8Var = new dr8((byte) 25);
+            dr8Var.b = irVar;
+            xo4 xo4Var = hp4Var.b;
+            xo4 xo4Var2 = hp4Var.a;
+            if (xo4Var != null) {
+                Object[] objArr = {xo4Var2, xo4Var};
+                ArrayList arrayList = new ArrayList(2);
+                for (int i5 = 0; i5 < 2; i5++) {
+                    Object obj = objArr[i5];
+                    Objects.requireNonNull(obj);
+                    arrayList.add(obj);
+                }
+                unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
             } else {
-                long j = user.id;
-                int i = this.r;
-                if (j == yac.h(i).e() || (((userStatus = user.status) != null && userStatus.expires > ConnectionsManager.getInstance(i).getCurrentTime()) || uc7.s1(i).a0.containsKey(Long.valueOf(user.id)))) {
-                    emaVar.setTextColor(this.w);
-                    emaVar.l(ob6.M0(2131747553, null), false);
-                } else {
-                    emaVar.setTextColor(this.s);
-                    emaVar.l(ob6.d0(i, user, null, null), false);
-                }
+                Object[] objArr2 = {xo4Var2};
+                ArrayList arrayList2 = new ArrayList(1);
+                Object obj2 = objArr2[0];
+                Objects.requireNonNull(obj2);
+                arrayList2.add(obj2);
+                unmodifiableList = DesugarCollections.unmodifiableList(arrayList2);
             }
-            de0Var.f(user, rb0Var);
-        } else if (chat != null) {
-            emaVar.setTextColor(this.s);
-            if (!xc2.T(chat) || chat.megagroup) {
-                int i2 = chat.participants_count;
-                if (i2 != 0) {
-                    emaVar.l(ob6.G(i2, "Members", new Object[0]), false);
-                } else if (chat.has_geo) {
-                    emaVar.l(ob6.M0(2131748396, null), false);
-                } else if (xc2.t0(chat)) {
-                    emaVar.l(ob6.M0(2131748392, null), false);
+            byte b5 = 3;
+            zj0 zj0Var = new zj0(handler, (byte) 3);
+            si2 si2Var = new si2((Object) dr8Var, (Object) zj0Var, (byte) 14);
+            if (!z) {
+                String a3 = dp4.a(i3, unmodifiableList);
+                typeface2 = (Typeface) dp4.a.a(a3);
+                if (typeface2 != null) {
+                    zj0Var.execute(new ttd(dr8Var, typeface2, b5));
                 } else {
-                    emaVar.l(ob6.M0(2131748395, null), false);
-                }
-            } else {
-                int i3 = chat.participants_count;
-                if (i3 != 0) {
-                    emaVar.l(ob6.G(i3, "Subscribers", new Object[0]), false);
-                } else if (xc2.t0(chat)) {
-                    emaVar.l(ob6.M0(2131752288, null), false);
-                } else {
-                    emaVar.l(ob6.M0(2131752299, null), false);
-                }
-            }
-            de0Var.f(chat, rb0Var);
-        } else {
-            de0Var.setImageDrawable(rb0Var);
-        }
-        de0Var.setRoundRadius(hl.L((chat == null || !chat.forum) ? 24.0f : 14.0f));
-        ImageView imageView = this.e;
-        if (imageView.getVisibility() != 0) {
-            imageView.getVisibility();
-        } else {
-            imageView.setVisibility(8);
-            imageView.setImageResource(0);
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(70.0f), TLObject.FLAG_30));
-    }
-
-    public void setCurrentId(int i) {
-        this.n = i;
-    }
-
-    public void setNameTypeface(Typeface typeface) {
-        this.c.setTypeface(typeface);
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        int i;
-        int i2;
-        try {
-            int i3 = this.s;
-            int i4 = this.w;
-            vnb vnbVar = this.a;
-            if (this.x) {
-                this.s = aob.v0(aob.y6, vnbVar);
-                this.w = aob.v0(aob.n6, vnbVar);
-            }
-            ema emaVar = this.d;
-            if (emaVar != null) {
-                int textColor = emaVar.getTextColor();
-                if (textColor == i4 && i4 != (i2 = this.w)) {
-                    emaVar.setTextColor(i2);
-                } else {
-                    if (textColor != i3 || i3 == (i = this.s)) {
-                        return;
+                    bp4 bp4Var = new bp4(si2Var, b3);
+                    synchronized (dp4.c) {
+                        poa poaVar = dp4.d;
+                        ArrayList arrayList3 = (ArrayList) poaVar.get(a3);
+                        if (arrayList3 != null) {
+                            arrayList3.add(bp4Var);
+                        } else {
+                            ArrayList arrayList4 = new ArrayList();
+                            arrayList4.add(bp4Var);
+                            poaVar.put(a3, arrayList4);
+                            ap4 ap4Var = new ap4(a3, context, unmodifiableList, i3, (byte) 1);
+                            ThreadPoolExecutor threadPoolExecutor = dp4.b;
+                            bp4 bp4Var2 = new bp4(a3, b4);
+                            Handler handler2 = Looper.myLooper() == null ? new Handler(Looper.getMainLooper()) : new Handler();
+                            uz1 uz1Var = new uz1();
+                            uz1Var.b = ap4Var;
+                            uz1Var.c = bp4Var2;
+                            uz1Var.d = handler2;
+                            threadPoolExecutor.execute(uz1Var);
+                        }
                     }
-                    emaVar.setTextColor(i);
+                }
+            } else {
+                if (unmodifiableList.size() > 1) {
+                    no5.i("Fallbacks with blocking fetches are not supported for performance reasons");
+                    return null;
+                }
+                xo4 xo4Var3 = (xo4) unmodifiableList.get(0);
+                jk6 jk6Var = dp4.a;
+                ArrayList arrayList5 = new ArrayList(1);
+                Object obj3 = new Object[]{xo4Var3}[0];
+                Objects.requireNonNull(obj3);
+                arrayList5.add(obj3);
+                String a4 = dp4.a(i3, DesugarCollections.unmodifiableList(arrayList5));
+                typeface2 = (Typeface) dp4.a.a(a4);
+                if (typeface2 != null) {
+                    zj0Var.execute(new ttd(dr8Var, typeface2, b5));
+                } else if (i4 == -1) {
+                    Object[] objArr3 = {xo4Var3};
+                    ArrayList arrayList6 = new ArrayList(1);
+                    Object obj4 = objArr3[0];
+                    Objects.requireNonNull(obj4);
+                    arrayList6.add(obj4);
+                    cp4 b6 = dp4.b(a4, context, DesugarCollections.unmodifiableList(arrayList6), i3);
+                    si2Var.O(b6);
+                    a2 = b6.a;
+                } else {
+                    try {
+                        try {
+                            try {
+                                try {
+                                    cp4 cp4Var = (cp4) dp4.b.submit(new ap4(a4, context, xo4Var3, i3, (byte) 0)).get(i4, TimeUnit.MILLISECONDS);
+                                    si2Var.O(cp4Var);
+                                    a2 = cp4Var.a;
+                                } catch (ExecutionException e) {
+                                    throw new RuntimeException(e);
+                                }
+                            } catch (TimeoutException unused) {
+                                throw new InterruptedException("timeout");
+                            }
+                        } catch (InterruptedException e2) {
+                            throw e2;
+                        }
+                    } catch (InterruptedException unused2) {
+                        ((zj0) si2Var.c).execute(new sw((dr8) si2Var.b, -3));
+                    }
                 }
             }
-        } catch (Exception e) {
-            cc4.g(e, true);
+            a2 = typeface2;
+        } else {
+            a2 = a.a(context, (fp4) ep4Var, resources, i3);
+            if (a2 != null) {
+                new Handler(Looper.getMainLooper()).post(new d29(irVar, a2, b2));
+            } else {
+                irVar.b();
+            }
         }
+        if (a2 != null) {
+            b.b(b(resources, i, str, i2, i3), a2);
+        }
+        return a2;
     }
 
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public void setCheckDisabled(boolean z) {
+    public static String b(Resources resources, int i, String str, int i2, int i3) {
+        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
     }
 }

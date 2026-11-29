@@ -1,37 +1,56 @@
 // default package
 
-import android.graphics.Point;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ypb extends ksd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fn7 b;
+public abstract class ypb extends TextView {
+    public boolean a;
+    public final mn b;
+    public final kj2 c;
 
-    public /* synthetic */ ypb(fn7 fn7Var, byte b) {
-        this.a = b;
-        this.b = fn7Var;
+    public ypb(Context context) {
+        super(context);
+        this.a = false;
+        this.b = new mn(320L, this, r53.h);
+        this.c = new kj2(-1);
     }
 
-    @Override // ksd
-    public final void a() {
-        switch (this.a) {
-            case 1:
-                ((mkc) this.b).w.invalidate();
-                break;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(this.a);
+        if (d < 1.0f) {
+            if (d <= 0.0f) {
+                canvas.save();
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+            }
+            canvas2.translate(0.0f, hm.L(6.0f) * d);
+            super.onDraw(canvas2);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
+        }
+        if (d > 0.0f) {
+            int width = getWidth() / 2;
+            int height = getHeight() / 2;
+            int L = width - ((int) ((1.0f - d) * hm.L(6.0f)));
+            kj2 kj2Var = this.c;
+            kj2Var.setAlpha((int) (d * 255.0f));
+            kj2Var.setBounds(L - (kj2Var.getIntrinsicWidth() / 2), height - (kj2Var.getIntrinsicWidth() / 2), (kj2Var.getIntrinsicWidth() / 2) + L, (kj2Var.getIntrinsicHeight() / 2) + height);
+            kj2Var.draw(canvas2);
+            invalidate();
         }
     }
 
-    @Override // ksd
-    public final void b(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                Point point = hl.q;
-                if ((point.x <= point.y) == (i <= i2)) {
-                    ((pqb) this.b).z0.invalidate();
-                    break;
-                }
-                break;
-        }
+    @Override // android.widget.TextView
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        this.c.b(i);
     }
 }

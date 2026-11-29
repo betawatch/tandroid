@@ -1,35 +1,28 @@
 // default package
 
-import android.graphics.RectF;
+import android.graphics.Bitmap;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ut1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wb2 b;
-    public final /* synthetic */ RectF c;
+public final class ut1 extends if8 {
+    public final /* synthetic */ Bitmap a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ zv1 c;
 
-    public /* synthetic */ ut1(wb2 wb2Var, RectF rectF, byte b) {
-        this.a = b;
-        this.b = wb2Var;
-        this.c = rectF;
+    public ut1(zv1 zv1Var, Bitmap bitmap, ArrayList arrayList) {
+        this.c = zv1Var;
+        this.a = bitmap;
+        this.b = arrayList;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        RectF rectF = this.c;
-        wb2 wb2Var = this.b;
-        switch (b) {
-            case 0:
-                hl.d3(new ut1(wb2Var, rectF, (byte) 1), 400L);
-                break;
-            default:
-                if (wb2Var.getScrimBlockBounds() == rectF) {
-                    wb2Var.setScrimBlockBounds(null);
-                    break;
-                }
-                break;
-        }
+    @Override // if8, of8
+    public final void L(int i, qhc qhcVar, boolean z, int i2, int i3, boolean z2) {
+        this.c.G((lq6) this.b.get(0), qhcVar, z, i2, z2, 0L);
+    }
+
+    @Override // if8, of8
+    public final hp5 k(int i) {
+        return new hp5(this.a, null, 0);
     }
 }

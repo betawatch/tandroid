@@ -1,32 +1,25 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class hh0 extends c4 {
-    public static final Parcelable.Creator<hh0> CREATOR = new s5d((byte) 22);
-    public final boolean a;
+public final class hh0 implements gh0 {
+    public final /* synthetic */ sna a;
 
-    public hh0(boolean z) {
-        this.a = z;
+    public hh0(sna snaVar) {
+        this.a = snaVar;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof hh0) && this.a == ((hh0) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        bye.s(parcel, r);
+    @Override // gh0
+    public final void a(cu2 cu2Var) {
+        boolean c = cu2Var.c();
+        sna snaVar = this.a;
+        if (c) {
+            snaVar.j(null, snaVar.E);
+            return;
+        }
+        e29 e29Var = snaVar.u;
+        if (e29Var != null) {
+            ((d25) e29Var.b).onConnectionFailed(cu2Var);
+        }
     }
 }

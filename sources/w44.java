@@ -1,29 +1,55 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.concurrent.Executor;
+import android.animation.TimeInterpolator;
+import android.app.Activity;
+import android.transition.TransitionManager;
+import android.transition.TransitionSet;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class w44 implements feb, cy8 {
-    public final HashMap a = new HashMap();
-    public ArrayDeque b = new ArrayDeque();
-    public final Executor c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class w44 extends FrameLayout {
+    public final v44 a;
+    public final TransitionSet b;
+    public boolean c;
 
-    public w44(Executor executor) {
-        this.c = executor;
+    public w44(Activity activity) {
+        super(activity);
+        this.c = false;
+        setWillNotDraw(false);
+        v44 v44Var = new v44(activity);
+        this.a = v44Var;
+        addView(v44Var, dve.e(52, 52, 5));
+        TransitionSet transitionSet = new TransitionSet();
+        this.b = transitionSet;
+        transitionSet.setOrdering(0);
+        transitionSet.addTransition(new a6((byte) 1));
+        transitionSet.setDuration(500L);
+        transitionSet.setInterpolator((TimeInterpolator) r53.f);
     }
 
-    public final void a(xi4 xi4Var) {
-        Executor executor = this.c;
-        synchronized (this) {
-            executor.getClass();
-            if (!this.a.containsKey(r63.class)) {
-                this.a.put(r63.class, new ConcurrentHashMap());
-            }
-            ((ConcurrentHashMap) this.a.get(r63.class)).put(xi4Var, executor);
+    public final void a(View.OnClickListener onClickListener, boolean z) {
+        if (this.c) {
+            return;
         }
+        this.c = true;
+        if (z) {
+            TransitionManager.beginDelayedTransition(this, this.b);
+        }
+        v44 v44Var = this.a;
+        v44Var.w = op7.d4;
+        v44Var.n = -1;
+        v44Var.s = 0;
+        v44Var.r = hm.L(8.0f);
+        ViewGroup.LayoutParams layoutParams = v44Var.getLayoutParams();
+        layoutParams.width = -1;
+        v44Var.setLayoutParams(layoutParams);
+        hm.d3(new lx3(this, onClickListener, (byte) 9), 500L);
+    }
+
+    public v44 getEndCloseView() {
+        return this.a;
     }
 }

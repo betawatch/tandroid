@@ -1,199 +1,91 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.RectF;
-import android.util.SparseArray;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class gr8 extends eja {
-    public boolean x2;
-    public final /* synthetic */ ProfileActivity y2;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class gr8 extends c2 implements xf1, g7a {
+    public final z11 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gr8(ProfileActivity profileActivity, Context context, long j, wia wiaVar, int i, ArrayList arrayList, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i2, int i3, ProfileActivity profileActivity2, ProfileActivity profileActivity3, vnb vnbVar, ll0 ll0Var) {
-        super(context, j, wiaVar, i, arrayList, chatFull, userFull, i2, i3, profileActivity2, profileActivity3, 1, vnbVar, ll0Var);
-        this.y2 = profileActivity;
+    public gr8(sy2 sy2Var, z11 z11Var) {
+        super(sy2Var, true);
+        this.e = z11Var;
     }
 
-    @Override // eja
-    public final void J0(SparseArray sparseArray) {
-        ProfileActivity profileActivity = this.y2;
-        if (profileActivity.s1) {
-            int size = sparseArray.size();
-            int selectedTab = getSelectedTab();
-            char c = (eja.t0(selectedTab) || selectedTab == 8) ? (char) 0 : selectedTab == 9 ? (char) 1 : (char) 65535;
-            if (c >= 0) {
-                if (c == 0) {
-                    profileActivity.K1(size);
-                }
-                profileActivity.C5[c].c(size, true);
+    @Override // c2
+    public final void P(Throwable th, boolean z) {
+        if (this.e.c(th, false) || z) {
+            return;
+        }
+        hhe.a(this.d, th);
+    }
+
+    @Override // c2
+    public final void Q(Object obj) {
+        this.e.c(null, false);
+    }
+
+    public final void S(m33 m33Var) {
+        Unsafe unsafe;
+        Unsafe unsafe2;
+        z11 z11Var = this.e;
+        z11Var.getClass();
+        long j = z11.s;
+        do {
+            unsafe = fy.a;
+            if (unsafe.compareAndSwapObject(z11Var, z11.s, (Object) null, m33Var)) {
+                return;
             }
-        }
-    }
-
-    @Override // eja
-    public final void K0() {
-        FrameLayout frameLayout;
-        gr8 gr8Var;
-        ProfileActivity profileActivity = this.y2;
-        if (!profileActivity.s1 || (frameLayout = profileActivity.z5[0]) == null || (gr8Var = profileActivity.O) == null) {
-            return;
-        }
-        ProfileActivity.p3(frameLayout, 1.0f - gr8Var.getBottomButtonStoriesVisibility());
-    }
-
-    @Override // eja
-    public final void N1(boolean z) {
-        int i;
-        int i2;
-        super.N1(z);
-        ProfileActivity profileActivity = this.y2;
-        boolean z2 = profileActivity.t1;
-        cga cgaVar = this.b0;
-        if (z2 && !profileActivity.w1 && this.L0.d(14)) {
-            if (!this.x2 && (i2 = profileActivity.u1) > 0 && cgaVar != null) {
-                this.x2 = true;
-                cgaVar.Q = i2;
-                cgaVar.e();
-            }
-            profileActivity.w1 = true;
-            f1(14);
-            return;
-        }
-        if (!profileActivity.t1 || !profileActivity.w1 || this.x2 || (i = profileActivity.u1) <= 0 || cgaVar == null) {
-            return;
-        }
-        this.x2 = true;
-        cgaVar.Q = i;
-        cgaVar.e();
-    }
-
-    @Override // eja
-    public final boolean O0(TLRPC.ChatParticipant chatParticipant, boolean z, View view) {
-        return this.y2.g(chatParticipant, z, false, view);
-    }
-
-    @Override // eja
-    public final void Q0() {
-        RectF rectF = ProfileActivity.Z6;
-        this.y2.X3(true);
-    }
-
-    @Override // eja
-    public final void R0(boolean z) {
-        int i;
-        ProfileActivity profileActivity = this.y2;
-        Activity parentActivity = profileActivity.getParentActivity();
-        i = ((e) profileActivity).classGuid;
-        hl.y2(parentActivity, i);
-        profileActivity.a.E0();
-        profileActivity.Z.setPivotY((profileActivity.Y.getMeasuredHeight() / 2.0f) + profileActivity.Y.getPivotY());
-        profileActivity.Z.setPivotX(r0.getMeasuredWidth() / 2.0f);
-        hl.T3(profileActivity.Z, !z, 0.95f, true, true);
-        profileActivity.i4(false);
-    }
-
-    @Override // eja
-    public final void S0() {
-        this.y2.V();
-    }
-
-    @Override // eja
-    public final void T0(float f) {
-        K0();
-        ProfileActivity profileActivity = this.y2;
-        gr8 gr8Var = profileActivity.O;
-        if (gr8Var == null || !profileActivity.s1) {
-            return;
-        }
-        if (profileActivity.z5[0] != null) {
-            profileActivity.z5[0].setTranslationX(gr8Var.a0(8, true));
-        }
-        if (profileActivity.z5[1] != null) {
-            profileActivity.z5[1].setTranslationX(profileActivity.O.a0(9, false));
-        }
-        profileActivity.K1(profileActivity.L6);
-        profileActivity.J3();
-    }
-
-    @Override // eja
-    public final int c1(int i) {
-        RectF rectF = ProfileActivity.Z6;
-        return i;
-    }
-
-    @Override // eja
-    public final int getInitialTab() {
-        return 8;
-    }
-
-    @Override // eja
-    public final boolean h0() {
-        ProfileActivity profileActivity = this.y2;
-        return profileActivity.i1 == profileActivity.getUserConfig().e() && !profileActivity.h1;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0031, code lost:
-    
-        if (uc7.s1(r6).k5() != false) goto L15;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x003e  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0042  */
-    @Override // eja
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void l1(boolean z) {
-        int i;
-        super.l1(z);
-        ProfileActivity profileActivity = this.y2;
-        if (profileActivity.s1) {
-            if (z) {
-                r1(null);
-            }
-            this.P1 = z;
-            int selectedTab = getSelectedTab() - 8;
-            if (selectedTab >= 0) {
-                boolean z2 = true;
-                if (selectedTab <= 1) {
-                    FrameLayout frameLayout = profileActivity.z5[selectedTab];
-                    if (!z) {
-                        if (selectedTab == 0) {
-                            i = ((e) profileActivity).currentAccount;
-                        }
-                        frameLayout.setVisibility(0);
-                        frameLayout.animate().translationY(!z2 ? ProfileActivity.a7 : 0.0f).alpha(z2 ? 0.0f : 1.0f).setDuration(320L).setInterpolator(k43.h).setUpdateListener(new pv7(this, (byte) 17)).withEndAction(new q38((byte) 3, (Object) frameLayout, z2)).start();
-                    }
-                    z2 = false;
-                    frameLayout.setVisibility(0);
-                    frameLayout.animate().translationY(!z2 ? ProfileActivity.a7 : 0.0f).alpha(z2 ? 0.0f : 1.0f).setDuration(320L).setInterpolator(k43.h).setUpdateListener(new pv7(this, (byte) 17)).withEndAction(new q38((byte) 3, (Object) frameLayout, z2)).start();
+        } while (unsafe.getObjectVolatile(z11Var, j) == null);
+        while (true) {
+            Object objectVolatile = fy.a.getObjectVolatile(z11Var, j);
+            ky5 ky5Var = b21.q;
+            if (objectVolatile != ky5Var) {
+                if (objectVolatile == b21.r) {
+                    okb.g("Another handler was already registered and successfully invoked");
+                    return;
+                } else {
+                    no5.h(objectVolatile, "Another handler is already registered: ");
+                    return;
                 }
             }
+            ky5 ky5Var2 = b21.r;
+            do {
+                unsafe2 = fy.a;
+                if (unsafe2.compareAndSwapObject(z11Var, z11.s, ky5Var, ky5Var2)) {
+                    m33Var.invoke(z11Var.k());
+                    return;
+                }
+            } while (unsafe2.getObjectVolatile(z11Var, j) == ky5Var);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        hl.c3(new uk8(this, (byte) 9));
+    @Override // g7a
+    public final Object a(fy2 fy2Var, Object obj) {
+        return this.e.a(fy2Var, obj);
     }
 
-    @Override // eja
-    public final boolean r0() {
-        return this.y2.s1;
+    @Override // ox5, ax5
+    public final void cancel(CancellationException cancellationException) {
+        if (isCancelled()) {
+            return;
+        }
+        if (cancellationException == null) {
+            cancellationException = new bx5(l(), null, this);
+        }
+        j(cancellationException);
     }
 
-    @Override // eja
-    public final boolean s0() {
-        return this.y2.s1;
+    @Override // g7a
+    public final Object d(Object obj) {
+        return this.e.d(icc.a);
+    }
+
+    @Override // ox5
+    public final void j(CancellationException cancellationException) {
+        CancellationException M = ox5.M(this, cancellationException);
+        this.e.c(M, true);
+        i(M);
     }
 }

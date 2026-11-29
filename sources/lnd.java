@@ -1,16 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class lnd {
+public final class lnd implements et7 {
+    public static final lnd a = new lnd();
+
     static {
-        int i = sjd.a;
-        Class cls = ljd.a;
-        if (cls != null) {
-            try {
-                return;
-            } catch (Exception unused) {
-            }
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)));
+    }
+
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int i2 = sjd.a;
+        throw null;
     }
 }

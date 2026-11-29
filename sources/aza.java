@@ -1,78 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class aza extends a8c {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class aza implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e0b b;
+    public final /* synthetic */ TLRPC.TL_payments_paymentResult c;
 
-    static {
-        a8c.h(new aza());
+    public /* synthetic */ aza(e0b e0bVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
+        this.a = b;
+        this.b = e0bVar;
+        this.c = tL_payments_paymentResult;
     }
 
-    public static b8c i(int i, int i2, TL_stars.TL_starsTopupOption tL_starsTopupOption) {
-        b8c K = b8c.K(aza.class);
-        K.d = i;
-        K.A = i2;
-        long j = tL_starsTopupOption.stars;
-        K.C = j;
-        K.m = ob6.H(' ', "StarsCount", (int) j);
-        K.n = tL_starsTopupOption.loadingStorePrice ? null : di0.h().e(tL_starsTopupOption.amount, tL_starsTopupOption.currency);
-        K.H = tL_starsTopupOption;
-        return K;
-    }
-
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        bza bzaVar = (bza) view;
-        int i = b8cVar.A;
-        CharSequence charSequence = b8cVar.m;
-        CharSequence charSequence2 = b8cVar.n;
-        in inVar = bzaVar.e;
-        TextView textView = bzaVar.d;
-        boolean equals = TextUtils.equals(textView.getText(), charSequence);
-        bzaVar.n = i;
-        if (!equals) {
-            bzaVar.r.e(true, i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
+        e0b e0bVar = this.b;
+        switch (b) {
+            case 0:
+                ye7.t1(e0bVar.a).Z3(tL_payments_paymentResult.updates, false);
+                break;
+            case 1:
+                ye7.t1(e0bVar.a).Z3(tL_payments_paymentResult.updates, false);
+                break;
+            case 2:
+                ye7.t1(e0bVar.a).Z3(tL_payments_paymentResult.updates, false);
+                break;
+            case 3:
+                ye7.t1(e0bVar.a).Z3(tL_payments_paymentResult.updates, false);
+                break;
+            default:
+                ye7.t1(e0bVar.a).Z3(tL_payments_paymentResult.updates, false);
+                break;
         }
-        textView.setText(charSequence);
-        if (charSequence2 == null) {
-            if (bzaVar.f == null) {
-                SpannableString spannableString = new SpannableString("x");
-                bzaVar.f = spannableString;
-                spannableString.setSpan(new ya6(hl.L(55.0f), inVar), 0, bzaVar.f.length(), 33);
-            }
-            charSequence2 = bzaVar.f;
-        }
-        inVar.setText(charSequence2);
-        float f = ob6.a0 ? -1.0f : 1.0f;
-        if (equals) {
-            textView.animate().translationX(f * (i - 1) * hl.L(2.66f)).setDuration(320L).setInterpolator(k43.h).start();
-        } else {
-            textView.setTranslationX(f * (i - 1) * hl.L(2.66f));
-        }
-        bzaVar.h = z;
-        bzaVar.invalidate();
-    }
-
-    @Override // a8c
-    public final boolean c(b8c b8cVar, b8c b8cVar2) {
-        return b8cVar.A == b8cVar2.A && b8cVar.d == b8cVar2.d && TextUtils.equals(b8cVar.n, b8cVar2.n);
-    }
-
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new bza(context, vnbVar);
-    }
-
-    @Override // a8c
-    public final boolean e(b8c b8cVar, b8c b8cVar2) {
-        return b8cVar.d == b8cVar2.d;
     }
 }

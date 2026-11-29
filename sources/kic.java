@@ -1,110 +1,25 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
+import android.graphics.SurfaceTexture;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class kic extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vic b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public interface kic {
+    void onError(mic micVar, Exception exc);
 
-    public /* synthetic */ kic(vic vicVar, byte b) {
-        this.a = b;
-        this.b = vicVar;
-    }
+    void onRenderedFirstFrame();
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vic vicVar = this.b;
-        switch (b) {
-            case 0:
-                View[] viewArr = vicVar.e;
-                View[] viewArr2 = vicVar.e;
-                if (viewArr[1] != null) {
-                    vicVar.H();
-                    vicVar.h.put(vicVar.f[1], viewArr2[1]);
-                    vicVar.removeView(viewArr2[1]);
-                    vicVar.G(viewArr2[0], 0.0f);
-                    viewArr2[1] = null;
-                }
-                vicVar.T = null;
-                vicVar.y(true);
-                lic licVar = vicVar.N;
-                if (licVar != null) {
-                    licVar.w.invalidate();
-                    vicVar.N.w.i1();
-                    vicVar.N.invalidate();
-                }
-                vicVar.v();
-                vicVar.K.e();
-                break;
-            case 1:
-                vicVar.x = null;
-                View[] viewArr3 = vicVar.e;
-                if (viewArr3[1] != null) {
-                    if (!vicVar.G) {
-                        vicVar.H();
-                    }
-                    vicVar.h.put(vicVar.f[1], viewArr3[1]);
-                    vicVar.removeView(viewArr3[1]);
-                    viewArr3[1].setVisibility(8);
-                    viewArr3[1] = null;
-                }
-                vicVar.y = false;
-                vicVar.J = false;
-                lic licVar2 = vicVar.N;
-                if (licVar2 != null) {
-                    licVar2.setEnabled(true);
-                }
-                vicVar.y(false);
-                vicVar.v();
-                vicVar.K.e();
-                break;
-            case 2:
-                vicVar.x = null;
-                View[] viewArr4 = vicVar.e;
-                View view = viewArr4[1];
-                if (view != null) {
-                    vicVar.removeView(view);
-                    viewArr4[1] = null;
-                }
-                vicVar.y = false;
-                lic licVar3 = vicVar.N;
-                if (licVar3 != null) {
-                    licVar3.setEnabled(true);
-                    lic licVar4 = vicVar.N;
-                    licVar4.K = false;
-                    licVar4.a = 1.0f;
-                    licVar4.w.i1();
-                    vicVar.N.invalidate();
-                    break;
-                }
-                break;
-            default:
-                vicVar.x = null;
-                View[] viewArr5 = vicVar.e;
-                if (viewArr5[1] != null) {
-                    if (!vicVar.G) {
-                        vicVar.H();
-                    }
-                    vicVar.h.put(vicVar.f[1], viewArr5[1]);
-                    vicVar.removeView(viewArr5[1]);
-                    viewArr5[1].setVisibility(8);
-                    viewArr5[1] = null;
-                }
-                vicVar.y = false;
-                vicVar.J = false;
-                lic licVar5 = vicVar.N;
-                if (licVar5 != null) {
-                    licVar5.setEnabled(true);
-                }
-                vicVar.y(false);
-                vicVar.v();
-                vicVar.K.e();
-                break;
-        }
-    }
+    void onRenderedFirstFrame(uk ukVar);
+
+    void onSeekFinished(uk ukVar);
+
+    void onSeekStarted(uk ukVar);
+
+    void onStateChanged(boolean z, int i);
+
+    boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture);
+
+    void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture);
+
+    void onVideoSizeChanged(int i, int i2, int i3, float f);
 }

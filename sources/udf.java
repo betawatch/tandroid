@@ -1,38 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.util.Log;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class udf extends ljf {
-    private static final udf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-
-    static {
-        udf udfVar = new udf();
-        zzb = udfVar;
-        ljf.e(udf.class, udfVar);
-    }
-
-    @Override // ljf
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class udf {
+    public static void a(String str) {
+        if (Log.isLoggable("FirebaseAppIndex", 3) ? true : Log.isLoggable("FirebaseAppIndex", 3)) {
+            Log.d("FirebaseAppIndex", str);
         }
-        if (i2 == 2) {
-            return new ilf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", faf.w, "zzg"});
-        }
-        if (i2 == 3) {
-            return new udf();
-        }
-        if (i2 == 4) {
-            return new mdf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

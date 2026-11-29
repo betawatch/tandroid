@@ -1,110 +1,133 @@
 // default package
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import androidx.appcompat.view.menu.ListMenuItemView;
-import java.util.ArrayList;
+import android.util.Pair;
+import java.io.IOException;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class c27 extends BaseAdapter {
-    public final f27 a;
-    public int b = -1;
-    public boolean c;
-    public final boolean d;
-    public final LayoutInflater e;
-    public final int f;
+public final class c27 implements w17, vs3 {
+    public final e27 a;
+    public final /* synthetic */ f27 b;
 
-    public c27(f27 f27Var, LayoutInflater layoutInflater, boolean z, int i) {
-        this.d = z;
-        this.e = layoutInflater;
-        this.a = f27Var;
-        this.f = i;
-        a();
+    public c27(f27 f27Var, e27 e27Var) {
+        this.b = f27Var;
+        this.a = e27Var;
     }
 
-    public final void a() {
-        f27 f27Var = this.a;
-        j27 j27Var = f27Var.v;
-        if (j27Var != null) {
-            f27Var.i();
-            ArrayList arrayList = f27Var.j;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((j27) arrayList.get(i)) == j27Var) {
-                    this.b = i;
-                    return;
+    @Override // vs3
+    public final void I(int i, s17 s17Var) {
+        Pair a = a(i, s17Var);
+        if (a != null) {
+            this.b.j.e(new b27(this, a, (byte) 0));
+        }
+    }
+
+    @Override // vs3
+    public final void N(int i, s17 s17Var, yk2 yk2Var) {
+        Pair a = a(i, s17Var);
+        if (a != null) {
+            this.b.j.e(new aj6(this, a, yk2Var, (byte) 13));
+        }
+    }
+
+    @Override // w17
+    public final void O(int i, s17 s17Var, ic6 ic6Var, hv6 hv6Var, int i2) {
+        Pair a = a(i, s17Var);
+        if (a != null) {
+            this.b.j.e(new o97((Object) this, (Object) a, (Object) ic6Var, (Object) hv6Var, i2, (byte) 22));
+        }
+    }
+
+    public final Pair a(int i, s17 s17Var) {
+        s17 s17Var2;
+        e27 e27Var = this.a;
+        s17 s17Var3 = null;
+        if (s17Var != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= e27Var.c.size()) {
+                    s17Var2 = null;
+                    break;
                 }
+                if (((s17) e27Var.c.get(i2)).d == s17Var.d) {
+                    Object obj = s17Var.a;
+                    Object obj2 = e27Var.b;
+                    int i3 = dj8.n;
+                    s17Var2 = s17Var.a(Pair.create(obj2, obj));
+                    break;
+                }
+                i2++;
             }
+            if (s17Var2 == null) {
+                return null;
+            }
+            s17Var3 = s17Var2;
         }
-        this.b = -1;
+        return Pair.create(Integer.valueOf(i + e27Var.d), s17Var3);
     }
 
-    @Override // android.widget.Adapter
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final j27 getItem(int i) {
-        ArrayList l;
-        boolean z = this.d;
-        f27 f27Var = this.a;
-        if (z) {
-            f27Var.i();
-            l = f27Var.j;
-        } else {
-            l = f27Var.l();
+    @Override // vs3
+    public final void i(int i, s17 s17Var, Exception exc) {
+        Pair a = a(i, s17Var);
+        if (a != null) {
+            this.b.j.e(new aj6(this, a, exc, (byte) 14));
         }
-        int i2 = this.b;
-        if (i2 >= 0 && i >= i2) {
-            i++;
-        }
-        return (j27) l.get(i);
     }
 
-    @Override // android.widget.Adapter
-    public final int getCount() {
-        ArrayList l;
-        boolean z = this.d;
-        f27 f27Var = this.a;
-        if (z) {
-            f27Var.i();
-            l = f27Var.j;
-        } else {
-            l = f27Var.l();
+    @Override // w17
+    public final void j(int i, s17 s17Var, hv6 hv6Var) {
+        Pair a = a(i, s17Var);
+        if (a != null) {
+            this.b.j.e(new z17(this, a, hv6Var, (byte) 1));
         }
-        return this.b < 0 ? l.size() : l.size() - 1;
     }
 
-    @Override // android.widget.Adapter
-    public final long getItemId(int i) {
-        return i;
+    @Override // w17
+    public final void k(int i, s17 s17Var, hv6 hv6Var) {
+        Pair a = a(i, s17Var);
+        if (a != null) {
+            this.b.j.e(new z17(this, a, hv6Var, (byte) 0));
+        }
     }
 
-    @Override // android.widget.Adapter
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        boolean z = false;
-        if (view == null) {
-            view = this.e.inflate(this.f, viewGroup, false);
+    @Override // vs3
+    public final void n(int i, s17 s17Var, int i2) {
+        Pair a = a(i, s17Var);
+        if (a != null) {
+            this.b.j.e(new vc4((Object) this, (Object) a, i2, (byte) 9));
         }
-        int i2 = getItem(i).b;
-        int i3 = i - 1;
-        int i4 = i3 >= 0 ? getItem(i3).b : i2;
-        ListMenuItemView listMenuItemView = (ListMenuItemView) view;
-        if (this.a.m() && i2 != i4) {
-            z = true;
-        }
-        listMenuItemView.setGroupDividerEnabled(z);
-        b37 b37Var = (b37) view;
-        if (this.c) {
-            listMenuItemView.setForceShowIcon(true);
-        }
-        b37Var.a(getItem(i));
-        return view;
     }
 
-    @Override // android.widget.BaseAdapter
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
+    @Override // w17
+    public final void s(int i, s17 s17Var, ic6 ic6Var, hv6 hv6Var) {
+        Pair a = a(i, s17Var);
+        if (a != null) {
+            this.b.j.e(new a27(this, a, ic6Var, hv6Var, (byte) 0));
+        }
+    }
+
+    @Override // w17
+    public final void u(int i, s17 s17Var, ic6 ic6Var, hv6 hv6Var) {
+        Pair a = a(i, s17Var);
+        if (a != null) {
+            this.b.j.e(new a27(this, a, ic6Var, hv6Var, (byte) 1));
+        }
+    }
+
+    @Override // w17
+    public final void w(int i, s17 s17Var, ic6 ic6Var, hv6 hv6Var, IOException iOException, boolean z) {
+        Pair a = a(i, s17Var);
+        if (a != null) {
+            this.b.j.e(new q9a((Object) this, (Object) a, (Object) ic6Var, (Object) hv6Var, (Serializable) iOException, z, (byte) 10));
+        }
+    }
+
+    @Override // vs3
+    public final void y(int i, s17 s17Var) {
+        Pair a = a(i, s17Var);
+        if (a != null) {
+            this.b.j.e(new b27(this, a, (byte) 1));
+        }
     }
 }

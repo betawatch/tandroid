@@ -1,62 +1,116 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Path;
+import android.util.Log;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class y38 extends LinearLayout implements snb {
-    public final p66 a;
-    public final p66 b;
-    public final /* synthetic */ a48 c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class y38 {
+    public char a;
+    public final float[] b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y38(a48 a48Var, Context context) {
-        super(context);
-        vnb vnbVar;
-        vnb vnbVar2;
-        this.c = a48Var;
-        setOrientation(1);
-        int i = aob.d6;
-        h48 h48Var = a48Var.q0;
-        yob.h(i, h48Var.getResourceProvider(), this);
-        de0 de0Var = new de0(getContext());
-        de0Var.setImageDrawable(new b29(R.raw.utyan_draw, hl.L(120.0f), hl.L(120.0f)));
-        addView(de0Var, tre.t(jn7.E1, jn7.E1, 1, 0, 6, 0, 0));
-        Context context2 = getContext();
-        int i2 = aob.y6;
-        vnbVar = ((e) h48Var).resourceProvider;
-        p66 a = zze.a(context2, 14.0f, i2, false, vnbVar);
-        this.a = a;
-        a.setGravity(17);
-        a.setText(ob6.M0(!a48Var.n0 ? 2131750041 : 2131750040, null));
-        addView(a, tre.t(-1, -2, 1, 64, 8, 64, 8));
-        Context context3 = getContext();
-        int i3 = aob.Xc;
-        vnbVar2 = ((e) h48Var).resourceProvider;
-        p66 a2 = zze.a(context3, 14.0f, i3, false, vnbVar2);
-        this.b = a2;
-        a2.setGravity(17);
-        a2.setText(hl.F2(hl.N2(ob6.M0(2131750042, null), -1, 0, new x38(this, (byte) 0), null), true, hl.L(2.6666667f), hl.L(1.33f), 1.0f, R.drawable.msg_mini_forumarrow));
-        addView(a2, tre.t(-1, -2, 1, 32, 4, 32, 24));
+    public y38(y38 y38Var) {
+        this.a = y38Var.a;
+        float[] fArr = y38Var.b;
+        this.b = rye.b(fArr.length, fArr);
     }
 
-    @Override // snb
-    public final void updateColors() {
-        h48 h48Var = this.c.q0;
-        setBackgroundColor(h48Var.getThemedColor(aob.d6));
-        this.a.setTextColor(h48Var.getThemedColor(aob.y6));
-        int i = aob.Xc;
-        int themedColor = h48Var.getThemedColor(i);
-        p66 p66Var = this.b;
-        p66Var.setTextColor(themedColor);
-        p66Var.setLinkTextColor(h48Var.getThemedColor(i));
+    public static void a(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7, boolean z, boolean z2) {
+        double d;
+        double d2;
+        double radians = Math.toRadians(f7);
+        double cos = Math.cos(radians);
+        double sin = Math.sin(radians);
+        double d3 = f;
+        double d4 = f2;
+        double d5 = f5;
+        double d6 = ((d4 * sin) + (d3 * cos)) / d5;
+        double d7 = f6;
+        double d8 = ((d4 * cos) + ((-f) * sin)) / d7;
+        double d9 = f4;
+        double d10 = ((d9 * sin) + (f3 * cos)) / d5;
+        double d11 = ((d9 * cos) + ((-f3) * sin)) / d7;
+        double d12 = d6 - d10;
+        double d13 = d8 - d11;
+        double d14 = (d6 + d10) / 2.0d;
+        double d15 = (d8 + d11) / 2.0d;
+        double d16 = (d13 * d13) + (d12 * d12);
+        if (d16 == 0.0d) {
+            Log.w("PathParser", " Points are coincident");
+            return;
+        }
+        double d17 = (1.0d / d16) - 0.25d;
+        if (d17 < 0.0d) {
+            Log.w("PathParser", "Points are too far apart " + d16);
+            float sqrt = (float) (Math.sqrt(d16) / 1.99999d);
+            a(path, f, f2, f3, f4, f5 * sqrt, sqrt * f6, f7, z, z2);
+            return;
+        }
+        double sqrt2 = Math.sqrt(d17);
+        double d18 = sqrt2 * d12;
+        double d19 = sqrt2 * d13;
+        if (z == z2) {
+            d = d14 - d19;
+            d2 = d15 + d18;
+        } else {
+            d = d14 + d19;
+            d2 = d15 - d18;
+        }
+        double atan2 = Math.atan2(d8 - d2, d6 - d);
+        double atan22 = Math.atan2(d11 - d2, d10 - d) - atan2;
+        if (z2 != (atan22 >= 0.0d)) {
+            atan22 = atan22 > 0.0d ? atan22 - 6.283185307179586d : atan22 + 6.283185307179586d;
+        }
+        double d20 = d * d5;
+        double d21 = d2 * d7;
+        double d22 = (d20 * cos) - (d21 * sin);
+        double d23 = (d21 * cos) + (d20 * sin);
+        int ceil = (int) Math.ceil(Math.abs((atan22 * 4.0d) / 3.141592653589793d));
+        double cos2 = Math.cos(radians);
+        double sin2 = Math.sin(radians);
+        double cos3 = Math.cos(atan2);
+        double sin3 = Math.sin(atan2);
+        double d24 = -d5;
+        double d25 = d24 * cos2;
+        double d26 = d7 * sin2;
+        double d27 = (d25 * sin3) - (d26 * cos3);
+        double d28 = d24 * sin2;
+        double d29 = d7 * cos2;
+        double d30 = atan22 / ceil;
+        double d31 = (cos3 * d29) + (sin3 * d28);
+        double d32 = d3;
+        double d33 = d4;
+        int i = 0;
+        double d34 = atan2;
+        while (i < ceil) {
+            double d35 = d34 + d30;
+            double sin4 = Math.sin(d35);
+            double cos4 = Math.cos(d35);
+            int i2 = ceil;
+            double d36 = (((d5 * cos2) * cos4) + d22) - (d26 * sin4);
+            double d37 = (d29 * sin4) + (d5 * sin2 * cos4) + d23;
+            double d38 = (d25 * sin4) - (d26 * cos4);
+            double d39 = (cos4 * d29) + (sin4 * d28);
+            double d40 = d35 - d34;
+            double tan = Math.tan(d40 / 2.0d);
+            double sqrt3 = ((Math.sqrt(((tan * 3.0d) * tan) + 4.0d) - 1.0d) * Math.sin(d40)) / 3.0d;
+            path.rLineTo(0.0f, 0.0f);
+            path.cubicTo((float) ((d27 * sqrt3) + d32), (float) ((d31 * sqrt3) + d33), (float) (d36 - (sqrt3 * d38)), (float) (d37 - (sqrt3 * d39)), (float) d36, (float) d37);
+            i++;
+            d33 = d37;
+            cos2 = cos2;
+            d28 = d28;
+            d34 = d35;
+            d31 = d39;
+            d32 = d36;
+            ceil = i2;
+            d27 = d38;
+            d30 = d30;
+        }
     }
 
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
+    public y38(char c, float[] fArr) {
+        this.a = c;
+        this.b = fArr;
     }
 }

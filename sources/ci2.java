@@ -1,57 +1,13 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ci2 {
-    public final RectF a = new RectF();
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public int[] i;
-    public int j;
-    public float k;
-    public float l;
-    public float m;
-    public boolean n;
-    public Path o;
-    public float p;
-    public float q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
+public final class ci2 extends q79 {
+    public static final ci2 c;
 
-    public ci2() {
-        Paint paint = new Paint();
-        this.b = paint;
-        Paint paint2 = new Paint();
-        this.c = paint2;
-        Paint paint3 = new Paint();
-        this.d = paint3;
-        this.e = 0.0f;
-        this.f = 0.0f;
-        this.g = 0.0f;
-        this.h = 5.0f;
-        this.p = 1.0f;
-        this.t = jn7.d4;
-        paint.setStrokeCap(Paint.Cap.SQUARE);
-        paint.setAntiAlias(true);
-        paint.setStyle(Paint.Style.STROKE);
-        paint2.setStyle(Paint.Style.FILL);
-        paint2.setAntiAlias(true);
-        paint3.setColor(0);
-    }
-
-    public final void a(int i) {
-        this.j = i;
-        this.u = this.i[i];
+    static {
+        ci2 ci2Var = new ci2();
+        c = ci2Var;
+        ci2Var.setStackTrace(q79.b);
     }
 }

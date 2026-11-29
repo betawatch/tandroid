@@ -1,162 +1,151 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public abstract class y9b extends View {
-    public static final /* synthetic */ int a = 0;
+public final class y9b {
+    public static CharSequence[] y;
+    public int a;
+    public Long b;
+    public Integer c;
+    public Integer d;
+    public boolean e;
+    public TLRPC.Document g;
+    public SpannableStringBuilder k;
+    public String l;
+    public boolean m;
+    public qnb n;
+    public qnb o;
+    public boolean p;
+    public boolean q;
+    public View r;
+    public Runnable s;
+    public int x;
+    public boolean f = true;
+    public final mn h = new mn(0, 350, r53.h);
+    public final v51 i = new v51((View) null);
+    public final hg0 j = brb.Y(553648127, 0, 0);
+    public final Paint t = new Paint(1);
+    public final Paint u = new Paint(1);
+    private final Path v = new Path();
+    public final RectF w = new RectF();
 
-    public static void a(int i, c8b c8bVar) {
-        u9b u9bVar;
-        if (c8bVar != null) {
-            try {
-                String string = uc7.s1(i).Y3.getString("story_privacy2", null);
-                if (string == null) {
-                    u9bVar = new u9b();
-                } else {
-                    SerializedData serializedData = new SerializedData(Utilities.v(string));
-                    u9bVar = b(serializedData);
-                    serializedData.cleanup();
-                    if (u9bVar.f.isEmpty() && u9bVar.b.isEmpty()) {
-                        u9bVar = new u9b();
-                    } else {
-                        HashSet hashSet = new HashSet();
-                        hashSet.addAll(u9bVar.c);
-                        Iterator it = u9bVar.d.values().iterator();
-                        while (it.hasNext()) {
-                            hashSet.addAll((ArrayList) it.next());
-                        }
-                        if (!hashSet.isEmpty()) {
-                            kf7 a0 = kf7.a0(i);
-                            a0.a.c(new a39((Object) a0, (Object) hashSet, i, (byte) 20));
-                        }
-                    }
-                }
-            } catch (Exception e) {
-                cc4.g(e, true);
-                u9bVar = new u9b();
+    public static CharSequence d() {
+        CharSequence[] charSequenceArr = y;
+        if (charSequenceArr == null) {
+            charSequenceArr = new CharSequence[2];
+            y = charSequenceArr;
+        }
+        if (charSequenceArr[0] == null) {
+            charSequenceArr[0] = new SpannableStringBuilder("u");
+            do2 do2Var = new do2(R.drawable.filled_widget_music, 0);
+            do2Var.c(hm.L(16.0f));
+            do2Var.H = 1.0f;
+            float f = -hm.L(1.0f);
+            float L = hm.L(1.0f);
+            do2Var.r = f;
+            do2Var.s = L;
+            ((SpannableStringBuilder) y[0]).setSpan(do2Var, 0, 1, 33);
+        }
+        return y[0];
+    }
+
+    public final void a(Canvas canvas, float f) {
+        Typeface o;
+        float f2;
+        if (this.n == null) {
+            CharSequence charSequence = this.k;
+            if (charSequence == null) {
+                charSequence = "";
             }
-            c8bVar.E0 = u9bVar;
-            c8bVar.F0.clear();
-            c8bVar.F0.addAll(c8bVar.E0.b);
-            if (yac.h(i).p()) {
-                c8bVar.I0 = uc7.s1(i).Y3.getInt("story_period", 86400);
+            if (this.g != null) {
+                o = null;
+                f2 = 12.0f;
             } else {
-                c8bVar.I0 = 86400;
+                o = hm.o();
+                f2 = 14.0f;
             }
+            this.n = new qnb(charSequence, f2, o);
         }
+        if (this.o == null || this.m) {
+            String str = this.l;
+            this.o = new qnb(str != null ? str : "", 14.0f, null);
+        }
+        float d = this.h.d(this.f);
+        Paint paint = this.t;
+        paint.setColor(TLObject.FLAG_30);
+        int min = (int) Math.min(f, Math.max(this.n.c, this.o.c) + hm.U1(d, hm.L(20.0f), hm.L(18.0f)));
+        this.x = min;
+        int U1 = hm.U1(d, hm.L(42.0f), hm.L(22.0f));
+        float f3 = min;
+        RectF rectF = this.w;
+        rectF.set(0.0f, 0.0f, f3, U1);
+        canvas.save();
+        float a = this.i.a(0.02f);
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        float U12 = hm.U1(d, hm.L(5.0f), hm.L(11.0f));
+        canvas.drawRoundRect(rectF, U12, U12, paint);
+        canvas.save();
+        this.v.rewind();
+        this.v.addRoundRect(rectF, U12, U12, Path.Direction.CW);
+        canvas.clipPath(this.v);
+        hg0 hg0Var = this.j;
+        hg0Var.setBounds(0, 0, min, U1);
+        hg0Var.draw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.clipRect(0, 0, hm.L(3.0f), hm.L(42.0f));
+        RectF rectF2 = hm.P;
+        rectF2.set(0.0f, 0.0f, hm.L(10.0f), hm.L(42.0f));
+        Paint paint2 = this.u;
+        paint2.setColor(-1);
+        float f4 = 1.0f - d;
+        paint2.setAlpha((int) (255.0f * f4));
+        canvas.drawRoundRect(rectF2, hm.L(5.0f), hm.L(5.0f), paint2);
+        canvas.restore();
+        int L = min - hm.L(20.0f);
+        if (f3 < f) {
+            L = (int) Math.min(hm.L(12.0f) + L, f - hm.L(20.0f));
+        }
+        qnb qnbVar = this.n;
+        float f5 = L;
+        qnbVar.p = f5;
+        qnbVar.c(hm.U1(d, hm.L(10.0f), hm.L(7.0f)), hm.U1(d, hm.L(12.0f), hm.L(11.0f)), 1.0f, -1, canvas);
+        qnb qnbVar2 = this.o;
+        qnbVar2.p = f5;
+        qnbVar2.c(hm.L(10.0f), hm.L(30.0f), f4, -1, canvas);
+        canvas.restore();
     }
 
-    public static u9b b(SerializedData serializedData) {
-        boolean z = true;
-        int readInt32 = serializedData.readInt32(true);
-        if (serializedData.readInt32(true) != 481674261) {
-            xi4.l("wrong Vector magic in TL_StoryPrivacy");
-            return null;
-        }
-        int readInt322 = serializedData.readInt32(true);
-        ArrayList arrayList = new ArrayList(readInt322);
-        for (int i = 0; i < readInt322; i++) {
-            arrayList.add(TLRPC.InputUser.TLdeserialize(serializedData, serializedData.readInt32(true), true));
-        }
-        if (serializedData.readInt32(true) != 481674261) {
-            xi4.l("wrong Vector magic in TL_StoryPrivacy (2)");
-            return null;
-        }
-        int readInt323 = serializedData.readInt32(true);
-        ArrayList arrayList2 = new ArrayList(readInt323);
-        for (int i2 = 0; i2 < readInt323; i2++) {
-            arrayList2.add(Long.valueOf(serializedData.readInt64(true)));
-        }
-        if (serializedData.readInt32(true) != 481674261) {
-            xi4.l("wrong Vector magic in TL_StoryPrivacy (3)");
-            return null;
-        }
-        int readInt324 = serializedData.readInt32(true);
-        HashMap hashMap = new HashMap();
-        int i3 = 0;
-        while (i3 < readInt324) {
-            long readInt64 = serializedData.readInt64(z);
-            if (serializedData.readInt32(z) != 481674261) {
-                xi4.l("wrong Vector magic in TL_StoryPrivacy (4)");
-                return null;
-            }
-            int readInt325 = serializedData.readInt32(z);
-            ArrayList arrayList3 = new ArrayList(readInt325);
-            int i4 = 0;
-            while (i4 < readInt325) {
-                arrayList3.add(Long.valueOf(serializedData.readInt64(z)));
-                i4++;
-                z = true;
-            }
-            hashMap.put(Long.valueOf(readInt64), arrayList3);
-            i3++;
-            z = true;
-        }
-        HashSet hashSet = new HashSet();
-        hashSet.addAll(arrayList2);
-        Iterator it = hashMap.values().iterator();
-        while (it.hasNext()) {
-            hashSet.addAll((ArrayList) it.next());
-        }
-        u9b u9bVar = new u9b(readInt32, arrayList, 0);
-        ArrayList arrayList4 = u9bVar.c;
-        arrayList4.clear();
-        arrayList4.addAll(arrayList2);
-        HashMap hashMap2 = u9bVar.d;
-        hashMap2.clear();
-        hashMap2.putAll(hashMap);
-        return u9bVar;
+    public final int b() {
+        return hm.L(this.f ? 22.0f : 42.0f);
     }
 
-    public static void c(SerializedData serializedData, u9b u9bVar) {
-        int i = u9bVar.a;
-        HashMap hashMap = u9bVar.d;
-        ArrayList arrayList = u9bVar.c;
-        serializedData.writeInt32(i);
-        serializedData.writeInt32(Vector.constructor);
-        ArrayList arrayList2 = u9bVar.e;
-        serializedData.writeInt32(arrayList2.size());
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            ((TLRPC.InputUser) obj).serializeToStream(serializedData);
+    public final void c() {
+        if (this.p || this.q || this.b == null || this.c == null || this.r == null) {
+            return;
         }
-        serializedData.writeInt32(Vector.constructor);
-        serializedData.writeInt32(arrayList.size());
-        int size2 = arrayList.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList.get(i3);
-            i3++;
-            serializedData.writeInt64(((Long) obj2).longValue());
-        }
-        serializedData.writeInt32(Vector.constructor);
-        serializedData.writeInt32(hashMap.size());
-        for (Map.Entry entry : hashMap.entrySet()) {
-            serializedData.writeInt64(((Long) entry.getKey()).longValue());
-            serializedData.writeInt32(Vector.constructor);
-            serializedData.writeInt32(((ArrayList) entry.getValue()).size());
-            ArrayList arrayList3 = (ArrayList) entry.getValue();
-            int size3 = arrayList3.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj3 = arrayList3.get(i4);
-                i4++;
-                serializedData.writeInt64(((Long) obj3).longValue());
-            }
+        this.q = true;
+        ye7.t1(this.a).P1().f0(this.c.intValue(), this.b.longValue(), new kk9(this, (byte) 14));
+    }
+
+    public final void e(float f, float f2, boolean z) {
+        this.i.c(z);
+        int[] iArr = z ? new int[]{android.R.attr.state_pressed, android.R.attr.state_enabled} : new int[0];
+        hg0 hg0Var = this.j;
+        hg0Var.setState(iArr);
+        if (z) {
+            hg0Var.setHotspot(f, f2);
         }
     }
 }

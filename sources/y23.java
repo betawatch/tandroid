@@ -1,80 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.credentials.CreateCredentialRequest;
-import android.credentials.CredentialManager;
-import android.credentials.CredentialOption;
-import android.credentials.GetCredentialRequest;
-import android.graphics.drawable.Icon;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.CancellationSignal;
-import android.text.TextUtils;
-import java.util.concurrent.Executor;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class y23 implements k23 {
-    public final CredentialManager a;
+public final class y23 extends b23 {
+    public static final /* synthetic */ int b = 0;
+    public static final /* synthetic */ int c = 0;
 
-    public y23(Context context) {
-        context.getClass();
-        this.a = (CredentialManager) context.getSystemService("credential");
-    }
-
-    @Override // k23
-    public final boolean isAvailableOnDevice() {
-        return Build.VERSION.SDK_INT >= 34 && this.a != null;
-    }
-
-    @Override // k23
-    public final void onCreateCredential(Context context, b13 b13Var, CancellationSignal cancellationSignal, Executor executor, h23 h23Var) {
-        context.getClass();
-        zm9 zm9Var = (zm9) h23Var;
-        CredentialManager credentialManager = this.a;
-        if (credentialManager == null) {
-            zm9Var.B(new v03("Your device doesn't support credential manager", (byte) 3));
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public y23(i1 i1Var, String str) {
+        super(str, r2);
+        String concat = "androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(i1Var.a);
+        if (concat.length() > 0) {
             return;
         }
-        x23 x23Var = new x23(zm9Var, (t13) b13Var, this);
-        credentialManager.getClass();
-        Bundle bundle = b13Var.a;
-        j5 j5Var = b13Var.c;
-        Bundle bundle2 = new Bundle();
-        bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_ID", j5Var.b);
-        String str = j5Var.c;
-        if (!TextUtils.isEmpty(str)) {
-            bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_DISPLAY_NAME", str);
-        }
-        bundle2.putParcelable("androidx.credentials.BUNDLE_KEY_CREDENTIAL_TYPE_ICON", Icon.createWithResource(context, R.drawable.adx_ic_passkey));
-        bundle.putBundle("androidx.credentials.BUNDLE_KEY_REQUEST_DISPLAY_INFO", bundle2);
-        CreateCredentialRequest.Builder alwaysSendAppInfoToProvider = new CreateCredentialRequest.Builder("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle, b13Var.b).setIsSystemProviderRequired(false).setAlwaysSendAppInfoToProvider(true);
-        alwaysSendAppInfoToProvider.getClass();
-        CreateCredentialRequest build = alwaysSendAppInfoToProvider.build();
-        build.getClass();
-        credentialManager.createCredential(context, build, cancellationSignal, executor, x23Var);
-    }
-
-    @Override // k23
-    public final void onGetCredential(Context context, av4 av4Var, CancellationSignal cancellationSignal, Executor executor, h23 h23Var) {
-        executor.getClass();
-        CredentialManager credentialManager = this.a;
-        if (credentialManager == null) {
-            h23Var.B(new xu4("Your device doesn't support credential manager", (byte) 3));
-            return;
-        }
-        x23 x23Var = new x23(h23Var, this);
-        credentialManager.getClass();
-        Bundle l = bs2.l("androidx.credentials.BUNDLE_KEY_PREFER_IDENTITY_DOC_UI", false);
-        l.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", av4Var.b);
-        l.putParcelable("androidx.credentials.BUNDLE_KEY_PREFER_UI_BRANDING_COMPONENT_NAME", null);
-        GetCredentialRequest.Builder builder = new GetCredentialRequest.Builder(l);
-        for (j23 j23Var : av4Var.a) {
-            builder.addCredentialOption(new CredentialOption.Builder(j23Var.a, j23Var.b, j23Var.c).setIsSystemProviderRequired(false).setAllowedProviders(j23Var.d).build());
-        }
-        GetCredentialRequest build = builder.build();
-        build.getClass();
-        credentialManager.getCredential(context, build, cancellationSignal, executor, x23Var);
+        no5.i("type must not be empty");
+        throw null;
     }
 }

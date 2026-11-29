@@ -1,43 +1,55 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public abstract class nj9 {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b = new HashMap();
+public final class nj9 extends Drawable {
+    public boolean c;
+    public final Paint a = new Paint(1);
+    public final mn b = new mn(new j89(this, 9), 420, r53.h, 0);
+    public int d = op7.d4;
 
-    public static synchronized void a(ArrayList arrayList, ArrayList arrayList2) {
-        synchronized (nj9.class) {
-            a.clear();
-            b.clear();
-            int i = 0;
-            if (arrayList != null) {
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    TLRPC.Photo photo = (TLRPC.Photo) obj;
-                    if (photo != null) {
-                        a.put(Long.valueOf(photo.id), photo);
-                    }
-                }
-            }
-            if (arrayList2 != null) {
-                int size2 = arrayList2.size();
-                while (i < size2) {
-                    Object obj2 = arrayList2.get(i);
-                    i++;
-                    TLRPC.Document document = (TLRPC.Document) obj2;
-                    if (document != null) {
-                        b.put(Long.valueOf(document.id), document);
-                    }
-                }
-            }
+    public nj9(int i) {
+        a(i);
+    }
+
+    public final void a(int i) {
+        this.a.setColor(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float d = this.b.d(this.c);
+        if (d <= 0.0f) {
+            return;
         }
+        Paint paint = this.a;
+        paint.setAlpha((int) (this.d * d));
+        paint.setShadowLayer(hm.L(12.0f) * d, 0.0f, hm.L(3.0f), brb.p1(d, 805306368));
+        Rect bounds = getBounds();
+        float L = hm.L(8.0f) * d;
+        float L2 = hm.L(0.0f) * d;
+        float L3 = hm.L(12.0f) * d;
+        canvas.drawRoundRect(bounds.left + L, bounds.top + L2, bounds.right - L, (hm.L(6.0f) * d) + (bounds.bottom - L2), L3, L3, paint);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

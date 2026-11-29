@@ -1,23 +1,45 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
-import java.util.function.LongSupplier;
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class os2 extends ai6 {
-    public final TimeUnit j;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class os2 {
+    public static final SparseArray e = new SparseArray();
+    public static final ArrayList f = new ArrayList();
+    public final int a;
+    public final boolean b;
+    public final int c;
+    public final boolean d;
 
-    public os2(String str, LongSupplier longSupplier, TimeUnit timeUnit, int i) {
-        super(str, longSupplier, 0L, Long.MAX_VALUE, i);
-        this.j = timeUnit;
+    /* JADX WARN: Multi-variable type inference failed */
+    public os2(int i, int i2) {
+        if (i == -2) {
+            this.d = true;
+            i = -1;
+        }
+        this.a = i;
+        Integer valueOf = Integer.valueOf(i);
+        this.b = i2;
+        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
     }
 
-    public final long g(TimeUnit timeUnit) {
-        return timeUnit.convert(f(), this.j);
+    public final void a() {
+        if (e.indexOfKey(this.c) >= 0) {
+            return;
+        }
+        ArrayList arrayList = f;
+        if (arrayList.contains(Integer.valueOf(this.c))) {
+            return;
+        }
+        arrayList.add(Integer.valueOf(this.c));
+        Utilities.e.c(new rd2(this, (byte) 16));
     }
 
-    public final String toString() {
-        return this.a + "=" + f() + " " + this.j;
+    public final int hashCode() {
+        return this.c;
     }
 }

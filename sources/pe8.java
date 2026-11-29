@@ -1,54 +1,50 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Looper;
-import j$.util.DesugarCollections;
-import java.util.Map;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class pe8 {
-    public byte a;
-    public Object b;
-    public Object c;
-
-    public pe8() {
-        this.b = DesugarCollections.synchronizedMap(new qs(0));
-        this.a = (byte) 0;
-    }
-
-    public final void a(String str, c36 c36Var) {
-        Map map = (Map) this.b;
-        if (map.containsKey(str)) {
-            lq5.j(qu6.o("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
-            return;
-        }
-        map.put(str, c36Var);
-        if (this.a > 0) {
-            new b99(Looper.getMainLooper(), (byte) 4).post(new uy1((Object) this, (Object) c36Var, (Object) str, (byte) 5));
-        }
-    }
-
-    public final void b(Bundle bundle) {
-        this.a = (byte) 1;
-        this.c = bundle;
-        for (Map.Entry entry : ((Map) this.b).entrySet()) {
-            ((c36) entry.getValue()).onCreate(bundle != null ? bundle.getBundle((String) entry.getKey()) : null);
-        }
-    }
-
-    public final void c(Bundle bundle) {
-        if (bundle != null) {
-            for (Map.Entry entry : ((Map) this.b).entrySet()) {
-                Bundle bundle2 = new Bundle();
-                ((c36) entry.getValue()).onSaveInstanceState(bundle2);
-                bundle.putBundle((String) entry.getKey(), bundle2);
-            }
-        }
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class pe8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ PhotoViewer c;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public pe8(int i) {
-        this.a = i;
+    public /* synthetic */ pe8(PhotoViewer photoViewer, int i, byte b) {
+        this.a = b;
+        this.c = photoViewer;
+        this.b = i;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        byte b2 = this.b;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 0:
+                qe8 qe8Var = photoViewer.O1;
+                qe8Var.e.setVisibility(0);
+                FrameLayout frameLayout = qe8Var.r;
+                frameLayout.setVisibility(0);
+                frameLayout.setTranslationY(hm.L(18.0f));
+                ViewPropertyAnimator translationY = frameLayout.animate().alpha(1.0f).translationY(0.0f);
+                r53 r53Var = r53.h;
+                um8.t(translationY, r53Var, 320L);
+                qe8Var.x.animate().alpha(1.0f).translationX(0.0f).setInterpolator(r53Var).setDuration(320L).start();
+                photoViewer.t4 = b2;
+                photoViewer.p6 = null;
+                photoViewer.n6 = -1;
+                break;
+            default:
+                photoViewer.t4 = b2;
+                photoViewer.p6 = null;
+                photoViewer.n6 = -1;
+                break;
+        }
     }
 }

@@ -1,57 +1,32 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ax0 implements Runnable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ax0 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nx0 b;
+    public final /* synthetic */ wx0 b;
 
-    public /* synthetic */ ax0(nx0 nx0Var, byte b) {
+    public /* synthetic */ ax0(wx0 wx0Var, byte b) {
         this.a = b;
-        this.b = nx0Var;
+        this.b = wx0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        nx0 nx0Var = this.b;
+        wx0 wx0Var = this.b;
         switch (b) {
             case 0:
-                ex0 ex0Var = nx0Var.c;
-                hl.B2(ex0Var);
-                nx0Var.i1.getLayoutContainer().addView(ex0Var);
-                break;
-            case 1:
-                nx0Var.dismiss();
-                break;
-            case 2:
-                try {
-                    nx0Var.H();
-                    break;
-                } catch (Exception e) {
-                    cc4.g(e, true);
-                    return;
-                }
-            case 3:
-                nx0Var.dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(new PremiumPreviewFragment(0, "create_bot"));
+                mw0 webView = wx0Var.E.getWebView();
+                if (webView != null) {
+                    webView.reload();
                     break;
                 }
-                break;
-            case 4:
-                nx0Var.dismiss();
-                jn7.f(yac.t0).k(jn7.V2, new Object[0]);
-                hl.d3(new pg6((byte) 18), 220L);
                 break;
             default:
-                nx0Var.c0 = true;
-                nx0Var.d0 = true;
+                wx0Var.w();
                 break;
         }
     }

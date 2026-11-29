@@ -1,46 +1,10 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class uj {
-    public final long a;
-    public final asb b;
-    public final int c;
-    public final vz6 d;
-    public final long e;
-    public final asb f;
-    public final int g;
-    public final vz6 h;
-    public final long i;
-    public final long j;
-
-    public uj(long j, asb asbVar, int i, vz6 vz6Var, long j2, asb asbVar2, int i2, vz6 vz6Var2, long j3, long j4) {
-        this.a = j;
-        this.b = asbVar;
-        this.c = i;
-        this.d = vz6Var;
-        this.e = j2;
-        this.f = asbVar2;
-        this.g = i2;
-        this.h = vz6Var2;
-        this.i = j3;
-        this.j = j4;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || uj.class != obj.getClass()) {
-            return false;
-        }
-        uj ujVar = (uj) obj;
-        return this.a == ujVar.a && this.c == ujVar.c && this.e == ujVar.e && this.g == ujVar.g && this.i == ujVar.i && this.j == ujVar.j && this.b.equals(ujVar.b) && Objects.equals(this.d, ujVar.d) && Objects.equals(this.f, ujVar.f) && Objects.equals(this.h, ujVar.h);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), this.b, Integer.valueOf(this.c), this.d, Long.valueOf(this.e), this.f, Integer.valueOf(this.g), this.h, Long.valueOf(this.i), Long.valueOf(this.j));
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class uj extends ns7 {
+    @Override // ns7
+    public final CharSequence d(int i) {
+        return nd6.G(i + 1, "Times", new Object[0]);
     }
 }

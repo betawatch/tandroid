@@ -1,67 +1,101 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ee7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kf7 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ ArrayList d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ee7 {
+    public static int q = 10;
+    public int a;
+    public String b;
+    public int d;
+    public volatile int e;
+    public int f;
+    public int g;
+    public int m;
+    public boolean n;
+    public final int o;
+    public boolean p;
+    public ArrayList c = new ArrayList();
+    public ArrayList h = new ArrayList();
+    public ArrayList i = new ArrayList();
+    public final LongSparseIntArray j = new LongSparseIntArray();
+    public final ArrayList k = new ArrayList();
+    public final ArrayList l = new ArrayList();
 
-    public /* synthetic */ ee7(kf7 kf7Var, ArrayList arrayList, ArrayList arrayList2, byte b) {
-        this.a = b;
-        this.b = kf7Var;
-        this.c = arrayList;
-        this.d = arrayList2;
+    public ee7() {
+        int i = q;
+        q = i + 1;
+        this.o = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        ArrayList arrayList2 = this.c;
-        kf7 kf7Var = this.b;
-        switch (b) {
-            case 0:
-                if (!arrayList2.isEmpty()) {
-                    kf7Var.getMessagesController().j4(arrayList2, true);
-                }
-                if (arrayList.isEmpty()) {
-                    return;
-                }
-                kf7Var.getMessagesController().c4(arrayList, true);
-                return;
-            default:
-                SQLitePreparedStatement sQLitePreparedStatement = null;
-                try {
-                    try {
-                        sQLitePreparedStatement = kf7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
-                        int size = arrayList2.size();
-                        for (int i = 0; i < size; i++) {
-                            sQLitePreparedStatement.requery();
-                            sQLitePreparedStatement.bindInteger(1, ((Integer) arrayList.get(i)).intValue());
-                            sQLitePreparedStatement.bindLong(2, ((Long) arrayList2.get(i)).longValue());
-                            sQLitePreparedStatement.step();
-                        }
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    } catch (Exception e) {
-                        kf7Var.p(e, true);
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                            return;
-                        }
-                        return;
-                    }
-                } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
-                }
+    public final boolean a(k5 k5Var, long j) {
+        TLRPC.Dialog dialog = (TLRPC.Dialog) ye7.t1(k5Var.a).R.f(j);
+        if (dialog == null) {
+            return false;
         }
+        return b(k5Var, j, dialog, false);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0070, code lost:
+    
+        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogCommunity ? r3.W0(r13) == 0 && !r13.unread_mark && r13.unread_mentions_count == 0 : !r3.t2(r13)) == false) goto L33;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(k5 k5Var, long j, TLRPC.Dialog dialog, boolean z) {
+        TLRPC.Chat N0;
+        int i = k5Var.a;
+        if (!ye7.t1(i).E2(j) && !this.i.contains(Long.valueOf(j))) {
+            if (!this.h.contains(Long.valueOf(j))) {
+                if (dialog.folder_id == 0 || (this.g & 128) == 0) {
+                    ye7 t1 = ye7.t1(i);
+                    rw2 r = rw2.r(i);
+                    if ((this.g & 32) == 0 || !t1.q2(dialog.id, 0L, null) || dialog.unread_mentions_count != 0) {
+                        if (!z && (this.g & 64) != 0) {
+                        }
+                        if (j > 0) {
+                            TLRPC.User Y1 = t1.Y1(Long.valueOf(j));
+                            if (Y1 != null) {
+                                if (!Y1.bot) {
+                                }
+                            }
+                        } else if (j < 0 && (N0 = t1.N0(Long.valueOf(-j))) != null) {
+                            if (de2.Y(N0)) {
+                                int i2 = this.g;
+                                int i3 = ye7.u5;
+                                if ((i2 & i3) == i3) {
+                                }
+                            } else if (de2.X(i, N0) || (!de2.T(N0) || N0.megagroup ? (this.g & 4) == 0 : (this.g & 8) == 0)) {
+                            }
+                        }
+                    }
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean c() {
+        int i = this.g;
+        int i2 = ye7.t5;
+        return (i & 512) > 0;
+    }
+
+    public final boolean d() {
+        return this.a == 0;
+    }
+
+    public final boolean e() {
+        if (!c()) {
+            return false;
+        }
+        int i = this.g;
+        int i2 = ye7.t5;
+        return (i & 1024) > 0;
     }
 }

@@ -1,40 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class dr1 extends ayb {
-    public final /* synthetic */ zu1 e;
+public final class dr1 extends l11 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ bd2 f;
+    public final /* synthetic */ zv1 g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dr1(zu1 zu1Var, Context context, int i, vnb vnbVar) {
-        super(i, vnbVar, context);
-        this.e = zu1Var;
+    public /* synthetic */ dr1(zv1 zv1Var, int i, bd2 bd2Var, byte b) {
+        this.d = b;
+        this.g = zv1Var;
+        this.e = i;
+        this.f = bd2Var;
     }
 
-    @Override // ayb, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() == 0.0f) {
-            return false;
+    @Override // l11
+    public final void c(boolean z) {
+        switch (this.d) {
+            case 0:
+                if (!z) {
+                    hm.d3(new ze((Object) this, this.e, (byte) 16), 240L);
+                    break;
+                }
+                break;
+            case 1:
+                if (!z) {
+                    hm.d3(new ze((Object) this, this.e, (byte) 18), 240L);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    hm.d3(new ze((Object) this, this.e, (byte) 19), 240L);
+                    break;
+                }
+                break;
         }
-        zu1 zu1Var = this.e;
-        aVar = ((e) zu1Var).actionBar;
-        if (aVar.z() || zu1Var.c8()) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            invalidate();
+    @Override // l11
+    public final void d() {
+        byte b = this.d;
+        bd2 bd2Var = this.f;
+        int i = this.e;
+        zv1 zv1Var = this.g;
+        switch (b) {
+            case 0:
+                zv1Var.oc = i;
+                zv1Var.pc = 6;
+                bd2Var.invalidate();
+                break;
+            case 1:
+                zv1Var.oc = i;
+                zv1Var.pc = 5;
+                zv1Var.rc = null;
+                bd2Var.invalidate();
+                break;
+            default:
+                zv1Var.oc = i;
+                zv1Var.pc = 7;
+                bd2Var.invalidate();
+                break;
         }
-        super.setTranslationY(f);
     }
 }

@@ -1,70 +1,90 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.util.Base64;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.p;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w18 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+public final class w18 implements o33 {
+    public final /* synthetic */ kj6 a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ w18(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    public w18(kj6 kj6Var, Context context, int i) {
+        this.a = kj6Var;
+        this.b = context;
+        this.c = i;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 0;
-        final p pVar = this.b;
-        switch (b) {
-            case 0:
-                hl.c3(new Runnable() { // from class: d28
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        p pVar2 = pVar;
-                        switch (b3) {
-                            case 0:
-                                pVar2.p0(tLObject2);
-                                break;
-                            default:
-                                pVar2.r0(tLObject2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                hl.c3(new c28(pVar, tL_error, tLObject, b2));
-                break;
-            case 2:
-                hl.c3(new ql7(pVar, tL_error, (byte) 25));
-                break;
-            default:
-                final byte b3 = 1;
-                hl.c3(new Runnable() { // from class: d28
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        p pVar2 = pVar;
-                        switch (b32) {
-                            case 0:
-                                pVar2.p0(tLObject2);
-                                break;
-                            default:
-                                pVar2.r0(tLObject2);
-                                break;
-                        }
-                    }
-                });
-                break;
+    @Override // o33
+    public final void a(Object obj) {
+        qw4 qw4Var = (qw4) obj;
+        boolean z = qw4Var instanceof to7;
+        kj6 kj6Var = this.a;
+        if (z) {
+            kj6Var.a(0L, null, "EMPTY");
+            return;
+        }
+        if (qw4Var instanceof nw4) {
+            kj6Var.a(0L, null, "CANCELLED");
+        } else if (qw4Var instanceof rw4) {
+            kj6Var.a(0L, null, "CANCELLED");
+        } else if (qw4Var != null) {
+            kj6Var.a(0L, null, qw4Var.getMessage());
+        }
+    }
+
+    @Override // o33
+    public final void onResult(Object obj) {
+        final kj6 kj6Var = this.a;
+        k33 k33Var = ((tw4) obj).a;
+        TL_account.finishPasskeyLogin finishpasskeylogin = new TL_account.finishPasskeyLogin();
+        finishpasskeylogin.credential = new TL_account.inputPasskeyCredentialPublicKey();
+        try {
+            JSONObject jSONObject = new JSONObject(((Bundle) k33Var.a).getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON"));
+            finishpasskeylogin.credential.id = jSONObject.getString("id");
+            finishpasskeylogin.credential.raw_id = jSONObject.getString("rawId");
+            JSONObject jSONObject2 = jSONObject.getJSONObject("response");
+            TL_account.inputPasskeyResponseLogin inputpasskeyresponselogin = new TL_account.inputPasskeyResponseLogin();
+            TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
+            inputpasskeyresponselogin.client_data = tL_dataJSON;
+            tL_dataJSON.data = new String(Base64.decode(jSONObject2.getString("clientDataJSON"), 8));
+            inputpasskeyresponselogin.authenticator_data = Base64.decode(jSONObject2.getString("authenticatorData"), 8);
+            inputpasskeyresponselogin.signature = Base64.decode(jSONObject2.getString("signature"), 8);
+            String str = new String(Base64.decode(jSONObject2.getString("userHandle"), 8));
+            inputpasskeyresponselogin.user_handle = str;
+            int parseInt = Integer.parseInt(str.split(":")[0]);
+            final long parseLong = Long.parseLong(inputpasskeyresponselogin.user_handle.split(":")[1]);
+            finishpasskeylogin.credential.response = inputpasskeyresponselogin;
+            ie ieVar = new ie(3, null, this.b);
+            ieVar.q(500L);
+            int i = this.c;
+            if (parseInt != ConnectionsManager.getInstance(i).getCurrentDatacenterId()) {
+                int currentDatacenterId = ConnectionsManager.getInstance(i).getCurrentDatacenterId();
+                long currentAuthKeyId = ConnectionsManager.getInstance(i).getCurrentAuthKeyId();
+                ConnectionsManager.getInstance(i).setDefaultDatacenterId(parseInt);
+                finishpasskeylogin.flags |= 1;
+                finishpasskeylogin.from_dc_id = currentDatacenterId;
+                finishpasskeylogin.from_auth_key_id = currentAuthKeyId;
+            }
+            final int sendRequestTyped = ConnectionsManager.getInstance(i).sendRequestTyped(finishpasskeylogin, new lc((byte) 0), new ax4(ieVar, kj6Var, parseLong, (byte) 4), parseInt, 72);
+            final int i2 = this.c;
+            ieVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: v18
+                @Override // android.content.DialogInterface.OnCancelListener
+                public final void onCancel(DialogInterface dialogInterface) {
+                    ConnectionsManager.getInstance(i2).cancelRequest(sendRequestTyped, true);
+                    kj6Var.a(Long.valueOf(parseLong), null, "CANCELLED");
+                }
+            });
+        } catch (Exception e) {
+            fd4.g(e, true);
+            kj6Var.a(0L, null, e.getMessage());
         }
     }
 }

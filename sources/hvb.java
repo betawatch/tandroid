@@ -1,48 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public enum hvb extends rwb {
-    public hvb() {
-        super("AttributeValue_singleQuoted", 38);
+import android.graphics.RectF;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class hvb {
+    public int a;
+    public boolean b;
+    public kvb c;
+    public String d;
+    public long e;
+    public long f;
+    public float g;
+    public float h;
+    public float i;
+    public final RectF j = new RectF();
+    public final mn k;
+    public final /* synthetic */ mvb l;
+
+    public hvb(mvb mvbVar) {
+        this.l = mvbVar;
+        this.k = new mn(360L, mvbVar, r53.h);
     }
 
-    @Override // rwb
-    public final void c(bub bubVar, ik1 ik1Var) {
-        String g = ik1Var.g(rwb.F0);
-        int length = g.length();
-        wtb wtbVar = bubVar.i;
-        if (length > 0) {
-            wtbVar.w(g);
-        } else {
-            wtbVar.j = true;
-        }
-        char d = ik1Var.d();
-        if (d == 0) {
-            bubVar.m(this);
-            bubVar.i.v((char) 65533);
-            return;
-        }
-        if (d == 65535) {
-            bubVar.l(this);
-            bubVar.c = rwb.a;
-            return;
-        }
-        if (d != '&') {
-            if (d != '\'') {
-                bubVar.i.v(d);
-                return;
-            } else {
-                bubVar.c = rwb.e0;
-                return;
+    public final void a(boolean z) {
+        mvb mvbVar = this.l;
+        if (mvbVar.getMeasuredWidth() > 0) {
+            kvb kvbVar = this.c;
+            if (kvbVar != null) {
+                if (!z) {
+                    return;
+                }
+                kvbVar.a();
+                this.c = null;
             }
+            Long l = null;
+            boolean z2 = this.b;
+            String str = this.d;
+            int i = mvbVar.w1;
+            int i2 = mvbVar.z1;
+            int i3 = (i - i2) - i2;
+            int L = hm.L(38.0f);
+            long j = this.e;
+            if (j > 2) {
+                l = Long.valueOf(j);
+            }
+            this.c = new kvb(mvbVar, z2, str, i3, L, l, mvbVar.getMaxScrollDuration(), mvbVar.a1, mvbVar.b1, new bab(this, (byte) 28));
         }
-        int[] c = bubVar.c('\'', true);
-        wtb wtbVar2 = bubVar.i;
-        if (c != null) {
-            wtbVar2.x(c);
-        } else {
-            wtbVar2.v('&');
+    }
+
+    public final void b() {
+        mvb mvbVar = this.l;
+        ArrayList arrayList = mvbVar.r;
+        int i = this.a;
+        if (i < 0 || i >= arrayList.size()) {
+            return;
         }
+        fvb fvbVar = (fvb) arrayList.get(this.a);
+        if (mvbVar.getMeasuredWidth() <= 0 || fvbVar != null) {
+            return;
+        }
+        arrayList.set(this.a, new fvb(mvbVar, this.d, (mvbVar.getMeasuredWidth() - mvbVar.getPaddingLeft()) - mvbVar.getPaddingRight()));
     }
 }

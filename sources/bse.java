@@ -1,22 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class bse {
-    public static Parcelable a(Parcelable parcelable, Parcelable.Creator creator) {
-        if (parcelable == null) {
-            return null;
+public final class bse implements et7 {
+    public static final bse a = new bse();
+
+    static {
+        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)));
+    }
+
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        Parcel obtain = Parcel.obtain();
-        try {
-            parcelable.writeToParcel(obtain, 0);
-            obtain.setDataPosition(0);
-            return (Parcelable) creator.createFromParcel(obtain);
-        } finally {
-            obtain.recycle();
-        }
+        throw null;
     }
 }

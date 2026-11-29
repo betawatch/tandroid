@@ -1,66 +1,7 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.View;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public abstract class xma extends wma {
-    public Activity g0;
-    public final Rect h0;
-    public int i0;
-    public boolean j0;
-
-    public xma(Context context, Activity activity) {
-        super(context, null);
-        this.h0 = new Rect();
-        setActivity(activity);
-    }
-
-    @Override // wma
-    public int Q() {
-        View rootView = getRootView();
-        Rect rect = this.h0;
-        getWindowVisibleDisplayFrame(rect);
-        if (this.j0) {
-            return ((rootView.getHeight() - (rect.top != 0 ? hl.m : 0)) - hl.o1(rootView)) - (rect.bottom - rect.top);
-        }
-        int height = (this.g0.getWindow().getDecorView().getHeight() - hl.o1(rootView)) - rootView.getBottom();
-        if (height <= Math.max(hl.L(10.0f), hl.m)) {
-            return 0;
-        }
-        return height;
-    }
-
-    @Override // wma
-    public void R() {
-        if (this.n == null && this.r.isEmpty()) {
-            return;
-        }
-        this.i0 = Q();
-        Point point = hl.q;
-        post(new q38((byte) 16, (Object) this, point.x > point.y));
-    }
-
-    @Override // wma
-    public int getKeyboardHeight() {
-        return this.i0;
-    }
-
-    @Override // wma, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        R();
-    }
-
-    public void setActivity(Activity activity) {
-        this.g0 = activity;
-    }
-
-    public void setWithoutWindow(boolean z) {
-        this.j0 = z;
-    }
+public interface xma {
+    void a(gf6 gf6Var);
 }

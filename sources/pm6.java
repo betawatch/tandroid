@@ -1,23 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class pm6 {
-    public static final pm6 i = new pm6(-9223372036854775807L, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, 0);
-    public final long a;
-    public final long b;
-    public final long c;
-    public long e;
-    public int f;
-    public boolean g;
-    public final jq d = new jq();
-    public long h = -9223372036854775807L;
+import java.util.Map;
 
-    public pm6(long j, long j2, long j3, long j4, int i2) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.e = j4;
-        this.f = i2;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class pm6 implements gt4 {
+    public final /* synthetic */ rm6 a;
+
+    public pm6(rm6 rm6Var) {
+        this.a = rm6Var;
+    }
+
+    @Override // gt4
+    public final Object apply(Object obj) {
+        Map.Entry entry = (Map.Entry) obj;
+        rm6 rm6Var = this.a;
+        rm6Var.getClass();
+        entry.getClass();
+        return new om6(entry, rm6Var);
     }
 }

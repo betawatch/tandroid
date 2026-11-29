@@ -1,59 +1,64 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
+import java.lang.reflect.Field;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ddc extends c4 {
-    public static final Parcelable.Creator<ddc> CREATOR = new hud(7);
-    public final String a;
-    public final String b;
-
-    public ddc(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            String str = this.a;
-            if (str != null) {
-                jSONObject.put("adTagUrl", str);
-            }
-            String str2 = this.b;
-            if (str2 != null) {
-                jSONObject.put("adsResponse", str2);
-            }
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ddc)) {
+public final class ddc extends edc {
+    @Override // edc
+    public final boolean h() {
+        if (!super.h()) {
             return false;
         }
-        ddc ddcVar = (ddc) obj;
-        return qd1.d(this.a, ddcVar.a) && qd1.d(this.b, ddcVar.b);
+        try {
+            Class<?> cls = this.a.getClass();
+            Class<?> cls2 = Long.TYPE;
+            cls.getMethod("getByte", Object.class, cls2);
+            cls.getMethod("putByte", Object.class, cls2, Byte.TYPE);
+            cls.getMethod("getBoolean", Object.class, cls2);
+            cls.getMethod("putBoolean", Object.class, cls2, Boolean.TYPE);
+            cls.getMethod("getFloat", Object.class, cls2);
+            cls.getMethod("putFloat", Object.class, cls2, Float.TYPE);
+            cls.getMethod("getDouble", Object.class, cls2);
+            cls.getMethod("putDouble", Object.class, cls2, Double.TYPE);
+            return true;
+        } catch (Throwable th) {
+            fdc.i(th);
+            return false;
+        }
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.l(parcel, 2, this.a);
-        bye.l(parcel, 3, this.b);
-        bye.s(parcel, r);
+    @Override // edc
+    public final boolean i() {
+        Unsafe unsafe = this.a;
+        if (unsafe != null) {
+            try {
+                Class<?> cls = unsafe.getClass();
+                cls.getMethod("objectFieldOffset", Field.class);
+                Class<?> cls2 = Long.TYPE;
+                cls.getMethod("getLong", Object.class, cls2);
+                if (fdc.c() != null) {
+                    try {
+                        Class<?> cls3 = unsafe.getClass();
+                        cls3.getMethod("getByte", cls2);
+                        cls3.getMethod("putByte", cls2, Byte.TYPE);
+                        cls3.getMethod("getInt", cls2);
+                        cls3.getMethod("putInt", cls2, Integer.TYPE);
+                        cls3.getMethod("getLong", cls2);
+                        cls3.getMethod("putLong", cls2, cls2);
+                        cls3.getMethod("copyMemory", cls2, cls2, cls2);
+                        cls3.getMethod("copyMemory", Object.class, cls2, Object.class, cls2, cls2);
+                        return true;
+                    } catch (Throwable th) {
+                        fdc.i(th);
+                        return false;
+                    }
+                }
+            } catch (Throwable th2) {
+                fdc.i(th2);
+            }
+        }
+        return false;
     }
 }

@@ -1,57 +1,36 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class es8 {
-    public final String a;
-    public final Runnable b;
-    public final String c;
-    public final String[] d;
-    public final int e;
-    public final short f;
-    public int g;
-    public String h;
+public final /* synthetic */ class es8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
+    public final /* synthetic */ String c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public es8(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
-        this.f = i;
-        this.a = str;
-        this.c = str2;
-        this.b = runnable;
-        this.e = i2;
-        if (str3 != null) {
-            if (str4 != null) {
-                this.d = new String[]{str3, str4};
-            } else {
-                this.d = new String[]{str3};
-            }
+    public /* synthetic */ es8(ProfileActivity profileActivity, String str, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+        this.c = str;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        String str = this.c;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.e7;
+                m11.u(profileActivity.getParentActivity(), "https://" + profileActivity.getMessagesController().N2 + "/nft/" + str);
+                break;
+            default:
+                RectF rectF2 = ProfileActivity.e7;
+                m11.u(profileActivity.getParentActivity(), "https://" + profileActivity.getMessagesController().N2 + "/nft/" + str);
+                break;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof es8) && this.f == ((es8) obj).f;
-    }
-
-    public final String toString() {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(this.g);
-        serializedData.writeInt32(1);
-        serializedData.writeInt32(this.f);
-        return Utilities.f(serializedData.toByteArray());
-    }
-
-    public es8(int i, String str, String str2, int i2, Runnable runnable) {
-        this(i, str, null, str2, null, i2, runnable);
-    }
-
-    public es8(int i, String str, String str2, String str3, int i2, Runnable runnable) {
-        this(i, str, str2, str3, null, i2, runnable);
-    }
-
-    public es8(int i, String str, int i2, Runnable runnable) {
-        this(i, str, null, null, null, i2, runnable);
     }
 }

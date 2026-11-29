@@ -1,33 +1,22 @@
 // default package
 
-import java.util.Locale;
-import java.util.UUID;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class z9a {
-    public final srb a;
-    public final vcc b;
+public final class z9a implements RequestDelegate {
+    public final /* synthetic */ TLRPC.TL_messages_startHistoryImport a;
+    public final /* synthetic */ aaa b;
 
-    public z9a(srb srbVar, vcc vccVar) {
-        srbVar.getClass();
-        vccVar.getClass();
-        this.a = srbVar;
-        this.b = vccVar;
+    public z9a(aaa aaaVar, TLRPC.TL_messages_startHistoryImport tL_messages_startHistoryImport) {
+        this.b = aaaVar;
+        this.a = tL_messages_startHistoryImport;
     }
 
-    public final s9a a(s9a s9aVar) {
-        String str;
-        this.b.getClass();
-        UUID randomUUID = UUID.randomUUID();
-        randomUUID.getClass();
-        String uuid = randomUUID.toString();
-        uuid.getClass();
-        String lowerCase = ldb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        String str2 = (s9aVar == null || (str = s9aVar.b) == null) ? lowerCase : str;
-        int i = s9aVar != null ? s9aVar.c + 1 : 0;
-        this.a.getClass();
-        return new s9a(srb.a().b, lowerCase, str2, i);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        hm.c3(new cu9((Object) this, (Object) tL_error, (Object) this.a, (byte) 8));
     }
 }

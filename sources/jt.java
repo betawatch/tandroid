@@ -1,71 +1,28 @@
 // default package
 
-import org.telegram.ui.o;
-import org.telegram.ui.web.HttpGetFileTask;
+import android.animation.TypeEvaluator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jt implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class jt implements TypeEvaluator {
+    public static final jt a = new jt();
 
-    public /* synthetic */ jt(Object obj, float f, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = f;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ((o) obj).i0.N.c(true, f);
-                break;
-            case 1:
-                l11 l11Var = (l11) obj;
-                if (l11Var.a.getTranslationX() == f) {
-                    l11Var.E.b();
-                    break;
-                }
-                break;
-            case 2:
-                ((HttpGetFileTask) obj).lambda$doInBackground$0(f);
-                break;
-            case 3:
-                co8 co8Var = (co8) obj;
-                gkc gkcVar = co8Var.c;
-                int i = gkcVar.x;
-                if (f > 0.0f) {
-                    if (i < 2) {
-                        gkcVar.c(i + 1, true);
-                    }
-                } else if (i > 0) {
-                    gkcVar.c(i - 1, true);
-                }
-                co8Var.b = false;
-                break;
-            case 4:
-                er9 er9Var = ((tq9) obj).a;
-                if (er9Var.t0 != f) {
-                    er9Var.t0 = f;
-                    er9Var.r();
-                    er9Var.f.requestLayout();
-                    break;
-                }
-                break;
-            default:
-                rr9 rr9Var = (rr9) obj;
-                rr9Var.i = f;
-                s64 s64Var = rr9Var.f;
-                if (s64Var != null) {
-                    s64Var.R(f);
-                    break;
-                }
-                break;
-        }
+    @Override // android.animation.TypeEvaluator
+    public final Object evaluate(float f, Object obj, Object obj2) {
+        int intValue = ((Integer) obj).intValue();
+        float f2 = ((intValue >> 24) & op7.d4) / 255.0f;
+        float f3 = ((intValue >> 16) & op7.d4) / 255.0f;
+        float f4 = ((intValue >> 8) & op7.d4) / 255.0f;
+        int intValue2 = ((Integer) obj2).intValue();
+        float f5 = ((intValue2 >> 24) & op7.d4) / 255.0f;
+        float f6 = ((intValue2 >> 16) & op7.d4) / 255.0f;
+        float f7 = ((intValue2 >> 8) & op7.d4) / 255.0f;
+        float pow = (float) Math.pow(f3, 2.2d);
+        float pow2 = (float) Math.pow(f4, 2.2d);
+        float pow3 = (float) Math.pow((intValue & op7.d4) / 255.0f, 2.2d);
+        float pow4 = (float) Math.pow(f6, 2.2d);
+        float pow5 = (float) Math.pow(f7, 2.2d);
+        float pow6 = (float) Math.pow((intValue2 & op7.d4) / 255.0f, 2.2d);
+        return Integer.valueOf((Math.round(te4.A(f5, f2, f, f2) * 255.0f) << 24) | (Math.round(((float) Math.pow(te4.A(pow4, pow, f, pow), 0.45454545454545453d)) * 255.0f) << 16) | (Math.round(((float) Math.pow(te4.A(pow5, pow2, f, pow2), 0.45454545454545453d)) * 255.0f) << 8) | Math.round(((float) Math.pow(te4.A(pow6, pow3, f, pow3), 0.45454545454545453d)) * 255.0f));
     }
 }

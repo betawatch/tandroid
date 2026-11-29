@@ -1,32 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public enum yub extends rwb {
-    public yub() {
-        super("ScriptDataDoubleEscapedDash", 29);
+public final class yub extends cvb {
+    @Override // cvb
+    public final int b(Object obj) {
+        return -1;
     }
 
-    @Override // rwb
-    public final void c(bub bubVar, ik1 ik1Var) {
-        char d = ik1Var.d();
-        wub wubVar = rwb.S;
-        if (d == 0) {
-            bubVar.m(this);
-            bubVar.f((char) 65533);
-            bubVar.c = wubVar;
-        } else if (d == '-') {
-            bubVar.f(d);
-            bubVar.c = rwb.U;
-        } else if (d == '<') {
-            bubVar.f(d);
-            bubVar.c = rwb.V;
-        } else if (d != 65535) {
-            bubVar.f(d);
-            bubVar.c = wubVar;
-        } else {
-            bubVar.l(this);
-            bubVar.c = rwb.a;
-        }
+    @Override // cvb
+    public final zub f(int i, zub zubVar, boolean z) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    @Override // cvb
+    public final int h() {
+        return 0;
+    }
+
+    @Override // cvb
+    public final Object l(int i) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    @Override // cvb
+    public final int o() {
+        return 0;
     }
 }

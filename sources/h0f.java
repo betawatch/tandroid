@@ -1,37 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.util.Base64;
+import java.util.LinkedHashMap;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class h0f {
-    public static boolean a(String str) {
-        if (str == null || str.length() == 0) {
-            return false;
+    public static byte[] a(JSONObject jSONObject) {
+        LinkedHashMap linkedHashMap = j09.a;
+        String optString = jSONObject.optString("challenge", "");
+        optString.getClass();
+        if (optString.length() == 0) {
+            throw new JSONException("Challenge not found in request or is unexpectedly empty");
         }
-        int length = str.length();
-        for (int i = 0; i < length; i++) {
-            char charAt = str.charAt(i);
-            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
-                switch (charAt) {
-                    case jn7.u0 /* 58 */:
-                    case jn7.v0 /* 59 */:
-                    case jn7.w0 /* 60 */:
-                    case jn7.x0 /* 61 */:
-                    case jn7.y0 /* 62 */:
-                    case jn7.z0 /* 63 */:
-                    case '@':
-                        break;
-                    default:
-                        switch (charAt) {
-                            case jn7.b1 /* 91 */:
-                            case jn7.c1 /* 92 */:
-                            case jn7.d1 /* 93 */:
-                                break;
-                            default:
-                        }
-                }
-            }
-            return false;
-        }
-        return true;
+        byte[] decode = Base64.decode(optString, 11);
+        decode.getClass();
+        return decode;
     }
 }

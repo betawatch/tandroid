@@ -1,38 +1,95 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import android.app.Activity;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class tnc extends View {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vnc b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tnc implements vx5, fe {
+    public final /* synthetic */ TLRPC.User a;
+    public final /* synthetic */ TLRPC.Chat b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ Activity h;
+    public final /* synthetic */ e n;
+    public final /* synthetic */ k5 r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ tnc(vnc vncVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = vncVar;
+    public /* synthetic */ tnc(TLRPC.User user, TLRPC.Chat chat, String str, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var) {
+        this.a = user;
+        this.b = chat;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
+        this.h = activity;
+        this.n = eVar;
+        this.r = k5Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        vnc vncVar = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = hl.P;
-                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                vncVar.j(canvas, rectF, vncVar.h0 ? -1 : vncVar.i0, 1.0f);
-                break;
-            default:
-                RectF rectF2 = hl.P;
-                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                vncVar.e(canvas, rectF2, vncVar.h0 ? -1 : vncVar.i0, 1.0f);
-                break;
+    @Override // vx5
+    public final void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3) {
+        boolean z4 = this.d;
+        Activity activity = this.h;
+        k5 k5Var = this.r;
+        TLRPC.Chat chat = this.b;
+        String str = this.c;
+        if (z4 && z2) {
+            db5.T0((LaunchActivity) activity, k5Var, chat, inputPeer, z, str);
+            return;
         }
+        TLRPC.User user = this.a;
+        boolean z5 = this.e;
+        boolean z6 = this.f;
+        e eVar = this.n;
+        if (z || str == null) {
+            aoc.b(user, chat, str, inputPeer, z, z5, z6, z4, activity, eVar, k5Var, false, true, z3);
+            return;
+        }
+        znc zncVar = new znc(activity, chat, user, chat, str, inputPeer, z5, z6, z4, activity, eVar, k5Var, z3);
+        if (eVar != null) {
+            eVar.showDialog(zncVar);
+        }
+    }
+
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        final TLRPC.User user = this.a;
+        final TLRPC.Chat chat = this.b;
+        final String str = this.c;
+        final boolean z = this.d;
+        final boolean z2 = this.e;
+        final boolean z3 = this.f;
+        final Activity activity = this.h;
+        final e eVar = this.n;
+        final k5 k5Var = this.r;
+        if (sharedInstance != null) {
+            VoIPService.getSharedInstance().hangUp(new Runnable() { // from class: vnc
+                @Override // java.lang.Runnable
+                public final void run() {
+                    aoc.a = 0L;
+                    aoc.b(TLRPC.User.this, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
+                }
+            });
+        } else {
+            aoc.b(user, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
+        }
+    }
+
+    public /* synthetic */ tnc(boolean z, Activity activity, k5 k5Var, TLRPC.Chat chat, String str, TLRPC.User user, boolean z2, boolean z3, e eVar) {
+        this.d = z;
+        this.h = activity;
+        this.r = k5Var;
+        this.b = chat;
+        this.c = str;
+        this.a = user;
+        this.e = z2;
+        this.f = z3;
+        this.n = eVar;
     }
 }

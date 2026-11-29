@@ -1,160 +1,22 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class wf5 implements e84 {
-    public g84 b;
-    public cb3 c;
-    public zg2 d;
-    public zh7 e;
+public final class wf5 {
+    public boolean a;
+    public boolean b;
+    public lm7 c;
+    public int d;
+    public int e;
+    public int f;
     public int g;
-    public long h;
-    public int i;
-    public final ey7 a = new ey7(16);
-    public long j = -1;
-    public byte f = 0;
-
-    @Override // e84
-    public final int b(f84 f84Var, v11 v11Var) {
-        while (true) {
-            byte b = this.f;
-            if (b == 0) {
-                int i = this.i;
-                ey7 ey7Var = this.a;
-                if (i == 0) {
-                    if (!((cb3) f84Var).c(ey7Var.a, 0, 8, true)) {
-                        g84 g84Var = this.b;
-                        g84Var.getClass();
-                        g84Var.D();
-                        this.b.m0(new qc0(-9223372036854775807L));
-                        this.f = (byte) 4;
-                        return -1;
-                    }
-                    this.i = 8;
-                    ey7Var.N(0);
-                    this.h = ey7Var.C();
-                    this.g = ey7Var.m();
-                }
-                long j = this.h;
-                if (j == 1) {
-                    ((cb3) f84Var).c(ey7Var.a, 8, 8, false);
-                    this.i += 8;
-                    j = ey7Var.G();
-                    this.h = j;
-                }
-                if (this.g == 1836086884) {
-                    long j2 = ((cb3) f84Var).d;
-                    this.j = j2;
-                    long j3 = this.i;
-                    oh7 oh7Var = new oh7(0L, j2 - j3, -9223372036854775807L, j2, j - j3);
-                    g84 g84Var2 = this.b;
-                    g84Var2.getClass();
-                    x1c e0 = g84Var2.e0(1024, 4);
-                    jo4 jo4Var = new jo4();
-                    jo4Var.r = eg7.n("image/heic");
-                    jo4Var.l = new vf7(oh7Var);
-                    xnb.v(jo4Var, e0);
-                    this.f = (byte) 2;
-                } else {
-                    this.f = (byte) 1;
-                }
-            } else if (b == 1) {
-                ((cb3) f84Var).l((int) (this.h - this.i), false);
-                this.i = 0;
-                this.f = (byte) 0;
-            } else {
-                if (b != 2) {
-                    if (b != 3) {
-                        if (b == 4) {
-                            return -1;
-                        }
-                        grb.g();
-                        return 0;
-                    }
-                    if (this.d == null || f84Var != this.c) {
-                        cb3 cb3Var = (cb3) f84Var;
-                        this.c = cb3Var;
-                        this.d = new zg2(cb3Var, this.j);
-                    }
-                    zh7 zh7Var = this.e;
-                    zh7Var.getClass();
-                    int b2 = zh7Var.b(this.d, v11Var);
-                    if (b2 == 1) {
-                        v11Var.a += this.j;
-                    }
-                    return b2;
-                }
-                if (this.e == null) {
-                    this.e = new zh7(peb.B, 8);
-                }
-                zg2 zg2Var = new zg2((cb3) f84Var, this.j);
-                this.d = zg2Var;
-                if (this.e.c(zg2Var)) {
-                    zh7 zh7Var2 = this.e;
-                    long j4 = this.j;
-                    g84 g84Var3 = this.b;
-                    g84Var3.getClass();
-                    zh7Var2.f(new zg2(j4, g84Var3, (byte) 8));
-                    this.f = (byte) 3;
-                } else {
-                    g84 g84Var4 = this.b;
-                    g84Var4.getClass();
-                    g84Var4.D();
-                    this.b.m0(new qc0(-9223372036854775807L));
-                    this.f = (byte) 4;
-                }
-            }
-        }
-    }
-
-    @Override // e84
-    public final boolean c(f84 f84Var) {
-        return boe.a((cb3) f84Var, true);
-    }
-
-    @Override // e84
-    public final void d(long j, long j2) {
-        if (j != 0) {
-            if (this.f == 3) {
-                zh7 zh7Var = this.e;
-                zh7Var.getClass();
-                zh7Var.d(j, j2);
-                return;
-            }
-            return;
-        }
-        this.f = (byte) 0;
-        this.i = 0;
-        this.j = -1L;
-        if (this.e != null) {
-            this.e = null;
-        }
-    }
-
-    @Override // e84
-    public final List e() {
-        no5 no5Var = po5.b;
-        return j99.e;
-    }
-
-    @Override // e84
-    public final void f(g84 g84Var) {
-        this.b = g84Var;
-    }
-
-    @Override // e84
-    public final void release() {
-        zh7 zh7Var = this.e;
-        if (zh7Var != null) {
-            zh7Var.getClass();
-            this.e = null;
-        }
-    }
-
-    @Override // e84
-    public final e84 a() {
-        return this;
-    }
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public int l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
 }

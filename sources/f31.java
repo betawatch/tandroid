@@ -1,86 +1,66 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.RemoteException;
-import java.util.List;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class f31 extends Binder {
-    public final po5 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class f31 implements w69 {
+    public final /* synthetic */ g31 a;
 
-    public f31(List list) {
-        this.a = po5.q(list);
+    public f31(g31 g31Var) {
+        this.a = g31Var;
     }
 
-    public static po5 a(IBinder iBinder) {
-        int readInt;
-        if (iBinder instanceof f31) {
-            return ((f31) iBinder).a;
+    @Override // w69
+    public final void a(View view, l79 l79Var, boolean z, boolean z2) {
+        g31 g31Var = this.a;
+        e eVar = g31Var.f;
+        if (g31Var.e == null) {
+            return;
         }
-        mo5 p = po5.p();
+        boolean z3 = (eVar instanceof zv1) && ((zv1) eVar).a() == aec.h(eVar.getCurrentAccount()).e();
         int i = 0;
-        int i2 = 1;
-        while (i2 != 0) {
-            Parcel obtain = Parcel.obtain();
-            Parcel obtain2 = Parcel.obtain();
-            try {
-                obtain.writeInt(i);
-                try {
-                    iBinder.transact(1, obtain, obtain2, 0);
-                    while (true) {
-                        readInt = obtain2.readInt();
-                        if (readInt == 1) {
-                            Bundle readBundle = obtain2.readBundle();
-                            readBundle.getClass();
-                            p.c(readBundle);
-                            i++;
-                        }
-                    }
-                    obtain2.recycle();
-                    obtain.recycle();
-                    i2 = readInt;
-                } catch (RemoteException e) {
-                    throw new RuntimeException(e);
-                }
-            } catch (Throwable th) {
-                obtain2.recycle();
-                obtain.recycle();
-                throw th;
-            }
+        for (int i2 = 0; i2 < g31Var.e.size(); i2++) {
+            int keyAt = g31Var.e.keyAt(i2);
+            TLRPC.Message message = new TLRPC.Message();
+            message.dialog_id = eVar.getUserConfig().e();
+            message.id = keyAt;
+            s67 s67Var = new s67(eVar.getCurrentAccount(), message, false, false);
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(l79Var);
+            eVar.getSendMessagesHelper().r0(s67Var, arrayList, l79Var, false, false, g31Var.f, null);
+            i = message.id;
         }
-        return p.f();
+        g31Var.j();
+        v31.e();
+        hm.d3(new e31(this, l79Var, !z3, eVar.getCurrentAccount(), i), 300L);
     }
 
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
-        }
-        int i3 = 0;
-        if (parcel2 == null) {
-            return false;
-        }
-        po5 po5Var = this.a;
-        int size = po5Var.size();
-        int readInt = parcel.readInt();
-        while (true) {
-            if (readInt < size) {
-                if (parcel2.dataSize() >= o51.a) {
-                    i3 = 2;
-                    break;
-                }
-                parcel2.writeInt(1);
-                parcel2.writeBundle((Bundle) po5Var.get(readInt));
-                readInt++;
-            } else {
-                break;
-            }
-        }
-        parcel2.writeInt(i3);
+    @Override // w69
+    public final boolean b() {
         return true;
+    }
+
+    @Override // w69
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // w69
+    public final boolean n() {
+        return false;
+    }
+
+    @Override // w69
+    public final void m() {
+    }
+
+    @Override // w69
+    public final void j(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

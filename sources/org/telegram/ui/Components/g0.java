@@ -1,62 +1,77 @@
 package org.telegram.ui.Components;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class g0 extends FrameLayout {
-    public final ImageView a;
-    public final e0 b;
-    public final /* synthetic */ ThemeEditorView.EditorAlert c;
+public final class g0 implements TextWatcher {
+    public final /* synthetic */ h0 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g0(ThemeEditorView.EditorAlert editorAlert, Context context) {
-        super(context);
-        this.c = editorAlert;
-        View view = new View(context);
-        view.setBackgroundDrawable(aob.b0(hl.L(18.0f), -854795));
-        addView(view, tre.d(-1, 36.0f, 51, 14.0f, 11.0f, 14.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(R.drawable.smiles_inputsearch);
-        imageView.setColorFilter(new PorterDuffColorFilter(-6182737, PorterDuff.Mode.MULTIPLY));
-        addView(imageView, tre.d(36, 36.0f, 51, 16.0f, 11.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.a = imageView2;
-        imageView2.setScaleType(scaleType);
-        d0 d0Var = new d0();
-        imageView2.setImageDrawable(d0Var);
-        d0Var.f = hl.L(7.0f);
-        imageView2.setScaleX(0.1f);
-        imageView2.setScaleY(0.1f);
-        imageView2.setAlpha(0.0f);
-        addView(imageView2, tre.d(36, 36.0f, 53, 14.0f, 11.0f, 14.0f, 0.0f));
-        imageView2.setOnClickListener(new kla(this, (byte) 19));
-        e0 e0Var = new e0(this, context);
-        this.b = e0Var;
-        e0Var.setTextSize(1, 16.0f);
-        e0Var.setHintTextColor(-6774617);
-        e0Var.setTextColor(-14540254);
-        e0Var.setBackgroundDrawable(null);
-        e0Var.setPadding(0, 0, 0, 0);
-        e0Var.setMaxLines(1);
-        e0Var.setLines(1);
-        e0Var.setSingleLine(true);
-        e0Var.setImeOptions(268435459);
-        e0Var.setHint(ob6.M0(2131745564, null));
-        e0Var.setCursorColor(-11491093);
-        e0Var.setCursorSize(hl.L(20.0f));
-        e0Var.setCursorWidth(1.5f);
-        addView(e0Var, tre.d(-1, 40.0f, 51, 54.0f, 9.0f, 46.0f, 0.0f));
-        e0Var.addTextChangedListener(new f0(this));
-        e0Var.setOnEditorActionListener(new j(this, (byte) 26));
+    public g0(h0 h0Var) {
+        this.a = h0Var;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z = this.a.b.length() > 0;
+        if (z != (this.a.a.getAlpha() != 0.0f)) {
+            this.a.a.animate().alpha(z ? 1.0f : 0.0f).setDuration(150L).scaleX(z ? 1.0f : 0.1f).scaleY(z ? 1.0f : 0.1f).start();
+        }
+        String obj = this.a.b.getText().toString();
+        int length = obj.length();
+        ThemeEditorView.EditorAlert editorAlert = this.a.c;
+        if (length != 0) {
+            g44 g44Var = editorAlert.o1;
+            if (g44Var != null) {
+                g44Var.setText(nd6.M0(2131747866, null));
+            }
+        } else {
+            aa9 adapter = editorAlert.m1.getAdapter();
+            ThemeEditorView.EditorAlert editorAlert2 = this.a.c;
+            if (adapter != editorAlert2.r1) {
+                int E0 = editorAlert2.E0();
+                this.a.c.o1.setText(nd6.M0(2131747929, null));
+                this.a.c.o1.c();
+                ThemeEditorView.EditorAlert editorAlert3 = this.a.c;
+                editorAlert3.m1.setAdapter(editorAlert3.r1);
+                this.a.c.r1.f();
+                if (E0 > 0) {
+                    this.a.c.q1.g1(0, -E0);
+                }
+            }
+        }
+        d0 d0Var = this.a.c.s1;
+        if (d0Var == null || obj.equals(d0Var.n)) {
+            return;
+        }
+        d0Var.n = obj;
+        if (d0Var.h != null) {
+            Utilities.g.a(d0Var.h);
+            d0Var.h = null;
+        }
+        if (obj.length() != 0) {
+            int i = d0Var.d + 1;
+            d0Var.d = i;
+            d0Var.h = new p59(d0Var, obj, i, (byte) 24);
+            Utilities.g.d(d0Var.h, 300L);
+            return;
+        }
+        d0Var.e.clear();
+        ThemeEditorView.EditorAlert editorAlert4 = d0Var.r;
+        int i2 = ThemeEditorView.EditorAlert.G1;
+        editorAlert4.z1 = editorAlert4.E0();
+        d0Var.d = -1;
+        d0Var.f();
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,62 +1,32 @@
 // default package
 
-import android.media.AudioRecord;
-import android.os.SystemClock;
-import org.telegram.utils.recorder.audio.d;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class wz implements Runnable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wz implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d b;
+    public final /* synthetic */ zx0 b;
 
-    public /* synthetic */ wz(d dVar, byte b) {
+    public /* synthetic */ wz(zx0 zx0Var, byte b) {
         this.a = b;
-        this.b = dVar;
+        this.b = zx0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        zx0 zx0Var = this.b;
+        switch (b) {
             case 0:
-                d dVar = this.b;
-                try {
-                    if (dVar.n) {
-                        dVar.f(null);
-                        return;
-                    }
-                    byte b = 2;
-                    int minBufferSize = AudioRecord.getMinBufferSize(48000, 16, 2);
-                    if (minBufferSize <= 0) {
-                        minBufferSize = 7680;
-                    }
-                    int max = Math.max(minBufferSize << 1, 7680);
-                    AudioRecord audioRecord = new AudioRecord(0, 48000, 16, 2, max);
-                    dVar.p = audioRecord;
-                    if (audioRecord.getState() != 1) {
-                        throw new IllegalStateException("Unable to initialize AudioRecord");
-                    }
-                    dVar.p.startRecording();
-                    if (dVar.p.getRecordingState() != 3) {
-                        throw new IllegalStateException("Unable to start AudioRecord");
-                    }
-                    dVar.f.b("AudioRecord started: minBufferBytes=" + minBufferSize + ", bufferBytes=" + max + ", sessionId=" + dVar.p.getAudioSessionId());
-                    dVar.r = SystemClock.elapsedRealtime();
-                    n20 n20Var = dVar.g;
-                    ((i30) n20Var.c).i.post(new kt(n20Var, n20Var.a, (byte) 1));
-                    dVar.i.post(new wz(dVar, b));
-                    return;
-                } catch (Throwable th) {
-                    dVar.f(d.a(th));
-                    return;
-                }
-            case 1:
-                this.b.f(null);
-                return;
-            case 2:
+                zx0Var.run();
+                break;
             default:
-                this.b.c();
-                return;
+                RectF rectF = ProfileActivity.e7;
+                zx0Var.run();
+                break;
         }
     }
 }

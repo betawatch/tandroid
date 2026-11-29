@@ -1,210 +1,194 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class f67 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q67 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class f67 {
+    public static final char[] a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ f67(q67 q67Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = q67Var;
+    static {
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        byte b = this.a;
-        q67 q67Var = this.b;
-        switch (b) {
-            case 0:
-                super.dispatchDraw(canvas);
-                g67 g67Var = q67Var.a0;
-                g67Var.e(canvas);
-                ArrayList arrayList = g67Var.G;
-                float f = -1.0f;
-                if (!arrayList.isEmpty()) {
-                    sv3 sv3Var = (sv3) c00.g(1, arrayList);
-                    ImageReceiver imageReceiver = sv3Var.r;
-                    jn5 jn5Var = imageReceiver.g0;
-                    if (jn5Var == null) {
-                        jn5Var = imageReceiver.P;
-                    }
-                    if (jn5Var == null) {
-                        jn5Var = imageReceiver.X;
-                    }
-                    if (jn5Var != null) {
-                        String str = sv3Var.s;
-                        if (str == null) {
-                            TLRPC.Document document = jn5Var.i;
-                            if (document != null) {
-                                str = xb4.r("tgs", document);
-                                sv3Var.s = str;
-                            } else {
-                                str = xb4.r("tgs", jn5Var.f);
-                                sv3Var.s = str;
-                            }
-                        }
-                        if (str != null) {
-                            Float s = in5.z().s(sv3Var.s);
-                            if (s == null) {
-                                s = Float.valueOf(1.0f);
-                            }
-                            f = (s.floatValue() * 0.55f) + 0.15f + (s.floatValue() * 0.3f);
-                        }
-                    }
-                }
-                if (f != -2.0f) {
-                    q67Var.X.h(f >= 0.0f && f < 1.0f);
-                }
-                if (!g67Var.G.isEmpty()) {
-                    invalidate();
-                    break;
-                }
-                break;
-            default:
-                if (q67Var.E <= 0.0f || q67Var.h == null) {
-                    canvas2 = canvas;
-                } else {
-                    q67Var.n.reset();
-                    float width = getWidth() / q67Var.e.getWidth();
-                    q67Var.n.postScale(width, width);
-                    q67Var.f.setLocalMatrix(q67Var.n);
-                    q67Var.h.setAlpha((int) (q67Var.E * 255.0f));
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), q67Var.h);
-                }
-                super.dispatchDraw(canvas2);
-                break;
+    public static void a(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
+            }
+            sb.append(a, 0, i2);
+            i -= i2;
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
-        switch (this.a) {
-            case 1:
-                if (keyEvent == null || keyEvent.getKeyCode() != 4 || keyEvent.getAction() != 1) {
-                    return super.dispatchKeyEventPreIme(keyEvent);
-                }
-                this.b.onBackPressed();
-                return true;
-            default:
-                return super.dispatchKeyEventPreIme(keyEvent);
+    public static void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                b(sb, i, str, it.next());
+            }
+            return;
         }
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                b(sb, i, str, (Map.Entry) it2.next());
+            }
+            return;
+        }
+        sb.append('\n');
+        a(i, sb);
+        if (!str.isEmpty()) {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(Character.toLowerCase(str.charAt(0)));
+            for (int i2 = 1; i2 < str.length(); i2++) {
+                char charAt = str.charAt(i2);
+                if (Character.isUpperCase(charAt)) {
+                    sb2.append("_");
+                }
+                sb2.append(Character.toLowerCase(charAt));
+            }
+            str = sb2.toString();
+        }
+        sb.append(str);
+        if (obj instanceof String) {
+            sb.append(": \"");
+            n61 n61Var = n61.c;
+            sb.append(i3f.a(new n61(((String) obj).getBytes(kt5.a))));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof n61) {
+            sb.append(": \"");
+            sb.append(i3f.a((n61) obj));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof bw4) {
+            sb.append(" {");
+            c((bw4) obj, sb, i + 2);
+            sb.append("\n");
+            a(i, sb);
+            sb.append("}");
+            return;
+        }
+        if (!(obj instanceof Map.Entry)) {
+            sb.append(": ");
+            sb.append(obj);
+            return;
+        }
+        sb.append(" {");
+        Map.Entry entry = (Map.Entry) obj;
+        int i3 = i + 2;
+        b(sb, i3, "key", entry.getKey());
+        b(sb, i3, "value", entry.getValue());
+        sb.append("\n");
+        a(i, sb);
+        sb.append("}");
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                q67 q67Var = this.b;
-                if (!q67Var.g0 || q67Var.h0) {
-                    ArrayList arrayList = q67Var.N;
-                    m67 m67Var = q67Var.K;
-                    if (q67Var.F.getWidth() > 0) {
-                        int[] iArr = new int[2];
-                        q67Var.b(iArr);
-                        q67Var.X.setScaleX(q67Var.W.getScaleX());
-                        q67Var.X.setScaleY(q67Var.W.getScaleY());
-                        int[] iArr2 = q67Var.r0;
-                        iArr2[0] = iArr[0];
-                        iArr2[1] = iArr[1];
-                        int measuredHeight = (m67Var.getMeasuredHeight() - q67Var.X.getHeight()) + (q67Var.e0 != null ? hl.L(320.0f) : 0);
-                        int L = hl.L(8.0f) + q67Var.d.b;
-                        int L2 = hl.L(arrayList.isEmpty() ? -6.0f : 48.0f);
-                        ViewGroup viewGroup = q67Var.Z;
-                        int measuredHeight2 = L2 + (viewGroup == null ? 0 : viewGroup.getMeasuredHeight());
-                        int measuredHeight3 = (q67Var.G.getMeasuredHeight() - hl.L(8.0f)) - q67Var.d.d;
-                        if (iArr[1] + measuredHeight2 > measuredHeight3) {
-                            iArr[1] = measuredHeight3 - measuredHeight2;
-                        }
-                        if (iArr[1] - measuredHeight < L) {
-                            iArr[1] = L + measuredHeight;
-                        }
-                        if (q67Var.W.getHeight() + iArr[1] + measuredHeight2 > measuredHeight3) {
-                            iArr[1] = (measuredHeight3 - measuredHeight2) - q67Var.W.getHeight();
-                        }
-                        q67Var.X.setX(hl.L(6.0f) + (iArr[0] - (r11.getWidth() - q67Var.X.l())));
-                        q67Var.X.setY(iArr[1]);
-                        if (q67Var.p0) {
-                            iArr[0] = iArr[0] - (q67Var.Y - q67Var.W.l());
-                        }
-                        m67Var.setX((hl.L(7.0f) + iArr[0]) - m67Var.getMeasuredWidth());
-                        if (q67Var.g0) {
-                            ik8.t(m67Var.animate().translationY(((q67Var.X.getHeight() + iArr[1]) - m67Var.getMeasuredHeight()) - m67Var.getTop()), bb2.V, 250L);
-                        } else {
-                            m67Var.setY((q67Var.X.getHeight() + iArr[1]) - m67Var.getMeasuredHeight());
-                        }
-                        ViewGroup viewGroup2 = q67Var.Z;
-                        if (viewGroup2 != null) {
-                            viewGroup2.setX((hl.L(7.0f) + iArr[0]) - q67Var.Z.getMeasuredWidth());
-                            q67Var.Z.setY(iArr[1] + (arrayList.isEmpty() ? -hl.L(6.0f) : q67Var.X.getHeight()));
-                        }
-                        FrameLayout frameLayout = q67Var.d0;
-                        if (frameLayout != null) {
-                            frameLayout.setX(c00.d(6.0f, (q67Var.X.l() + iArr[0]) - q67Var.d0.getMeasuredWidth(), 0));
-                            RectF rectF = q67Var.l0;
-                            if (rectF != null) {
-                                FrameLayout frameLayout2 = q67Var.d0;
-                                float max = Math.max(q67Var.d.b, rectF.top - frameLayout2.getMeasuredWidth());
-                                q67Var.c0 = max;
-                                frameLayout2.setY(max);
-                                i67 i67Var = q67Var.e0;
-                                if (i67Var != null) {
-                                    i67Var.setY(Math.max(q67Var.d.b, (q67Var.l0.top - hl.L(24.0f)) - q67Var.e0.getMeasuredHeight()));
-                                }
-                            } else {
-                                float height = (q67Var.X.getHeight() + iArr[1]) - m67Var.getMeasuredHeight();
-                                FrameLayout frameLayout3 = q67Var.d0;
-                                float max2 = Math.max(q67Var.d.b, height - frameLayout3.getMeasuredHeight()) + hl.L(24.0f);
-                                q67Var.c0 = max2;
-                                frameLayout3.setY(max2);
-                                i67 i67Var2 = q67Var.e0;
-                                if (i67Var2 != null) {
-                                    i67Var2.setY(Math.max(0.0f, (height - i67Var2.getMeasuredHeight()) - q67Var.c0));
+    /* JADX WARN: Code restructure failed: missing block: B:84:0x017d, code lost:
+    
+        if (((java.lang.Integer) r7).intValue() == 0) goto L94;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:86:0x01de, code lost:
+    
+        r13 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:90:0x018f, code lost:
+    
+        if (java.lang.Float.floatToRawIntBits(((java.lang.Float) r7).floatValue()) == 0) goto L94;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x01a5, code lost:
+    
+        if (java.lang.Double.doubleToRawLongBits(((java.lang.Double) r7).doubleValue()) == 0) goto L94;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void c(bw4 bw4Var, StringBuilder sb, int i) {
+        int i2;
+        boolean booleanValue;
+        boolean equals;
+        Method method;
+        Method method2;
+        HashSet hashSet = new HashSet();
+        HashMap hashMap = new HashMap();
+        TreeMap treeMap = new TreeMap();
+        Method[] declaredMethods = bw4Var.getClass().getDeclaredMethods();
+        int length = declaredMethods.length;
+        int i3 = 0;
+        while (true) {
+            i2 = 3;
+            if (i3 >= length) {
+                break;
+            }
+            Method method3 = declaredMethods[i3];
+            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
+                if (method3.getName().startsWith("set")) {
+                    hashSet.add(method3.getName());
+                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
+                    if (method3.getName().startsWith("has")) {
+                        hashMap.put(method3.getName(), method3);
+                    } else if (method3.getName().startsWith("get")) {
+                        treeMap.put(method3.getName(), method3);
+                    }
+                }
+            }
+            i3++;
+        }
+        for (Map.Entry entry : treeMap.entrySet()) {
+            String substring = ((String) entry.getKey()).substring(i2);
+            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
+                b(sb, i, ht2.n(4, 0, substring), bw4.e(method2, bw4Var, new Object[0]));
+            } else if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
+                b(sb, i, ht2.n(3, 0, substring), bw4.e(method, bw4Var, new Object[0]));
+            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
+                Method method4 = (Method) entry.getValue();
+                Method method5 = (Method) hashMap.get("has".concat(substring));
+                if (method4 != null) {
+                    Object e = bw4.e(method4, bw4Var, new Object[0]);
+                    if (method5 == null) {
+                        booleanValue = true;
+                        if (e instanceof Boolean) {
+                            equals = !((Boolean) e).booleanValue();
+                        } else if (!(e instanceof Integer)) {
+                            if (!(e instanceof Float)) {
+                                if (!(e instanceof Double)) {
+                                    equals = e instanceof String ? e.equals("") : e instanceof n61 ? e.equals(n61.c) : !(e instanceof p3) ? false : false;
                                 }
                             }
                         }
+                        if (equals) {
+                            booleanValue = false;
+                        }
+                    } else {
+                        booleanValue = ((Boolean) bw4.e(method5, bw4Var, new Object[0])).booleanValue();
                     }
-                    q67Var.g0 = true;
-                    break;
+                    if (booleanValue) {
+                        b(sb, i, substring, e);
+                    }
                 }
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
+            }
+            i2 = 3;
         }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                super.onSizeChanged(i, i2, i3, i4);
-                q67 q67Var = this.b;
-                uk0.c(q67Var.j0, q67Var.F);
-                ViewGroup viewGroup = q67Var.Z;
-                if (viewGroup != null) {
-                    viewGroup.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
-                break;
+        ucc uccVar = bw4Var.unknownFields;
+        if (uccVar != null) {
+            for (int i4 = 0; i4 < uccVar.a; i4++) {
+                b(sb, i, String.valueOf(uccVar.b[i4] >>> 3), uccVar.c[i4]);
+            }
         }
     }
 }

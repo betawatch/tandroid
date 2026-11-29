@@ -1,74 +1,33 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
+import android.util.SparseArray;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class v8c extends TextView {
-    public boolean a;
-    public final mm b;
-    public di2 c;
+public final class v8c extends yp {
+    public final /* synthetic */ e9c c;
 
-    public v8c(Activity activity) {
-        super(activity);
-        this.b = new mm(this, 0L, 350L, k43.h);
+    public v8c(e9c e9cVar) {
+        this.c = e9cVar;
     }
 
-    public final void a(boolean z, boolean z2) {
-        this.a = z;
-        boolean z3 = true;
-        if (!z2) {
-            this.b.f(z, true);
+    @Override // yp
+    public final int i(int i) {
+        e9c e9cVar = this.c;
+        aa9 adapter = e9cVar.n.getAdapter();
+        d9c d9cVar = e9cVar.s;
+        if (adapter == d9cVar) {
+            if ((d9cVar.d.get(i) instanceof Integer) || i >= d9cVar.x) {
+                return d9cVar.w;
+            }
+            return 1;
         }
-        if (!isPressed() && !z) {
-            z3 = false;
+        w7b w7bVar = e9cVar.w;
+        SparseArray sparseArray = w7bVar.s;
+        if (i == w7bVar.E || !(sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
+            return w7bVar.e.a();
         }
-        super.setPressed(z3);
-        invalidate();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(this.a);
-        if (d <= 0.0f) {
-            super.onDraw(canvas);
-            return;
-        }
-        if (d < 1.0f) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-            float f = 1.0f - (0.2f * d);
-            canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-            canvas2.translate(0.0f, hl.L(-12.0f) * d);
-            super.onDraw(canvas2);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-        }
-        if (this.c == null) {
-            di2 di2Var = new di2(hl.L(16.0f), hl.L(2.0f), getCurrentTextColor());
-            this.c = di2Var;
-            di2Var.setCallback(this);
-        }
-        this.c.b(getCurrentTextColor());
-        float f2 = 1.0f - d;
-        this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (hl.L(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * hl.L(12.0f))));
-        this.c.setAlpha((int) (d * 255.0f));
-        this.c.draw(canvas2);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void setPressed(boolean z) {
-        super.setPressed(z || this.a);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.c == drawable || super.verifyDrawable(drawable);
+        return 1;
     }
 }

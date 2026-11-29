@@ -1,138 +1,59 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
+import java.nio.ByteBuffer;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class hic extends vic {
-    public boolean W;
-    public final Path a0;
-    public final /* synthetic */ iic b0;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class hic extends wd3 {
+    public final /* synthetic */ mic d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hic(iic iicVar, Context context) {
-        super(context, null);
-        this.b0 = iicVar;
-        this.a0 = new Path();
+    public hic(mic micVar, Context context) {
+        super(context);
+        this.d = micVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.W) {
-            Path path = this.a0;
-            path.rewind();
-            float N = hl.N(24.0f);
-            RectF rectF = hl.P;
-            rectF.set(0.0f, hl.m, getWidth(), getHeight());
-            path.addRoundRect(rectF, N, N, Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(path);
-        }
-        super.dispatchDraw(canvas);
-        if (this.W) {
-            canvas.restore();
-        }
-    }
-
-    @Override // vic
-    public final boolean f(MotionEvent motionEvent) {
-        Object b0 = ((fj6) this.b0).b0();
-        if (b0 instanceof ej6) {
-            return ((ej6) b0).W(motionEvent, false);
-        }
-        return false;
-    }
-
-    @Override // vic
-    public float getAvailableTranslationX() {
-        return getMeasuredWidth();
-    }
-
-    @Override // vic
-    public long getManualScrollDuration() {
-        return 320L;
-    }
-
-    @Override // vic
-    public final boolean i(MotionEvent motionEvent) {
-        Object b0 = ((fj6) this.b0).b0();
-        if (b0 instanceof ej6) {
-            return ((ej6) b0).W(motionEvent, true);
-        }
-        return false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override // android.view.View
-    public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        super.setLayoutParams(layoutParams);
-    }
-
-    public void setTabletLayout(boolean z) {
-        if (this.W == z) {
-            return;
-        }
-        this.W = z;
-        invalidate();
-    }
-
-    @Override // vic
-    public final void t(View view, View view2, int i, int i2) {
-        this.b0.Y();
-    }
-
-    @Override // vic
-    public final void v() {
-        uj3 uj3Var;
-        iic iicVar = this.b0;
-        fj6 fj6Var = (fj6) iicVar;
-        if (fj6Var.I != null) {
-            fj6Var.t0(fj6Var.c.getCurrentPosition(), true);
-            fj6Var.u0(false, 0.0f);
-        }
-        fj6Var.c0();
-        hic hicVar = fj6Var.c;
-        if (hicVar != null) {
-            int currentPosition = hicVar.getCurrentPosition();
-            fj6Var.h0(true);
-            if (currentPosition != 3) {
-                fj6Var.a0(3);
+    /* JADX WARN: Type inference failed for: r11v3, types: [float[], java.io.Serializable] */
+    @Override // wd3
+    public final rb3 b(Context context) {
+        c40 c40Var = new c40(context, (byte) 2);
+        dp9 dp9Var = new dp9();
+        dp9Var.f = this.d;
+        fq4 fq4Var = new fq4();
+        fq4Var.e = new float[0];
+        fq4Var.b = (byte) 3;
+        fq4Var.d = new float[513];
+        fq4Var.a = new float[1024];
+        fq4Var.c = new float[1024];
+        int[] iArr = new int[1024];
+        fq4Var.h = iArr;
+        iArr[0] = 0;
+        int i = 512;
+        int i2 = 1;
+        while (i2 < 1024) {
+            for (int i3 = 0; i3 < i2; i3++) {
+                int[] iArr2 = (int[]) fq4Var.h;
+                iArr2[i3 + i2] = iArr2[i3] + i;
             }
-            Integer num = fj6Var.L;
-            if (num != null && currentPosition == 0 && (uj3Var = fj6Var.M) != null) {
-                uj3Var.Q4(num.intValue());
-                fj6Var.L = null;
-            }
+            i2 <<= 1;
+            i >>= 1;
         }
-        iicVar.Y();
-    }
-
-    @Override // vic
-    public final void x(boolean z) {
-        iic iicVar = this.b0;
-        fj6 fj6Var = (fj6) iicVar;
-        boolean z2 = !z;
-        if (fj6Var.I != null) {
-            float positionAnimated = fj6Var.c.getPositionAnimated();
-            fj6Var.u0(z2, positionAnimated);
-            if (!z) {
-                fj6Var.t0(Math.round(positionAnimated), true);
-            }
+        fq4Var.f = new float[1024];
+        fq4Var.g = new float[1024];
+        for (int i4 = 0; i4 < 1024; i4++) {
+            double d = (-3.1415927f) / i4;
+            ((float[]) fq4Var.f)[i4] = (float) Math.sin(d);
+            ((float[]) fq4Var.g)[i4] = (float) Math.cos(d);
         }
-        fj6Var.i0();
-        fj6Var.c0();
-        fj6Var.b.invalidate();
-        iicVar.Y();
-        iicVar.checkSystemBarColors();
+        dp9Var.c = fq4Var;
+        dp9Var.d = new float[1024];
+        dp9Var.a = 0;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(TLObject.FLAG_13);
+        dp9Var.e = allocateDirect;
+        allocateDirect.position(0);
+        c40Var.d = new oz6(new p30[]{new bnb(dp9Var)});
+        return c40Var.b();
     }
 }

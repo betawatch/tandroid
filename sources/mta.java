@@ -1,112 +1,101 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class mta extends Drawable {
-    public final Paint a;
-    public final LinearGradient[] b;
-    public final Matrix c;
-    public final mm d;
-    public final Path e;
-    public final yza f;
-    public int g;
-    public int h;
+public final class mta implements TextWatcher {
+    public boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ qw7 d;
+    public final /* synthetic */ int[] e;
+    public final /* synthetic */ TextView f;
 
-    public mta() {
-        Paint paint = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.a = new Paint(1);
-        this.b = new LinearGradient[2];
-        this.c = new Matrix();
-        this.d = new mm(1.0f, new uoa((Object) this, (byte) 5), 0L, 420L, k43.h);
-        this.e = new Path();
-        this.f = new yza(1, 45);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setColor(117440511);
-        paint.setStrokeWidth(hl.N(1.0f));
-        paint2.setStyle(style);
-        paint2.setColor(301989887);
-        paint2.setStrokeWidth(hl.N(0.6666667f));
+    public mta(int i, EditTextBoldCursor editTextBoldCursor, qw7 qw7Var, int[] iArr, TextView textView) {
+        this.b = i;
+        this.c = editTextBoldCursor;
+        this.d = qw7Var;
+        this.e = iArr;
+        this.f = textView;
     }
 
-    public final void a(int i, int i2) {
-        if (this.g == i && this.h == i2) {
+    /* JADX WARN: Removed duplicated region for block: B:15:0x00f5  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0107  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        double d;
+        if (this.a) {
             return;
         }
-        LinearGradient[] linearGradientArr = this.b;
-        linearGradientArr[0] = linearGradientArr[1];
-        this.g = i;
-        this.h = i2;
-        linearGradientArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.d.e(true, 0.0f);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        hl.P.set(getBounds());
-        float L = hl.L(24.0f);
-        int i = 0;
-        float e = this.d.e(false, 1.0f);
-        while (true) {
-            LinearGradient[] linearGradientArr = this.b;
-            if (i >= linearGradientArr.length) {
-                Path path = this.e;
-                path.rewind();
-                RectF rectF = hl.P;
-                path.addRoundRect(rectF, L, L, Path.Direction.CW);
-                canvas.save();
-                canvas.clipPath(path);
-                yza yzaVar = this.f;
-                yzaVar.g(rectF);
-                yzaVar.h = 30.0f;
-                yzaVar.d();
-                yzaVar.a(canvas, aob.p1(0.6f, -1));
-                invalidateSelf();
-                canvas.restore();
-                hl.P(canvas, rectF, L);
-                return;
-            }
-            if (linearGradientArr[i] != null) {
-                float pow = (float) Math.pow(1.0f - Math.abs(i - e), 0.5d);
-                if (pow > 0.0f) {
-                    Matrix matrix = this.c;
-                    matrix.reset();
-                    RectF rectF2 = hl.P;
-                    matrix.postScale(rectF2.width() / 100.0f, 1.0f);
-                    linearGradientArr[i].setLocalMatrix(matrix);
-                    LinearGradient linearGradient = linearGradientArr[i];
-                    Paint paint = this.a;
-                    paint.setShader(linearGradient);
-                    paint.setAlpha((int) (pow * 255.0f));
-                    canvas.drawRoundRect(rectF2, L, L, paint);
+        try {
+            d = TextUtils.isEmpty(editable) ? 0.0d : Double.parseDouble(editable.toString());
+            try {
+                if (d > ye7.t1(this.b).m4.V2.f() / 1.0E9d) {
+                    this.a = true;
+                    d = ye7.t1(this.b).m4.V2.f() / 1.0E9d;
+                    this.c.setText(Double.toString(d));
+                    EditTextBoldCursor editTextBoldCursor = this.c;
+                    editTextBoldCursor.setSelection(editTextBoldCursor.getText().length());
+                    qw7 qw7Var = this.d;
+                    int[] iArr = this.e;
+                    int i = -iArr[0];
+                    iArr[0] = i;
+                    hm.A3(i, qw7Var, null);
+                } else if (d > 0.0d && d < ye7.t1(this.b).m4.U2.f() / 1.0E9d) {
+                    this.a = true;
+                    d = ye7.t1(this.b).m4.U2.f() / 1.0E9d;
+                    this.c.setText(Double.toString(d));
+                    EditTextBoldCursor editTextBoldCursor2 = this.c;
+                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                    qw7 qw7Var2 = this.d;
+                    int[] iArr2 = this.e;
+                    int i2 = -iArr2[0];
+                    iArr2[0] = i2;
+                    hm.A3(i2, qw7Var2, null);
+                }
+            } catch (Exception unused) {
+                this.a = true;
+                this.c.setText(d <= 0.0d ? "" : Double.toString(d));
+                EditTextBoldCursor editTextBoldCursor3 = this.c;
+                editTextBoldCursor3.setSelection(editTextBoldCursor3.getText().length());
+                this.a = false;
+                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+                TextView textView = this.f;
+                if (d != 0.0d) {
                 }
             }
-            i++;
+        } catch (Exception unused2) {
+            d = 0.0d;
         }
+        this.a = false;
+        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+        TextView textView2 = this.f;
+        if (d != 0.0d) {
+            textView2.animate().alpha(0.0f).start();
+            this.f.setText("");
+            return;
+        }
+        textView2.animate().alpha(1.0f).start();
+        TextView textView3 = this.f;
+        StringBuilder sb = new StringBuilder("≈");
+        dj0.h();
+        sb.append(dj0.f("USD", 2, (long) (d * ye7.t1(this.b).m4.k.i * 100.0d), false));
+        textView3.setText(sb.toString());
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

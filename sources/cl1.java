@@ -1,19 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class cl1 {
-    public boolean a;
-    public boolean b;
-    public float c = 1.0f;
-    public final /* synthetic */ dl1 d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class cl1 extends bl1 {
+    public final /* synthetic */ byte a;
+    public final char b;
 
-    public cl1(dl1 dl1Var) {
-        this.d = dl1Var;
+    public /* synthetic */ cl1(char c, byte b) {
+        this.a = b;
+        this.b = c;
     }
 
-    public final void a() {
-        this.a = true;
-        this.d.F0.q();
+    @Override // fl1
+    public final boolean b(char c) {
+        switch (this.a) {
+            case 0:
+                if (c == this.b) {
+                }
+                break;
+            default:
+                if (c != this.b) {
+                }
+                break;
+        }
+        return false;
+    }
+
+    @Override // bl1, fl1
+    public final fl1 c() {
+        switch (this.a) {
+            case 0:
+                return new cl1(this.b, (byte) 1);
+            default:
+                return new cl1(this.b, (byte) 0);
+        }
+    }
+
+    public final String toString() {
+        byte b = this.a;
+        char c = this.b;
+        switch (b) {
+            case 0:
+                return "CharMatcher.is('" + fl1.d(c) + "')";
+            default:
+                return "CharMatcher.isNot('" + fl1.d(c) + "')";
+        }
     }
 }

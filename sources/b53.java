@@ -1,37 +1,69 @@
 // default package
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class b53 extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public final /* synthetic */ e53 d;
+public final class b53 {
+    public boolean a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public boolean h;
+    public int i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
 
-    public b53(e53 e53Var) {
-        this.d = e53Var;
+    /* renamed from: a, reason: merged with bridge method [inline-methods] */
+    public final b53 clone() {
+        b53 b53Var = new b53();
+        b53Var.a = this.a;
+        b53Var.b = this.b;
+        b53Var.c = this.c;
+        b53Var.d = this.d;
+        b53Var.e = this.e;
+        b53Var.f = this.f;
+        b53Var.g = this.g;
+        b53Var.h = this.h;
+        b53Var.i = this.i;
+        b53Var.j = this.j;
+        b53Var.k = this.k;
+        b53Var.l = this.l;
+        b53Var.m = this.m;
+        return b53Var;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        e53 e53Var = this.d;
-        float R1 = hl.R1(e53Var.e, hl.L(8.0f), e53Var.j);
-        float measuredWidth = view.getMeasuredWidth();
-        float measuredHeight = view.getMeasuredHeight();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        RectF rectF2 = e53Var.f;
-        float f = e53Var.j;
-        RectF rectF3 = this.c;
-        hl.X1(rectF2, rectF, f, rectF3);
-        Rect rect = this.a;
-        rectF3.round(rect);
-        outline.setRoundRect(rect, R1);
+    public final void b(boolean z, float f, float f2, float f3, int i, float f4, float f5, float f6, float f7, float f8, float f9, float f10, boolean z2) {
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.f = f4;
+        this.g = f3;
+        this.i = i;
+        while (true) {
+            int i2 = this.i;
+            if (i2 >= 0) {
+                break;
+            } else {
+                this.i = i2 + 360;
+            }
+        }
+        while (true) {
+            int i3 = this.i;
+            if (i3 < 360) {
+                this.j = f7;
+                this.k = f8;
+                this.d = f9;
+                this.e = f10;
+                this.l = f5;
+                this.m = f6;
+                this.h = z2;
+                return;
+            }
+            this.i = i3 - 360;
+        }
     }
 }

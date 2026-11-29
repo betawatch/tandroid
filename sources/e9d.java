@@ -1,42 +1,42 @@
 // default package
 
-import android.os.Bundle;
+import android.os.Looper;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class e9d {
-    public Boolean a;
-    public boolean b;
-    public final /* synthetic */ hg0 c;
-    public final int d;
-    public final Bundle e;
-    public final /* synthetic */ hg0 f;
+public final class e9d implements gh0 {
+    public final WeakReference a;
+    public final ap b;
+    public final boolean c;
 
-    public e9d(hg0 hg0Var, int i, Bundle bundle) {
-        this.f = hg0Var;
-        Boolean bool = Boolean.TRUE;
-        this.c = hg0Var;
-        this.a = bool;
-        this.b = false;
-        this.d = i;
-        this.e = bundle;
+    public e9d(j9d j9dVar, ap apVar, boolean z) {
+        this.a = new WeakReference(j9dVar);
+        this.b = apVar;
+        this.c = z;
     }
 
-    public abstract boolean a();
-
-    public abstract void b(ws2 ws2Var);
-
-    public final void c() {
-        d();
-        hg0 hg0Var = this.c;
-        synchronized (hg0Var.q) {
-            hg0Var.q.remove(this);
+    @Override // gh0
+    public final void a(cu2 cu2Var) {
+        j9d j9dVar = (j9d) this.a.get();
+        if (j9dVar == null) {
+            return;
         }
-    }
-
-    public final void d() {
-        synchronized (this) {
-            this.a = null;
+        ReentrantLock reentrantLock = j9dVar.b;
+        hze.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", Looper.myLooper() == j9dVar.a.o.h);
+        reentrantLock.lock();
+        try {
+            if (j9dVar.i(0)) {
+                if (!cu2Var.c()) {
+                    j9dVar.e(cu2Var, this.b, this.c);
+                }
+                if (j9dVar.j()) {
+                    j9dVar.b();
+                }
+            }
+        } finally {
+            reentrantLock.unlock();
         }
     }
 }

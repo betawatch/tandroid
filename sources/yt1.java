@@ -1,66 +1,21 @@
 // default package
 
-import android.view.View;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yt1 implements mcc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sbb b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ nx0 d;
+public final class yt1 extends ei5 {
+    public final /* synthetic */ zv1 X0;
 
-    public /* synthetic */ yt1(nx0 nx0Var, sbb sbbVar, View view, byte b) {
-        this.a = b;
-        this.d = nx0Var;
-        this.b = sbbVar;
-        this.c = view;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yt1(zv1 zv1Var, Activity activity) {
+        super(activity, 3);
+        this.X0 = zv1Var;
     }
 
-    @Override // mcc
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        lbb lbbVar = null;
-        View view = this.c;
-        sbb sbbVar = this.b;
-        nx0 nx0Var = this.d;
-        switch (b) {
-            case 0:
-                du1 du1Var = (du1) nx0Var;
-                Runnable runnable = (Runnable) obj2;
-                Long l = (Long) obj4;
-                if (((Boolean) obj3).booleanValue()) {
-                    hl.c3(new jj1(du1Var, l, (byte) 23));
-                    du1Var.dismiss();
-                    sbbVar.X(null);
-                } else {
-                    if ((view instanceof nea) && view.isAttachedToWindow()) {
-                        lbbVar = nbb.b((nea) view);
-                    }
-                    sbbVar.X(lbbVar);
-                }
-                hl.c3(runnable);
-                break;
-            default:
-                wua wuaVar = (wua) nx0Var;
-                Runnable runnable2 = (Runnable) obj2;
-                Long l2 = (Long) obj4;
-                if (((Boolean) obj3).booleanValue()) {
-                    hl.c3(new kba(wuaVar, l2, (byte) 12));
-                    sbbVar.X(null);
-                    zsa zsaVar = wuaVar.U2;
-                    if (zsaVar != null) {
-                        zsaVar.dismiss();
-                        wuaVar.U2 = null;
-                    }
-                } else {
-                    if ((view instanceof nea) && view.isAttachedToWindow()) {
-                        lbbVar = nbb.b((nea) view);
-                    }
-                    sbbVar.X(lbbVar);
-                }
-                hl.c3(runnable2);
-                break;
-        }
+    @Override // ei5, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        setTranslationY(((-getTop()) - hm.L(120.0f)) + this.X0.R1);
     }
 }

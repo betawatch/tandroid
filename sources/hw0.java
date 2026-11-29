@@ -1,41 +1,66 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.view.KeyEvent;
+import android.view.View;
+import android.webkit.JsPromptResult;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class hw0 extends d6 {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class hw0 implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xw0 b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ hw0(xw0 xw0Var, byte b) {
+    public /* synthetic */ hw0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
-        this.b = xw0Var;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
-    @Override // d6
-    public final void b(int i) {
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        xw0 xw0Var = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                if (i != -1) {
-                    if (i == R.id.menu_collapse_bot) {
-                        xw0Var.z0 = true;
-                        xw0Var.m(true);
-                        break;
-                    }
-                } else if (!xw0Var.E.A()) {
-                    xw0Var.v();
-                    break;
+                if (i != 6) {
+                    return false;
                 }
-                break;
+                boolean[] zArr = (boolean[]) obj4;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    ((JsPromptResult) obj3).confirm(((gv3) obj2).getText().toString());
+                    ((ie) obj).dismiss();
+                }
+                return true;
             default:
-                if (i == -1) {
-                    xw0Var.v();
-                    break;
+                ew8 ew8Var = (ew8) obj4;
+                if (i != 6) {
+                    return false;
                 }
-                break;
+                String obj5 = ew8Var.getText().toString();
+                if (obj5.length() <= 0 || obj5.length() > 12) {
+                    hm.z3(ew8Var);
+                } else {
+                    ((rfc) obj3).a(obj5);
+                    ie ieVar = ((ie[]) obj2)[0];
+                    if (ieVar != null) {
+                        ieVar.dismiss();
+                    }
+                    View view = (View) obj;
+                    if (view != null) {
+                        view.requestFocus();
+                    }
+                }
+                return true;
         }
     }
 }

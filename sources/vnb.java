@@ -1,31 +1,37 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public interface vnb {
-    boolean a();
+public final class vnb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ xnb c;
 
-    void b(float f, float f2, int i, int i2);
+    public /* synthetic */ vnb(xnb xnbVar, int i, byte b) {
+        this.a = b;
+        this.c = xnbVar;
+        this.b = i;
+    }
 
-    ColorFilter c();
-
-    Paint d(String str);
-
-    boolean e();
-
-    int f(int i);
-
-    boolean g();
-
-    Drawable getDrawable(String str);
-
-    int h(int i);
-
-    void i(int i, int i2);
-
-    int j(int i);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        int i = this.b;
+        xnb xnbVar = this.c;
+        switch (b) {
+            case 0:
+                xnbVar.r = 0;
+                xnbVar.setBackgroundColor(i);
+                xnbVar.invalidate();
+                break;
+            default:
+                xnbVar.setBackgroundColor(i);
+                xnbVar.r = 0;
+                xnbVar.invalidate();
+                break;
+        }
+    }
 }

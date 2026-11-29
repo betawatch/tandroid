@@ -1,76 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ovd {
-    public static final ovd b = new ovd(0);
-    public static final ovd c = new ovd(1);
-    public static final ovd d = new ovd(2);
-    public static final ovd e = new ovd(3);
-    public static final ovd f = new ovd(4);
-    public static final ovd g = new ovd(5);
-    public static final ovd h = new ovd(6);
-    public static final ovd i = new ovd(7);
-    public final /* synthetic */ byte a;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.util.Log;
 
-    public /* synthetic */ ovd(byte b2) {
-        this.a = b2;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ovd extends d7d {
+    public ih0 b;
+    public final int c;
+
+    public ovd(ih0 ih0Var, int i) {
+        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
+        this.b = ih0Var;
+        this.c = i;
     }
 
-    public final boolean a(int i2) {
-        switch (this.a) {
-            case 0:
-                switch (i2) {
-                }
-            case 1:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 8:
-                    case 9:
-                    case 10:
-                    case 11:
-                    case 12:
-                    case 13:
-                    case 14:
-                    case 15:
-                        break;
-                    default:
-                        switch (i2) {
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x004d, code lost:
+    
+        if (r5.a >= r9.a) goto L24;
+     */
+    @Override // d7d
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            int readInt = parcel.readInt();
+            IBinder readStrongBinder = parcel.readStrongBinder();
+            Bundle bundle = (Bundle) mod.a(parcel, Bundle.CREATOR);
+            mod.c(parcel);
+            hze.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
+            this.b.u(readInt, readStrongBinder, bundle, this.c);
+            this.b = null;
+        } else if (i == 2) {
+            parcel.readInt();
+            mod.c(parcel);
+            Log.wtf("GmsClient", "received deprecated onAccountValidationComplete callback, ignoring", new Exception());
+        } else {
+            if (i != 3) {
+                return false;
+            }
+            int readInt2 = parcel.readInt();
+            IBinder readStrongBinder2 = parcel.readStrongBinder();
+            xue xueVar = (xue) mod.a(parcel, xue.CREATOR);
+            mod.c(parcel);
+            ih0 ih0Var = this.b;
+            hze.i(ih0Var, "onPostInitCompleteWithConnectionInfo can be called only once per call togetRemoteService");
+            hze.h(xueVar);
+            ih0Var.B = xueVar;
+            if (ih0Var.x()) {
+                eu2 eu2Var = xueVar.d;
+                tp9 E0 = tp9.E0();
+                up9 up9Var = eu2Var == null ? null : eu2Var.a;
+                synchronized (E0) {
+                    if (up9Var == null) {
+                        up9Var = tp9.d;
+                    } else {
+                        up9 up9Var2 = (up9) E0.b;
+                        if (up9Var2 != null) {
                         }
+                    }
+                    E0.b = up9Var;
                 }
-                break;
-            case 2:
-                if (xnb.d(i2) != 0) {
-                    break;
-                }
-                break;
-            case 3:
-                if ((i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? null : uoe.e : uoe.d : uoe.c : uoe.b) != null) {
-                    break;
-                }
-                break;
-            case 4:
-                if (i2 == 0 || i2 == 1 || i2 == 2 || i2 == 3) {
-                    break;
-                }
-            case 5:
-                switch (i2) {
-                }
-            case 6:
-                switch (i2) {
-                }
-            default:
-                if (i2 == 0 || i2 == 1) {
-                    break;
-                }
+            }
+            Bundle bundle2 = xueVar.a;
+            hze.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
+            this.b.u(readInt2, readStrongBinder2, bundle2, this.c);
+            this.b = null;
         }
+        parcel2.writeNoException();
         return true;
     }
 }

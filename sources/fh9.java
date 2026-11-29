@@ -1,54 +1,40 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_iv;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fh9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ km9 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class fh9 extends Binder implements wm5 {
+    public static final /* synthetic */ int b = 0;
+    public final /* synthetic */ gh9 a;
 
-    public /* synthetic */ fh9(km9 km9Var, byte b) {
-        this.a = b;
-        this.b = km9Var;
+    public fh9(gh9 gh9Var) {
+        this.a = gh9Var;
+        attachInterface(this, wm5.h);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.w();
-                break;
-            default:
-                km9 km9Var = this.b;
-                km9Var.H = null;
-                mk0 mk0Var = km9Var.y;
-                if (mk0Var != null) {
-                    TL_iv.PageBlock pageBlock = mk0Var.b;
-                    if ((pageBlock instanceof TL_iv.pageBlockPreformatted) && !TextUtils.isEmpty(((TL_iv.pageBlockPreformatted) pageBlock).language)) {
-                        String obj = km9Var.f.getText().toString();
-                        if (!obj.equals(km9Var.I)) {
-                            mk0 mk0Var2 = km9Var.y;
-                            String str = ((TL_iv.pageBlockPreformatted) mk0Var2.b).language;
-                            int i = km9Var.J + 1;
-                            km9Var.J = i;
-                            zo2 zo2Var = new zo2(km9Var, i, mk0Var2, obj, (byte) 6);
-                            wm8 wm8Var = mk2.a;
-                            SpannableString spannableString = new SpannableString(obj);
-                            String b = wm8.b(str);
-                            if (!b.isEmpty() && spannableString.length() != 0) {
-                                mk2.a.d(spannableString.toString(), b, new q72((Object) spannableString, (Object) zo2Var, (byte) 8));
-                                break;
-                            } else {
-                                hl.c3(new ea2(zo2Var, spannableString, (byte) 20));
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        String str = wm5.h;
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface(str);
         }
+        if (i == 1598968902) {
+            parcel2.writeString(str);
+            return true;
+        }
+        if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
+        }
+        this.a.a(parcel.readInt(), (Bundle) (parcel.readInt() != 0 ? Bundle.CREATOR.createFromParcel(parcel) : null));
+        return true;
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

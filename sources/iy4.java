@@ -1,52 +1,136 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class iy4 implements mz4, wy4 {
-    public final int a;
-    public final /* synthetic */ jy4 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class iy4 {
+    public final TLRPC.TL_premiumGiftOption a;
+    public final TLRPC.TL_premiumGiftCodeOption b;
+    public final TLRPC.TL_premiumGiftOption c;
+    public final TLRPC.TL_premiumGiftCodeOption d;
+    public int e;
+    public long f;
+    public long g;
+    public kr8 h;
 
-    public iy4(jy4 jy4Var, int i) {
-        this.b = jy4Var;
-        this.a = i;
+    public iy4(TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption, TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption2) {
+        this.a = null;
+        this.b = tL_premiumGiftCodeOption;
+        this.c = null;
+        this.d = um8.A(tL_premiumGiftCodeOption2) ? tL_premiumGiftCodeOption2 : null;
     }
 
-    @Override // wy4
-    public final int a() {
-        boolean c = qd4.c(this.a);
-        jy4 jy4Var = this.b;
-        return c ? jy4Var.s : jy4Var.q;
+    public final String a() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption == null) {
+            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+            if (tL_premiumGiftCodeOption != null && (f21.b() || tL_premiumGiftCodeOption.store_product == null)) {
+                return tL_premiumGiftCodeOption.currency;
+            }
+        } else if (f21.b() || tL_premiumGiftOption.store_product == null) {
+            return tL_premiumGiftOption.currency;
+        }
+        kr8 kr8Var = this.h;
+        return kr8Var == null ? "" : kr8Var.a().c;
     }
 
-    @Override // wy4
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        this.b.b(this.a, canvas, rectF, i, f, f2);
+    public final int b() {
+        if (this.e == 0) {
+            if (f() == 0) {
+                return 0;
+            }
+            if (this.g != 0) {
+                int f = (int) ((1.0d - (f() / this.g)) * 100.0d);
+                this.e = f;
+                if (f == 0) {
+                    this.e = -1;
+                }
+            }
+        }
+        return this.e;
     }
 
-    @Override // mz4
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        this.b.c(canvas, this.a, f, f2, f3, f4);
+    public final String c() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption;
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption;
+        if (f21.b() || (((tL_premiumGiftOption = this.a) != null && tL_premiumGiftOption.store_product == null) || ((tL_premiumGiftCodeOption = this.b) != null && tL_premiumGiftCodeOption.store_product == null))) {
+            return dj0.h().e(e(), a());
+        }
+        if (this.h == null) {
+            return "";
+        }
+        dj0.h();
+        return dj0.f(a(), 6, e(), false);
     }
 
-    @Override // wy4
-    public final int f() {
-        boolean c = qd4.c(this.a);
-        jy4 jy4Var = this.b;
-        return c ? jy4Var.n : jy4Var.m;
+    public final int d() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption != null) {
+            return tL_premiumGiftOption.months;
+        }
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+        if (tL_premiumGiftCodeOption != null) {
+            return tL_premiumGiftCodeOption.months;
+        }
+        return 1;
     }
 
-    @Override // wy4
-    public final int g() {
-        boolean c = qd4.c(this.a);
-        jy4 jy4Var = this.b;
-        return c ? jy4Var.r : jy4Var.p;
+    public final long e() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption == null) {
+            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+            if (tL_premiumGiftCodeOption != null && (f21.b() || tL_premiumGiftCodeOption.store_product == null)) {
+                return tL_premiumGiftCodeOption.amount;
+            }
+        } else if (f21.b() || tL_premiumGiftOption.store_product == null) {
+            return tL_premiumGiftOption.amount;
+        }
+        kr8 kr8Var = this.h;
+        if (kr8Var == null) {
+            return 0L;
+        }
+        return kr8Var.a().b;
     }
 
-    @Override // wy4
-    public final boolean h() {
-        return true;
+    public final long f() {
+        if (this.f == 0) {
+            long e = e();
+            if (e != 0) {
+                this.f = e / d();
+            }
+        }
+        return this.f;
+    }
+
+    public final long g() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.c;
+        if (tL_premiumGiftOption != null) {
+            return tL_premiumGiftOption.amount;
+        }
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.d;
+        if (tL_premiumGiftCodeOption != null) {
+            return tL_premiumGiftCodeOption.amount;
+        }
+        return 0L;
+    }
+
+    public final String h() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption != null) {
+            return tL_premiumGiftOption.store_product;
+        }
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+        if (tL_premiumGiftCodeOption != null) {
+            return tL_premiumGiftCodeOption.store_product;
+        }
+        return null;
+    }
+
+    public iy4(TLRPC.TL_premiumGiftOption tL_premiumGiftOption) {
+        this.a = tL_premiumGiftOption;
+        this.b = null;
+        this.c = null;
+        this.d = null;
     }
 }

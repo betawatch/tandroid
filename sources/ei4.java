@@ -1,34 +1,17 @@
 // default package
 
-import android.content.Context;
-import android.hardware.fingerprint.FingerprintManager;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class ei4 {
-    public static boolean a(Context context) {
-        try {
-            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
-            if (fingerprintManager == null) {
-                return false;
-            }
-            return fingerprintManager.hasEnrolledFingerprints();
-        } catch (Exception e) {
-            cc4.g(e, true);
-            return false;
-        }
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public interface ei4 {
+    boolean d(wh4 wh4Var);
 
-    public static boolean b(Context context) {
-        try {
-            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
-            if (fingerprintManager == null) {
-                return false;
-            }
-            return fingerprintManager.isHardwareDetected();
-        } catch (Exception e) {
-            cc4.g(e, true);
-            return false;
-        }
-    }
+    void e();
+
+    void h(s67 s67Var, View view, int i);
+
+    void r(s67 s67Var);
+
+    boolean u();
 }

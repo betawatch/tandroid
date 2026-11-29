@@ -1,27 +1,29 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.NinePatchDrawable;
-import java.util.Arrays;
+import android.app.Activity;
+import android.view.Menu;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class wx4 {
-    public NinePatchDrawable b;
-    public NinePatchDrawable d;
-    public NinePatchDrawable f;
-    public final float[] g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public final Bitmap[] a = new Bitmap[1];
-    public final Bitmap[] c = new Bitmap[1];
-    public final Bitmap[] e = new Bitmap[1];
+public final class wx4 extends ChatActivityEnterView {
+    public final /* synthetic */ ay4 g8;
 
-    public wx4() {
-        float[] fArr = new float[8];
-        this.g = fArr;
-        Arrays.fill(fArr, hl.L(11.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wx4(ay4 ay4Var, Activity activity, vx4 vx4Var) {
+        super(activity, vx4Var, null, false, null);
+        this.g8 = ay4Var;
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void F0(Menu menu) {
+        zv1.E6(menu, null, false, false, false, false);
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void h1(float f) {
+        ay4 ay4Var = this.g8;
+        ay4Var.p1.setInputBubbleHeight(f);
+        ay4Var.E0();
     }
 }

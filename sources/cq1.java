@@ -1,62 +1,29 @@
 // default package
 
-import android.text.style.CharacterStyle;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class cq1 extends l01 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ wb2 f;
-    public final /* synthetic */ zu1 g;
-    public final /* synthetic */ Object h;
+public final class cq1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ zv1 d;
 
-    public /* synthetic */ cq1(zu1 zu1Var, int i, Object obj, wb2 wb2Var, byte b) {
-        this.d = b;
-        this.g = zu1Var;
-        this.e = i;
-        this.h = obj;
-        this.f = wb2Var;
+    public cq1(zv1 zv1Var, boolean z, boolean z2, boolean z3) {
+        this.d = zv1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
     }
 
-    @Override // l01
-    public final void c(boolean z) {
-        switch (this.d) {
-            case 0:
-                if (!z) {
-                    hl.d3(new zd((Object) this, this.e, (byte) 14), 240L);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    hl.d3(new zd((Object) this, this.e, (byte) 17), 240L);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // l01
-    public final void d() {
-        byte b = this.d;
-        wb2 wb2Var = this.f;
-        Object obj = this.h;
-        int i = this.e;
-        zu1 zu1Var = this.g;
-        switch (b) {
-            case 0:
-                zu1Var.lc = i;
-                zu1Var.mc = 1;
-                zu1Var.nc = (CharacterStyle) obj;
-                wb2Var.invalidate();
-                break;
-            default:
-                zu1Var.lc = i;
-                zu1Var.mc = 3;
-                zu1Var.oc = (String) obj;
-                wb2Var.invalidate();
-                break;
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        zv1 zv1Var = this.d;
+        zv1Var.b3 = null;
+        zv1Var.Y2.setVisibility(this.a ? 0 : 4);
+        zv1Var.a3.setVisibility(this.b ? 0 : 4);
+        zv1Var.Z2.setVisibility(this.c ? 0 : 4);
     }
 }

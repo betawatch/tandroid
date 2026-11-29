@@ -1,166 +1,110 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.util.Property;
-import android.util.SparseBooleanArray;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class gha implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ jga a;
-    public final /* synthetic */ SparseBooleanArray b;
-    public final /* synthetic */ tk4 c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ eja e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class gha extends Drawable {
+    public final Paint a;
+    public final q49 b;
+    public final Drawable c;
+    public final wqb d;
+    public int e;
+    public int f;
+    public int g;
 
-    public gha(eja ejaVar, jga jgaVar, SparseBooleanArray sparseBooleanArray, tk4 tk4Var, int i) {
-        this.e = ejaVar;
-        this.a = jgaVar;
-        this.b = sparseBooleanArray;
-        this.c = tk4Var;
-        this.d = i;
+    public gha(Context context, View view, boolean z, int i, wqb wqbVar) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.g = op7.d4;
+        this.d = wqbVar;
+        this.e = brb.v0(brb.Yk, wqbVar);
+        this.f = brb.v0(brb.Zk, wqbVar);
+        paint.setShader(new LinearGradient(0.0f, 0.0f, hm.L(56.0f), hm.L(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+        if (!z) {
+            this.b = null;
+            Drawable e = b10.e(context, i);
+            this.c = e;
+            e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            return;
+        }
+        q49 q49Var = new q49(R.raw.story_repost, hm.L(42.0f), hm.L(42.0f), true, null);
+        this.b = q49Var;
+        q49Var.M(view);
+        hm.d3(new zl1(q49Var, (byte) 8), 450L);
+        this.c = null;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        eja ejaVar = this.e;
-        ejaVar.getViewTreeObserver().removeOnPreDrawListener(this);
-        final jga jgaVar = this.a;
-        j79 adapter = jgaVar.getAdapter();
-        final byte b = 2;
-        final byte b2 = 1;
-        final byte b3 = 0;
-        if (adapter == ejaVar.K || adapter == ejaVar.N || adapter == ejaVar.P || adapter == ejaVar.O) {
-            SparseBooleanArray sparseBooleanArray = this.b;
-            if (sparseBooleanArray != null) {
-                int childCount = jgaVar.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    int Q = eja.Q(jgaVar.getChildAt(i));
-                    if (Q != 0 && sparseBooleanArray.get(Q, false)) {
-                        ejaVar.S1.put(Q, Float.valueOf(0.0f));
-                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        ofFloat.addUpdateListener(new e34(this, Q, jgaVar));
-                        ofFloat.addListener(new dn(this, Q, (byte) 12));
-                        ofFloat.setStartDelay((int) ((Math.min(jgaVar.getMeasuredHeight(), Math.max(0, r10.getTop())) / jgaVar.getMeasuredHeight()) * 100.0f));
-                        ofFloat.setDuration(250L);
-                        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: fha
-                            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                                byte b4 = b3;
-                                jga jgaVar2 = jgaVar;
-                                switch (b4) {
-                                    case 0:
-                                        if (jgaVar2.d1()) {
-                                            jgaVar2.invalidate();
-                                            break;
-                                        }
-                                        break;
-                                    case 1:
-                                        if (jgaVar2.d1()) {
-                                            jgaVar2.invalidate();
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        if (jgaVar2.d1()) {
-                                            jgaVar2.invalidate();
-                                            break;
-                                        }
-                                        break;
-                                }
-                            }
-                        });
-                        ofFloat.start();
-                    }
-                    jgaVar.invalidate();
-                }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.a;
+        wqb wqbVar = this.d;
+        try {
+            int v0 = brb.v0(brb.Yk, wqbVar);
+            int v02 = brb.v0(brb.Zk, wqbVar);
+            if (v0 != this.e || v02 != this.f) {
+                this.e = v0;
+                this.f = v02;
+                paint.setShader(new LinearGradient(0.0f, 0.0f, hm.L(56.0f), hm.L(56.0f), new int[]{v0, v02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
             }
-            return true;
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
-        int childCount2 = jgaVar.getChildCount();
-        AnimatorSet animatorSet = new AnimatorSet();
-        for (int i2 = 0; i2 < childCount2; i2++) {
-            View childAt = jgaVar.getChildAt(i2);
-            tk4 tk4Var = this.c;
-            if (childAt != tk4Var && RecyclerView.S(childAt) >= this.d - 1) {
-                childAt.setAlpha(0.0f);
-                int min = (int) ((Math.min(jgaVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / jgaVar.getMeasuredHeight()) * 100.0f);
-                ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
-                ofFloat2.setStartDelay(min);
-                ofFloat2.setDuration(200L);
-                ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: fha
-                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                        byte b4 = b2;
-                        jga jgaVar2 = jgaVar;
-                        switch (b4) {
-                            case 0:
-                                if (jgaVar2.d1()) {
-                                    jgaVar2.invalidate();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (jgaVar2.d1()) {
-                                    jgaVar2.invalidate();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (jgaVar2.d1()) {
-                                    jgaVar2.invalidate();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                animatorSet.playTogether(ofFloat2);
-            }
-            if (tk4Var != null && tk4Var.getParent() == null) {
-                jgaVar.addView(tk4Var);
-                q79 layoutManager = jgaVar.getLayoutManager();
-                if (layoutManager != null) {
-                    layoutManager.L(tk4Var);
-                    ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(tk4Var, (Property<tk4, Float>) View.ALPHA, tk4Var.getAlpha(), 0.0f);
-                    ofFloat3.addListener(new po9(this, layoutManager));
-                    ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: fha
-                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                            byte b4 = b;
-                            jga jgaVar2 = jgaVar;
-                            switch (b4) {
-                                case 0:
-                                    if (jgaVar2.d1()) {
-                                        jgaVar2.invalidate();
-                                        break;
-                                    }
-                                    break;
-                                case 1:
-                                    if (jgaVar2.d1()) {
-                                        jgaVar2.invalidate();
-                                        break;
-                                    }
-                                    break;
-                                default:
-                                    if (jgaVar2.d1()) {
-                                        jgaVar2.invalidate();
-                                        break;
-                                    }
-                                    break;
-                            }
-                        }
-                    });
-                    ofFloat3.start();
-                }
-            }
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        RectF rectF = hm.P;
+        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
+        paint.setAlpha(this.g);
+        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
+        canvas.drawRoundRect(rectF, min, min, paint);
+        canvas.restore();
+        Drawable drawable = this.b;
+        int L = hm.L(drawable != null ? 20.0f : 15.0f);
+        Rect rect = hm.Q;
+        rect.set(getBounds().centerX() - L, getBounds().centerY() - L, getBounds().centerX() + L, getBounds().centerY() + L);
+        if (drawable == null) {
+            drawable = this.c;
         }
-        animatorSet.start();
-        return true;
+        if (drawable != null) {
+            drawable.setBounds(rect);
+            drawable.setAlpha(this.g);
+            drawable.draw(canvas);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return hm.L(56.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return hm.L(56.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

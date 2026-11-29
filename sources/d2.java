@@ -1,36 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class d2 implements kx2 {
-    public final lx2 a;
+public abstract class d2 implements qy2 {
+    public final ry2 a;
 
-    public d2(lx2 lx2Var) {
-        this.a = lx2Var;
+    public d2(ry2 ry2Var) {
+        this.a = ry2Var;
     }
 
-    @Override // mx2
-    public final Object fold(Object obj, is4 is4Var) {
-        return is4Var.invoke(obj, this);
+    @Override // sy2
+    public final Object fold(Object obj, kt4 kt4Var) {
+        return kt4Var.invoke(obj, this);
     }
 
-    @Override // mx2
-    public kx2 get(lx2 lx2Var) {
-        return azd.a(this, lx2Var);
+    @Override // sy2
+    public qy2 get(ry2 ry2Var) {
+        return r7e.a(this, ry2Var);
     }
 
-    @Override // kx2
-    public final lx2 getKey() {
+    @Override // qy2
+    public final ry2 getKey() {
         return this.a;
     }
 
-    @Override // mx2
-    public mx2 minusKey(lx2 lx2Var) {
-        return azd.b(this, lx2Var);
+    @Override // sy2
+    public sy2 minusKey(ry2 ry2Var) {
+        return r7e.b(this, ry2Var);
     }
 
-    @Override // mx2
-    public final mx2 plus(mx2 mx2Var) {
-        return azd.c(this, mx2Var);
+    @Override // sy2
+    public final sy2 plus(sy2 sy2Var) {
+        return r7e.c(this, sy2Var);
     }
 }

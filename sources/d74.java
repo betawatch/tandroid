@@ -1,16 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class d74 {
-    public final t1c a;
-    public final int[] b;
+import android.system.Os;
+import java.io.FileDescriptor;
 
-    public d74(t1c t1cVar, int... iArr) {
-        if (iArr.length == 0) {
-            efd.d("ETSDefinition", "Empty tracks are not allowed", new IllegalArgumentException());
-        }
-        this.a = t1cVar;
-        this.b = iArr;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class d74 {
+    public static void a(FileDescriptor fileDescriptor) {
+        Os.close(fileDescriptor);
+    }
+
+    public static FileDescriptor b(FileDescriptor fileDescriptor) {
+        return Os.dup(fileDescriptor);
+    }
+
+    public static long c(FileDescriptor fileDescriptor, long j, int i) {
+        return Os.lseek(fileDescriptor, j, i);
     }
 }

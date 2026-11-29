@@ -1,133 +1,27 @@
 // default package
 
-import android.graphics.Point;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.text.Editable;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class m22 extends f12 {
-    public gu n;
-    public int r;
-    public ar0 s;
-    public ly0 w;
-    public byte x;
-    public pt2 y;
+public interface m22 {
+    void E0(TLRPC.User user);
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0085  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x008c  */
-    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
-    @Override // f12
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void C(int i, int i2) {
-        int i3;
-        int L;
-        gu guVar = this.n;
-        ly0 ly0Var = this.w;
-        if (hl.O1()) {
-            this.x = (byte) 4;
-        } else {
-            Point point = hl.q;
-            if (point.x > point.y) {
-                this.x = (byte) 4;
-            } else {
-                this.x = (byte) 3;
-            }
-        }
-        ((FrameLayout.LayoutParams) getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
-        int L2 = ((i - hl.L(12.0f)) - hl.L(10.0f)) / this.x;
-        if (this.r != L2) {
-            this.r = L2;
-            ly0Var.f();
-        }
-        this.s.x1(Math.max(1, ((this.x - 1) * hl.L(5.0f)) + (L2 * this.x)));
-        ((ArrayList) ly0Var.e).size();
-        a.getCurrentActionBarHeight();
-        if (!hl.O1()) {
-            Point point2 = hl.q;
-            if (point2.x > point2.y) {
-                i3 = (int) (i2 / 3.5f);
-                L = i3 - hl.L(52.0f);
-                if (L < 0) {
-                    L = 0;
-                }
-                if (guVar.getPaddingTop() == L) {
-                    guVar.setPadding(hl.L(6.0f), L, hl.L(6.0f), hl.L(48.0f));
-                    return;
-                }
-                return;
-            }
-        }
-        i3 = (i2 / 5) << 1;
-        L = i3 - hl.L(52.0f);
-        if (L < 0) {
-        }
-        if (guVar.getPaddingTop() == L) {
-        }
-    }
+    void H0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2);
 
-    @Override // f12
-    public final void H(f12 f12Var) {
-        n12 n12Var = this.b;
-        try {
-            n12Var.U2.getTitleTextView().setBuildFullLayout(true);
-        } catch (Exception unused) {
-        }
-        n12Var.U2.setTitle(ob6.M0(2131745391, null));
-        this.s.g1(0, 0);
-    }
+    boolean J();
 
-    @Override // f12
-    public final void J() {
-        this.n.A0(0);
-    }
+    boolean O0();
 
-    @Override // f12
-    public int getCurrentItemTop() {
-        gu guVar = this.n;
-        if (guVar.getChildCount() <= 0) {
-            guVar.setTopGlowOffset(guVar.getPaddingTop());
-            return ConnectionsManager.DEFAULT_DATACENTER_ID;
-        }
-        View childAt = guVar.getChildAt(0);
-        n69 n69Var = (n69) guVar.H(childAt);
-        int top = childAt.getTop();
-        int L = hl.L(7.0f);
-        if (top < hl.L(7.0f) || n69Var == null || n69Var.b() != 0) {
-            top = L;
-        }
-        guVar.setTopGlowOffset(top);
-        return top;
-    }
+    void c1(vr0 vr0Var);
 
-    @Override // f12
-    public int getFirstOffset() {
-        return hl.L(56.0f) + getListTopPadding();
-    }
+    void f0();
 
-    @Override // f12
-    public int getListTopPadding() {
-        return this.n.getPaddingTop();
-    }
+    void m0();
 
-    @Override // f12
-    public final int j() {
-        return 1;
-    }
+    void v0(Object obj);
 
-    public void setDelegate(pt2 pt2Var) {
-        this.y = pt2Var;
-    }
-
-    @Override // android.view.View
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.b.b.invalidate();
-        invalidate();
-    }
+    void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2);
 }

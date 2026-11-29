@@ -1,294 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import org.json.JSONArray;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class r55 extends e implements fn7 {
-    public nla a;
-    public q9c b;
-    public u41 c;
-    public final int[] d;
-    public final String[] e;
-    public boolean f;
-    public int h;
-    public TL_account.TL_businessGreetingMessage n;
-    public boolean r;
-    public boolean s;
-    public int w;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class r55 implements kfc {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ s65 b;
+    public final /* synthetic */ TL_wallet.tonConnectSession c;
+    public final /* synthetic */ String d;
+    public final /* synthetic */ byte[] e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-    public r55() {
-        super(null);
-        int[] iArr = {7, 14, 21, 28};
-        this.d = iArr;
-        this.h = -4;
-        this.w = 7;
-        this.e = new String[iArr.length];
-        int i = 0;
-        while (true) {
-            int[] iArr2 = this.d;
-            if (i >= iArr2.length) {
-                return;
-            }
-            this.e[i] = ob6.G(iArr2[i], "DaysSchedule", new Object[0]);
-            i++;
-        }
+    public /* synthetic */ r55(s65 s65Var, wf2 wf2Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, JSONArray jSONArray, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest) {
+        this.b = s65Var;
+        this.f = wf2Var;
+        this.c = tonconnectsession;
+        this.d = str;
+        this.e = bArr;
+        this.g = jSONArray;
+        this.h = tL_urlAuthResultRequest;
     }
 
-    public final void Y(boolean z) {
-        if (this.a == null) {
-            return;
-        }
-        this.a.a(a0(), z);
-    }
-
-    public final void Z(ArrayList arrayList, l9c l9cVar) {
-        String M0 = ob6.M0(2131752756, null);
-        String M02 = ob6.M0(2131752754, null);
-        b8c b8cVar = new b8c(2);
-        b8cVar.m = M0;
-        b8cVar.p = M02;
-        b8cVar.n = "RestrictedEmoji";
-        b8cVar.o = "👋";
-        arrayList.add(b8cVar);
-        b8c i = b8c.i(1, ob6.M0(2131752750, null));
-        i.L(this.r);
-        arrayList.add(i);
-        arrayList.add(b8c.C(null));
-        if (this.r) {
-            a19 d = b19.f(this.currentAccount).d("hello");
-            if (d != null) {
-                b8c b8cVar2 = new b8c(17);
-                b8cVar2.H = d;
-                arrayList.add(b8cVar2);
-            } else {
-                b8c c = b8c.c(2, R.drawable.msg2_chats_add, ob6.M0(2131752755, null));
-                c.r = true;
-                arrayList.add(c);
-            }
-            arrayList.add(b8c.C(null));
-            arrayList.add(b8c.u(ob6.M0(2131752669, null)));
-            b8c x = b8c.x(3, ob6.M0(2131752762, null));
-            x.L(this.s);
-            arrayList.add(x);
-            b8c x2 = b8c.x(4, ob6.M0(2131752757, null));
-            x2.L(!this.s);
-            arrayList.add(x2);
-            arrayList.add(b8c.C(null));
-            this.c.a(arrayList, l9cVar, true);
-            arrayList.add(b8c.C(ob6.M0(2131752751, null)));
-            arrayList.add(b8c.u(ob6.M0(2131752753, null)));
-            int i2 = 0;
-            while (true) {
-                int[] iArr = this.d;
-                if (i2 >= iArr.length) {
-                    i2 = -1;
-                    break;
-                } else if (iArr[i2] == this.w) {
+    @Override // kfc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        s65 s65Var = this.b;
+        switch (b) {
+            case 0:
+                i45 i45Var = (i45) this.f;
+                v45 v45Var = (v45) this.g;
+                TL_wallet.tonConnectSession tonconnectsession = this.c;
+                String str = this.d;
+                byte[] bArr = this.e;
+                n65 n65Var = (n65) this.h;
+                TL_wallet.tonConnectChallenge tonconnectchallenge = (TL_wallet.tonConnectChallenge) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                s65Var.getClass();
+                if (tL_error == null && tonconnectchallenge != null) {
+                    Utilities.e.c(new no0((Object) s65Var, (Object) v45Var, (Object) tonconnectsession, (Object) str, (Object) bArr, (Object) n65Var, (Object) tonconnectchallenge, (Object) i45Var, (byte) 4));
                     break;
                 } else {
-                    i2++;
+                    i45Var.a(s65.z(tL_error, "registerKey"));
+                    break;
                 }
-            }
-            zj3 zj3Var = new zj3(this, (byte) 15);
-            b8c b8cVar3 = new b8c(14);
-            b8cVar3.q = this.e;
-            b8cVar3.A = i2;
-            b8cVar3.D = zj3Var;
-            b8cVar3.C = -1L;
-            arrayList.add(b8cVar3);
-            arrayList.add(b8c.C(ob6.M0(2131752752, null)));
+            default:
+                wf2 wf2Var = (wf2) this.f;
+                TL_wallet.tonConnectSession tonconnectsession2 = this.c;
+                String str2 = this.d;
+                byte[] bArr2 = this.e;
+                JSONArray jSONArray = (JSONArray) this.g;
+                TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest = (TLRPC.TL_urlAuthResultRequest) this.h;
+                v45 v45Var2 = (v45) obj;
+                String str3 = (String) obj2;
+                s65Var.getClass();
+                if (str3 == null && v45Var2 != null) {
+                    v45 b2 = v45Var2.b();
+                    Utilities.e.c(new no0((Object) s65Var, (Object) b2, (Object) tonconnectsession2, (Object) str2, (Object) bArr2, (Object) jSONArray, (Object) tL_urlAuthResultRequest, (Object) new wf2(b2, wf2Var, (byte) 25), (byte) 5));
+                    break;
+                } else {
+                    if (str3 == null) {
+                        str3 = "Recovery phrase is unavailable";
+                    }
+                    wf2Var.a(null, str3);
+                    break;
+                }
         }
     }
 
-    public final boolean a0() {
-        u41 u41Var;
-        if (this.f) {
-            boolean z = this.r;
-            TL_account.TL_businessGreetingMessage tL_businessGreetingMessage = this.n;
-            if (z != (tL_businessGreetingMessage != null) || (z && tL_businessGreetingMessage != null && (tL_businessGreetingMessage.no_activity_days != this.w || tL_businessGreetingMessage.recipients.exclude_selected != this.s || ((u41Var = this.c) != null && u41Var.g())))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void b0() {
-        if (this.a.y.f) {
-            return;
-        }
-        if (!a0()) {
-            finishFragment();
-            return;
-        }
-        a19 d = b19.f(this.currentAccount).d("hello");
-        if (this.r) {
-            if (d == null) {
-                yw0.E.a();
-                View C1 = this.b.C1(2);
-                int i = -this.h;
-                this.h = i;
-                hl.A3(i, C1, null);
-                return;
-            }
-            if (!this.c.k(this.b)) {
-                return;
-            }
-        }
-        this.a.b(true);
-        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
-        TL_account.updateBusinessGreetingMessage updatebusinessgreetingmessage = new TL_account.updateBusinessGreetingMessage();
-        if (this.r) {
-            TL_account.TL_inputBusinessGreetingMessage tL_inputBusinessGreetingMessage = new TL_account.TL_inputBusinessGreetingMessage();
-            updatebusinessgreetingmessage.message = tL_inputBusinessGreetingMessage;
-            tL_inputBusinessGreetingMessage.shortcut_id = d.a;
-            tL_inputBusinessGreetingMessage.recipients = this.c.e();
-            updatebusinessgreetingmessage.message.no_activity_days = this.w;
-            updatebusinessgreetingmessage.flags |= 1;
-            if (Y1 != null) {
-                Y1.flags2 |= 4;
-                TL_account.TL_businessGreetingMessage tL_businessGreetingMessage = new TL_account.TL_businessGreetingMessage();
-                Y1.business_greeting_message = tL_businessGreetingMessage;
-                tL_businessGreetingMessage.shortcut_id = d.a;
-                tL_businessGreetingMessage.recipients = this.c.f();
-                Y1.business_greeting_message.no_activity_days = this.w;
-            }
-        } else if (Y1 != null) {
-            Y1.flags2 &= -5;
-            Y1.business_greeting_message = null;
-        }
-        getConnectionsManager().sendRequest(updatebusinessgreetingmessage, new w15(this, (byte) 1));
-        getMessagesStorage().l2(Y1, false);
-    }
-
-    public final void c0() {
-        l9c l9cVar;
-        if (this.f) {
-            return;
-        }
-        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
-        if (Y1 == null) {
-            getMessagesController().o3(getClassGuid(), getUserConfig().f(), true);
-            return;
-        }
-        TL_account.TL_businessGreetingMessage tL_businessGreetingMessage = Y1.business_greeting_message;
-        this.n = tL_businessGreetingMessage;
-        this.r = tL_businessGreetingMessage != null;
-        this.w = tL_businessGreetingMessage != null ? tL_businessGreetingMessage.no_activity_days : 7;
-        this.s = tL_businessGreetingMessage != null ? tL_businessGreetingMessage.recipients.exclude_selected : true;
-        u41 u41Var = this.c;
-        if (u41Var != null) {
-            u41Var.j(tL_businessGreetingMessage == null ? null : tL_businessGreetingMessage.recipients);
-        }
-        q9c q9cVar = this.b;
-        if (q9cVar != null && (l9cVar = q9cVar.g3) != null) {
-            l9cVar.O(true);
-        }
-        Y(true);
-        this.f = true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ob6.M0(2131752756, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new kg2(this, (byte) 23));
-        this.a = this.simpleActionBar.u(ob6.M0(2131745674, null));
-        Y(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        u41 u41Var = new u41(this, new rj4(this, (byte) 25));
-        this.c = u41Var;
-        u41Var.n = true;
-        TL_account.TL_businessGreetingMessage tL_businessGreetingMessage = this.n;
-        u41Var.j(tL_businessGreetingMessage == null ? null : tL_businessGreetingMessage.recipients);
-        q9c q9cVar = new q9c(this, new yt4((Object) this, (byte) 8), new q55(this, (byte) 2), null);
-        this.b = q9cVar;
-        q9cVar.s1();
-        this.b.setSectionsDrawBackground(true);
-        q9c q9cVar2 = this.b;
-        q9cVar2.g3.r = false;
-        frameLayout.addView(q9cVar2, tre.c(-1.0f, -1));
-        c0();
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    @Override // fn7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        l9c l9cVar;
-        if (i != jn7.F1) {
-            if (i == jn7.E0) {
-                c0();
-            }
-        } else {
-            q9c q9cVar = this.b;
-            if (q9cVar != null && (l9cVar = q9cVar.g3) != null) {
-                l9cVar.O(true);
-            }
-            Y(true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final d79 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onBackPressed(boolean z) {
-        if (!a0()) {
-            return super.onBackPressed(z);
-        }
-        byte b = 0;
-        if (z) {
-            if (!this.r) {
-                b0();
-                return false;
-            }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ob6.M0(2131743490, null);
-            id idVar = alertDialog$Builder.a;
-            idVar.S = M0;
-            idVar.U = ob6.M0(2131752749, null);
-            alertDialog$Builder.j(ob6.M0(2131754209, null), new q55(this, b));
-            alertDialog$Builder.g(ob6.M0(2131747307, null), new q55(this, (byte) 1));
-            showDialog(idVar);
-        }
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, jn7.F1);
-        getNotificationCenter().b(this, jn7.E0);
-        b19.f(this.currentAccount).h();
-        c0();
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, jn7.F1);
-        getNotificationCenter().n(this, jn7.E0);
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    public /* synthetic */ r55(s65 s65Var, i45 i45Var, v45 v45Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, n65 n65Var) {
+        this.b = s65Var;
+        this.f = i45Var;
+        this.g = v45Var;
+        this.c = tonconnectsession;
+        this.d = str;
+        this.e = bArr;
+        this.h = n65Var;
     }
 }

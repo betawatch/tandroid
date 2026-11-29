@@ -1,98 +1,483 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.messenger.Utilities;
+import android.app.Application;
+import android.content.Intent;
+import android.os.IBinder;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.messenger.WearAuthListenerService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class zt4 extends wt4 {
-    public final /* synthetic */ byte l0 = 0;
-    public final /* synthetic */ Object m0;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class zt4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public final Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zt4(int i, Context context, x53 x53Var, float f, String str) {
-        super(i, context, x53Var, null, true, f, false, false);
-        this.m0 = str;
+    public /* synthetic */ zt4(vi0 vi0Var, su2 su2Var, ru2 ru2Var) {
+        this.a = (byte) 17;
+        this.b = vi0Var;
+        this.c = su2Var;
     }
 
-    @Override // wt4
-    public final void a() {
-        switch (this.l0) {
-            case 1:
-                sbb sbbVar = (sbb) this.m0;
-                sbbVar.N0.setTranslationY(sbbVar.n.getMeasuredHeight() - sbbVar.N0.g());
-                lab labVar = sbbVar.r2;
-                if (labVar != null) {
-                    labVar.run();
-                    sbbVar.r2 = null;
-                    break;
-                }
-                break;
+    private final void a() {
+        IBinder iBinder = (IBinder) this.c;
+        lff lffVar = (lff) this.b;
+        synchronized (lffVar) {
+            if (iBinder == null) {
+                lffVar.b("Null service connection");
+                return;
+            }
+            try {
+                lffVar.c = new nmb(iBinder);
+                lffVar.a = (byte) 2;
+                ((ScheduledExecutorService) lffVar.f.c).execute(new tue(lffVar, (byte) 1));
+            } catch (RemoteException e) {
+                lffVar.b(e.getMessage());
+            }
         }
     }
 
-    @Override // wt4
-    public final void c(boolean z) {
-        switch (this.l0) {
-            case 1:
-                if (((sbb) this.m0).g0 == 0 && z) {
-                    hl.c3(new s8b(this, (byte) 4));
-                    break;
-                }
-                break;
+    private final void b() {
+        djf djfVar = (djf) this.c;
+        lff lffVar = (lff) this.b;
+        int i = djfVar.a;
+        synchronized (lffVar) {
+            SparseArray sparseArray = lffVar.e;
+            djf djfVar2 = (djf) sparseArray.get(i);
+            if (djfVar2 != null) {
+                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
+                sb.append("Timing out request: ");
+                sb.append(i);
+                Log.w("MessengerIpcClient", sb.toString());
+                sparseArray.remove(i);
+                djfVar2.c(new v40("Timed out waiting for response", null));
+                lffVar.d();
+            }
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.l0) {
-            case 1:
-                if (motionEvent.getAction() != 0 || motionEvent.getY() >= g()) {
-                    return super.dispatchTouchEvent(motionEvent);
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0049, code lost:
+    
+        r1 = r1 | java.lang.Thread.interrupted();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x004b, code lost:
+    
+        ((java.lang.Runnable) r10.b).run();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0073, code lost:
+    
+        r0 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0074, code lost:
+    
+        r10.b = null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x0076, code lost:
+    
+        throw r0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0053, code lost:
+    
+        r3 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x0054, code lost:
+    
+        gba.f.log(java.util.logging.Level.SEVERE, "Exception while executing runnable " + ((java.lang.Runnable) r10.b), (java.lang.Throwable) r3);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:30:?, code lost:
+    
+        return;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c() {
+        boolean z = false;
+        boolean z2 = false;
+        while (true) {
+            try {
+                synchronized (((gba) this.c).b) {
+                    if (!z) {
+                        gba gbaVar = (gba) this.c;
+                        if (gbaVar.c != 4) {
+                            gbaVar.d++;
+                            gbaVar.c = 4;
+                            z = true;
+                        }
+                    }
+                    Runnable runnable = (Runnable) ((gba) this.c).b.poll();
+                    this.b = runnable;
+                    if (runnable == null) {
+                        ((gba) this.c).c = 1;
+                    }
                 }
-                sbb sbbVar = (sbb) this.m0;
-                sbbVar.M0 = true;
-                sbbVar.c(false);
-                return true;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
+                if (!z2) {
+                    return;
+                }
+                this.b = null;
+            } finally {
+                if (z2) {
+                    Thread.currentThread().interrupt();
+                }
+            }
         }
     }
 
-    @Override // wt4
-    public final String getTitle() {
-        switch (this.l0) {
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        b47 b47Var;
+        boolean z;
+        Throwable th = null;
+        byte b = 0;
+        switch (this.a) {
             case 0:
-                return (String) this.m0;
-            default:
-                return super.getTitle();
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.l0) {
-            case 1:
-                super.setTranslationY(f);
-                sbb sbbVar = (sbb) this.m0;
-                if (sbbVar.l2) {
-                    float i = Utilities.i(1.0f - (f / (sbbVar.n.getMeasuredHeight() - sbbVar.N0.g())), 1.0f, 0.0f);
-                    sbbVar.r.b(hl.L(-32.0f) * i);
-                    sbbVar.r.setAlpha(1.0f - (0.6f * i));
-                    sbbVar.j0.setAlpha(1.0f - i);
-                    break;
+                yt4 yt4Var = (yt4) this.c;
+                v96 v96Var = (v96) this.b;
+                if (v96Var instanceof u2) {
+                    u2 u2Var = (u2) v96Var;
+                    if (u2Var instanceof p2) {
+                        Object obj = u2Var.a;
+                        if (obj instanceof k2) {
+                            th = ((k2) obj).a;
+                        }
+                    }
+                    if (th != null) {
+                        yt4Var.j(th);
+                        return;
+                    }
                 }
-                break;
+                try {
+                    yt4Var.onSuccess(pqe.a(v96Var));
+                    return;
+                } catch (ExecutionException e) {
+                    yt4Var.j(e.getCause());
+                    return;
+                } catch (Throwable th2) {
+                    yt4Var.j(th2);
+                    return;
+                }
+            case 1:
+                y8 y8Var = (y8) this.b;
+                b9 b9Var = (b9) this.c;
+                d47 d47Var = b9Var.c;
+                if (d47Var != null && (b47Var = d47Var.e) != null) {
+                    b47Var.Q1(d47Var);
+                }
+                View view = (View) b9Var.n;
+                if (view != null && view.getWindowToken() != null) {
+                    if (!y8Var.b()) {
+                        if (y8Var.e != null) {
+                            y8Var.d(0, 0, false, false);
+                        }
+                    }
+                    b9Var.J = y8Var;
+                }
+                b9Var.L = null;
+                return;
+            case 2:
+                ((Application) this.b).unregisterActivityLifecycleCallbacks((o9) this.c);
+                return;
+            case 3:
+                mk0 mk0Var = ((bk0) this.c).m0;
+                fwd fwdVar = mk0Var.c;
+                if (fwdVar == null) {
+                    fwdVar = new jk0();
+                    mk0Var.c = fwdVar;
+                }
+                fwdVar.c((gk0) this.b);
+                return;
+            case 4:
+                zv1 zv1Var = ((ku1) this.c).b;
+                if (this == zv1Var.b6) {
+                    zv1Var.ub((CharSequence) this.b, false);
+                    zv1Var.b6 = null;
+                    return;
+                }
+                return;
+            case 5:
+                wnb wnbVar = (wnb) this.b;
+                boolean z2 = wnbVar.d.h;
+                wnbVar.setChecked(!z2);
+                hh2 hh2Var = ((dh2) this.c).d;
+                TLRPC.TL_chatBannedRights tL_chatBannedRights = hh2Var.E;
+                tL_chatBannedRights.send_media = z2;
+                tL_chatBannedRights.send_gifs = z2;
+                tL_chatBannedRights.send_inline = z2;
+                tL_chatBannedRights.send_games = z2;
+                tL_chatBannedRights.send_photos = z2;
+                tL_chatBannedRights.send_videos = z2;
+                tL_chatBannedRights.send_stickers = z2;
+                tL_chatBannedRights.send_audios = z2;
+                tL_chatBannedRights.send_docs = z2;
+                tL_chatBannedRights.send_voices = z2;
+                tL_chatBannedRights.send_roundvideos = z2;
+                tL_chatBannedRights.embed_links = z2;
+                tL_chatBannedRights.send_polls = z2;
+                tL_chatBannedRights.send_reactions = z2;
+                hm.V3(hh2Var.c);
+                bh2 A0 = hh2Var.A0();
+                hh2Var.F0();
+                hh2Var.D0(A0);
+                return;
+            case 6:
+                hd3 hd3Var = (hd3) this.c;
+                ArrayList arrayList = (ArrayList) this.b;
+                int size = arrayList.size();
+                while (b < size) {
+                    fd3 fd3Var = (fd3) arrayList.get(b);
+                    hd3Var.B(fd3Var);
+                    hd3Var.x.add(fd3Var);
+                    b++;
+                }
+                arrayList.clear();
+                hd3Var.v.remove(arrayList);
+                return;
+            case 7:
+                ((v31) this.b).j();
+                ((yw3) this.c).F = null;
+                return;
+            case 8:
+                dw5 dw5Var = (dw5) this.b;
+                xa9 xa9Var = dw5Var.e;
+                hw5 hw5Var = (hw5) this.c;
+                RecyclerView recyclerView = hw5Var.I;
+                if (recyclerView == null || !recyclerView.H || dw5Var.w || xa9Var.b() == -1) {
+                    return;
+                }
+                fa9 itemAnimator = hw5Var.I.getItemAnimator();
+                if (itemAnimator == null || !itemAnimator.k()) {
+                    ArrayList arrayList2 = hw5Var.G;
+                    int size2 = arrayList2.size();
+                    for (int i = 0; i < size2; i++) {
+                        if (((dw5) arrayList2.get(i)).x) {
+                        }
+                    }
+                    hw5Var.y.r(xa9Var);
+                    return;
+                }
+                hw5Var.I.post(this);
+                return;
+            case 9:
+                ArrayList arrayList3 = (ArrayList) this.b;
+                for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+                    if (arrayList3.get(i2) != null && ((tf2) arrayList3.get(i2)).a != null) {
+                        ((tf2) arrayList3.get(i2)).a.m(0);
+                    }
+                }
+                hm.c3(new mp6((Object) this, (Object) arrayList3, (byte) 10));
+                return;
+            case 10:
+                ((bp4) this.b).accept(this.c);
+                return;
+            case 11:
+                try {
+                    c();
+                    return;
+                } catch (Error e2) {
+                    synchronized (((gba) this.c).b) {
+                        ((gba) this.c).c = 1;
+                        throw e2;
+                    }
+                }
+            case 12:
+                mg9 mg9Var = (mg9) this.c;
+                try {
+                    ((mg9) this.b).get();
+                    mg9Var.k(null);
+                    return;
+                } catch (Exception e3) {
+                    mg9Var.l(e3);
+                    return;
+                }
+            case 13:
+                ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl = (ShortcutInfoCompatSaverImpl) this.c;
+                shortcutInfoCompatSaverImpl.b.clear();
+                qt qtVar = shortcutInfoCompatSaverImpl.c;
+                Iterator it = ((kt) qtVar.values()).iterator();
+                while (it.hasNext()) {
+                    ((v96) it.next()).cancel(false);
+                }
+                qtVar.clear();
+                shortcutInfoCompatSaverImpl.h((mg9) this.b);
+                return;
+            case 14:
+                if (((mg9) this.b).a instanceof u3) {
+                    return;
+                }
+                try {
+                    ((Runnable) this.c).run();
+                    ((mg9) this.b).k(null);
+                    return;
+                } catch (Exception e4) {
+                    ((mg9) this.b).l(e4);
+                    return;
+                }
+            case 15:
+                y96 y96Var = (y96) this.b;
+                x96 x96Var = (x96) this.c;
+                w96 w96Var = y96Var.b;
+                if (w96Var != null) {
+                    x96Var.R(w96Var.a);
+                    return;
+                }
+                return;
+            case 16:
+                vi0 vi0Var = (vi0) this.b;
+                gj0 gj0Var = (gj0) this.c;
+                dj0 dj0Var = (dj0) vi0Var.f.c;
+                fj0 fj0Var = vi0Var.f;
+                if (dj0Var != null) {
+                    ((dj0) fj0Var.c).m(gj0Var, null, null);
+                    return;
+                } else {
+                    xod.h("BillingClient", "No valid listener is set in BroadcastManager");
+                    return;
+                }
+            case 17:
+                vi0 vi0Var2 = (vi0) this.b;
+                su2 su2Var = (su2) this.c;
+                gj0 gj0Var2 = qrd.i;
+                vi0Var2.x(24, 4, gj0Var2);
+                su2Var.d(gj0Var2);
+                return;
+            case 18:
+                vi0 vi0Var3 = (vi0) this.b;
+                v09 v09Var = (v09) this.c;
+                gj0 gj0Var3 = qrd.i;
+                vi0Var3.x(24, 9, gj0Var3);
+                smd smdVar = end.b;
+                v09Var.a(gj0Var3, npd.e);
+                return;
+            case 19:
+                ((qkd) this.b).V((ay6) this.c);
+                return;
+            case 20:
+                and andVar = ((tmd) this.b).c;
+                cdd cddVar = (cdd) this.c;
+                hg6 hg6Var = and.H;
+                String str = cddVar.a;
+                if (re1.d(str, andVar.v)) {
+                    z = false;
+                } else {
+                    andVar.v = str;
+                    z = true;
+                }
+                and.H.b("hasChanged=%b, mFirstApplicationStatusUpdate=%b", Boolean.valueOf(z), Boolean.valueOf(andVar.o));
+                tpf tpfVar = andVar.E;
+                if (tpfVar != null && (z || andVar.o)) {
+                    tpfVar.d();
+                }
+                andVar.o = false;
+                return;
+            case 21:
+                a();
+                return;
+            case 22:
+                b();
+                return;
+            case 23:
+                WearAuthListenerService wearAuthListenerService = ((gdd) this.c).c;
+                ide ideVar = (ide) this.b;
+                String str2 = ideVar.b;
+                String str3 = ideVar.d;
+                byte[] bArr = ideVar.c;
+                if ("/tg-wear-auth/offer".equals(str2)) {
+                    try {
+                        Intent intent = new Intent(wearAuthListenerService, (Class<?>) LaunchActivity.class);
+                        intent.addFlags(268566528);
+                        wearAuthListenerService.startActivity(intent);
+                    } catch (Exception e5) {
+                        fd4.e("wear-auth: failed to pop LaunchActivity", e5);
+                    }
+                }
+                hm.c3(new pzc(str2, str3, bArr, b));
+                return;
+            case 24:
+                bj4 bj4Var = (bj4) this.b;
+                AtomicReference atomicReference = (AtomicReference) bj4Var.d;
+                hze.k(((Thread) atomicReference.getAndSet(Thread.currentThread())) == null);
+                try {
+                    ((Runnable) this.c).run();
+                    atomicReference.set(null);
+                    bj4Var.N();
+                    return;
+                } catch (Throwable th3) {
+                    try {
+                        atomicReference.set(null);
+                        bj4Var.N();
+                    } catch (Throwable th4) {
+                        th3.addSuppressed(th4);
+                    }
+                    throw th3;
+                }
             default:
-                super.setTranslationY(f);
-                break;
+                vkd vkdVar = (vkd) this.b;
+                WearAuthListenerService wearAuthListenerService2 = ((gdd) this.c).c;
+                vkdVar.b(wearAuthListenerService2);
+                vkdVar.b(wearAuthListenerService2.n);
+                return;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zt4(sbb sbbVar, int i, Context context, x53 x53Var, do6 do6Var, boolean z, boolean z2, boolean z3) {
-        super(i, context, x53Var, do6Var, z, 1.39f, z2, z3);
-        this.m0 = sbbVar;
+    public final String toString() {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                wn3 wn3Var = new wn3(zt4.class.getSimpleName(), (byte) 23);
+                do4 do4Var = new do4((byte) 12);
+                ((do4) wn3Var.d).c = do4Var;
+                wn3Var.d = do4Var;
+                do4Var.b = (yt4) obj;
+                return wn3Var.toString();
+            case 11:
+                Runnable runnable = (Runnable) this.b;
+                if (runnable != null) {
+                    return "SequentialExecutorWorker{running=" + runnable + "}";
+                }
+                StringBuilder sb = new StringBuilder("SequentialExecutorWorker{state=");
+                int i = ((gba) obj).c;
+                sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "RUNNING" : "QUEUED" : "QUEUING" : "IDLE");
+                sb.append("}");
+                return sb.toString();
+            default:
+                return super.toString();
+        }
+    }
+
+    public /* synthetic */ zt4(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    public /* synthetic */ zt4(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+    }
+
+    public zt4(gba gbaVar) {
+        this.a = (byte) 11;
+        this.c = gbaVar;
+    }
+
+    public zt4(hw5 hw5Var, dw5 dw5Var, int i) {
+        this.a = (byte) 8;
+        this.c = hw5Var;
+        this.b = dw5Var;
     }
 }

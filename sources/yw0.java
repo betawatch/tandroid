@@ -1,63 +1,41 @@
 // default package
 
-import android.os.Build;
-import android.os.VibrationEffect;
-import android.os.Vibrator;
-import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public enum yw0 {
-    e(new long[]{7}, new int[]{65}, new long[]{60}),
-    f(new long[]{7}, new int[]{jn7.a2}, new long[]{70}),
-    h(new long[]{7}, new int[]{jn7.d4}, new long[]{80}),
-    n(new long[]{3}, new int[]{jn7.B3}, new long[]{50}),
-    r(new long[]{10}, new int[]{jn7.E2}, new long[]{55}),
-    s(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{jn7.d3, 0, jn7.d3, 0, jn7.d4, 0, jn7.a2}, new long[]{40, 60, 40, 60, 65, 60, 40}),
-    w(new long[]{14, 65, 14}, new int[]{jn7.E2, 0, jn7.d4}, new long[]{50, 60, 65}),
-    x(new long[]{14, 64, 14}, new int[]{jn7.B3, 0, jn7.E2}, new long[]{65, 60, 40}),
-    y(new long[]{1}, new int[]{65}, new long[]{30}),
-    E(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class yw0 implements rfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wx0 b;
 
-    public final long[] a;
-    public final int[] b;
-    public final long[] c;
-    public Object d;
-
-    yw0(long[] jArr, int[] iArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = iArr;
-        this.c = jArr2;
+    public /* synthetic */ yw0(wx0 wx0Var, byte b) {
+        this.a = b;
+        this.b = wx0Var;
     }
 
-    public final void a() {
-        long[] jArr = this.c;
-        if (Build.VERSION.SDK_INT < 26) {
-            Vibrator vibrator = hl.J;
-            if (vibrator == null) {
-                vibrator = (Vibrator) a.b.getSystemService("vibrator");
-                hl.J = vibrator;
-            }
-            vibrator.vibrate(jArr, -1);
-            return;
+    @Override // rfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        wx0 wx0Var = this.b;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) obj;
+                ox0 ox0Var = wx0Var.E;
+                if (ox0Var != null) {
+                    if (!bool.booleanValue()) {
+                        ox0Var.Q = System.currentTimeMillis();
+                        ox0Var.v("secondary_button_pressed", null);
+                        break;
+                    } else {
+                        ox0Var.Q = System.currentTimeMillis();
+                        ox0Var.v("main_button_pressed", null);
+                        break;
+                    }
+                }
+                break;
+            default:
+                hm.c3(new x30(wx0Var, (TLRPC.UserFull) obj, (byte) 21));
+                break;
         }
-        Vibrator vibrator2 = hl.J;
-        if (vibrator2 == null) {
-            vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
-            hl.J = vibrator2;
-        }
-        Vibrator vibrator3 = vibrator2;
-        if (this.d == null) {
-            if (vibrator3 == null) {
-                vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
-                hl.J = vibrator3;
-            }
-            if (vibrator3.hasAmplitudeControl()) {
-                this.d = VibrationEffect.createWaveform(this.a, this.b, -1);
-            } else {
-                this.d = VibrationEffect.createWaveform(jArr, -1);
-            }
-        }
-        vibrator2.vibrate((VibrationEffect) this.d);
     }
 }

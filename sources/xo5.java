@@ -1,54 +1,38 @@
 // default package
 
-import j$.util.Objects;
+import j$.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class xo5 extends io5 {
-    public wq7 a;
-    public boolean b;
+public final /* synthetic */ class xo5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yo5 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
 
-    @Override // io5
-    public final io5 a(Object obj) {
-        c(1, obj);
-        return this;
+    public /* synthetic */ xo5(yo5 yo5Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = yo5Var;
+        this.c = j;
+        this.d = j2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x001f, code lost:
-    
-        r3 = -1;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(int i, Object obj) {
-        int i2;
-        Objects.requireNonNull(this.a);
-        if (i == 0) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                yo5 yo5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = yo5Var.h.u;
+                String str = yo5Var.a.e;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                hm.c3(new xo5(yo5Var, j, j2, (byte) 1));
+                break;
+            default:
+                ro5 ro5Var = this.b.a;
+                op7.f(ro5Var.o).k(op7.X1, ro5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
+                break;
         }
-        if (this.b) {
-            wq7 wq7Var = this.a;
-            wq7 wq7Var2 = new wq7();
-            wq7Var2.d(wq7Var.c);
-            if (wq7Var.c != 0) {
-                i2 = 0;
-                while (i2 != -1) {
-                    yve.j(i2, wq7Var.c);
-                    Object obj2 = wq7Var.a[i2];
-                    yve.j(i2, wq7Var.c);
-                    wq7Var2.e(wq7Var.b[i2], obj2);
-                    i2++;
-                    if (i2 >= wq7Var.c) {
-                    }
-                }
-                this.a = wq7Var2;
-            }
-            i2 = -1;
-        }
-        this.b = false;
-        obj.getClass();
-        wq7 wq7Var3 = this.a;
-        wq7Var3.e(wq7Var3.b(obj) + i, obj);
     }
 }

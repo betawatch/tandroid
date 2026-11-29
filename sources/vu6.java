@@ -1,108 +1,71 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.view.animation.AlphaAnimation;
-import android.view.animation.AnimationSet;
-import android.view.animation.TranslateAnimation;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class vu6 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ HashMap a;
-    public final /* synthetic */ HashMap b;
-    public final /* synthetic */ bv6 c;
+public final class vu6 {
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final UUID a;
+    public final Uri b;
+    public final oq5 c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final kq5 g;
+    public final byte[] h;
 
-    public vu6(bv6 bv6Var, HashMap hashMap, HashMap hashMap2) {
-        this.c = bv6Var;
-        this.a = hashMap;
-        this.b = hashMap2;
+    static {
+        String str = ifc.a;
+        i = "0";
+        j = "1";
+        k = "2";
+        l = "3";
+        m = "4";
+        n = "5";
+        o = "6";
+        p = "7";
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        HashMap hashMap;
-        HashMap hashMap2;
-        nu7 nu7Var;
-        jw6 jw6Var;
-        bv6 bv6Var = this.c;
-        bv6Var.V.getViewTreeObserver().removeGlobalOnLayoutListener(this);
-        HashSet hashSet = bv6Var.Y;
-        if (hashSet == null || bv6Var.Z == null) {
-            return;
+    public vu6(uu6 uu6Var) {
+        kze.p((uu6Var.f && uu6Var.b == null) ? false : true);
+        UUID uuid = uu6Var.a;
+        uuid.getClass();
+        this.a = uuid;
+        this.b = uu6Var.b;
+        this.c = uu6Var.c;
+        this.d = uu6Var.d;
+        this.f = uu6Var.f;
+        this.e = uu6Var.e;
+        this.g = uu6Var.g;
+        byte[] bArr = uu6Var.h;
+        this.h = bArr != null ? Arrays.copyOf(bArr, bArr.length) : null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int size = hashSet.size() - bv6Var.Z.size();
-        boolean z = true;
-        ru6 ru6Var = new ru6(bv6Var, 1 == true ? 1 : 0);
-        int firstVisiblePosition = bv6Var.V.getFirstVisiblePosition();
-        int i = 0;
-        boolean z2 = false;
-        while (true) {
-            int childCount = bv6Var.V.getChildCount();
-            hashMap = this.a;
-            hashMap2 = this.b;
-            if (i >= childCount) {
-                break;
-            }
-            View childAt = bv6Var.V.getChildAt(i);
-            jw6 jw6Var2 = (jw6) bv6Var.W.getItem(firstVisiblePosition + i);
-            Rect rect = (Rect) hashMap.get(jw6Var2);
-            int top = childAt.getTop();
-            int i2 = rect != null ? rect.top : (bv6Var.f0 * size) + top;
-            AnimationSet animationSet = new AnimationSet(z);
-            HashSet hashSet2 = bv6Var.Y;
-            if (hashSet2 == null || !hashSet2.contains(jw6Var2)) {
-                jw6Var = jw6Var2;
-            } else {
-                AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
-                jw6Var = jw6Var2;
-                alphaAnimation.setDuration(bv6Var.z0);
-                animationSet.addAnimation(alphaAnimation);
-                i2 = top;
-            }
-            TranslateAnimation translateAnimation = new TranslateAnimation(0.0f, 0.0f, i2 - top, 0.0f);
-            translateAnimation.setDuration(bv6Var.y0);
-            animationSet.addAnimation(translateAnimation);
-            z = true;
-            animationSet.setFillAfter(true);
-            animationSet.setFillEnabled(true);
-            animationSet.setInterpolator(bv6Var.B0);
-            if (!z2) {
-                animationSet.setAnimationListener(ru6Var);
-                z2 = true;
-            }
-            childAt.clearAnimation();
-            childAt.startAnimation(animationSet);
-            jw6 jw6Var3 = jw6Var;
-            hashMap.remove(jw6Var3);
-            hashMap2.remove(jw6Var3);
-            i++;
+        if (!(obj instanceof vu6)) {
+            return false;
         }
-        for (Map.Entry entry : hashMap2.entrySet()) {
-            jw6 jw6Var4 = (jw6) entry.getKey();
-            BitmapDrawable bitmapDrawable = (BitmapDrawable) entry.getValue();
-            Rect rect2 = (Rect) hashMap.get(jw6Var4);
-            if (bv6Var.Z.contains(jw6Var4)) {
-                nu7Var = new nu7(bitmapDrawable, rect2);
-                nu7Var.h = 0.0f;
-                nu7Var.e = bv6Var.A0;
-                nu7Var.d = bv6Var.B0;
-            } else {
-                int i3 = bv6Var.f0 * size;
-                nu7 nu7Var2 = new nu7(bitmapDrawable, rect2);
-                nu7Var2.g = i3;
-                nu7Var2.e = bv6Var.y0;
-                nu7Var2.d = bv6Var.B0;
-                nu7Var2.l = new um4(bv6Var, jw6Var4, false, (byte) 10);
-                bv6Var.a0.add(jw6Var4);
-                nu7Var = nu7Var2;
-            }
-            bv6Var.V.a.add(nu7Var);
-        }
+        vu6 vu6Var = (vu6) obj;
+        return this.a.equals(vu6Var.a) && Objects.equals(this.b, vu6Var.b) && Objects.equals(this.c, vu6Var.c) && this.d == vu6Var.d && this.f == vu6Var.f && this.e == vu6Var.e && this.g.equals(vu6Var.g) && Arrays.equals(this.h, vu6Var.h);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        Uri uri = this.b;
+        return Arrays.hashCode(this.h) + ((this.g.hashCode() + ((((((((this.c.hashCode() + ((hashCode + (uri != null ? uri.hashCode() : 0)) * 31)) * 31) + (this.d ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.e ? 1 : 0)) * 31)) * 31);
     }
 }

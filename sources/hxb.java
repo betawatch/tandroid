@@ -1,25 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class hxb extends x1 {
-    public static final Parcelable.Creator<hxb> CREATOR = new w1((byte) 3);
-    public int c;
-    public boolean d;
-
-    public hxb(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = parcel.readInt();
-        this.d = parcel.readInt() != 0;
+public enum hxb extends szb {
+    public hxb() {
+        super("RawtextLessthanSign", 13);
     }
 
-    @Override // x1, android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d ? 1 : 0);
+    @Override // szb
+    public final void c(cxb cxbVar, il1 il1Var) {
+        if (il1Var.m('/')) {
+            cxbVar.e();
+            cxbVar.a(szb.E);
+        } else {
+            cxbVar.f('<');
+            cxbVar.c = szb.e;
+        }
     }
 }

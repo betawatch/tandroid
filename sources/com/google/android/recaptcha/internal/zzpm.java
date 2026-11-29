@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 final class zzpm extends zzpo {
     /* JADX WARN: Illegal instructions before constructor call */
@@ -21,7 +21,7 @@ final class zzpm extends zzpo {
         int length = zze.length();
         zzpk zzpkVar = this.zza;
         if (!zzpkVar.zzc(length)) {
-            throw new zzpn(uh9.k(zze.length(), "Invalid input length "));
+            throw new zzpn(mk9.k(zze.length(), "Invalid input length "));
         }
         int i = 0;
         int i2 = 0;
@@ -34,11 +34,11 @@ final class zzpm extends zzpo {
                 int i5 = i + 3;
                 int zzb2 = zzb | (zzpkVar.zzb(zze.charAt(i4)) << 6);
                 int i6 = i2 + 2;
-                bArr[i3] = (byte) ((zzb2 >>> 8) & jn7.d4);
+                bArr[i3] = (byte) ((zzb2 >>> 8) & op7.d4);
                 if (i5 < zze.length()) {
                     i += 4;
                     i2 += 3;
-                    bArr[i6] = (byte) ((zzb2 | zzpkVar.zzb(zze.charAt(i5))) & jn7.d4);
+                    bArr[i6] = (byte) ((zzb2 | zzpkVar.zzb(zze.charAt(i5))) & op7.d4);
                 } else {
                     i2 = i6;
                     i = i5;

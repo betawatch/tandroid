@@ -1,19 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class f8e implements zq7 {
-    public static final f8e a = new f8e();
+public abstract class f8e implements Cloneable {
+    public final dae a;
+    public dae b;
 
-    static {
-        xnb.y(xnb.o(bdd.class, new ubd(1)));
+    public f8e(dae daeVar) {
+        this.a = daeVar;
+        if (daeVar.m()) {
+            no5.i("Default instance must be immutable.");
+            throw null;
+        }
+        this.b = (dae) daeVar.d(4);
     }
 
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final dae a() {
+        boolean m = this.b.m();
+        dae daeVar = this.b;
+        if (m) {
+            daeVar.getClass();
+            jie.c.a(daeVar.getClass()).zzf(daeVar);
+            daeVar.j();
+            daeVar = this.b;
         }
-        throw null;
+        daeVar.getClass();
+        if (dae.c(daeVar, true)) {
+            return daeVar;
+        }
+        throw new vle();
+    }
+
+    public final void b() {
+        if (this.b.m()) {
+            return;
+        }
+        dae daeVar = (dae) this.a.d(4);
+        jie.c.a(daeVar.getClass()).zzg(daeVar, this.b);
+        this.b = daeVar;
+    }
+
+    public final Object clone() {
+        f8e f8eVar = (f8e) this.a.d(5);
+        boolean m = this.b.m();
+        dae daeVar = this.b;
+        if (m) {
+            daeVar.getClass();
+            jie.c.a(daeVar.getClass()).zzf(daeVar);
+            daeVar.j();
+            daeVar = this.b;
+        }
+        f8eVar.b = daeVar;
+        return f8eVar;
     }
 }

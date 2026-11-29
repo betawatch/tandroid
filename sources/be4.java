@@ -1,64 +1,42 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class be4 extends FrameLayout implements snb {
-    public Paint a;
-    public float[] b;
-    public Path c;
-    public float d;
+public final class be4 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final String c;
+    public final s67 d;
+    public final String e;
+    public boolean f;
+    public boolean g;
 
-    public final void a(float f, float f2) {
-        float[] fArr = this.b;
-        fArr[7] = f;
-        fArr[6] = f;
-        fArr[1] = f;
-        fArr[0] = f;
-        fArr[5] = f2;
-        fArr[4] = f2;
-        fArr[3] = f2;
-        fArr[2] = f2;
+    public be4(int i, s67 s67Var, TLRPC.Document document, String str) {
+        this.a = i;
+        this.d = s67Var;
+        this.b = document;
+        this.c = str;
+        this.e = TextUtils.isEmpty(str) ? ad4.r(null, document) : str;
+        a();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        Path path = this.c;
-        path.rewind();
-        RectF rectF = hl.P;
-        rectF.set(0.0f, 0.0f, measuredWidth - hl.U1(this.d, 0, hl.L(4.0f)), getMeasuredHeight());
-        a(hl.L(8.0f), hl.U1(this.d, 0, hl.L(8.0f)));
-        float[] fArr = this.b;
-        Path.Direction direction = Path.Direction.CW;
-        path.addRoundRect(rectF, fArr, direction);
-        Paint paint = this.a;
-        canvas.drawPath(path, paint);
-        path.rewind();
-        rectF.set(measuredWidth + hl.U1(this.d, 0, hl.L(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        a(hl.U1(this.d, 0, hl.L(8.0f)), hl.L(8.0f));
-        path.addRoundRect(rectF, fArr, direction);
-        canvas.drawPath(path, paint);
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        try {
-            this.a.setColor(aob.w0(null, aob.Fi, false));
-            invalidate();
-        } catch (Exception e) {
-            cc4.g(e, true);
+    public final void a() {
+        boolean z = false;
+        String str = this.c;
+        boolean t = str != null ? bq1.t(str) : false;
+        int i = this.a;
+        if (!t) {
+            ad4.G(i);
+            t = ad4.I(this.b).exists();
         }
-    }
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
+        this.f = t;
+        String str2 = this.e;
+        if (!TextUtils.isEmpty(str2) && ad4.G(i).S(str2)) {
+            z = true;
+        }
+        this.g = z;
     }
 }

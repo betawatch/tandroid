@@ -1,43 +1,36 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wallet.wobs.CommonWalletObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lt7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ot7 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class lt7 extends c4 {
+    public static final Parcelable.Creator<lt7> CREATOR = new wnf((byte) 3);
+    public final int a;
+    public final String b;
+    public final CommonWalletObject c;
 
-    public /* synthetic */ lt7(ot7 ot7Var, byte b) {
-        this.a = b;
-        this.b = ot7Var;
+    public lt7(int i, String str, String str2, CommonWalletObject commonWalletObject) {
+        this.a = i;
+        this.b = str2;
+        if (i >= 3) {
+            this.c = commonWalletObject;
+            return;
+        }
+        CommonWalletObject commonWalletObject2 = new CommonWalletObject();
+        commonWalletObject2.a = str;
+        this.c = commonWalletObject2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ot7 ot7Var = this.b;
-        switch (b) {
-            case 0:
-                EditTextBoldCursor editTextBoldCursor = ot7Var.r1;
-                editTextBoldCursor.requestFocus();
-                hl.E3(editTextBoldCursor);
-                break;
-            case 1:
-                jra jraVar = ot7Var.n1;
-                if (jraVar != null) {
-                    jraVar.run();
-                }
-                ot7Var.dismiss();
-                break;
-            default:
-                int i = ot7Var.a;
-                String str = ot7Var.l1.slug;
-                HashMap hashMap = vs7.a;
-                kf7 a0 = kf7.a0(i);
-                a0.a.c(new t87(a0, str, (byte) 23));
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        m1f.l(parcel, 3, this.b);
+        m1f.k(parcel, 4, this.c, i);
+        m1f.s(parcel, r);
     }
 }

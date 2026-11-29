@@ -1,59 +1,61 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ml0 implements nl0, b86, xx6, ot2, NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class ml0 {
+    public static long u = 1;
+    public final long a;
+    public TL_iv.PageBlock b;
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public n27 g;
+    public ArrayList h;
+    public boolean i;
+    public final ArrayList j;
+    public final ArrayList k;
+    public int l;
+    public int m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public long t;
 
-    public /* synthetic */ ml0(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+    public ml0(TL_iv.PageBlock pageBlock, int i, int i2, long j) {
+        this.j = new ArrayList();
+        this.k = new ArrayList();
+        this.b = pageBlock;
+        this.c = i;
+        this.d = i2;
+        this.a = j;
     }
 
-    @Override // ot2
-    public final void accept(Object obj) {
-        switch (this.a) {
-            case 4:
-                ((og8) obj).J(this.b, this.c);
-                break;
-            default:
-                ((og8) obj).s0(this.b, this.c);
-                break;
-        }
+    public final boolean a() {
+        return this.c > 0 && this.e;
     }
 
-    @Override // xx6
-    public final void b(ww6 ww6Var, int i) {
-        ww6Var.c(i, this.b, this.c);
+    public final boolean b() {
+        return this.c > 0;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$startAecDump$10;
-        lambda$startAecDump$10 = PeerConnectionFactory.lambda$startAecDump$10(this.b, this.c, j);
-        return lambda$startAecDump$10;
+    public final boolean c() {
+        return this.d > 0;
     }
 
-    @Override // b86
-    public final void invoke(Object obj) {
-        switch (this.a) {
-            case 1:
-                ((bg8) obj).M(this.b, this.c);
-                break;
-            default:
-                ((bg8) obj).M(this.b, this.c);
-                break;
-        }
-    }
-
-    @Override // nl0
-    public final int l(vnb vnbVar, boolean z) {
-        return z ? this.b : this.c;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ml0(TL_iv.PageBlock pageBlock, int i, int i2) {
+        this(pageBlock, i, i2, r4);
+        long j = u;
+        u = 1 + j;
     }
 }

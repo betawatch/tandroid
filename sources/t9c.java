@@ -1,65 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class t9c {
-    public static s9c a(Object obj) {
-        ju4 ju4Var = (ju4) obj;
-        s9c s9cVar = ju4Var.unknownFields;
-        if (s9cVar != s9c.f) {
-            return s9cVar;
-        }
-        s9c s9cVar2 = new s9c(0, new int[8], new Object[8], true);
-        ju4Var.unknownFields = s9cVar2;
-        return s9cVar2;
-    }
+    public static t9c d;
+    public long a;
+    public long b;
+    public boolean c;
 
-    public static boolean b(int i, cf0 cf0Var, Object obj) {
-        vk2 vk2Var = (vk2) cf0Var.d;
-        int i2 = cf0Var.a;
-        int i3 = i2 >>> 3;
-        int i4 = i2 & 7;
-        if (i4 == 0) {
-            cf0Var.B(0);
-            ((s9c) obj).c(i3 << 3, Long.valueOf(vk2Var.n()));
-            return true;
-        }
-        if (i4 == 1) {
-            cf0Var.B(1);
-            ((s9c) obj).c((i3 << 3) | 1, Long.valueOf(vk2Var.k()));
-            return true;
-        }
-        if (i4 == 2) {
-            ((s9c) obj).c((i3 << 3) | 2, cf0Var.h());
-            return true;
-        }
-        if (i4 != 3) {
-            if (i4 == 4) {
-                return false;
+    public final void a(double d2, double d3, long j) {
+        double d4 = (0.01720197f * ((j - 946728000000L) / 8.64E7f)) + 6.24006f;
+        double sin = (Math.sin(r3 * 3.0f) * 5.236000106378924E-6d) + (Math.sin(2.0f * r3) * 3.4906598739326E-4d) + (Math.sin(d4) * 0.03341960161924362d) + d4 + 1.796593063d + 3.141592653589793d;
+        double sin2 = (Math.sin(2.0d * sin) * (-0.0069d)) + (Math.sin(d4) * 0.0053d) + Math.round((r2 - 9.0E-4f) - r6) + 9.0E-4f + ((-d3) / 360.0d);
+        double asin = Math.asin(Math.sin(sin) * 0.3979486262630266d);
+        double d5 = d2 * 0.01745329238474369d;
+        double sin3 = ((-0.10452846616578243d) - (Math.sin(asin) * Math.sin(d5))) / (Math.cos(asin) * Math.cos(d5));
+        if (sin3 >= 1.0d) {
+            this.c = true;
+            this.a = -1L;
+            this.b = -1L;
+        } else {
+            if (sin3 <= -1.0d) {
+                this.c = false;
+                this.a = -1L;
+                this.b = -1L;
+                return;
             }
-            if (i4 != 5) {
-                throw bs5.b();
+            double acos = (float) (Math.acos(sin3) / 6.283185307179586d);
+            this.a = Math.round((sin2 + acos) * 8.64E7d) + 946728000000L;
+            long round = Math.round((sin2 - acos) * 8.64E7d) + 946728000000L;
+            this.b = round;
+            if (round >= j || this.a <= j) {
+                this.c = true;
+            } else {
+                this.c = false;
             }
-            cf0Var.B(5);
-            ((s9c) obj).c((i3 << 3) | 5, Integer.valueOf(vk2Var.j()));
-            return true;
         }
-        s9c s9cVar = new s9c(0, new int[8], new Object[8], true);
-        int i5 = i3 << 3;
-        int i6 = i5 | 4;
-        int i7 = i + 1;
-        if (i7 >= 100) {
-            throw new bs5("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-        }
-        while (cf0Var.c() != Integer.MAX_VALUE && b(i7, cf0Var, s9cVar)) {
-        }
-        if (i6 != cf0Var.a) {
-            throw new bs5("Protocol message end-group tag did not match expected tag.");
-        }
-        if (s9cVar.e) {
-            s9cVar.e = false;
-        }
-        ((s9c) obj).c(i5 | 3, s9cVar);
-        return true;
     }
 }

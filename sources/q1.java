@@ -5,10 +5,10 @@ import android.text.Layout;
 import android.text.style.ClickableSpan;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class q1 extends l01 {
-    public va6 d;
+public final class q1 extends l11 {
+    public uc6 d;
     public final /* synthetic */ Layout e;
     public final /* synthetic */ ClickableSpan f;
     public final /* synthetic */ float g;
@@ -21,26 +21,26 @@ public final class q1 extends l01 {
         this.g = f;
     }
 
-    @Override // l01
+    @Override // l11
     public final void c(boolean z) {
-        hl.d3(new c1(this, (byte) 1), z ? 0L : 350L);
+        hm.d3(new c1(this, (byte) 1), z ? 0L : 350L);
     }
 
-    @Override // l01
+    @Override // l11
     public final void d() {
         t1 t1Var = this.h;
-        m66 m66Var = t1Var.F;
-        va6 va6Var = t1Var.H;
-        if (va6Var != null) {
-            m66Var.m(va6Var, true);
+        k86 k86Var = t1Var.F;
+        uc6 uc6Var = t1Var.H;
+        if (uc6Var != null) {
+            k86Var.m(uc6Var, true);
         }
-        va6 j = m66.j(this.e, this.f, this.g);
+        uc6 j = k86.j(this.e, this.f, this.g);
         this.d = j;
         t1Var.H = j;
-        int v0 = aob.v0(aob.Ce, t1Var.J);
-        RectF rectF = ProfileActivity.Z6;
-        this.d.g(aob.p1(0.8f, v0), aob.p1(1.3f, v0), aob.p1(1.0f, v0), aob.p1(4.0f, v0));
-        this.d.x.setStrokeWidth(hl.N(1.25f));
-        m66Var.b(this.d, null);
+        int v0 = brb.v0(brb.Ce, t1Var.J);
+        RectF rectF = ProfileActivity.e7;
+        this.d.g(brb.p1(0.8f, v0), brb.p1(1.3f, v0), brb.p1(1.0f, v0), brb.p1(4.0f, v0));
+        this.d.x.setStrokeWidth(hm.N(1.25f));
+        k86Var.b(this.d, null);
     }
 }

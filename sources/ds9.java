@@ -1,141 +1,65 @@
 // default package
 
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteDatabaseLockedException;
-import android.os.SystemClock;
-import android.util.Base64;
-import j$.util.Objects;
-import java.io.Closeable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ds9 implements Closeable {
-    public static final n34 f = new n34("proto");
-    public final hu9 a;
-    public final pj2 b;
-    public final pj2 c;
-    public final s90 d;
-    public final uw8 e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ds9 extends Drawable {
+    public static Paint c;
+    public final /* synthetic */ byte a;
+    public Paint b;
 
-    public ds9(pj2 pj2Var, pj2 pj2Var2, s90 s90Var, hu9 hu9Var, uw8 uw8Var) {
-        this.a = hu9Var;
-        this.b = pj2Var;
-        this.c = pj2Var2;
-        this.d = s90Var;
-        this.e = uw8Var;
+    public /* synthetic */ ds9(byte b) {
+        this.a = b;
     }
 
-    public static Long b(SQLiteDatabase sQLiteDatabase, ta0 ta0Var) {
-        StringBuilder sb = new StringBuilder("backend_name = ? and priority = ?");
-        ArrayList arrayList = new ArrayList(Arrays.asList(ta0Var.a, String.valueOf(qm8.a(ta0Var.c))));
-        byte[] bArr = ta0Var.b;
-        if (bArr != null) {
-            sb.append(" and extras = ?");
-            arrayList.add(Base64.encodeToString(bArr, 0));
-        } else {
-            sb.append(" and extras is null");
-        }
-        Cursor query = sQLiteDatabase.query("transport_contexts", new String[]{"_id"}, sb.toString(), (String[]) arrayList.toArray(new String[0]), null, null, null);
-        try {
-            return !query.moveToNext() ? null : Long.valueOf(query.getLong(0));
-        } finally {
-            query.close();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                canvas.drawCircle(getBounds().centerX(), getBounds().centerY() - hm.L(1.0f), (getBounds().width() - hm.L(8.0f)) / 2.0f, this.b);
+                break;
+            default:
+                Rect bounds = getBounds();
+                canvas.drawCircle(bounds.centerX(), bounds.centerY(), Math.max(bounds.width(), bounds.height()) / 2, this.b);
+                break;
         }
     }
 
-    public static String g(Iterable iterable) {
-        StringBuilder sb = new StringBuilder("(");
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            sb.append(((ga0) it.next()).a);
-            if (it.hasNext()) {
-                sb.append(',');
-            }
-        }
-        sb.append(')');
-        return sb.toString();
-    }
-
-    public static Object h(Cursor cursor, bs9 bs9Var) {
-        try {
-            return bs9Var.apply(cursor);
-        } finally {
-            cursor.close();
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                return -2;
         }
     }
 
-    public final SQLiteDatabase a() {
-        hu9 hu9Var = this.a;
-        Objects.requireNonNull(hu9Var);
-        pj2 pj2Var = this.c;
-        long e = pj2Var.e();
-        while (true) {
-            try {
-                return hu9Var.getWritableDatabase();
-            } catch (SQLiteDatabaseLockedException e2) {
-                if (pj2Var.e() >= this.d.c + e) {
-                    throw new rgb("Timed out while trying to open db.", e2);
-                }
-                SystemClock.sleep(50L);
-            }
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b.setAlpha(i);
+                break;
         }
     }
 
-    public final Object c(bs9 bs9Var) {
-        SQLiteDatabase a = a();
-        a.beginTransaction();
-        try {
-            Object apply = bs9Var.apply(a);
-            a.setTransactionSuccessful();
-            return apply;
-        } finally {
-            a.endTransaction();
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.a.close();
+    private final void a(int i) {
     }
 
-    public final ArrayList d(SQLiteDatabase sQLiteDatabase, ta0 ta0Var, int i) {
-        ArrayList arrayList = new ArrayList();
-        Long b = b(sQLiteDatabase, ta0Var);
-        if (b == null) {
-            return arrayList;
-        }
-        h(sQLiteDatabase.query("events", new String[]{"_id", "transport_name", "timestamp_ms", "uptime_ms", "payload_encoding", "payload", "code", "inline", "product_id", "pseudonymous_id", "experiment_ids_clear_blob", "experiment_ids_encrypted_blob"}, "context_id = ?", new String[]{b.toString()}, null, null, null, String.valueOf(i)), new o48((Object) this, (Object) arrayList, (Object) ta0Var, (byte) 9));
-        return arrayList;
+    private final void b(ColorFilter colorFilter) {
     }
 
-    public final void e(long j, be6 be6Var, String str) {
-        c(new ps0((Object) str, (Object) be6Var, j, (byte) 8));
-    }
-
-    public final Object f(sgb sgbVar) {
-        SQLiteDatabase a = a();
-        pj2 pj2Var = this.c;
-        long e = pj2Var.e();
-        while (true) {
-            try {
-                a.beginTransaction();
-                try {
-                    Object g = sgbVar.g();
-                    a.setTransactionSuccessful();
-                    return g;
-                } finally {
-                    a.endTransaction();
-                }
-            } catch (SQLiteDatabaseLockedException e2) {
-                if (pj2Var.e() >= this.d.c + e) {
-                    throw new rgb("Timed out while trying to acquire the lock.", e2);
-                }
-                SystemClock.sleep(50L);
-            }
-        }
+    private final void c(ColorFilter colorFilter) {
     }
 }

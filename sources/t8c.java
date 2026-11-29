@@ -1,85 +1,50 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLParseException;
-import org.telegram.tgnet.tl.TL_update;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class t8c extends TLObject {
-    public final boolean a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final String f;
-    public final /* synthetic */ u8c i;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class t8c extends u99 {
+    public final /* synthetic */ a9c f3;
+    public final /* synthetic */ e9c g3;
 
-    public t8c(u8c u8cVar, NativeByteBuffer nativeByteBuffer) {
-        this.i = u8cVar;
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 2058772876) {
-            this.b = nativeByteBuffer.readInt64(true);
-            this.d = nativeByteBuffer.readInt32(true);
-            this.e = nativeByteBuffer.readString(true);
-            this.f = nativeByteBuffer.readString(true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t8c(e9c e9cVar, Context context, a9c a9cVar) {
+        super(context, null);
+        this.g3 = e9cVar;
+        this.f3 = a9cVar;
+    }
+
+    @Override // u99
+    public final boolean G0(float f) {
+        return f >= ((float) (hm.L(58.0f) + this.g3.F));
+    }
+
+    @Override // u99, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        this.g3.G = true;
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return super.onInterceptTouchEvent(motionEvent) || this.f3.d(this, motionEvent);
+    }
+
+    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.g3.M != null) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.g3.I) {
             return;
         }
-        if (readInt32 != 2058772877) {
-            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
-            return;
-        }
-        this.c = nativeByteBuffer.readInt64(true);
-        this.d = nativeByteBuffer.readInt32(true);
-        this.e = nativeByteBuffer.readString(true);
-        this.f = nativeByteBuffer.readString(true);
-    }
-
-    public final long a() {
-        return (uc7.s1(this.i.a).l4.q3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(r0.a).getCurrentTime()) - this.d;
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z = this.a;
-        String str = this.f;
-        String str2 = this.e;
-        int i = this.d;
-        if (z) {
-            outputSerializedData.writeInt32(2058772877);
-            outputSerializedData.writeInt64(this.c);
-            outputSerializedData.writeInt32(i);
-            outputSerializedData.writeString(str2);
-            outputSerializedData.writeString(str);
-            return;
-        }
-        outputSerializedData.writeInt32(2058772876);
-        outputSerializedData.writeInt64(this.b);
-        outputSerializedData.writeInt32(i);
-        outputSerializedData.writeString(str2);
-        outputSerializedData.writeString(str);
-    }
-
-    public t8c(u8c u8cVar, TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
-        this.i = u8cVar;
-        this.b = tL_updateNewAuthorization.hash;
-        this.d = tL_updateNewAuthorization.date;
-        this.e = tL_updateNewAuthorization.device;
-        this.f = tL_updateNewAuthorization.location;
-    }
-
-    public t8c(u8c u8cVar, TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
-        this.i = u8cVar;
-        this.a = true;
-        long j = tL_updateNewBotConnection.bot_id;
-        this.c = j;
-        this.b = j;
-        this.d = tL_updateNewBotConnection.date;
-        this.e = tL_updateNewBotConnection.device;
-        this.f = tL_updateNewBotConnection.location;
+        super.requestLayout();
     }
 }

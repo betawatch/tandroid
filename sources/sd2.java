@@ -1,62 +1,26 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.widget.FrameLayout;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public abstract class sd2 extends FrameLayout {
-    public uic a;
-    public float b;
-    public boolean c;
-    public float d;
-    public ValueAnimator e;
+public final class sd2 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    Path U;
 
-    public abstract void a(boolean z);
-
-    public final void b(boolean z) {
-        this.c = z;
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            this.e = null;
-            valueAnimator.cancel();
-        }
-        if (z) {
-            setVisibility(0);
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
-        this.e = ofFloat;
-        ofFloat.addUpdateListener(new az1(this, (byte) 8));
-        this.e.setInterpolator(k43.h);
-        this.e.setDuration(320L);
-        this.e.addListener(new z7((byte) 19, (Object) this, z));
-        this.e.start();
-    }
-
-    public int getCurrentHeight() {
-        return (int) (getMeasuredHeight() * this.b);
-    }
-
-    @Override // android.view.View
-    public final boolean isShown() {
-        return this.c;
-    }
-
-    public void setShown(float f) {
-        this.b = f;
-        uic uicVar = this.a;
-        if (uicVar != null) {
-            uicVar.setPivotX(uicVar.getWidth() / 2.0f);
-            this.a.setPivotY(0.0f);
-            this.a.setScaleX(hl.R1(0.8f, 1.0f, f));
-            this.a.setScaleY(hl.R1(0.8f, 1.0f, f));
-        }
-        setAlpha(f);
-        invalidate();
-    }
-
-    public void setTabs(uic uicVar) {
-        this.a = uicVar;
-        addView(uicVar, tre.c(-1.0f, -1));
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        canvas.save();
+        this.U.rewind();
+        RectF rectF = hm.P;
+        rectF.set(view.getLeft(), view.getTop(), view.getRight(), view.getBottom());
+        this.U.addRoundRect(rectF, hm.L(6.0f), hm.L(6.0f), Path.Direction.CW);
+        canvas.clipPath(this.U);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

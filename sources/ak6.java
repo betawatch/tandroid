@@ -1,33 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ak6 implements h56 {
-    public final /* synthetic */ i56 a;
-    public final /* synthetic */ bk6 b;
+import android.content.SharedPreferences;
+import java.util.function.LongSupplier;
+import org.telegram.tgnet.TLRPC;
 
-    public ak6(bk6 bk6Var, i56 i56Var) {
-        this.b = bk6Var;
-        this.a = i56Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public abstract class ak6 extends et2 {
+    public final LongSupplier d;
+    public final long e;
+    public final long f;
+    public final int g;
+    public volatile boolean h;
+    public volatile long i;
+
+    public ak6(String str, LongSupplier longSupplier, long j, long j2, int i) {
+        super(str);
+        this.d = longSupplier;
+        this.e = j;
+        this.f = j2;
+        this.g = i;
     }
 
-    @Override // h56
-    public final void d() {
-        this.b.d.j0();
+    @Override // et2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
+            return false;
+        }
+        double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
+        if (d != Math.rint(d) || d < -9.223372036854776E18d || d >= 9.223372036854776E18d) {
+            return false;
+        }
+        long max = Math.max(this.e, Math.min(this.f, (long) d));
+        if (max == f()) {
+            return false;
+        }
+        this.i = max;
+        this.h = true;
+        editor.putLong(e(), max);
+        return true;
     }
 
-    @Override // h56
-    public final void f() {
-        ck6 ck6Var = this.b.d;
-        ck6Var.m0 = new bt5(this.a.getContext(), ck6Var.e, ck6Var.d, ck6Var.l0, ck6Var, ck6Var.n, true, ck6Var.h);
-        ck6Var.m0.show();
+    @Override // et2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.g == 2 && this.h) {
+            long j = this.i;
+            this.h = false;
+            editor.remove(e());
+            if (j != f()) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // h56
-    public final void b() {
+    @Override // et2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            if (!sharedPreferences.contains(e())) {
+                this.h = false;
+                return;
+            }
+            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getLong(e(), 0L)));
+            this.h = true;
+        } catch (ClassCastException e) {
+            fd4.g(e, true);
+            this.h = false;
+        }
     }
 
-    @Override // h56
-    public final void h() {
+    public final long f() {
+        if (this.h) {
+            return this.i;
+        }
+        return Math.max(this.e, Math.min(this.f, this.d.getAsLong()));
     }
 }

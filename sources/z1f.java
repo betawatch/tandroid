@@ -1,22 +1,25 @@
 // default package
 
-import java.util.concurrent.Callable;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class z1f implements Callable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lja b;
-
-    public /* synthetic */ z1f(lja ljaVar, byte b) {
-        this.a = b;
-        this.b = ljaVar;
-    }
-
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        switch (this.a) {
+public abstract class z1f {
+    public static void a(am5 am5Var) {
+        if (am5Var != null) {
+            try {
+                zl5 zl5Var = (zl5) am5Var;
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+                    obtain.writeInt(0);
+                    zl5Var.a.transact(3006, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            } catch (RemoteException unused) {
+            }
         }
-        return this.b.a();
     }
 }

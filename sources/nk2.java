@@ -1,91 +1,28 @@
 // default package
 
-import android.R;
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-import org.telegram.ui.Components.EditTextBoldCursor;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class nk2 {
+    public static final nk2 a;
+    public static final /* synthetic */ nk2[] b;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class nk2 implements ActionMode.Callback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
+    /* JADX INFO: Fake field, exist only in values array */
+    nk2 EF0;
 
-    public /* synthetic */ nk2(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
+    static {
+        nk2 nk2Var = new nk2("UNKNOWN", 0);
+        nk2 nk2Var2 = new nk2("ANDROID_FIREBASE", 1);
+        a = nk2Var2;
+        b = new nk2[]{nk2Var, nk2Var2};
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        ClipboardManager clipboardManager;
-        ClipData primaryClip;
-        int i;
-        switch (this.a) {
-            case 0:
-                ok2 ok2Var = (ok2) this.b;
-                if (menuItem.getItemId() == 16908322) {
-                    bk2 bk2Var = ok2Var.getParent() instanceof bk2 ? (bk2) ok2Var.getParent() : null;
-                    if (bk2Var != null && (clipboardManager = (ClipboardManager) ok2Var.getContext().getSystemService(ClipboardManager.class)) != null && (primaryClip = clipboardManager.getPrimaryClip()) != null) {
-                        String charSequence = primaryClip.getItemAt(0).getText().toString();
-                        try {
-                            i = Integer.parseInt(charSequence);
-                        } catch (Exception unused) {
-                            i = -1;
-                        }
-                        if (i > 0) {
-                            bk2Var.c(charSequence, true);
-                        }
-                    }
-                    ok2Var.m();
-                }
-                return true;
-            default:
-                return false;
-        }
+    public static nk2 valueOf(String str) {
+        return (nk2) Enum.valueOf(nk2.class, str);
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                menu.add(0, R.id.paste, 0, R.string.paste);
-                break;
-        }
-        return true;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                if (((dg9) this.b).length() == 0) {
-                    for (int size = menu.size() - 1; size >= 0; size--) {
-                        int itemId = menu.getItem(size).getItemId();
-                        if (itemId != 16908322 && itemId != 16908337) {
-                            menu.removeItem(itemId);
-                        }
-                    }
-                    break;
-                }
-                break;
-        }
-        return true;
-    }
-
-    private final void a(ActionMode actionMode) {
-    }
-
-    private final void b(ActionMode actionMode) {
+    public static nk2[] values() {
+        return (nk2[]) b.clone();
     }
 }

@@ -1,55 +1,42 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.content.Intent;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class krb extends s29 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class krb implements f99, fe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ThemeActivity b;
 
-    static {
-        String str = gcc.a;
-        d = "1";
-        e = "2";
+    public /* synthetic */ krb(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
     }
 
-    public krb() {
-        this.b = false;
-        this.c = false;
+    @Override // f99
+    public final int run() {
+        return this.b.A0();
     }
 
-    @Override // s29
-    public final boolean b() {
-        return this.b;
-    }
-
-    @Override // s29
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(s29.a, 3);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof krb)) {
-            return false;
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        byte b = this.a;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 1:
+                jk.T(themeActivity, 0, null, null);
+                break;
+            default:
+                if (themeActivity.getParentActivity() != null) {
+                    try {
+                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
         }
-        krb krbVar = (krb) obj;
-        return this.c == krbVar.c && this.b == krbVar.b;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
-    }
-
-    public krb(boolean z) {
-        this.b = true;
-        this.c = z;
     }
 }

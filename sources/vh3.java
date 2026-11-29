@@ -1,59 +1,25 @@
 // default package
 
-import android.graphics.Point;
-import android.view.View;
-import java.util.ArrayList;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class vh3 implements wc5, u69 {
-    public final /* synthetic */ uj3 a;
+public final class vh3 extends ka {
+    public final long c;
 
-    public /* synthetic */ vh3(uj3 uj3Var) {
-        this.a = uj3Var;
+    public vh3(long j) {
+        super(0, false);
+        this.c = j;
     }
 
-    @Override // wc5
-    public final void a(xc5 xc5Var, long j) {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(jf7.a(-j, 0L));
-        uj3 uj3Var = this.a;
-        oj3 oj3Var = uj3Var.E2;
-        if (uj3Var.D2) {
-            uj3Var.removeSelfFromStack();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        oj3Var.q(uj3Var, arrayList, null, true, uj3Var.L2, uj3Var.M2, uj3Var.N2, null);
+        return (obj instanceof vh3) && this.c == ((vh3) obj).c;
     }
 
-    @Override // u69
-    public final boolean d(float f, float f2, int i, View view) {
-        boolean z = view instanceof bv8;
-        uj3 uj3Var = this.a;
-        if (z) {
-            bv8 bv8Var = (bv8) view;
-            if (bv8Var.p0) {
-                uj3Var.i5(bv8Var.getDialogId(), view);
-                return true;
-            }
-        }
-        bj3 bj3Var = uj3Var.D0;
-        gw9 gw9Var = bj3Var.b0;
-        return uj3Var.D4(view, i, f, bj3Var.e0);
-    }
-
-    @Override // u69
-    public final void f() {
-        Point point = hl.q;
-        if (point.x > point.y) {
-            this.a.finishPreviewFragment();
-        }
-    }
-
-    @Override // u69
-    public final void h(float f) {
-        Point point = hl.q;
-        if (point.x > point.y) {
-            this.a.movePreviewFragment(f);
-        }
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.c));
     }
 }

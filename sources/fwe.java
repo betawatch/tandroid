@@ -1,64 +1,47 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class fwe {
-    /* JADX WARN: Removed duplicated region for block: B:18:0x002e  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0020  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final Object a(so8 so8Var, ad4 ad4Var, ax2 ax2Var) {
-        ro8 ro8Var;
-        int i;
-        try {
-            if (ax2Var instanceof ro8) {
-                ro8Var = (ro8) ax2Var;
-                int i2 = ro8Var.c;
-                if ((i2 & TLObject.FLAG_31) != 0) {
-                    ro8Var.c = i2 - TLObject.FLAG_31;
-                    Object obj = ro8Var.b;
-                    i = ro8Var.c;
-                    if (i != 0) {
-                        ixe.b(obj);
-                        if (ro8Var.getContext().get(qf5.c) != so8Var) {
-                            grb.i("awaitClose() can only be invoked from the producer context");
-                            return null;
-                        }
-                        ro8Var.a = ad4Var;
-                        ro8Var.c = 1;
-                        va1 va1Var = new va1(1, xpe.a(ro8Var));
-                        va1Var.s();
-                        so8Var.S(new g23(va1Var, (byte) 1));
-                        Object q = va1Var.q();
-                        vx2 vx2Var = vx2.a;
-                        if (q == vx2Var) {
-                            return vx2Var;
-                        }
-                    } else {
-                        if (i != 1) {
-                            grb.i("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        ad4Var = ro8Var.a;
-                        ixe.b(obj);
-                    }
-                    ad4Var.invoke();
-                    return g9c.a;
-                }
-            }
-            if (i != 0) {
-            }
-            ad4Var.invoke();
-            return g9c.a;
-        } catch (Throwable th) {
-            ad4Var.invoke();
-            throw th;
+public final class fwe extends dae {
+    private static final fwe zzb;
+    private int zzd;
+    private bbe zze = pie.e;
+    private String zzf = "";
+    private boolean zzg;
+
+    static {
+        fwe fweVar = new fwe();
+        zzb = fweVar;
+        dae.k(fwe.class, fweVar);
+    }
+
+    public static /* synthetic */ void n(fwe fweVar, boolean z) {
+        fweVar.zzd |= 2;
+        fweVar.zzg = z;
+    }
+
+    public static fwe o() {
+        return zzb;
+    }
+
+    @Override // dae
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        ro8Var = new ro8(ax2Var);
-        Object obj2 = ro8Var.b;
-        i = ro8Var.c;
+        if (i2 == 2) {
+            return new vie(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", vve.class, "zzf", "zzg"});
+        }
+        if (i2 == 3) {
+            return new fwe();
+        }
+        if (i2 == 4) {
+            return new fve(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

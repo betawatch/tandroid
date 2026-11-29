@@ -2,117 +2,131 @@
 
 import android.app.Activity;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.RectF;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class qq8 extends n1a {
-    public final /* synthetic */ d1a[] f2;
-    public final /* synthetic */ ProfileActivity g2;
+public final class qq8 extends TextView {
+    public final /* synthetic */ byte a = 1;
+    public final Object b;
+    public final Object c;
+    public final /* synthetic */ FrameLayout d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qq8(ProfileActivity profileActivity, ProfileActivity profileActivity2, Activity activity, Integer num, int i, vnb vnbVar, int i2, d1a[] d1aVarArr) {
-        super(profileActivity2, activity, true, num, i, true, vnbVar, i2);
-        this.g2 = profileActivity;
-        this.f2 = d1aVarArr;
+    public qq8(jnc jncVar, Context context) {
+        super(context);
+        this.d = jncVar;
+        Paint paint = new Paint();
+        this.b = paint;
+        this.c = new Paint[jncVar.e.length];
+        lj7 lj7Var = jncVar.S;
+        lj7Var.setBounds(0, 0, 80, 80);
+        lj7 lj7Var2 = jncVar.T;
+        lj7Var2.setBounds(0, 0, 80, 80);
+        eq eqVar = jncVar.Q;
+        eqVar.j(0.0f, 0.0f, 80.0f, 80.0f);
+        eq eqVar2 = jncVar.R;
+        eqVar2.j(0.0f, 0.0f, 80.0f, 80.0f);
+        lj7Var.setAlpha(op7.d4);
+        lj7Var2.setAlpha(op7.d4);
+        Canvas canvas = (Canvas) eqVar.b;
+        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
+        canvas.drawColor(0, mode);
+        ((Canvas) eqVar2.b).drawColor(0, mode);
+        lj7Var.draw((Canvas) eqVar.b);
+        lj7Var2.draw((Canvas) eqVar2.b);
+        paint.setColor(-1);
     }
 
-    @Override // n1a
-    public final boolean F(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
         int i;
-        if (tL_starGiftUnique == null) {
-            return true;
-        }
-        i = ((e) this.g2).currentAccount;
-        return jxa.v(i, false).k(tL_starGiftUnique.id) == null || uc7.e1().getInt("statusgiftpage", 0) >= 2;
-    }
-
-    @Override // n1a
-    public final long getDialogId() {
-        return this.g2.a();
-    }
-
-    @Override // n1a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        TLRPC.EmojiStatus emojiStatus;
-        int i;
-        int i2;
-        int i3;
-        d1a[] d1aVarArr = this.f2;
-        ProfileActivity profileActivity = this.g2;
-        if (tL_starGiftUnique != null) {
-            i = ((e) profileActivity).currentAccount;
-            TL_stars.SavedStarGift k = jxa.v(i, false).k(tL_starGiftUnique.id);
-            if (k != null && uc7.e1().getInt("statusgiftpage", 0) < 2) {
-                uc7.e1().edit().putInt("statusgiftpage", uc7.e1().getInt("statusgiftpage", 0) + 1).apply();
-                Context context = getContext();
-                i2 = ((e) profileActivity).currentAccount;
-                i3 = ((e) profileActivity).currentAccount;
-                wua wuaVar = new wua(context, i2, yac.h(i3).e(), profileActivity.A0, null);
-                wuaVar.o2(k, null);
-                wuaVar.t2();
-                wuaVar.show();
-                d1a d1aVar = d1aVarArr[0];
-                if (d1aVar != null) {
-                    profileActivity.T5 = null;
-                    d1aVar.dismiss();
-                    return;
+        byte b = this.a;
+        Object obj = this.c;
+        FrameLayout frameLayout = this.d;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                Paint paint = (Paint) obj2;
+                jnc jncVar = (jnc) frameLayout;
+                qq8 qq8Var = jncVar.c;
+                jncVar.Q.j(-getX(), -getY(), jncVar.getWidth() - getX(), jncVar.getHeight() - getY());
+                jncVar.R.j(-getX(), -getY(), jncVar.getWidth() - getX(), jncVar.getHeight() - getY());
+                RectF rectF = hm.P;
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                Paint[] paintArr = (Paint[]) obj;
+                paintArr[jncVar.w].setAlpha(op7.d4);
+                float L = hm.L(8.0f) + ((int) ((1.0f - jncVar.E) * (hm.L(26.0f) - hm.L(8.0f))));
+                canvas.drawRoundRect(rectF, L, L, paintArr[jncVar.w]);
+                float f = jncVar.s;
+                if (f > 0.0f && (i = jncVar.w + 1) < paintArr.length) {
+                    paintArr[i].setAlpha((int) (f * 255.0f));
+                    canvas.drawRoundRect(rectF, L, L, paintArr[jncVar.w + 1]);
                 }
-                return;
-            }
-            TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible = new TLRPC.TL_inputEmojiStatusCollectible();
-            tL_inputEmojiStatusCollectible.collectible_id = tL_starGiftUnique.id;
-            emojiStatus = tL_inputEmojiStatusCollectible;
-            if (num != null) {
-                tL_inputEmojiStatusCollectible.flags |= 1;
-                tL_inputEmojiStatusCollectible.until = num.intValue();
-                emojiStatus = tL_inputEmojiStatusCollectible;
-            }
-        } else if (l == null) {
-            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = l.longValue();
-            emojiStatus = tL_emojiStatus;
-            if (num != null) {
-                tL_emojiStatus.flags |= 1;
-                tL_emojiStatus.until = num.intValue();
-                emojiStatus = tL_emojiStatus;
-            }
+                float f2 = jncVar.E;
+                if (f2 < 1.0f) {
+                    paint.setAlpha((int) ((1.0f - f2) * 255.0f));
+                    canvas.drawRoundRect(rectF, L, L, paint);
+                }
+                super.onDraw(canvas);
+                if (jncVar.P) {
+                    canvas.drawText(nd6.M0(2131742860, null), getWidth() / 2, (int) ((getHeight() / 2) - ((qq8Var.getPaint().ascent() + qq8Var.getPaint().descent()) / 2.0f)), qq8Var.getPaint());
+                    break;
+                }
+                break;
+            default:
+                RectF rectF2 = (RectF) obj2;
+                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+                hpc hpcVar = (hpc) frameLayout;
+                mmc mmcVar = (mmc) obj;
+                mmcVar.d(((View) hpcVar.getParent()).getX() + hpcVar.getX() + ((View) getParent()).getX() + getX(), ((View) hpcVar.getParent()).getY() + hpcVar.getY() + ((View) getParent()).getY() + getY());
+                canvas.drawRoundRect(rectF2, hm.L(16.0f), hm.L(16.0f), mmcVar.b());
+                super.onDraw(canvas);
+                break;
         }
-        profileActivity.F = tL_starGiftUnique != null ? Long.valueOf(tL_starGiftUnique.id) : null;
-        uc7 messagesController = profileActivity.getMessagesController();
-        TLRPC.Chat chat = profileActivity.F2;
-        messagesController.u5(chat == null ? 0L : -chat.id, emojiStatus, tL_starGiftUnique);
-        ul ulVar = profileActivity.G;
-        if (ulVar != null) {
-            if (l != null) {
-                ulVar.j(l.longValue(), true);
-            } else if (profileActivity.F2 == null) {
-                ulVar.g(profileActivity.i2(), true);
-            } else {
-                ulVar.g(null, true);
-            }
-            profileActivity.G.m(tL_starGiftUnique != null, true);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                jnc jncVar = (jnc) this.d;
+                eq eqVar = jncVar.Q;
+                super.onSizeChanged(i, i2, i3, i4);
+                int i5 = 0;
+                while (true) {
+                    Paint[] paintArr = (Paint[]) this.c;
+                    if (i5 >= paintArr.length) {
+                        break;
+                    } else {
+                        if (i5 == 0) {
+                            paintArr[i5] = (Paint) eqVar.a;
+                        } else if (i5 == 1) {
+                            paintArr[i5] = (Paint) jncVar.R.a;
+                        } else {
+                            paintArr[i5] = (Paint) eqVar.a;
+                        }
+                        i5++;
+                    }
+                }
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                break;
         }
-        if (l != null) {
-            zm zmVar = profileActivity.e0;
-            w49 w49Var = new w49();
-            long longValue = l.longValue();
-            w49Var.g = longValue;
-            w49Var.h = longValue;
-            zmVar.a(w49Var);
-        }
-        profileActivity.M3();
-        profileActivity.O3();
-        d1a d1aVar2 = d1aVarArr[0];
-        if (d1aVar2 != null) {
-            profileActivity.T5 = null;
-            d1aVar2.dismiss();
-        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qq8(hpc hpcVar, Activity activity, mmc mmcVar) {
+        super(activity);
+        this.d = hpcVar;
+        this.c = mmcVar;
+        this.b = new RectF();
+        mmcVar.a(this);
     }
 }

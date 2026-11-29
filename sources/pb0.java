@@ -1,49 +1,57 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class pb0 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte e;
+    public final si2 f;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class pb0 implements Runnable {
-    public final /* synthetic */ t52 a;
-
-    public pb0(t52 t52Var) {
-        this.a = t52Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public pb0(String str, String str2, String str3, String str4, int i, si2 si2Var) {
+        if (str == null) {
+            w3d.j("Null appIdentifier");
+            throw null;
+        }
+        this.a = str;
+        if (str2 == null) {
+            w3d.j("Null versionCode");
+            throw null;
+        }
+        this.b = str2;
+        if (str3 == null) {
+            w3d.j("Null versionName");
+            throw null;
+        }
+        this.c = str3;
+        if (str4 == null) {
+            w3d.j("Null installUuid");
+            throw null;
+        }
+        this.d = str4;
+        this.e = i;
+        this.f = si2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        nl nlVar;
-        t52 t52Var = this.a;
-        hl.d3(t52Var.E, 1000L);
-        TLRPC.TL_emojiList tL_emojiList = t52Var.n;
-        if (tL_emojiList == null || tL_emojiList.document_id.isEmpty() || t52Var.x != 1.0f) {
-            return;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if (t52Var.y || ((nlVar = t52Var.b.k) != null && nlVar.C())) {
-            int i = t52Var.w + 1;
-            t52Var.w = i;
-            t52Var.s++;
-            if (i > tL_emojiList.document_id.size() - 1) {
-                t52Var.w = 0;
-            }
-            if (t52Var.s > 6) {
-                t52Var.s = 0;
-            }
-            wl wlVar = new wl(4, t52Var.r, tL_emojiList.document_id.get(t52Var.w).longValue());
-            t52Var.a = wlVar;
-            t52Var.d.setAnimatedEmojiDrawable(wlVar);
-            int[] iArr = ob0.d0[t52Var.s];
-            int i2 = iArr[0];
-            int i3 = iArr[1];
-            int i4 = iArr[2];
-            int i5 = iArr[3];
-            o15 o15Var = new o15();
-            t52Var.f = o15Var;
-            o15Var.d(i2, i3, i4, i5);
-            t52Var.x = 0.0f;
-            t52Var.b();
-            t52Var.invalidate();
+        if (obj instanceof pb0) {
+            pb0 pb0Var = (pb0) obj;
+            return this.a.equals(pb0Var.a) && this.b.equals(pb0Var.b) && this.c.equals(pb0Var.c) && this.d.equals(pb0Var.d) && this.e == pb0Var.e && this.f == pb0Var.f;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e) * 1000003) ^ this.f.hashCode();
+    }
+
+    public final String toString() {
+        return "AppData{appIdentifier=" + this.a + ", versionCode=" + this.b + ", versionName=" + this.c + ", installUuid=" + this.d + ", deliveryMechanism=" + ((int) this.e) + ", developmentPlatformProvider=" + this.f + "}";
     }
 }

@@ -1,63 +1,28 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.cast.CastDevice;
-import java.util.Arrays;
-import java.util.Set;
-import java.util.UUID;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class gd1 implements wn {
-    public final CastDevice a;
-    public final kmf b;
-    public final Bundle c;
-    public final String d = UUID.randomUUID().toString();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class gd1 implements juc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TextPaint b;
 
-    public /* synthetic */ gd1(rx6 rx6Var) {
-        this.a = (CastDevice) rx6Var.b;
-        this.b = (kmf) rx6Var.c;
-        this.c = (Bundle) rx6Var.d;
+    public /* synthetic */ gd1(TextPaint textPaint, byte b) {
+        this.a = b;
+        this.b = textPaint;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0055, code lost:
-    
-        if (r3 == r1) goto L24;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final float a(CharSequence charSequence) {
+        byte b = this.a;
+        TextPaint textPaint = this.b;
+        switch (b) {
         }
-        if (!(obj instanceof gd1)) {
-            return false;
-        }
-        gd1 gd1Var = (gd1) obj;
-        if (vue.a(this.a, gd1Var.a)) {
-            Bundle bundle = gd1Var.c;
-            Bundle bundle2 = this.c;
-            if (bundle2 != null && bundle != null) {
-                if (bundle2.size() == bundle.size()) {
-                    Set<String> keySet = bundle2.keySet();
-                    if (keySet.containsAll(bundle.keySet())) {
-                        for (String str : keySet) {
-                            if (!vue.a(bundle2.get(str), bundle.get(str))) {
-                                break;
-                            }
-                        }
-                        if (vue.a(this.d, gd1Var.d)) {
-                            return true;
-                        }
-                    }
-                }
-            }
-        }
-        return false;
+        return textPaint.measureText(charSequence, 0, charSequence.length());
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.c, 0, this.d});
+    @Override // juc
+    public final void b(float f, float f2, int i) {
+        this.b.setShadowLayer(f, 0.0f, f2, i);
     }
 }

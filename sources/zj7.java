@@ -1,13 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class zj7 {
-    public final int a;
-    public final int b;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-    public zj7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class zj7 extends ew5 {
+    public final long e;
+    public final ArrayList f;
+    public final ArrayList g;
+
+    public zj7(int i, long j) {
+        super(i, (byte) 1);
+        this.e = j;
+        this.f = new ArrayList();
+        this.g = new ArrayList();
+    }
+
+    @Override // ew5
+    public final String toString() {
+        return ew5.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
+    }
+
+    public final zj7 u(int i) {
+        ArrayList arrayList = this.g;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            zj7 zj7Var = (zj7) arrayList.get(i2);
+            if (zj7Var.b == i) {
+                return zj7Var;
+            }
+        }
+        return null;
+    }
+
+    public final ak7 v(int i) {
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            ak7 ak7Var = (ak7) arrayList.get(i2);
+            if (ak7Var.b == i) {
+                return ak7Var;
+            }
+        }
+        return null;
     }
 }

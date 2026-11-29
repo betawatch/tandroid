@@ -1,60 +1,70 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.RemoteException;
-import com.google.android.gms.maps.model.LatLng;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import java.lang.reflect.Array;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class w05 {
-    public final dl6 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public abstract class w05 {
+    public static final Paint a;
+    public static final LinearGradient b;
+    public static final Matrix c;
+    public static final RectF d;
+    public static int e;
+    public static int f;
+    public static final ColorFilter[][] g;
 
-    public w05(dl6 dl6Var) {
-        this.a = dl6Var;
+    static {
+        Paint paint = new Paint(1);
+        a = paint;
+        Paint paint2 = new Paint(1);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 16777215, -1, tileMode);
+        b = linearGradient;
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-637534209, 872415231, 234881023, 654311423}, new float[]{0.0f, 0.4f, 0.75f, 1.0f}, tileMode);
+        c = new Matrix();
+        d = new RectF();
+        paint.setShader(linearGradient);
+        paint2.setShader(linearGradient2);
+        paint2.setStyle(Paint.Style.STROKE);
+        e = -16733772;
+        f = -14774554;
+        g = (ColorFilter[][]) Array.newInstance((Class<?>) ColorFilter.class, 2, 49);
     }
 
-    public final ak5 a() {
-        dl6 dl6Var = this.a;
-        dl6Var.getClass();
-        try {
-            hmf hmfVar = (hmf) dl6Var.a;
-            Parcel Q = hmfVar.Q(hmfVar.R(), 4);
-            Parcelable.Creator<LatLng> creator = LatLng.CREATOR;
-            int i = jld.a;
-            LatLng createFromParcel = Q.readInt() == 0 ? null : creator.createFromParcel(Q);
-            Q.recycle();
-            return new ak5(createFromParcel.a, createFromParcel.b);
-        } catch (RemoteException e) {
-            p3d.i(e);
-            return null;
+    public static void a(Canvas canvas, float f2, float f3, float f4, float f5, float f6, boolean z, float f7, float f8) {
+        if (f7 <= 0.01f) {
+            return;
         }
-    }
-
-    public final void b(ak5 ak5Var) {
-        LatLng latLng = new LatLng(ak5Var.a, ak5Var.b);
-        dl6 dl6Var = this.a;
-        dl6Var.getClass();
-        try {
-            hmf hmfVar = (hmf) dl6Var.a;
-            Parcel R = hmfVar.R();
-            jld.b(R, latLng);
-            hmfVar.V(R, 3);
-        } catch (RemoteException e) {
-            p3d.i(e);
+        int round = Math.round(((((float) Math.sin(((SystemClock.uptimeMillis() / 1000.0d) * 0.9d) + 1.3d)) * 0.5f) + 0.5f) * 48.0f);
+        ColorFilter[][] colorFilterArr = g;
+        ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
+        if (colorFilter == null) {
+            float f9 = round / 48.0f;
+            int e2 = z ? no3.e(co2.f(f9, -14717953, -7447553)) : co2.f(f9, e, f);
+            ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
+            colorFilter = new PorterDuffColorFilter(e2, PorterDuff.Mode.SRC_IN);
+            colorFilterArr2[round] = colorFilter;
         }
-    }
-
-    public final void c(float f) {
-        dl6 dl6Var = this.a;
-        dl6Var.getClass();
-        try {
-            hmf hmfVar = (hmf) dl6Var.a;
-            Parcel R = hmfVar.R();
-            R.writeFloat(f);
-            hmfVar.V(R, 22);
-        } catch (RemoteException e) {
-            p3d.i(e);
-        }
+        Paint paint = a;
+        paint.setColorFilter(colorFilter);
+        float f10 = f5 - f3;
+        Matrix matrix = c;
+        matrix.setScale(1.0f, 0.65f * f10);
+        matrix.postTranslate(0.0f, (f10 * 0.35f) + f3);
+        b.setLocalMatrix(matrix);
+        paint.setAlpha((int) (Math.min(1.0f, (f8 * 0.11f) + (z ? 0.26f : 0.2f)) * f7 * 255.0f));
+        RectF rectF = d;
+        rectF.set(f2, f3, f4, f5);
+        canvas.drawRoundRect(rectF, f6, f6, paint);
     }
 }

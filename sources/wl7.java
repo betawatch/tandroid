@@ -1,75 +1,129 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
+import j$.util.DesugarCollections;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wl7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lm7 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class wl7 {
+    public final LinkedHashMap a;
+    public final rk6 b;
 
-    public /* synthetic */ wl7(lm7 lm7Var, byte b) {
-        this.a = b;
-        this.b = lm7Var;
+    public wl7(LinkedHashMap linkedHashMap, boolean z) {
+        this.a = linkedHashMap;
+        this.b = new rk6(z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        byte b = this.a;
-        r3 = null;
-        fj6 fj6Var = null;
-        lm7 lm7Var = this.b;
-        switch (b) {
-            case 0:
-                lm7Var.R = null;
-                lm7Var.w0(2, true);
-                break;
-            case 1:
-                LaunchActivity launchActivity = LaunchActivity.H1;
-                j1d j1dVar = launchActivity != null ? launchActivity.g1 : null;
-                if ((j1dVar == null || j1dVar.c <= 0) && lm7Var.O != (i = lm7Var.P)) {
-                    lm7Var.O = i;
-                    lm7Var.K0(false);
-                    break;
-                }
-                break;
-            case 2:
-                na4 na4Var = lm7Var.a0;
-                da4[] da4VarArr = lm7Var.Y;
-                if (lm7Var.getParentLayout() != null) {
-                    for (e eVar : lm7Var.getParentLayout().getFragmentStack()) {
-                        if (eVar instanceof fj6) {
-                            fj6Var = (fj6) eVar;
+    public final Map a() {
+        a08 a08Var;
+        Set<Map.Entry> entrySet = this.a.entrySet();
+        int b = um6.b(bn2.c(entrySet, 10));
+        if (b < 16) {
+            b = 16;
+        }
+        LinkedHashMap linkedHashMap = new LinkedHashMap(b);
+        for (Map.Entry entry : entrySet) {
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                byte[] bArr = (byte[]) value;
+                a08Var = new a08(entry.getKey(), Arrays.copyOf(bArr, bArr.length));
+            } else {
+                a08Var = new a08(entry.getKey(), entry.getValue());
+            }
+            linkedHashMap.put(a08Var.a, a08Var.b);
+        }
+        Map unmodifiableMap = DesugarCollections.unmodifiableMap(linkedHashMap);
+        unmodifiableMap.getClass();
+        return unmodifiableMap;
+    }
+
+    public final void b() {
+        if (((AtomicBoolean) this.b.b).get()) {
+            okb.g("Do mutate preferences once returned to DataStore.");
+        }
+    }
+
+    public final void c(lm8 lm8Var, Object obj) {
+        lm8Var.getClass();
+        d(lm8Var, obj);
+    }
+
+    public final void d(lm8 lm8Var, Object obj) {
+        lm8Var.getClass();
+        b();
+        LinkedHashMap linkedHashMap = this.a;
+        if (obj == null) {
+            b();
+            linkedHashMap.remove(lm8Var);
+        } else if (obj instanceof Set) {
+            Set unmodifiableSet = DesugarCollections.unmodifiableSet(zm2.m((Set) obj));
+            unmodifiableSet.getClass();
+            linkedHashMap.put(lm8Var, unmodifiableSet);
+        } else if (!(obj instanceof byte[])) {
+            linkedHashMap.put(lm8Var, obj);
+        } else {
+            byte[] bArr = (byte[]) obj;
+            linkedHashMap.put(lm8Var, Arrays.copyOf(bArr, bArr.length));
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:23:0x005c A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:24:? A[LOOP:0: B:10:0x0026->B:24:?, LOOP_END, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (obj instanceof wl7) {
+            LinkedHashMap linkedHashMap = ((wl7) obj).a;
+            LinkedHashMap linkedHashMap2 = this.a;
+            if (linkedHashMap != linkedHashMap2) {
+                if (linkedHashMap.size() == linkedHashMap2.size()) {
+                    if (!linkedHashMap.isEmpty()) {
+                        for (Map.Entry entry : linkedHashMap.entrySet()) {
+                            Object obj2 = linkedHashMap2.get(entry.getKey());
+                            if (obj2 != null) {
+                                Object value = entry.getValue();
+                                if (!(value instanceof byte[])) {
+                                    z = pt5.a(value, obj2);
+                                } else if ((obj2 instanceof byte[]) && Arrays.equals((byte[]) value, (byte[]) obj2)) {
+                                    z = true;
+                                }
+                                if (z) {
+                                }
+                            }
+                            z = false;
+                            if (z) {
+                            }
                         }
                     }
                 }
-                boolean z = fj6Var != null && fj6Var.b0() == lm7Var;
-                boolean z2 = ea4.e(fj6Var) && !ea4.b(lm7Var);
-                boolean z3 = z && z2;
-                na4Var.c(z2, z3, PhotoViewer.C0() && PhotoViewer.q0().V0(), ea4.l(lm7Var));
-                if (!z && lm7Var.c0) {
-                    na4Var.b();
-                }
-                lm7Var.c0 = z;
-                boolean z4 = false;
-                for (int i2 = 0; i2 < da4VarArr.length; i2++) {
-                    boolean z5 = z2 && ea4.d(lm7Var.b[i2].f);
-                    z4 |= z5;
-                    lm7Var.M0(i2);
-                    da4VarArr[i2].a.b(z5);
-                    da4VarArr[i2].a.c();
-                }
-                hl.d3(lm7Var.Z, (z4 || z3) ? 100L : 400L);
-                break;
-            case 3:
-                lm7Var.H.setVisibility(8);
-                break;
-            default:
-                lm7Var.i0();
-                break;
+            }
+            return true;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        Iterator it = this.a.entrySet().iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object value = ((Map.Entry) it.next()).getValue();
+            i += value instanceof byte[] ? Arrays.hashCode((byte[]) value) : value.hashCode();
+        }
+        return i;
+    }
+
+    public final String toString() {
+        return zm2.f(this.a.entrySet(), ",\n", "{\n", "\n}", ce4.d, 24);
+    }
+
+    public /* synthetic */ wl7(boolean z) {
+        this(new LinkedHashMap(), z);
     }
 }

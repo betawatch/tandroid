@@ -1,108 +1,44 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class fz4 {
-    public final ArrayList a = new ArrayList();
-    public int b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class fz4 extends sxa {
+    public final /* synthetic */ byte y3 = 0;
+    public final /* synthetic */ nz0 z3;
 
-    public final RectF a(float f, float f2, float f3, float f4) {
-        RectF rectF;
-        int i = this.b;
-        ArrayList arrayList = this.a;
-        if (i < arrayList.size()) {
-            rectF = (RectF) arrayList.get(this.b);
-            rectF.set(f, f2, f3, f4);
-        } else {
-            rectF = new RectF(f, f2, f3, f4);
-            arrayList.add(rectF);
-        }
-        this.b++;
-        return rectF;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fz4(rz4 rz4Var, Context context, int i, long j, wqb wqbVar) {
+        super(context, i, j, wqbVar, null);
+        this.z3 = rz4Var;
     }
 
-    public final void b(float f, float f2, float f3) {
-        int i = 0;
-        while (i < this.b) {
-            RectF rectF = (RectF) this.a.get(i);
-            float f4 = rectF.right;
-            if (f4 > 0.0f) {
-                float f5 = rectF.bottom;
-                if (f5 > f) {
-                    float f6 = rectF.left;
-                    if (f6 < f2) {
-                        float f7 = rectF.top;
-                        if (f7 < f3) {
-                            if (f6 < 0.0f) {
-                                rectF.left = 0.0f;
-                            }
-                            if (f7 < f) {
-                                rectF.top = f;
-                            }
-                            if (f4 > f2) {
-                                rectF.right = f2;
-                            }
-                            if (f5 > f3) {
-                                rectF.bottom = f3;
-                            }
-                            i++;
-                        }
-                    }
-                }
-            }
-            d(i);
+    @Override // my0
+    public final int O() {
+        switch (this.y3) {
+            case 1:
+                return ((sxa) this.z3).O();
+            default:
+                return super.O();
         }
     }
 
-    public final RectF c(int i) {
-        if (i >= 0 && i < this.b) {
-            return (RectF) this.a.get(i);
+    @Override // sxa, my0, bh0
+    public final d41 j() {
+        switch (this.y3) {
+            case 0:
+                rz4 rz4Var = (rz4) this.z3;
+                return new d41(rz4Var.c, rz4Var.J0);
+            default:
+                return super.j();
         }
-        lq5.g(this.b, uh9.m(i, "index=", ", size="));
-        return null;
     }
 
-    public final void d(int i) {
-        int i2;
-        if (i < 0 || i >= (i2 = this.b)) {
-            lq5.g(this.b, uh9.m(i, "index=", ", size="));
-            return;
-        }
-        int i3 = i2 - 1;
-        ArrayList arrayList = this.a;
-        RectF rectF = (RectF) arrayList.get(i);
-        if (i != i3) {
-            arrayList.set(i, (RectF) arrayList.get(i3));
-            arrayList.set(i3, rectF);
-        }
-        this.b = i3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof fz4) {
-            fz4 fz4Var = (fz4) obj;
-            if (this.b == fz4Var.b) {
-                for (int i = 0; i < this.b; i++) {
-                    if (((RectF) this.a.get(i)).equals(fz4Var.a.get(i))) {
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + ((RectF) this.a.get(i2)).hashCode();
-        }
-        return i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fz4(sxa sxaVar, Context context, int i, long j, wqb wqbVar, View view) {
+        super(context, i, j, wqbVar, view);
+        this.z3 = sxaVar;
     }
 }

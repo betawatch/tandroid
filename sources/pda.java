@@ -1,116 +1,64 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class pda extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kea b;
+public final class pda implements mb1 {
+    public TLObject a = null;
+    public TLRPC.TL_error b = null;
+    public final /* synthetic */ SessionsActivity c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pda(kea keaVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = keaVar;
+    public pda(SessionsActivity sessionsActivity) {
+        this.c = sessionsActivity;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                kea keaVar = this.b;
-                jl0 jl0Var = keaVar.R2;
-                jl0Var.setBounds(0, (int) keaVar.p2, getMeasuredWidth(), getMeasuredHeight());
-                jl0Var.draw(canvas);
-                canvas.save();
-                canvas.clipRect(0.0f, keaVar.p2, getMeasuredWidth(), getMeasuredHeight());
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
+    @Override // mb1
+    public final boolean C(String str, fb1 fb1Var) {
+        this.a = null;
+        this.b = null;
+        hm.d3(new cu9((Object) this, (Object) str, (Object) fb1Var, (byte) 12), 750L);
+        return true;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                kea keaVar = this.b;
-                pda pdaVar = keaVar.m1;
-                float f = keaVar.q2;
-                if (f != 0.0f && f != pdaVar.getTop() + keaVar.q2) {
-                    ValueAnimator valueAnimator = keaVar.r2;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    float top = keaVar.q2 - (pdaVar.getTop() + keaVar.p2);
-                    keaVar.p2 = top;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
-                    keaVar.r2 = ofFloat;
-                    ofFloat.addUpdateListener(new b49(this, (byte) 26));
-                    keaVar.r2.setInterpolator(k43.f);
-                    keaVar.r2.setDuration(200L);
-                    keaVar.r2.start();
-                    keaVar.q2 = 0.0f;
-                }
-                keaVar.N1[1].setTranslationY((-(pdaVar.getMeasuredHeight() - hl.L(48.0f))) + keaVar.p2 + keaVar.o2 + ((1.0f - getAlpha()) * (pdaVar.getMeasuredHeight() - hl.L(48.0f))));
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
+    @Override // mb1
+    public final String e0() {
+        return null;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(ob6.G(this.b.P1.m(), "AccDescrShareInChats", new Object[0]));
-                accessibilityNodeInfo.setClassName(Button.class.getName());
-                accessibilityNodeInfo.setLongClickable(true);
-                accessibilityNodeInfo.setClickable(true);
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
+    @Override // mb1
+    public final void s(String str) {
+        TLObject tLObject = this.a;
+        byte b = 0;
+        if (!(tLObject instanceof TLRPC.TL_authorization)) {
+            if (this.b != null) {
+                hm.c3(new oda(this, b));
+                return;
+            }
+            return;
         }
+        TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
+        boolean z = tL_authorization.password_pending;
+        SessionsActivity sessionsActivity = this.c;
+        if (z) {
+            sessionsActivity.e.add(0, tL_authorization);
+            sessionsActivity.V = 4;
+            sessionsActivity.p0(false);
+        } else {
+            sessionsActivity.d.add(0, tL_authorization);
+        }
+        sessionsActivity.r0();
+        sessionsActivity.a.f();
+        sessionsActivity.r.m(0L, this.a, 11);
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 0:
-                super.setAlpha(f);
-                invalidate();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
+    @Override // mb1
+    public final void onDismiss() {
     }
 
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                if (i != 0) {
-                    this.b.N1[1].setTranslationY(0.0f);
-                    break;
-                }
-                break;
-            default:
-                super.setVisibility(i);
-                break;
-        }
+    @Override // mb1
+    public final void L0(jk7 jk7Var) {
     }
 }

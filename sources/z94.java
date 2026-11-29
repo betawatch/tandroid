@@ -1,43 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.Random;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class z94 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int[] b;
-    public final /* synthetic */ int c;
+public final class z94 extends s3 {
+    public final y94 b = new y94((byte) 0);
 
-    public /* synthetic */ z94(int[] iArr, int i) {
-        this.a = (byte) 0;
-        this.c = i;
-        this.b = iArr;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int[] iArr = this.b;
-        switch (b) {
-            case 0:
-                ea4.j.i(i, iArr[0], 0, false);
-                break;
-            case 1:
-                hl.c3(new z94((byte) 2, i, iArr));
-                break;
-            default:
-                int i2 = iArr[0];
-                if (i2 != 0) {
-                    ea4.a(ea4.j.i(i, i2, 0, false));
-                    break;
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ z94(byte b, int i, int[] iArr) {
-        this.a = b;
-        this.b = iArr;
-        this.c = i;
+    @Override // s3
+    public final Random a() {
+        Object obj = this.b.get();
+        obj.getClass();
+        return (Random) obj;
     }
 }

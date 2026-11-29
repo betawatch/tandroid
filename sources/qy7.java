@@ -1,63 +1,30 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.PasscodeActivity;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class qy7 implements TextWatcher {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qy7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PasscodeActivity b;
+    public final /* synthetic */ mz7 b;
+    public final /* synthetic */ hs9 c;
 
-    public /* synthetic */ qy7(PasscodeActivity passcodeActivity, byte b) {
+    public /* synthetic */ qy7(mz7 mz7Var, hs9 hs9Var, byte b) {
         this.a = b;
-        this.b = passcodeActivity;
+        this.b = mz7Var;
+        this.c = hs9Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-        PasscodeActivity passcodeActivity = this.b;
+        hs9 hs9Var = this.c;
+        mz7 mz7Var = this.b;
         switch (b) {
             case 0:
-                ly7 ly7Var = passcodeActivity.T;
-                if (passcodeActivity.S) {
-                    passcodeActivity.n.removeCallbacks(ly7Var);
-                    ly7Var.run();
-                    break;
-                }
+                mz7Var.C0(hs9Var, true);
                 break;
             default:
-                ly7 ly7Var2 = passcodeActivity.T;
-                if (passcodeActivity.S) {
-                    passcodeActivity.n.removeCallbacks(ly7Var2);
-                    ly7Var2.run();
-                    break;
-                }
+                mz7Var.B0(hs9Var);
                 break;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(Editable editable) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

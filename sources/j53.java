@@ -2,59 +2,175 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class j53 extends View implements snb {
-    public final TextPaint a;
-    public final TextPaint b;
-    public final String c;
-    public final String d;
-    public final Rect e;
+public final class j53 extends Drawable {
+    public final Drawable a;
+    public final RectF b = new RectF();
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public final int f;
+    public float g;
+    public boolean h;
+    public float i;
+    public float j;
+    public float k;
 
-    public j53(Context context, String str, String str2) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.b = textPaint2;
-        this.e = new Rect();
-        this.c = str;
-        this.d = str2;
-        textPaint.setTextSize(hl.L(24.0f));
-        textPaint2.setTextSize(hl.L(14.0f));
-        textPaint.setColor(aob.w0(null, aob.G6, false));
-        textPaint2.setColor(aob.w0(null, aob.H6, false));
+    public j53(Context context, int i, int i2) {
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.a = context.getDrawable(i);
+        this.f = i2;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(hm.N(1.7f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setColor(-16777216);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint2.setStyle(style);
+        paint2.setStrokeWidth(hm.N(2.5f));
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        TextPaint textPaint = this.b;
-        String str = this.d;
-        float measureText = textPaint.measureText(str);
-        TextPaint textPaint2 = this.a;
-        String str2 = this.c;
-        float measureText2 = textPaint2.measureText(str2);
-        int length = str2.length();
-        Rect rect = this.e;
-        textPaint2.getTextBounds(str2, 0, length, rect);
-        textPaint.getTextBounds(str, 0, str.length(), rect);
-        canvas.drawText(str2, (getWidth() * 0.25f) - (measureText2 / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint2);
-        canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
+    public final void a(boolean z, boolean z2) {
+        if (this.h != z) {
+            this.h = z;
+            if (z2) {
+                this.g = z ? 0.0f : 1.0f;
+            } else {
+                this.g = z ? 1.0f : 0.0f;
+            }
+            invalidateSelf();
+        }
     }
 
-    @Override // snb
-    public final void updateColors() {
-        this.a.setColor(aob.w0(null, aob.G6, false));
-        this.b.setColor(aob.w0(null, aob.H6, false));
-        invalidate();
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0039  */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x005e  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x003b  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        int w0;
+        int i;
+        boolean z = this.h;
+        if (z) {
+            float f = this.g;
+            if (f != 1.0f) {
+                this.g = f + 0.10666667f;
+                invalidateSelf();
+                if (this.g > 1.0f) {
+                    this.g = 1.0f;
+                }
+                int i2 = this.f;
+                w0 = i2 >= 0 ? -1 : brb.w0(null, i2, false);
+                i = this.e;
+                Drawable drawable = this.a;
+                Paint paint = this.c;
+                if (i != w0) {
+                    this.e = w0;
+                    paint.setColor(w0);
+                    drawable.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
+                }
+                if (this.g != 0.0f) {
+                    drawable.draw(canvas);
+                    return;
+                }
+                Rect bounds = drawable.getBounds();
+                RectF rectF = this.b;
+                rectF.set(bounds);
+                canvas.saveLayerAlpha(rectF, op7.d4, 31);
+                drawable.draw(canvas);
+                float N = hm.N(4.5f) + rectF.left + this.i + this.j;
+                float N2 = ((hm.N(4.5f) + rectF.top) - hm.L(1.0f)) + this.j;
+                float L = ((rectF.right - hm.L(3.0f)) + this.i) - this.k;
+                float L2 = ((rectF.bottom - hm.L(1.0f)) - hm.L(3.0f)) - this.k;
+                boolean z2 = this.h;
+                float f2 = this.g;
+                if (z2) {
+                    L = te4.A(L, N, f2, N);
+                    L2 = te4.A(L2, N2, f2, N2);
+                } else {
+                    N = te4.A(1.0f, f2, L - N, N);
+                    N2 = te4.A(1.0f, f2, L2 - N2, N2);
+                }
+                float f3 = L2;
+                float f4 = N2;
+                float f5 = L;
+                float strokeWidth = f4 - paint.getStrokeWidth();
+                float strokeWidth2 = f3 - paint.getStrokeWidth();
+                Paint paint2 = this.d;
+                float f6 = N;
+                canvas.drawLine(f6, strokeWidth, f5, strokeWidth2, paint2);
+                float strokeWidth3 = ((paint2.getStrokeWidth() - paint.getStrokeWidth()) / 2.0f) + 1.0f;
+                canvas.drawLine(f6, f4 - strokeWidth3, f5, f3 - strokeWidth3, paint2);
+                canvas.drawLine(f6, f4, f5, f3, paint);
+                canvas.restore();
+                return;
+            }
+        }
+        if (!z) {
+            float f7 = this.g;
+            if (f7 != 0.0f) {
+                this.g = f7 - 0.10666667f;
+                invalidateSelf();
+                if (this.g < 0.0f) {
+                    this.g = 0.0f;
+                }
+            }
+        }
+        int i22 = this.f;
+        if (i22 >= 0) {
+        }
+        i = this.e;
+        Drawable drawable2 = this.a;
+        Paint paint3 = this.c;
+        if (i != w0) {
+        }
+        if (this.g != 0.0f) {
+        }
     }
 
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        this.a.setBounds(i, i2, i3, i4);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

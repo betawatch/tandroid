@@ -1,80 +1,49 @@
 // default package
 
-import android.content.Context;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class rg6 extends te6 {
-    public final /* synthetic */ byte e;
-    public final /* synthetic */ cna f;
+public final /* synthetic */ class rg6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ di6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rg6(tg6 tg6Var, Context context, byte b) {
-        super(tg6Var.v0, context);
-        this.e = b;
-        switch (b) {
-            case 1:
-                this.f = tg6Var;
-                super(tg6Var.v0, context);
-                break;
-            default:
-                this.f = tg6Var;
-                break;
-        }
+    public /* synthetic */ rg6(di6 di6Var, byte b) {
+        this.a = b;
+        this.b = di6Var;
     }
 
-    @Override // te6
-    public final boolean a() {
-        byte b = this.e;
-        cna cnaVar = this.f;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        di6 di6Var = this.b;
         switch (b) {
             case 0:
-                return ((tg6) cnaVar).l0;
-            case 1:
-                return ((tg6) cnaVar).l0;
-            default:
-                return ((sf6) cnaVar).N;
-        }
-    }
-
-    @Override // te6
-    public final boolean b() {
-        byte b = this.e;
-        cna cnaVar = this.f;
-        switch (b) {
-            case 0:
-                if (getVisibility() == 0) {
-                    tg6 tg6Var = (tg6) cnaVar;
-                    if (tg6Var.b0 <= 0 || tg6Var.U == null) {
-                        break;
-                    }
-                }
+                di6Var.N.m();
                 break;
             case 1:
-                tg6 tg6Var2 = (tg6) cnaVar;
-                if (isClickable() && getVisibility() == 0 && !tg6Var2.g0) {
-                    rg6 rg6Var = tg6Var2.w;
-                    if ((rg6Var == null || rg6Var.getVisibility() == 8) && !tg6Var2.l0) {
-                        break;
-                    }
-                }
+                di6Var.O = null;
+                di6Var.P = null;
+                di6Var.o(true);
+                di6Var.e.n(null, null, di6Var.f, null);
+                dj1 dj1Var = di6Var.n;
+                q49 q49Var = di6Var.K;
+                dj1Var.setAnimation(q49Var);
+                q49Var.H(0);
+                di6Var.M = true;
+                break;
+            case 2:
+                di6Var.M = true;
                 break;
             default:
-                if (getVisibility() == 0) {
-                    sf6 sf6Var = (sf6) cnaVar;
-                    if (sf6Var.Q <= 0 || sf6Var.O == null) {
-                        break;
-                    }
+                EditTextBoldCursor editTextBoldCursor = di6Var.c;
+                if (editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                    hm.E3(editTextBoldCursor);
+                    break;
                 }
                 break;
         }
-        return true;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rg6(sf6 sf6Var, Context context) {
-        super(sf6Var.b0, context);
-        this.e = (byte) 2;
-        this.f = sf6Var;
     }
 }

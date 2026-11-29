@@ -1,46 +1,95 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.o;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nt implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ fn7 d;
+public final class nt implements Iterator {
+    public int a;
+    public int b;
+    public boolean c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ nt(uc7 uc7Var, long j, int i) {
-        this.d = uc7Var;
-        this.b = j;
-        this.c = i;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        fn7 fn7Var = this.d;
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public nt(qt qtVar, byte b) {
+        this(qtVar.c);
+        this.d = b;
         switch (b) {
-            case 0:
-                hl.c3(new r77((o) fn7Var, tLObject, this.c, this.b, (byte) 2));
+            case 1:
+                this.e = qtVar;
+                this(qtVar.c);
                 break;
             default:
-                uc7 uc7Var = (uc7) fn7Var;
-                uc7Var.i5.remove(this.b + "_" + this.c);
-                if (tL_error == null && tLObject != null) {
-                    uc7Var.Y3((TLRPC.Updates) tLObject, false);
-                    break;
-                }
+                this.e = qtVar;
                 break;
         }
     }
 
-    public /* synthetic */ nt(o oVar, int i, long j) {
-        this.d = oVar;
-        this.c = i;
-        this.b = j;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b < this.a;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object f;
+        if (!hasNext()) {
+            no5.n();
+            return null;
+        }
+        int i = this.b;
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                f = ((qt) obj).f(i);
+                break;
+            case 1:
+                f = ((qt) obj).i(i);
+                break;
+            default:
+                f = ((st) obj).b[i];
+                break;
+        }
+        this.b++;
+        this.c = true;
+        return f;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        if (!this.c) {
+            okb.g("Call next() before removing an element.");
+            return;
+        }
+        int i = this.b - 1;
+        this.b = i;
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                ((qt) obj).g(i);
+                break;
+            case 1:
+                ((qt) obj).g(i);
+                break;
+            default:
+                ((st) obj).h(i);
+                break;
+        }
+        this.a--;
+        this.c = false;
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public nt(st stVar) {
+        this(stVar.c);
+        this.d = (byte) 2;
+        this.e = stVar;
+    }
+
+    public nt(int i) {
+        this.a = i;
     }
 }

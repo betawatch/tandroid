@@ -1,36 +1,37 @@
 // default package
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class hi4 implements pd0 {
-    public static final AtomicReference a = new AtomicReference();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hi4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FiltersSetupActivity b;
 
-    @Override // pd0
-    public final void a(boolean z) {
-        synchronized (ji4.k) {
-            ArrayList arrayList = new ArrayList(ji4.l.values());
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ji4 ji4Var = (ji4) obj;
-                if (ji4Var.e.get()) {
-                    Log.d("FirebaseApp", "Notifying background state change listeners.");
-                    Iterator it = ji4Var.i.iterator();
-                    while (it.hasNext()) {
-                        ji4 ji4Var2 = ((gi4) it.next()).a;
-                        if (!z) {
-                            ((hb3) ji4Var2.h.get()).c();
-                        }
-                    }
-                }
-            }
+    public /* synthetic */ hi4(FiltersSetupActivity filtersSetupActivity, byte b) {
+        this.a = b;
+        this.b = filtersSetupActivity;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        FiltersSetupActivity filtersSetupActivity = this.b;
+        switch (b) {
+            case 0:
+                filtersSetupActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                break;
+            case 1:
+                filtersSetupActivity.a.h1(new ks3(filtersSetupActivity, (byte) 23), 700, true);
+                break;
+            case 2:
+                filtersSetupActivity.showDialog(new jn8((e) filtersSetupActivity, 9, true));
+                break;
+            default:
+                filtersSetupActivity.getMessagesController().l3(true, null);
+                break;
         }
     }
 }

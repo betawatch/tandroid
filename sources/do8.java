@@ -1,132 +1,42 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.view.ViewGroup;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class do8 extends TextView {
-    public final /* synthetic */ byte a = 1;
-    public final Object b;
-    public final Object c;
-    public final /* synthetic */ FrameLayout d;
+public final class do8 extends t99 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ eo8 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public do8(gkc gkcVar, Context context) {
-        super(context);
-        this.d = gkcVar;
-        Paint paint = new Paint();
-        this.b = paint;
-        this.c = new Paint[gkcVar.e.length];
-        ih7 ih7Var = gkcVar.S;
-        ih7Var.setBounds(0, 0, 80, 80);
-        ih7 ih7Var2 = gkcVar.T;
-        ih7Var2.setBounds(0, 0, 80, 80);
-        fp fpVar = gkcVar.Q;
-        fpVar.i(0.0f, 0.0f, 80.0f, 80.0f);
-        fp fpVar2 = gkcVar.R;
-        fpVar2.i(0.0f, 0.0f, 80.0f, 80.0f);
-        ih7Var.setAlpha(jn7.d4);
-        ih7Var2.setAlpha(jn7.d4);
-        Canvas canvas = (Canvas) fpVar.b;
-        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
-        canvas.drawColor(0, mode);
-        ((Canvas) fpVar2.b).drawColor(0, mode);
-        ih7Var.draw((Canvas) fpVar.b);
-        ih7Var2.draw((Canvas) fpVar2.b);
-        paint.setColor(-1);
+    public do8(eo8 eo8Var, Context context) {
+        this.d = eo8Var;
+        this.c = context;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        byte b = this.a;
-        Object obj = this.c;
-        FrameLayout frameLayout = this.d;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                Paint paint = (Paint) obj2;
-                gkc gkcVar = (gkc) frameLayout;
-                do8 do8Var = gkcVar.c;
-                gkcVar.Q.i(-getX(), -getY(), gkcVar.getWidth() - getX(), gkcVar.getHeight() - getY());
-                gkcVar.R.i(-getX(), -getY(), gkcVar.getWidth() - getX(), gkcVar.getHeight() - getY());
-                RectF rectF = hl.P;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                Paint[] paintArr = (Paint[]) obj;
-                paintArr[gkcVar.w].setAlpha(jn7.d4);
-                float L = hl.L(8.0f) + ((int) ((1.0f - gkcVar.E) * (hl.L(26.0f) - hl.L(8.0f))));
-                canvas.drawRoundRect(rectF, L, L, paintArr[gkcVar.w]);
-                float f = gkcVar.s;
-                if (f > 0.0f && (i = gkcVar.w + 1) < paintArr.length) {
-                    paintArr[i].setAlpha((int) (f * 255.0f));
-                    canvas.drawRoundRect(rectF, L, L, paintArr[gkcVar.w + 1]);
-                }
-                float f2 = gkcVar.E;
-                if (f2 < 1.0f) {
-                    paint.setAlpha((int) ((1.0f - f2) * 255.0f));
-                    canvas.drawRoundRect(rectF, L, L, paint);
-                }
-                super.onDraw(canvas);
-                if (gkcVar.P) {
-                    canvas.drawText(ob6.M0(2131742892, null), getWidth() / 2, (int) ((getHeight() / 2) - ((do8Var.getPaint().ascent() + do8Var.getPaint().descent()) / 2.0f)), do8Var.getPaint());
-                    break;
-                }
-                break;
-            default:
-                RectF rectF2 = (RectF) obj2;
-                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                emc emcVar = (emc) frameLayout;
-                kjc kjcVar = (kjc) obj;
-                kjcVar.d(((View) emcVar.getParent()).getX() + emcVar.getX() + ((View) getParent()).getX() + getX(), ((View) emcVar.getParent()).getY() + emcVar.getY() + ((View) getParent()).getY() + getY());
-                canvas.drawRoundRect(rectF2, hl.L(16.0f), hl.L(16.0f), kjcVar.b());
-                super.onDraw(canvas);
-                break;
-        }
+    @Override // t99
+    public final boolean D(xa9 xa9Var) {
+        return !((go8) this.d.n.d.get(xa9Var.b())).a.current;
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                gkc gkcVar = (gkc) this.d;
-                fp fpVar = gkcVar.Q;
-                super.onSizeChanged(i, i2, i3, i4);
-                int i5 = 0;
-                while (true) {
-                    Paint[] paintArr = (Paint[]) this.c;
-                    if (i5 >= paintArr.length) {
-                        break;
-                    } else {
-                        if (i5 == 0) {
-                            paintArr[i5] = (Paint) fpVar.a;
-                        } else if (i5 == 1) {
-                            paintArr[i5] = (Paint) gkcVar.R.a;
-                        } else {
-                            paintArr[i5] = (Paint) fpVar.a;
-                        }
-                        i5++;
-                    }
-                }
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
-                break;
-        }
+    @Override // aa9
+    public final int b() {
+        return this.d.n.d.size();
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public do8(emc emcVar, Activity activity, kjc kjcVar) {
-        super(activity);
-        this.d = emcVar;
-        this.c = kjcVar;
-        this.b = new RectF();
-        kjcVar.a(this);
+    @Override // aa9
+    public final void t(xa9 xa9Var, int i) {
+        ro8 ro8Var = (ro8) xa9Var.a;
+        PremiumPreviewFragment premiumPreviewFragment = this.d.n;
+        ro8Var.a((go8) premiumPreviewFragment.d.get(i), i != b() - 1);
+        ro8Var.c(premiumPreviewFragment.e == i, false);
+    }
+
+    @Override // aa9
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        co8 co8Var = new co8(this, this.c);
+        co8Var.setCirclePaintProvider(new va8((Object) this, (Object) co8Var, (byte) 8));
+        return new e99(co8Var);
     }
 }

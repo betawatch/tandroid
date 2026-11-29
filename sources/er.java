@@ -1,42 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.os.Build;
-import java.util.ArrayList;
+import android.graphics.drawable.Drawable;
+import android.widget.ListAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class er {
-    public final String a;
-    public final String b;
-    public final ArrayList c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final qx6 h;
+public interface er {
+    boolean a();
 
-    public er(String str, String str2, ArrayList arrayList, String str3, String str4, String str5, String str6, qx6 qx6Var) {
-        this.a = str;
-        this.b = str2;
-        this.c = arrayList;
-        this.d = str3;
-        this.e = str4;
-        this.f = str5;
-        this.g = str6;
-        this.h = qx6Var;
-    }
+    int b();
 
-    public static er a(Context context, yl5 yl5Var, String str, String str2, ArrayList arrayList, qx6 qx6Var) {
-        String packageName = context.getPackageName();
-        String d = yl5Var.d();
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
-        String l = Build.VERSION.SDK_INT >= 28 ? Long.toString(packageInfo.getLongVersionCode()) : Integer.toString(packageInfo.versionCode);
-        String str3 = packageInfo.versionName;
-        if (str3 == null) {
-            str3 = "0.0";
-        }
-        return new er(str, str2, arrayList, d, packageName, l, str3, qx6Var);
-    }
+    void c(int i);
+
+    void dismiss();
+
+    CharSequence e();
+
+    Drawable f();
+
+    void h(CharSequence charSequence);
+
+    void i(Drawable drawable);
+
+    void j(int i);
+
+    void k(int i);
+
+    void l(int i, int i2);
+
+    int m();
+
+    void n(ListAdapter listAdapter);
 }

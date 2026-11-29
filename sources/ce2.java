@@ -1,35 +1,40 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ce2 implements ValueAnimator.AnimatorUpdateListener {
-    public boolean a = false;
-    public final /* synthetic */ tqb b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ oe2 e;
+public final class ce2 {
+    public TLRPC.GroupCallParticipant a;
+    public boolean b;
+    public float c;
 
-    public ce2(oe2 oe2Var, tqb tqbVar, float f, boolean z) {
-        this.e = oe2Var;
-        this.b = tqbVar;
-        this.c = f;
-        this.d = z;
+    public ce2(TLRPC.GroupCallParticipant groupCallParticipant, boolean z) {
+        this.a = groupCallParticipant;
+        this.b = z;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        oe2 oe2Var = this.e;
-        oe2Var.L1 = floatValue;
-        if (!this.d) {
-            floatValue = 1.0f - floatValue;
+    public final void a(int i, int i2, be2 be2Var) {
+        float f = i / i2;
+        if (this.c != f) {
+            this.c = f;
+            if (db5.u5 || be2Var.f.size() % 2 != 1) {
+                return;
+            }
+            be2Var.D();
         }
-        this.b.setRadius(this.c * floatValue);
-        if (this.a || oe2Var.L1 <= 0.5f) {
-            return;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.a = true;
+        if (obj != null && ce2.class == obj.getClass()) {
+            ce2 ce2Var = (ce2) obj;
+            if (this.b == ce2Var.b && s67.B1(this.a.peer) == s67.B1(ce2Var.a.peer)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

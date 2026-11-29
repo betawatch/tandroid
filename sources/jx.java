@@ -1,146 +1,153 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public class jx extends FrameLayout {
-    public final ix a;
-    public float b;
-    public int c;
-    public boolean d;
-    public int e;
-    public final Matrix f;
+public final class jx implements uv0 {
+    public final /* synthetic */ m a;
 
-    public jx(Context context) {
-        super(context);
-        this.f = new Matrix();
-        this.c = 0;
-        this.a = new ix(this, (byte) 0);
+    public jx(m mVar) {
+        this.a = mVar;
     }
 
-    public final void a(float f, int i) {
-        if (this.b != f) {
-            this.b = f;
-            this.e = i;
-            requestLayout();
+    @Override // uv0
+    public final xs0 A() {
+        return null;
+    }
+
+    @Override // uv0
+    public final void b() {
+        sx sxVar = this.a.M.L;
+        if (sxVar != null) {
+            sxVar.a(true);
         }
     }
 
-    public float getAspectRatio() {
-        return this.b;
+    @Override // uv0
+    public final String g(boolean z, boolean z2) {
+        return "UNSUPPORTED";
     }
 
-    public int getResizeMode() {
-        return this.c;
+    @Override // uv0
+    public final boolean h() {
+        return false;
     }
 
-    public int getVideoRotation() {
-        return this.e;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x004b, code lost:
-    
-        if (r4 > 0.0f) goto L31;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0065, code lost:
-    
-        r1 = r1 / r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0067, code lost:
-    
-        r2 = r2 * r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x0052, code lost:
-    
-        if (r4 <= 0.0f) goto L30;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x0063, code lost:
-    
-        if (r4 > 0.0f) goto L30;
-     */
-    @Override // android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void onMeasure(int i, int i2) {
-        float f;
-        super.onMeasure(i, i2);
-        if (this.b > 0.0f) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight = getMeasuredHeight();
-            float f2 = measuredWidth;
-            float f3 = measuredHeight;
-            float f4 = (this.b / (f2 / f3)) - 1.0f;
-            float abs = Math.abs(f4);
-            ix ixVar = this.a;
-            if (abs <= 0.01f) {
-                if (ixVar.b) {
-                    return;
-                }
-                ixVar.b = true;
-                ((jx) ixVar.c).post(ixVar);
+    @Override // uv0
+    public final void j() {
+        m mVar = this.a;
+        o oVar = mVar.M;
+        sx sxVar = oVar.L;
+        if (sxVar == null) {
+            if (oVar.v0[0] == mVar) {
+                oVar.D();
+            }
+        } else {
+            if (sxVar.h) {
                 return;
             }
-            int i3 = this.c;
-            if (i3 == 0) {
-                f = this.b;
-            } else if (i3 == 1) {
-                float f5 = f2 / this.b;
-                measuredHeight = (int) f5;
-            } else if (i3 == 2) {
-                float f6 = f3 * this.b;
-                measuredWidth = (int) f6;
-            } else if (i3 == 3) {
-                f = this.b;
-            } else if (i3 == 4) {
-                f = this.b;
-            }
-            if (!ixVar.b) {
-                ixVar.b = true;
-                ((jx) ixVar.c).post(ixVar);
-            }
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_30));
-            int childCount = getChildCount();
-            for (int i4 = 0; i4 < childCount; i4++) {
-                View childAt = getChildAt(i4);
-                if (childAt instanceof TextureView) {
-                    Matrix matrix = this.f;
-                    matrix.reset();
-                    float width = getWidth() / 2;
-                    float height = getHeight() / 2;
-                    matrix.postRotate(this.e, width, height);
-                    int i5 = this.e;
-                    if (i5 == 90 || i5 == 270) {
-                        float height2 = getHeight() / getWidth();
-                        matrix.postScale(1.0f / height2, height2, width, height);
-                    }
-                    ((TextureView) childAt).setTransform(matrix);
-                    return;
-                }
-            }
+            sxVar.h = true;
+            sxVar.release();
+            sxVar.L.p();
         }
     }
 
-    public void setDrawingReady(boolean z) {
-        if (this.d == z) {
-            return;
-        }
-        this.d = z;
+    @Override // uv0
+    public final void o(int i, boolean z) {
+        this.a.g(i, z);
     }
 
-    public void setResizeMode(int i) {
-        if (this.c != i) {
-            this.c = i;
-            requestLayout();
+    @Override // uv0
+    public final void z() {
+        m mVar = this.a;
+        o oVar = mVar.M;
+        if (oVar.v0[0] == mVar) {
+            oVar.D();
         }
     }
 
-    public void setAspectRatioListener(hx hxVar) {
+    @Override // uv0
+    public final void a() {
+    }
+
+    @Override // uv0
+    public final void c() {
+    }
+
+    @Override // uv0
+    public final void s() {
+    }
+
+    @Override // uv0
+    public final void d(TLRPC.Document document) {
+    }
+
+    @Override // uv0
+    public final void e(String str) {
+    }
+
+    @Override // uv0
+    public final void f(ArrayList arrayList) {
+    }
+
+    @Override // uv0
+    public final void i(boolean z) {
+    }
+
+    @Override // uv0
+    public final void k(boolean z) {
+    }
+
+    @Override // uv0
+    public final void m(int i) {
+    }
+
+    @Override // uv0
+    public final void p(boolean z) {
+    }
+
+    @Override // uv0
+    public final void r(int i) {
+    }
+
+    @Override // uv0
+    public final void t(boolean z) {
+    }
+
+    @Override // uv0
+    public final void w(boolean z) {
+    }
+
+    @Override // uv0
+    public final void x(int i) {
+    }
+
+    @Override // uv0
+    public final void y(boolean z) {
+    }
+
+    @Override // uv0
+    public final void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject) {
+    }
+
+    @Override // uv0
+    public final void u(int i, int i2, boolean z) {
+    }
+
+    @Override // uv0
+    public final void v(TLRPC.User user, String str, ArrayList arrayList) {
+    }
+
+    @Override // uv0
+    public final void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2) {
+    }
+
+    @Override // uv0
+    public final void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4) {
     }
 }

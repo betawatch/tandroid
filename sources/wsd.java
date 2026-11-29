@@ -1,13 +1,25 @@
 // default package
 
-import java.util.concurrent.TimeoutException;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class wsd extends TimeoutException {
-    @Override // java.lang.Throwable
-    public final synchronized Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
+public final class wsd extends ave {
+    public final /* synthetic */ TaskCompletionSource b;
+    public final /* synthetic */ dud c;
+
+    public wsd(TaskCompletionSource taskCompletionSource, dud dudVar) {
+        this.b = taskCompletionSource;
+        this.c = dudVar;
+    }
+
+    @Override // g0f
+    public final void t(xde xdeVar) {
+        g3f.a(xdeVar.a, null, this.b);
+    }
+
+    @Override // g0f
+    public final void zze() {
+        this.c.T();
     }
 }

@@ -1,32 +1,101 @@
 // default package
 
-import java.util.List;
+import android.content.Context;
+import android.graphics.Color;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.AlphaAnimation;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import androidx.mediarouter.app.OverlayListView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class yw6 {
-    public final po5 a;
-    public final int b;
-    public final long c;
+public final class yw6 extends ArrayAdapter {
+    public final float a;
+    public final /* synthetic */ zw6 b;
 
-    public yw6(List list, int i, long j) {
-        this.a = po5.q(list);
-        this.b = i;
-        this.c = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yw6(zw6 zw6Var, Context context, ArrayList arrayList) {
+        super(context, 0, arrayList);
+        this.b = zw6Var;
+        this.a = xwe.c(context);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.widget.ArrayAdapter, android.widget.Adapter
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        zw6 zw6Var = this.b;
+        if (view == null) {
+            view = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.mr_controller_volume_item, viewGroup, false);
+        } else {
+            zw6.o(zw6Var.f0, (LinearLayout) view.findViewById(R.id.volume_item_container));
+            View findViewById = view.findViewById(R.id.mr_volume_item_icon);
+            ViewGroup.LayoutParams layoutParams = findViewById.getLayoutParams();
+            int i2 = zw6Var.e0;
+            layoutParams.width = i2;
+            layoutParams.height = i2;
+            findViewById.setLayoutParams(layoutParams);
         }
-        if (!(obj instanceof yw6)) {
-            return false;
+        gy6 gy6Var = (gy6) getItem(i);
+        if (gy6Var != null) {
+            boolean z = gy6Var.g;
+            TextView textView = (TextView) view.findViewById(R.id.mr_name);
+            textView.setEnabled(z);
+            textView.setText(gy6Var.d);
+            MediaRouteVolumeSlider mediaRouteVolumeSlider = (MediaRouteVolumeSlider) view.findViewById(R.id.mr_volume_slider);
+            Context context = viewGroup.getContext();
+            OverlayListView overlayListView = zw6Var.V;
+            int b = xwe.b(context);
+            int alpha = Color.alpha(b);
+            int i3 = op7.d4;
+            if (alpha != 255) {
+                b = co2.l(b, ((Integer) overlayListView.getTag()).intValue());
+            }
+            mediaRouteVolumeSlider.a(b, b);
+            mediaRouteVolumeSlider.setTag(gy6Var);
+            zw6Var.i0.put(gy6Var, mediaRouteVolumeSlider);
+            mediaRouteVolumeSlider.b(!z);
+            mediaRouteVolumeSlider.setEnabled(z);
+            if (z) {
+                if (zw6Var.P) {
+                    if (((!gy6Var.e() || iy6.g()) ? gy6Var.o : 0) == 1) {
+                        mediaRouteVolumeSlider.setMax(gy6Var.q);
+                        mediaRouteVolumeSlider.setProgress(gy6Var.p);
+                        mediaRouteVolumeSlider.setOnSeekBarChangeListener(zw6Var.c0);
+                    }
+                }
+                mediaRouteVolumeSlider.setMax(100);
+                mediaRouteVolumeSlider.setProgress(100);
+                mediaRouteVolumeSlider.setEnabled(false);
+            }
+            ImageView imageView = (ImageView) view.findViewById(R.id.mr_volume_item_icon);
+            if (!z) {
+                i3 = (int) (this.a * 255.0f);
+            }
+            imageView.setAlpha(i3);
+            ((LinearLayout) view.findViewById(R.id.volume_item_container)).setVisibility(zw6Var.a0.contains(gy6Var) ? 4 : 0);
+            HashSet hashSet = zw6Var.Y;
+            if (hashSet != null && hashSet.contains(gy6Var)) {
+                AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
+                alphaAnimation.setDuration(0L);
+                alphaAnimation.setFillEnabled(true);
+                alphaAnimation.setFillAfter(true);
+                view.clearAnimation();
+                view.startAnimation(alphaAnimation);
+            }
         }
-        yw6 yw6Var = (yw6) obj;
-        return this.a.equals(yw6Var.a) && this.b == yw6Var.b && this.c == yw6Var.c;
+        return view;
     }
 
-    public final int hashCode() {
-        return tse.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
+    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
+    public final boolean isEnabled(int i) {
+        return false;
     }
 }

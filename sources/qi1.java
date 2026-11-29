@@ -1,40 +1,36 @@
 // default package
 
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qi1 implements Runnable {
+public final /* synthetic */ class qi1 implements rfc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ij1 b;
-    public final /* synthetic */ w1b c;
-    public final /* synthetic */ TwoStepVerificationActivity d;
+    public final /* synthetic */ ui1 b;
 
-    public /* synthetic */ qi1(ij1 ij1Var, w1b w1bVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+    public /* synthetic */ qi1(ui1 ui1Var, byte b) {
         this.a = b;
-        this.b = ij1Var;
-        this.c = w1bVar;
-        this.d = twoStepVerificationActivity;
+        this.b = ui1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // rfc
+    public final void a(Object obj) {
         byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        w1b w1bVar = this.c;
-        ij1 ij1Var = this.b;
+        ui1 ui1Var = this.b;
+        View view = (View) obj;
         switch (b) {
             case 0:
-                ij1Var.A0.setLoading(false);
-                w1bVar.presentFragment(twoStepVerificationActivity);
-                break;
-            case 1:
-                ij1Var.G0.setLoading(false);
-                w1bVar.presentFragment(twoStepVerificationActivity);
+                if (view instanceof cub) {
+                    view.setBackgroundColor(brb.v0(brb.i5, ui1Var.b));
+                    break;
+                }
                 break;
             default:
-                ij1Var.G0.setLoading(false);
-                w1bVar.presentFragment(twoStepVerificationActivity);
+                if (view instanceof cub) {
+                    cub cubVar = (cub) view;
+                    cubVar.setFallbackWallpaper(cubVar.H.a.b ? null : ui1Var.w);
+                    break;
+                }
                 break;
         }
     }

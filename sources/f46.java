@@ -1,28 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public class f46 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final int e;
-    public boolean f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class f46 implements kz8 {
+    public static final Object c = new Object();
+    public volatile Object a = c;
+    public volatile kz8 b;
 
-    public f46(int i, int i2, int i3, String str, String str2) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
-        this.e = i3;
+    public f46(kz8 kz8Var) {
+        this.b = kz8Var;
     }
 
-    public static f46 a(int i, int i2) {
-        return new f46(i, i2, -1, null, null);
-    }
-
-    public static f46 b(int i, int i2, String str) {
-        return new f46(i, -1, i2, null, str);
+    @Override // kz8
+    public final Object get() {
+        Object obj;
+        Object obj2 = this.a;
+        Object obj3 = c;
+        if (obj2 != obj3) {
+            return obj2;
+        }
+        synchronized (this) {
+            obj = this.a;
+            if (obj == obj3) {
+                obj = this.b.get();
+                this.a = obj;
+                this.b = null;
+            }
+        }
+        return obj;
     }
 }

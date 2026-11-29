@@ -1,21 +1,16 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class z6c extends o7c {
-    public final /* synthetic */ TwoStepVerificationActivity l0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z6c(TwoStepVerificationActivity twoStepVerificationActivity, int i, TL_account.Password password) {
-        super(i, 4, password);
-        this.l0 = twoStepVerificationActivity;
-    }
-
-    @Override // o7c
-    public final void G0() {
-        this.l0.O = true;
+public final class z6c extends osa {
+    @Override // osa, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(getPaddingLeft(), getPaddingTop());
+        ssa.a(canvas, getLayout());
+        canvas.restore();
     }
 }

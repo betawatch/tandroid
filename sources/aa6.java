@@ -1,33 +1,7 @@
 // default package
 
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class aa6 implements VideoSink {
-    public volatile VideoSink a;
-    public volatile int b;
-    public volatile int c;
-    public final z96 d = new z96(this, (byte) 0);
-    public final /* synthetic */ ba6 e;
-
-    public aa6(ba6 ba6Var) {
-        this.e = ba6Var;
-    }
-
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.b || rotatedHeight != this.c) {
-            this.b = rotatedWidth;
-            this.c = rotatedHeight;
-            hl.c3(this.d);
-        }
-        VideoSink videoSink = this.a;
-        if (videoSink != null) {
-            videoSink.onFrame(videoFrame);
-        }
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public interface aa6 {
+    void e(Object obj, pl4 pl4Var);
 }

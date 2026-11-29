@@ -1,59 +1,32 @@
 // default package
 
-import java.io.Serializable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class kq7 implements ThreadFactory {
-    public final /* synthetic */ byte a;
-    public final ThreadFactory b;
-    public final Serializable c;
+public abstract class kq7 {
+    public bq7 a;
+    public CharSequence b;
+    public CharSequence c;
+    public boolean d = false;
 
-    public kq7(vh0 vh0Var) {
-        this.a = (byte) 1;
-        this.b = Executors.defaultThreadFactory();
-        this.c = new AtomicInteger(1);
-    }
-
-    @Override // java.util.concurrent.ThreadFactory
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        byte b2 = 2;
-        Serializable serializable = this.c;
-        ThreadFactory threadFactory = this.b;
-        switch (b) {
-            case 0:
-                Thread newThread = threadFactory.newThread(new ps9(runnable, b2));
-                int andIncrement = ((AtomicInteger) serializable).getAndIncrement();
-                StringBuilder sb = new StringBuilder(String.valueOf(andIncrement).length() + 14);
-                sb.append("GAC_Executor[");
-                sb.append(andIncrement);
-                sb.append("]");
-                newThread.setName(sb.toString());
-                return newThread;
-            case 1:
-                Thread newThread2 = threadFactory.newThread(runnable);
-                newThread2.setName("PlayBillingLibrary-" + ((AtomicInteger) serializable).getAndIncrement());
-                return newThread2;
-            default:
-                Thread newThread3 = threadFactory.newThread(new ps9(runnable, b2));
-                newThread3.setName((String) serializable);
-                return newThread3;
+    public void a(Bundle bundle) {
+        if (this.d) {
+            bundle.putCharSequence("android.summaryText", this.c);
+        }
+        CharSequence charSequence = this.b;
+        if (charSequence != null) {
+            bundle.putCharSequence("android.title.big", charSequence);
+        }
+        String c = c();
+        if (c != null) {
+            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
         }
     }
 
-    public kq7() {
-        this.a = (byte) 0;
-        this.c = new AtomicInteger();
-        this.b = Executors.defaultThreadFactory();
-    }
+    public abstract void b(q41 q41Var);
 
-    public kq7(String str) {
-        this.a = (byte) 2;
-        this.b = Executors.defaultThreadFactory();
-        this.c = str;
+    public String c() {
+        return null;
     }
 }

@@ -1,57 +1,115 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import java.util.ArrayDeque;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArraySet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ca6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Surface b;
-    public final /* synthetic */ SurfaceTexture c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ca6 {
+    public final Thread a;
+    public final xjb b;
+    public final aa6 c;
+    public final CopyOnWriteArraySet d;
+    public final ArrayDeque e;
+    public final ArrayDeque f;
+    public final Object g;
+    public boolean h;
+    public final boolean i;
 
-    public /* synthetic */ ca6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
-        this.a = b;
-        this.b = surface;
-        this.c = surfaceTexture;
+    public ca6(CopyOnWriteArraySet copyOnWriteArraySet, Looper looper, Thread thread, vjb vjbVar, aa6 aa6Var, boolean z) {
+        this.a = thread;
+        this.d = copyOnWriteArraySet;
+        this.c = aa6Var;
+        this.g = new Object();
+        this.e = new ArrayDeque();
+        this.f = new ArrayDeque();
+        if (looper == null || vjbVar == null || aa6Var == null) {
+            this.b = null;
+        } else {
+            this.b = vjbVar.a(looper, new xp3(this, (byte) 1));
+        }
+        this.i = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        SurfaceTexture surfaceTexture = this.c;
-        Surface surface = this.b;
-        switch (b) {
-            case 0:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
-            case 1:
-                if (surface != null) {
-                    surface.release();
-                }
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
-                    break;
-                }
-                break;
-            case 2:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
-            case 3:
-                hl.c3(new ca6(surface, surfaceTexture, (byte) 4));
-                break;
-            default:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
+    public final void a(Object obj) {
+        obj.getClass();
+        synchronized (this.g) {
+            if (this.h) {
+                return;
+            }
+            this.d.add(new ba6(obj));
         }
+    }
+
+    public final void b() {
+        if (this.i) {
+            kze.p(Thread.currentThread() == this.a);
+        }
+        ArrayDeque arrayDeque = this.f;
+        if (arrayDeque.isEmpty()) {
+            return;
+        }
+        if (this.c != null) {
+            xjb xjbVar = this.b;
+            xjbVar.getClass();
+            Handler handler = xjbVar.a;
+            if (!handler.hasMessages(1)) {
+                wjb a = xjbVar.a(1);
+                Message message = a.a;
+                message.getClass();
+                handler.sendMessageAtFrontOfQueue(message);
+                a.a();
+            }
+        }
+        ArrayDeque arrayDeque2 = this.e;
+        boolean isEmpty = arrayDeque2.isEmpty();
+        arrayDeque2.addAll(arrayDeque);
+        arrayDeque.clear();
+        if (isEmpty) {
+            while (!arrayDeque2.isEmpty()) {
+                ((Runnable) arrayDeque2.peekFirst()).run();
+                arrayDeque2.removeFirst();
+            }
+        }
+    }
+
+    public final void c(int i, z96 z96Var) {
+        if (this.i) {
+            kze.p(Thread.currentThread() == this.a);
+        }
+        this.f.add(new d85((Object) new CopyOnWriteArraySet(this.d), i, (Object) z96Var, (byte) 5));
+    }
+
+    public final void d() {
+        if (this.i) {
+            kze.p(Thread.currentThread() == this.a);
+        }
+        synchronized (this.g) {
+            this.h = true;
+        }
+        Iterator it = this.d.iterator();
+        while (it.hasNext()) {
+            ba6 ba6Var = (ba6) it.next();
+            aa6 aa6Var = this.c;
+            ba6Var.d = true;
+            if (aa6Var != null && ba6Var.c) {
+                ba6Var.c = false;
+                aa6Var.e(ba6Var.a, ba6Var.b.g());
+            }
+        }
+        this.d.clear();
+    }
+
+    public final void e(int i, z96 z96Var) {
+        c(i, z96Var);
+        b();
+    }
+
+    public ca6(Thread thread) {
+        this(new CopyOnWriteArraySet(), null, thread, null, null, true);
     }
 }

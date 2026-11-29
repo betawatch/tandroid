@@ -1,10 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class lud {
-    public static final hx5 a(hx5 hx5Var) {
-        hx5Var.getClass();
-        return hx5Var.d().c() ? hx5Var : new bq7(hx5Var);
+    public static Drawable a(Context context, int i) {
+        return pg9.d().g(context, i);
     }
 }

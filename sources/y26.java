@@ -1,61 +1,217 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class y26 {
-    private static final /* synthetic */ y26[] $VALUES;
-    public static final w26 Companion;
-    public static final y26 ON_ANY;
-    public static final y26 ON_CREATE;
-    public static final y26 ON_DESTROY;
-    public static final y26 ON_PAUSE;
-    public static final y26 ON_RESUME;
-    public static final y26 ON_START;
-    public static final y26 ON_STOP;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.LaunchActivity;
 
-    static {
-        y26 y26Var = new y26("ON_CREATE", 0);
-        ON_CREATE = y26Var;
-        y26 y26Var2 = new y26("ON_START", 1);
-        ON_START = y26Var2;
-        y26 y26Var3 = new y26("ON_RESUME", 2);
-        ON_RESUME = y26Var3;
-        y26 y26Var4 = new y26("ON_PAUSE", 3);
-        ON_PAUSE = y26Var4;
-        y26 y26Var5 = new y26("ON_STOP", 4);
-        ON_STOP = y26Var5;
-        y26 y26Var6 = new y26("ON_DESTROY", 5);
-        ON_DESTROY = y26Var6;
-        y26 y26Var7 = new y26("ON_ANY", 6);
-        ON_ANY = y26Var7;
-        $VALUES = new y26[]{y26Var, y26Var2, y26Var3, y26Var4, y26Var5, y26Var6, y26Var7};
-        Companion = new w26();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y26 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLObject b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ y26(int i, TLObject tLObject) {
+        this.a = (byte) 2;
+        this.c = i;
+        this.b = tLObject;
     }
 
-    public static y26 valueOf(String str) {
-        return (y26) Enum.valueOf(y26.class, str);
-    }
-
-    public static y26[] values() {
-        return (y26[]) $VALUES.clone();
-    }
-
-    public final z26 a() {
-        switch (x26.a[ordinal()]) {
+    /* JADX WARN: Removed duplicated region for block: B:109:0x01c2  */
+    /* JADX WARN: Removed duplicated region for block: B:116:0x01f4 A[SYNTHETIC] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        boolean z;
+        String q0;
+        arb arbVar;
+        TLRPC.WallPaperSettings wallPaperSettings;
+        switch (this.a) {
+            case 0:
+                TLObject tLObject = this.b;
+                int i = this.c;
+                String str = LaunchActivity.C1;
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    iu6.d0(i).H0(false, true, null);
+                    break;
+                }
+                break;
             case 1:
-            case 2:
-                return z26.c;
-            case 3:
-            case 4:
-                return z26.d;
-            case 5:
-                return z26.e;
-            case 6:
-                return z26.a;
+                TLObject tLObject2 = this.b;
+                int i2 = this.c;
+                String str2 = LaunchActivity.C1;
+                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                    iu6.d0(i2).H0(false, true, null);
+                    break;
+                }
+                break;
             default:
-                throw new IllegalArgumentException(this + " has no target state");
+                int i3 = this.c;
+                TLObject tLObject3 = this.b;
+                brb.C[i3] = false;
+                if (tLObject3 instanceof TL_account.TL_themes) {
+                    TL_account.TL_themes tL_themes = (TL_account.TL_themes) tLObject3;
+                    brb.E[i3] = tL_themes.hash;
+                    brb.D[i3] = (int) (System.currentTimeMillis() / 1000);
+                    ArrayList arrayList = new ArrayList();
+                    ArrayList arrayList2 = new ArrayList();
+                    int size = brb.F.size();
+                    for (int i4 = 0; i4 < size; i4++) {
+                        arb arbVar2 = (arb) brb.F.get(i4);
+                        if (arbVar2.G != null && arbVar2.F == i3) {
+                            arrayList2.add(arbVar2);
+                        } else if (arbVar2.c0 != null) {
+                            for (int i5 = 0; i5 < arbVar2.c0.size(); i5++) {
+                                zqb zqbVar = (zqb) arbVar2.c0.get(i5);
+                                if (zqbVar.r != null && zqbVar.t == i3) {
+                                    arrayList2.add(zqbVar);
+                                }
+                            }
+                        }
+                    }
+                    int size2 = tL_themes.themes.size();
+                    boolean z2 = false;
+                    for (int i6 = 0; i6 < size2; i6++) {
+                        TLRPC.TL_theme tL_theme = tL_themes.themes.get(i6);
+                        if (tL_theme != null) {
+                            if (tL_theme.isDefault) {
+                                arrayList.add(tL_theme);
+                            }
+                            ArrayList<TLRPC.ThemeSettings> arrayList3 = tL_theme.settings;
+                            if (arrayList3 == null || arrayList3.size() <= 0) {
+                                String str3 = "remote" + tL_theme.id;
+                                HashMap hashMap = brb.H;
+                                arb arbVar3 = (arb) hashMap.get(str3);
+                                if (arbVar3 == null) {
+                                    arbVar3 = new arb();
+                                    arbVar3.F = i3;
+                                    arbVar3.b = new File(a.h(), str3.concat(".attheme")).getAbsolutePath();
+                                    brb.F.add(arbVar3);
+                                    brb.G.add(arbVar3);
+                                    z2 = true;
+                                } else {
+                                    arrayList2.remove(arbVar3);
+                                }
+                                arbVar3.a = tL_theme.title;
+                                arbVar3.G = tL_theme;
+                                hashMap.put(arbVar3.k(), arbVar3);
+                            } else {
+                                for (int i7 = 0; i7 < tL_theme.settings.size(); i7++) {
+                                    TLRPC.ThemeSettings themeSettings = tL_theme.settings.get(i7);
+                                    if (themeSettings != null && (q0 = brb.q0(themeSettings)) != null && (arbVar = (arb) brb.H.get(q0)) != null && arbVar.c0 != null) {
+                                        zqb zqbVar2 = (zqb) arbVar.d0.get(tL_theme.id);
+                                        if (zqbVar2 != null) {
+                                            if (!arb.a(zqbVar2, themeSettings)) {
+                                                arb.g(zqbVar2, themeSettings);
+                                                arb arbVar4 = brb.I;
+                                                if (arbVar4 == arbVar && arbVar4.Z == zqbVar2.a) {
+                                                    brb.r1(false, false);
+                                                    arb arbVar5 = brb.I;
+                                                    brb.I1(arbVar5, brb.J == arbVar5, -1, null);
+                                                }
+                                                z2 = true;
+                                            }
+                                            TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
+                                            zqbVar2.q = (wallPaper == null || (wallPaperSettings = wallPaper.settings) == null || !wallPaperSettings.motion) ? false : true;
+                                            arrayList2.remove(zqbVar2);
+                                        } else {
+                                            zqbVar2 = arbVar.d(tL_theme, i3, i7);
+                                            TextUtils.isEmpty(zqbVar2.o);
+                                        }
+                                        zqbVar2.z = tL_theme.isDefault;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    int size3 = arrayList2.size();
+                    for (int i8 = 0; i8 < size3; i8++) {
+                        Object obj = arrayList2.get(i8);
+                        if (obj instanceof arb) {
+                            arb arbVar6 = (arb) obj;
+                            arbVar6.s();
+                            brb.G.remove(arbVar6);
+                            HashMap hashMap2 = brb.H;
+                            hashMap2.remove(arbVar6.a);
+                            vqb vqbVar = arbVar6.j0;
+                            if (vqbVar != null) {
+                                vqbVar.a();
+                            }
+                            brb.F.remove(arbVar6);
+                            new File(arbVar6.b).delete();
+                            if (brb.K == arbVar6) {
+                                brb.K = brb.L;
+                            } else if (brb.J == arbVar6) {
+                                brb.J = (arb) hashMap2.get("Dark Blue");
+                                z = true;
+                                if (brb.I == arbVar6) {
+                                    brb.t(z ? brb.J : brb.K, true, z);
+                                }
+                            }
+                            z = false;
+                            if (brb.I == arbVar6) {
+                            }
+                        } else if (obj instanceof zqb) {
+                            zqb zqbVar3 = (zqb) obj;
+                            if (brb.j0(zqbVar3.b, zqbVar3, false) && brb.I == zqbVar3.b) {
+                                brb.r1(false, false);
+                                arb arbVar7 = brb.I;
+                                brb.I1(arbVar7, brb.J == arbVar7, -1, null);
+                            }
+                        }
+                    }
+                    brb.w1(true, false);
+                    Collections.sort(brb.F, new bqa((byte) 7));
+                    if (z2) {
+                        op7.e().k(op7.r4, new Object[0]);
+                    }
+                    iu6 d0 = iu6.d0(i3);
+                    SharedPreferences.Editor edit = a.b.getSharedPreferences("emojithemes_config_" + i3, 0).edit();
+                    edit.putInt("count", arrayList.size());
+                    for (int i9 = 0; i9 < arrayList.size(); i9++) {
+                        TLRPC.TL_theme tL_theme2 = (TLRPC.TL_theme) arrayList.get(i9);
+                        SerializedData serializedData = new SerializedData(tL_theme2.getObjectSize());
+                        tL_theme2.serializeToStream(serializedData);
+                        edit.putString("theme_" + i9, Utilities.f(serializedData.toByteArray()));
+                    }
+                    edit.apply();
+                    if (arrayList.isEmpty()) {
+                        d0.B0.clear();
+                        op7.e().k(op7.X4, new Object[0]);
+                        break;
+                    } else {
+                        ArrayList arrayList4 = new ArrayList();
+                        arrayList4.add(new tf2(j04.b(i3)));
+                        for (int i10 = 0; i10 < arrayList.size(); i10++) {
+                            j04 c = j04.c(i3, (TLRPC.TL_theme) arrayList.get(i10));
+                            tf2 tf2Var = new tf2(c);
+                            if (c.f.size() >= 4) {
+                                arrayList4.add(tf2Var);
+                            }
+                        }
+                        gg2.s.c(new jr(d0, arrayList4, i3));
+                        break;
+                    }
+                }
+                break;
         }
+    }
+
+    public /* synthetic */ y26(TLObject tLObject, int i, byte b) {
+        this.a = b;
+        this.b = tLObject;
+        this.c = i;
     }
 }

@@ -1,87 +1,48 @@
 // default package
 
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class h87 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uc7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ boolean f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class h87 extends yw3 {
+    public final int[] O;
+    public final /* synthetic */ r87 P;
 
-    public /* synthetic */ h87(uc7 uc7Var, long j, int i, int i2, boolean z, byte b) {
-        this.a = b;
-        this.b = uc7Var;
-        this.c = j;
-        this.d = i;
-        this.e = i2;
-        this.f = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h87(r87 r87Var, g87 g87Var, int i) {
+        super(i, g87Var);
+        this.P = r87Var;
+        this.O = new int[2];
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long j;
-        int i;
-        switch (this.a) {
-            case 0:
-                hl.c3(new h87(this.b, this.c, this.d, this.e, this.f, (byte) 1));
-                break;
-            default:
-                uc7 uc7Var = this.b;
-                zh6 zh6Var = uc7Var.R;
-                long j2 = this.c;
-                TLRPC.Dialog dialog = (TLRPC.Dialog) zh6Var.f(j2);
-                int i2 = this.e;
-                if (dialog != null) {
-                    int i3 = dialog.unread_count;
-                    int i4 = this.d;
-                    if (i4 == 0 || i2 >= dialog.top_message) {
-                        dialog.unread_count = 0;
-                    } else {
-                        int max = Math.max(i3 - i4, 0);
-                        dialog.unread_count = max;
-                        if (i2 != Integer.MIN_VALUE && max > (i = dialog.top_message - i2)) {
-                            dialog.unread_count = i;
-                        }
-                    }
-                    boolean z = dialog.unread_mark;
-                    if (z) {
-                        dialog.unread_mark = false;
-                        uc7Var.getMessagesStorage().H1(dialog.id, false);
-                    }
-                    if ((i3 != 0 || z) && dialog.unread_count == 0) {
-                        j = j2;
-                        uc7Var.p2(j, 0L, null);
-                        if (uc7Var.l0()) {
-                            uc7Var.h5(null);
-                            uc7Var.getNotificationCenter().k(3, new Object[0]);
-                        }
-                    } else {
-                        j = j2;
-                    }
-                    uc7Var.getNotificationCenter().k(2, 256);
-                } else {
-                    j = j2;
-                }
-                long j3 = j;
-                if (!this.f) {
-                    uc7Var.getNotificationsController().L(null, j3, 0, i2, false);
-                    LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                    longSparseIntArray.put(j3, 0);
-                    uc7Var.getNotificationsController().J(longSparseIntArray);
-                    break;
-                } else {
-                    uc7Var.getNotificationsController().L(null, j3, 0, i2, true);
-                    LongSparseIntArray longSparseIntArray2 = new LongSparseIntArray(1);
-                    longSparseIntArray2.put(j3, -1);
-                    uc7Var.getNotificationsController().J(longSparseIntArray2);
-                    break;
-                }
-                break;
+    @Override // yw3
+    public final void g(xw3 xw3Var) {
+        r87 r87Var = this.P;
+        n87 n87Var = r87Var.K;
+        if (xw3Var != null) {
+            if (r87Var.l0 != null) {
+                xw3Var.c = true;
+                float f = (yw3.f() * hm.p) / 1.3f;
+                float f2 = f / 3.0f;
+                xw3Var.d = f2;
+                xw3Var.e = f2;
+                xw3Var.a = Utilities.i(r87Var.l0.right - (0.75f * f), hm.q.x - f, 0.0f);
+                xw3Var.b = r87Var.l0.bottom - (f / 2.0f);
+                return;
+            }
+            bd2 bd2Var = r87Var.Q;
+            if (bd2Var == null || !bd2Var.isAttachedToWindow() || r87Var.Q.getMessageObject() == null || r87Var.Q.getMessageObject().e1() != r87Var.R) {
+                return;
+            }
+            r87Var.Q.getLocationOnScreen(this.O);
+            xw3Var.c = true;
+            float f3 = (yw3.f() * hm.p) / 1.3f;
+            float f4 = f3 / 3.0f;
+            xw3Var.d = f4;
+            xw3Var.e = f4;
+            float f5 = f3 / 2.0f;
+            xw3Var.a = Utilities.i(((n87Var.getScaleX() * r87Var.Q.getTimeX()) + r9[0]) - f5, hm.q.x - f3, 0.0f);
+            xw3Var.b = ((n87Var.getScaleY() * r87Var.Q.getTimeY()) + r9[1]) - f5;
         }
     }
 }

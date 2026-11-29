@@ -1,66 +1,43 @@
 // default package
 
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class cb4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hb4 b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ cb4(hb4 hb4Var, boolean z, byte b) {
-        this.a = b;
-        this.b = hb4Var;
-        this.c = z;
+    public /* synthetic */ cb4(int[] iArr, int i) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.b = iArr;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        boolean z = this.c;
-        hb4 hb4Var = this.b;
+        int i = this.c;
+        int[] iArr = this.b;
         switch (b) {
             case 0:
-                try {
-                    hb4Var.i(0, z, false);
-                    break;
-                } catch (Exception unused) {
-                    hb4Var.h(0, false);
-                    return;
-                }
+                hb4.j.d(i, iArr[0], 0, false);
+                break;
             case 1:
-                String str = hb4Var.P0;
-                if (f11.a) {
-                    cc4.b("finished downloading file to " + hb4Var.L0 + " time = " + (System.currentTimeMillis() - hb4Var.d1) + " dc = " + hb4Var.T + " size = " + hl.i0(hb4Var.b0, false, false));
-                }
-                if (z) {
-                    int i = hb4Var.b1;
-                    if (i == 50331648) {
-                        a2b.c(hb4Var.R).g(a.f(), 3, 1);
-                    } else if (i == 33554432) {
-                        a2b.c(hb4Var.R).g(a.f(), 2, 1);
-                    } else if (i == 16777216) {
-                        a2b.c(hb4Var.R).g(a.f(), 4, 1);
-                    } else if (i == 67108864) {
-                        if (str == null || !(str.toLowerCase().endsWith("mp3") || str.toLowerCase().endsWith("m4a"))) {
-                            a2b.c(hb4Var.R).g(a.f(), 5, 1);
-                        } else {
-                            a2b.c(hb4Var.R).g(a.f(), 7, 1);
-                        }
-                    }
-                }
-                hb4Var.g0.c(hb4Var, hb4Var.L0);
+                hm.c3(new cb4((byte) 2, i, iArr));
                 break;
             default:
-                hb4Var.Q = 0L;
-                hb4Var.c(null, true, true);
-                hb4Var.y = z;
-                if (hb4Var.j0 != 0 && !hb4Var.e && !hb4Var.j && !hb4Var.r0) {
-                    hb4Var.r();
+                int i2 = iArr[0];
+                if (i2 != 0) {
+                    hb4.a(hb4.j.d(i, i2, 0, false));
+                    break;
                 }
-                hb4Var.q(-1);
                 break;
         }
+    }
+
+    public /* synthetic */ cb4(byte b, int i, int[] iArr) {
+        this.a = b;
+        this.b = iArr;
+        this.c = i;
     }
 }

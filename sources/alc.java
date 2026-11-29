@@ -1,36 +1,32 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.WindowManager;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class alc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dlc b;
+public final class alc extends ViewOutlineProvider {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
 
-    public /* synthetic */ alc(dlc dlcVar, byte b) {
-        this.a = b;
-        this.b = dlcVar;
+    public alc(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = z;
+        this.b = i;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        dlc dlcVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams = dlcVar.d;
-                layoutParams.x = (int) floatValue;
-                hl.N3(dlcVar.c, dlcVar.a, layoutParams);
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams2 = dlcVar.d;
-                layoutParams2.y = (int) floatValue2;
-                hl.N3(dlcVar.c, dlcVar.a, layoutParams2);
-                break;
-        }
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        int width = view.getWidth();
+        int height = view.getHeight();
+        boolean z = this.a;
+        int i = this.b;
+        outline.setRoundRect(-(z ? 0 : i), -(this.c ? 0 : i), width + (this.d ? 0 : i), height + (this.e ? 0 : i), i);
     }
 }

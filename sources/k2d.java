@@ -1,37 +1,32 @@
 // default package
 
-import android.view.WindowInsets;
+import java.lang.reflect.InvocationTargetException;
+import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class k2d {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 == 1) {
-                    statusBars = WindowInsets.Type.statusBars();
-                } else if (i3 == 2) {
-                    statusBars = WindowInsets.Type.navigationBars();
-                } else if (i3 == 4) {
-                    statusBars = WindowInsets.Type.captionBar();
-                } else if (i3 == 8) {
-                    statusBars = WindowInsets.Type.ime();
-                } else if (i3 == 16) {
-                    statusBars = WindowInsets.Type.systemGestures();
-                } else if (i3 == 32) {
-                    statusBars = WindowInsets.Type.mandatorySystemGestures();
-                } else if (i3 == 64) {
-                    statusBars = WindowInsets.Type.tappableElement();
-                } else if (i3 == 128) {
-                    statusBars = WindowInsets.Type.displayCutout();
-                } else if (i3 == 512) {
-                    statusBars = WindowInsets.Type.systemOverlays();
-                }
-                i2 |= statusBars;
-            }
+    public static final m2d a;
+
+    static {
+        m2d yk2Var;
+        try {
+            yk2Var = new e29((WebViewProviderFactoryBoundaryInterface) pz0.a(WebViewProviderFactoryBoundaryInterface.class, h6f.a()), (byte) 21);
+        } catch (ClassNotFoundException unused) {
+            yk2Var = new yk2((byte) 2);
+        } catch (IllegalAccessException e) {
+            e = e;
+            okb.i(e);
+            return;
+        } catch (NoSuchMethodException e2) {
+            e = e2;
+            okb.i(e);
+            return;
+        } catch (InvocationTargetException e3) {
+            e = e3;
+            okb.i(e);
+            return;
         }
-        return i2;
+        a = yk2Var;
     }
 }

@@ -1,45 +1,19 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class hm7 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hm7 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ FrameLayout c;
-    public final /* synthetic */ Object d;
-
-    public /* synthetic */ hm7(v94 v94Var, r47 r47Var, boolean z) {
-        this.c = v94Var;
-        this.d = r47Var;
-        this.b = z;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.d;
-        boolean z = this.b;
-        FrameLayout frameLayout = this.c;
-        switch (b) {
-            case 0:
-                v94 v94Var = (v94) frameLayout;
-                if (v94Var.getMessage() == ((r47) obj)) {
-                    v94Var.o(z, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                    break;
-                }
-                break;
-            default:
-                ((xd8) frameLayout).i(z, (pt2) obj, valueAnimator);
-                break;
-        }
-    }
-
-    public /* synthetic */ hm7(xd8 xd8Var, boolean z, pt2 pt2Var) {
-        this.c = xd8Var;
-        this.b = z;
-        this.d = pt2Var;
+    public hm7(int i, int i2, int i3, int i4, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
     }
 }

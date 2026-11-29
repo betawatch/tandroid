@@ -1,42 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ibf extends ljf {
-    private static final ibf zzb;
-    private int zzd;
-    private boolean zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private bdf zzi;
-    private int zzj;
-    private boolean zzk;
-
-    static {
-        ibf ibfVar = new ibf();
-        zzb = ibfVar;
-        ljf.e(ibf.class, ibfVar);
-    }
-
-    @Override // ljf
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class ibf {
+    public static String a(sqe sqeVar) {
+        StringBuilder sb = new StringBuilder(sqeVar.i());
+        for (int i = 0; i < sqeVar.i(); i++) {
+            byte h = sqeVar.h(i);
+            if (h == 34) {
+                sb.append("\\\"");
+            } else if (h == 39) {
+                sb.append("\\'");
+            } else if (h != 92) {
+                switch (h) {
+                    case 7:
+                        sb.append("\\a");
+                        break;
+                    case 8:
+                        sb.append("\\b");
+                        break;
+                    case 9:
+                        sb.append("\\t");
+                        break;
+                    case 10:
+                        sb.append("\\n");
+                        break;
+                    case 11:
+                        sb.append("\\v");
+                        break;
+                    case 12:
+                        sb.append("\\f");
+                        break;
+                    case 13:
+                        sb.append("\\r");
+                        break;
+                    default:
+                        if (h < 32 || h > 126) {
+                            sb.append('\\');
+                            sb.append((char) (((h >>> 6) & 3) + 48));
+                            sb.append((char) (((h >>> 3) & 7) + 48));
+                            sb.append((char) ((h & 7) + 48));
+                            break;
+                        } else {
+                            sb.append((char) h);
+                            break;
+                        }
+                        break;
+                }
+            } else {
+                sb.append("\\\\");
+            }
         }
-        if (i2 == 2) {
-            return new ilf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005ဉ\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", rj2.r, "zzg", sae.n, "zzh", faf.n, "zzi", "zzj", sg7.r, "zzk"});
-        }
-        if (i2 == 3) {
-            return new ibf();
-        }
-        if (i2 == 4) {
-            return new lde(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return sb.toString();
     }
 }

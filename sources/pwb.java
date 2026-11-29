@@ -1,34 +1,106 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public enum pwb extends rwb {
-    public pwb() {
-        super("TagOpen", 7);
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class pwb extends View implements ul4 {
+    public final Drawable a;
+    public final int b;
+    public Bitmap c;
+    public final Paint d;
+    public final Paint e;
+    public float f;
+    public final mn h;
+    private final Path n;
+
+    public pwb(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(3);
+        this.e = paint2;
+        this.h = new mn(this, 0L, 350L, r53.h);
+        this.n = new Path();
+        this.a = activity.getResources().getDrawable(R.drawable.media_dual_camera2_shadow).mutate();
+        this.b = R.drawable.media_dual_camera2;
+        paint.setColor(-1);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
     }
 
-    @Override // rwb
-    public final void c(bub bubVar, ik1 ik1Var) {
-        char i = ik1Var.i();
-        if (i == '!') {
-            bubVar.a(rwb.h0);
-            return;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.c == null) {
+            this.c = BitmapFactory.decodeResource(getResources(), this.b);
         }
-        if (i == '/') {
-            bubVar.a(rwb.n);
-            return;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Bitmap bitmap = this.c;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.c = null;
         }
-        if (i == '?') {
-            bubVar.a(rwb.g0);
-            return;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float e = this.h.e(false, this.f);
+        Drawable drawable = this.a;
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        Rect rect = hm.Q;
+        rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
+        if (e <= 0.0f) {
+            drawable.setBounds(rect);
+            drawable.draw(canvas);
+        } else if (e < 1.0f) {
+            canvas.save();
+            this.n.rewind();
+            this.n.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, hm.L(16.0f) * e, Path.Direction.CW);
+            canvas.clipPath(this.n, Region.Op.DIFFERENCE);
+            drawable.setBounds(rect);
+            drawable.draw(canvas);
+            canvas.restore();
         }
-        if (ik1Var.o()) {
-            bubVar.d(true);
-            bubVar.c = rwb.r;
-        } else {
-            bubVar.m(this);
-            bubVar.f('<');
-            bubVar.c = rwb.a;
+        if (e > 0.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), op7.d4, 31);
+            canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, hm.L(16.0f) * e, this.d);
+            canvas.save();
+            Bitmap bitmap = this.c;
+            if (bitmap != null) {
+                canvas.drawBitmap(bitmap, (Rect) null, rect, this.e);
+            }
+            canvas.restore();
+            canvas.restore();
         }
+    }
+
+    @Override // ul4
+    public void setInvert(float f) {
+        this.a.setColorFilter(new PorterDuffColorFilter(co2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+        this.d.setColor(co2.f(f, -1, -16777216));
+    }
+
+    public void setValue(boolean z) {
+        this.f = z ? 1.0f : 0.0f;
+        invalidate();
     }
 }

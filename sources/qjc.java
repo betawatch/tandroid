@@ -1,63 +1,116 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.GLES20;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class qjc implements Runnable {
-    public SurfaceTexture a;
-    public final boolean b;
-    public final /* synthetic */ rjc c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class qjc extends View {
+    public ShapeDrawable a;
+    public Drawable b;
+    public StaticLayout c;
+    public TextPaint d;
+    public long e;
+    public float f;
+    public float h;
+    public boolean n;
+    public int r;
 
-    public qjc(rjc rjcVar, boolean z) {
-        this.c = rjcVar;
-        this.b = z;
+    public final void a(boolean z) {
+        this.n = z;
+        invalidate();
     }
 
-    public final synchronized void a(SurfaceTexture surfaceTexture) {
-        this.a = surfaceTexture;
+    public final void b() {
+        int i;
+        Drawable drawable = this.b;
+        this.d.setColor(brb.w0(null, brb.gg, false));
+        ShapeDrawable shapeDrawable = this.a;
+        if (shapeDrawable != null) {
+            i = brb.hg;
+            brb.A1(brb.w0(null, i, false), shapeDrawable);
+        } else {
+            int L = hm.L(5.0f);
+            i = brb.hg;
+            this.a = brb.b0(L, brb.w0(null, i, false));
+        }
+        int w0 = brb.w0(null, i, false);
+        if (w0 != this.r || drawable.getColorFilter() == null) {
+            this.r = w0;
+            drawable.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0023, code lost:
-    
-        if (r1.hasSurface() == false) goto L18;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized void run() {
-        njc njcVar;
-        if (this.a != null && (njcVar = this.c.r) != null) {
-            if (this.b) {
-                if (!(njcVar.e != EGL14.EGL_NO_SURFACE)) {
-                    SurfaceTexture surfaceTexture = this.a;
-                    if (!ik8.A(surfaceTexture)) {
-                        throw new IllegalStateException("Invalid surface: " + this.a);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Drawable drawable = this.b;
+        if (this.c != null) {
+            boolean z = this.n;
+            float f = this.h;
+            if (!z) {
+                if (f != 0.0f) {
+                    float f2 = f - 0.12f;
+                    this.h = f2;
+                    if (f2 < 0.0f) {
+                        this.h = 0.0f;
                     }
-                    boolean z = this.b;
-                    njc njcVar2 = this.c.r;
-                    if (z) {
-                        njcVar2.b(surfaceTexture, true);
-                    } else {
-                        njcVar2.b(surfaceTexture, false);
-                    }
-                    boolean z2 = this.b;
-                    njc njcVar3 = this.c.r;
-                    if (z2) {
-                        njcVar3.c(njcVar3.e);
-                        GLES20.glPixelStorei(3317, 1);
-                        if (this.c.r.hasSurface()) {
-                            this.c.r.makeCurrent();
-                        }
-                    } else {
-                        njcVar3.makeCurrent();
-                        GLES20.glPixelStorei(3317, 1);
-                    }
+                    invalidate();
                 }
+                if (this.h == 0.0f) {
+                    return;
+                }
+            } else if (f != 1.0f) {
+                float f3 = f + 0.12f;
+                this.h = f3;
+                if (f3 > 1.0f) {
+                    this.h = 1.0f;
+                }
+                invalidate();
             }
+            float f4 = this.h;
+            int i = (int) ((f4 > 0.5f ? 1.0f : f4 / 0.5f) * 255.0f);
+            canvas.save();
+            float f5 = this.h;
+            canvas.scale(f5, f5, this.f, getMeasuredHeight());
+            canvas.translate(this.f - (this.c.getWidth() / 2.0f), 0.0f);
+            this.a.setBounds(-hm.L(8.0f), 0, hm.L(8.0f) + this.c.getWidth(), (int) (hm.N(4.0f) + this.c.getHeight()));
+            drawable.setBounds(bq1.A(2, this.c.getWidth() / 2, drawable), (int) (hm.N(4.0f) + this.c.getHeight()), bq1.w(2, this.c.getWidth() / 2, drawable), drawable.getIntrinsicHeight() + ((int) (hm.N(4.0f) + this.c.getHeight())));
+            drawable.setAlpha(i);
+            this.a.setAlpha(i);
+            this.d.setAlpha(i);
+            drawable.draw(canvas);
+            this.a.draw(canvas);
+            canvas.translate(0.0f, hm.N(1.0f));
+            this.c.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.getIntrinsicHeight() + hm.L(4.0f) + this.c.getHeight(), TLObject.FLAG_30));
+    }
+
+    public void setCx(float f) {
+        this.f = f;
+        invalidate();
+    }
+
+    public void setTime(int i) {
+        long j = i;
+        if (j != this.e) {
+            this.e = j;
+            String g0 = hm.g0(i, false, false);
+            TextPaint textPaint = this.d;
+            this.c = new StaticLayout(g0, textPaint, (int) textPaint.measureText(g0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
         }
     }
 }

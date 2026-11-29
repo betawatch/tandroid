@@ -1,73 +1,39 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.LinearLayout;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f02 implements qs3 {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ KeyEvent.Callback e;
+public final class f02 {
+    public static final f02 a;
+    public static final f02 b;
+    public static final f02 c;
+    public static final f02 d;
+    public static final f02 e;
+    public static final f02 f;
+    public static final /* synthetic */ f02[] h;
 
-    public /* synthetic */ f02(n12 n12Var, float f, float f2, boolean z) {
-        this.e = n12Var;
-        this.c = f;
-        this.d = f2;
-        this.b = z;
+    static {
+        f02 f02Var = new f02("VOICE", 0);
+        a = f02Var;
+        f02 f02Var2 = new f02("VIDEO", 1);
+        b = f02Var2;
+        f02 f02Var3 = new f02("STICKER", 2);
+        c = f02Var3;
+        f02 f02Var4 = new f02("KEYBOARD", 3);
+        d = f02Var4;
+        f02 f02Var5 = new f02("SMILE", 4);
+        e = f02Var5;
+        f02 f02Var6 = new f02("GIF", 5);
+        f = f02Var6;
+        h = new f02[]{f02Var, f02Var2, f02Var3, f02Var4, f02Var5, f02Var6};
     }
 
-    @Override // qs3
-    public final void a(vpa vpaVar, float f, float f2) {
-        byte b = this.a;
-        float f3 = this.d;
-        float f4 = this.c;
-        boolean z = this.b;
-        KeyEvent.Callback callback = this.e;
-        switch (b) {
-            case 0:
-                n12 n12Var = (n12) callback;
-                LinearLayout linearLayout = n12Var.i3;
-                LinearLayout linearLayout2 = n12Var.k3;
-                float f5 = f / 500.0f;
-                y02 y02Var = n12Var.Y1;
-                f12 f12Var = n12Var.v2;
-                Float valueOf = Float.valueOf(f5);
-                y02Var.getClass();
-                y02Var.a(f12Var, valueOf);
-                n12Var.U2.setAlpha(hl.R1(f4, f3, f5));
-                n12Var.I1(n12Var.v2, 0);
-                n12Var.I1(n12Var.w2, 0);
-                if (!(n12Var.w2 instanceof c62) || z) {
-                    f5 = 1.0f - f5;
-                }
-                float i = Utilities.i(f5, 1.0f, 0.0f);
-                linearLayout2.setAlpha(i);
-                float f6 = 1.0f - i;
-                linearLayout.setAlpha(f6);
-                linearLayout.setTranslationX(i * (-hl.L(16.0f)));
-                linearLayout2.setTranslationX(f6 * hl.L(16.0f));
-                break;
-            default:
-                c8a c8aVar = (c8a) callback;
-                if (z) {
-                    if (f > f4 / 2.0f || !c8aVar.s) {
-                    }
-                } else if (f < f3 / 2.0f || !c8aVar.r) {
-                }
-                c8aVar.s = !z;
-                c8aVar.r = z;
-                break;
-        }
+    public static f02 valueOf(String str) {
+        return (f02) Enum.valueOf(f02.class, str);
     }
 
-    public /* synthetic */ f02(c8a c8aVar, boolean z, float f, float f2) {
-        this.e = c8aVar;
-        this.b = z;
-        this.c = f;
-        this.d = f2;
+    public static f02[] values() {
+        return (f02[]) h.clone();
     }
 }

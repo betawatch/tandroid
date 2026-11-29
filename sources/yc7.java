@@ -1,173 +1,77 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class yc7 extends c79 implements fn7 {
-    public q5b E;
-    public final Context c;
-    public final zu1 f;
-    public int h;
-    public int n;
-    public final vnb s;
-    public final int w;
-    public final boolean x;
-    public String y;
-    public final HashSet d = new HashSet();
-    public final ArrayList e = new ArrayList();
-    public final int r = yac.t0;
-    public final z96 F = new z96(this, 29);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class yc7 implements kfc {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ kp7 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public yc7(Context context, zu1 zu1Var, vnb vnbVar, int i, boolean z) {
-        this.s = vnbVar;
-        this.c = context;
-        this.f = zu1Var;
-        this.w = i;
-        this.x = z;
+    public /* synthetic */ yc7(ye7 ye7Var, long j, e eVar, TLRPC.TL_messages_editChatDefaultBannedRights tL_messages_editChatDefaultBannedRights, boolean z) {
+        this.d = ye7Var;
+        this.c = j;
+        this.e = eVar;
+        this.f = tL_messages_editChatDefaultBannedRights;
+        this.b = z;
     }
 
-    public final Object E(int i) {
-        if (i < 0) {
-            return null;
-        }
-        ArrayList arrayList = this.e;
-        if (i < arrayList.size()) {
-            return arrayList.get(i);
-        }
-        return null;
-    }
-
-    @Override // j79
-    public final int b() {
-        return this.e.size() + this.n;
-    }
-
-    @Override // j79
-    public final int d(int i) {
-        return i < this.e.size() ? 0 : 1;
-    }
-
-    @Override // fn7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == jn7.A5 && objArr[0] == this.E) {
-            f();
-        }
-    }
-
-    @Override // j79
-    public final void f() {
-        int b = b();
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        HashSet hashSet = this.d;
-        hashSet.clear();
-        int i = this.w;
-        int i2 = this.r;
-        ArrayList arrayList2 = i == 0 ? ls6.d0(i2).Z0 : df5.a(i2).b(i).a;
-        int i3 = 0;
-        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-            r47 r47Var = (r47) arrayList2.get(i4);
-            if ((!r47Var.z2() || r47Var.S2) && !hashSet.contains(Integer.valueOf(r47Var.e1()))) {
-                arrayList.add(r47Var);
-                hashSet.add(Integer.valueOf(r47Var.e1()));
-            }
-        }
-        int i5 = this.n;
-        this.h = arrayList.size();
-        if (i != 0) {
-            if (!df5.a(i2).b(i).n && this.h != 0) {
-                i3 = Utilities.j(df5.a(i2).b(i).m - this.h, 3, 0);
-            }
-            this.n = i3;
-        } else {
-            if (!ls6.d0(i2).Y1() && this.h != 0) {
-                i3 = Utilities.j(ls6.d0(i2).k0() - this.h, 3, 0);
-            }
-            this.n = i3;
-        }
-        int b2 = b();
-        if (b >= b2) {
-            super.f();
-            return;
-        }
-        if (i5 > 0) {
-            l(b - i5, i5);
-        }
-        p(b, b2 - b);
-    }
-
-    @Override // j79
-    public final void t(f89 f89Var, int i) {
-        boolean z;
-        int i2;
-        int i3 = f89Var.f;
-        View view = f89Var.a;
-        if (i3 != 0) {
-            if (i3 == 2) {
-                ((xc7) view).a(this.E);
-                return;
-            }
-            return;
-        }
-        of3 of3Var = (of3) view;
-        of3Var.t2 = true;
-        r47 r47Var = (r47) E(i);
-        long B0 = r47.B0(r47Var.k);
-        int i4 = r47Var.k.date;
-        if (this.x) {
-            of3Var.s0 = true;
-            long P1 = r47Var.P1();
-            TLRPC.Message message = r47Var.k;
-            TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
-            if (messageFwdHeader != null) {
-                i2 = messageFwdHeader.date;
-                if (i2 == 0) {
-                    int i5 = messageFwdHeader.saved_date;
-                    if (i5 != 0) {
-                        i2 = i5;
-                    }
+    @Override // kfc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        Object obj3 = this.f;
+        boolean z = this.b;
+        Object obj4 = this.e;
+        kp7 kp7Var = this.d;
+        switch (b) {
+            case 0:
+                ye7 ye7Var = (ye7) kp7Var;
+                e eVar = (e) obj4;
+                TLRPC.TL_messages_editChatDefaultBannedRights tL_messages_editChatDefaultBannedRights = (TLRPC.TL_messages_editChatDefaultBannedRights) obj3;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error != null) {
+                    jk.c0(ye7Var.currentAccount, tL_error, eVar, tL_messages_editChatDefaultBannedRights, Boolean.valueOf(z));
+                    break;
+                } else {
+                    ye7Var.getClass();
+                    hm.d3(new w97(ye7Var, this.c, (byte) 18), 1000L);
+                    break;
                 }
-                z = false;
-                B0 = P1;
-            }
-            i2 = message.date;
-            z = false;
-            B0 = P1;
-        } else {
-            if (r47Var.O3() || xc2.o0(this.r, B0)) {
-                B0 = r47Var.Z0();
-            }
-            z = true;
-            i2 = i4;
+            default:
+                jxc jxcVar = (jxc) kp7Var;
+                String str = (String) obj4;
+                c cVar = (c) obj3;
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                String str2 = (String) obj2;
+                if (str2 == null) {
+                    wallettransaction.peer = c.h(jxcVar.f, jxcVar.h, jxcVar.n);
+                    wallettransaction.comment = str;
+                    wallettransaction.comment_encrypted = z;
+                    wallettransaction.date = jxcVar.getConnectionsManager().getCurrentTime();
+                    hm.t1(jxcVar.I);
+                    ytc.I0(jxcVar.getParentActivity(), jxcVar.getCurrentAccount(), wallettransaction, new bxc(jxcVar, cVar, this.c, (byte) 1), new zwc(jxcVar, (byte) 4), jxcVar.n0(), null, jxcVar.getResourceProvider());
+                    hm.d3(new xwc(jxcVar, (byte) 3), 1000L);
+                    break;
+                } else {
+                    jxcVar.e0.setLoading(false);
+                    d41.b0(jxcVar).f0(str2, false);
+                    break;
+                }
         }
-        of3Var.e0(B0, r47Var, i2, z, false);
-        of3Var.setDialogCellDelegate(new vc7(this));
     }
 
-    @Override // j79
-    public final f89 x(ViewGroup viewGroup, int i) {
-        View of3Var;
-        Context context = this.c;
-        if (i != 0) {
-            vnb vnbVar = this.s;
-            if (i != 1) {
-                of3Var = i != 2 ? null : new xc7(context, vnbVar);
-            } else {
-                tk4 tk4Var = new tk4(context, vnbVar);
-                tk4Var.setIsSingleCell(true);
-                tk4Var.setViewType(7);
-                of3Var = tk4Var;
-            }
-        } else {
-            of3Var = new of3(null, context, true, this.r, this.s);
-        }
-        return qu6.h(of3Var, of3Var, -1, -2);
+    public /* synthetic */ yc7(jxc jxcVar, String str, boolean z, c cVar, long j) {
+        this.d = jxcVar;
+        this.e = str;
+        this.b = z;
+        this.f = cVar;
+        this.c = j;
     }
 }

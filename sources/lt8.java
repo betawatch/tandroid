@@ -1,34 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lt8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ au8 b;
-    public final /* synthetic */ int c;
+import android.content.Context;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-    public /* synthetic */ lt8(au8 au8Var, int i, byte b) {
-        this.a = b;
-        this.b = au8Var;
-        this.c = i;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class lt8 extends eoa {
+    public final /* synthetic */ ProfileActivity E0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lt8(ProfileActivity profileActivity, Context context, wqb wqbVar) {
+        super(context, wqbVar);
+        this.E0 = profileActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        au8 au8Var = this.b;
-        switch (b) {
-            case 0:
-                au8Var.f.scrollBy(0, i);
-                break;
-            default:
-                wa waVar = au8Var.f;
-                if (waVar != null) {
-                    waVar.setSpanCount(i);
-                    break;
-                }
-                break;
-        }
+    @Override // eoa, v94
+    public final void B(int i, float f, float f2, w94 w94Var) {
+        super.B(i, f, f2, w94Var);
+        RectF rectF = ProfileActivity.e7;
+        this.E0.V3();
     }
 }

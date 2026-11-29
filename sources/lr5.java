@@ -1,37 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class lr5 {
-    public final int a;
-    public final int b;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public lr5(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class lr5 extends c4 {
+    public static final Parcelable.Creator<lr5> CREATOR = new q6e((byte) 7);
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && lr5.class == obj.getClass()) {
-            lr5 lr5Var = (lr5) obj;
-            if (this.a == lr5Var.a && this.b == lr5Var.b) {
-                return true;
-            }
-        }
-        return false;
+        return this == obj || (obj instanceof lr5);
     }
 
     public final int hashCode() {
-        return (this.a * 31) + this.b;
+        return 0;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return uh9.l(sb, this.b, ")");
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        m1f.s(parcel, m1f.r(parcel, 20293));
     }
 }

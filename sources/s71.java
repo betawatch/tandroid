@@ -1,24 +1,43 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class s71 extends vea {
-    public final /* synthetic */ n71 m0;
-    public final /* synthetic */ t71 n0;
+public final class s71 extends View implements tqb {
+    public Paint a;
+    public Paint b;
+    public float c;
+    public mn d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s71(t71 t71Var, Context context, n71 n71Var) {
-        super(0, null, context);
-        this.n0 = t71Var;
-        this.m0 = n71Var;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = hm.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, hm.L(3.0f), hm.L(3.0f), this.b);
+        rectF.set(0.0f, 0.0f, this.d.e(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, hm.L(3.0f), hm.L(3.0f), this.a);
     }
 
-    @Override // vea
-    public final void a() {
-        w71 w71Var = this.n0.n;
-        n71 n71Var = this.m0;
-        w71Var.b((c71) n71Var.getTag(), n71Var);
+    @Override // tqb
+    public final void updateColors() {
+        try {
+            Paint paint = this.a;
+            int i = brb.N6;
+            paint.setColor(brb.w0(null, i, false));
+            this.b.setColor(brb.p1(0.2f, brb.w0(null, i, false)));
+            invalidate();
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
+    }
+
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

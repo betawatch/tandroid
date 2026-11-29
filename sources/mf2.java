@@ -1,33 +1,33 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class mf2 implements md2 {
-    public final /* synthetic */ TLObject a;
-    public final /* synthetic */ bg2 b;
+public final /* synthetic */ class mf2 implements rtb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nf2 b;
 
-    public mf2(bg2 bg2Var, TLObject tLObject) {
-        this.b = bg2Var;
-        this.a = tLObject;
+    public /* synthetic */ mf2(nf2 nf2Var, byte b) {
+        this.a = b;
+        this.b = nf2Var;
     }
 
-    @Override // md2
-    public final void a(TLRPC.User user) {
-        this.b.w0(user);
-    }
-
-    @Override // md2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.E0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+    @Override // rtb
+    public final void a(TLRPC.WallPaper wallPaper) {
+        byte b = this.a;
+        nf2 nf2Var = this.b;
+        switch (b) {
+            case 0:
+                uf2 uf2Var = nf2Var.a;
+                uf2Var.R1.H();
+                uf2Var.dismiss();
+                break;
+            default:
+                uf2 uf2Var2 = nf2Var.a;
+                uf2Var2.R1.H();
+                uf2Var2.dismiss();
+                break;
         }
     }
 }

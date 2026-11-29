@@ -1,14 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class rle {
-    public static final e2a a;
+import android.os.Build;
 
-    static {
-        int i = dnd.r;
-        Object[] objArr = jqd.F;
-        new qrd("FIDO");
-        a = new e2a(Boolean.FALSE);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class rle {
+    public static boolean a(int i) {
+        if (i == 8 || i == 7) {
+            return true;
+        }
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 < 31 || !(i == 26 || i == 27)) {
+            return i2 >= 33 && i == 30;
+        }
+        return true;
     }
 }

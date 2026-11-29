@@ -1,89 +1,61 @@
 // default package
 
-import android.location.Address;
-import android.location.Geocoder;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zja implements Runnable {
+public final class zja extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
-    public final /* synthetic */ double c;
-    public final /* synthetic */ double d;
+    public final /* synthetic */ zla b;
 
-    public /* synthetic */ zja(FrameLayout frameLayout, double d, double d2, byte b) {
+    public /* synthetic */ zja(zla zlaVar, byte b) {
         this.a = b;
-        this.b = frameLayout;
-        this.c = d;
-        this.d = d2;
+        this.b = zlaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        zla zlaVar = this.b;
+        switch (b) {
             case 0:
-                aka akaVar = (aka) this.b;
-                double d = this.c;
-                double d2 = this.d;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, ob6.D0().y).getFromLocation(d, d2, 1);
-                    if (fromLocation.isEmpty()) {
-                        String c = id6.c(d2, d);
-                        akaVar.L = c;
-                        if (c == null) {
-                            akaVar.L = "";
-                        } else {
-                            akaVar.L = "🌊 " + ((Object) akaVar.L);
-                        }
-                    } else {
-                        Address address = fromLocation.get(0);
-                        StringBuilder sb = new StringBuilder();
-                        HashSet hashSet = new HashSet();
-                        hashSet.add(address.getSubAdminArea());
-                        hashSet.add(address.getAdminArea());
-                        hashSet.add(address.getLocality());
-                        hashSet.add(address.getCountryName());
-                        Iterator it = hashSet.iterator();
-                        while (it.hasNext()) {
-                            String str = (String) it.next();
-                            if (!TextUtils.isEmpty(str)) {
-                                if (sb.length() > 0) {
-                                    sb.append(", ");
-                                }
-                                sb.append(str);
-                            }
-                        }
-                        akaVar.L = sb.toString();
-                        String b = id6.b(address.getCountryCode());
-                        if (b != null && pv3.g(b) != null) {
-                            akaVar.L = b + " " + ((Object) akaVar.L);
-                        }
-                    }
-                } catch (Exception unused) {
-                }
-                hl.c3(new zja(akaVar, d, d2, (byte) 1));
-                break;
-            case 1:
-                aka akaVar2 = (aka) this.b;
-                double d3 = this.c;
-                double d4 = this.d;
-                akaVar2.I = d3;
-                akaVar2.J = d4;
-                akaVar2.H = false;
-                CharSequence charSequence = akaVar2.L;
-                ema emaVar = akaVar2.d;
-                CharSequence m = pv3.m(charSequence, emaVar.getPaint().getFontMetricsInt(), false, null, 0);
-                akaVar2.L = m;
-                emaVar.l(m, false);
+                zlaVar.O0 = null;
                 break;
             default:
-                ((s42) this.b).f0(this.c, this.d);
+                r7 r7Var = zlaVar.q0;
+                zlaVar.i1 = null;
+                boolean z = zlaVar.l1;
+                uka[] ukaVarArr = zlaVar.n0;
+                if (z) {
+                    ukaVarArr[1].setVisibility(8);
+                    if (r7Var == null || zlaVar.q()) {
+                        zlaVar.r0 = zlaVar.V(0.0f);
+                        zlaVar.K1(0.0f);
+                    } else {
+                        zlaVar.setSearchItemVisibility(zlaVar.s0() ? 8 : 4);
+                        zlaVar.r0 = 0.0f;
+                    }
+                    zlaVar.G1(false);
+                    zlaVar.A0 = (byte) 0;
+                } else {
+                    uka ukaVar = ukaVarArr[0];
+                    ukaVarArr[0] = ukaVarArr[1];
+                    ukaVarArr[1] = ukaVar;
+                    ukaVar.setVisibility(8);
+                    if (r7Var != null && zlaVar.A0 == 2) {
+                        zlaVar.setSearchItemVisibility(zlaVar.s0() ? 8 : 4);
+                    }
+                    zlaVar.A0 = (byte) 0;
+                    zlaVar.g1(1.0f, ukaVarArr[0].F);
+                    zlaVar.S0();
+                    zlaVar.q1();
+                }
+                zlaVar.j1 = false;
+                zlaVar.B1 = false;
+                zlaVar.A1 = false;
+                zlaVar.setHeaderEnabled(true);
+                zlaVar.L0.setEnabled(true);
                 break;
         }
     }

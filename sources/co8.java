@@ -1,42 +1,29 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class co8 extends GestureDetector.SimpleOnGestureListener {
-    public boolean a;
-    public boolean b;
-    public final /* synthetic */ gkc c;
+public final class co8 extends ro8 {
+    public final /* synthetic */ do8 O;
 
-    public co8(gkc gkcVar) {
-        this.c = gkcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public co8(do8 do8Var, Context context) {
+        super(context);
+        this.O = do8Var;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        this.a = true;
-        return super.onDown(motionEvent);
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        float x = motionEvent.getX() - motionEvent2.getX();
-        float y = motionEvent.getY() - motionEvent2.getY();
-        if (Math.abs(x) > hl.Z0(true, 0.4f) && Math.abs(x) / 3.0f > y && this.a && !this.b) {
-            this.a = false;
-            jt jtVar = new jt(this, x, (byte) 3);
-            gkc gkcVar = this.c;
-            ValueAnimator valueAnimator = gkcVar.V;
-            if (valueAnimator != null) {
-                this.b = true;
-                hl.d3(jtVar, (valueAnimator.getDuration() - gkcVar.V.getCurrentPlayTime()) + 50);
-            } else {
-                jtVar.run();
-            }
+    @Override // ro8, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        eo8 eo8Var = this.O.d;
+        if (this.r.getVisibility() == 0) {
+            RectF rectF = hm.P;
+            rectF.set(r1.getLeft(), r1.getTop(), r1.getRight(), r1.getBottom());
+            eo8Var.n.o0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, eo8Var.n.P);
+            canvas.drawRoundRect(rectF, hm.L(6.0f), hm.L(6.0f), eo8Var.n.o0.f);
         }
-        return super.onScroll(motionEvent, motionEvent2, f, f2);
+        super.dispatchDraw(canvas);
     }
 }

@@ -1,104 +1,44 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class e6c extends ef0 {
-    public int i;
-    public int j;
-    public boolean k;
-    public int l;
-    public byte[] m;
-    public int n;
-    public long o;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class e6c extends na9 {
+    public final /* synthetic */ s6c a;
 
-    @Override // ef0, q20
-    public final boolean a() {
-        return super.a() && this.n == 0;
+    public e6c(s6c s6cVar) {
+        this.a = s6cVar;
     }
 
-    @Override // ef0, q20
-    public final ByteBuffer b() {
-        int i;
-        if (super.a() && (i = this.n) > 0) {
-            l(i).put(this.m, 0, this.n).flip();
-            this.n = 0;
+    @Override // na9
+    public final void a(RecyclerView recyclerView, int i) {
+        s6c s6cVar = this.a;
+        d6c d6cVar = s6cVar.G1;
+        if (i == 0) {
+            s6cVar.F1 = false;
+        } else if (i != 2) {
+            return;
         }
-        return super.b();
-    }
-
-    @Override // q20
-    public final void d(ByteBuffer byteBuffer) {
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        int i = limit - position;
-        if (i != 0) {
-            int min = Math.min(i, this.l);
-            this.o += min / this.b.d;
-            this.l -= min;
-            byteBuffer.position(position + min);
-            if (this.l > 0) {
-                return;
-            }
-            int i2 = i - min;
-            int length = (this.n + i2) - this.m.length;
-            ByteBuffer l = l(length);
-            int i3 = gcc.i(length, 0, this.n);
-            l.put(this.m, 0, i3);
-            int i4 = gcc.i(length - i3, 0, i2);
-            byteBuffer.limit(byteBuffer.position() + i4);
-            l.put(byteBuffer);
-            byteBuffer.limit(limit);
-            int i5 = i2 - i4;
-            int i6 = this.n - i3;
-            this.n = i6;
-            byte[] bArr = this.m;
-            System.arraycopy(bArr, i3, bArr, 0, i6);
-            byteBuffer.get(this.m, this.n, i5);
-            this.n += i5;
-            l.flip();
+        if (s6cVar.G0(false) <= 0.0f || s6cVar.G0(false) >= hm.L(96.0f) || !d6cVar.canScrollVertically(1) || !s6cVar.J0()) {
+            return;
         }
+        s6cVar.F1 = true;
+        d6cVar.y0(0, (int) s6cVar.G0(false), null);
     }
 
-    @Override // ef0, q20
-    public final long g(long j) {
-        return Math.max(0L, j - gcc.Z(this.b.a, this.j + this.i));
-    }
-
-    @Override // ef0
-    public final m20 h(m20 m20Var) {
-        if (!gcc.N(m20Var.c)) {
-            throw new p20(m20Var);
+    @Override // na9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        s6c s6cVar = this.a;
+        s6cVar.b.invalidate();
+        boolean canScrollVertically = s6cVar.G1.canScrollVertically(1);
+        View view = s6cVar.K1;
+        Boolean bool = s6cVar.Q1;
+        if (bool == null || bool.booleanValue() != canScrollVertically) {
+            s6cVar.Q1 = Boolean.valueOf(canScrollVertically);
+            view.animate().cancel();
+            um8.t(view.animate().alpha(canScrollVertically ? 1.0f : 0.0f), r53.h, 320L);
         }
-        this.k = true;
-        return (this.i == 0 && this.j == 0) ? m20.e : m20Var;
-    }
-
-    @Override // ef0
-    public final void i() {
-        if (this.k) {
-            this.k = false;
-            int i = this.j;
-            int i2 = this.b.d;
-            this.m = new byte[i * i2];
-            this.l = this.i * i2;
-        }
-        this.n = 0;
-    }
-
-    @Override // ef0
-    public final void j() {
-        if (this.k) {
-            if (this.n > 0) {
-                this.o += r0 / this.b.d;
-            }
-            this.n = 0;
-        }
-    }
-
-    @Override // ef0
-    public final void k() {
-        this.m = gcc.b;
     }
 }

@@ -1,437 +1,147 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.IntentFilter;
-import android.content.IntentSender;
-import android.net.Uri;
-import android.os.Bundle;
-import android.text.TextUtils;
+import android.widget.SeekBar;
 import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.ListIterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class jw6 {
-    public final iw6 a;
-    public final String b;
-    public final String c;
-    public String d;
-    public String e;
-    public Uri f;
-    public boolean g;
-    public final boolean h;
-    public int i;
-    public boolean j;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
-    public Bundle s;
-    public IntentSender t;
-    public ev6 u;
-    public qs w;
-    public final ArrayList k = new ArrayList();
-    public int r = -1;
-    public ArrayList v = new ArrayList();
+public final class jw6 extends by6 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dq b;
 
-    public jw6(iw6 iw6Var, String str, String str2, boolean z) {
-        this.a = iw6Var;
-        this.b = str;
-        this.c = str2;
-        this.h = z;
+    public /* synthetic */ jw6(dq dqVar, byte b) {
+        this.a = b;
+        this.b = dqVar;
     }
 
-    public static zv6 a() {
-        lw6.b();
-        aw6 aw6Var = lw6.c().e;
-        if (aw6Var instanceof zv6) {
-            return (zv6) aw6Var;
+    @Override // by6
+    public final void d(gy6 gy6Var) {
+        byte b = this.a;
+        dq dqVar = this.b;
+        switch (b) {
+            case 0:
+                ((mw6) dqVar).f();
+                break;
+            case 2:
+                ((jx6) dqVar).e();
+                break;
+            case 3:
+                ((ux6) dqVar).n();
+                break;
         }
-        return null;
     }
 
-    public final v34 b(jw6 jw6Var) {
-        if (jw6Var == null) {
-            p3d.h("route must not be null");
-            return null;
-        }
-        String str = jw6Var.c;
-        qs qsVar = this.w;
-        if (qsVar == null || !qsVar.containsKey(str)) {
-            return null;
-        }
-        return new v34((yv6) this.w.get(str), (byte) 17);
-    }
-
-    public final bw6 c() {
-        lw6.b();
-        return this.a.a;
-    }
-
-    public final boolean d() {
-        lw6.b();
-        jw6 jw6Var = lw6.c().v;
-        if (jw6Var == null) {
-            grb.i("There is no default route.  The media router has not yet been fully initialized.");
-            return false;
-        }
-        if (jw6Var == this || this.n == 3) {
-            return true;
-        }
-        return TextUtils.equals(((ComponentName) ((xh4) c().d).b).getPackageName(), "android") && m("android.media.intent.category.LIVE_AUDIO") && !m("android.media.intent.category.LIVE_VIDEO");
-    }
-
-    public final boolean e() {
-        return DesugarCollections.unmodifiableList(this.v).size() >= 1;
-    }
-
-    public final boolean f() {
-        return this.u != null && this.g;
-    }
-
-    public final boolean g() {
-        lw6.b();
-        return lw6.c().e() == this;
-    }
-
-    public final boolean h(dw6 dw6Var) {
-        if (dw6Var == null) {
-            lq5.j("selector must not be null");
-            return false;
-        }
-        lw6.b();
-        dw6Var.a();
-        if (!dw6Var.b.isEmpty()) {
-            ArrayList arrayList = this.k;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                IntentFilter intentFilter = (IntentFilter) obj;
-                if (intentFilter != null) {
-                    Iterator it = dw6Var.b.iterator();
-                    while (it.hasNext()) {
-                        if (intentFilter.hasCategory((String) it.next())) {
-                            return true;
+    @Override // by6
+    public final void e(gy6 gy6Var) {
+        ci4 b;
+        wx6 wx6Var;
+        byte b2 = this.a;
+        dq dqVar = this.b;
+        switch (b2) {
+            case 0:
+                ((mw6) dqVar).f();
+                break;
+            case 1:
+                ((zw6) dqVar).q(true);
+                break;
+            case 2:
+                ((jx6) dqVar).e();
+                break;
+            default:
+                ux6 ux6Var = (ux6) dqVar;
+                if (gy6Var == ux6Var.r && gy6.a() != null) {
+                    fy6 fy6Var = gy6Var.a;
+                    iy6.b();
+                    for (gy6 gy6Var2 : DesugarCollections.unmodifiableList(fy6Var.b)) {
+                        if (!DesugarCollections.unmodifiableList(ux6Var.r.v).contains(gy6Var2) && (b = ux6Var.r.b(gy6Var2)) != null && (wx6Var = (wx6) b.b) != null && wx6Var.d && !ux6Var.w.contains(gy6Var2)) {
+                            ux6Var.o();
+                            ux6Var.l();
+                            break;
                         }
                     }
                 }
-            }
-        }
-        return false;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:68:0x00f8, code lost:
-    
-        if (r5.hasNext() == false) goto L60;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int i(ev6 ev6Var) {
-        int i;
-        int i2;
-        jw6 jw6Var;
-        int countActions;
-        int i3 = 0;
-        if (this.u != ev6Var) {
-            this.u = ev6Var;
-            if (ev6Var != null) {
-                Bundle bundle = ev6Var.a;
-                if (Objects.equals(this.d, bundle.getString("name"))) {
-                    i = 0;
-                } else {
-                    this.d = bundle.getString("name");
-                    i = 1;
-                }
-                if (!Objects.equals(this.e, bundle.getString("status"))) {
-                    this.e = bundle.getString("status");
-                    i = 1;
-                }
-                Uri uri = this.f;
-                String string = bundle.getString("iconUri");
-                if (!Objects.equals(uri, string == null ? null : Uri.parse(string))) {
-                    String string2 = bundle.getString("iconUri");
-                    this.f = string2 == null ? null : Uri.parse(string2);
-                    i = 1;
-                }
-                if (this.g != bundle.getBoolean("enabled", true)) {
-                    this.g = bundle.getBoolean("enabled", true);
-                    i = 1;
-                }
-                if (this.i != bundle.getInt("connectionState", 0)) {
-                    this.i = bundle.getInt("connectionState", 0);
-                    i = 1;
-                }
-                ArrayList b = ev6Var.b();
-                ArrayList arrayList = this.k;
-                if (arrayList != b) {
-                    ListIterator listIterator = arrayList.listIterator();
-                    ListIterator listIterator2 = b.listIterator();
-                    loop0: while (listIterator.hasNext() && listIterator2.hasNext()) {
-                        IntentFilter intentFilter = (IntentFilter) listIterator.next();
-                        IntentFilter intentFilter2 = (IntentFilter) listIterator2.next();
-                        if (intentFilter != intentFilter2) {
-                            if (intentFilter == null || intentFilter2 == null || (countActions = intentFilter.countActions()) != intentFilter2.countActions()) {
-                                break;
-                            }
-                            int i4 = 0;
-                            while (true) {
-                                if (i4 < countActions) {
-                                    if (!intentFilter.getAction(i4).equals(intentFilter2.getAction(i4))) {
-                                        break loop0;
-                                    }
-                                    i4++;
-                                } else {
-                                    int countCategories = intentFilter.countCategories();
-                                    if (countCategories != intentFilter2.countCategories()) {
-                                        break;
-                                    }
-                                    for (int i5 = 0; i5 < countCategories; i5++) {
-                                        if (!intentFilter.getCategory(i5).equals(intentFilter2.getCategory(i5))) {
-                                            break loop0;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (!listIterator.hasNext()) {
-                    }
-                    arrayList.clear();
-                    arrayList.addAll(ev6Var.b());
-                    i = 1;
-                }
-                if (this.l != bundle.getInt("playbackType", 1)) {
-                    this.l = bundle.getInt("playbackType", 1);
-                    i = 1;
-                }
-                if (this.m != bundle.getInt("playbackStream", -1)) {
-                    this.m = bundle.getInt("playbackStream", -1);
-                    i = 1;
-                }
-                if (this.n != bundle.getInt("deviceType")) {
-                    this.n = bundle.getInt("deviceType");
-                    i = 1;
-                }
-                int i6 = 3;
-                if (this.o != bundle.getInt("volumeHandling", 0)) {
-                    this.o = bundle.getInt("volumeHandling", 0);
-                    i = 3;
-                }
-                if (this.p != bundle.getInt("volume")) {
-                    this.p = bundle.getInt("volume");
-                    i = 3;
-                }
-                if (this.q != bundle.getInt("volumeMax")) {
-                    this.q = bundle.getInt("volumeMax");
-                } else {
-                    i6 = i;
-                }
-                if (this.r != bundle.getInt("presentationDisplayId", -1)) {
-                    this.r = bundle.getInt("presentationDisplayId", -1);
-                    i6 |= 5;
-                }
-                if (!Objects.equals(this.s, bundle.getBundle("extras"))) {
-                    this.s = bundle.getBundle("extras");
-                    i6 |= 1;
-                }
-                if (!Objects.equals(this.t, (IntentSender) bundle.getParcelable("settingsIntent"))) {
-                    this.t = (IntentSender) bundle.getParcelable("settingsIntent");
-                    i6 |= 1;
-                }
-                if (this.j != bundle.getBoolean("canDisconnect", false)) {
-                    this.j = bundle.getBoolean("canDisconnect", false);
-                    i6 |= 5;
-                }
-                ArrayList c = ev6Var.c();
-                ArrayList arrayList2 = new ArrayList();
-                boolean z = c.size() != this.v.size();
-                if (!c.isEmpty()) {
-                    a05 c2 = lw6.c();
-                    int size = c.size();
-                    int i7 = 0;
-                    while (i7 < size) {
-                        Object obj = c.get(i7);
-                        i7++;
-                        c2.getClass();
-                        String str = (String) c2.k.get(new sx7(((ComponentName) this.a.d.b).flattenToShortString(), (String) obj));
-                        ArrayList arrayList3 = c2.j;
-                        int size2 = arrayList3.size();
-                        int i8 = i3;
-                        while (true) {
-                            if (i8 >= size2) {
-                                i2 = i3;
-                                jw6Var = null;
-                                break;
-                            }
-                            Object obj2 = arrayList3.get(i8);
-                            i8++;
-                            jw6Var = (jw6) obj2;
-                            i2 = i3;
-                            if (jw6Var.c.equals(str)) {
-                                break;
-                            }
-                            i3 = i2;
-                        }
-                        if (jw6Var != null) {
-                            arrayList2.add(jw6Var);
-                            if (!z && !this.v.contains(jw6Var)) {
-                                z = true;
-                            }
-                        }
-                        i3 = i2;
-                    }
-                }
-                if (!z) {
-                    return i6;
-                }
-                this.v = arrayList2;
-                return i6 | 1;
-            }
-        }
-        return 0;
-    }
-
-    public final void j(int i) {
-        aw6 aw6Var;
-        aw6 aw6Var2;
-        lw6.b();
-        a05 c = lw6.c();
-        int min = Math.min(this.q, Math.max(0, i));
-        HashMap hashMap = c.b;
-        if (this == c.d && (aw6Var2 = c.e) != null) {
-            aw6Var2.f(min);
-        } else {
-            if (hashMap.isEmpty() || (aw6Var = (aw6) hashMap.get(this.c)) == null) {
-                return;
-            }
-            aw6Var.f(min);
+                ux6Var.n();
+                break;
         }
     }
 
-    public final void k(int i) {
-        aw6 aw6Var;
-        aw6 aw6Var2;
-        lw6.b();
-        if (i != 0) {
-            a05 c = lw6.c();
-            HashMap hashMap = c.b;
-            if (this == c.d && (aw6Var2 = c.e) != null) {
-                aw6Var2.i(i);
-            } else {
-                if (hashMap.isEmpty() || (aw6Var = (aw6) hashMap.get(this.c)) == null) {
-                    return;
-                }
-                aw6Var.i(i);
-            }
+    @Override // by6
+    public final void f(gy6 gy6Var) {
+        byte b = this.a;
+        dq dqVar = this.b;
+        switch (b) {
+            case 0:
+                ((mw6) dqVar).f();
+                break;
+            case 2:
+                ((jx6) dqVar).e();
+                break;
+            case 3:
+                ((ux6) dqVar).n();
+                break;
         }
     }
 
-    public final void l() {
-        lw6.b();
-        lw6.c().i(this, 3);
+    @Override // by6
+    public final void g(gy6 gy6Var) {
+        byte b = this.a;
+        dq dqVar = this.b;
+        switch (b) {
+            case 0:
+                ((mw6) dqVar).dismiss();
+                break;
+            case 2:
+                ((jx6) dqVar).dismiss();
+                break;
+            case 3:
+                ux6 ux6Var = (ux6) dqVar;
+                ux6Var.r = gy6Var;
+                ux6Var.o();
+                ux6Var.l();
+                break;
+        }
     }
 
-    public final boolean m(String str) {
-        lw6.b();
-        ArrayList arrayList = this.k;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (((IntentFilter) obj).hasCategory(str)) {
-                return true;
-            }
+    @Override // by6
+    public final void i() {
+        byte b = this.a;
+        dq dqVar = this.b;
+        switch (b) {
+            case 1:
+                ((zw6) dqVar).q(false);
+                break;
+            case 3:
+                ((ux6) dqVar).n();
+                break;
         }
-        return false;
     }
 
-    public final void n(ArrayList arrayList) {
-        this.v.clear();
-        qs qsVar = this.w;
-        int i = 0;
-        if (qsVar == null) {
-            qsVar = new qs(0);
-            this.w = qsVar;
-        }
-        qsVar.clear();
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            yv6 yv6Var = (yv6) obj;
-            jw6 a = this.a.a(yv6Var.a.d());
-            if (a != null) {
-                this.w.put(a.c, yv6Var);
-                int i2 = yv6Var.b;
-                if (i2 == 2 || i2 == 3) {
-                    this.v.add(a);
+    @Override // by6
+    public final void k(gy6 gy6Var) {
+        mx6 mx6Var;
+        byte b = this.a;
+        dq dqVar = this.b;
+        switch (b) {
+            case 1:
+                zw6 zw6Var = (zw6) dqVar;
+                SeekBar seekBar = (SeekBar) zw6Var.i0.get(gy6Var);
+                int i = gy6Var.p;
+                short s = zw6.G0;
+                if (seekBar != null && zw6Var.d0 != gy6Var) {
+                    seekBar.setProgress(i);
+                    break;
                 }
-            }
-        }
-        lw6.c().a.b(jn7.h4, this);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MediaRouter.RouteInfo{ uniqueId=");
-        sb.append(this.c);
-        sb.append(", name=");
-        sb.append(this.d);
-        sb.append(", description=");
-        sb.append(this.e);
-        sb.append(", iconUri=");
-        sb.append(this.f);
-        sb.append(", enabled=");
-        sb.append(this.g);
-        sb.append(", isSystemRoute=");
-        sb.append(this.h);
-        sb.append(", connectionState=");
-        sb.append(this.i);
-        sb.append(", canDisconnect=");
-        sb.append(this.j);
-        sb.append(", playbackType=");
-        sb.append(this.l);
-        sb.append(", playbackStream=");
-        sb.append(this.m);
-        sb.append(", deviceType=");
-        sb.append(this.n);
-        sb.append(", volumeHandling=");
-        sb.append(this.o);
-        sb.append(", volume=");
-        sb.append(this.p);
-        sb.append(", volumeMax=");
-        sb.append(this.q);
-        sb.append(", presentationDisplayId=");
-        sb.append(this.r);
-        sb.append(", extras=");
-        sb.append(this.s);
-        sb.append(", settingsIntent=");
-        sb.append(this.t);
-        sb.append(", providerPackageName=");
-        sb.append(((ComponentName) this.a.d.b).getPackageName());
-        if (e()) {
-            sb.append(", members=[");
-            int size = this.v.size();
-            for (int i = 0; i < size; i++) {
-                if (i > 0) {
-                    sb.append(", ");
+                break;
+            case 3:
+                int i2 = ux6.k0;
+                ux6 ux6Var = (ux6) dqVar;
+                if (ux6Var.N != gy6Var && (mx6Var = (mx6) ux6Var.M.get(gy6Var.c)) != null) {
+                    int i3 = mx6Var.v.p;
+                    mx6Var.u(i3 == 0);
+                    mx6Var.x.setProgress(i3);
+                    break;
                 }
-                if (this.v.get(i) != this) {
-                    sb.append(((jw6) this.v.get(i)).c);
-                }
-            }
-            sb.append(']');
+                break;
         }
-        sb.append(" }");
-        return sb.toString();
     }
 }

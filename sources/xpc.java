@@ -1,55 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class xpc extends kl7 {
-    public final /* synthetic */ ViewGroup W1;
-    public final /* synthetic */ View[] X1;
-    public final /* synthetic */ Context Y1;
+public final /* synthetic */ class xpc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zpc b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xpc(Context context, ViewGroup viewGroup, vnb vnbVar, ViewGroup viewGroup2, View[] viewArr, Context context2) {
-        super(context, viewGroup, vnbVar);
-        this.W1 = viewGroup2;
-        this.X1 = viewArr;
-        this.Y1 = context2;
+    public /* synthetic */ xpc(zpc zpcVar, byte b) {
+        this.a = b;
+        this.b = zpcVar;
     }
 
-    @Override // kl7, ny0
-    public final void P0(float f) {
-        super.P0(f);
-        if (this.W1 instanceof vic) {
-            this.s0.setBounds(0, (int) f, this.b.getWidth(), this.b.getHeight());
-        }
-    }
-
-    @Override // ny0
-    public final boolean V0() {
-        return !(this.W1 instanceof vic);
-    }
-
-    @Override // kl7
-    public final int Z0() {
-        return aob.v0(aob.d6, this.J0);
-    }
-
-    @Override // kl7, nx0, android.app.Dialog
-    public final void show() {
-        super.show();
-        if (this.W1 instanceof vic) {
-            View[] viewArr = this.X1;
-            if (viewArr[0] == null) {
-                n4a n4aVar = new n4a(this, this.Y1);
-                viewArr[0] = n4aVar;
-                this.b.addView(n4aVar, 0, tre.e(-1, 50, 80));
-            }
-            this.b.setBackground(null);
-            this.b.setPadding(0, 0, 0, 0);
-            this.n1.setPadding(0, 0, 0, 0);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        zpc zpcVar = this.b;
+        switch (b) {
+            case 0:
+                zpcVar.getClass();
+                zpcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zpcVar.invalidate();
+                zpcVar.U.c();
+                break;
+            case 1:
+                zpcVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zpcVar.invalidate();
+                zpcVar.U.c();
+                break;
+            case 2:
+                zpcVar.getClass();
+                zpcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zpcVar.invalidate();
+                zpcVar.U.c();
+                break;
+            case 3:
+                zpcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zpcVar.invalidate();
+                break;
+            case 4:
+                zpcVar.G = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zpcVar.invalidate();
+                break;
+            default:
+                zpcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zpcVar.invalidate();
+                break;
         }
     }
 }

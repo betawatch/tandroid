@@ -1,44 +1,100 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Process;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class aq3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fq3 b;
-    public final /* synthetic */ File c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class aq3 extends Thread {
+    public volatile Handler a;
+    public final Object b = new Object();
+    public ArrayList c = new ArrayList();
+    public final CountDownLatch d = new CountDownLatch(1);
+    public final int e = -1000;
 
-    public /* synthetic */ aq3(fq3 fq3Var, File file, byte b) {
-        this.a = b;
-        this.b = fq3Var;
-        this.c = file;
+    public aq3(String str) {
+        setName(str);
+        start();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 2;
-        File file = this.c;
-        fq3 fq3Var = this.b;
-        switch (b) {
-            case 0:
-                if (fq3Var.c && fq3Var.r != null) {
-                    MediaController.g0(file.getAbsolutePath(), fq3Var.getContext(), 1, null, null, new bq3(fq3Var, (byte) 1));
-                    break;
-                }
-                break;
-            case 1:
-                fq3Var.r.c(file);
-                if (fq3Var.c && fq3Var.r != null) {
-                    hl.c3(new aq3(fq3Var, file, b2));
-                    break;
-                }
-                break;
-            default:
-                MediaController.g0(file.getAbsolutePath(), fq3Var.getContext(), 0, null, null, new bq3(fq3Var, (byte) 2));
-                break;
+    public final void a(Runnable runnable) {
+        Handler handler = this.a;
+        if (handler != null) {
+            handler.removeCallbacks(runnable);
+            return;
         }
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList == null) {
+                this.a.removeCallbacks(runnable);
+                return;
+            }
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                if (((zp3) this.c.get(size)).b == runnable) {
+                    this.c.remove(size);
+                }
+            }
+        }
+    }
+
+    public final Handler b() {
+        try {
+            this.d.await();
+        } catch (Exception e) {
+            fd4.g(e, false);
+        }
+        return this.a;
+    }
+
+    public final void c(Runnable runnable) {
+        SystemClock.elapsedRealtime();
+        d(runnable, 0L);
+    }
+
+    public final boolean d(Runnable runnable, long j) {
+        Handler handler = this.a;
+        if (handler != null) {
+            return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
+        }
+        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList == null) {
+                return this.a.postAtTime(runnable, max);
+            }
+            arrayList.add(new zp3(0, max, runnable));
+            return true;
+        }
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        Looper.prepare();
+        Handler handler = new Handler(Looper.myLooper(), new yp3());
+        synchronized (this.b) {
+            for (int i = 0; i < this.c.size(); i++) {
+                zp3 zp3Var = (zp3) this.c.get(i);
+                boolean z = zp3Var.a;
+                if (!z) {
+                    handler.postAtTime(zp3Var.b, zp3Var.c);
+                } else if (z) {
+                    handler.postAtFrontOfQueue(zp3Var.b);
+                } else {
+                    handler.sendMessageAtTime(null, zp3Var.c);
+                }
+            }
+            this.c = null;
+            this.a = handler;
+        }
+        this.d.countDown();
+        int i2 = this.e;
+        if (i2 != -1000) {
+            Process.setThreadPriority(i2);
+        }
+        Looper.loop();
     }
 }

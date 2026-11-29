@@ -1,30 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class qa9 {
-    public static final qa9 c = new qa9(0, false);
-    public final byte a;
-    public final boolean b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public qa9(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || qa9.class != obj.getClass()) {
-            return false;
-        }
-        qa9 qa9Var = (qa9) obj;
-        return this.a == qa9Var.a && this.b == qa9Var.b;
-    }
-
-    public final int hashCode() {
-        return (this.a << 1) + (this.b ? 1 : 0);
-    }
+public interface qa9 {
 }

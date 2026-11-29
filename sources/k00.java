@@ -1,29 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class k00 {
-    public boolean a;
-    public boolean b;
-    public boolean c;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    public k00() {
-        this.a = false;
-        this.b = false;
-        this.c = false;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class k00 extends View {
+    public final /* synthetic */ float a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k00(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
-    public final l00 a() {
-        if (this.a || !(this.b || this.c)) {
-            return new l00(this);
-        }
-        grb.i("Secondary offload attribute fields are true but primary isFormatSupported is false");
-        return null;
-    }
-
-    public /* synthetic */ k00(boolean z, boolean z2, boolean z3) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.a), TLObject.FLAG_30), i2);
     }
 }

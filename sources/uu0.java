@@ -1,63 +1,47 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public interface uu0 {
-    wr0 A();
+public final class uu0 implements TextWatcher {
+    public boolean a;
+    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ qw7 d;
 
-    void a();
+    public uu0(EditTextBoldCursor editTextBoldCursor, int i, qw7 qw7Var) {
+        this.b = editTextBoldCursor;
+        this.c = i;
+        this.d = qw7Var;
+    }
 
-    void b();
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        CharSequence text = editTextBoldCursor.getText();
+        if (!this.a) {
+            int length = text.length();
+            int i = this.c;
+            if (length > i) {
+                this.a = true;
+                text = text.subSequence(0, i);
+                editTextBoldCursor.setText(text);
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                this.a = false;
+            }
+        }
+        this.d.c(editTextBoldCursor.isFocused(), !TextUtils.isEmpty(text));
+    }
 
-    void c();
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
 
-    void d(TLRPC.Document document);
-
-    void e(String str);
-
-    void f(ArrayList arrayList);
-
-    String g(boolean z, boolean z2);
-
-    boolean h();
-
-    void i(boolean z);
-
-    void j();
-
-    void k(boolean z);
-
-    void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2);
-
-    void m(int i);
-
-    void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject);
-
-    void o(int i, boolean z);
-
-    void p(boolean z);
-
-    void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4);
-
-    void r(int i);
-
-    void s();
-
-    void t(boolean z);
-
-    void u(int i, int i2, boolean z);
-
-    void v(TLRPC.User user, String str, ArrayList arrayList);
-
-    void w(boolean z);
-
-    void x(int i);
-
-    void y(boolean z);
-
-    void z();
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
 }

@@ -1,17 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class vw7 implements pj2 {
+    public final Class a;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class vw7 extends b47 {
-    public final /* synthetic */ dx7 O0;
+    public vw7(Class cls) {
+        cls.getClass();
+        this.a = cls;
+    }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vw7(dx7 dx7Var, Context context, PointF pointF, ArrayList arrayList, tl0 tl0Var, boolean z, o00 o00Var) {
-        super(context, pointF, arrayList, tl0Var, z, o00Var);
-        this.O0 = dx7Var;
+    @Override // pj2
+    public final Class a() {
+        return this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof vw7) {
+            return pt5.a(this.a, ((vw7) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a + " (Kotlin reflection is not available)";
     }
 }

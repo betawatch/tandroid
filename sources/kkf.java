@@ -1,54 +1,17 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class kkf extends okf {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public final class kkf {
+    public final Integer a;
+    public final Integer b;
+    public final Integer c;
+    public final Integer d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // okf
-    public final void b(long j, Object obj, Object obj2) {
-        ArrayList arrayList;
-        List list = (List) wlf.g(obj2, j);
-        int size = list.size();
-        List list2 = (List) wlf.g(obj, j);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof ikf ? new gkf(size) : ((list2 instanceof flf) && (list2 instanceof tjf)) ? ((tjf) list2).zzg(size) : new ArrayList(size);
-            wlf.i(obj, j, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                wlf.i(obj, j, arrayList2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof ulf) {
-                ulf ulfVar = (ulf) list2;
-                gkf gkfVar = new gkf(ulfVar.size() + size);
-                gkfVar.addAll(gkfVar.b.size(), ulfVar);
-                wlf.i(obj, j, gkfVar);
-                arrayList = gkfVar;
-            } else if ((list2 instanceof flf) && (list2 instanceof tjf)) {
-                tjf tjfVar = (tjf) list2;
-                if (!((bif) tjfVar).a) {
-                    list2 = tjfVar.zzg(list2.size() + size);
-                    wlf.i(obj, j, list2);
-                }
-            }
-            list2 = arrayList;
-        }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
-        }
-        if (size2 > 0) {
-            list = list2;
-        }
-        wlf.i(obj, j, list);
+    public /* synthetic */ kkf(t1d t1dVar) {
+        this.a = (Integer) t1dVar.b;
+        this.b = (Integer) t1dVar.c;
+        this.c = (Integer) t1dVar.d;
+        this.d = (Integer) t1dVar.e;
     }
 }

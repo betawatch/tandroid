@@ -1,32 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yp5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bq5 b;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
 
-    public /* synthetic */ yp5(bq5 bq5Var, byte b) {
-        this.a = b;
-        this.b = bq5Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class yp5 implements v96 {
+    public static final yp5 b = new yp5(null);
+    public static final g46 c = new g46(yp5.class, (byte) 0);
+    public final Object a;
+
+    public yp5(Object obj) {
+        this.a = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bq5 bq5Var = this.b;
-        switch (b) {
-            case 0:
-                v01 v01Var = bq5Var.A;
-                if (v01Var != null) {
-                    bq5Var.a.g(v01Var);
-                    bq5Var.A = null;
-                    break;
-                }
-                break;
-            default:
-                bq5Var.a(null, true, null);
-                break;
+    @Override // v96
+    public final void b(Runnable runnable, Executor executor) {
+        try {
+            executor.execute(runnable);
+        } catch (Exception e) {
+            c.a().log(Level.SEVERE, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
         }
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        return false;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return false;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return true;
+    }
+
+    public final String toString() {
+        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.a;
     }
 }

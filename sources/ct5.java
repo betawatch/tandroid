@@ -1,33 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ct5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m7 b;
+import java.util.Iterator;
 
-    public /* synthetic */ ct5(m7 m7Var, byte b) {
-        this.a = b;
-        this.b = m7Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ct5 implements Iterator {
+    public final int a;
+    public final int b;
+    public boolean c;
+    public int d;
+
+    public ct5(int i, int i2, int i3) {
+        this.a = i3;
+        this.b = i2;
+        boolean z = false;
+        if (i3 <= 0 ? i >= i2 : i <= i2) {
+            z = true;
+        }
+        this.c = z;
+        this.d = z ? i : i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        m7 m7Var = this.b;
-        switch (b) {
-            case 0:
-                hl.E3(m7Var);
-                break;
-            case 1:
-                hl.E3(m7Var);
-                break;
-            case 2:
-                hl.E3(m7Var);
-                break;
-            default:
-                hl.E3(m7Var);
-                break;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.c;
+    }
+
+    @Override // java.util.Iterator
+    public final /* bridge */ /* synthetic */ Object next() {
+        return Integer.valueOf(nextInt());
+    }
+
+    public final int nextInt() {
+        int i = this.d;
+        if (i != this.b) {
+            this.d = this.a + i;
+            return i;
         }
+        if (this.c) {
+            this.c = false;
+            return i;
+        }
+        no5.n();
+        return 0;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

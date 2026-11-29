@@ -1,31 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.graphics.Point;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class sx0 extends FrameLayout implements ey0 {
-    public final ey0 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class sx0 extends zp0 {
+    public final /* synthetic */ wx0 s;
 
-    public sx0(ey0 ey0Var) {
-        super(ey0Var.getContext());
-        this.a = ey0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sx0(wx0 wx0Var, Context context, wqb wqbVar) {
+        super(context, wqbVar);
+        this.s = wx0Var;
     }
 
-    @Override // ey0
-    public RectF getRect() {
-        return this.a.getRect();
-    }
-
-    @Override // ey0
-    public void setDrawingFromOverlay(boolean z) {
-        this.a.setDrawingFromOverlay(z);
-    }
-
-    @Override // ey0
-    public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
-        return this.a.y(canvas, rectF, f, rectF2, f2);
+    @Override // zp0, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (!this.s.f0 && hm.O1() && !hm.E && !hm.N1()) {
+            Point point = hm.q;
+            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), TLObject.FLAG_30);
+        }
+        super.onMeasure(i, i2);
     }
 }

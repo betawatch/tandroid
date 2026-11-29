@@ -1,34 +1,52 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class a0b extends AnimatorListenerAdapter {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ b0b e;
+public final /* synthetic */ class a0b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c0b b;
 
-    public a0b(b0b b0bVar, int i, int i2, int i3, int i4) {
-        this.e = b0bVar;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public /* synthetic */ a0b(c0b c0bVar, byte b) {
+        this.a = b;
+        this.b = c0bVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int f = vm2.f(1.0f, this.a, this.b);
-        b0b b0bVar = this.e;
-        b0bVar.r = f;
-        b0bVar.s = vm2.f(1.0f, this.c, this.d);
-        b0bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{b0bVar.r, b0bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        b0bVar.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        c0b c0bVar = this.b;
+        switch (b) {
+            case 0:
+                c0bVar.b();
+                break;
+            case 1:
+                c0bVar.a();
+                break;
+            default:
+                v31 v31Var = c0bVar.d;
+                e0b e0bVar = c0bVar.q;
+                a0b a0bVar = c0bVar.p;
+                s67 s67Var = c0bVar.b;
+                if (!c0bVar.l) {
+                    c0bVar.l = true;
+                    s67Var.f((int) c0bVar.k, c0bVar.c(), true);
+                    long j = e0bVar.g;
+                    int i = e0bVar.a;
+                    e0bVar.g = j + c0bVar.k;
+                    op7.f(i).k(op7.z3, new Object[0]);
+                    c0bVar.k = 0L;
+                    op7.f(i).k(op7.o1, Long.valueOf(s67.B0(s67Var.k)), Integer.valueOf(s67Var.e1()), s67Var.k.reactions);
+                }
+                if (!c0bVar.m) {
+                    c0bVar.m = true;
+                    c0bVar.f.b = 5000L;
+                    hm.r(a0bVar);
+                    hm.d3(a0bVar, 5000L);
+                    v31Var.k(true);
+                    v31Var.w = a0bVar;
+                }
+                c0bVar.e.b.setText(c0bVar.d());
+                break;
+        }
     }
 }

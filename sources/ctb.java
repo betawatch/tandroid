@@ -1,30 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ctb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ktb b;
+public final class ctb extends stb {
+    public final /* synthetic */ zv1 m2;
+    public final /* synthetic */ boolean n2;
 
-    public /* synthetic */ ctb(ktb ktbVar, byte b) {
-        this.a = b;
-        this.b = ktbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ctb(Object obj, zv1 zv1Var, boolean z) {
+        super(obj, null, true);
+        this.m2 = zv1Var;
+        this.n2 = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ktb ktbVar = this.b;
-        switch (b) {
-            case 0:
-                ktbVar.b(false);
-                break;
-            case 1:
-                ktbVar.c();
-                break;
-            default:
-                ktbVar.b(false);
-                break;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentClosed() {
+        super.onFragmentClosed();
+        xv1 xv1Var = this.m2.Ca;
+        xv1Var.q(xv1Var.f, xv1Var.g, false, Boolean.valueOf(this.n2), false);
     }
 }

@@ -1,23 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class nhe implements zq7 {
-    public static final nhe a = new nhe();
-    public static final sa4 b = new sa4("detectorOptions", c00.n(xnb.q(bpd.class, new tnd(1))));
-    public static final sa4 c = new sa4("errorCodes", c00.n(xnb.q(bpd.class, new tnd(2))));
-    public static final sa4 d = new sa4("totalInitializationMs", c00.n(xnb.q(bpd.class, new tnd(3))));
-    public static final sa4 e = new sa4("loggingInitializationMs", c00.n(xnb.q(bpd.class, new tnd(4))));
-    public static final sa4 f = new sa4("otherErrors", c00.n(xnb.q(bpd.class, new tnd(5))));
+public abstract class nhe {
+    public static final dy2 a(sy2 sy2Var) {
+        if (sy2Var.get(jh5.c) == null) {
+            sy2Var = sy2Var.plus(new cx5());
+        }
+        return new dy2(sy2Var);
+    }
 
-    @Override // l34
-    public final void a(Object obj, Object obj2) {
-        s1f s1fVar = (s1f) obj;
-        ar7 ar7Var = (ar7) obj2;
-        ar7Var.a(b, s1fVar.a);
-        ar7Var.a(c, s1fVar.b);
-        ar7Var.a(d, null);
-        ar7Var.a(e, null);
-        ar7Var.a(f, null);
+    public static final Object b(kt4 kt4Var, fy2 fy2Var) {
+        cx9 cx9Var = new cx9(fy2Var, fy2Var.getContext());
+        return j5f.a(cx9Var, cx9Var, kt4Var);
     }
 }

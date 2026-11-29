@@ -1,134 +1,127 @@
 // default package
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.HashSet;
+import android.os.Bundle;
+import android.os.Looper;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class mt5 extends FrameLayout implements snb {
-    public final de0 a;
-    public final ema b;
-    public final ema c;
-    public final rb0 d;
-    public final og2 e;
-    public iv2 f;
-    public CharSequence h;
-    public int n;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class mt5 {
+    public final /* synthetic */ byte a;
 
-    public mt5(Context context, boolean z) {
-        super(context);
-        this.d = new rb0((vnb) null);
-        de0 de0Var = new de0(context);
-        this.a = de0Var;
-        de0Var.setRoundRadius(hl.L(23.0f));
-        addView(de0Var, tre.d(46, 46.0f, (ob6.a0 ? 5 : 3) | 48, 13.0f, 6.0f, 13.0f, 6.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        boolean z2 = ob6.a0;
-        addView(linearLayout, tre.d(-1, -1.0f, jn7.D1, z2 ? 0 : 72, 0.0f, z2 ? 72 : 0, 0.0f));
-        FrameLayout frameLayout = new FrameLayout(context);
-        linearLayout.addView(frameLayout, tre.l(1.0f, 0, 58));
-        ema emaVar = new ema(context);
-        this.b = emaVar;
-        yob.W(emaVar, aob.G6, null);
-        emaVar.setTypeface(hl.o());
-        emaVar.setTextSize(15);
-        emaVar.setGravity((ob6.a0 ? 5 : 3) | 48);
-        frameLayout.addView(emaVar, tre.d(-1, 20.0f, (ob6.a0 ? 5 : 3) | 48, 0.0f, 9.0f, 0.0f, 0.0f));
-        ema emaVar2 = new ema(context);
-        this.c = emaVar2;
-        emaVar2.setTextSize(13);
-        emaVar2.setGravity((ob6.a0 ? 5 : 3) | 48);
-        frameLayout.addView(emaVar2, tre.d(-1, 20.0f, (ob6.a0 ? 5 : 3) | 48, 0.0f, 33.0f, 0.0f, 0.0f));
-        if (z) {
-            og2 og2Var = new og2(21, null, context);
-            this.e = og2Var;
-            og2Var.b(-1, aob.d6, aob.k7);
-            og2Var.setDrawUnchecked(false);
-            og2Var.setDrawBackgroundAsArc(3);
-            boolean z3 = ob6.a0;
-            addView(og2Var, tre.d(24, 24.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 40.0f, 32.0f, z3 ? 39.0f : 0.0f, 0.0f));
-            return;
-        }
-        this.e = null;
-        uv8 uv8Var = new uv8(context);
-        uv8Var.setText(ob6.M0(2131748928, null));
-        uv8Var.setTextSize(1, 14.0f);
-        yob.X(uv8Var, aob.Ji, null);
-        uv8Var.setProgressColor(aob.w0(null, aob.Ei, false));
-        int i = aob.Yl;
-        hf0 e = rnb.e(aob.w0(null, i, false), 16.0f);
-        uob M = yob.M(i);
-        uob e2 = yob.e(i);
-        uv8Var.setBackground(e);
-        yob.j(uv8Var, e, M, e2, null);
-        uv8Var.setPadding(hl.L(14.0f), 0, hl.L(14.0f), 0);
-        linearLayout.addView(uv8Var, tre.q(-2, 28, 0.0f, 16, 18, 0, 18, 0));
-        uv8Var.setOnClickListener(new sa5(this, (byte) 11));
+    public /* synthetic */ mt5(byte b) {
+        this.a = b;
     }
 
-    public final void a(iv2 iv2Var, CharSequence charSequence) {
-        this.f = iv2Var;
-        this.h = charSequence;
-        if (iv2Var == null) {
-            return;
-        }
-        long j = iv2Var.a;
-        String str = iv2Var.i;
-        String str2 = iv2Var.j;
-        rb0 rb0Var = this.d;
-        rb0Var.j(j, str, str2, null);
-        CharSequence charSequence2 = this.h;
-        ema emaVar = this.b;
-        if (charSequence2 != null) {
-            emaVar.l(charSequence2, true);
-        } else {
-            iv2 iv2Var2 = this.f;
-            emaVar.l(lv2.m(0, iv2Var2.i, iv2Var2.j), false);
-        }
-        int i = aob.y6;
-        Integer valueOf = Integer.valueOf(i);
-        ema emaVar2 = this.c;
-        emaVar2.setTag(valueOf);
-        yob.W(emaVar2, i, null);
-        iv2 iv2Var3 = this.f;
-        int i2 = iv2Var3.l;
-        if (i2 > 0) {
-            emaVar2.l(ob6.G(i2, "TelegramContacts", new Object[0]), false);
-        } else {
-            emaVar2.l((CharSequence) iv2Var3.e.get(0), false);
-        }
-        this.a.setImageDrawable(rb0Var);
-    }
-
-    public iv2 getContact() {
-        return this.f;
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        try {
-            int w0 = (((((((((((((aob.w0(null, aob.J7, false) * 31) + aob.w0(null, aob.O7, false)) * 31) + aob.w0(null, aob.P7, false)) * 31) + aob.w0(null, aob.Q7, false)) * 31) + aob.w0(null, aob.R7, false)) * 31) + aob.w0(null, aob.S7, false)) * 31) + aob.w0(null, aob.T7, false)) * 31) + aob.w0(null, aob.U7, false);
-            if (w0 != this.n) {
-                this.n = w0;
-                de0 de0Var = this.a;
-                if (de0Var != null) {
-                    de0Var.invalidate();
+    public final w15 a(Context context, Looper looper, q0c q0cVar, Object obj, c25 c25Var, d25 d25Var) {
+        byte b = this.a;
+        switch (b) {
+            case 2:
+                Object obj2 = q0cVar.f;
+                Integer num = (Integer) q0cVar.h;
+                Bundle bundle = new Bundle();
+                bundle.putParcelable("com.google.android.gms.signin.internal.clientRequestedAccount", null);
+                if (num != null) {
+                    bundle.putInt("com.google.android.gms.common.internal.ClientSettings.sessionId", num.intValue());
                 }
-            }
-        } catch (Exception e) {
-            cc4.g(e, true);
+                bundle.putBoolean("com.google.android.gms.signin.internal.offlineAccessRequested", false);
+                bundle.putBoolean("com.google.android.gms.signin.internal.idTokenRequested", false);
+                bundle.putString("com.google.android.gms.signin.internal.serverClientId", null);
+                bundle.putBoolean("com.google.android.gms.signin.internal.usePromptModeForAuthCode", true);
+                bundle.putBoolean("com.google.android.gms.signin.internal.forceCodeForRefreshToken", false);
+                bundle.putString("com.google.android.gms.signin.internal.hostedDomain", null);
+                bundle.putString("com.google.android.gms.signin.internal.logSessionId", null);
+                bundle.putBoolean("com.google.android.gms.signin.internal.waitForAccessTokenRefresh", false);
+                return new sna(context, looper, q0cVar, bundle, c25Var, d25Var);
+            case 3:
+                obj.getClass();
+                throw new ClassCastException();
+            case 4:
+            case 5:
+            case 6:
+            case 8:
+            case 11:
+            case 14:
+            case 15:
+            case 17:
+            case 19:
+            default:
+                switch (b) {
+                    case 0:
+                        context.getClass();
+                        looper.getClass();
+                        q0cVar.getClass();
+                        ((wo) obj).getClass();
+                        return new wn5(op7.W5, c25Var, d25Var, q0cVar, context, looper);
+                    case 1:
+                        context.getClass();
+                        looper.getClass();
+                        q0cVar.getClass();
+                        ((wo) obj).getClass();
+                        return new k8d(429, c25Var, d25Var, q0cVar, context, looper);
+                    case 2:
+                    case 3:
+                    case 7:
+                    case 9:
+                    case 10:
+                    case 12:
+                    case 13:
+                    case 16:
+                    case 18:
+                    default:
+                        throw new UnsupportedOperationException("buildClient must be implemented");
+                    case 4:
+                        return new nbd(op7.e5, c25Var, d25Var, q0cVar, context, looper);
+                    case 5:
+                        return new o9d(449, c25Var, d25Var, q0cVar, context, looper);
+                    case 6:
+                        return new ibd(context, looper, q0cVar, (knb) obj, c25Var, d25Var);
+                    case 8:
+                        return new sbd(c25Var, d25Var, q0cVar, context, looper);
+                    case 11:
+                        return new zof(op7.J1, c25Var, d25Var, q0cVar, context, looper);
+                    case 14:
+                        return new rvd(c25Var, d25Var, q0cVar, context, looper);
+                    case 15:
+                        return new ked(19, c25Var, d25Var, q0cVar, context, looper);
+                    case 17:
+                        return new avd(457, c25Var, d25Var, q0cVar, context, looper);
+                    case 19:
+                        context.getClass();
+                        looper.getClass();
+                        q0cVar.getClass();
+                        ((wo) obj).getClass();
+                        return new z7f(380, c25Var, d25Var, q0cVar, context, looper);
+                }
+            case 7:
+                return new zbd(context, looper, q0cVar, (ybd) obj, c25Var, d25Var);
+            case 9:
+                return new acd(context, looper, q0cVar, (GoogleSignInOptions) obj, c25Var, d25Var);
+            case 10:
+                return new zue(40, c25Var, d25Var, q0cVar, context, looper);
+            case 12:
+                vrc vrcVar = (vrc) obj;
+                if (vrcVar == null) {
+                    vrcVar = new vrc(new d10());
+                }
+                return new wdd(vrcVar.a, c25Var, d25Var, q0cVar, context, looper);
+            case 13:
+                he1 he1Var = (he1) obj;
+                hze.i(he1Var, "Setting the API options is required.");
+                return new kpf(context, looper, q0cVar, he1Var.a, he1Var.c, he1Var.d, c25Var, d25Var);
+            case 16:
+                he1 he1Var2 = (he1) obj;
+                hze.i(he1Var2, "Setting the API options is required.");
+                return new xof(context, looper, q0cVar, he1Var2.a, he1Var2.b, he1Var2.c, c25Var, d25Var);
+            case 18:
+                return new jse(c25Var, d25Var, q0cVar, context, looper);
+            case 20:
+                return new edf(op7.q2, c25Var, d25Var, q0cVar, context, looper);
+            case 21:
+                return new ped(c25Var, d25Var, q0cVar, context, looper);
+            case 22:
+                return new pff(op7.d2, c25Var, d25Var, q0cVar, context, looper);
         }
-    }
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

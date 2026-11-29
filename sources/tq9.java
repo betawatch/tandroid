@@ -1,28 +1,18 @@
 // default package
 
-import android.view.Surface;
+import android.media.MediaCodec;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class tq9 implements qr9 {
-    public final /* synthetic */ er9 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class tq9 {
+    public final boolean a;
+    public final ByteBuffer b;
+    public final MediaCodec.BufferInfo c;
 
-    public tq9(er9 er9Var) {
-        this.a = er9Var;
-    }
-
-    @Override // qr9
-    public final void a(int i, int i2) {
-        hl.c3(new jt(this, i / i2, (byte) 4));
-    }
-
-    @Override // qr9
-    public final boolean b() {
-        return true;
-    }
-
-    @Override // qr9
-    public final Surface getSurface() {
-        return this.a.r0;
+    public tq9(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        this.a = z;
+        this.b = byteBuffer;
+        this.c = bufferInfo;
     }
 }

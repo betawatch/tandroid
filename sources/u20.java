@@ -1,57 +1,47 @@
 // default package
 
-import java.io.File;
-import java.util.Set;
-import org.telegram.messenger.MediaController;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class u20 implements Runnable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class u20 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lh2 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ sn6 d;
-    public final /* synthetic */ File e;
+    public final /* synthetic */ i30 b;
 
-    public /* synthetic */ u20(lh2 lh2Var, long j, sn6 sn6Var, File file, byte b) {
+    public /* synthetic */ u20(i30 i30Var, byte b) {
         this.a = b;
-        this.b = lh2Var;
-        this.c = j;
-        this.d = sn6Var;
-        this.e = file;
+        this.b = i30Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        File file = this.e;
-        sn6 sn6Var = this.d;
-        long j = this.c;
-        lh2 lh2Var = this.b;
-        switch (b) {
-            case 0:
-                if (((v20) lh2Var.c).e.remove(Long.valueOf(j))) {
-                    u60.b(file);
-                    MediaController mediaController = sn6Var.a;
-                    if (file.equals(mediaController.k1)) {
-                        mediaController.k1 = null;
-                        break;
-                    }
-                }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 2:
+                this.b.v2 = null;
                 break;
             default:
-                v20 v20Var = (v20) lh2Var.c;
-                if (!v20Var.h) {
-                    v20Var.e.add(Long.valueOf(j));
-                    Set set = u60.a;
-                    String absolutePath = file.getAbsolutePath();
-                    if (absolutePath != null) {
-                        u60.a.add(absolutePath);
-                    }
-                    sn6Var.a.k1 = file;
-                    break;
-                }
+                super.onAnimationCancel(animator);
                 break;
         }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        i30 i30Var = this.b;
+        switch (b) {
+            case 0:
+                i30Var.f2 = false;
+                break;
+            case 1:
+                i30Var.b2.setVisibility(4);
+                i30Var.c2.setImageBitmap(null);
+                i30Var.f2 = false;
+                break;
+        }
+    }
+
+    private final void a(Animator animator) {
     }
 }

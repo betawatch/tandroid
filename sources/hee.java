@@ -1,102 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.io.Serializable;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class hee implements rfe {
-    public final hwd a;
-    public final rad b;
+public final class hee extends aaf implements Serializable {
+    public final MessageDigest a;
+    public final int b;
+    public final boolean c;
+    public final String d;
 
-    public hee(rad radVar, hwd hwdVar) {
-        zgd zgdVar = r2e.a;
-        this.b = radVar;
-        this.a = hwdVar;
-    }
-
-    @Override // rfe
-    public final void a(Object obj, byte[] bArr, int i, int i2, pl6 pl6Var) {
-        s6e s6eVar = (s6e) obj;
-        if (s6eVar.zzc == zie.f) {
-            s6eVar.zzc = zie.b();
+    public hee() {
+        boolean z;
+        try {
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+            this.a = messageDigest;
+            this.b = messageDigest.getDigestLength();
+            this.d = "Hashing.sha256()";
+            try {
+                messageDigest.clone();
+                z = true;
+            } catch (CloneNotSupportedException unused) {
+                z = false;
+            }
+            this.c = z;
+        } catch (NoSuchAlgorithmException e) {
+            c17.c(e);
+            throw null;
         }
-        obj.getClass();
-        throw new ClassCastException();
     }
 
-    @Override // rfe
-    public final boolean b(s6e s6eVar, s6e s6eVar2) {
-        return s6eVar.zzc.equals(s6eVar2.zzc);
-    }
-
-    @Override // rfe
-    public final int c(s6e s6eVar) {
-        return s6eVar.zzc.hashCode();
-    }
-
-    @Override // rfe
-    public final boolean d(Object obj) {
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // rfe
-    public final int e(s6e s6eVar) {
-        zie zieVar = s6eVar.zzc;
-        int i = zieVar.d;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < zieVar.a; i3++) {
-            int i4 = zieVar.b[i3] >>> 3;
-            pzd pzdVar = (pzd) zieVar.c[i3];
-            int b = s0e.b(8) << 1;
-            int b2 = s0e.b(i4) + s0e.b(16);
-            int b3 = s0e.b(24);
-            int j = pzdVar.j();
-            i2 += b + b2 + xnb.g(j, j, b3);
-        }
-        zieVar.d = i2;
-        return i2;
-    }
-
-    @Override // rfe
-    public final void f(Object obj, oqd oqdVar) {
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // rfe
-    public final s6e zze() {
-        hwd hwdVar = this.a;
-        if (hwdVar instanceof s6e) {
-            return (s6e) ((s6e) hwdVar).d(4);
-        }
-        u4e u4eVar = (u4e) ((s6e) hwdVar).d(5);
-        boolean m = u4eVar.b.m();
-        s6e s6eVar = u4eVar.b;
-        if (!m) {
-            return s6eVar;
-        }
-        s6eVar.getClass();
-        zee.c.a(s6eVar.getClass()).zzf(s6eVar);
-        s6eVar.j();
-        return u4eVar.b;
-    }
-
-    @Override // rfe
-    public final void zzf(Object obj) {
-        this.b.getClass();
-        zie zieVar = ((s6e) obj).zzc;
-        if (zieVar.e) {
-            zieVar.e = false;
-        }
-        zgd zgdVar = r2e.a;
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // rfe
-    public final void zzg(Object obj, Object obj2) {
-        fge.o(obj, obj2);
+    public final String toString() {
+        return this.d;
     }
 }

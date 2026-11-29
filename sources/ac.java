@@ -3,32 +3,32 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ac extends a8c {
+public final class ac extends dbc {
     static {
-        a8c.h(new ac());
+        dbc.h(new ac());
     }
 
-    public static b8c i(int i, String str, String str2) {
-        b8c K = b8c.K(ac.class);
+    public static ebc i(int i, String str, String str2) {
+        ebc K = ebc.K(ac.class);
         K.k = i;
         K.m = str;
         K.n = str2;
         return K;
     }
 
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        ((bc) view).a(b8cVar.k, b8cVar.m, b8cVar.n);
+    @Override // dbc
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        ((bc) view).a(ebcVar.k, ebcVar.m, ebcVar.n);
     }
 
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new bc(vnbVar, context, false);
+    @Override // dbc
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new bc(wqbVar, context, false);
     }
 
-    @Override // a8c
+    @Override // dbc
     public final boolean f() {
         return false;
     }

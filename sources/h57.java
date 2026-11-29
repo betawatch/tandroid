@@ -1,38 +1,167 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class h57 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i57 b;
+import android.util.LongSparseArray;
+import java.nio.ByteBuffer;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ h57(i57 i57Var, byte b) {
-        this.a = b;
-        this.b = i57Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class h57 implements tv9 {
+    public final py8 a;
+    public final py8 b;
+    public final pk4 c = new pk4((byte) 3, false);
+    public final ab3 d = new ab3(1, 0);
+    public final LongSparseArray e = new LongSparseArray();
+    public final int f;
+    public byte[] h;
+    public long n;
+    public boolean r;
+    public boolean s;
+
+    public h57(py8 py8Var, py8 py8Var2, np4 np4Var) {
+        this.a = py8Var;
+        this.b = py8Var2;
+        int i = np4Var.v;
+        this.f = i != -1 ? i + 2 : 18;
+        this.n = -9223372036854775807L;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        i57 i57Var = this.b;
-        switch (b) {
-            case 0:
-                if (i57Var.W != -1) {
-                    jn7.f(i57Var.Y.d0.x).j(i57Var.W);
-                    i57Var.W = -1;
-                    break;
-                }
-                break;
-            case 1:
-                i57Var.Y.i();
-                break;
-            default:
-                if (i57Var.W != -1) {
-                    jn7.f(i57Var.Y.d0.x).j(i57Var.W);
-                    i57Var.W = -1;
-                    break;
-                }
-                break;
+    @Override // tv9
+    public final int a() {
+        return this.a.a();
+    }
+
+    @Override // tv9
+    public final void g() {
+        this.a.g();
+        if (this.r) {
+            return;
         }
+        this.b.g();
+    }
+
+    @Override // tv9
+    public final boolean i() {
+        return this.a.i();
+    }
+
+    @Override // tv9
+    public final int m(long j) {
+        return this.a.m(j);
+    }
+
+    @Override // tv9
+    public final int p(pk4 pk4Var, ab3 ab3Var, int i) {
+        byte[] bArr;
+        boolean z;
+        int i2;
+        int i3;
+        int p = this.a.p(pk4Var, ab3Var, i);
+        if (p == -4 && !ab3Var.isEndOfStream() && (i & 4) == 0) {
+            boolean z2 = true;
+            if ((i & 1) == 0 && !this.r) {
+                long j = ab3Var.e;
+                boolean z3 = this.s;
+                byte[] bArr2 = null;
+                LongSparseArray longSparseArray = this.e;
+                if (!z3) {
+                    while (true) {
+                        ab3 ab3Var2 = this.d;
+                        ab3Var2.clear();
+                        py8 py8Var = this.b;
+                        pk4 pk4Var2 = this.c;
+                        int p2 = py8Var.p(pk4Var2, ab3Var2, 0);
+                        if (p2 == -3) {
+                            break;
+                        }
+                        if (p2 != -5) {
+                            if (ab3Var2.isEndOfStream()) {
+                                this.s = z2;
+                                break;
+                            }
+                            long j2 = ab3Var2.e;
+                            long j3 = this.n;
+                            if (j3 != -9223372036854775807L && j2 < j3) {
+                                this.r = z2;
+                                longSparseArray.clear();
+                                this.h = bArr2;
+                            }
+                            this.n = j2;
+                            ByteBuffer byteBuffer = ab3Var2.c;
+                            if (this.r || byteBuffer == null) {
+                                z = z2;
+                            } else {
+                                ab3Var2.d();
+                                np4 np4Var = (np4) pk4Var2.c;
+                                if (np4Var != null) {
+                                    List list = np4Var.w;
+                                    z = z2;
+                                    i2 = 0;
+                                    for (int i4 = 0; i4 < list.size(); i4++) {
+                                        i2 += ((byte[]) list.get(i4)).length;
+                                    }
+                                } else {
+                                    z = z2;
+                                    i2 = 0;
+                                }
+                                byte[] bArr3 = new byte[byteBuffer.remaining() + i2];
+                                if (np4Var != null) {
+                                    List list2 = np4Var.w;
+                                    i3 = 0;
+                                    for (int i5 = 0; i5 < list2.size(); i5++) {
+                                        byte[] bArr4 = (byte[]) list2.get(i5);
+                                        System.arraycopy(bArr4, 0, bArr3, i3, bArr4.length);
+                                        i3 += bArr4.length;
+                                    }
+                                } else {
+                                    i3 = 0;
+                                }
+                                byteBuffer.get(bArr3, i3, byteBuffer.remaining());
+                                longSparseArray.put(j2, bArr3);
+                                while (longSparseArray.size() > this.f) {
+                                    longSparseArray.removeAt(0);
+                                }
+                            }
+                            if (j2 > j) {
+                                break;
+                            }
+                            z2 = z;
+                            bArr2 = null;
+                        }
+                    }
+                }
+                long j4 = ab3Var.e;
+                int size = longSparseArray.size() - 1;
+                while (true) {
+                    if (size < 0) {
+                        bArr = null;
+                        break;
+                    }
+                    if (longSparseArray.keyAt(size) <= j4) {
+                        bArr = (byte[]) longSparseArray.valueAt(size);
+                        break;
+                    }
+                    size--;
+                }
+                if (bArr != null) {
+                    this.h = bArr;
+                }
+                byte[] bArr5 = this.h;
+                if (bArr5 != null) {
+                    int length = bArr5.length;
+                    ByteBuffer byteBuffer2 = ab3Var.f;
+                    if (byteBuffer2 == null || byteBuffer2.capacity() < length) {
+                        ab3Var.f = ByteBuffer.allocate(length);
+                    } else {
+                        ab3Var.f.clear();
+                    }
+                    ab3Var.f.put(bArr5);
+                    ab3Var.addFlag(TLObject.FLAG_28);
+                    return p;
+                }
+            }
+        }
+        return p;
     }
 }

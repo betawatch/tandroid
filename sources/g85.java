@@ -1,36 +1,38 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g85 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ id b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ Object d;
+public final class g85 extends ga9 {
+    public final /* synthetic */ db5 a;
 
-    public /* synthetic */ g85(Object obj, id idVar, EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = idVar;
-        this.c = editTextBoldCursor;
+    public g85(db5 db5Var) {
+        this.a = db5Var;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        id idVar = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                ((m85) obj).b.l1(null, idVar, editTextBoldCursor, true);
-                break;
-            default:
-                ((h85) obj).r1.b.l1(null, idVar, editTextBoldCursor, true);
-                break;
+    @Override // ga9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, ua9 ua9Var) {
+        int S = RecyclerView.S(view);
+        if (S >= 0) {
+            rect.setEmpty();
+            ya5 ya5Var = this.a.I1;
+            int i = ya5Var.H;
+            if (S < i || S >= ya5Var.I) {
+                return;
+            }
+            int i2 = S - i;
+            int i3 = db5.u5 ? 6 : 2;
+            int i4 = i2 % i3;
+            if (i4 == 0) {
+                rect.right = hm.L(2.0f);
+            } else if (i4 == i3 - 1) {
+                rect.left = hm.L(2.0f);
+            } else {
+                rect.left = hm.L(1.0f);
+            }
         }
     }
 }

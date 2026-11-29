@@ -1,27 +1,43 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class h9f implements o8f {
-    public final i26 a;
-    public final y7f b;
-
-    public h9f(Context context, y7f y7fVar) {
-        this.b = y7fVar;
-        q51 q51Var = q51.e;
-        h5c.b(context);
-        f5c c = h5c.a().c(q51Var);
-        if (q51.d.contains(new n34("json"))) {
-            new i26(new a3f(c, (byte) 4));
-        }
-        this.a = new i26(new a3f(c, (byte) 5));
+public abstract class h9f {
+    public void a(y7f y7fVar, y7f y7fVar2) {
+        y7fVar.b = y7fVar2;
     }
 
-    @Override // o8f
-    public final void a(rx rxVar) {
-        this.b.getClass();
-        ((g5c) this.a.get()).a(rxVar.b ? p90.a(rxVar.k()) : new p90(null, rxVar.k(), pm8.b, null), new grb((byte) 10));
+    public void b(y7f y7fVar, Thread thread) {
+        y7fVar.a = thread;
+    }
+
+    public boolean c(ycf ycfVar, gke gkeVar, gke gkeVar2) {
+        synchronized (ycfVar) {
+            if (ycfVar.b != gkeVar) {
+                return false;
+            }
+            ycfVar.b = gkeVar2;
+            return true;
+        }
+    }
+
+    public boolean d(ycf ycfVar, Object obj, Object obj2) {
+        synchronized (ycfVar) {
+            if (ycfVar.a != obj) {
+                return false;
+            }
+            ycfVar.a = obj2;
+            return true;
+        }
+    }
+
+    public boolean e(ycf ycfVar, y7f y7fVar, y7f y7fVar2) {
+        synchronized (ycfVar) {
+            if (ycfVar.c != y7fVar) {
+                return false;
+            }
+            ycfVar.c = y7fVar2;
+            return true;
+        }
     }
 }

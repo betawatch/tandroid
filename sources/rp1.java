@@ -1,26 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class rp1 implements ej8 {
-    public boolean a = true;
-    public final /* synthetic */ i49 b;
+import org.telegram.tgnet.TLRPC;
 
-    public rp1(i49 i49Var) {
-        this.b = i49Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rp1 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ zv1 b;
+    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
+    public final /* synthetic */ TLRPC.TL_error d;
+    public final /* synthetic */ TLRPC.User e;
+
+    public /* synthetic */ rp1(zv1 zv1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.TL_error tL_error, TLRPC.User user) {
+        this.b = zv1Var;
+        this.c = tL_attachMenuBot;
+        this.d = tL_error;
+        this.e = user;
     }
 
-    @Override // ej8
-    public final void a(float f, float f2) {
-        i49 i49Var = this.b;
-        if (f == 0.0f && !this.a) {
-            i49Var.p(false);
-            this.a = true;
-        } else if (f == 1.0f && this.a) {
-            i49Var.setAlpha(1.0f - f2);
-            if (f2 == 1.0f) {
-                this.a = false;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.User user = this.e;
+        TLRPC.TL_error tL_error = this.d;
+        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
+        zv1 zv1Var = this.b;
+        switch (b) {
+            case 0:
+                zv1Var.l9(tL_attachMenuBot, tL_error, user);
+                break;
+            default:
+                zv1Var.j9(tL_attachMenuBot, tL_error, user);
+                break;
         }
+    }
+
+    public /* synthetic */ rp1(zv1 zv1Var, TLRPC.TL_error tL_error, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user) {
+        this.b = zv1Var;
+        this.d = tL_error;
+        this.c = tL_attachMenuBot;
+        this.e = user;
     }
 }

@@ -1,74 +1,25 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final class na4 {
-    public final y94 a;
-    public ha4 b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public e g;
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final byte e;
 
-    public na4(su3 su3Var, y94 y94Var) {
-        this.a = y94Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public na4(int i, int i2, String str, String str2) {
+        this.a = (byte) 1;
+        this.b = i;
+        this.c = str;
+        this.d = str2;
+        this.e = i2;
     }
 
-    public final void a(ha4 ha4Var, boolean z, boolean z2) {
-        b();
-        this.b = ha4Var;
-        this.c = SystemClock.uptimeMillis();
-        this.d = z;
-        this.e = z && z2;
-        this.g = null;
-        this.f = true;
-    }
-
-    public final void b() {
-        ha4 ha4Var = this.b;
-        if (ha4Var != null) {
-            this.b = null;
-            Integer valueOf = this.e ? Integer.valueOf((int) (SystemClock.uptimeMillis() - this.c)) : null;
-            String str = this.a.b;
-            if (ha4Var == ea4.h) {
-                ea4.h = null;
-            }
-            ha4Var.i = valueOf;
-            if (str != null) {
-                ea4.e.postRunnable(new x94(str, ha4Var, (byte) 0));
-            }
-        }
-    }
-
-    public final void c(boolean z, boolean z2, boolean z3, e eVar) {
-        boolean z4 = false;
-        boolean z5 = this.b != null && SystemClock.uptimeMillis() - this.c >= 3600000;
-        ha4 ha4Var = this.b;
-        if (ha4Var != null && (!z || z5)) {
-            this.e = true;
-        }
-        if (ha4Var != null && !z && this.g == null) {
-            this.g = eVar;
-        }
-        e eVar2 = this.g;
-        if (eVar2 != null && eVar != eVar2) {
-            z4 = true;
-        }
-        if (ha4Var != null && this.e && (z5 || (!this.d ? !((!z2 || this.f) && !z4) : !z3))) {
-            b();
-        }
-        this.f = z2;
-    }
-
-    public final void d(long j) {
-        if (this.b != null) {
-            if (!(this.d && this.e) && j >= this.c + 1000) {
-                b();
-            }
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public na4(int i) {
+        this.a = i;
     }
 }

@@ -4,22 +4,22 @@ import android.content.Context;
 import android.net.Uri;
 import android.util.LongSparseArray;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ExtendedDefaultDataSourceFactory implements f73 {
-    private final f73 baseDataSourceFactory;
+public final class ExtendedDefaultDataSourceFactory implements n83 {
+    private final n83 baseDataSourceFactory;
     private final Context context;
-    private final v2c listener;
+    private final w5c listener;
     private final LongSparseArray<Uri> mtprotoUris;
 
-    public ExtendedDefaultDataSourceFactory(Context context, v2c v2cVar, f73 f73Var) {
+    public ExtendedDefaultDataSourceFactory(Context context, w5c w5cVar, n83 n83Var) {
         this.mtprotoUris = new LongSparseArray<>();
         this.context = context.getApplicationContext();
-        this.listener = v2cVar;
-        this.baseDataSourceFactory = f73Var;
+        this.listener = w5cVar;
+        this.baseDataSourceFactory = n83Var;
     }
 
-    @Override // f73
+    @Override // n83
     public ExtendedDefaultDataSource createDataSource() {
         return new ExtendedDefaultDataSource(this.context, this.listener, this.baseDataSourceFactory.createDataSource(), this.mtprotoUris);
     }
@@ -32,15 +32,15 @@ public final class ExtendedDefaultDataSourceFactory implements f73 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public ExtendedDefaultDataSourceFactory(Context context, String str, v2c v2cVar) {
-        this(context, v2cVar, r0);
-        vh4 vh4Var = new vh4((byte) 5);
-        vh4Var.d = str;
-        vh4Var.c = v2cVar;
-        vh4Var.a = true;
+    public ExtendedDefaultDataSourceFactory(Context context, String str, w5c w5cVar) {
+        this(context, w5cVar, r0);
+        bj4 bj4Var = new bj4((byte) 5);
+        bj4Var.d = str;
+        bj4Var.c = w5cVar;
+        bj4Var.a = true;
     }
 
     public ExtendedDefaultDataSourceFactory(Context context, String str) {
-        this(context, str, (v2c) null);
+        this(context, str, (w5c) null);
     }
 }

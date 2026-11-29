@@ -1,75 +1,7 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class i32 extends d79 {
-    public final /* synthetic */ byte f3;
-    public final Paint g3;
-    public final /* synthetic */ u32 h3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i32(u32 u32Var, Context context, vnb vnbVar, byte b) {
-        super(context, vnbVar);
-        this.f3 = b;
-        switch (b) {
-            case 1:
-                this.h3 = u32Var;
-                super(context, vnbVar);
-                this.g3 = new Paint();
-                break;
-            default:
-                this.h3 = u32Var;
-                this.g3 = new Paint();
-                break;
-        }
-    }
-
-    @Override // d79, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.f3;
-        Paint paint = this.g3;
-        float f = 2.1474836E9f;
-        u32 u32Var = this.h3;
-        switch (b) {
-            case 0:
-                if (u32Var.n == 2 && getChildCount() > 0) {
-                    for (int i = 0; i < getChildCount(); i++) {
-                        if (getChildAt(i).getY() < f) {
-                            f = getChildAt(i).getY();
-                        }
-                    }
-                    paint.setColor(aob.w0(null, aob.h5, false));
-                }
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                if (u32Var.n == 1 && getChildCount() > 0) {
-                    for (int i2 = 0; i2 < getChildCount(); i2++) {
-                        if (getChildAt(i2).getY() < f) {
-                            f = getChildAt(i2).getY();
-                        }
-                    }
-                    paint.setColor(aob.w0(null, aob.h5, false));
-                }
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // d79, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 0:
-                if (this.h3.n == 0) {
-                    break;
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
+public interface i32 {
+    void d(boolean z);
 }

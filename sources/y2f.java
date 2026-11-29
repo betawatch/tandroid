@@ -1,21 +1,88 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class y2f {
-    public static void a(Window window) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 35) {
-            mka.t(window);
-        } else if (i >= 30) {
-            mka.s(window);
-        } else {
-            View decorView = window.getDecorView();
-            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
+public final class y2f implements x4f {
+    public final qle a;
+    public final m7f b;
+    public final wse c;
+
+    public y2f(m7f m7fVar, wse wseVar, qle qleVar) {
+        this.b = m7fVar;
+        wseVar.getClass();
+        this.c = wseVar;
+        this.a = qleVar;
+    }
+
+    @Override // x4f
+    public final boolean a(Object obj) {
+        this.c.getClass();
+        ht2.u(obj);
+        throw null;
+    }
+
+    @Override // x4f
+    public final void b(Object obj) {
+        this.b.getClass();
+        ((nve) obj).zzb.e = false;
+        this.c.getClass();
+        ht2.u(obj);
+        throw null;
+    }
+
+    @Override // x4f
+    public final void c(Object obj, byte[] bArr, int i, int i2, uid uidVar) {
+        nve nveVar = (nve) obj;
+        if (nveVar.zzb == q7f.f) {
+            nveVar.zzb = q7f.b();
         }
+        obj.getClass();
+        throw new ClassCastException();
+    }
+
+    @Override // x4f
+    public final void d(Object obj, ptd ptdVar) {
+        this.c.getClass();
+        ht2.u(obj);
+        throw null;
+    }
+
+    @Override // x4f
+    public final void e(nve nveVar, nve nveVar2) {
+        f5f.h(this.b, nveVar, nveVar2);
+    }
+
+    @Override // x4f
+    public final boolean f(nve nveVar, nve nveVar2) {
+        this.b.getClass();
+        return nveVar.zzb.equals(nveVar2.zzb);
+    }
+
+    @Override // x4f
+    public final int g(nve nveVar) {
+        this.b.getClass();
+        return nveVar.zzb.hashCode();
+    }
+
+    @Override // x4f
+    public final Object zza() {
+        return ((jve) ((nve) this.a).d(5)).e();
+    }
+
+    @Override // x4f
+    public final int zzb(Object obj) {
+        this.b.getClass();
+        q7f q7fVar = ((nve) obj).zzb;
+        int i = q7fVar.d;
+        if (i != -1) {
+            return i;
+        }
+        int i2 = 0;
+        for (int i3 = 0; i3 < q7fVar.a; i3++) {
+            int i4 = q7fVar.b[i3] >>> 3;
+            i2 += lre.i(3, (sqe) q7fVar.c[i3]) + lre.s(2, i4) + (lre.t(8) << 1);
+        }
+        q7fVar.d = i2;
+        return i2;
     }
 }

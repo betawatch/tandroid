@@ -1,13 +1,21 @@
 // default package
 
-import java.util.List;
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public interface ikf extends List {
-    Object b(int i);
+public final class ikf extends AbstractOwnableSynchronizer implements Runnable {
+    public final i9c a;
 
-    ikf zzd();
+    public /* synthetic */ ikf(i9c i9cVar) {
+        this.a = i9cVar;
+    }
 
-    List zzh();
+    public final String toString() {
+        return this.a.toString();
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+    }
 }

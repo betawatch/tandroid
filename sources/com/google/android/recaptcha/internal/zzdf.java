@@ -3,22 +3,22 @@ package com.google.android.recaptcha.internal;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class zzdf {
-    public static final rd3 zza(Task task) {
-        final vp2 a = xwd.a();
+    public static final bf3 zza(Task task) {
+        final br2 a = z0e.a();
         task.addOnCompleteListener(zzdd.zza, new OnCompleteListener() { // from class: com.google.android.recaptcha.internal.zzdc
             @Override // com.google.android.gms.tasks.OnCompleteListener
             public final void onComplete(Task task2) {
-                kx2 kx2Var = up2.this;
+                Object obj = ar2.this;
                 Exception exception = task2.getException();
                 if (exception != null) {
-                    ((vp2) kx2Var).P(exception);
+                    ((br2) obj).P(exception);
                 } else if (task2.isCanceled()) {
-                    ((sv5) kx2Var).cancel(null);
+                    ((ox5) obj).cancel(null);
                 } else {
-                    ((vp2) kx2Var).B(task2.getResult());
+                    ((br2) obj).B(task2.getResult());
                 }
             }
         });

@@ -1,61 +1,59 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class dl6 {
-    public final bad a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class dl6 extends ReplacementSpan {
+    public final String a;
+    public final boolean b;
+    public final TextPaint c;
+    public final Paint d;
+    public final float e;
+    public final /* synthetic */ fl6 f;
 
-    public dl6(bad badVar) {
-        xve.h(badVar);
-        this.a = badVar;
+    public dl6(fl6 fl6Var, int i, boolean z) {
+        this.f = fl6Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.d = new Paint(1);
+        String valueOf = String.valueOf(i);
+        this.a = valueOf;
+        this.b = z;
+        textPaint.setTextSize(hm.N(11.0f));
+        textPaint.setTypeface(hm.o());
+        this.e = Math.max(hm.L(7.333f), textPaint.measureText(valueOf)) + hm.L(10.0f);
     }
 
-    public final void a(zm9 zm9Var) {
-        bad badVar = this.a;
-        try {
-            al5 al5Var = (al5) zm9Var.b;
-            hmf hmfVar = (hmf) badVar;
-            Parcel R = hmfVar.R();
-            jld.c(R, al5Var);
-            hmfVar.V(R, 18);
-        } catch (RemoteException e) {
-            p3d.i(e);
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float L = f + hm.L(5.0f);
+        float L2 = ((i3 + i5) / 2.0f) + hm.L(1.0f);
+        float L3 = hm.L(17.333f) / 2.0f;
+        int i6 = this.b ? brb.Fi : brb.U9;
+        fl6 fl6Var = this.f;
+        int themedColor = fl6Var.getThemedColor(i6);
+        Paint paint2 = this.d;
+        paint2.setColor(themedColor);
+        int themedColor2 = fl6Var.getThemedColor(brb.s8);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(themedColor2);
+        RectF rectF = hm.P;
+        float f2 = this.e;
+        rectF.set(L, L2 - L3, L + f2, L2 + L3);
+        canvas.drawRoundRect(rectF, L3, L3, paint2);
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        float f3 = L2 - ((fontMetrics.ascent + fontMetrics.descent) / 2.0f);
+        String str = this.a;
+        canvas.drawText(str, ((f2 - textPaint.measureText(str)) / 2.0f) + L, f3, textPaint);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof dl6)) {
-            return false;
-        }
-        try {
-            bad badVar = this.a;
-            bad badVar2 = ((dl6) obj).a;
-            hmf hmfVar = (hmf) badVar;
-            Parcel R = hmfVar.R();
-            jld.c(R, badVar2);
-            Parcel Q = hmfVar.Q(R, 16);
-            boolean z = Q.readInt() != 0;
-            Q.recycle();
-            return z;
-        } catch (RemoteException e) {
-            p3d.i(e);
-            return false;
-        }
-    }
-
-    public final int hashCode() {
-        try {
-            hmf hmfVar = (hmf) this.a;
-            Parcel Q = hmfVar.Q(hmfVar.R(), 17);
-            int readInt = Q.readInt();
-            Q.recycle();
-            return readInt;
-        } catch (RemoteException e) {
-            p3d.i(e);
-            return 0;
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) Math.ceil(hm.L(5.0f) + this.e);
     }
 }

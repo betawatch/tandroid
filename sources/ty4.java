@@ -1,13 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class ty4 {
-    public final oz4 a;
-    public final sy4 b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-    public ty4(oz4 oz4Var, sy4 sy4Var) {
-        this.a = oz4Var;
-        this.b = sy4Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ty4 extends dbc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        dbc.h(new ty4());
+    }
+
+    @Override // dbc
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        w5a w5aVar = (w5a) view;
+        w5aVar.setUser((TLRPC.User) ebcVar.H);
+        CharSequence charSequence = ebcVar.n;
+        if (charSequence != null) {
+            w5aVar.setSubtitle(charSequence);
+            w5aVar.setSubtitleColorKey(brb.r5);
+        }
+        w5aVar.setOptions(ebcVar.E);
+        w5aVar.setDivider(z);
+    }
+
+    @Override // dbc
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        w5a w5aVar = new w5a(context, false, false, wqbVar, false);
+        w5aVar.setCellBackgroundVisible(false);
+        return w5aVar;
     }
 }

@@ -1,74 +1,52 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.tgnet.tl.TL_stats;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class r1b {
-    public String A;
-    public boolean B;
-    public boolean C;
-    public String D;
-    public String E;
-    public String F;
-    public boolean G;
-    public boolean H;
-    public String a;
-    public String b;
-    public String c;
+public final class r1b extends FrameLayout {
+    public final jo a;
+    public final ImageView b;
+    public int c;
     public boolean d;
-    public String e;
-    public String f;
-    public String g;
-    public boolean h;
-    public String i;
-    public String j;
-    public String k;
-    public boolean l;
-    public String m;
-    public String n;
-    public String o;
-    public String p;
-    public String q;
-    public boolean r;
-    public boolean s;
-    public String t;
-    public String u;
-    public String v;
-    public boolean w;
-    public boolean x;
-    public String y;
-    public String z;
 
-    public static lyc a(TL_stats.TL_statsAbsValueAndPrev tL_statsAbsValueAndPrev) {
-        String str;
-        double d = tL_statsAbsValueAndPrev.current;
-        double d2 = tL_statsAbsValueAndPrev.previous;
-        int i = (int) (d - d2);
-        float abs = d2 == 0.0d ? 0.0f : Math.abs((i / ((float) d2)) * 100.0f);
-        String o0 = hl.o0((int) tL_statsAbsValueAndPrev.current, 0);
-        boolean z = true;
-        if (i != 0 && abs != 0.0f) {
-            int i2 = (int) abs;
-            if (abs == i2) {
-                Locale locale = Locale.ENGLISH;
-                str = ((i > 0 ? "+" : "") + hl.o0(i, 0)) + " (" + i2 + "%)";
-            } else {
-                str = String.format(Locale.ENGLISH, "%s (%.1f%s)", (i > 0 ? "+" : "") + hl.o0(i, 0), Float.valueOf(abs), "%");
-            }
+    public r1b(Context context) {
+        super(context);
+        jo joVar = new jo(context, false, false, false);
+        this.a = joVar;
+        joVar.getDrawable().r(true, true);
+        joVar.setTextSize(hm.L(15.0f));
+        addView(joVar, dve.i(-1.0f, -1.0f, 8388627, 22.0f, 0.0f, 58.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.arrow_more);
+        addView(imageView, dve.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 17.0f, 0.0f));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.d) {
+            canvas.drawRect(nd6.a0 ? 0.0f : hm.L(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (nd6.a0 ? hm.L(22.0f) : 0), getMeasuredHeight(), brb.j0);
         }
-        boolean z2 = i >= 0;
-        if (i == 0 && tL_statsAbsValueAndPrev.current == 0.0d) {
-            z = false;
-        }
-        Boolean valueOf = Boolean.valueOf(z2);
-        Boolean valueOf2 = Boolean.valueOf(z);
-        lyc lycVar = new lyc((byte) 15, false);
-        lycVar.b = o0;
-        lycVar.c = str;
-        lycVar.d = valueOf;
-        lycVar.e = valueOf2;
-        return lycVar;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(48.0f), TLObject.FLAG_30));
     }
 }

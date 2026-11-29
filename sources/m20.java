@@ -1,39 +1,100 @@
 // default package
 
-import j$.util.Objects;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class m20 {
-    public static final m20 e = new m20(-1, -1, -1);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class m20 extends t49 {
+    public final l20 E;
+    public final l20 F;
+    public long G;
+    public final /* synthetic */ float H;
+    public final /* synthetic */ i30 I;
+    public float r;
+    public float s;
+    public int w;
+    public long x;
+    public long y;
 
-    public m20(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = gcc.N(i3) ? gcc.u(i3) * i2 : -1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m20(i30 i30Var, Activity activity, float f) {
+        super(activity);
+        this.I = i30Var;
+        this.H = f;
+        this.w = 0;
+        this.E = new l20(this, (byte) 0);
+        this.F = new l20(this, (byte) 1);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof m20)) {
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.addAction(16);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0028, code lost:
+    
+        if (r6 != 3) goto L19;
+     */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        i30 i30Var = this.I;
+        m20 m20Var = i30Var.D1;
+        if (i30Var.M1.x || i30Var.A2 == 1) {
             return false;
         }
-        m20 m20Var = (m20) obj;
-        return this.a == m20Var.a && this.b == m20Var.b && this.c == m20Var.c;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        return "AudioFormat[sampleRate=" + this.a + ", channelCount=" + this.b + ", encoding=" + this.c + ']';
+        float rawX = motionEvent.getRawX();
+        float rawY = motionEvent.getRawY();
+        int action = motionEvent.getAction();
+        l20 l20Var = this.E;
+        if (action == 0) {
+            this.r = rawX;
+            this.s = rawY;
+            this.G = System.currentTimeMillis();
+            i30Var.A2 = 0;
+            hm.d3(l20Var, 300L);
+            if (getBackground() != null) {
+                getBackground().setHotspot(this.r, this.s);
+            }
+            setPressed(true);
+            return true;
+        }
+        if (action != 1) {
+            if (action == 2) {
+                float f = rawX - this.r;
+                float f2 = rawY - this.s;
+                float f3 = (f2 * f2) + (f * f);
+                float f4 = this.H;
+                if (f3 > f4 * f4 && i30Var.A2 == 0) {
+                    hm.r(l20Var);
+                    setPressed(false);
+                }
+            }
+            return true;
+        }
+        hm.r(l20Var);
+        l20 l20Var2 = this.F;
+        hm.r(l20Var2);
+        if (i30Var.A2 == 0 && motionEvent.getAction() == 1 && System.currentTimeMillis() - this.G < 300) {
+            MediaController.z().Y();
+            m20Var.setProgress(0.0f);
+            m20Var.d();
+        }
+        if (this.w > 0) {
+            this.y = 0L;
+            l20Var2.run();
+            MediaController.z().e0();
+        }
+        i30Var.B2 = -1.0f;
+        setPressed(false);
+        i30Var.A2 = 0;
+        this.w = 0;
+        return true;
     }
 }

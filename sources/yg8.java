@@ -1,97 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.app.Activity;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class yg8 extends View {
-    public final Drawable a;
-    public final fm0 b;
-    public final byte c;
-    public zg8 d;
+public final class yg8 extends TextureView implements TextureView.SurfaceTextureListener {
+    public SurfaceTexture a;
+    public TextureView.SurfaceTextureListener b;
+    public Runnable c;
+    public long d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public yg8(Context context, int i) {
-        super(context);
-        this.b = new fm0(380L, this, k43.h);
-        this.c = i;
-        Drawable e = c00.e(context, R.drawable.outline_poll_attach_24);
-        this.a = e;
-        yob.x(this, e, aob.o7, null, PorterDuff.Mode.SRC_IN);
+    public yg8(Activity activity) {
+        super(activity);
+        setOpaque(false);
+        super.setSurfaceTextureListener(this);
     }
 
-    public final void a(zg8 zg8Var, boolean z) {
-        zg8 zg8Var2;
-        zg8 zg8Var3;
-        this.b.a(zg8Var != null, z);
-        if (isAttachedToWindow() && (zg8Var3 = this.d) != null) {
-            zg8Var3.b();
-        }
-        this.d = zg8Var;
-        if (!isAttachedToWindow() || (zg8Var2 = this.d) == null) {
-            return;
-        }
-        zg8Var2.a(this);
-    }
-
-    @Override // android.view.View
+    @Override // android.view.TextureView, android.view.View
     public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        zg8 zg8Var = this.d;
-        if (zg8Var != null) {
-            zg8Var.a(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        zg8 zg8Var = this.d;
-        if (zg8Var != null) {
-            zg8Var.b();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float f = this.b.e;
-        if (f < 1.0f) {
-            canvas.save();
-            float f2 = 1.0f - f;
-            canvas.scale(f2, f2, width, height);
-            this.a.draw(canvas);
-            canvas.restore();
-        }
-        if (f > 0.0f) {
-            float f3 = this.c;
-            int L = hl.L(f3);
-            int width2 = (getWidth() - L) / 2;
-            int height2 = (getHeight() - L) / 2;
-            canvas.save();
-            canvas.translate(width2, height2);
-            canvas.scale(f, f, hl.L(f3) / 2.0f, hl.L(f3) / 2.0f);
-            zg8 zg8Var = this.d;
-            if (zg8Var != null) {
-                zg8Var.c(canvas, hl.L(f3), hl.L(f3));
+        if (this.a != null) {
+            SurfaceTexture surfaceTexture = getSurfaceTexture();
+            SurfaceTexture surfaceTexture2 = this.a;
+            if (surfaceTexture != surfaceTexture2) {
+                setSurfaceTexture(surfaceTexture2);
             }
-            canvas.restore();
+        }
+        super.onAttachedToWindow();
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        this.a = surfaceTexture;
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
         }
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        int L = hl.L(24.0f);
-        int i5 = (i - L) / 2;
-        int i6 = (i2 - L) / 2;
-        this.a.setBounds(i5, i6, i5 + L, L + i6);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        if (surfaceTexture == this.a) {
+            post(new h78(this, surfaceTexture, (byte) 14));
+            return false;
+        }
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
+        }
+        if (this.c != null) {
+            if (this.d == 0 || surfaceTexture.getTimestamp() != this.d) {
+                Runnable runnable = this.c;
+                this.c = null;
+                runnable.run();
+            }
+        }
+    }
+
+    public void setFirstFrameCallback(Runnable runnable) {
+        this.c = runnable;
+        SurfaceTexture surfaceTexture = this.a;
+        this.d = surfaceTexture != null ? surfaceTexture.getTimestamp() : 0L;
+    }
+
+    @Override // android.view.TextureView
+    public void setSurfaceTextureListener(TextureView.SurfaceTextureListener surfaceTextureListener) {
+        this.b = surfaceTextureListener;
     }
 }

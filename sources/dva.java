@@ -1,406 +1,212 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.content.SharedPreferences;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public class dva {
-    public boolean B;
-    public Matrix[] C;
-    public float[][] D;
-    public int[] E;
-    public float[] F;
-    public boolean G;
-    public boolean M;
-    public vnb O;
-    public long Q;
-    public long R;
-    public boolean g;
-    public boolean h;
-    public qcc l;
-    public boolean m;
-    public final short p;
-    public boolean q;
-    public int z;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public Bitmap[] d = new Bitmap[3];
-    public boolean[] e = new boolean[3];
-    public boolean[] f = new boolean[3];
-    public final Paint i = new Paint();
-    public float j = 0.0f;
-    public float k = 0.0f;
-    public final ArrayList n = new ArrayList();
-    public float o = 1.0f;
-    public byte r = 14;
-    public byte s = 12;
-    public byte t = 10;
-    public float u = 0.85f;
-    public float v = 0.85f;
-    public float w = 0.9f;
-    public short x = 2000;
-    public short y = 1000;
-    public final float A = 1000.0f / hl.r;
-    public boolean H = false;
-    public boolean I = true;
-    public boolean J = false;
-    public boolean K = false;
-    public boolean L = true;
-    public int N = -1;
-    public int P = aob.Lk;
-    public int S = 0;
+public final /* synthetic */ class dva implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ dva(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public dva(int i) {
-        this.p = i;
-        this.B = i < 50;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:110:0x028d  */
-    /* JADX WARN: Removed duplicated region for block: B:122:0x030a  */
-    /* JADX WARN: Removed duplicated region for block: B:124:0x0331 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:130:0x02e8  */
+    /* JADX WARN: Removed duplicated region for block: B:82:0x0209  */
+    @Override // org.telegram.tgnet.RequestDelegate
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a() {
-        int i;
-        int L;
-        int i2 = 6;
-        int i3 = 3;
-        if (this.N == 43) {
-            if (this.d.length != 6) {
-                this.d = new Bitmap[6];
-            }
-            if (this.e.length != 6) {
-                this.e = new boolean[6];
-            }
-            if (this.f.length != 6) {
-                this.f = new boolean[6];
-            }
-            i = 6;
-        } else {
-            i = 3;
-        }
-        int i4 = 0;
-        while (i4 < i) {
-            float f = this.u;
-            if (i4 == 0) {
-                L = hl.L(this.r);
-            } else if (i4 == 1) {
-                f = this.v;
-                L = hl.L(this.s);
-            } else {
-                f = this.w;
-                L = hl.L(this.t);
-            }
-            int i5 = this.N;
-            if (i5 == 9) {
-                this.d[i4] = hgb.d(i4 == 0 ? R.raw.premium_object_folder : i4 == 1 ? R.raw.premium_object_bubble : R.raw.premium_object_settings, L, L, vm2.o(aob.v0(this.P, this.O), 30));
-                this.e[i4] = true;
-            } else {
-                int i6 = R.raw.premium_object_star2;
-                if (i5 == 27) {
-                    if (i4 == 0) {
-                        i6 = R.raw.filled_messages_paid;
-                    } else if (i4 == 1) {
-                        i6 = R.raw.filled_crown_on;
-                    }
-                    this.d[i4] = hgb.d(i6, L, L, vm2.o(aob.v0(this.P, this.O), 30));
-                    this.e[i4] = true;
-                } else {
-                    int i7 = R.raw.premium_object_like;
-                    if (i5 == 11 || i5 == 4) {
-                        if (i4 == 0) {
-                            i7 = R.raw.premium_object_smile1;
-                        } else if (i4 == 1) {
-                            i7 = R.raw.premium_object_smile2;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        String str;
+        String str2;
+        String str3;
+        JSONException jSONException;
+        long[] jArr;
+        byte b = this.a;
+        byte b2 = 1;
+        byte b3 = 28;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                sxa sxaVar = (sxa) obj2;
+                TL_stars.InputSavedStarGift inputSavedStarGift = (TL_stars.InputSavedStarGift) obj;
+                if (tLObject instanceof TLRPC.Updates) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    ye7.t1(sxaVar.a).k4(updates.users, false);
+                    ye7.t1(sxaVar.a).d4(updates.chats, false);
+                }
+                hm.c3(new as8((kp7) sxaVar, tL_error, tLObject, (Object) inputSavedStarGift, (byte) 29));
+                break;
+            case 1:
+                hm.c3(new cu9(tLObject, (f) obj2, (String) obj, b3));
+                break;
+            case 2:
+                hm.c3(new cu9(obj2, (Object) tLObject, obj, (byte) 29));
+                break;
+            case 3:
+                hm.c3(new vh1((e0b) obj2, tLObject, tL_error, (rfc) obj));
+                break;
+            case 4:
+                c4b c4bVar = (c4b) obj2;
+                jfc jfcVar = (jfc) obj;
+                byte b4 = c4bVar.i;
+                String str4 = null;
+                if (tL_error == null) {
+                    if (tLObject instanceof TL_stats.TL_statsGraph) {
+                        try {
+                            ol1 f0 = q4b.f0(new JSONObject(((TL_stats.TL_statsGraph) tLObject).json.data), b4, c4bVar.m);
+                            try {
+                                str4 = ((TL_stats.TL_statsGraph) tLObject).zoom_token;
+                                if (b4 == 4 && (jArr = f0.a) != null && jArr.length > 0) {
+                                    long j = jArr[jArr.length - 1];
+                                    c4bVar.e = new dta(f0, j);
+                                    c4bVar.c = j;
+                                }
+                                str3 = str4;
+                                str4 = f0;
+                            } catch (JSONException e) {
+                                jSONException = e;
+                                str3 = str4;
+                                str4 = f0;
+                                jSONException.printStackTrace();
+                                if (tLObject instanceof TL_stats.TL_statsGraphError) {
+                                }
+                                str = str4;
+                                str2 = str3;
+                                hm.c3(new gwa((Object) c4bVar, (Object) str, (Object) str2, (Object) jfcVar, (byte) 2));
+                                return;
+                            }
+                        } catch (JSONException e2) {
+                            jSONException = e2;
+                            str3 = null;
                         }
-                        this.d[i4] = hgb.d(i7, L, L, vm2.o(aob.v0(this.P, this.O), 30));
-                        this.e[i4] = true;
                     } else {
-                        int i8 = R.raw.premium_object_user;
-                        if (i5 == 22) {
-                            if (i4 != 0) {
-                                i8 = i4 == 1 ? R.raw.cache_photos : R.raw.cache_profile_photos;
-                            }
-                            this.d[i4] = hgb.d(i8, L, L, vm2.o(aob.v0(this.P, this.O), 30));
-                            this.e[i4] = true;
-                        } else if (i5 == i3) {
-                            if (i4 == 0) {
-                                i7 = R.raw.premium_object_adsbubble;
-                            } else if (i4 != 1) {
-                                i7 = R.raw.premium_object_noads;
-                            }
-                            this.d[i4] = hgb.d(i7, L, L, vm2.o(aob.v0(this.P, this.O), 30));
-                            this.e[i4] = true;
-                        } else if (i5 == 7) {
-                            if (i4 == 0) {
-                                i8 = R.raw.premium_object_video2;
-                            } else if (i4 == 1) {
-                                i8 = R.raw.premium_object_video;
-                            }
-                            this.d[i4] = hgb.d(i8, L, L, vm2.o(aob.v0(this.P, this.O), 30));
-                            this.e[i4] = true;
-                        } else if (i5 == 43) {
-                            this.d[i4] = hgb.d(i4 == 0 ? R.raw.premium_object_list : i4 == 1 ? R.raw.premium_object_math : i4 == 2 ? R.raw.premium_object_table : i4 == i3 ? R.raw.premium_object_superscript : i4 == 4 ? R.raw.premium_object_bold : R.raw.premium_object_code, L, L, vm2.o(aob.v0(this.P, this.O), 30));
-                            this.e[i4] = true;
-                        } else if (i5 == 1001) {
-                            this.d[i4] = hgb.d(R.raw.premium_object_fire, L, L, vm2.o(aob.v0(this.P, this.O), 30));
-                            this.e[i4] = true;
-                        } else if (i5 == 1002) {
-                            this.d[i4] = hgb.d(R.raw.premium_object_star2, L, L, vm2.o(aob.v0(this.P, this.O), 30));
-                            this.e[i4] = true;
-                        } else if (i5 == 24) {
-                            this.d[i4] = hgb.d(i4 == 0 ? R.raw.premium_object_tag : i4 == 1 ? R.raw.premium_object_check : R.raw.premium_object_star, L, L, vm2.o(aob.v0(this.P, this.O), 30));
-                            this.e[i4] = true;
-                        } else if (i5 == 28) {
-                            if (i4 == 0) {
-                                this.d[i4] = hgb.d(R.raw.filled_premium_dollar, L, L, vm2.o(aob.v0(this.P, this.O), jn7.d4));
-                                this.f[i4] = true;
-                            }
-                            Bitmap createBitmap = Bitmap.createBitmap(L, L, Bitmap.Config.ARGB_8888);
-                            this.d[i4] = createBitmap;
-                            Canvas canvas = new Canvas(createBitmap);
-                            if (this.N == i2 || !(i4 == 1 || i4 == 2)) {
-                                Path path = new Path();
-                                float f2 = L >> 1;
-                                int i9 = (int) (f * f2);
-                                path.moveTo(0.0f, f2);
-                                float f3 = i9;
-                                path.lineTo(f3, f3);
-                                path.lineTo(f2, 0.0f);
-                                float f4 = L - i9;
-                                path.lineTo(f4, f3);
-                                float f5 = L;
-                                path.lineTo(f5, f2);
-                                path.lineTo(f4, f4);
-                                path.lineTo(f2, f5);
-                                path.lineTo(f3, f4);
-                                path.lineTo(0.0f, f2);
-                                path.close();
-                                Paint paint = new Paint();
-                                if (this.q) {
-                                    paint.setColor(b());
-                                    if (this.L) {
-                                        paint.setPathEffect(new CornerPathEffect(hl.N(this.r / 5.0f)));
-                                    }
-                                    canvas.drawPath(path, paint);
-                                } else {
-                                    if (L >= hl.L(10.0f)) {
-                                        bl8.d().f(L * (-2), 0.0f, L, L);
-                                    } else {
-                                        bl8.d().f(L * (-4), 0.0f, L, L);
-                                    }
-                                    Paint e = bl8.d().e();
-                                    if (this.L) {
-                                        e.setPathEffect(new CornerPathEffect(hl.N(this.r / 5.0f)));
-                                    }
-                                    if (this.K) {
-                                        e.setAlpha(jn7.d4);
-                                    } else if (this.J) {
-                                        e.setAlpha(60);
-                                    } else {
-                                        e.setAlpha(jn7.E1);
-                                    }
-                                    canvas.drawPath(path, e);
-                                    e.setPathEffect(null);
-                                    e.setAlpha(jn7.d4);
-                                }
-                                if (!this.J) {
-                                    Utilities.stackBlurBitmap(createBitmap, 2);
-                                }
-                            } else {
-                                Drawable drawable = a.b.getDrawable(R.drawable.msg_premium_liststar);
-                                drawable.setColorFilter(new PorterDuffColorFilter(aob.v0(this.P, this.O), PorterDuff.Mode.MULTIPLY));
-                                drawable.setBounds(0, 0, L, L);
-                                drawable.draw(canvas);
-                            }
-                        } else {
-                            if (i5 == 105 && i4 == 0) {
-                                this.d[i4] = hgb.d(R.raw.premium_object_star2, L, L, b());
-                            }
-                            Bitmap createBitmap2 = Bitmap.createBitmap(L, L, Bitmap.Config.ARGB_8888);
-                            this.d[i4] = createBitmap2;
-                            Canvas canvas2 = new Canvas(createBitmap2);
-                            if (this.N == i2) {
-                            }
-                            Path path2 = new Path();
-                            float f22 = L >> 1;
-                            int i92 = (int) (f * f22);
-                            path2.moveTo(0.0f, f22);
-                            float f32 = i92;
-                            path2.lineTo(f32, f32);
-                            path2.lineTo(f22, 0.0f);
-                            float f42 = L - i92;
-                            path2.lineTo(f42, f32);
-                            float f52 = L;
-                            path2.lineTo(f52, f22);
-                            path2.lineTo(f42, f42);
-                            path2.lineTo(f22, f52);
-                            path2.lineTo(f32, f42);
-                            path2.lineTo(0.0f, f22);
-                            path2.close();
-                            Paint paint2 = new Paint();
-                            if (this.q) {
-                            }
-                            if (!this.J) {
-                            }
-                        }
+                        str3 = null;
                     }
+                    if (tLObject instanceof TL_stats.TL_statsGraphError) {
+                        c4bVar.l = false;
+                        c4bVar.a = true;
+                        c4bVar.b = ((TL_stats.TL_statsGraphError) tLObject).error;
+                    }
+                    str = str4;
+                    str2 = str3;
+                } else {
+                    str = null;
+                    str2 = null;
                 }
-            }
-            i4++;
-            i2 = 6;
-            i3 = 3;
-        }
-    }
-
-    public int b() {
-        int i = this.N;
-        int i2 = this.P;
-        vnb vnbVar = this.O;
-        return i == 100 ? vm2.o(aob.v0(i2, vnbVar), jn7.d3) : aob.v0(i2, vnbVar);
-    }
-
-    public final void c() {
-        a();
-        boolean z = this.G;
-        short s = this.p;
-        if (z) {
-            int length = this.d.length;
-            this.C = new Matrix[length];
-            this.D = new float[length][];
-            this.E = new int[length];
-            this.F = new float[length];
-            for (int i = 0; i < length; i++) {
-                this.C[i] = new Matrix();
-                this.D[i] = new float[s << 1];
-            }
-        }
-        ArrayList arrayList = this.n;
-        if (arrayList.isEmpty()) {
-            for (int i2 = 0; i2 < s; i2++) {
-                arrayList.add(new cva(this));
-            }
-        }
-    }
-
-    public final void d(Canvas canvas) {
-        e(canvas, 1.0f);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x0018, code lost:
-    
-        if (r5 > 50) goto L6;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void e(Canvas canvas, float f) {
-        int i;
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.R;
-        long j2 = j >= 4 ? 50L : 4L;
-        j = j2;
-        boolean z = this.G;
-        ArrayList arrayList = this.n;
-        if (z) {
-            RectF rectF = this.a;
-            float centerX = rectF.centerX() + 0.0f;
-            float centerY = rectF.centerY() + this.k;
-            int i2 = 0;
-            while (true) {
-                Matrix[] matrixArr = this.C;
-                if (i2 >= matrixArr.length) {
+                hm.c3(new gwa((Object) c4bVar, (Object) str, (Object) str2, (Object) jfcVar, (byte) 2));
+                break;
+            case 5:
+                hm.c3(new gwa(obj2, (Object) tLObject, obj, (Object) tL_error, (byte) 3));
+                break;
+            case 6:
+                hm.c3(new gwa(obj2, (Object) tL_error, (Object) tLObject, obj, (byte) 6));
+                break;
+            case 7:
+                hm.c3(new gwa(obj2, (Object) tL_error, (Object) tLObject, obj, (byte) 5));
+                break;
+            case 8:
+                v7b v7bVar = (v7b) obj2;
+                TLRPC.TL_messages_searchStickerSets tL_messages_searchStickerSets = (TLRPC.TL_messages_searchStickerSets) obj;
+                if (tLObject instanceof TLRPC.TL_messages_foundStickerSets) {
+                    hm.c3(new kza(v7bVar, tL_messages_searchStickerSets, (TLRPC.TL_messages_foundStickerSets) tLObject, (byte) 7));
                     break;
                 }
-                float[] fArr = this.F;
-                float f2 = ((j / ((i2 * 10000.0f) + 40000.0f)) * 360.0f) + fArr[i2];
-                fArr[i2] = f2;
-                matrixArr[i2].setRotate(f2, centerX, centerY);
-                this.E[i2] = 0;
-                i2++;
-            }
-            i = 0;
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                cva cvaVar = (cva) arrayList.get(i3);
-                dva dvaVar = cvaVar.t;
-                int[] iArr = dvaVar.E;
-                int i4 = cvaVar.l;
-                int i5 = iArr[i4];
-                float[] fArr2 = dvaVar.D[i4];
-                int i6 = i5 << 1;
-                fArr2[i6] = cvaVar.d;
-                fArr2[i6 + 1] = cvaVar.e;
-                iArr[i4] = i5 + 1;
-            }
-            int i7 = 0;
-            while (true) {
-                Matrix[] matrixArr2 = this.C;
-                if (i7 >= matrixArr2.length) {
+                break;
+            case 9:
+                hm.c3(new kza((m8b) obj2, tLObject, (Runnable) obj, (byte) 9));
+                break;
+            case 10:
+                hm.c3(new gwa(obj2, (Object) tLObject, obj, (Object) tL_error, (byte) 7));
+                break;
+            case 11:
+                hm.c3(new kza((rcb) obj2, tLObject, (ye7) obj, (byte) 14));
+                break;
+            case 12:
+                hm.c3(new gwa(obj2, obj, (Object) tLObject, (Object) tL_error, (byte) 10));
+                break;
+            case 13:
+                hm.c3(new kza((arb) obj2, tLObject, (arb) obj, (byte) 20));
+                break;
+            case 14:
+                hm.c3(new kza((aub) obj2, (String) obj, tL_error, (byte) 22));
+                break;
+            case 15:
+                aub aubVar = (aub) obj2;
+                TL_account.updateTheme updatetheme = (TL_account.updateTheme) obj;
+                aubVar.getClass();
+                if (!(tLObject instanceof TLRPC.TL_theme)) {
+                    hm.c3(new kza(aubVar, tL_error, updatetheme, (byte) 21));
+                    break;
+                } else {
+                    hm.c3(new wbb((Object) aubVar, tLObject, (byte) 10));
                     break;
                 }
-                Matrix matrix = matrixArr2[i7];
-                float[] fArr3 = this.D[i7];
-                matrix.mapPoints(fArr3, 0, fArr3, 0, this.E[i7]);
-                this.E[i7] = 0;
-                i7++;
-            }
-        } else {
-            i = 0;
-        }
-        for (int i8 = i; i8 < arrayList.size(); i8++) {
-            cva cvaVar2 = (cva) arrayList.get(i8);
-            if (this.g) {
-                cvaVar2.a(canvas, this.Q, f);
-            } else {
-                cvaVar2.a(canvas, currentTimeMillis, f);
-            }
-            if (currentTimeMillis > cvaVar2.a) {
-                cvaVar2.b(currentTimeMillis);
-            }
-            if (this.H) {
-                if (!this.b.contains(cvaVar2.h, cvaVar2.i)) {
-                    cvaVar2.b(currentTimeMillis);
+            case 16:
+                hm.c3(new kza((yvb) obj2, tLObject, (SharedPreferences) obj, (byte) 24));
+                break;
+            case 17:
+                hm.c3(new kza((q2c) obj2, (String) obj, tLObject, b3));
+                break;
+            case 18:
+                hm.c3(new gwa(obj2, (Object) tL_error, (Object) tLObject, obj, (byte) 15));
+                break;
+            case 19:
+                hm.c3(new gwa(obj2, (Object) tLObject, obj, (Object) tL_error, (byte) 19));
+                break;
+            case 20:
+                rac racVar = (rac) obj2;
+                byte[] bArr = (byte[]) obj;
+                if (tL_error != null) {
+                    hm.c3(new lac(racVar, tL_error, (byte) 3));
+                    break;
+                } else {
+                    hm.c3(new jac(racVar, bArr, b2));
+                    break;
                 }
-            }
-        }
-        this.R = currentTimeMillis;
-    }
-
-    public final void f() {
-        long currentTimeMillis = System.currentTimeMillis();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.n;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            ((cva) arrayList.get(i)).b(currentTimeMillis);
-            i++;
-        }
-    }
-
-    public final void g() {
-        int v0 = aob.v0(this.P, this.O);
-        if (this.z != v0) {
-            this.z = v0;
-            a();
+            case 21:
+                hm.d3(new gwa(obj2, obj, (Object) tL_error, (Object) tLObject, (byte) 22), 2L);
+                break;
+            case 22:
+                hm.c3(new c9c((jmc) obj2, tLObject, (TL_stories.TL_stories_getStoriesViews) obj));
+                break;
+            case 23:
+                VoIPPreNotificationService.lambda$acknowledge$3((Context) obj2, (Runnable) obj, tLObject, tL_error);
+                break;
+            case 24:
+                ((VoIPService) obj2).lambda$startGroupCheckShortpoll$67((TL_phone.checkGroupCall) obj, tLObject, tL_error);
+                break;
+            case 25:
+                ((VoIPService) obj2).lambda$startOutgoingCall$10((byte[]) obj, tLObject, tL_error);
+                break;
+            case 26:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$35((k5) obj, tLObject, tL_error);
+                break;
+            case 27:
+                hm.c3(new msc((qyc) obj2, tLObject, (pyc) obj, tL_error, (byte) 6));
+                break;
+            default:
+                hm.c3(new xmc((czc) obj2, (int[]) obj, b3));
+                break;
         }
     }
 }

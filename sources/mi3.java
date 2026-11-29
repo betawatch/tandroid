@@ -1,99 +1,142 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.view.View;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class mi3 extends n1a {
-    public final /* synthetic */ d1a[] f2;
-    public final /* synthetic */ uj3 g2;
+public final /* synthetic */ class mi3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mi3(uj3 uj3Var, uj3 uj3Var2, Activity activity, Integer num, vnb vnbVar, d1a[] d1aVarArr) {
-        super(uj3Var2, activity, true, num, 0, vnbVar);
-        this.g2 = uj3Var;
-        this.f2 = d1aVarArr;
+    public /* synthetic */ mi3(bl3 bl3Var, ie ieVar, TLObject tLObject, TLRPC.User user, TLRPC.Chat chat, long j, TLRPC.TL_error tL_error, TLRPC.TL_messages_checkHistoryImportPeer tL_messages_checkHistoryImportPeer) {
+        this.a = (byte) 0;
+        this.c = bl3Var;
+        this.d = ieVar;
+        this.e = tLObject;
+        this.f = user;
+        this.h = chat;
+        this.b = j;
+        this.n = tL_error;
+        this.r = tL_messages_checkHistoryImportPeer;
     }
 
-    @Override // n1a
-    public final boolean F(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        int i;
-        if (tL_starGiftUnique == null) {
-            return true;
-        }
-        i = ((e) this.g2).currentAccount;
-        return jxa.v(i, false).k(tL_starGiftUnique.id) == null || uc7.e1().getInt("statusgiftpage", 0) >= 2;
-    }
-
-    @Override // n1a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        int i2;
-        int i3;
-        vnb vnbVar;
-        TLRPC.EmojiStatus emojiStatus;
-        d1a[] d1aVarArr = this.f2;
-        uj3 uj3Var = this.g2;
-        if (l == null) {
-            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
-        } else if (tL_starGiftUnique != null) {
-            i = ((e) uj3Var).currentAccount;
-            TL_stars.SavedStarGift k = jxa.v(i, false).k(tL_starGiftUnique.id);
-            if (k != null && uc7.e1().getInt("statusgiftpage", 0) < 2) {
-                uc7.e1().edit().putInt("statusgiftpage", uc7.e1().getInt("statusgiftpage", 0) + 1).apply();
-                Context context = getContext();
-                i2 = ((e) uj3Var).currentAccount;
-                i3 = ((e) uj3Var).currentAccount;
-                long e = yac.h(i3).e();
-                vnbVar = ((e) uj3Var).resourceProvider;
-                wua wuaVar = new wua(context, i2, e, vnbVar, null);
-                wuaVar.o2(k, null);
-                wuaVar.t2();
-                wuaVar.show();
-                d1a d1aVar = d1aVarArr[0];
-                if (d1aVar != null) {
-                    uj3Var.N0 = null;
-                    d1aVar.dismiss();
-                    return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
+        Object obj4 = this.f;
+        Object obj5 = this.e;
+        Object obj6 = this.d;
+        Object obj7 = this.c;
+        switch (b) {
+            case 0:
+                ((bl3) obj7).S3((ie) obj6, (TLObject) obj5, (TLRPC.User) obj4, (TLRPC.Chat) obj3, this.b, (TLRPC.TL_error) obj2, (TLRPC.TL_messages_checkHistoryImportPeer) obj);
+                break;
+            case 1:
+                Context context = (Context) obj6;
+                e73 e73Var = (e73) obj5;
+                he9 he9Var = new he9(context, e73Var, this.b, (byte[]) obj4);
+                he9Var.J0((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) obj7);
+                he9Var.u1 = new be9((vo1) obj3, (d41) obj2, context, e73Var, (fhc) obj);
+                he9Var.show();
+                break;
+            case 2:
+                sxa sxaVar = (sxa) obj7;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                CharSequence charSequence = (CharSequence) obj;
+                sxaVar.getClass();
+                ((l11) obj4).c(false);
+                ((ie) obj6).dismiss();
+                if (!(((TLObject) obj5) instanceof TLRPC.TL_payments_paymentResult)) {
+                    if (tL_error != null) {
+                        if (!"BALANCE_TOO_LOW".equalsIgnoreCase(tL_error.text)) {
+                            sxaVar.j().g0(tL_error, false);
+                            break;
+                        } else {
+                            new x1b(sxaVar.getContext(), sxaVar.J0, this.b, 16, null, new naa((Object) sxaVar, (Object) charSequence, (byte) 21), 0L).show();
+                            break;
+                        }
+                    }
+                } else {
+                    int i = 0;
+                    while (i < tL_starGiftUnique.attributes.size()) {
+                        if (tL_starGiftUnique.attributes.get(i) instanceof TL_stars.starGiftAttributeOriginalDetails) {
+                            tL_starGiftUnique.attributes.remove(i);
+                            i--;
+                        }
+                        i++;
+                    }
+                    TL_stars.SavedStarGift savedStarGift = sxaVar.A2;
+                    sxaVar.p2(tL_starGiftUnique, savedStarGift != null ? savedStarGift.refunded : false, null, null);
+                    hm.c3(new naa((Object) sxaVar, (Object) tL_starGiftUnique, (byte) 20));
+                    break;
                 }
-                return;
-            }
-            TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible = new TLRPC.TL_inputEmojiStatusCollectible();
-            tL_inputEmojiStatusCollectible.collectible_id = tL_starGiftUnique.id;
-            emojiStatus = tL_inputEmojiStatusCollectible;
-            if (num != null) {
-                tL_inputEmojiStatusCollectible.flags |= 1;
-                tL_inputEmojiStatusCollectible.until = num.intValue();
-                emojiStatus = tL_inputEmojiStatusCollectible;
-            }
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = l.longValue();
-            emojiStatus = tL_emojiStatus;
-            if (num != null) {
-                tL_emojiStatus.flags |= 1;
-                tL_emojiStatus.until = num.intValue();
-                emojiStatus = tL_emojiStatus;
-            }
+                break;
+            case 3:
+                b8c b8cVar = (b8c) obj7;
+                s67 s67Var = (s67) obj6;
+                v21 v21Var = (v21) obj2;
+                b8cVar.getClass();
+                TLRPC.Message message = s67Var.k;
+                message.translatedToLanguage = (String) obj5;
+                message.translatedText = s6c.M0((TLRPC.TL_textWithEntities) obj4, (TLRPC.TL_textWithEntities) obj3);
+                b8cVar.getMessagesStorage().Z1(v21Var.a, s67Var.k);
+                b8cVar.M.remove(v21Var);
+                hm.d3((wc8) obj, Math.max(0L, 400 - (System.currentTimeMillis() - this.b)));
+                break;
+            default:
+                ((WalletEngine2) obj7).lambda$prepareSend$53((byte[]) obj6, (String) obj5, this.b, (byte[]) obj4, (byte[]) obj3, (String) obj2, (mfc) obj);
+                break;
         }
-        uj3Var.getMessagesController().v5(emojiStatus, tL_starGiftUnique);
-        if (l != null) {
-            zm zmVar = uj3Var.G3;
-            w49 w49Var = new w49();
-            long longValue = l.longValue();
-            w49Var.g = longValue;
-            w49Var.h = longValue;
-            zmVar.a(w49Var);
-        }
-        d1a d1aVar2 = d1aVarArr[0];
-        if (d1aVar2 != null) {
-            uj3Var.N0 = null;
-            d1aVar2.dismiss();
-        }
+    }
+
+    public /* synthetic */ mi3(sxa sxaVar, l11 l11Var, ie ieVar, TLObject tLObject, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.TL_error tL_error, long j, CharSequence charSequence) {
+        this.a = (byte) 2;
+        this.c = sxaVar;
+        this.f = l11Var;
+        this.d = ieVar;
+        this.e = tLObject;
+        this.h = tL_starGiftUnique;
+        this.n = tL_error;
+        this.b = j;
+        this.r = charSequence;
+    }
+
+    public /* synthetic */ mi3(b8c b8cVar, s67 s67Var, String str, TLRPC.TL_textWithEntities tL_textWithEntities, TLRPC.TL_textWithEntities tL_textWithEntities2, v21 v21Var, wc8 wc8Var, long j) {
+        this.a = (byte) 3;
+        this.c = b8cVar;
+        this.d = s67Var;
+        this.e = str;
+        this.f = tL_textWithEntities;
+        this.h = tL_textWithEntities2;
+        this.n = v21Var;
+        this.r = wc8Var;
+        this.b = j;
+    }
+
+    public /* synthetic */ mi3(Object obj, Object obj2, Object obj3, long j, byte[] bArr, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = j;
+        this.f = bArr;
+        this.h = obj4;
+        this.n = obj5;
+        this.r = obj6;
     }
 }

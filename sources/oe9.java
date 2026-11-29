@@ -1,21 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import j$.util.DesugarCollections;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class oe9 extends iv5 {
-    public final va1 e;
+public abstract class oe9 {
+    public final np4 a;
+    public final kq5 b;
+    public final long c;
+    public final List d;
+    public final c59 e;
 
-    public oe9(va1 va1Var) {
-        this.e = va1Var;
+    public oe9(np4 np4Var, kq5 kq5Var, g2a g2aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        kze.f(!kq5Var.isEmpty());
+        this.a = np4Var;
+        this.b = kq5.q(kq5Var);
+        this.d = DesugarCollections.unmodifiableList(arrayList);
+        this.e = g2aVar.b(this);
+        long j = g2aVar.c;
+        long j2 = g2aVar.b;
+        String str = ifc.a;
+        this.c = ifc.b0(j, 1000000L, j2, RoundingMode.DOWN);
     }
 
-    @Override // iv5
-    public final boolean k() {
-        return false;
+    public String a() {
+        return null;
     }
 
-    @Override // iv5
-    public final void l(Throwable th) {
-        this.e.resumeWith(g9c.a);
+    public abstract r73 b();
+
+    public c59 c() {
+        return null;
     }
 }

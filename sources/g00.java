@@ -1,48 +1,48 @@
 // default package
 
-import android.media.AudioFocusRequest;
-import android.media.AudioManager;
-import android.os.Build;
-import android.os.Handler;
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class g00 {
-    public final byte a;
-    public final AudioManager.OnAudioFocusChangeListener b;
-    public final Handler c;
-    public final oz d;
-    public final boolean e;
-    public final Object f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class g00 extends FrameLayout {
+    public final RectF a;
+    public final RectF b;
+    public final /* synthetic */ m00 c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public g00(int i, AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler, oz ozVar, boolean z, boolean z2) {
-        this.a = i;
-        this.c = handler;
-        this.d = ozVar;
-        this.e = z;
-        if (Build.VERSION.SDK_INT < 26) {
-            this.b = new f00(onAudioFocusChangeListener, handler);
-            this.f = null;
-        } else {
-            this.b = onAudioFocusChangeListener;
-            this.f = new AudioFocusRequest.Builder(i).setAudioAttributes(ozVar.b()).setWillPauseWhenDucked(z).setOnAudioFocusChangeListener(onAudioFocusChangeListener, handler).setAcceptsDelayedFocusGain(z2).build();
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g00(m00 m00Var, Context context) {
+        super(context);
+        this.c = m00Var;
+        this.a = new RectF();
+        this.b = new RectF();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        m00 m00Var = this.c;
+        h00 h00Var = m00Var.V1;
+        FrameLayout frameLayout = h00Var.b;
+        RectF rectF = this.a;
+        if (amc.c(frameLayout, this, rectF)) {
+            TextView textView = m00Var.W1;
+            RectF rectF2 = this.b;
+            if (amc.c(textView, this, rectF2)) {
+                float L = rectF2.right - hm.L(32.0f);
+                float centerY = rectF2.centerY() - hm.L(16.0f);
+                if (rectF.isEmpty()) {
+                    return;
+                }
+                canvas.save();
+                canvas.translate(L, centerY);
+                canvas.scale(hm.L(32.0f) / rectF.width(), hm.L(32.0f) / rectF.height());
+                h00Var.b.draw(canvas);
+                canvas.restore();
+            }
         }
-        if (!(obj instanceof g00)) {
-            return false;
-        }
-        g00 g00Var = (g00) obj;
-        return this.a == g00Var.a && this.e == g00Var.e && Objects.equals(this.b, g00Var.b) && this.c.equals(g00Var.c) && Objects.equals(this.d, g00Var.d);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b, this.c, this.d, Boolean.valueOf(this.e));
     }
 }

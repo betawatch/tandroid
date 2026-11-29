@@ -1,19 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.content.res.Configuration;
+import android.os.Build;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class x1e implements zq7 {
-    public static final x1e a = new x1e();
-
-    static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)));
-    }
-
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+public abstract class x1e {
+    public static pd6 a(Configuration configuration) {
+        return Build.VERSION.SDK_INT >= 24 ? new pd6(new sd6(li0.i(configuration))) : pd6.a(configuration.locale);
     }
 }

@@ -1,27 +1,60 @@
 // default package
 
-import java.util.ArrayList;
+import android.database.ContentObserver;
+import android.database.Cursor;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class a63 {
-    public final ko4 a;
-    public final po5 b;
-    public final nz9 c;
-    public final String d;
-    public final ArrayList e;
-    public final ArrayList f;
-    public final ArrayList g;
-    public final ArrayList h;
+public final class a63 extends ContentObserver {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public a63(ko4 ko4Var, ArrayList arrayList, nz9 nz9Var, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
-        this.a = ko4Var;
-        this.b = po5.q(arrayList);
-        this.c = nz9Var;
-        this.d = str;
-        this.e = arrayList2;
-        this.f = arrayList3;
-        this.g = arrayList4;
-        this.h = arrayList5;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a63(gib gibVar) {
+        super(new Handler());
+        this.a = (byte) 0;
+        this.b = gibVar;
+    }
+
+    @Override // android.database.ContentObserver
+    public final boolean deliverSelfNotifications() {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.deliverSelfNotifications();
+        }
+    }
+
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
+        Cursor cursor;
+        switch (this.a) {
+            case 0:
+                gib gibVar = (gib) this.b;
+                if (!gibVar.b || (cursor = gibVar.c) == null || cursor.isClosed()) {
+                    return;
+                }
+                gibVar.a = gibVar.c.requery();
+                return;
+            case 1:
+                hm.c3(new qi4(this, (byte) 14));
+                return;
+            default:
+                rdd rddVar = (rdd) this.b;
+                synchronized (rddVar.d) {
+                    rddVar.e = null;
+                }
+                ((rdd) this.b).b();
+                return;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ a63(Object obj, byte b) {
+        super(null);
+        this.a = b;
+        this.b = obj;
     }
 }

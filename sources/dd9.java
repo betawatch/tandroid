@@ -1,30 +1,66 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class dd9 {
-    public static final dd9 a;
-    public static final dd9 b;
-    public static final dd9 c;
-    public static final /* synthetic */ dd9[] d;
+public final class dd9 implements TextureView.SurfaceTextureListener {
+    public final /* synthetic */ tm0 a;
+    public final /* synthetic */ hd9 b;
 
-    static {
-        dd9 dd9Var = new dd9("BY_PRICE", 0);
-        a = dd9Var;
-        dd9 dd9Var2 = new dd9("BY_DATE", 1);
-        b = dd9Var2;
-        dd9 dd9Var3 = new dd9("BY_NUMBER", 2);
-        c = dd9Var3;
-        d = new dd9[]{dd9Var, dd9Var2, dd9Var3};
+    public dd9(hd9 hd9Var, tm0 tm0Var) {
+        this.b = hd9Var;
+        this.a = tm0Var;
     }
 
-    public static dd9 valueOf(String str) {
-        return (dd9) Enum.valueOf(dd9.class, str);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (surfaceTexture != null) {
+            hd9 hd9Var = this.b;
+            if (hd9Var.d == null) {
+                fd9 fd9Var = new fd9(hd9Var, surfaceTexture, this.a);
+                hd9Var.d = fd9Var;
+                fd9Var.n = i;
+                fd9Var.r = i2;
+                hd9Var.i();
+                hd9Var.post(new cd9(this, (byte) 1));
+                wz7 wz7Var = hd9Var.c;
+                if (wz7Var.v) {
+                    wz7Var.f.f(new uz7(wz7Var, wz7Var.w, (byte) 0));
+                    wz7Var.w = null;
+                    wz7Var.v = false;
+                }
+            }
+        }
     }
 
-    public static dd9[] values() {
-        return (dd9[]) d.clone();
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        hd9 hd9Var = this.b;
+        if (hd9Var.d != null && !hd9Var.E) {
+            wz7 wz7Var = hd9Var.c;
+            wz7Var.f.f(new vn7(wz7Var, new cd9(this, (byte) 2), (byte) 16));
+        }
+        return true;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        hd9 hd9Var = this.b;
+        fd9 fd9Var = hd9Var.d;
+        if (fd9Var == null) {
+            return;
+        }
+        fd9Var.n = i;
+        fd9Var.r = i2;
+        hd9Var.i();
+        fd9 fd9Var2 = hd9Var.d;
+        fd9Var2.postRunnable(fd9Var2.x);
+        hd9Var.d.postRunnable(new cd9(this, (byte) 0));
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

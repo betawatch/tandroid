@@ -1,122 +1,122 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
+import android.text.Editable;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class jo9 extends Drawable {
-    public long a;
-    public boolean b;
-    public Paint c;
-    public float d;
-    public float e;
-    public float f;
-    public int g;
-    public int h;
-    public int i;
-    public wb2 j;
-    public float k;
-    public int l;
-    public int m;
-    public vnb n;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class jo9 implements ui9 {
+    public final /* synthetic */ so9 a;
+    public final /* synthetic */ po9 b;
 
-    public final void a() {
-        if (this.b) {
+    public jo9(po9 po9Var, so9 so9Var) {
+        this.b = po9Var;
+        this.a = so9Var;
+    }
+
+    @Override // ui9
+    public final boolean E(vi9 vi9Var) {
+        return false;
+    }
+
+    @Override // ui9
+    public final void K(CharSequence charSequence) {
+        pk9 pk9Var = this.b.F;
+        if (pk9Var == null || charSequence == null || charSequence.length() <= 0) {
             return;
         }
-        this.a = System.currentTimeMillis();
-        this.b = true;
-        this.j.invalidate();
+        pk9Var.a.w4(charSequence.toString());
     }
 
-    public final void b() {
-        if (this.b) {
-            this.b = false;
+    @Override // ui9
+    public final void M(Editable editable) {
+        TL_iv.pageTableCell pagetablecell = this.a.b;
+        if (pagetablecell != null) {
+            amb.d(pagetablecell, editable);
+        }
+        po9 po9Var = this.b;
+        po9Var.w.requestLayout();
+        pk9 pk9Var = po9Var.F;
+        if (pk9Var == null || po9Var.a == null) {
+            return;
+        }
+        pk9Var.a();
+    }
+
+    @Override // ui9
+    public final boolean S(boolean z) {
+        return this.b.u(this.a, z);
+    }
+
+    @Override // ui9
+    public final void e(vi9 vi9Var) {
+        pk9 pk9Var = this.b.F;
+        if (pk9Var != null) {
+            hl9 hl9Var = pk9Var.a;
+            hl9Var.k4(vi9Var);
+            hl9Var.p3.k(vi9Var, true);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = this.c;
-        paint.setColor(vm2.f(this.k, aob.v0(aob.Zc, this.n), this.l));
-        int i = this.m;
-        if (i != 255) {
-            paint.setAlpha((int) ((paint.getAlpha() / 255.0f) * i));
+    @Override // ui9
+    public final boolean h() {
+        po9 po9Var = this.b;
+        pk9 pk9Var = po9Var.F;
+        if (pk9Var == null || po9Var.a == null) {
+            return false;
         }
-        int i2 = getBounds().left;
-        int i3 = getBounds().top;
-        int i4 = 0;
-        while (i4 < 3) {
-            Canvas canvas2 = canvas;
-            canvas2.drawRect(hl.L(2.0f) + i2, hl.L((this.d * 7.0f) + 2.0f) + i3, hl.L(4.0f) + i2, hl.L(10.0f) + i3, paint);
-            canvas2.drawRect(hl.L(5.0f) + i2, hl.L((this.e * 7.0f) + 2.0f) + i3, hl.L(7.0f) + i2, hl.L(10.0f) + i3, paint);
-            canvas2.drawRect(hl.L(8.0f) + i2, hl.L((this.f * 7.0f) + 2.0f) + i3, hl.L(10.0f) + i2, hl.L(10.0f) + i3, paint);
-            i4++;
-            canvas = canvas2;
+        return pk9Var.a.X4();
+    }
+
+    @Override // ui9
+    public final void m(int i, int i2) {
+        uj9 uj9Var;
+        po9 po9Var = this.b;
+        pk9 pk9Var = po9Var.F;
+        if (pk9Var == null || po9Var.a == null || (uj9Var = pk9Var.a.R3) == null) {
+            return;
         }
-        if (this.b) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.a;
-            this.a = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            float f = j;
-            float f2 = ((f / 300.0f) * this.g) + this.d;
-            this.d = f2;
-            if (f2 > 1.0f) {
-                this.g = -1;
-                this.d = 1.0f;
-            } else if (f2 < 0.0f) {
-                this.g = 1;
-                this.d = 0.0f;
-            }
-            float f3 = ((f / 310.0f) * this.h) + this.e;
-            this.e = f3;
-            if (f3 > 1.0f) {
-                this.h = -1;
-                this.e = 1.0f;
-            } else if (f3 < 0.0f) {
-                this.h = 1;
-                this.e = 0.0f;
-            }
-            float f4 = ((f / 320.0f) * this.i) + this.f;
-            this.f = f4;
-            if (f4 > 1.0f) {
-                this.i = -1;
-                this.f = 1.0f;
-            } else if (f4 < 0.0f) {
-                this.i = 1;
-                this.f = 0.0f;
-            }
-            this.j.invalidate();
+        uj9Var.f(i, i2);
+    }
+
+    @Override // ui9
+    public final void q(final vi9 vi9Var, final int i, final int i2) {
+        pk9 pk9Var;
+        final cpb textSelectionHelper;
+        final int m;
+        po9 po9Var = this.b;
+        if (po9Var.H || i == i2 || (pk9Var = po9Var.F) == null || (textSelectionHelper = pk9Var.a.getTextSelectionHelper()) == null) {
+            return;
+        }
+        if (!(textSelectionHelper.w() && textSelectionHelper.W == po9Var) && (m = po9Var.m(this.a.b)) >= 0) {
+            po9Var.post(new Runnable() { // from class: io9
+                @Override // java.lang.Runnable
+                public final void run() {
+                    po9 po9Var2 = jo9.this.b;
+                    vi9 vi9Var2 = vi9Var;
+                    int length = vi9Var2.length();
+                    int i3 = i2;
+                    if (length < i3 || vi9Var2.getSelectionStart() == vi9Var2.getSelectionEnd() || !textSelectionHelper.i0(po9Var2, m, i, i3)) {
+                        return;
+                    }
+                    po9Var2.H = true;
+                    vi9Var2.setSelection(i3);
+                    po9Var2.H = false;
+                }
+            });
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return hl.L(12.0f);
+    @Override // ui9
+    public final boolean v(vi9 vi9Var) {
+        return false;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return hl.L(12.0f);
+    @Override // ui9
+    public final void F() {
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.m = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // ui9
+    public final void P(vi9 vi9Var) {
     }
 }

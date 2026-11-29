@@ -1,48 +1,30 @@
 // default package
 
-import android.text.TextUtils;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gpc implements pcc {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class gpc extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ c51 b;
-    public final /* synthetic */ nx0 c;
-    public final /* synthetic */ vnb d;
+    public final /* synthetic */ hpc b;
 
-    public /* synthetic */ gpc(c51 c51Var, nx0 nx0Var, vnb vnbVar, byte b) {
+    public /* synthetic */ gpc(hpc hpcVar, byte b) {
         this.a = b;
-        this.b = c51Var;
-        this.c = nx0Var;
-        this.d = vnbVar;
+        this.b = hpcVar;
     }
 
-    @Override // pcc
-    public final void a(Object obj) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        vnb vnbVar = this.d;
-        nx0 nx0Var = this.c;
-        c51 c51Var = this.b;
-        String str = (String) obj;
+        hpc hpcVar = this.b;
         switch (b) {
             case 0:
-                c51Var.setLoading(false);
-                if (!TextUtils.isEmpty(str)) {
-                    new d31(nx0Var.F, vnbVar).f0(str, false);
-                    break;
-                } else {
-                    nx0Var.dismiss();
-                    break;
-                }
+                hpcVar.b.setVisibility(8);
+                break;
             default:
-                c51Var.setLoading(false);
-                if (str == null) {
-                    nx0Var.dismiss();
-                    break;
-                } else {
-                    new d31(nx0Var.F, vnbVar).f0(str, false);
-                    break;
-                }
+                hpcVar.c.setVisibility(8);
+                break;
         }
     }
 }

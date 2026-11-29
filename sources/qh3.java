@@ -1,83 +1,38 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qh3 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ fn7 c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ TLObject f;
-    public final /* synthetic */ Object g;
+public final class qh3 extends go2 {
+    public int E;
+    public final /* synthetic */ Drawable F;
+    public final /* synthetic */ Drawable G;
+    public final /* synthetic */ pj3 H;
 
-    public /* synthetic */ qh3(uj3 uj3Var, id idVar, TLRPC.User user, TLRPC.Chat chat, long j, TLRPC.TL_messages_checkHistoryImportPeer tL_messages_checkHistoryImportPeer) {
-        this.c = uj3Var;
-        this.d = idVar;
-        this.e = user;
-        this.f = chat;
-        this.b = j;
-        this.g = tL_messages_checkHistoryImportPeer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qh3(pj3 pj3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super(drawable, drawable2);
+        this.H = pj3Var;
+        this.F = drawable3;
+        this.G = drawable4;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.g;
-        TLObject tLObject2 = this.f;
-        Object obj2 = this.d;
-        Object obj3 = this.e;
-        fn7 fn7Var = this.c;
-        switch (b) {
-            case 0:
-                hl.c3(new eh3((uj3) fn7Var, (id) obj2, tLObject, (TLRPC.User) obj3, (TLRPC.Chat) tLObject2, this.b, tL_error, (TLRPC.TL_messages_checkHistoryImportPeer) obj));
-                break;
-            case 1:
-                uc7 uc7Var = (uc7) fn7Var;
-                Runnable runnable = (Runnable) obj2;
-                e eVar = (e) obj3;
-                TLRPC.TL_messages_editChatAdmin tL_messages_editChatAdmin = (TLRPC.TL_messages_editChatAdmin) tLObject2;
-                gc7 gc7Var = (gc7) obj;
-                if (tL_error != null) {
-                    hl.c3(new o97(uc7Var, tL_error, eVar, tL_messages_editChatAdmin, (byte) 3));
-                    if (gc7Var != null) {
-                        hl.c3(new na7(gc7Var, tL_error, (byte) 1));
-                        break;
-                    }
-                } else {
-                    hl.d3(new ka7(uc7Var, this.b, runnable, (byte) 1), 1000L);
-                    break;
-                }
-                break;
-            default:
-                wua wuaVar = (wua) fn7Var;
-                wuaVar.getClass();
-                hl.c3(new eh3(wuaVar, (l01) obj3, (id) obj2, tLObject, (TL_stars.TL_starGiftUnique) tLObject2, tL_error, this.b, (CharSequence) obj));
-                break;
+    @Override // go2, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        pj3 pj3Var = this.H;
+        int i = pj3Var.b;
+        int f = pj3Var.f(i == 0 ? brb.s8 : brb.M8);
+        if (this.E != f) {
+            this.E = f;
+            int f2 = co2.f(0.1f, pj3Var.f(i == 0 ? brb.A8 : brb.P8), f);
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            this.F.setColorFilter(new PorterDuffColorFilter(f2, mode));
+            this.G.setColorFilter(new PorterDuffColorFilter(f, mode));
         }
-    }
-
-    public /* synthetic */ qh3(uc7 uc7Var, long j, Runnable runnable, e eVar, TLRPC.TL_messages_editChatAdmin tL_messages_editChatAdmin, gc7 gc7Var) {
-        this.c = uc7Var;
-        this.b = j;
-        this.d = runnable;
-        this.e = eVar;
-        this.f = tL_messages_editChatAdmin;
-        this.g = gc7Var;
-    }
-
-    public /* synthetic */ qh3(wua wuaVar, l01 l01Var, id idVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, CharSequence charSequence) {
-        this.c = wuaVar;
-        this.e = l01Var;
-        this.d = idVar;
-        this.f = tL_starGiftUnique;
-        this.b = j;
-        this.g = charSequence;
+        super.draw(canvas);
     }
 }

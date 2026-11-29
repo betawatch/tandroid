@@ -1,49 +1,46 @@
 // default package
 
-import android.view.KeyEvent;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e02 implements mcc {
+public final class e02 extends HashMap {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ e02(KeyEvent.Callback callback, byte b) {
+    public /* synthetic */ e02(Object obj, byte b) {
         this.a = b;
-        this.b = callback;
+        this.b = obj;
     }
 
-    @Override // mcc
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object get(Object obj) {
+        switch (this.a) {
             case 0:
-                n12 n12Var = (n12) callback;
-                CharSequence charSequence = (CharSequence) obj;
-                p02 p02Var = n12Var.B2;
-                p02Var.setText(charSequence);
-                p02Var.w(charSequence.length(), charSequence.length());
-                n12Var.j1();
-                break;
-            case 1:
-                n12 n12Var2 = (n12) callback;
-                CharSequence charSequence2 = (CharSequence) obj;
-                r02 r02Var = n12Var2.M2;
-                r02Var.setText(charSequence2);
-                r02Var.w(charSequence2.length(), charSequence2.length());
-                n12Var2.j1();
-                break;
+                byte b = ((h02) this.b).w;
+                q49 q49Var = (q49) super.get(obj);
+                if (q49Var != null) {
+                    return q49Var;
+                }
+                g02 g02Var = (g02) obj;
+                q49 q49Var2 = new q49(g02Var.c, hm.L(b), hm.L(b));
+                put(g02Var, q49Var2);
+                return q49Var2;
             default:
-                ub1 ub1Var = (ub1) callback;
-                kb1 kb1Var = ub1Var.f;
-                kb1Var.setText((CharSequence) obj);
-                kb1Var.d();
-                kb1Var.k(true);
-                hb1 hb1Var = ub1Var.d0;
-                hl.r(hb1Var);
-                hb1Var.run();
-                break;
+                return super.get(obj);
+        }
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        switch (this.a) {
+            case 1:
+                String str = (String) obj;
+                String str2 = (String) obj2;
+                ((rm7) this.b).f.put(str == null ? str : str.toLowerCase(), str2);
+                return (String) super.put(str, str2);
+            default:
+                return super.put(obj, obj2);
         }
     }
 }

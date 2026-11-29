@@ -1,85 +1,10 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class z40 extends c4 {
-    public static final Parcelable.Creator<z40> CREATOR = new zkd(7);
-    public final wcc a;
-    public final m3e b;
-    public final a50 c;
-    public final bhe d;
-    public final String e;
-
-    public z40(wcc wccVar, m3e m3eVar, a50 a50Var, bhe bheVar, String str) {
-        this.a = wccVar;
-        this.b = m3eVar;
-        this.c = a50Var;
-        this.d = bheVar;
-        this.e = str;
-    }
-
-    public final JSONObject b() {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            a50 a50Var = this.c;
-            if (a50Var != null) {
-                try {
-                    JSONObject jSONObject2 = new JSONObject();
-                    jSONObject2.put("rk", a50Var.a);
-                    jSONObject.put("credProps", jSONObject2);
-                } catch (JSONException e) {
-                    throw new RuntimeException("Error encoding AuthenticationExtensionsCredPropsOutputs to JSON object", e);
-                }
-            }
-            wcc wccVar = this.a;
-            if (wccVar != null) {
-                jSONObject.put("uvm", wccVar.b());
-            }
-            bhe bheVar = this.d;
-            if (bheVar != null) {
-                jSONObject.put("prf", bheVar.b());
-            }
-            String str = this.e;
-            if (str != null) {
-                jSONObject.put("txAuthSimple", str);
-            }
-            return jSONObject;
-        } catch (JSONException e2) {
-            grb.j("Error encoding AuthenticationExtensionsClientOutputs to JSON object", e2);
-            return null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof z40)) {
-            return false;
-        }
-        z40 z40Var = (z40) obj;
-        return vue.a(this.a, z40Var.a) && vue.a(this.b, z40Var.b) && vue.a(this.c, z40Var.c) && vue.a(this.d, z40Var.d) && vue.a(this.e, z40Var.e);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
-    }
-
-    public final String toString() {
-        return qd4.y("AuthenticationExtensionsClientOutputs{", b().toString(), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.k(parcel, 1, this.a, i);
-        bye.k(parcel, 2, this.b, i);
-        bye.k(parcel, 3, this.c, i);
-        bye.k(parcel, 4, this.d, i);
-        bye.l(parcel, 5, this.e);
-        bye.s(parcel, r);
-    }
+public final class z40 extends k33 {
+    public static final int[] e = {5512, 11025, 22050, 44100};
+    public boolean b;
+    public boolean c;
+    public int d;
 }

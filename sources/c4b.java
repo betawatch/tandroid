@@ -1,31 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.StickersActivity;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class c4b extends z5c {
-    public final /* synthetic */ StickersActivity b;
+public final class c4b {
+    public boolean a;
+    public String b;
+    public long c;
+    public ol1 d;
+    public ol1 e;
+    public String f;
+    public String g;
+    public boolean h;
+    public final byte i;
+    public final String j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
 
-    public c4b(StickersActivity stickersActivity) {
-        this.b = stickersActivity;
+    /* JADX WARN: Multi-variable type inference failed */
+    public c4b(String str, int i) {
+        this.j = str;
+        this.i = i;
     }
 
-    @Override // z5c
-    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
-        int i;
-        StickersActivity stickersActivity = this.b;
-        i = ((e) stickersActivity).currentAccount;
-        ls6.d0(i).h2(stickersActivity.getParentActivity(), stickerSetCovered, 2, this.b, false, false);
-    }
-
-    @Override // z5c
-    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
-        int i;
-        StickersActivity stickersActivity = this.b;
-        i = ((e) stickersActivity).currentAccount;
-        ls6.d0(i).h2(stickersActivity.getParentActivity(), stickerSetCovered, 0, this.b, false, false);
+    public final void a(int i, int i2, int i3, jfc jfcVar) {
+        if (this.k) {
+            return;
+        }
+        this.k = true;
+        TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
+        tL_loadAsyncGraph.token = this.f;
+        ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new dva(this, jfcVar, (byte) 4), null, null, 0, i3, 1, true), i2);
     }
 }

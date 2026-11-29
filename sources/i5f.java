@@ -1,14 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.concurrent.Callable;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class i5f {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                p3d.h(uh9.k(i2, "at index "));
-                return;
-            }
+public final /* synthetic */ class i5f implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fma b;
+
+    public /* synthetic */ i5f(fma fmaVar, byte b) {
+        this.a = b;
+        this.b = fmaVar;
+    }
+
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        switch (this.a) {
         }
+        return this.b.a();
     }
 }

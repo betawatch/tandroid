@@ -1,17 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qv5 extends us4 implements ks4 {
-    public static final qv5 a = new qv5(3, sv5.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
+import android.view.KeyEvent;
 
-    @Override // ks4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        int i = sv5.c;
-        ((sv5) obj).getClass();
-        if (obj3 instanceof yp2) {
-            throw ((yp2) obj3).a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qv5 implements k8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bw5 b;
+
+    public /* synthetic */ qv5(bw5 bw5Var, byte b) {
+        this.a = b;
+        this.b = bw5Var;
+    }
+
+    @Override // k8
+    public final void q(KeyEvent keyEvent) {
+        vv5 vv5Var;
+        vv5 vv5Var2;
+        byte b = this.a;
+        bw5 bw5Var = this.b;
+        switch (b) {
+            case 0:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (vv5Var = bw5Var.m) != null && vv5Var.isShowing()) {
+                    bw5Var.u();
+                    break;
+                }
+                break;
+            default:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (vv5Var2 = bw5Var.m) != null && vv5Var2.isShowing()) {
+                    bw5Var.u();
+                    break;
+                }
+                break;
         }
-        return obj3;
     }
 }

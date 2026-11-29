@@ -1,54 +1,50 @@
 // default package
 
-import java.util.Arrays;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class e2c {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public final int a;
-    public final t1c b;
-    public final boolean c;
-    public final int[] d;
-    public final boolean[] e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class e2c extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ u2c c;
 
-    static {
-        String str = gcc.a;
-        f = "0";
-        g = "1";
-        h = "3";
-        i = "4";
+    public /* synthetic */ e2c(u2c u2cVar, boolean z, byte b) {
+        this.a = b;
+        this.c = u2cVar;
+        this.b = z;
     }
 
-    public e2c(t1c t1cVar, boolean z, int[] iArr, boolean[] zArr) {
-        int i2 = t1cVar.a;
-        this.a = i2;
-        boolean z2 = false;
-        yve.f(i2 == iArr.length && i2 == zArr.length);
-        this.b = t1cVar;
-        if (z && i2 > 1) {
-            z2 = true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        byte b = this.a;
+        u2c u2cVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                u2cVar.W0(z ? 1.0f : 0.0f);
+                if (!z) {
+                    Activity parentActivity = u2cVar.getParentActivity();
+                    i = ((e) u2cVar).classGuid;
+                    hm.g3(parentActivity, i);
+                    u2cVar.s0.setVisibility(8);
+                    u2cVar.U0(true);
+                    break;
+                } else {
+                    u2cVar.r0.setVisibility(8);
+                    break;
+                }
+            default:
+                if (!z) {
+                    u2cVar.p0.setVisibility(8);
+                    break;
+                }
+                break;
         }
-        this.c = z2;
-        this.d = (int[]) iArr.clone();
-        this.e = (boolean[]) zArr.clone();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || e2c.class != obj.getClass()) {
-            return false;
-        }
-        e2c e2cVar = (e2c) obj;
-        return this.c == e2cVar.c && this.b.equals(e2cVar.b) && Arrays.equals(this.d, e2cVar.d) && Arrays.equals(this.e, e2cVar.e);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.e) + ((Arrays.hashCode(this.d) + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
     }
 }

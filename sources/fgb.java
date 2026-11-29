@@ -1,18 +1,19 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class fgb {
-    public final HashMap a = new HashMap();
-
-    public fgb(String str) {
-        for (String str2 : str.split(";")) {
-            String[] split = str2.split(":");
-            if (split.length == 2) {
-                this.a.put(split[0].trim(), split[1].trim());
-            }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class fgb {
+    public static void a(StringBuilder sb, Object obj, ws4 ws4Var) {
+        if (ws4Var != null) {
+            sb.append((CharSequence) ws4Var.invoke(obj));
+            return;
+        }
+        if (obj == null ? true : obj instanceof CharSequence) {
+            sb.append((CharSequence) obj);
+        } else if (obj instanceof Character) {
+            sb.append(((Character) obj).charValue());
+        } else {
+            sb.append((CharSequence) obj.toString());
         }
     }
 }

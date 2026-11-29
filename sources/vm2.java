@@ -1,238 +1,109 @@
 // default package
 
-import android.graphics.Color;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import j$.util.Objects;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public abstract class vm2 {
-    public static final ThreadLocal a = new ThreadLocal();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class vm2 extends dbc {
+    public static final /* synthetic */ int b = 0;
 
-    public static int a(float[] fArr) {
-        int round;
-        int round2;
-        int i = 0;
-        float f = fArr[0];
-        float f2 = fArr[1];
-        float f3 = fArr[2];
-        float abs = (1.0f - Math.abs((f3 * 2.0f) - 1.0f)) * f2;
-        float f4 = f3 - (0.5f * abs);
-        float abs2 = (1.0f - Math.abs(((f / 60.0f) % 2.0f) - 1.0f)) * abs;
-        switch (((int) f) / 60) {
-            case 0:
-                i = Math.round((abs + f4) * 255.0f);
-                round = Math.round((abs2 + f4) * 255.0f);
-                round2 = Math.round(f4 * 255.0f);
-                break;
-            case 1:
-                i = Math.round((abs2 + f4) * 255.0f);
-                round = Math.round((abs + f4) * 255.0f);
-                round2 = Math.round(f4 * 255.0f);
-                break;
-            case 2:
-                i = Math.round(f4 * 255.0f);
-                round = Math.round((abs + f4) * 255.0f);
-                round2 = Math.round((abs2 + f4) * 255.0f);
-                break;
-            case 3:
-                i = Math.round(f4 * 255.0f);
-                round = Math.round((abs2 + f4) * 255.0f);
-                round2 = Math.round((abs + f4) * 255.0f);
-                break;
-            case 4:
-                i = Math.round((abs2 + f4) * 255.0f);
-                round = Math.round(f4 * 255.0f);
-                round2 = Math.round((abs + f4) * 255.0f);
-                break;
-            case 5:
-            case 6:
-                i = Math.round((abs + f4) * 255.0f);
-                round = Math.round(f4 * 255.0f);
-                round2 = Math.round((abs2 + f4) * 255.0f);
-                break;
-            default:
-                round2 = 0;
-                round = 0;
-                break;
-        }
-        return Color.rgb(m(i), m(round), m(round2));
+    static {
+        dbc.h(new vm2());
     }
 
-    public static int b(double d, double d2, double d3) {
-        ThreadLocal threadLocal = a;
-        double[] dArr = (double[]) threadLocal.get();
-        if (dArr == null) {
-            dArr = new double[3];
-            threadLocal.set(dArr);
-        }
-        double d4 = (d + 16.0d) / 116.0d;
-        double d5 = (d2 / 500.0d) + d4;
-        double d6 = d4 - (d3 / 200.0d);
-        double pow = Math.pow(d5, 3.0d);
-        if (pow <= 0.008856d) {
-            pow = ((d5 * 116.0d) - 16.0d) / 903.3d;
-        }
-        double pow2 = d > 7.9996247999999985d ? Math.pow(d4, 3.0d) : d / 903.3d;
-        double pow3 = Math.pow(d6, 3.0d);
-        if (pow3 <= 0.008856d) {
-            pow3 = ((d6 * 116.0d) - 16.0d) / 903.3d;
-        }
-        double d7 = pow * 95.047d;
-        dArr[0] = d7;
-        double d8 = pow2 * 100.0d;
-        dArr[1] = d8;
-        double d9 = pow3 * 108.883d;
-        dArr[2] = d9;
-        return e(d7, d8, d9);
-    }
-
-    public static void c(int i, int i2, int i3, float[] fArr) {
-        float z;
-        float abs;
-        float f = i / 255.0f;
-        float f2 = i2 / 255.0f;
-        float f3 = i3 / 255.0f;
-        float max = Math.max(f, Math.max(f2, f3));
-        float min = Math.min(f, Math.min(f2, f3));
-        float f4 = max - min;
-        float f5 = (max + min) / 2.0f;
-        if (max == min) {
-            z = 0.0f;
-            abs = 0.0f;
+    @Override // dbc
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        wm2 wm2Var = (wm2) view;
+        boolean z2 = false;
+        wm2Var.setGrid(ebcVar.v == 1);
+        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) ebcVar.H;
+        TextView textView = wm2Var.d;
+        TextView textView2 = wm2Var.c;
+        df0 df0Var = wm2Var.b;
+        ep5 ep5Var = null;
+        if (TextUtils.isEmpty(nftitem.name)) {
+            textView2.setText(nd6.M0(2131742795, null));
         } else {
-            z = max == f ? ((f2 - f3) / f4) % 6.0f : max == f2 ? bp1.z(f3, f, f4, 2.0f) : bp1.z(f, f2, f4, 4.0f);
-            abs = f4 / (1.0f - Math.abs((2.0f * f5) - 1.0f));
-        }
-        float f6 = (z * 60.0f) % 360.0f;
-        if (f6 < 0.0f) {
-            f6 += 360.0f;
-        }
-        fArr[0] = f6 < 0.0f ? 0.0f : Math.min(f6, 360.0f);
-        fArr[1] = abs < 0.0f ? 0.0f : Math.min(abs, 1.0f);
-        fArr[2] = f5 >= 0.0f ? Math.min(f5, 1.0f) : 0.0f;
-    }
-
-    public static void d(int i, int i2, int i3, double[] dArr) {
-        if (dArr.length != 3) {
-            lq5.j("outXyz must have a length of 3.");
-            return;
-        }
-        double d = i / 255.0d;
-        double pow = d < 0.04045d ? d / 12.92d : Math.pow((d + 0.055d) / 1.055d, 2.4d);
-        double d2 = i2 / 255.0d;
-        double pow2 = d2 < 0.04045d ? d2 / 12.92d : Math.pow((d2 + 0.055d) / 1.055d, 2.4d);
-        double d3 = i3 / 255.0d;
-        double pow3 = d3 < 0.04045d ? d3 / 12.92d : Math.pow((d3 + 0.055d) / 1.055d, 2.4d);
-        dArr[0] = ((0.1805d * pow3) + (0.3576d * pow2) + (0.4124d * pow)) * 100.0d;
-        dArr[1] = ((0.0722d * pow3) + (0.7152d * pow2) + (0.2126d * pow)) * 100.0d;
-        dArr[2] = ((pow3 * 0.9505d) + (pow2 * 0.1192d) + (pow * 0.0193d)) * 100.0d;
-    }
-
-    public static int e(double d, double d2, double d3) {
-        double d4 = (((-0.4986d) * d3) + (((-1.5372d) * d2) + (3.2406d * d))) / 100.0d;
-        double d5 = ((0.0415d * d3) + ((1.8758d * d2) + ((-0.9689d) * d))) / 100.0d;
-        double d6 = ((1.057d * d3) + (((-0.204d) * d2) + (0.0557d * d))) / 100.0d;
-        return Color.rgb(m((int) Math.round((d4 > 0.0031308d ? (Math.pow(d4, 0.4166666666666667d) * 1.055d) - 0.055d : d4 * 12.92d) * 255.0d)), m((int) Math.round((d5 > 0.0031308d ? (Math.pow(d5, 0.4166666666666667d) * 1.055d) - 0.055d : d5 * 12.92d) * 255.0d)), m((int) Math.round((d6 > 0.0031308d ? (Math.pow(d6, 0.4166666666666667d) * 1.055d) - 0.055d : d6 * 12.92d) * 255.0d)));
-    }
-
-    public static int f(float f, int i, int i2) {
-        float f2 = 1.0f - f;
-        return Color.argb((int) ((Color.alpha(i2) * f) + (Color.alpha(i) * f2)), (int) ((Color.red(i2) * f) + (Color.red(i) * f2)), (int) ((Color.green(i2) * f) + (Color.green(i) * f2)), (int) ((Color.blue(i2) * f) + (Color.blue(i) * f2)));
-    }
-
-    public static double g(int i, int i2) {
-        if (Color.alpha(i2) != 255) {
-            c22.b(Integer.toHexString(i2), "background can not be translucent: #");
-            return 0.0d;
-        }
-        if (Color.alpha(i) < 255) {
-            i = k(i, i2);
-        }
-        double h = h(i) + 0.05d;
-        double h2 = h(i2) + 0.05d;
-        return Math.max(h, h2) / Math.min(h, h2);
-    }
-
-    public static double h(int i) {
-        ThreadLocal threadLocal = a;
-        double[] dArr = (double[]) threadLocal.get();
-        if (dArr == null) {
-            dArr = new double[3];
-            threadLocal.set(dArr);
-        }
-        d(Color.red(i), Color.green(i), Color.blue(i), dArr);
-        return dArr[1] / 100.0d;
-    }
-
-    public static int i(float f, int i, int i2) {
-        int alpha = Color.alpha(i2);
-        int i3 = jn7.d4;
-        if (alpha != 255) {
-            c22.b(Integer.toHexString(i2), "background can not be translucent: #");
-            return 0;
-        }
-        double d = f;
-        if (g(o(i, jn7.d4), i2) < d) {
-            return -1;
-        }
-        int i4 = 0;
-        for (int i5 = 0; i5 <= 10 && i3 - i4 > 1; i5++) {
-            int i6 = (i4 + i3) / 2;
-            if (g(o(i, i6), i2) < d) {
-                i4 = i6;
-            } else {
-                i3 = i6;
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nftitem.name);
+            int indexOf = nftitem.name.indexOf(35);
+            if (indexOf >= 0) {
+                spannableStringBuilder.setSpan(new um2(), indexOf, spannableStringBuilder.length(), 33);
             }
+            textView2.setText(spannableStringBuilder);
         }
-        return i3;
-    }
-
-    public static void j(int i, double[] dArr) {
-        d(Color.red(i), Color.green(i), Color.blue(i), dArr);
-        double d = dArr[0];
-        double d2 = dArr[1];
-        double d3 = dArr[2];
-        if (dArr.length != 3) {
-            lq5.j("outLab must have a length of 3.");
-            return;
+        String b2 = wm2.b(nftitem, "Model");
+        String b3 = wm2.b(nftitem, "Backdrop");
+        if (TextUtils.isEmpty(b2) || TextUtils.isEmpty(b3)) {
+            textView.setText(nftitem.description);
+        } else {
+            textView.setText(nd6.V(null, null, 2131742793, b2, b3));
         }
-        double n = n(d / 95.047d);
-        double n2 = n(d2 / 100.0d);
-        double n3 = n(d3 / 108.883d);
-        dArr[0] = Math.max(0.0d, (116.0d * n2) - 16.0d);
-        dArr[1] = (n - n2) * 500.0d;
-        dArr[2] = (n2 - n3) * 200.0d;
-    }
-
-    public static int k(int i, int i2) {
-        int alpha = Color.alpha(i2);
-        int alpha2 = Color.alpha(i);
-        int i3 = 255 - (((255 - alpha2) * (255 - alpha)) / jn7.d4);
-        return Color.argb(i3, l(Color.red(i), alpha2, Color.red(i2), alpha, i3), l(Color.green(i), alpha2, Color.green(i2), alpha, i3), l(Color.blue(i), alpha2, Color.blue(i2), alpha, i3));
-    }
-
-    public static int l(int i, int i2, int i3, int i4, int i5) {
-        if (i5 == 0) {
-            return 0;
+        ep5 c = wm2.c(nftitem, !wm2Var.f);
+        int v0 = brb.v0(brb.y6, wm2Var.a);
+        Drawable mutate = wm2Var.getContext().getResources().getDrawable(R.drawable.wallet_nft_placeholder).mutate();
+        mutate.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+        ShapeDrawable b0 = brb.b0(hm.L(wm2Var.f ? 11.0f : 8.0f), brb.p1(0.1f, v0));
+        go2 go2Var = new go2(b0, mutate);
+        wm2Var.h = mutate;
+        wm2Var.n = b0;
+        wm2Var.r = v0;
+        if (c == null) {
+            df0Var.setImageDrawable(go2Var);
+        } else if (wm2Var.f) {
+            if (nftitem.image_small != null && nftitem.image != null) {
+                ep5Var = wm2.c(nftitem, true);
+            }
+            df0Var.a.Z(c, "160_160", ep5Var, "100_100", go2Var, 0L, null, nftitem, 0);
+            df0Var.f();
+        } else {
+            df0Var.n(c, "46_46", go2Var, nftitem);
         }
-        return bp1.h(jn7.d4, i2, i3 * i4, (i * jn7.d4) * i2) / (i5 * jn7.d4);
-    }
-
-    public static int m(int i) {
-        if (i < 0) {
-            return 0;
+        if (z && !wm2Var.f) {
+            z2 = true;
         }
-        return Math.min(i, jn7.d4);
+        wm2Var.e = z2;
+        wm2Var.updateColors();
+        wm2Var.invalidate();
     }
 
-    public static double n(double d) {
-        return d > 0.008856d ? Math.pow(d, 0.3333333333333333d) : ((d * 903.3d) + 16.0d) / 116.0d;
-    }
-
-    public static int o(int i, int i2) {
-        if (i2 >= 0 && i2 <= 255) {
-            return (i & 16777215) | (i2 << 24);
+    @Override // dbc
+    public final boolean c(ebc ebcVar, ebc ebcVar2) {
+        if (!e(ebcVar, ebcVar2)) {
+            return false;
         }
-        lq5.j("alpha must be between 0 and 255.");
-        return 0;
+        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) ebcVar.H;
+        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) ebcVar2.H;
+        if (nftitem != nftitem2) {
+            return nftitem != null && nftitem2 != null && Objects.equals(nftitem.name, nftitem2.name) && Objects.equals(nftitem.image, nftitem2.image) && Objects.equals(nftitem.image_small, nftitem2.image_small) && Objects.equals(nftitem.description, nftitem2.description) && Objects.equals(nftitem.attributes, nftitem2.attributes) && Objects.equals(nftitem.extra, nftitem2.extra);
+        }
+        return true;
+    }
+
+    @Override // dbc
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new wm2(context, wqbVar);
+    }
+
+    @Override // dbc
+    public final boolean e(ebc ebcVar, ebc ebcVar2) {
+        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) ebcVar.H;
+        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) ebcVar2.H;
+        return (nftitem == null || nftitem2 == null) ? nftitem == nftitem2 : TextUtils.equals(nftitem.address, nftitem2.address);
+    }
+
+    @Override // dbc
+    public final boolean f() {
+        return true;
     }
 }

@@ -1,41 +1,84 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.View;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bt2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
+public abstract class bt2 {
+    public int a = 1;
+    public Object b;
+    public Object c;
 
-    public /* synthetic */ bt2(boolean z, int i, int i2) {
-        this.a = (byte) 1;
-        this.b = z;
-        this.c = i;
-        this.d = i2;
+    public abstract int a(View view);
+
+    public abstract int b(View view);
+
+    public abstract int c(View view);
+
+    public abstract int d(View view);
+
+    public abstract int e();
+
+    public abstract int f();
+
+    public abstract int g();
+
+    public abstract int h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract int k();
+
+    public abstract int l(View view);
+
+    public abstract int m(View view);
+
+    public final void n() {
+        this.a = 2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ConnectionsManager.lambda$onPremiumFloodWait$24(this.c, this.b, this.d);
-                break;
-            case 1:
-                ConnectionsManager.lambda$onPremiumFloodWait$23(this.b, this.c, this.d);
-                break;
-            default:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(this.c, this.b, this.d);
-                break;
+    public final void o(String str) {
+        this.b = str;
+    }
+
+    public abstract void p(int i);
+
+    public final void q(pt2 pt2Var, et2 et2Var) {
+        String str = (String) this.c;
+        if (str != null && !str.isEmpty()) {
+            et2Var.b = (String) this.c;
+        }
+        HashMap hashMap = pt2Var.a;
+        String str2 = et2Var.a;
+        if (hashMap.containsKey(str2)) {
+            okb.g(b10.i("Config key registered twice: ", str2));
+        } else if (pt2Var.b.add(et2Var.e())) {
+            hashMap.put(str2, et2Var);
+        } else {
+            no5.o(et2Var.e(), "Config storage key used twice: ");
         }
     }
 
-    public /* synthetic */ bt2(int i, boolean z, int i2, byte b) {
-        this.a = b;
-        this.c = i;
-        this.b = z;
-        this.d = i2;
+    public final void r(boolean z, Number number) {
+        if (z) {
+            return;
+        }
+        throw new IllegalStateException("Config key " + s() + ": default " + number + " is outside its range");
+    }
+
+    public final String s() {
+        String str = (String) this.b;
+        if (str != null && !str.isEmpty()) {
+            return (String) this.b;
+        }
+        okb.g("Config key without a name");
+        return null;
+    }
+
+    public final void t(String str) {
+        this.c = str;
     }
 }

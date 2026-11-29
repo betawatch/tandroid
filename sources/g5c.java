@@ -1,44 +1,59 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class g5c {
-    public final ta0 a;
-    public final String b;
-    public final n34 c;
-    public final y2c d;
-    public final h5c e;
+    public static final g5c b;
+    public static final String c;
+    public final kq5 a;
 
-    public g5c(ta0 ta0Var, String str, n34 n34Var, y2c y2cVar, h5c h5cVar) {
-        this.a = ta0Var;
-        this.b = str;
-        this.c = n34Var;
-        this.d = y2cVar;
-        this.e = h5cVar;
+    static {
+        iq5 iq5Var = kq5.b;
+        b = new g5c(bc9.e);
+        String str = ifc.a;
+        c = "0";
     }
 
-    public final void a(p90 p90Var, i5c i5cVar) {
-        y2c y2cVar = this.d;
-        if (y2cVar == null) {
-            p3d.h("Null transformer");
-            return;
+    public g5c(bc9 bc9Var) {
+        this.a = kq5.q(bc9Var);
+    }
+
+    public final boolean a(int i) {
+        int i2 = 0;
+        while (true) {
+            kq5 kq5Var = this.a;
+            if (i2 >= kq5Var.size()) {
+                return false;
+            }
+            f5c f5cVar = (f5c) kq5Var.get(i2);
+            boolean[] zArr = f5cVar.e;
+            int length = zArr.length;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= length) {
+                    break;
+                }
+                if (!zArr[i3]) {
+                    i3++;
+                } else if (f5cVar.b.c == i) {
+                    return true;
+                }
+            }
+            i2++;
         }
-        h5c h5cVar = this.e;
-        rc3 rc3Var = h5cVar.c;
-        ta0 b = this.a.b(p90Var.c);
-        q90 q90Var = new q90();
-        q90Var.h = new HashMap();
-        q90Var.f = Long.valueOf(h5cVar.a.e());
-        q90Var.g = Long.valueOf(h5cVar.b.e());
-        q90Var.a = this.b;
-        q90Var.e = new j34(this.c, (byte[]) y2cVar.apply(p90Var.b));
-        q90Var.c = p90Var.a;
-        ja0 ja0Var = p90Var.d;
-        if (ja0Var != null) {
-            q90Var.d = ja0Var.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        rc3Var.b.execute(new ao1(rc3Var, b, i5cVar, q90Var.b(), (byte) 12));
+        if (obj == null || g5c.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((g5c) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

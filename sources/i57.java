@@ -1,60 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class i57 extends bb2 {
-    public int W;
-    public Runnable X;
-    public final /* synthetic */ m57 Y;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class i57 {
+    public final kt4 a;
+    public final br2 b;
+    public final c3b c;
+    public final sy2 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i57(m57 m57Var, gu guVar, vnb vnbVar) {
-        super(null, guVar, vnbVar);
-        this.Y = m57Var;
-        this.W = -1;
-    }
-
-    @Override // bb2, zb3
-    public final void N() {
-        super.N();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            hl.r(runnable);
-        }
-        h57 h57Var = new h57(this, (byte) 0);
-        this.X = h57Var;
-        hl.c3(h57Var);
-        m57 m57Var = this.Y;
-        if (m57Var.W) {
-            m57Var.W = false;
-            hl.c3(new h57(this, (byte) 1));
-        }
-    }
-
-    @Override // bb2
-    public final void V() {
-        s57 s57Var = this.Y.d0;
-        hl.r(s57Var.E);
-        s57Var.E.run();
-        if (this.W == -1) {
-            this.W = jn7.f(s57Var.x).p(null, this.W, false);
-        }
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            hl.r(runnable);
-            this.X = null;
-        }
-    }
-
-    @Override // bb2, zb3, o79
-    public final void g() {
-        super.g();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            hl.r(runnable);
-        }
-        h57 h57Var = new h57(this, (byte) 2);
-        this.X = h57Var;
-        hl.c3(h57Var);
+    public i57(kt4 kt4Var, br2 br2Var, c3b c3bVar, sy2 sy2Var) {
+        sy2Var.getClass();
+        this.a = kt4Var;
+        this.b = br2Var;
+        this.c = c3bVar;
+        this.d = sy2Var;
     }
 }

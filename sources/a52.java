@@ -1,111 +1,52 @@
 // default package
 
-import android.text.Editable;
-import java.io.File;
-import java.io.Serializable;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.PhotoViewer;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a52 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Serializable f;
-    public final /* synthetic */ Object h;
+public final /* synthetic */ class a52 implements kfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i52 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ a52(sm5 sm5Var, File file, String str, int i, Object obj, int i2) {
-        this.d = sm5Var;
-        this.e = file;
-        this.f = str;
-        this.b = i;
-        this.h = obj;
-        this.c = i2;
+    public /* synthetic */ a52(i52 i52Var, byte b) {
+        this.a = b;
+        this.b = i52Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b;
-        hc4 E;
-        byte b2 = this.a;
-        Object obj = this.h;
-        Serializable serializable = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b2) {
+    @Override // kfc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        i52 i52Var = this.b;
+        switch (b) {
             case 0:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj3;
-                e eVar = (e) obj2;
-                ArrayList arrayList = (ArrayList) serializable;
-                zu1 zu1Var = (zu1) obj;
-                boolean z = ChatAttachAlertPhotoLayout.r1;
-                n12 n12Var = chatAttachAlertPhotoLayout.b;
-                if (!n12Var.z1 || n12Var.A1) {
-                    b = this.c;
-                } else {
-                    PhotoViewer.q0().T1(null, eVar, null);
-                    PhotoViewer q0 = PhotoViewer.q0();
-                    q0.h = 0;
-                    q0.n = false;
-                    b = 3;
-                }
-                if (n12Var.B1) {
-                    b = 13;
-                }
-                PhotoViewer.q0().o1(arrayList, this.b, b, false, chatAttachAlertPhotoLayout.i1, n12Var.B1 ? null : zu1Var);
-                PhotoViewer.q0().G1(n12Var.K1);
-                if (n12Var.z1 && !n12Var.A1) {
-                    PhotoViewer.q0().P = false;
-                } else if (n12Var.N2 != 0) {
-                    PhotoViewer.q0().P = true;
-                    PhotoViewer.q0().Q = n12Var.O2 != null;
-                }
-                if (n12Var.A1) {
-                    PhotoViewer.q0().U(null, null, false, n12Var.D1);
-                }
-                if (ChatAttachAlertPhotoLayout.T()) {
-                    PhotoViewer q02 = PhotoViewer.q0();
-                    Editable text = n12Var.V0().getText();
-                    q02.u7 = true;
-                    q02.v7 = text;
-                    q02.J1(null, text, false, false);
-                    q02.E2(null);
+                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
+                String str = (String) obj2;
+                TLRPC.User user = i52Var.r;
+                if (!i52Var.L) {
+                    i52Var.J = false;
+                    if (TextUtils.equals(str, "WALLET_USER_UNAVAILABLE")) {
+                        i52Var.K = true;
+                    }
+                    if (walletuseraddress != null && walletuseraddress.user_id == user.id) {
+                        i52Var.H = walletuseraddress.address;
+                        i52Var.I = walletuseraddress.public_key;
+                    }
+                    i52Var.w.a(i52Var.H, user);
+                    i52Var.i0();
+                    i52Var.Y();
                     break;
                 }
                 break;
             default:
-                sm5 sm5Var = (sm5) obj3;
-                File file = (File) obj2;
-                String str = (String) serializable;
-                sm5Var.getClass();
-                int i = this.b;
-                if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (E = xb4.E(obj)) != null)) {
-                    r47 r47Var = obj instanceof r47 ? (r47) obj : null;
-                    long j = E.a;
-                    if (eye.d(j >= 0 ? 1 : xc2.V(uc7.s1(i).M0(Long.valueOf(-j))) ? 4 : 2, E, r47Var, i)) {
-                        hl.e(file.toString());
-                    }
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                if (!i52Var.L && wallettransaction != null) {
+                    i52Var.h0 = wallettransaction.fee;
+                    i52Var.j0();
+                    break;
                 }
-                jn7.f(i).k(jn7.Y1, str, file);
-                in5 in5Var = sm5Var.b;
-                in5Var.s.c(new av2(in5Var, str, this.c, file, (byte) 1));
                 break;
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ a52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, int i, e eVar, ArrayList arrayList, int i2, zu1 zu1Var) {
-        this.d = chatAttachAlertPhotoLayout;
-        this.c = i;
-        this.e = eVar;
-        this.f = arrayList;
-        this.b = i2;
-        this.h = zu1Var;
     }
 }

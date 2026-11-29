@@ -1,34 +1,71 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class j62 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a72 b;
+public final class j62 extends u99 {
+    public final /* synthetic */ byte f3;
+    public final /* synthetic */ ChatAttachAlertPhotoLayout g3;
 
-    public /* synthetic */ j62(a72 a72Var, byte b) {
-        this.a = b;
-        this.b = a72Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ j62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, wqb wqbVar, byte b) {
+        super(context, wqbVar);
+        this.f3 = b;
+        this.g3 = chatAttachAlertPhotoLayout;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        a72 a72Var = this.b;
-        switch (b) {
-            case 0:
-                a72Var.F.setTranslationY(0.0f);
-                break;
+    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
             case 1:
-                a72Var.F.setTranslationY(0.0f);
+                if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.g3.b.Y3[0] - hm.L(80.0f)) {
+                    break;
+                }
+                break;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.f3) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                PhotoViewer.r0().r();
                 break;
             default:
-                a72Var.g1 = false;
-                a72Var.F.setTranslationY(0.0f);
-                a72Var.Z();
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
+            case 1:
+                if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.g3.b.Y3[0] - hm.L(80.0f)) {
+                    break;
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        switch (this.f3) {
+            case 0:
+                if (!this.g3.K0) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                super.requestLayout();
                 break;
         }
     }

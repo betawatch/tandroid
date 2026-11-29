@@ -1,79 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.animation.LinearInterpolator;
-import android.widget.LinearLayout;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class i96 extends y1 {
+    public final h96 a = new h96();
+    public final int b;
+    public boolean c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class i96 extends LinearLayout {
-    public yza a;
-    public final Path b;
-    public final Paint c;
-    public long d;
-    public final mm e;
-    public final /* synthetic */ l96 f;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i96(l96 l96Var, Context context) {
-        super(context);
-        this.f = l96Var;
-        this.b = new Path();
-        this.c = new Paint(1);
-        this.d = 0L;
-        this.e = new mm(this, 0L, 1000L, new LinearInterpolator());
+    public i96(int i) {
+        this.b = i;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        Path path = this.b;
-        path.rewind();
-        RectF rectF = hl.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        path.addRoundRect(rectF, hl.L(13.0f), hl.L(13.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(path);
-        l96 l96Var = this.f;
-        n96 n96Var = l96Var.f;
-        if (n96Var != null) {
-            int b = eg5.b(n96Var.a, n96Var.b(), 3);
-            n96 n96Var2 = l96Var.f;
-            int b2 = eg5.b(n96Var2.a, n96Var2.b(), 5);
-            canvas.drawColor(b);
-            long j = this.d;
-            n96 n96Var3 = l96Var.f;
-            long j2 = n96Var3.b;
-            mm mmVar = this.e;
-            if (j != j2) {
-                mmVar.e(true, n96Var3.a());
+    @Override // y1
+    public final boolean b(hl0 hl0Var) {
+        if (!this.c) {
+            return true;
+        }
+        return true;
+    }
+
+    @Override // y1
+    public final hl0 e() {
+        return this.a;
+    }
+
+    @Override // y1
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // y1
+    public final xl2 h(tq3 tq3Var) {
+        if (tq3Var.h) {
+            if (((yk6) this.a.c) == null) {
+                return null;
             }
-            float e = mmVar.e(false, l96Var.f.a());
-            this.d = l96Var.f.b;
-            Paint paint = this.c;
-            paint.setColor(b2);
-            paint.setAlpha(jn7.K1);
-            canvas2 = canvas;
-            canvas2.drawRect(getWidth() * e, 0.0f, getWidth(), getHeight(), paint);
-        } else {
-            canvas2 = canvas;
+            hl0 e = tq3Var.h().e();
+            this.c = (e instanceof j08) || (e instanceof h96);
+            return xl2.a(tq3Var.e);
         }
-        yza yzaVar = this.a;
-        if (yzaVar == null) {
-            yzaVar = new yza(1, jn7.Y3);
-            this.a = yzaVar;
+        int i = tq3Var.g;
+        int i2 = this.b;
+        if (i >= i2) {
+            return new xl2(-1, tq3Var.c + i2, false);
         }
-        yzaVar.f(0, 0, getWidth(), getHeight());
-        yza yzaVar2 = this.a;
-        yzaVar2.h = 30.0f;
-        yzaVar2.d();
-        this.a.b(canvas2, -1, 0.85f);
-        invalidate();
-        canvas2.restore();
-        super.dispatchDraw(canvas2);
+        return null;
     }
 }

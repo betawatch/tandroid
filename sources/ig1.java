@@ -1,23 +1,24 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class ig1 extends zu1 {
-    public final /* synthetic */ nx0 Jd;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ig1 extends m8 {
+    public final /* synthetic */ wg1 o;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ig1(Bundle bundle, nx0 nx0Var) {
-        super(bundle);
-        this.Jd = nx0Var;
+    public ig1(wg1 wg1Var, hg1 hg1Var) {
+        super(hg1Var, -2, -2);
+        this.o = wg1Var;
     }
 
-    @Override // zu1, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        nx0 nx0Var = this.Jd;
-        nx0Var.X(null);
-        nx0Var.show();
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        wg1 wg1Var = this.o;
+        if (wg1Var.H0 != this) {
+            return;
+        }
+        v31.e();
+        wg1Var.H0 = null;
     }
 }

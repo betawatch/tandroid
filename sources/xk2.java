@@ -1,361 +1,167 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.util.Locale;
+import java.util.Map;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class xk2 {
-    public static final Logger f = Logger.getLogger(xk2.class.getName());
-    public static final boolean g = dac.e;
-    public z8d a;
-    public final byte[] b;
-    public final int c;
-    public int d;
-    public final o8c e;
+public final class xk2 extends rr5 {
+    public static final Pattern e = fn6.n;
 
-    public xk2(o8c o8cVar, int i) {
-        if (i < 0) {
-            lq5.j("bufferSize must be >= 0");
-            throw null;
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00da  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x0177  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x01cf  */
+    @Override // rr5
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final yk6 b() {
+        boolean z;
+        String str;
+        String str2;
+        int i = this.d + 1;
+        this.d = i;
+        fn6 fn6Var = this.a;
+        a01 a01Var = fn6Var.i;
+        if (a01Var == null) {
+            return e("]");
         }
-        int max = Math.max(i, 20);
-        this.b = new byte[max];
-        this.c = max;
-        this.e = o8cVar;
-    }
-
-    public static int f(String str) {
-        int length;
-        try {
-            length = fcc.a(str);
-        } catch (ecc unused) {
-            length = str.getBytes(pr5.a).length;
+        rnb rnbVar = (rnb) a01Var.e;
+        boolean z2 = a01Var.a;
+        if (!a01Var.c) {
+            fn6Var.i = (a01) a01Var.f;
+            return e("]");
         }
-        return h(length) + length;
-    }
-
-    public static int g(int i) {
-        return h(i << 3);
-    }
-
-    public static int h(int i) {
-        return (352 - (Integer.numberOfLeadingZeros(i) * 9)) >>> 6;
-    }
-
-    public static int i(long j) {
-        return (640 - (Long.numberOfLeadingZeros(j) * 9)) >>> 6;
-    }
-
-    public final void A(int i, int i2) {
-        C((i << 3) | i2);
-    }
-
-    public final void B(int i, int i2) {
-        k(20);
-        c(i, 0);
-        d(i2);
-    }
-
-    public final void C(int i) {
-        k(5);
-        d(i);
-    }
-
-    public final void D(int i, long j) {
-        k(20);
-        c(i, 0);
-        e(j);
-    }
-
-    public final void E(long j) {
-        k(10);
-        e(j);
-    }
-
-    public final void a(int i) {
-        int i2 = this.d;
-        int i3 = i2 + 1;
-        this.d = i3;
-        byte b = (byte) (i & jn7.d4);
-        byte[] bArr = this.b;
-        bArr[i2] = b;
-        int i4 = i2 + 2;
-        this.d = i4;
-        bArr[i3] = (byte) ((i >> 8) & jn7.d4);
-        int i5 = i2 + 3;
-        this.d = i5;
-        bArr[i4] = (byte) ((i >> 16) & jn7.d4);
-        this.d = i2 + 4;
-        bArr[i5] = (byte) ((i >> 24) & jn7.d4);
-    }
-
-    public final void b(long j) {
-        int i = this.d;
-        int i2 = i + 1;
-        this.d = i2;
-        byte[] bArr = this.b;
-        bArr[i] = (byte) (j & 255);
-        int i3 = i + 2;
-        this.d = i3;
-        bArr[i2] = (byte) ((j >> 8) & 255);
-        int i4 = i + 3;
-        this.d = i4;
-        bArr[i3] = (byte) ((j >> 16) & 255);
-        int i5 = i + 4;
-        this.d = i5;
-        bArr[i4] = (byte) ((j >> 24) & 255);
-        int i6 = i + 5;
-        this.d = i6;
-        bArr[i5] = (byte) (((int) (j >> 32)) & jn7.d4);
-        int i7 = i + 6;
-        this.d = i7;
-        bArr[i6] = (byte) (((int) (j >> 40)) & jn7.d4);
-        int i8 = i + 7;
-        this.d = i8;
-        bArr[i7] = (byte) (((int) (j >> 48)) & jn7.d4);
-        this.d = i + 8;
-        bArr[i8] = (byte) (((int) (j >> 56)) & jn7.d4);
-    }
-
-    public final void c(int i, int i2) {
-        d((i << 3) | i2);
-    }
-
-    public final void d(int i) {
-        boolean z = g;
-        byte[] bArr = this.b;
-        if (z) {
-            while (true) {
-                int i2 = i & (-128);
-                int i3 = this.d;
-                if (i2 == 0) {
-                    this.d = i3 + 1;
-                    dac.j(bArr, i3, (byte) i);
-                    return;
-                } else {
-                    this.d = i3 + 1;
-                    dac.j(bArr, i3, (byte) ((i | 128) & jn7.d4));
-                    i >>>= 7;
-                }
+        fn6Var.g = i;
+        if (fn6Var.d() == '(') {
+            this.d++;
+            d();
+            fn6 fn6Var2 = this.a;
+            int i2 = this.d;
+            fn6Var2.g = i2;
+            int a = xve.a(i2, fn6Var2.f);
+            if (a == -1) {
+                str = null;
+            } else {
+                char d = fn6Var2.d();
+                String str3 = fn6Var2.f;
+                int i3 = fn6Var2.g;
+                String substring = d == '<' ? str3.substring(i3 + 1, a - 1) : str3.substring(i3, a);
+                fn6Var2.g = a;
+                str = z54.a(substring);
             }
-        } else {
-            while (true) {
-                int i4 = i & (-128);
-                int i5 = this.d;
-                if (i4 == 0) {
-                    this.d = i5 + 1;
-                    bArr[i5] = (byte) i;
-                    return;
-                } else {
-                    this.d = i5 + 1;
-                    bArr[i5] = (byte) ((i | 128) & jn7.d4);
-                    i >>>= 7;
-                }
-            }
-        }
-    }
-
-    public final void e(long j) {
-        boolean z = g;
-        byte[] bArr = this.b;
-        if (z) {
-            while (true) {
-                long j2 = j & (-128);
-                int i = this.d;
-                if (j2 == 0) {
-                    this.d = i + 1;
-                    dac.j(bArr, i, (byte) j);
-                    return;
-                } else {
-                    this.d = i + 1;
-                    dac.j(bArr, i, (byte) ((((int) j) | 128) & jn7.d4));
-                    j >>>= 7;
-                }
-            }
-        } else {
-            while (true) {
-                long j3 = j & (-128);
-                int i2 = this.d;
-                if (j3 == 0) {
-                    this.d = i2 + 1;
-                    bArr[i2] = (byte) j;
-                    return;
-                } else {
-                    this.d = i2 + 1;
-                    bArr[i2] = (byte) ((((int) j) | 128) & jn7.d4);
-                    j >>>= 7;
-                }
-            }
-        }
-    }
-
-    public final void j() {
-        this.e.a.write(this.b, 0, this.d);
-        this.d = 0;
-    }
-
-    public final void k(int i) {
-        if (this.c - this.d < i) {
-            j();
-        }
-    }
-
-    public final void l(byte b) {
-        if (this.d == this.c) {
-            j();
-        }
-        int i = this.d;
-        this.d = i + 1;
-        this.b[i] = b;
-    }
-
-    public final void m(byte[] bArr, int i, int i2) {
-        int i3 = this.d;
-        int i4 = this.c;
-        int i5 = i4 - i3;
-        byte[] bArr2 = this.b;
-        if (i5 >= i2) {
-            System.arraycopy(bArr, i, bArr2, i3, i2);
-            this.d += i2;
-            return;
-        }
-        System.arraycopy(bArr, i, bArr2, i3, i5);
-        int i6 = i + i5;
-        int i7 = i2 - i5;
-        this.d = i4;
-        j();
-        if (i7 > i4) {
-            this.e.a.write(bArr, i6, i7);
-        } else {
-            System.arraycopy(bArr, i6, bArr2, 0, i7);
-            this.d = i7;
-        }
-    }
-
-    public final void n(int i, boolean z) {
-        k(11);
-        c(i, 0);
-        byte b = z ? (byte) 1 : (byte) 0;
-        int i2 = this.d;
-        this.d = i2 + 1;
-        this.b[i2] = b;
-    }
-
-    public final void o(int i, n51 n51Var) {
-        A(i, 2);
-        p(n51Var);
-    }
-
-    public final void p(n51 n51Var) {
-        C(n51Var.size());
-        w(n51Var.l(), n51Var.size(), n51Var.b);
-    }
-
-    public final void q(int i, int i2) {
-        k(14);
-        c(i, 5);
-        a(i2);
-    }
-
-    public final void r(int i) {
-        k(4);
-        a(i);
-    }
-
-    public final void s(int i, long j) {
-        k(18);
-        c(i, 1);
-        b(j);
-    }
-
-    public final void t(long j) {
-        k(8);
-        b(j);
-    }
-
-    public final void u(int i, int i2) {
-        k(20);
-        c(i, 0);
-        if (i2 >= 0) {
-            d(i2);
-        } else {
-            e(i2);
-        }
-    }
-
-    public final void v(int i) {
-        if (i >= 0) {
-            C(i);
-        } else {
-            E(i);
-        }
-    }
-
-    public final void w(int i, int i2, byte[] bArr) {
-        m(bArr, i, i2);
-    }
-
-    public final void x(int i, p3 p3Var, fu9 fu9Var) {
-        A(i, 2);
-        C(p3Var.a(fu9Var));
-        fu9Var.g(p3Var, this.a);
-    }
-
-    public final void y(int i, String str) {
-        A(i, 2);
-        z(str);
-    }
-
-    public final void z(String str) {
-        try {
-            int length = str.length() * 3;
-            int h = h(length);
-            int i = h + length;
-            int i2 = this.c;
-            if (i > i2) {
-                byte[] bArr = new byte[length];
-                int b = fcc.a.b(str, bArr, 0, length);
-                C(b);
-                m(bArr, 0, b);
-                return;
-            }
-            if (i > i2 - this.d) {
-                j();
-            }
-            int h2 = h(str.length());
-            int i3 = this.d;
-            byte[] bArr2 = this.b;
-            try {
-                try {
-                    if (h2 == h) {
-                        int i4 = i3 + h2;
-                        this.d = i4;
-                        int b2 = fcc.a.b(str, bArr2, i4, i2 - i4);
-                        this.d = i3;
-                        d((b2 - i3) - h2);
-                        this.d = b2;
+            this.d = this.a.g;
+            if (str != null) {
+                d();
+                String str4 = this.c;
+                int i4 = this.d;
+                if (e.matcher(str4.substring(i4 - 1, i4)).matches()) {
+                    fn6 fn6Var3 = this.a;
+                    int i5 = this.d;
+                    fn6Var3.g = i5;
+                    int c = xve.c(i5, fn6Var3.f);
+                    if (c == -1) {
+                        str2 = null;
                     } else {
-                        int a = fcc.a(str);
-                        d(a);
-                        this.d = fcc.a.b(str, bArr2, this.d, a);
+                        String substring2 = fn6Var3.f.substring(fn6Var3.g + 1, c - 1);
+                        fn6Var3.g = c;
+                        str2 = z54.a(substring2);
                     }
-                } catch (ecc e) {
-                    this.d = i3;
-                    throw e;
+                    this.d = this.a.g;
+                    d();
+                } else {
+                    str2 = null;
                 }
-            } catch (ArrayIndexOutOfBoundsException e2) {
-                throw new wk2(e2);
+                fn6 fn6Var4 = this.a;
+                fn6Var4.g = this.d;
+                if (fn6Var4.d() == ')') {
+                    this.d++;
+                    z = true;
+                } else {
+                    this.d = i;
+                    z = false;
+                }
+                if (!z) {
+                    int i6 = this.d;
+                    fn6 fn6Var5 = this.a;
+                    fn6Var5.g = i6;
+                    if (i6 < fn6Var5.f.length() && fn6Var5.f.charAt(fn6Var5.g) == '[') {
+                        int i7 = fn6Var5.g + 1;
+                        int b = xve.b(i7, fn6Var5.f);
+                        int i8 = b - i7;
+                        if (b != -1 && i8 <= 999 && b < fn6Var5.f.length() && fn6Var5.f.charAt(b) == ']') {
+                            fn6Var5.g = b + 1;
+                        }
+                    }
+                    int i9 = this.a.g;
+                    this.d = i9;
+                    int i10 = i9 - i6;
+                    String substring3 = i10 > 2 ? this.c.substring(i6, i10 + i6) : !a01Var.d ? this.c.substring(a01Var.b, i) : null;
+                    if (substring3 != null) {
+                        Pattern pattern = z54.a;
+                        String replaceAll = z54.c.matcher(substring3.substring(1, substring3.length() - 1).trim().toLowerCase(Locale.ROOT)).replaceAll(" ");
+                        fn6 fn6Var6 = this.a;
+                        fn6Var6.getClass();
+                        g86 g86Var = (g86) ((Map) fn6Var6.a.c).get(replaceAll);
+                        if (g86Var != null) {
+                            str = g86Var.h;
+                            str2 = g86Var.i;
+                            z = true;
+                        }
+                    }
+                }
+                if (z) {
+                    this.d = i;
+                    fn6 fn6Var7 = this.a;
+                    fn6Var7.i = (a01) fn6Var7.i.f;
+                    return e("]");
+                }
+                yn5 yn5Var = z2 ? new yn5(str, str2, (byte) 0) : new yn5(str, str2, (byte) 1);
+                yk6 yk6Var = (yk6) rnbVar.f;
+                while (yk6Var != null) {
+                    yk6 yk6Var2 = (yk6) yk6Var.f;
+                    yn5Var.b(yk6Var);
+                    yk6Var = yk6Var2;
+                }
+                xf3 xf3Var = (xf3) a01Var.g;
+                fn6 fn6Var8 = this.a;
+                fn6Var8.g = this.d;
+                fn6Var8.e(xf3Var);
+                this.d = this.a.g;
+                yk6 yk6Var3 = (yk6) yn5Var.c;
+                yk6 yk6Var4 = (yk6) yn5Var.d;
+                if (yk6Var3 != yk6Var4) {
+                    cte.b(yk6Var3, yk6Var4);
+                }
+                rnbVar.g();
+                fn6 fn6Var9 = this.a;
+                a01 a01Var2 = (a01) fn6Var9.i.f;
+                fn6Var9.i = a01Var2;
+                if (!z2) {
+                    while (a01Var2 != null) {
+                        if (!a01Var2.a) {
+                            a01Var2.c = false;
+                        }
+                        a01Var2 = (a01) a01Var2.f;
+                    }
+                }
+                return yn5Var;
             }
-        } catch (ecc e3) {
-            f.log(Level.WARNING, "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
-            byte[] bytes = str.getBytes(pr5.a);
-            try {
-                C(bytes.length);
-                w(0, bytes.length, bytes);
-            } catch (IndexOutOfBoundsException e4) {
-                throw new wk2(e4);
-            }
+            z = false;
+        } else {
+            z = false;
+            str = null;
         }
+        str2 = null;
+        if (!z) {
+        }
+        if (z) {
+        }
+    }
+
+    @Override // rr5
+    public final char c() {
+        return ']';
     }
 }

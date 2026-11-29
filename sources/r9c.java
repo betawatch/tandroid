@@ -1,23 +1,29 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class r9c extends tf0 {
-    public ByteBuffer d;
+public final class r9c {
+    public final String a;
+    public final float b;
+    public final float c;
+    public final int d;
+    public final int e;
+    public final float f;
+    public final float g;
+    public final int h;
+    public final float i;
+    public final int j;
 
-    static {
-        Logger.getLogger(r9c.class.getName());
-    }
-
-    @Override // tf0
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
-    }
-
-    public final String toString() {
-        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
+    public r9c(String str, float f, float f2, int i, int i2, float f3, float f4, int i3, float f5, int i4) {
+        this.a = str;
+        this.b = f;
+        this.c = f2;
+        this.d = i;
+        this.e = i2;
+        this.f = f3;
+        this.g = f4;
+        this.h = i3;
+        this.i = f5;
+        this.j = i4;
     }
 }

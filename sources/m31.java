@@ -1,68 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class m31 implements x1c {
-    public final int a;
-    public final ko4 b;
-    public final po3 c = new po3();
-    public ko4 d;
-    public x1c e;
-    public long f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class m31 extends q21 {
+    public float a;
+    public l31 b;
+    public df0 c;
+    public jo d;
+    public boolean e;
 
-    public m31(int i, int i2, ko4 ko4Var) {
-        this.a = i2;
-        this.b = ko4Var;
+    @Override // z21
+    public CharSequence getAccessibilityText() {
+        return this.d.getText();
     }
 
-    @Override // x1c
-    public final void a(long j, int i, int i2, int i3, w1c w1cVar) {
-        long j2 = this.f;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            this.e = this.c;
+    public void setProgress(float f) {
+        if (this.e != (f < 1.0f)) {
+            this.e = f < 1.0f;
+            this.c.animate().scaleX(this.e ? 0.78f : 1.0f).scaleY(this.e ? 0.78f : 1.0f).setDuration(320L).setInterpolator(r53.h).start();
         }
-        x1c x1cVar = this.e;
-        String str = gcc.a;
-        x1cVar.a(j, i, i2, i3, w1cVar);
+        this.a = f;
+        this.b.invalidate();
     }
 
-    @Override // x1c
-    public final void b(ey7 ey7Var, int i, int i2) {
-        x1c x1cVar = this.e;
-        String str = gcc.a;
-        x1cVar.e(i, ey7Var);
-    }
-
-    @Override // x1c
-    public final int c(z63 z63Var, int i, boolean z) {
-        x1c x1cVar = this.e;
-        String str = gcc.a;
-        return x1cVar.f(z63Var, i, z);
-    }
-
-    @Override // x1c
-    public final /* synthetic */ void e(int i, ey7 ey7Var) {
-        xnb.b(this, ey7Var, i);
-    }
-
-    @Override // x1c
-    public final int f(z63 z63Var, int i, boolean z) {
-        return c(z63Var, i, z);
-    }
-
-    @Override // x1c
-    public final void g(ko4 ko4Var) {
-        ko4 ko4Var2 = this.b;
-        if (ko4Var2 != null) {
-            ko4Var = ko4Var.d(ko4Var2);
-        }
-        this.d = ko4Var;
-        x1c x1cVar = this.e;
-        String str = gcc.a;
-        x1cVar.g(ko4Var);
-    }
-
-    @Override // x1c
-    public final void d(long j) {
+    public void setTextColor(int i) {
+        this.d.setTextColor(i);
     }
 }

@@ -1,582 +1,678 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.content.res.AssetFileDescriptor;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.ByteOrder;
+import java.nio.MappedByteBuffer;
+import java.nio.channels.FileChannel;
+import java.util.Arrays;
+import java.util.zip.DataFormatException;
+import java.util.zip.Inflater;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public abstract class xy3 extends cv9 {
-    public static final int[] e0 = {R.drawable.msg_emoji_smiles, R.drawable.msg_emoji_cat, R.drawable.msg_emoji_food, R.drawable.msg_emoji_activities, R.drawable.msg_emoji_travel, R.drawable.msg_emoji_objects, R.drawable.msg_emoji_other, R.drawable.msg_emoji_flags};
-    public static final int[] f0 = {R.raw.msg_emoji_smiles, R.raw.msg_emoji_cat, R.raw.msg_emoji_food, R.raw.msg_emoji_activities, R.raw.msg_emoji_travel, R.raw.msg_emoji_objects, R.raw.msg_emoji_other, R.raw.msg_emoji_flags};
-    public final uy3 E;
-    public final uy3 F;
-    public final wy3 G;
-    public final HashMap H;
-    public final int I;
-    public ValueAnimator J;
-    public float K;
-    public float L;
-    public int M;
-    public int N;
-    public boolean O;
-    public final boolean P;
-    public final int Q;
-    public final Runnable R;
-    public int S;
-    public final int T;
-    public boolean U;
-    public boolean V;
-    public boolean W;
-    public boolean a0;
-    public boolean b0;
-    public boolean c0;
-    public float d0;
-    public final boolean h;
-    public boolean n;
-    public mm r;
-    public final vnb s;
-    public final boolean w;
-    public final uy3 x;
-    public final uy3 y;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class xy3 {
+    public final MappedByteBuffer a;
+    public final int b;
+    public final int c;
+    public final Inflater d = new Inflater(true);
+    public final BitmapFactory.Options e = new BitmapFactory.Options();
+    public byte[] f = new byte[TLObject.FLAG_12];
+    public final byte[] g = new byte[4608];
+    public final byte[] h = new byte[TLObject.FLAG_12];
+    public final int[] i = new int[TLObject.FLAG_12];
+    public final int[] j = new int[TLObject.FLAG_12];
+    public final int[] k = new int[256];
+    public final byte[] l = new byte[1024];
+    public final int[] m = new int[8];
+    public final long[] n = new long[8];
+    public final byte[][] o = new byte[8][];
+    public long p;
 
-    public xy3(Context context, vnb vnbVar, boolean z, boolean z2, boolean z3, boolean z4, int i, Runnable runnable, int i2, boolean z5) {
-        super(context);
-        this.h = !yac.h(yac.t0).p();
-        this.n = true;
-        this.H = new HashMap();
-        this.K = 0.0f;
-        this.L = 0.0f;
-        this.M = 0;
-        this.N = 0;
-        this.O = true;
-        this.S = 6;
-        this.U = true;
-        this.V = true;
-        this.W = true;
-        this.a0 = true;
-        this.b0 = false;
-        this.c0 = true;
-        this.d0 = 11.0f;
-        this.w = z4;
-        this.s = vnbVar;
-        this.R = runnable;
-        this.T = i;
-        this.Q = i2;
-        this.P = z5;
-        qy3 qy3Var = new qy3(this, context, z4, z5);
-        this.b = qy3Var;
-        qy3Var.setClipToPadding(false);
-        this.b.setOrientation(0);
-        setVerticalScrollBarEnabled(false);
-        setHorizontalScrollBarEnabled(false);
-        addView(this.b);
-        if (i == 4) {
-            LinearLayout linearLayout = this.b;
-            uy3 uy3Var = new uy3(this, context, R.drawable.msg_emoji_stickers, false);
-            this.x = uy3Var;
-            linearLayout.addView(uy3Var);
-            uy3Var.setContentDescription(ob6.M0(2131754751, null));
-        }
-        int i3 = i == 6 ? R.drawable.emoji_love : i == 3 ? R.drawable.msg_emoji_smiles : R.drawable.msg_emoji_recent;
-        if (z) {
-            LinearLayout linearLayout2 = this.b;
-            uy3 uy3Var2 = new uy3(this, context, i3, false);
-            this.y = uy3Var2;
-            linearLayout2.addView(uy3Var2);
-            uy3Var2.setContentDescription(ob6.M0(2131746088, null));
-            uy3Var2.a = -934918565L;
-        }
-        if (z2) {
-            LinearLayout linearLayout3 = this.b;
-            uy3 uy3Var3 = new uy3(this, context, R.drawable.msg_emoji_gem, false);
-            this.E = uy3Var3;
-            linearLayout3.addView(uy3Var3);
-            uy3Var3.setContentDescription(ob6.M0(2131751140, null));
-            uy3Var3.setAlpha(0.0f);
-            uy3Var3.a = 98352451L;
-        }
-        if (!z4) {
-            int i4 = 0;
-            while (i4 < 8) {
-                uy3 uy3Var4 = new uy3(this, context, e0[i4], i4 == 0);
-                uy3Var4.setContentDescription(f(i4));
-                this.b.addView(uy3Var4);
-                i4++;
-            }
-            o();
-            return;
-        }
-        if (z3) {
-            LinearLayout linearLayout4 = this.b;
-            wy3 wy3Var = new wy3(this, context);
-            this.G = wy3Var;
-            linearLayout4.addView(wy3Var);
-            wy3Var.h = 3552126;
-        }
-        this.I = this.b.getChildCount();
-        if (runnable != null) {
-            LinearLayout linearLayout5 = this.b;
-            uy3 uy3Var5 = new uy3(this, context, R.drawable.smiles_tab_settings, true);
-            this.F = uy3Var5;
-            linearLayout5.addView(uy3Var5);
-            uy3Var5.setContentDescription(ob6.M0(2131745223, null));
-            uy3Var5.a = 1434631203L;
-            uy3Var5.setAlpha(0.0f);
-        }
-        o();
-    }
-
-    public static String f(int i) {
-        switch (i) {
-            case 0:
-                return ob6.M0(2131751160, null);
-            case 1:
-                return ob6.M0(2131751159, null);
-            case 2:
-                return ob6.M0(2131751158, null);
-            case 3:
-                return ob6.M0(2131751157, null);
-            case 4:
-                return ob6.M0(2131751156, null);
-            case 5:
-                return ob6.M0(2131751155, null);
-            case 6:
-                return ob6.M0(2131751154, null);
-            case 7:
-                return ob6.M0(2131751153, null);
-            default:
-                return null;
-        }
-    }
-
-    public boolean d() {
-        return false;
-    }
-
-    public boolean g(c14 c14Var) {
-        return c14Var.f;
-    }
-
-    public ColorFilter getEmojiColorFilter() {
-        return aob.n0(this.s);
-    }
-
-    public abstract boolean h(int i);
-
-    public final void j(int i, boolean z) {
-        int i2;
-        boolean z2 = z && !this.c0;
-        uy3 uy3Var = this.x;
-        if (uy3Var != null) {
-            i++;
-        }
-        if (!this.W || uy3Var != null) {
-            i = Math.max(1, i);
-        }
-        int i3 = this.M;
-        int i4 = 0;
-        int i5 = 0;
-        while (i4 < this.b.getChildCount()) {
-            View childAt = this.b.getChildAt(i4);
-            if (childAt instanceof wy3) {
-                wy3 wy3Var = (wy3) childAt;
-                int i6 = 0;
-                int i7 = i5;
-                while (i6 < wy3Var.b.getChildCount()) {
-                    View childAt2 = wy3Var.b.getChildAt(i6);
-                    if (childAt2 instanceof uy3) {
-                        ((uy3) childAt2).g(i == i7, z2);
-                    }
-                    i6++;
-                    i7++;
-                }
-                i2 = i7 - 1;
-            } else {
-                if (childAt instanceof uy3) {
-                    ((uy3) childAt).g(i == i5, z2);
-                }
-                i2 = i5;
-            }
-            if (i >= i5 && i <= i2) {
-                this.M = i4;
-            }
-            i4++;
-            i5 = i2 + 1;
-        }
-        int i8 = this.M;
-        wy3 wy3Var2 = this.G;
-        if (i3 != i8) {
-            ValueAnimator valueAnimator = this.J;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            float f = this.K;
-            float f2 = this.M;
-            byte b = 2;
-            if (z2) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.J = ofFloat;
-                ofFloat.addUpdateListener(new gy1(this, f, f2, b));
-                this.J.setDuration(350L);
-                this.J.setInterpolator(k43.h);
-                this.J.start();
-            } else {
-                this.L = 1.0f;
-                this.K = hl.R1(f, f2, 1.0f);
-                this.b.invalidate();
-            }
-            if (wy3Var2 != null) {
-                boolean z3 = this.M == 1 || this.h;
-                if (z3 != wy3Var2.n) {
-                    wy3Var2.n = z3;
-                    if (!z3) {
-                        wy3Var2.a(0);
-                    }
-                    ValueAnimator valueAnimator2 = wy3Var2.c;
-                    if (valueAnimator2 != null) {
-                        valueAnimator2.cancel();
-                    }
-                    if (z2) {
-                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(wy3Var2.r, z3 ? 1.0f : 0.0f);
-                        wy3Var2.c = ofFloat2;
-                        ofFloat2.addUpdateListener(new az1(wy3Var2, (byte) 23));
-                        wy3Var2.c.setDuration(475L);
-                        wy3Var2.c.setInterpolator(k43.h);
-                        wy3Var2.c.start();
-                    } else {
-                        wy3Var2.r = z3 ? 1.0f : 0.0f;
-                        wy3Var2.invalidate();
-                        wy3Var2.requestLayout();
-                        wy3Var2.c();
-                        wy3Var2.s.b.invalidate();
-                    }
-                }
-            }
-            View childAt3 = this.b.getChildAt(this.M);
-            if (this.M >= 2) {
-                b(childAt3.getLeft(), childAt3.getRight());
-            } else {
-                a(0);
-            }
-        }
-        if (this.N != i) {
-            if (wy3Var2 != null && this.M == 1 && i >= 1 && i <= wy3Var2.b.getChildCount() + 1) {
-                int i9 = (i - 1) * 36;
-                wy3Var2.b(hl.L(i9 - 6), hl.L(i9 + 24));
-            }
-            this.N = i;
-        }
-    }
-
-    public final int k() {
-        boolean z = this.P;
-        vnb vnbVar = this.s;
-        if (z) {
-            return vm2.o(aob.v0(aob.Nl, vnbVar), 12);
-        }
-        int i = this.T;
-        return (i == 5 || i == 7) ? aob.p1(0.09f, this.Q) : aob.p1(0.18f, aob.v0(aob.Ef, vnbVar));
-    }
-
-    public final void l(boolean z) {
-        uy3 uy3Var = this.E;
-        if (uy3Var != null) {
-            boolean z2 = this.a0;
-            if (z2 || this.b0 != z) {
-                this.b0 = z;
-                if (z2) {
-                    uy3Var.setVisibility(z ? 0 : 8);
-                    uy3Var.setAlpha(z ? 1.0f : 0.0f);
-                } else {
-                    uy3Var.setVisibility(0);
-                    uy3Var.animate().alpha(z ? 1.0f : 0.0f).setDuration(200L).setInterpolator(k43.h).withEndAction(new xac((byte) 16, this, z)).start();
-                }
-                this.b.requestLayout();
-                this.a0 = false;
-            }
-        }
-    }
-
-    public final void m(boolean z) {
-        uy3 uy3Var = this.y;
-        if (uy3Var == null) {
-            return;
-        }
-        if (z) {
-            uy3Var.setBackground(new kj3(k()));
-        } else {
-            uy3Var.setBackground(null);
-        }
-    }
-
-    public final void n(boolean z) {
-        this.n = z;
-        this.b.invalidate();
-    }
-
-    public final void o() {
-        final byte b = 0;
-        int i = 0;
-        final int i2 = 0;
-        while (i < this.b.getChildCount()) {
-            View childAt = this.b.getChildAt(i);
-            final byte b2 = 1;
-            if (childAt instanceof wy3) {
-                wy3 wy3Var = (wy3) childAt;
-                int i3 = 0;
-                while (i3 < wy3Var.b.getChildCount()) {
-                    wy3Var.b.getChildAt(i3).setOnClickListener(new View.OnClickListener(this) { // from class: py3
-                        public final /* synthetic */ xy3 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view) {
-                            byte b3 = b;
-                            int i4 = i2;
-                            xy3 xy3Var = this.b;
-                            switch (b3) {
-                                case 0:
-                                    xy3Var.h(i4);
-                                    break;
-                                default:
-                                    xy3Var.h(i4);
-                                    break;
-                            }
-                        }
-                    });
-                    i3++;
-                    i2++;
-                }
-                i2--;
-            } else if (childAt != null) {
-                childAt.setOnClickListener(new View.OnClickListener(this) { // from class: py3
-                    public final /* synthetic */ xy3 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b3 = b2;
-                        int i4 = i2;
-                        xy3 xy3Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                xy3Var.h(i4);
-                                break;
-                            default:
-                                xy3Var.h(i4);
-                                break;
-                        }
-                    }
-                });
-            }
-            i++;
-            i2++;
-        }
-        uy3 uy3Var = this.F;
-        if (uy3Var != null) {
-            uy3Var.setOnClickListener(new mh3(this, (byte) 6));
-        }
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.b.setPadding(hl.L(this.d0), 0, hl.L(11.0f), 0);
-        super.onMeasure(i, i2);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:90:0x0151  */
-    /* JADX WARN: Removed duplicated region for block: B:92:0x016b  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x0166  */
+    /* JADX WARN: Removed duplicated region for block: B:122:0x0211 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:125:0x01c9  */
+    /* JADX WARN: Removed duplicated region for block: B:126:0x01c4  */
+    /* JADX WARN: Removed duplicated region for block: B:85:0x01c2  */
+    /* JADX WARN: Removed duplicated region for block: B:87:0x01c7  */
+    /* JADX WARN: Removed duplicated region for block: B:89:0x01cc  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void p(ArrayList arrayList) {
+    public xy3() {
         int i;
+        int o;
+        Throwable th;
+        int o2;
+        int o3;
+        int p;
+        MappedByteBuffer mappedByteBuffer;
         int i2;
-        uy3 uy3Var;
-        boolean z;
-        boolean z2;
-        TLRPC.Document document;
-        if (this.w) {
-            if (!this.c0 || ls6.d0(yac.t0).X[5]) {
-                this.c0 = false;
-                if (arrayList == null) {
-                    return;
+        int i3;
+        AssetFileDescriptor openFd = a.b.getAssets().openFd("emoji.pack");
+        try {
+            FileInputStream createInputStream = openFd.createInputStream();
+            try {
+                long length = openFd.getLength();
+                if (length < 32 || length > 2147483647L) {
+                    throw new IOException("Invalid emoji pack length: " + length);
                 }
-                int childCount = this.b.getChildCount();
-                int i3 = this.I;
-                int i4 = childCount - i3;
-                uy3 uy3Var2 = this.F;
-                int i5 = i4 - (uy3Var2 != null ? 1 : 0);
-                if (i5 == 0 && arrayList.size() > 0) {
-                    arrayList.size();
+                MappedByteBuffer map = createInputStream.getChannel().map(FileChannel.MapMode.READ_ONLY, openFd.getStartOffset(), length);
+                this.a = map;
+                createInputStream.close();
+                openFd.close();
+                map.order(ByteOrder.LITTLE_ENDIAN);
+                Throwable th2 = null;
+                if (map.getInt(0) != 860573765 || ((o(4) != 2 && o(4) != 3) || o(6) != 20 || map.getInt(8) != 64 || map.getInt(12) != 64 || map.getInt(24) != map.capacity() || map.getInt(28) != 0)) {
+                    et3.d("Unsupported or damaged EPK3 header");
+                    throw null;
                 }
-                arrayList.size();
-                e();
-                boolean z3 = yac.h(yac.t0).p() || d();
-                ArrayList arrayList2 = new ArrayList();
-                int i6 = 0;
-                while (i6 < Math.max(arrayList.size(), i5)) {
-                    uy3 uy3Var3 = i6 < i5 ? (uy3) this.b.getChildAt(i6 + i3) : null;
-                    c14 c14Var = i6 < arrayList.size() ? (c14) arrayList.get(i6) : null;
-                    if (c14Var == null) {
-                        if (uy3Var3 != null) {
-                            this.b.removeView(uy3Var3);
-                        }
-                    } else if (c14Var.j == 0) {
-                        boolean z4 = c14Var.e;
-                        Long l = c14Var.a;
-                        if (l != null) {
-                            if (uy3Var3 == null) {
-                                i = i5;
-                                uy3Var3 = new uy3(this, getContext(), c14Var.a.longValue());
-                                i(uy3Var3);
-                                this.b.addView(uy3Var3, i3 + i6);
-                            } else {
-                                i = i5;
-                                uy3Var3.setAnimatedEmojiDocumentId(l.longValue());
+                int i4 = map.getInt(16);
+                this.b = i4;
+                int i5 = map.getInt(20);
+                this.c = i5;
+                if (i4 >= 1) {
+                    int i6 = 65535;
+                    if (i4 <= 65535 && i5 >= 0 && i5 <= i4 && (i4 * 20) + 32 <= map.capacity()) {
+                        int i7 = (i4 * 20) + 32;
+                        int i8 = 0;
+                        while (i8 < i4) {
+                            int f = f(i8);
+                            if (i8 != 0 && i8 != i5 && o(f) <= o(f - 20)) {
+                                et3.d("Unsorted EPK3 IDs");
+                                throw th2;
                             }
-                            i2 = i3;
-                            uy3Var = uy3Var2;
-                            z = z3;
-                            z2 = true;
-                        } else {
-                            i = i5;
-                            TLRPC.StickerSet stickerSet = c14Var.b;
-                            ArrayList arrayList3 = c14Var.c;
-                            if (stickerSet == null) {
-                                i2 = i3;
-                                uy3Var = uy3Var2;
-                                z = z3;
-                            } else {
-                                if (arrayList3 != null) {
-                                    int i7 = 0;
-                                    while (i7 < arrayList3.size()) {
-                                        document = (TLRPC.Document) arrayList3.get(i7);
-                                        z = z3;
-                                        i2 = i3;
-                                        uy3Var = uy3Var2;
-                                        if (document.id == stickerSet.thumb_document_id) {
-                                            z2 = true;
-                                            break;
+                            int o4 = o(f + 2);
+                            if (i8 < i5) {
+                                if (o4 != i6 && g(o4, i5, i4) < 0) {
+                                    et3.d(mk9.k(i8, "Invalid mask reference at record "));
+                                    throw th2;
+                                }
+                                i = map.getInt(f + 4);
+                                o = o(f + 8);
+                                th = th2;
+                                o2 = o(f + 10);
+                                int o5 = o(f + 12);
+                                o3 = o(f + 14);
+                                p = p(f + 16);
+                                int p2 = p(f + 17);
+                                int i9 = f + 18;
+                                int p3 = p(i9) & op7.K1;
+                                if (i >= i7) {
+                                    mappedByteBuffer = map;
+                                    i2 = i7;
+                                    if (i + o <= mappedByteBuffer.capacity()) {
+                                        if (p != 2) {
                                         }
-                                        i7++;
-                                        z3 = z;
-                                        i3 = i2;
-                                        uy3Var2 = uy3Var;
+                                        if (o3 == 0) {
+                                            i3 = 65535;
+                                            if (o2 == 65535) {
+                                                i8++;
+                                                i6 = i3;
+                                                th2 = th;
+                                                i7 = i2;
+                                                map = mappedByteBuffer;
+                                            }
+                                        }
+                                        et3.d(mk9.k(i8, "Invalid full image record "));
+                                        throw th;
                                     }
                                 }
-                                i2 = i3;
-                                uy3Var = uy3Var2;
-                                z = z3;
-                                if (arrayList3 != null) {
-                                    z2 = true;
-                                    if (arrayList3.size() >= 1) {
-                                        document = (TLRPC.Document) arrayList3.get(0);
-                                        if (uy3Var3 == null) {
-                                            uy3 uy3Var4 = new uy3(this, getContext(), document);
-                                            i(uy3Var4);
-                                            this.b.addView(uy3Var4, i2 + i6);
-                                            uy3Var3 = uy3Var4;
+                                et3.d(mk9.k(i8, "Invalid EPK3 record "));
+                                throw th;
+                            }
+                            if (o4 != i6) {
+                                et3.d(mk9.k(i8, "Invalid mask reference at record "));
+                                throw th2;
+                            }
+                            i = map.getInt(f + 4);
+                            o = o(f + 8);
+                            th = th2;
+                            o2 = o(f + 10);
+                            int o52 = o(f + 12);
+                            o3 = o(f + 14);
+                            p = p(f + 16);
+                            int p22 = p(f + 17);
+                            int i92 = f + 18;
+                            int p32 = p(i92) & op7.K1;
+                            if (i >= i7 && o != 0) {
+                                mappedByteBuffer = map;
+                                i2 = i7;
+                                if (i + o <= mappedByteBuffer.capacity() && p <= 4 && p22 <= 6) {
+                                    if (p != 2 || p == 3) {
+                                        if (o3 == 0 && p(i92) == 0 && p22 == 0 && (p(f + 19) & op7.K1) == 0) {
+                                            i3 = 65535;
+                                            if (o2 == 65535 && o52 == 65535) {
+                                            }
+                                        }
+                                        et3.d(mk9.k(i8, "Invalid full image record "));
+                                        throw th;
+                                    }
+                                    if (o3 >= 1 && o3 <= 256 && p32 != 2 && p32 <= 4 && (p32 != 0 || o3 == 256)) {
+                                        if (p == 4) {
+                                            if (j(f) != o) {
+                                            }
+                                            if (p32 == 0 || ((p(f + 19) & 1) == 0 && (p(i92) & 128) == 0)) {
+                                                if ((p != 4) == (p22 != 4)) {
+                                                    et3.d("Invalid map reference encoding");
+                                                    throw th;
+                                                }
+                                                if (p == 4 && (o2 >= i4 || o3 != o(f(o2) + 14))) {
+                                                    et3.d("Map reference palette size mismatch");
+                                                    throw th;
+                                                }
+                                                if (p22 != 0) {
+                                                    q(o2, i8);
+                                                    if (p22 == 3 || p22 == 5 || p22 == 6) {
+                                                        q(o52, i8);
+                                                        i3 = 65535;
+                                                    } else {
+                                                        i3 = 65535;
+                                                        if (o52 != 65535) {
+                                                            et3.d("Unexpected second root");
+                                                            throw th;
+                                                        }
+                                                    }
+                                                } else {
+                                                    if (o2 != 65535 || o52 != 65535) {
+                                                        et3.d("Unexpected root reference");
+                                                        throw th;
+                                                    }
+                                                    i3 = 65535;
+                                                }
+                                            }
                                         } else {
-                                            uy3Var3.setAnimatedEmojiDocument(document);
+                                            if (j(f) >= o) {
+                                            }
+                                            if (p32 == 0) {
+                                            }
+                                            if ((p != 4) == (p22 != 4)) {
+                                            }
                                         }
-                                        if (document == null) {
-                                            uy3Var3.setStickerThumb(c14Var);
-                                        }
                                     }
-                                    document = null;
-                                    if (uy3Var3 == null) {
-                                    }
-                                    if (document == null) {
-                                    }
+                                    et3.d(mk9.k(i8, "Invalid palette at record "));
+                                    throw th;
+                                    i8++;
+                                    i6 = i3;
+                                    th2 = th;
+                                    i7 = i2;
+                                    map = mappedByteBuffer;
                                 }
                             }
-                            z2 = true;
-                            document = null;
-                            if (uy3Var3 == null) {
-                            }
-                            if (document == null) {
-                            }
+                            et3.d(mk9.k(i8, "Invalid EPK3 record "));
+                            throw th;
                         }
-                        uy3Var3.a = c14Var.i ? 439488310L : null;
-                        uy3Var3.g(this.M == i6 ? z2 : false, false);
-                        int i8 = this.T;
-                        if (i8 == 4) {
-                            uy3Var3.a((z || z4) ? null : Boolean.TRUE);
-                        } else if (i8 == 6 || i8 == 5 || i8 == 7) {
-                            uy3Var3.a(null);
-                        } else if (!z && !z4) {
-                            uy3Var3.a(Boolean.TRUE);
-                        } else if (g(c14Var)) {
-                            uy3Var3.a(null);
-                        } else {
-                            uy3Var3.a(Boolean.FALSE);
-                        }
-                        i6++;
-                        i5 = i;
-                        z3 = z;
-                        i3 = i2;
-                        uy3Var2 = uy3Var;
-                    } else if (uy3Var3 == null) {
-                        uy3 uy3Var5 = new uy3(this, getContext(), c14Var.j, false);
-                        i(uy3Var5);
-                        this.b.addView(uy3Var5, i3 + i6);
-                    } else {
-                        uy3Var3.setDrawable(getResources().getDrawable(c14Var.j).mutate());
-                        uy3Var3.d();
-                        uy3Var3.a(null);
-                    }
-                    i = i5;
-                    i2 = i3;
-                    uy3Var = uy3Var2;
-                    z = z3;
-                    i6++;
-                    i5 = i;
-                    z3 = z;
-                    i3 = i2;
-                    uy3Var2 = uy3Var;
-                }
-                uy3 uy3Var6 = uy3Var2;
-                if (uy3Var6 != null) {
-                    uy3Var6.bringToFront();
-                    if (uy3Var6.getAlpha() < 1.0f) {
-                        uy3Var6.animate().alpha(1.0f).setDuration(ri5.d() ? 0L : 200L).setInterpolator(k43.f).start();
+                        Arrays.fill(this.m, -1);
+                        BitmapFactory.Options options = this.e;
+                        options.inScaled = false;
+                        options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                        options.inPremultiplied = true;
+                        return;
                     }
                 }
-                for (int i9 = 0; i9 < arrayList2.size(); i9++) {
-                    ((uy3) arrayList2.get(i9)).getClass();
-                    ((uy3) arrayList2.get(i9)).c();
+                et3.d("Invalid EPK3 record count");
+                throw null;
+            } finally {
+            }
+        } finally {
+        }
+    }
+
+    public static IllegalStateException a(String str) {
+        return new IllegalStateException("Damaged emoji.pack: ".concat(str));
+    }
+
+    public static int f(int i) {
+        return (i * 20) + 32;
+    }
+
+    public static int n(int i, int i2) {
+        int i3 = i & 63;
+        int i4 = i >>> 6;
+        if ((i2 & 1) != 0) {
+            i3 = 63 - i3;
+        }
+        if ((i2 & 2) != 0) {
+            i4 = 63 - i4;
+        }
+        return (i2 & 4) != 0 ? (i3 << 6) | i4 : (i4 << 6) | i3;
+    }
+
+    public final Bitmap b(int i, int i2) {
+        Bitmap decodeByteArray = BitmapFactory.decodeByteArray(this.f, i, i2, this.e);
+        if (decodeByteArray == null) {
+            throw a("Bitmap decoder rejected image");
+        }
+        if (decodeByteArray.getWidth() == 64 && decodeByteArray.getHeight() == 64) {
+            return decodeByteArray;
+        }
+        decodeByteArray.recycle();
+        throw a("Unexpected bitmap dimensions");
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x0104, code lost:
+    
+        if (r3 == 6) goto L50;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(int i, byte[] bArr) {
+        byte[] bArr2;
+        byte[] bArr3;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int f = f(i);
+        int p = p(f + 17);
+        if (p != 0) {
+            int o = o(f + 10);
+            bArr2 = m(o);
+            i3 = o(f(o) + 14);
+            if (p == 3 || p == 5 || p == 6) {
+                int o2 = o(f + 12);
+                bArr3 = m(o2);
+                i2 = o(f(o2) + 14);
+            } else {
+                bArr3 = null;
+                i2 = 0;
+            }
+        } else {
+            bArr2 = null;
+            bArr3 = null;
+            i2 = 0;
+            i3 = 0;
+        }
+        int i7 = f + 19;
+        int p2 = (p(i7) >>> 1) & 7;
+        int p3 = (p(i7) >>> 4) & 7;
+        if (p == 4) {
+            for (int i8 = 0; i8 < 4096; i8++) {
+                bArr[i8] = bArr2[n(i8, p2)];
+            }
+            return;
+        }
+        int i9 = i3 + i2;
+        int j = j(f);
+        int i10 = this.a.getInt(f + 4) + j;
+        int o3 = o(f + 8) - j;
+        if (p == 5 || p == 6) {
+            if (o3 < 2) {
+                throw a("Truncated split record");
+            }
+            int i11 = i10 + 1;
+            int p4 = p(i10);
+            o3--;
+            if (p4 < 1 || p4 >= 64) {
+                throw a("Invalid split position");
+            }
+            i4 = p4;
+            i10 = i11;
+        } else {
+            i4 = 32;
+        }
+        l(i10, o3);
+        int p5 = p(f + 16);
+        byte[] bArr4 = this.g;
+        if (p5 == 0) {
+            i(o3, i9 + TLObject.FLAG_12);
+            i5 = 0;
+            System.arraycopy(bArr4, i9, bArr, 0, TLObject.FLAG_12);
+            i6 = f;
+        } else {
+            i5 = 0;
+            if (o3 <= i9) {
+                throw a("Truncated index WebP");
+            }
+            i6 = f;
+            System.arraycopy(this.f, 20, bArr4, 0, i9);
+            Bitmap e = e(i9 + 20, o3 - i9);
+            try {
+                e.getPixels(this.i, 0, 64, 0, 0, 64, 64);
+                for (int i12 = 0; i12 < 4096; i12++) {
+                    bArr[i12] = (byte) this.i[i12];
                 }
-                o();
+            } finally {
+                e.recycle();
+            }
+        }
+        if (p == 1 || p == 2) {
+            for (int i13 = i5; i13 < 4096; i13++) {
+                int i14 = bArr2[n(i13, p2)] & 255;
+                if (i14 >= i3) {
+                    throw a("Root index out of range");
+                }
+                int i15 = bArr4[i14] & 255;
+                bArr[i13] = (byte) (p == 1 ? (bArr[i13] & 255) ^ i15 : (bArr[i13] & 255) + i15);
+            }
+        } else {
+            int i16 = (p == 3 || p == 5) ? 6 : 6;
+            int i17 = i5;
+            while (i17 < 4096) {
+                int i18 = (p != i16 ? (i17 & 63) >= i4 : (i17 >>> 6) >= i4) ? i5 : 1;
+                int i19 = (i18 != 0 ? bArr2[n(i17, p2)] : bArr3[n(i17, p3)]) & 255;
+                if (i19 >= (i18 != 0 ? i3 : i2)) {
+                    throw a("Half root index out of range");
+                }
+                bArr[i17] = (byte) ((bArr[i17] & 255) + (bArr4[(i18 != 0 ? i5 : i3) + i19] & 255));
+                i17++;
+                i16 = 6;
+            }
+        }
+        int o4 = o(i6 + 14);
+        if (o4 < 256) {
+            int length = bArr.length;
+            for (int i20 = i5; i20 < length; i20++) {
+                if ((bArr[i20] & 255) >= o4) {
+                    throw a("Decoded index out of range");
+                }
             }
         }
     }
 
-    public void setAnimatedEmojiCacheType(int i) {
-        this.S = i;
+    public final void d(int[] iArr, int i) {
+        int[] iArr2;
+        int i2;
+        int f = f(i);
+        MappedByteBuffer mappedByteBuffer = this.a;
+        int i3 = mappedByteBuffer.getInt(f + 4);
+        int o = o(f + 8);
+        int p = p(f + 16);
+        if (p != 2) {
+            int i4 = 3;
+            if (p != 3) {
+                byte[] bArr = this.h;
+                c(i, bArr);
+                int o2 = o(f + 14);
+                int i5 = f + 18;
+                int p2 = p(i5) & op7.K1;
+                int i6 = o2 * p2;
+                boolean z = (p(i5) & 128) != 0;
+                if (z) {
+                    int j = j(f) - 2;
+                    l(i3 + 2, j);
+                    i(j, (p(f + 19) & 1) != 0 ? ((i6 * 7) + 7) / 8 : i6);
+                }
+                int p3 = p(f + 19) & 1;
+                byte[] bArr2 = this.g;
+                byte[] bArr3 = this.l;
+                if (p3 != 0) {
+                    int i7 = 0;
+                    while (i7 < i6) {
+                        int i8 = i7 * 7;
+                        int i9 = i8 & 7;
+                        int i10 = i8 >>> i4;
+                        int p4 = (z ? bArr2[i10] & 255 : p(i3 + i10)) >>> i9;
+                        if (i9 > 1) {
+                            p4 |= (z ? bArr2[i10 + 1] & 255 : p((i10 + i3) + 1)) << (8 - i9);
+                        }
+                        int i11 = p4 & op7.K1;
+                        bArr3[i7] = (byte) ((i11 << 1) | (i11 >>> 6));
+                        i7++;
+                        i4 = 3;
+                    }
+                } else if (z) {
+                    System.arraycopy(bArr2, 0, bArr3, 0, i6);
+                } else {
+                    for (int i12 = 0; i12 < i6; i12++) {
+                        bArr3[i12] = mappedByteBuffer.get(i3 + i12);
+                    }
+                }
+                int i13 = 0;
+                int i14 = 0;
+                while (true) {
+                    iArr2 = this.k;
+                    if (i13 >= o2) {
+                        break;
+                    }
+                    if (p2 == 0) {
+                        iArr2[i13] = (65793 * i13) | (-16777216);
+                    } else if (p2 == 1) {
+                        iArr2[i13] = ((bArr3[i14] & 255) * 65793) | (-16777216);
+                        i14++;
+                    } else {
+                        int i15 = bArr3[i14] & 255;
+                        int i16 = bArr3[i14 + 1] & 255;
+                        int i17 = i14 + 3;
+                        int i18 = bArr3[i14 + 2] & 255;
+                        if (p2 == 4) {
+                            i14 += 4;
+                            i2 = bArr3[i17] & 255;
+                        } else {
+                            i14 = i17;
+                            i2 = 255;
+                        }
+                        iArr2[i13] = (i2 << 24) | (i15 << 16) | (i16 << 8) | i18;
+                    }
+                    i13++;
+                }
+                for (int i19 = 0; i19 < 4096; i19++) {
+                    int i20 = bArr[i19] & 255;
+                    if (i20 >= o2) {
+                        throw a("Palette index out of range");
+                    }
+                    iArr[i19] = iArr2[i20];
+                }
+                return;
+            }
+        }
+        l(i3, o);
+        BitmapFactory.Options options = this.e;
+        options.inPremultiplied = false;
+        Bitmap bitmap = null;
+        try {
+            Bitmap e = p == 2 ? e(20, o) : b(20, o);
+            try {
+                e.getPixels(iArr, 0, 64, 0, 0, 64, 64);
+                options.inPremultiplied = true;
+                e.recycle();
+            } catch (Throwable th) {
+                th = th;
+                bitmap = e;
+                options.inPremultiplied = true;
+                if (bitmap != null) {
+                    bitmap.recycle();
+                }
+                throw th;
+            }
+        } catch (Throwable th2) {
+            th = th2;
+        }
     }
 
-    public void setPaddingLeft(float f) {
-        this.d0 = f;
+    public final Bitmap e(int i, int i2) {
+        int i3 = i - 20;
+        int i4 = i2 & 1;
+        k(i3, 1179011410);
+        k(i - 16, i2 + 12 + i4);
+        k(i - 12, 1346520407);
+        k(i - 8, 1278758998);
+        k(i - 4, i2);
+        if (i4 != 0) {
+            this.f[i + i2] = 0;
+        }
+        return b(i3, i2 + 20 + i4);
     }
 
-    public void e() {
+    public final int g(int i, int i2, int i3) {
+        int i4 = i3 - 1;
+        while (i2 <= i4) {
+            int i5 = (i2 + i4) >>> 1;
+            int o = o(f(i5));
+            if (o < i) {
+                i2 = i5 + 1;
+            } else {
+                if (o <= i) {
+                    return i5;
+                }
+                i4 = i5 - 1;
+            }
+        }
+        return -1;
     }
 
-    public void i(uy3 uy3Var) {
+    public final synchronized Bitmap h(int i, int i2) {
+        int i3;
+        Bitmap e;
+        int i4 = 0;
+        if (i < 0 || i > 15 || i2 < 0 || i2 >= 4096) {
+            i3 = -1;
+        } else {
+            i3 = g((i << 12) + i2, 0, this.c);
+        }
+        if (i3 < 0) {
+            return null;
+        }
+        int o = o(f(i3) + 2);
+        if (o == 65535) {
+            int[] iArr = this.i;
+            int f = f(i3);
+            int i5 = this.a.getInt(f + 4);
+            int o2 = o(f + 8);
+            int p = p(f + 16);
+            if (p == 2 || p == 3) {
+                l(i5, o2);
+                e = p == 2 ? e(20, o2) : b(20, o2);
+            } else {
+                d(iArr, i3);
+                e = Bitmap.createBitmap(iArr, 64, 64, Bitmap.Config.ARGB_8888);
+            }
+            return e;
+        }
+        d(this.j, i3);
+        d(this.i, g(o, this.c, this.b));
+        while (true) {
+            int[] iArr2 = this.j;
+            if (i4 >= 4096) {
+                return Bitmap.createBitmap(iArr2, 64, 64, Bitmap.Config.ARGB_8888);
+            }
+            int i6 = iArr2[i4];
+            iArr2[i4] = (i6 & 16777215) | (((((i6 >>> 24) * (this.i[i4] & op7.d4)) + op7.K1) / op7.d4) << 24);
+            i4++;
+        }
+    }
+
+    public final void i(int i, int i2) {
+        Inflater inflater = this.d;
+        inflater.reset();
+        inflater.setInput(this.f, 20, i);
+        int i3 = 0;
+        while (i3 < i2) {
+            try {
+                int inflate = inflater.inflate(this.g, i3, i2 - i3);
+                if (inflate == 0) {
+                    throw a("Truncated DEFLATE stream");
+                }
+                i3 += inflate;
+            } catch (DataFormatException e) {
+                et3.f("Damaged EPK3 DEFLATE stream", e);
+                return;
+            }
+        }
+        if (!inflater.finished() && (inflater.inflate(this.h, 0, 1) != 0 || !inflater.finished())) {
+            throw a("Oversized DEFLATE stream");
+        }
+        if (inflater.getRemaining() != 0) {
+            throw a("Trailing DEFLATE bytes");
+        }
+    }
+
+    public final int j(int i) {
+        int i2;
+        int i3 = i + 18;
+        if ((p(i3) & 128) == 0) {
+            int o = o(i + 14) * (p(i3) & op7.K1);
+            return (p(i + 19) & 1) != 0 ? ((o * 7) + 7) / 8 : o;
+        }
+        int i4 = i + 8;
+        if (o(i4) < 3) {
+            throw a("Truncated compressed palette");
+        }
+        int o2 = o(this.a.getInt(i + 4));
+        if (o2 == 0 || (i2 = o2 + 2) > o(i4)) {
+            throw a("Invalid compressed palette");
+        }
+        return i2;
+    }
+
+    public final void k(int i, int i2) {
+        byte[] bArr = this.f;
+        bArr[i] = (byte) i2;
+        bArr[i + 1] = (byte) (i2 >>> 8);
+        bArr[i + 2] = (byte) (i2 >>> 16);
+        bArr[i + 3] = (byte) (i2 >>> 24);
+    }
+
+    public final void l(int i, int i2) {
+        byte[] bArr = this.f;
+        int i3 = i2 + 21;
+        if (bArr.length < i3) {
+            int length = bArr.length;
+            while (length < i3) {
+                length <<= 1;
+            }
+            this.f = new byte[length];
+        }
+        MappedByteBuffer mappedByteBuffer = this.a;
+        mappedByteBuffer.position(i);
+        mappedByteBuffer.get(this.f, 20, i2);
+    }
+
+    public final byte[] m(int i) {
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            long[] jArr = this.n;
+            byte[][] bArr = this.o;
+            int[] iArr = this.m;
+            if (i2 >= 8) {
+                if (bArr[i3] == null) {
+                    bArr[i3] = new byte[TLObject.FLAG_12];
+                }
+                iArr[i3] = -1;
+                c(i, bArr[i3]);
+                iArr[i3] = i;
+                long j = this.p + 1;
+                this.p = j;
+                jArr[i3] = j;
+                return bArr[i3];
+            }
+            if (iArr[i2] == i) {
+                long j2 = this.p + 1;
+                this.p = j2;
+                jArr[i2] = j2;
+                return bArr[i2];
+            }
+            if (jArr[i2] < jArr[i3]) {
+                i3 = i2;
+            }
+            i2++;
+        }
+    }
+
+    public final int o(int i) {
+        return this.a.getShort(i) & 65535;
+    }
+
+    public final int p(int i) {
+        return this.a.get(i) & 255;
+    }
+
+    public final void q(int i, int i2) {
+        if (i >= this.b || i == i2) {
+            et3.d("Invalid root reference");
+            return;
+        }
+        int f = f(i);
+        if (p(f + 16) <= 1 && p(f + 17) == 0 && o(f + 10) == 65535 && o(f + 12) == 65535) {
+            return;
+        }
+        et3.d("EPK3 dependency chains are forbidden");
     }
 }

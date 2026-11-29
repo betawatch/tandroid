@@ -1,96 +1,37 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class yba {
-    public final srb a;
-    public final o73 b;
-    public final AtomicReference c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class yba extends my0 {
+    public TLRPC.TL_authorization l1;
+    public SessionsActivity m1;
+    public t49 n1;
 
-    public yba(mx2 mx2Var, srb srbVar, o73 o73Var) {
-        mx2Var.getClass();
-        srbVar.getClass();
-        o73Var.getClass();
-        this.a = srbVar;
-        this.b = o73Var;
-        this.c = new AtomicReference();
-        fud.b(xde.a(mx2Var), new wba(this, null, (byte) 0));
+    public final void E0(String str) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+        alertDialog$Builder.e(new CharSequence[]{nd6.M0(2131751700, null)}, new oi((Object) this, (Object) str, (byte) 11));
+        alertDialog$Builder.o();
     }
 
-    public final l9a a() {
-        AtomicReference atomicReference = this.c;
-        if (atomicReference.get() == null) {
-            Object a = ytd.a(new wba(this, null, (byte) 1));
-            while (!atomicReference.compareAndSet(null, a) && atomicReference.get() == null) {
-            }
-        }
-        Object obj = atomicReference.get();
-        obj.getClass();
-        return (l9a) obj;
+    public final void F0() {
+        TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
+        TLRPC.TL_authorization tL_authorization = this.l1;
+        changeauthorizationsettings.encrypted_requests_disabled = tL_authorization.encrypted_requests_disabled;
+        changeauthorizationsettings.call_requests_disabled = tL_authorization.call_requests_disabled;
+        changeauthorizationsettings.flags = 3;
+        changeauthorizationsettings.hash = tL_authorization.hash;
+        ConnectionsManager.getInstance(this.a).sendRequest(changeauthorizationsettings, new dg2((byte) 0));
     }
 
-    public final boolean b() {
-        Long l = a().e;
-        Integer num = a().d;
-        if (l == null || num == null) {
-            return true;
-        }
-        this.a.getClass();
-        return srb.a().c - l.longValue() >= ((long) num.intValue());
-    }
-
-    /* JADX WARN: Can't wrap try/catch for region: R(10:0|1|(2:3|(7:5|6|7|(1:(1:10)(2:16|17))(4:18|19|20|(1:22))|11|12|13))|25|6|7|(0)(0)|11|12|13) */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0041, code lost:
-    
-        r4 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0042, code lost:
-    
-        android.util.Log.w("FirebaseSessions", "Failed to update config values: " + r4);
-     */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x002c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0020  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object c(l9a l9aVar, ax2 ax2Var) {
-        xba xbaVar;
-        int i;
-        if (ax2Var instanceof xba) {
-            xbaVar = (xba) ax2Var;
-            int i2 = xbaVar.c;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                xbaVar.c = i2 - TLObject.FLAG_31;
-                Object obj = xbaVar.a;
-                i = xbaVar.c;
-                if (i != 0) {
-                    ixe.b(obj);
-                    o73 o73Var = this.b;
-                    v73 v73Var = new v73(l9aVar, null);
-                    xbaVar.c = 1;
-                    Object a = o73Var.a(v73Var, xbaVar);
-                    vx2 vx2Var = vx2.a;
-                    if (a == vx2Var) {
-                        return vx2Var;
-                    }
-                } else {
-                    if (i != 1) {
-                        grb.i("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    ixe.b(obj);
-                }
-                return g9c.a;
-            }
-        }
-        xbaVar = new xba(this, ax2Var);
-        Object obj2 = xbaVar.a;
-        i = xbaVar.c;
-        if (i != 0) {
-        }
-        return g9c.a;
+    @Override // my0, android.app.Dialog
+    public final void show() {
+        super.show();
+        this.n1.d();
     }
 }

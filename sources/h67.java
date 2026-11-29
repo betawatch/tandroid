@@ -1,44 +1,25 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class h67 extends bz1 {
-    public final /* synthetic */ boolean A0;
-    public final /* synthetic */ q67 B0;
-    public final /* synthetic */ bz1 z0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h67(q67 q67Var, Context context, int i, vnb vnbVar, bz1 bz1Var, boolean z) {
-        super(i, vnbVar, context, false);
-        this.B0 = q67Var;
-        this.z0 = bz1Var;
-        this.A0 = z;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class h67 extends TLRPC.TL_messageMediaStory {
+    @Override // org.telegram.tgnet.TLRPC.TL_messageMediaStory, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.id = inputSerializedData.readInt32(z);
+        this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    @Override // bz1
-    public final boolean b() {
-        return this.z0.b();
-    }
-
-    @Override // bz1
-    public final boolean c() {
-        return this.z0.c();
-    }
-
-    @Override // bz1
-    public final boolean d() {
-        return (this.A0 && this.B0.u0 && this.w <= 0) ? false : true;
-    }
-
-    @Override // bz1
-    public final int getFillColor() {
-        return this.z0.getFillColor();
-    }
-
-    @Override // bz1
-    public final boolean j() {
-        return this.z0.j();
+    @Override // org.telegram.tgnet.TLRPC.TL_messageMediaStory, org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-946147809);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.id);
+        this.storyItem.serializeToStream(outputSerializedData);
     }
 }

@@ -1,170 +1,144 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.os.RemoteException;
-import android.util.Log;
-import j$.util.Objects;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class bw6 {
-    public final Context a;
-    public boolean b;
-    public boolean c;
-    public final Object d;
-    public final Object e;
-    public Object f;
-    public Object h;
-    public Object n;
+public final class bw6 extends c4 {
+    public static final Parcelable.Creator<bw6> CREATOR = new iod(14);
+    public String a;
+    public String b;
+    public int c;
+    public String d;
+    public aw6 e;
+    public int f;
+    public ArrayList h;
+    public int n;
+    public long r;
+    public boolean s;
 
-    public bw6(Context context, xh4 xh4Var) {
-        this.e = new d1(this, (byte) 10);
-        if (context == null) {
-            lq5.j("context must not be null");
-            throw null;
-        }
-        this.a = context;
-        if (xh4Var == null) {
-            this.d = new xh4((Object) new ComponentName(context, getClass()), (byte) 15);
-        } else {
-            this.d = xh4Var;
-        }
-    }
-
-    public zv6 c(String str) {
-        if (str != null) {
-            return null;
-        }
-        lq5.j("initialMemberRouteId cannot be null.");
-        return null;
-    }
-
-    public abstract aw6 d(String str);
-
-    public aw6 e(String str, String str2) {
-        if (str == null) {
-            lq5.j("routeId cannot be null");
-            return null;
-        }
-        if (str2 != null) {
-            return d(str);
-        }
-        lq5.j("routeGroupId cannot be null");
-        return null;
-    }
-
-    public abstract void f(gv6 gv6Var);
-
-    public final void g(fo4 fo4Var) {
-        lw6.b();
-        if (((fo4) this.n) != fo4Var) {
-            this.n = fo4Var;
-            if (this.c) {
-                return;
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            if (!TextUtils.isEmpty(this.a)) {
+                jSONObject.put("id", this.a);
             }
-            this.c = true;
-            ((d1) this.e).sendEmptyMessage(1);
-        }
-    }
-
-    public final void h(gv6 gv6Var) {
-        lw6.b();
-        if (Objects.equals((gv6) this.h, gv6Var)) {
-            return;
-        }
-        this.h = gv6Var;
-        if (this.b) {
-            return;
-        }
-        this.b = true;
-        ((d1) this.e).sendEmptyMessage(2);
-    }
-
-    public abstract Object i(vs3 vs3Var, Context context);
-
-    public abstract void j();
-
-    public final boolean k() {
-        return m() != null;
-    }
-
-    public final void l() {
-        synchronized (this.d) {
-            if (this.n == null) {
-                return;
+            if (!TextUtils.isEmpty(this.b)) {
+                jSONObject.put("entity", this.b);
             }
-            try {
-                j();
-            } catch (RemoteException e) {
-                Log.e((String) this.e, "Could not finalize native handle", e);
+            switch (this.c) {
+                case 1:
+                    jSONObject.put("queueType", "ALBUM");
+                    break;
+                case 2:
+                    jSONObject.put("queueType", "PLAYLIST");
+                    break;
+                case 3:
+                    jSONObject.put("queueType", "AUDIOBOOK");
+                    break;
+                case 4:
+                    jSONObject.put("queueType", "RADIO_STATION");
+                    break;
+                case 5:
+                    jSONObject.put("queueType", "PODCAST_SERIES");
+                    break;
+                case 6:
+                    jSONObject.put("queueType", "TV_SERIES");
+                    break;
+                case 7:
+                    jSONObject.put("queueType", "VIDEO_PLAYLIST");
+                    break;
+                case 8:
+                    jSONObject.put("queueType", "LIVE_TV");
+                    break;
+                case 9:
+                    jSONObject.put("queueType", "MOVIE");
+                    break;
             }
-        }
-    }
-
-    public final Object m() {
-        vs3 vs3Var;
-        synchronized (this.d) {
-            Object obj = this.n;
-            if (obj != null) {
-                return obj;
+            if (!TextUtils.isEmpty(this.d)) {
+                jSONObject.put("name", this.d);
             }
-            try {
-                vs3Var = vs3.c(this.a, vs3.c, (String) this.f);
-            } catch (ss3 unused) {
-                String concat = "com.google.android.gms.vision.".concat((String) this.h);
-                if (Log.isLoggable("Vision", 3)) {
-                    Log.d("Vision", "Cannot load thick client module, fall back to load optional module ".concat(concat));
+            aw6 aw6Var = this.e;
+            if (aw6Var != null) {
+                jSONObject.put("containerMetadata", aw6Var.b());
+            }
+            String b = rwe.b(Integer.valueOf(this.f));
+            if (b != null) {
+                jSONObject.put("repeatMode", b);
+            }
+            ArrayList arrayList = this.h;
+            if (arrayList != null && !arrayList.isEmpty()) {
+                JSONArray jSONArray = new JSONArray();
+                ArrayList arrayList2 = this.h;
+                int size = arrayList2.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList2.get(i);
+                    i++;
+                    jSONArray.put(((cw6) obj).c());
                 }
-                try {
-                    vs3Var = vs3.c(this.a, vs3.b, concat);
-                } catch (ss3 e) {
-                    tqe.a(e, "Error loading optional module %s", concat);
-                    if (!this.b) {
-                        String str = (String) this.h;
-                        if (Log.isLoggable("Vision", 3)) {
-                            Log.d("Vision", "Broadcasting download intent for dependency ".concat(str));
-                        }
-                        String str2 = (String) this.h;
-                        Intent intent = new Intent();
-                        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
-                        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", str2);
-                        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
-                        this.a.sendBroadcast(intent);
-                        this.b = true;
-                    }
-                    vs3Var = null;
-                }
+                jSONObject.put("items", jSONArray);
             }
-            if (vs3Var != null) {
-                try {
-                    this.n = i(vs3Var, this.a);
-                } catch (RemoteException | ss3 e2) {
-                    Log.e((String) this.e, "Error creating remote native handle", e2);
-                }
+            jSONObject.put("startIndex", this.n);
+            long j = this.r;
+            if (j != -1) {
+                Pattern pattern = re1.a;
+                jSONObject.put("startTime", j / 1000.0d);
             }
-            boolean z = this.c;
-            Object obj2 = this.n;
-            if (z) {
-                if (obj2 != null) {
-                    Log.w((String) this.e, "Native handle is now available.");
-                }
-            } else if (obj2 == null) {
-                Log.w((String) this.e, "Native handle not yet available. Reverting to no-op handle.");
-                this.c = true;
-            }
-            return this.n;
+            jSONObject.put("shuffle", this.s);
+        } catch (JSONException unused) {
         }
+        return jSONObject;
     }
 
-    public bw6(Context context, String str, String str2) {
-        this.d = new Object();
-        this.b = false;
-        this.c = false;
-        this.a = context;
-        this.e = str;
-        this.f = str2.length() != 0 ? "com.google.android.gms.vision.dynamite.".concat(str2) : new String("com.google.android.gms.vision.dynamite.");
-        this.h = str2;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof bw6)) {
+            return false;
+        }
+        bw6 bw6Var = (bw6) obj;
+        return TextUtils.equals(this.a, bw6Var.a) && TextUtils.equals(this.b, bw6Var.b) && this.c == bw6Var.c && TextUtils.equals(this.d, bw6Var.d) && fye.a(this.e, bw6Var.e) && this.f == bw6Var.f && fye.a(this.h, bw6Var.h) && this.n == bw6Var.n && this.r == bw6Var.r && this.s == bw6Var.s;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(this.c), this.d, this.e, Integer.valueOf(this.f), this.h, Integer.valueOf(this.n), Long.valueOf(this.r), Boolean.valueOf(this.s)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.l(parcel, 2, this.a);
+        m1f.l(parcel, 3, this.b);
+        int i2 = this.c;
+        m1f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        m1f.l(parcel, 5, this.d);
+        m1f.k(parcel, 6, this.e, i);
+        int i3 = this.f;
+        m1f.q(parcel, 7, 4);
+        parcel.writeInt(i3);
+        ArrayList arrayList = this.h;
+        m1f.p(parcel, 8, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
+        int i4 = this.n;
+        m1f.q(parcel, 9, 4);
+        parcel.writeInt(i4);
+        long j = this.r;
+        m1f.q(parcel, 10, 8);
+        parcel.writeLong(j);
+        boolean z = this.s;
+        m1f.q(parcel, 11, 4);
+        parcel.writeInt(z ? 1 : 0);
+        m1f.s(parcel, r);
     }
 }

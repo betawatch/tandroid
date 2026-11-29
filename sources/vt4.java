@@ -1,111 +1,88 @@
 // default package
 
-import android.graphics.drawable.ColorDrawable;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class vt4 extends ua1 implements ut4, bz5 {
+    private final int arity;
+    private final int flags;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public abstract class vt4 extends c79 {
-    public boolean d;
-    public String f;
-    public String h;
-    public TLRPC.User n;
-    public boolean r;
-    public final /* synthetic */ wt4 x;
-    public final ArrayList c = new ArrayList();
-    public int e = -1;
-    public final ColorDrawable s = new ColorDrawable(285212671);
-    public final rj4 w = new rj4(this, (byte) 10);
-
-    public vt4(wt4 wt4Var) {
-        this.x = wt4Var;
+    public vt4(int i, Object obj, Class cls, String str, String str2, int i2) {
+        super(obj, cls, str, str2, (i2 & 1) == 1);
+        this.arity = i;
+        this.flags = 0;
     }
 
-    @Override // c79
-    public final boolean D(f89 f89Var) {
-        return true;
+    @Override // ua1
+    public zy5 computeReflected() {
+        kb9.a.getClass();
+        return this;
     }
 
-    public final void E() {
-        int i = this.x.a;
-        if (this.d) {
-            return;
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        this.d = true;
-        F(true);
-        uc7 s1 = uc7.s1(i);
-        String str = s1.q3;
-        if (this.n == null) {
-            TLObject c2 = s1.c2(str);
-            if (c2 instanceof TLRPC.User) {
-                this.n = (TLRPC.User) c2;
-            }
+        if (obj instanceof vt4) {
+            vt4 vt4Var = (vt4) obj;
+            return getName().equals(vt4Var.getName()) && getSignature().equals(vt4Var.getSignature()) && this.flags == vt4Var.flags && this.arity == vt4Var.arity && pt5.a(getBoundReceiver(), vt4Var.getBoundReceiver()) && pt5.a(getOwner(), vt4Var.getOwner());
         }
-        if (this.n == null) {
-            if (this.r) {
-                return;
-            }
-            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-            tL_contacts_resolveUsername.username = str;
-            this.e = ConnectionsManager.getInstance(i).sendRequest(tL_contacts_resolveUsername, new mw3(this, s1, (byte) 7));
-            return;
+        if (obj instanceof bz5) {
+            return obj.equals(compute());
         }
-        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
-        tL_messages_getInlineBotResults.bot = s1.q1(this.n);
-        String str2 = this.f;
-        if (str2 == null) {
-            str2 = "";
-        }
-        tL_messages_getInlineBotResults.query = str2;
-        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
-        String str3 = this.h;
-        String str4 = str3 != null ? str3 : "";
-        tL_messages_getInlineBotResults.offset = str4;
-        this.e = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, new q81((byte) 4, this, TextUtils.isEmpty(str4)));
+        return false;
     }
 
-    public abstract void F(boolean z);
-
-    @Override // j79
-    public final int b() {
-        return this.c.size();
+    @Override // ut4
+    public int getArity() {
+        return this.arity;
     }
 
-    @Override // j79
-    public final void t(f89 f89Var, int i) {
-        de0 de0Var = (de0) f89Var.a;
-        TLObject tLObject = (TLObject) this.c.get(i);
-        boolean z = tLObject instanceof TLRPC.Document;
-        ColorDrawable colorDrawable = this.s;
-        if (z) {
-            de0Var.m(jn5.b((TLRPC.Document) tLObject), "200_200", colorDrawable, null);
-            return;
+    @Override // ua1
+    public bz5 getReflected() {
+        zy5 compute = compute();
+        if (compute != this) {
+            return (bz5) compute;
         }
-        if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.Photo photo = (TLRPC.Photo) tLObject;
-            de0Var.m(jn5.i(xb4.w(photo.sizes, jn7.q5, false, null, false), photo), "200_200", colorDrawable, null);
-        } else {
-            if (!(tLObject instanceof TLRPC.BotInlineResult)) {
-                de0Var.b();
-                return;
-            }
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) tLObject;
-            TLRPC.WebDocument webDocument = botInlineResult.thumb;
-            if (webDocument != null) {
-                de0Var.m(jn5.g(webDocument.url), "200_200", colorDrawable, botInlineResult);
-            } else {
-                de0Var.b();
-            }
-        }
+        throw new ez2("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
     }
 
-    @Override // j79
-    public final f89 x(ViewGroup viewGroup, int i) {
-        return new n69(new ut4(this.x.getContext(), (byte) 0));
+    public int hashCode() {
+        return getSignature().hashCode() + ((getName().hashCode() + (getOwner() == null ? 0 : getOwner().hashCode() * 31)) * 31);
+    }
+
+    @Override // bz5
+    public boolean isExternal() {
+        return getReflected().isExternal();
+    }
+
+    @Override // bz5
+    public boolean isInfix() {
+        return getReflected().isInfix();
+    }
+
+    @Override // bz5
+    public boolean isInline() {
+        return getReflected().isInline();
+    }
+
+    @Override // bz5
+    public boolean isOperator() {
+        return getReflected().isOperator();
+    }
+
+    @Override // bz5
+    public boolean isSuspend() {
+        return getReflected().isSuspend();
+    }
+
+    public String toString() {
+        zy5 compute = compute();
+        if (compute != this) {
+            return compute.toString();
+        }
+        if ("<init>".equals(getName())) {
+            return "constructor (Kotlin reflection is not available)";
+        }
+        return "function " + getName() + " (Kotlin reflection is not available)";
     }
 }

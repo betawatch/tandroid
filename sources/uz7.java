@@ -1,72 +1,30 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uz7 implements View.OnTouchListener {
+public final /* synthetic */ class uz7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b18 b;
+    public final /* synthetic */ wz7 b;
+    public final /* synthetic */ ry c;
 
-    public /* synthetic */ uz7(b18 b18Var, byte b) {
+    public /* synthetic */ uz7(wz7 wz7Var, ry ryVar, byte b) {
         this.a = b;
-        this.b = b18Var;
+        this.b = wz7Var;
+        this.c = ryVar;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        byte b2 = 2;
-        byte b3 = 3;
-        b18 b18Var = this.b;
+        ry ryVar = this.c;
+        wz7 wz7Var = this.b;
         switch (b) {
             case 0:
-                if (b18Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        ky2 ky2Var = new ky2(null, false);
-                        ky2Var.r = new rm6(b18Var, view, (byte) 14);
-                        b18Var.presentFragment(ky2Var);
-                    }
-                    break;
-                }
-                break;
-            case 1:
-                if (b18Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(b18Var.getParentActivity());
-                        String M0 = ob6.M0(2131747193, null);
-                        id idVar = alertDialog$Builder.a;
-                        idVar.S = M0;
-                        alertDialog$Builder.e(new CharSequence[]{ob6.M0(2131747235, null), ob6.M0(2131747296, null)}, new s20(b18Var, b3));
-                        alertDialog$Builder.j(ob6.M0(2131752570, null), null);
-                        b18Var.showDialog(idVar);
-                    }
-                    break;
-                }
-                break;
-            case 2:
-                if (b18Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        ky2 ky2Var2 = new ky2(null, false);
-                        ky2Var2.r = new vz7(b18Var, b2);
-                        b18Var.presentFragment(ky2Var2);
-                    }
-                    break;
-                }
+                wz7Var.p(ryVar, true);
                 break;
             default:
-                if (b18Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        ky2 ky2Var3 = new ky2(null, false);
-                        ky2Var3.r = new vz7(b18Var, b3);
-                        b18Var.presentFragment(ky2Var3);
-                    }
-                    break;
-                }
+                wz7Var.f.f(new uz7(wz7Var, ryVar, (byte) 0));
                 break;
         }
-        return true;
     }
 }

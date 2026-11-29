@@ -3,17 +3,17 @@
 import android.content.Context;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class za extends og2 {
+public final class za extends vh2 {
     public final /* synthetic */ byte d;
     public final /* synthetic */ ViewGroup e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public za(st4 st4Var, Context context, x53 x53Var) {
-        super(24, x53Var, context);
+    public za(yu4 yu4Var, Context context, f73 f73Var) {
+        super(24, f73Var, context);
         this.d = (byte) 2;
-        this.e = st4Var;
+        this.e = yu4Var;
     }
 
     @Override // android.view.View
@@ -27,18 +27,18 @@ public final class za extends og2 {
                 break;
             case 1:
                 super.invalidate();
-                ((of3) viewGroup).invalidate();
+                ((xg3) viewGroup).invalidate();
                 break;
             default:
                 super.invalidate();
-                ((st4) viewGroup).invalidate();
+                ((yu4) viewGroup).invalidate();
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ za(ViewGroup viewGroup, Context context, vnb vnbVar, byte b) {
-        super(21, vnbVar, context);
+    public /* synthetic */ za(ViewGroup viewGroup, Context context, wqb wqbVar, byte b) {
+        super(21, wqbVar, context);
         this.d = b;
         this.e = viewGroup;
     }

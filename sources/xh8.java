@@ -1,132 +1,157 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.text.TextUtils;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.Components.Switch;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.AnimationUtils;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class xh8 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public final Switch d;
-    public boolean e;
-    public boolean f;
-    public final vnb h;
+public final class xh8 extends Drawable {
+    public final Paint a;
+    public final int b;
+    public boolean c;
+    public float d;
+    public long e;
+    public View f;
+    public int g = op7.d4;
+    public float h = 300.0f;
 
-    public xh8(Context context, vnb vnbVar) {
-        super(context);
-        this.h = vnbVar;
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setFocusable(false);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, tre.d(28, 28.0f, (ob6.a0 ? 5 : 3) | 48, 18.0f, 16.0f, 18.0f, 9.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        yob.X(textView, aob.G6, vnbVar);
-        ik8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setGravity((ob6.a0 ? 5 : 3) | 16);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = ob6.a0;
-        addView(textView, tre.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 66.0f : 64.0f, 8.0f, z ? 64.0f : 66.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        yob.X(textView2, aob.z6, vnbVar);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setGravity(ob6.a0 ? 5 : 3);
-        textView2.setLines(0);
-        textView2.setMaxLines(0);
-        textView2.setSingleLine(false);
-        textView2.setEllipsize(null);
-        textView2.setLineSpacing(hl.L(1.66f), 1.0f);
-        boolean z2 = ob6.a0;
-        addView(textView2, tre.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 66.0f : 64.0f, 31.0f, z2 ? 64.0f : 66.0f, 10.0f));
-        Switch r3 = new Switch(context, vnbVar);
-        this.d = r3;
-        int i = aob.M6;
-        int i2 = aob.N6;
-        int i3 = aob.d6;
-        r3.d(i, i2, i3, i3);
-        addView(r3, tre.d(37, 40.0f, (ob6.a0 ? 3 : 5) | 48, 21.0f, 10.0f, 19.0f, 0.0f));
-        r3.setFocusable(false);
+    public xh8(int i) {
+        this.b = hm.L(i);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
     }
 
-    public final void a(String str, String str2, ol5 ol5Var, int i, boolean z) {
-        this.a.setText(str);
-        vnb vnbVar = this.h;
-        boolean a = vnbVar != null ? vnbVar.a() : aob.I.o();
-        n57 n57Var = new n57((byte) 1);
-        n57Var.b(ol5Var.a, ol5Var.b);
-        n57Var.b = a;
-        ImageView imageView = this.c;
-        imageView.setBackground(n57Var);
-        imageView.setImageResource(i);
-        boolean z2 = this.e;
-        Switch r0 = this.d;
-        r0.b(0, z, z2);
-        this.b.setText(str2);
-        r0.setContentDescription(str);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.f) {
-            vnb vnbVar = this.h;
-            Paint d = vnbVar != null ? vnbVar.d("paintDivider") : aob.j0;
-            if (d == null) {
-                d = aob.j0;
+    public final void a(boolean z, boolean z2) {
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                this.d = z ? 1.0f : 0.0f;
             }
-            Paint paint = d;
-            if (paint != null) {
-                canvas.drawLine(ob6.a0 ? 0.0f : hl.L(19.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ob6.a0 ? hl.L(19.0f) : 0), getMeasuredHeight() - 1, paint);
-            }
+            this.e = AnimationUtils.currentAnimationTimeMillis();
+            invalidateSelf();
         }
     }
 
-    public Switch getCheckBox() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Switch");
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a.getText());
-        TextView textView = this.b;
-        if (textView != null && !TextUtils.isEmpty(textView.getText())) {
-            sb.append("\n");
-            sb.append(textView.getText());
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x009e  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00e3  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x00a8  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0067  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        int i;
+        Canvas canvas2;
+        x38 x38Var;
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        long j = currentAnimationTimeMillis - this.e;
+        this.e = currentAnimationTimeMillis;
+        if (j > 18) {
+            j = 16;
         }
-        accessibilityNodeInfo.setContentDescription(sb);
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.d.h);
+        boolean z = this.c;
+        if (z) {
+            float f = this.d;
+            if (f < 1.0f) {
+                float f2 = (j / this.h) + f;
+                this.d = f2;
+                if (f2 >= 1.0f) {
+                    this.d = 1.0f;
+                } else {
+                    View view = this.f;
+                    if (view != null) {
+                        view.invalidate();
+                    }
+                    invalidateSelf();
+                }
+                Rect bounds = getBounds();
+                i = this.g;
+                if (i != 255) {
+                    canvas.save();
+                    canvas2 = canvas;
+                } else {
+                    canvas2 = canvas;
+                    canvas2.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, i, 31);
+                }
+                canvas2.translate(te4.A(1.0f, this.d, hm.L(1.0f), bounds.centerX()), bounds.centerY());
+                float f3 = this.d * 500.0f;
+                float interpolation = f3 >= 100.0f ? r53.j.getInterpolation(f3 / 100.0f) * (-5.0f) : f3 < 484.0f ? (r53.j.getInterpolation((f3 - 100.0f) / 384.0f) * 95.0f) - 5.0f : 90.0f;
+                int i2 = this.b;
+                canvas2.scale((i2 * 1.45f) / hm.L(28.0f), (i2 * 1.5f) / hm.L(28.0f));
+                canvas2.rotate(interpolation);
+                x38Var = brb.x3;
+                if (x38Var != null) {
+                    Paint paint = this.a;
+                    x38Var.b(canvas2, paint, f3);
+                    canvas2.scale(1.0f, -1.0f);
+                    brb.x3.b(canvas2, paint, f3);
+                }
+                canvas2.restore();
+            }
+        }
+        if (!z) {
+            float f4 = this.d;
+            if (f4 > 0.0f) {
+                float f5 = f4 - (j / this.h);
+                this.d = f5;
+                if (f5 <= 0.0f) {
+                    this.d = 0.0f;
+                } else {
+                    View view2 = this.f;
+                    if (view2 != null) {
+                        view2.invalidate();
+                    }
+                    invalidateSelf();
+                }
+            }
+        }
+        Rect bounds2 = getBounds();
+        i = this.g;
+        if (i != 255) {
+        }
+        canvas2.translate(te4.A(1.0f, this.d, hm.L(1.0f), bounds2.centerX()), bounds2.centerY());
+        float f32 = this.d * 500.0f;
+        if (f32 >= 100.0f) {
+        }
+        int i22 = this.b;
+        canvas2.scale((i22 * 1.45f) / hm.L(28.0f), (i22 * 1.5f) / hm.L(28.0f));
+        canvas2.rotate(interpolation);
+        x38Var = brb.x3;
+        if (x38Var != null) {
+        }
+        canvas2.restore();
     }
 
-    public void setAnimationsEnabled(boolean z) {
-        this.e = z;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.b;
     }
 
-    public void setChecked(boolean z) {
-        this.d.b(0, z, true);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.b;
     }
 
-    public void setDivider(boolean z) {
-        this.f = z;
-        invalidate();
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

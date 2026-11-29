@@ -2,10 +2,10 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public interface zzdw {
-    Object zza(String str, RecaptchaAction recaptchaAction, long j, zw2 zw2Var);
+    Object zza(String str, RecaptchaAction recaptchaAction, long j, fy2 fy2Var);
 
-    Object zzb(long j, zw2 zw2Var);
+    Object zzb(long j, fy2 fy2Var);
 }

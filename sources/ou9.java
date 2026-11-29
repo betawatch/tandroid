@@ -1,24 +1,195 @@
 // default package
 
-import android.view.ScrollFeedbackProvider;
-import androidx.core.widget.NestedScrollView;
+import android.app.ApplicationExitInfo;
+import android.content.pm.ShortcutManager;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.util.Base64;
+import android.util.Log;
+import android.view.View;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ou9 implements pu9 {
-    public final ScrollFeedbackProvider a;
+public final /* synthetic */ class ou9 implements NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable, uu9, tu2, fe, xrb, yrb, toa, uoa, Continuation, fw4 {
+    public final /* synthetic */ byte a;
 
-    public ou9(NestedScrollView nestedScrollView) {
-        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
+    public static /* bridge */ /* synthetic */ ApplicationExitInfo c(Object obj) {
+        return (ApplicationExitInfo) obj;
     }
 
-    @Override // pu9
-    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
-        this.a.onScrollLimit(i, i2, i3, z);
+    public static /* bridge */ /* synthetic */ ShortcutManager d(Object obj) {
+        return (ShortcutManager) obj;
     }
 
-    @Override // pu9
-    public final void onScrollProgress(int i, int i2, int i3, int i4) {
-        this.a.onScrollProgress(i, i2, i3, i4);
+    public static /* bridge */ /* synthetic */ Class e() {
+        return ShortcutManager.class;
+    }
+
+    public static /* synthetic */ void h(String str, Object obj, Throwable th) {
+        throw new RuntimeException(str + obj, th);
+    }
+
+    public static /* synthetic */ void i(Throwable th) {
+        throw new IllegalStateException(th);
+    }
+
+    @Override // yrb
+    public final void a(int i, View view) {
+        int i2 = e0a.x;
+        ((e0a) view).setTextColor(i);
+    }
+
+    @Override // tu2
+    public final void accept(Object obj) {
+        ((pv9) obj).b.release();
+    }
+
+    @Override // uu9
+    public final Object apply(Object obj) {
+        Cursor rawQuery = ((SQLiteDatabase) obj).rawQuery("SELECT distinct t._id, t.backend_name, t.priority, t.extras FROM transport_contexts AS t, events AS e WHERE e.context_id = t._id", new String[0]);
+        try {
+            ArrayList arrayList = new ArrayList();
+            while (rawQuery.moveToNext()) {
+                oz6 a = tb0.a();
+                a.k0(rawQuery.getString(1));
+                a.d = ep8.b(rawQuery.getInt(2));
+                String string = rawQuery.getString(3);
+                a.c = string == null ? null : Base64.decode(string, 0);
+                arrayList.add(a.u());
+            }
+            return arrayList;
+        } finally {
+            rawQuery.close();
+        }
+    }
+
+    @Override // uoa
+    public final void b(Object obj, float f) {
+        vaa vaaVar = (vaa) obj;
+        vaaVar.n = f;
+        vaaVar.invalidate();
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        List lambda$getStreams$3;
+        RtpTransceiver.RtpTransceiverDirection lambda$getCurrentDirection$4;
+        String lambda$getMid$1;
+        Boolean lambda$isStopped$2;
+        RtpTransceiver.RtpTransceiverDirection lambda$getDirection$3;
+        MediaStreamTrack.MediaType lambda$getMediaType$0;
+        switch (this.a) {
+            case 0:
+                lambda$getStreams$3 = RtpSender.lambda$getStreams$3(j);
+                return lambda$getStreams$3;
+            case 1:
+                lambda$getCurrentDirection$4 = RtpTransceiver.lambda$getCurrentDirection$4(j);
+                return lambda$getCurrentDirection$4;
+            case 2:
+            case 5:
+            default:
+                lambda$getMediaType$0 = RtpTransceiver.lambda$getMediaType$0(j);
+                return lambda$getMediaType$0;
+            case 3:
+                lambda$getMid$1 = RtpTransceiver.lambda$getMid$1(j);
+                return lambda$getMid$1;
+            case 4:
+                lambda$isStopped$2 = RtpTransceiver.lambda$isStopped$2(j);
+                return lambda$isStopped$2;
+            case 6:
+                lambda$getDirection$3 = RtpTransceiver.lambda$getDirection$3(j);
+                return lambda$getDirection$3;
+        }
+    }
+
+    @Override // xrb
+    public final int f(View view) {
+        return ((e0a) view).w;
+    }
+
+    @Override // toa
+    public final float get(Object obj) {
+        return ((vaa) obj).n;
+    }
+
+    @Override // fw4
+    public final Object j(Object obj) {
+        int i = dha.T2;
+        return 0;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        switch (this.a) {
+            case 2:
+                RtpTransceiver.lambda$stop$6(j);
+                break;
+            case 5:
+                RtpTransceiver.lambda$stopInternal$8(j);
+                break;
+            default:
+                RtpTransceiver.lambda$stopStandard$9(j);
+                break;
+        }
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        boolean z;
+        if (task.isSuccessful()) {
+            d90 d90Var = (d90) task.getResult();
+            dee deeVar = dee.b;
+            deeVar.h("Crashlytics report successfully enqueued to DataTransport: " + d90Var.b);
+            File file = d90Var.c;
+            if (file.delete()) {
+                deeVar.h("Deleted report file: " + file.getPath());
+            } else {
+                deeVar.l("Crashlytics could not delete report file: " + file.getPath(), null);
+            }
+            z = true;
+        } else {
+            Log.w("FirebaseCrashlytics", "Crashlytics report could not be enqueued to DataTransport", task.getException());
+            z = false;
+        }
+        return Boolean.valueOf(z);
+    }
+
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        switch (this.a) {
+            case 12:
+                ieVar.dismiss();
+                break;
+            case 13:
+                ieVar.dismiss();
+                break;
+            case 22:
+                break;
+            case 23:
+                ieVar.dismiss();
+                break;
+            case 24:
+                ieVar.dismiss();
+                break;
+            default:
+                ieVar.dismiss();
+                break;
+        }
+    }
+
+    public /* synthetic */ ou9(byte b) {
+        this.a = b;
+    }
+
+    private final void k(ie ieVar, int i) {
     }
 }

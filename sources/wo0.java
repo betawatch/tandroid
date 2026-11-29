@@ -1,80 +1,39 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class wo0 {
-    public final Runnable a;
-    public boolean b;
-    public float c;
-    public int d;
-    public float e;
-    public int f;
-    public int g;
-    public pkb h;
-    public TL_keyboard.KeyboardInlineButton i;
-    public iq0 j;
-    public gq0 k;
-    public boolean l;
-    public boolean m;
-    public final Path n = new Path();
-    public final Paint o = new Paint(1);
-    public final RectF p = new RectF();
-    public final float[] q = new float[8];
-    public va6 r;
-    public hf0 s;
-    public Drawable t;
-    public wl u;
-    public boolean v;
-    public float w;
-    public ValueAnimator x;
+public final /* synthetic */ class wo0 implements rfc {
+    public final /* synthetic */ ap0 a;
+    public final /* synthetic */ TL_stories.TL_prepaidStarsGiveaway b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ TL_stories.PrepaidGiveaway e;
 
-    public wo0(Runnable runnable) {
-        this.a = runnable;
+    public /* synthetic */ wo0(ap0 ap0Var, TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway, long j, long j2, TL_stories.PrepaidGiveaway prepaidGiveaway) {
+        this.a = ap0Var;
+        this.b = tL_prepaidStarsGiveaway;
+        this.c = j;
+        this.d = j2;
+        this.e = prepaidGiveaway;
     }
 
-    public final float a() {
-        if (this.v) {
-            float f = this.w;
-            if (f != 1.0f) {
-                float min = (Math.min(40.0f, 1000.0f / hl.r) / 100.0f) + f;
-                this.w = min;
-                this.w = Utilities.i(min, 1.0f, 0.0f);
-                this.a.run();
-            }
+    @Override // rfc
+    public final void a(Object obj) {
+        ap0 ap0Var = this.a;
+        ap0Var.dismiss();
+        if (this.b == null) {
+            hm.d3(new x30(ap0Var, this.e, (byte) 14), 220L);
+            return;
         }
-        return qd4.A(1.0f, this.w, 0.04f, 0.96f);
-    }
-
-    public final void b(boolean z) {
-        ValueAnimator valueAnimator;
-        if (this.v != z) {
-            this.v = z;
-            this.a.run();
-            if (z && (valueAnimator = this.x) != null) {
-                valueAnimator.removeAllListeners();
-                this.x.cancel();
-            }
-            if (z) {
-                return;
-            }
-            float f = this.w;
-            if (f != 0.0f) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                this.x = ofFloat;
-                ofFloat.addUpdateListener(new g0(this, (byte) 16));
-                this.x.addListener(new h0(this, (byte) 22));
-                c00.o(2.0f, this.x);
-                this.x.setDuration(350L);
-                this.x.start();
-            }
+        e S = LaunchActivity.S();
+        if (S != null) {
+            zv1 ha = zv1.ha(this.c);
+            ha.whenFullyVisible(new xo0(ha, this.d, (byte) 0));
+            S.presentFragment(ha);
         }
     }
 }

@@ -1,201 +1,110 @@
 // default package
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
-import android.view.View;
+import java.nio.charset.Charset;
+import java.nio.charset.CharsetEncoder;
+import java.nio.charset.StandardCharsets;
+import java.nio.charset.UnsupportedCharsetException;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class gu3 implements p14 {
-    public final /* synthetic */ iu3 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class gu3 {
+    public static final ArrayList c = new ArrayList();
+    public final CharsetEncoder[] a;
+    public final int b;
 
-    public gu3(iu3 iu3Var) {
-        this.a = iu3Var;
-    }
-
-    @Override // p14
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // p14
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // p14
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // p14
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // p14
-    public final int f() {
-        return 0;
-    }
-
-    @Override // p14
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // p14
-    public final void j(int i) {
-        iu3 iu3Var = this.a;
-        if (iu3Var.b()) {
-            iu3Var.y = i != 0;
-            iu3Var.y();
-            wma wmaVar = iu3Var.f;
-            if (wmaVar != null) {
-                wmaVar.R();
+    static {
+        String[] strArr = {"IBM437", "ISO-8859-2", "ISO-8859-3", "ISO-8859-4", "ISO-8859-5", "ISO-8859-6", "ISO-8859-7", "ISO-8859-8", "ISO-8859-9", "ISO-8859-10", "ISO-8859-11", "ISO-8859-13", "ISO-8859-14", "ISO-8859-15", "ISO-8859-16", "windows-1250", "windows-1251", "windows-1252", "windows-1256", "Shift_JIS"};
+        for (int i = 0; i < 20; i++) {
+            String str = strArr[i];
+            if (((jl1) jl1.d.get(str)) != null) {
+                try {
+                    c.add(Charset.forName(str).newEncoder());
+                } catch (UnsupportedCharsetException unused) {
+                }
             }
         }
     }
 
-    @Override // p14
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // p14
-    public final boolean l() {
-        du3 du3Var = this.a.a;
-        if (du3Var.length() == 0) {
-            return false;
+    public gu3(String str, Charset charset) {
+        int i;
+        boolean z;
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(StandardCharsets.ISO_8859_1.newEncoder());
+        int i2 = 0;
+        boolean z2 = charset != null && charset.name().startsWith("UTF");
+        int i3 = 0;
+        while (true) {
+            i = -1;
+            if (i3 >= str.length()) {
+                break;
+            }
+            int size = arrayList.size();
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = arrayList.get(i4);
+                i4++;
+                CharsetEncoder charsetEncoder = (CharsetEncoder) obj;
+                char charAt = str.charAt(i3);
+                if (charAt == 65535 || charsetEncoder.canEncode(charAt)) {
+                    z = true;
+                    break;
+                }
+            }
+            z = false;
+            if (!z) {
+                ArrayList arrayList2 = c;
+                int size2 = arrayList2.size();
+                int i5 = 0;
+                while (true) {
+                    if (i5 >= size2) {
+                        break;
+                    }
+                    Object obj2 = arrayList2.get(i5);
+                    i5++;
+                    CharsetEncoder charsetEncoder2 = (CharsetEncoder) obj2;
+                    if (charsetEncoder2.canEncode(str.charAt(i3))) {
+                        arrayList.add(charsetEncoder2);
+                        z = true;
+                        break;
+                    }
+                }
+            }
+            if (!z) {
+                z2 = true;
+            }
+            i3++;
         }
-        du3Var.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override // p14
-    public final void m(String str) {
-        du3 du3Var = this.a.a;
-        int selectionEnd = du3Var.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = pv3.m(str, du3Var.getPaint().getFontMetricsInt(), false, null, 0);
-            du3Var.setText(du3Var.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            du3Var.setSelection(length, length);
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
-    }
-
-    @Override // p14
-    public final void n() {
-        iu3 iu3Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, iu3Var.N, iu3Var.getContext());
-        String M0 = ob6.M0(2131752033, null);
-        id idVar = alertDialog$Builder.a;
-        idVar.S = M0;
-        idVar.U = ob6.M0(2131752034, null);
-        alertDialog$Builder.j(ob6.M0(2131752064, null), new ht2(this, (byte) 29));
-        alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-        e eVar = iu3Var.h;
-        if (eVar != null) {
-            eVar.showDialog(idVar);
+        if (arrayList.size() != 1 || z2) {
+            this.a = new CharsetEncoder[arrayList.size() + 2];
+            int size3 = arrayList.size();
+            int i6 = 0;
+            int i7 = 0;
+            while (i7 < size3) {
+                Object obj3 = arrayList.get(i7);
+                i7++;
+                this.a[i6] = (CharsetEncoder) obj3;
+                i6++;
+            }
+            this.a[i6] = StandardCharsets.UTF_8.newEncoder();
+            this.a[i6 + 1] = StandardCharsets.UTF_16BE.newEncoder();
         } else {
-            alertDialog$Builder.o();
+            this.a = new CharsetEncoder[]{(CharsetEncoder) arrayList.get(0)};
         }
-    }
-
-    @Override // p14
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // p14
-    public final void p() {
-        e eVar = this.a.h;
-        if (eVar == null) {
-            new xk8((e) new qu0(this, (byte) 2), 11, false).show();
-        } else {
-            eVar.showDialog(new xk8(eVar, 11, false));
+        if (charset != null) {
+            while (true) {
+                CharsetEncoder[] charsetEncoderArr = this.a;
+                if (i2 < charsetEncoderArr.length) {
+                    if (charsetEncoderArr[i2] != null && charset.name().equals(this.a[i2].charset().name())) {
+                        i = i2;
+                        break;
+                    }
+                    i2++;
+                } else {
+                    break;
+                }
+            }
         }
-    }
-
-    @Override // p14
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        iu3 iu3Var = this.a;
-        du3 du3Var = iu3Var.a;
-        int selectionEnd = du3Var.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            hm hmVar = document != null ? new hm(document, du3Var.getPaint().getFontMetricsInt()) : new hm(j, du3Var.getPaint().getFontMetricsInt());
-            hmVar.cacheType = iu3Var.d.c;
-            spannableString.setSpan(hmVar, 0, spannableString.length(), 33);
-            du3Var.setText(du3Var.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            du3Var.setSelection(length, length);
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
-    }
-
-    @Override // p14
-    public final boolean z() {
-        return this.a.y;
-    }
-
-    @Override // p14
-    public final void t() {
-    }
-
-    @Override // p14
-    public final void v() {
-    }
-
-    @Override // p14
-    public final void g(d6c d6cVar) {
-    }
-
-    @Override // p14
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // p14
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // p14
-    public final void r(int i) {
-    }
-
-    @Override // p14
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override // p14
-    public final void y(long j) {
-    }
-
-    @Override // p14
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // p14
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // p14
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // p14
-    public final void x(View view, TLRPC.Document document, String str, Object obj, n47 n47Var, boolean z, int i) {
+        this.b = i;
     }
 }

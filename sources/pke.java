@@ -1,53 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class pke {
-    public static void a(String str, boolean z) {
-        if (!z) {
-            throw hy7.a(str, null);
-        }
-    }
+public final class pke implements et7 {
+    public static final pke a = new pke();
+    public static final vb4 b = new vb4("inferenceCommonLogEvent", b10.n(yqb.q(ksd.class, new crd(1))));
+    public static final vb4 c = new vb4("options", b10.n(yqb.q(ksd.class, new crd(2))));
+    public static final vb4 d = new vb4("imageInfo", b10.n(yqb.q(ksd.class, new crd(3))));
+    public static final vb4 e = new vb4("labelCount", b10.n(yqb.q(ksd.class, new crd(4))));
+    public static final vb4 f = new vb4("highestConfidence", b10.n(yqb.q(ksd.class, new crd(5))));
 
-    public static int b(int i) {
-        if (i == 20) {
-            return 63750;
-        }
-        if (i == 30) {
-            return 2250000;
-        }
-        switch (i) {
-            case 5:
-                return 80000;
-            case 6:
-                return 768000;
-            case 7:
-                return 192000;
-            case 8:
-                return 2250000;
-            case 9:
-                return 40000;
-            case 10:
-                return 100000;
-            case 11:
-                return oc1.AUDIO_CONTENT_SAMPLING_RATE;
-            case 12:
-                return 7000;
-            default:
-                switch (i) {
-                    case 14:
-                        return 3062500;
-                    case 15:
-                        return 8000;
-                    case 16:
-                        return 256000;
-                    case 17:
-                        return 336000;
-                    case 18:
-                        return 768000;
-                    default:
-                        return -2147483647;
-                }
-        }
+    @Override // q44
+    public final void a(Object obj, Object obj2) {
+        q4f q4fVar = (q4f) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, q4fVar.a);
+        ft7Var.a(c, q4fVar.b);
+        ft7Var.a(d, q4fVar.c);
+        ft7Var.a(e, null);
+        ft7Var.a(f, null);
     }
 }

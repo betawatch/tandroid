@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.io.IOException;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class szd implements zq7 {
-    public static final szd a = new szd();
+public abstract class szd {
+    protected int zza;
 
-    static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
-    }
-
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final byte[] a() {
+        try {
+            dae daeVar = (dae) this;
+            int e = daeVar.e();
+            byte[] bArr = new byte[e];
+            c4e c4eVar = new c4e(e, bArr);
+            bje a = jie.c.a(daeVar.getClass());
+            ha9 ha9Var = c4eVar.a;
+            if (ha9Var == null) {
+                ha9Var = new ha9(c4eVar);
+            }
+            a.e(daeVar, ha9Var);
+            if (e - c4eVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            okb.h(te4.y("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
         }
-        throw null;
     }
+
+    public abstract int b(bje bjeVar);
 }

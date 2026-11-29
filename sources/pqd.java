@@ -1,235 +1,270 @@
 // default package
 
+import java.io.ByteArrayOutputStream;
+import java.io.OutputStream;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.Charset;
 import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
+import java.util.HashMap;
 import java.util.Iterator;
-import java.util.NoSuchElementException;
-import java.util.Set;
+import java.util.Map;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class pqd extends mod {
-    public static final pqd y;
-    public final transient omd x;
+public final class pqd implements ft7 {
+    public static final Charset e = Charset.forName("UTF-8");
+    public static final vb4 f = new vb4("key", b10.n(yqb.p(gqd.class, new bod(1))));
+    public static final vb4 g = new vb4("value", b10.n(yqb.p(gqd.class, new bod(2))));
+    public static final ufd h = ufd.f;
+    public OutputStream a;
+    public final HashMap b;
+    public final HashMap c;
+    public final hz8 d = new hz8(this, (byte) 3);
 
-    static {
-        ukd ukdVar = omd.n;
-        y = new pqd(fqd.w, tpd.b);
+    public pqd(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
+        this.a = byteArrayOutputStream;
+        this.b = hashMap;
+        this.c = hashMap2;
     }
 
-    public pqd(omd omdVar, Comparator comparator) {
-        super(comparator);
-        this.x = omdVar;
-    }
-
-    @Override // dnd
-    public final omd A() {
-        return this.x;
-    }
-
-    public final int F(Object obj, boolean z) {
-        obj.getClass();
-        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
-        return binarySearch >= 0 ? z ? binarySearch + 1 : binarySearch : ~binarySearch;
-    }
-
-    public final int G(Object obj, boolean z) {
-        obj.getClass();
-        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
-        return binarySearch >= 0 ? z ? binarySearch : binarySearch + 1 : ~binarySearch;
-    }
-
-    public final pqd H(int i, int i2) {
-        omd omdVar = this.x;
-        if (i == 0) {
-            if (i2 == omdVar.size()) {
-                return this;
-            }
-            i = 0;
+    public static int j(vb4 vb4Var) {
+        gqd gqdVar = (gqd) vb4Var.b(gqd.class);
+        if (gqdVar != null) {
+            return gqdVar.zza();
         }
-        Comparator comparator = this.s;
-        return i < i2 ? new pqd(omdVar.subList(i, i2), comparator) : mod.E(comparator);
+        throw new t44("Field has no @Protobuf config");
     }
 
-    @Override // java.util.NavigableSet
-    public final Object ceiling(Object obj) {
-        int G = G(obj, true);
-        omd omdVar = this.x;
-        if (G == omdVar.size()) {
-            return null;
+    @Override // ft7
+    public final ft7 a(vb4 vb4Var, Object obj) {
+        c(vb4Var, obj, true);
+        return this;
+    }
+
+    public final void b(vb4 vb4Var, double d, boolean z) {
+        if (z && d == 0.0d) {
+            return;
         }
-        return omdVar.get(G);
+        l((j(vb4Var) << 3) | 1);
+        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
+    public final void c(vb4 vb4Var, Object obj, boolean z) {
         if (obj != null) {
+            if (obj instanceof CharSequence) {
+                CharSequence charSequence = (CharSequence) obj;
+                if (z && charSequence.length() == 0) {
+                    return;
+                }
+                l((j(vb4Var) << 3) | 2);
+                byte[] bytes = charSequence.toString().getBytes(e);
+                l(bytes.length);
+                this.a.write(bytes);
+                return;
+            }
+            if (obj instanceof Collection) {
+                Iterator it = ((Collection) obj).iterator();
+                while (it.hasNext()) {
+                    c(vb4Var, it.next(), false);
+                }
+                return;
+            }
+            if (obj instanceof Map) {
+                Iterator it2 = ((Map) obj).entrySet().iterator();
+                while (it2.hasNext()) {
+                    k(h, vb4Var, (Map.Entry) it2.next(), false);
+                }
+                return;
+            }
+            if (obj instanceof Double) {
+                b(vb4Var, ((Double) obj).doubleValue(), z);
+                return;
+            }
+            if (obj instanceof Float) {
+                float floatValue = ((Float) obj).floatValue();
+                if (z && floatValue == 0.0f) {
+                    return;
+                }
+                l((j(vb4Var) << 3) | 5);
+                this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
+                return;
+            }
+            if (obj instanceof Number) {
+                i(vb4Var, ((Number) obj).longValue(), z);
+                return;
+            }
+            if (obj instanceof Boolean) {
+                h(vb4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
+                return;
+            }
+            if (obj instanceof byte[]) {
+                byte[] bArr = (byte[]) obj;
+                if (z && bArr.length == 0) {
+                    return;
+                }
+                l((j(vb4Var) << 3) | 2);
+                l(bArr.length);
+                this.a.write(bArr);
+                return;
+            }
+            et7 et7Var = (et7) this.b.get(obj.getClass());
+            if (et7Var != null) {
+                k(et7Var, vb4Var, obj, z);
+                return;
+            }
+            agc agcVar = (agc) this.c.get(obj.getClass());
+            if (agcVar != null) {
+                hz8 hz8Var = this.d;
+                hz8Var.b = false;
+                hz8Var.d = vb4Var;
+                hz8Var.c = z;
+                agcVar.a(obj, hz8Var);
+                return;
+            }
+            if (obj instanceof tpd) {
+                h(vb4Var, ((tpd) obj).zza(), true);
+            } else if (obj instanceof Enum) {
+                h(vb4Var, ((Enum) obj).ordinal(), true);
+            } else {
+                k(ufd.g, vb4Var, obj, z);
+            }
+        }
+    }
+
+    @Override // ft7
+    public final /* synthetic */ ft7 d(vb4 vb4Var, boolean z) {
+        h(vb4Var, z ? 1 : 0, true);
+        return this;
+    }
+
+    @Override // ft7
+    public final /* synthetic */ ft7 e(vb4 vb4Var, int i) {
+        h(vb4Var, i, true);
+        return this;
+    }
+
+    @Override // ft7
+    public final ft7 f(vb4 vb4Var, double d) {
+        b(vb4Var, d, true);
+        return this;
+    }
+
+    @Override // ft7
+    public final /* synthetic */ ft7 g(vb4 vb4Var, long j) {
+        i(vb4Var, j, true);
+        return this;
+    }
+
+    public final void h(vb4 vb4Var, int i, boolean z) {
+        if (z && i == 0) {
+            return;
+        }
+        gqd gqdVar = (gqd) vb4Var.b(gqd.class);
+        if (gqdVar == null) {
+            throw new t44("Field has no @Protobuf config");
+        }
+        int ordinal = gqdVar.zzb().ordinal();
+        if (ordinal == 0) {
+            l(gqdVar.zza() << 3);
+            l(i);
+        } else if (ordinal == 1) {
+            l(gqdVar.zza() << 3);
+            l((i << 1) ^ (i >> 31));
+        } else {
+            if (ordinal != 2) {
+                return;
+            }
+            l((gqdVar.zza() << 3) | 5);
+            this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
+        }
+    }
+
+    public final void i(vb4 vb4Var, long j, boolean z) {
+        if (z && j == 0) {
+            return;
+        }
+        gqd gqdVar = (gqd) vb4Var.b(gqd.class);
+        if (gqdVar == null) {
+            throw new t44("Field has no @Protobuf config");
+        }
+        int ordinal = gqdVar.zzb().ordinal();
+        if (ordinal == 0) {
+            l(gqdVar.zza() << 3);
+            m(j);
+        } else if (ordinal == 1) {
+            l(gqdVar.zza() << 3);
+            m((j << 1) ^ (j >> 63));
+        } else {
+            if (ordinal != 2) {
+                return;
+            }
+            l((gqdVar.zza() << 3) | 1);
+            this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
+        }
+    }
+
+    public final void k(et7 et7Var, vb4 vb4Var, Object obj, boolean z) {
+        o46 o46Var = new o46((byte) 3);
+        o46Var.b = 0L;
+        try {
+            OutputStream outputStream = this.a;
+            this.a = o46Var;
             try {
-                if (Collections.binarySearch(this.x, obj, this.s) >= 0) {
-                    return true;
+                et7Var.a(obj, this);
+                this.a = outputStream;
+                long j = o46Var.b;
+                o46Var.close();
+                if (z && j == 0) {
+                    return;
                 }
-            } catch (ClassCastException unused) {
+                l((j(vb4Var) << 3) | 2);
+                m(j);
+                et7Var.a(obj, this);
+            } catch (Throwable th) {
+                this.a = outputStream;
+                throw th;
             }
-        }
-        return false;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean containsAll(Collection collection) {
-        if (collection instanceof spd) {
-            collection = ((spd) collection).zza();
-        }
-        Comparator comparator = this.s;
-        if (!y5f.a(comparator, collection) || collection.size() <= 1) {
-            return super.containsAll(collection);
-        }
-        ukd listIterator = this.x.listIterator(0);
-        Iterator it = collection.iterator();
-        if (listIterator.hasNext()) {
-            Object next = it.next();
-            Object next2 = listIterator.next();
-            while (true) {
+        } catch (Throwable th2) {
+            try {
+                o46Var.close();
+            } catch (Throwable th3) {
                 try {
-                    int compare = comparator.compare(next2, next);
-                    if (compare >= 0) {
-                        if (compare != 0) {
-                            break;
-                        }
-                        if (!it.hasNext()) {
-                            return true;
-                        }
-                        next = it.next();
-                    } else {
-                        if (!listIterator.hasNext()) {
-                            break;
-                        }
-                        next2 = listIterator.next();
-                    }
-                } catch (ClassCastException | NullPointerException unused) {
+                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th2, th3);
+                } catch (Exception unused) {
                 }
             }
+            throw th2;
         }
-        return false;
     }
 
-    @Override // java.util.NavigableSet
-    public final Iterator descendingIterator() {
-        return this.x.y().listIterator(0);
-    }
-
-    @Override // dnd, java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            omd omdVar = this.x;
-            if (omdVar.size() == set.size()) {
-                if (isEmpty()) {
-                    return true;
-                }
-                Comparator comparator = this.s;
-                if (!y5f.a(comparator, set)) {
-                    return containsAll(set);
-                }
-                Iterator it = set.iterator();
-                try {
-                    ukd listIterator = omdVar.listIterator(0);
-                    while (listIterator.hasNext()) {
-                        Object next = listIterator.next();
-                        Object next2 = it.next();
-                        if (next2 != null && comparator.compare(next, next2) == 0) {
-                        }
-                    }
-                    return true;
-                } catch (ClassCastException | NoSuchElementException unused) {
-                }
+    public final void l(int i) {
+        while (true) {
+            long j = i & (-128);
+            int i2 = i & op7.K1;
+            OutputStream outputStream = this.a;
+            if (j == 0) {
+                outputStream.write(i2);
+                return;
+            } else {
+                outputStream.write(i2 | 128);
+                i >>>= 7;
             }
         }
-        return false;
     }
 
-    @Override // mod, java.util.SortedSet
-    public final Object first() {
-        if (!isEmpty()) {
-            return this.x.get(0);
+    public final void m(long j) {
+        while (true) {
+            long j2 = (-128) & j;
+            int i = ((int) j) & op7.K1;
+            OutputStream outputStream = this.a;
+            if (j2 == 0) {
+                outputStream.write(i);
+                return;
+            } else {
+                outputStream.write(i | 128);
+                j >>>= 7;
+            }
         }
-        lq5.n();
-        return null;
-    }
-
-    @Override // java.util.NavigableSet
-    public final Object floor(Object obj) {
-        int F = F(obj, true) - 1;
-        if (F == -1) {
-            return null;
-        }
-        return this.x.get(F);
-    }
-
-    @Override // java.util.NavigableSet
-    public final Object higher(Object obj) {
-        int G = G(obj, false);
-        omd omdVar = this.x;
-        if (G == omdVar.size()) {
-            return null;
-        }
-        return omdVar.get(G);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet
-    public final /* synthetic */ Iterator iterator() {
-        return this.x.listIterator(0);
-    }
-
-    @Override // mod, java.util.SortedSet
-    public final Object last() {
-        if (isEmpty()) {
-            lq5.n();
-            return null;
-        }
-        return this.x.get(r1.size() - 1);
-    }
-
-    @Override // java.util.NavigableSet
-    public final Object lower(Object obj) {
-        int F = F(obj, false) - 1;
-        if (F == -1) {
-            return null;
-        }
-        return this.x.get(F);
-    }
-
-    @Override // b4d
-    public final int p(Object[] objArr) {
-        return this.x.p(objArr);
-    }
-
-    @Override // b4d
-    public final int q() {
-        return this.x.q();
-    }
-
-    @Override // b4d
-    public final int s() {
-        return this.x.s();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.x.size();
-    }
-
-    @Override // b4d
-    public final v9c u() {
-        return this.x.listIterator(0);
-    }
-
-    @Override // b4d
-    public final Object[] v() {
-        return this.x.v();
     }
 }

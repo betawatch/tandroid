@@ -1,36 +1,63 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class okf {
-    public static final kkf a = new kkf();
-    public static final mkf b = new mkf();
+public final class okf extends x9f implements ScheduledFuture, v96, Future {
+    public final ujf b;
+    public final ScheduledFuture c;
 
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) wlf.g(obj, j);
-        if (list instanceof ikf) {
-            unmodifiableList = ((ikf) list).zzd();
-        } else {
-            if (kkf.c.isAssignableFrom(list.getClass())) {
-                return;
-            }
-            if ((list instanceof flf) && (list instanceof tjf)) {
-                bif bifVar = (bif) ((tjf) list);
-                boolean z = bifVar.a;
-                if (z && z) {
-                    bifVar.a = false;
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        wlf.i(obj, j, unmodifiableList);
+    public okf(ujf ujfVar, ScheduledFuture scheduledFuture) {
+        this.b = ujfVar;
+        this.c = scheduledFuture;
     }
 
-    public abstract void b(long j, Object obj, Object obj2);
+    @Override // v96
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        boolean cancel = this.b.cancel(z);
+        if (cancel) {
+            this.c.cancel(z);
+        }
+        return cancel;
+    }
+
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Delayed delayed) {
+        return this.c.compareTo(delayed);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override // java.util.concurrent.Delayed
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.c.getDelay(timeUnit);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.a instanceof mjf;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
+    }
 }

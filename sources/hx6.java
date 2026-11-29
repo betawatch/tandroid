@@ -1,29 +1,29 @@
 // default package
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public class hx6 extends gx6 {
-    @Override // gx6
-    public final ry6 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        ry6 ry6Var = new ry6();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName == null) {
-            p3d.h("package shouldn't be null");
-            return null;
-        }
-        if (TextUtils.isEmpty(packageName)) {
-            lq5.j("packageName should be nonempty");
-            return null;
-        }
-        ry6Var.a = new ty6(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-        return ry6Var;
-    }
+public final class hx6 extends xa9 {
+    public final View v;
+    public final ImageView w;
+    public final ProgressBar x;
+    public final TextView y;
+    public final /* synthetic */ ix6 z;
 
-    @Override // gx6
-    public final void d(ry6 ry6Var) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hx6(ix6 ix6Var, View view) {
+        super(view);
+        this.z = ix6Var;
+        this.v = view;
+        this.w = (ImageView) view.findViewById(R.id.mr_picker_route_icon);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_picker_route_progress_bar);
+        this.x = progressBar;
+        this.y = (TextView) view.findViewById(R.id.mr_picker_route_name);
+        xwe.i(ix6Var.r.n, progressBar);
     }
 }

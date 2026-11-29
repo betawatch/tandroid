@@ -1,62 +1,81 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gt0 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-
-    public /* synthetic */ gt0(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class gt0 implements am1 {
+    @Override // am1
+    public final long a() {
+        return 0L;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ConnectionsManager.getInstance(((kt0) obj).a).cancelRequest(i, true);
-                break;
-            case 1:
-                ((ve1) obj).g0(i);
-                break;
-            case 2:
-                ((ju1) obj).a.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 3:
-                int i2 = ChatActivityEnterView.X7;
-                ((ChatActivityEnterView) obj).E3.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 4:
-                g92 g92Var = (g92) obj;
-                g92Var.O0 = false;
-                g92Var.b = null;
-                g92Var.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 5:
-                ConnectionsManager.getInstance(((o14) ((l14) obj).c.b).G.d1).cancelRequest(i, true);
-                break;
-            case 6:
-                ConnectionsManager.getInstance(((j95) obj).n1.a).cancelRequest(i, true);
-                break;
-            case 7:
-                ((uc6) obj).getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 8:
-                ((wx9) obj).getConnectionsManager().cancelRequest(i, true);
-                break;
-            default:
-                ((xqb) obj).c0(i);
-                break;
-        }
+    @Override // am1
+    public final long c() {
+        return 0L;
+    }
+
+    @Override // am1
+    public final boolean h() {
+        return true;
+    }
+
+    @Override // am1
+    public final boolean i0(dm1 dm1Var, float f, float f2) {
+        return false;
+    }
+
+    @Override // am1
+    public final e w() {
+        return null;
+    }
+
+    @Override // am1
+    public final void I(long j) {
+    }
+
+    @Override // am1
+    public final void J(dm1 dm1Var) {
+    }
+
+    @Override // am1
+    public final void X(dm1 dm1Var) {
+    }
+
+    @Override // am1
+    public final void j(dm1 dm1Var) {
+    }
+
+    @Override // am1
+    public final void o(dm1 dm1Var) {
+    }
+
+    @Override // am1
+    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override // am1
+    public final void C(dm1 dm1Var, int i) {
+    }
+
+    @Override // am1
+    public final void l(dm1 dm1Var, String str) {
+    }
+
+    @Override // am1
+    public final void f0(dm1 dm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override // am1
+    public final void n(dm1 dm1Var, int i, int i2) {
+    }
+
+    @Override // am1
+    public final void r(dm1 dm1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override // am1
+    public final void y(dm1 dm1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

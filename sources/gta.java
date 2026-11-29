@@ -1,48 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class gta {
+    public static final /* synthetic */ int a = 0;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class gta extends LinearLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wua b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ gta(wua wuaVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = wuaVar;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.a;
-        wua wuaVar = this.b;
-        switch (b) {
-            case 0:
-                if (wuaVar.W2.c(0)) {
-                    break;
-                }
-                break;
-            case 1:
-                if (wuaVar.W2.c(1)) {
-                    break;
-                }
-                break;
-            case 2:
-                if (wuaVar.W2.c(2)) {
-                    break;
-                }
-                break;
-            default:
-                if (wuaVar.W2.c(3)) {
-                    break;
-                }
-                break;
+    static {
+        Object ah9Var;
+        Object ah9Var2;
+        Exception exc = new Exception();
+        String simpleName = b7d.class.getSimpleName();
+        StackTraceElement stackTraceElement = exc.getStackTrace()[0];
+        new StackTraceElement("_COROUTINE.".concat(simpleName), "_", stackTraceElement.getFileName(), stackTraceElement.getLineNumber());
+        try {
+            ah9Var = qg0.class.getCanonicalName();
+        } catch (Throwable th) {
+            ah9Var = new ah9(th);
         }
-        return super.dispatchTouchEvent(motionEvent);
+        if (bh9.a(ah9Var) != null) {
+            ah9Var = "kotlin.coroutines.jvm.internal.BaseContinuationImpl";
+        }
+        try {
+            ah9Var2 = gta.class.getCanonicalName();
+        } catch (Throwable th2) {
+            ah9Var2 = new ah9(th2);
+        }
+        if (bh9.a(ah9Var2) != null) {
+            ah9Var2 = "kotlinx.coroutines.internal.StackTraceRecoveryKt";
+        }
     }
 }

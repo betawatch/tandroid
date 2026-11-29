@@ -1,31 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class mx7 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nx7 b;
+public final class mx7 extends View {
+    public int a;
+    public float b;
+    public final /* synthetic */ nx7 c;
 
-    public /* synthetic */ mx7(nx7 nx7Var, byte b) {
-        this.a = b;
-        this.b = nx7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mx7(nx7 nx7Var, Context context) {
+        super(context);
+        this.c = nx7Var;
+        setPadding(hm.L(4.0f), hm.L(4.0f), hm.L(4.0f), hm.L(4.0f));
+        setLayoutParams(new ja9(-2, 0));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        nx7 nx7Var = this.b;
-        switch (b) {
-            case 0:
-                nx7Var.K = null;
-                nx7Var.f.f(new ge7(this, (byte) 17));
-                break;
-            default:
-                nx7Var.f.f(new ge7(this, (byte) 18));
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        nx7 nx7Var = this.c;
+        Paint paint = nx7Var.g3;
+        nx7Var.f3.setColor(this.a);
+        float min = Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f;
+        if (this.b != 0.0f) {
+            min -= (paint.getStrokeWidth() + hm.L(3.0f)) * this.b;
+        }
+        float width = ((getWidth() / 2.0f) + getPaddingLeft()) - getPaddingRight();
+        float height = ((getHeight() / 2.0f) + getPaddingTop()) - getPaddingBottom();
+        nx7.C1(width, height, min, this.a, canvas);
+        if (this.b != 0.0f) {
+            paint.setColor(this.a);
+            paint.setAlpha(op7.d4);
+            canvas.drawCircle(width, height, (Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f) - hm.L(2.0f), paint);
         }
     }
 }

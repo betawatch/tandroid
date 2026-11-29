@@ -1,36 +1,58 @@
 // default package
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class i0a extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final /* synthetic */ Integer b;
-    public final /* synthetic */ n1a c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class i0a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p0a b;
+    public final /* synthetic */ long c;
 
-    public i0a(n1a n1aVar, Integer num) {
-        this.c = n1aVar;
-        this.b = num;
+    public /* synthetic */ i0a(p0a p0aVar, long j, byte b) {
+        this.a = b;
+        this.b = p0aVar;
+        this.c = j;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        n1a n1aVar = this.c;
-        byte b = n1aVar.e1;
-        float width = (this.b == null ? view.getWidth() / 2.0f : r2.intValue()) + hl.L(20.0f);
-        float width2 = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
-        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
-        boolean m = n1aVar.m();
-        Rect rect = this.a;
-        if (m) {
-            rect.set((int) ((width - (n1aVar.b1 * width)) + view.getPaddingLeft()), (int) qd4.A(1.0f, n1aVar.c1, hl.L(b), qd4.A(1.0f, n1aVar.c1, height, view.getPaddingTop())), (int) (((width2 - width) * n1aVar.b1) + view.getPaddingLeft() + width), (int) qd4.A(1.0f, n1aVar.c1, hl.L(b), view.getPaddingTop() + height));
-        } else {
-            rect.set((int) ((width - (n1aVar.b1 * width)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width2 - width) * n1aVar.b1) + view.getPaddingLeft() + width), (int) ((height * n1aVar.c1) + view.getPaddingTop()));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 2;
+        long j = this.c;
+        byte b3 = 1;
+        p0a p0aVar = this.b;
+        switch (b) {
+            case 0:
+                zj6 zj6Var = p0aVar.getMessagesController().R;
+                long j2 = this.c;
+                TLRPC.Dialog dialog = (TLRPC.Dialog) zj6Var.f(j2);
+                if (dialog != null) {
+                    dialog.unread_count = 0;
+                    p0aVar.getMessagesController().S.l(dialog.id);
+                }
+                p0aVar.getMessagesStorage().a.c(new i0a(p0aVar, j2, b3));
+                nh7 messagesStorage = p0aVar.getMessagesStorage();
+                messagesStorage.a.c(new mf7(messagesStorage, 1, j2, (byte) 0));
+                p0aVar.getNotificationCenter().k(3, new Object[0]);
+                p0aVar.getNotificationCenter().k(42, Long.valueOf(j2), Boolean.FALSE, null);
+                break;
+            case 1:
+                hm.c3(new i0a(p0aVar, j, b2));
+                break;
+            case 2:
+                nr7 notificationsController = p0aVar.getNotificationsController();
+                long j3 = this.c;
+                notificationsController.L(null, j3, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, false);
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                longSparseIntArray.put(j3, 0);
+                p0aVar.getNotificationsController().J(longSparseIntArray);
+                break;
+            default:
+                p0aVar.getMessagesController().V(0, j, false);
+                break;
         }
-        outline.setRoundRect(rect, hl.L(12.0f));
     }
 }

@@ -1,38 +1,35 @@
 // default package
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
+import java.util.function.ToDoubleFunction;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class rr7 implements OnBackAnimationCallback {
-    public final /* synthetic */ ur4 a;
-    public final /* synthetic */ ur4 b;
-    public final /* synthetic */ sr4 c;
-    public final /* synthetic */ sr4 d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rr7 implements ToDoubleFunction {
+    public final /* synthetic */ byte a;
 
-    public rr7(ur4 ur4Var, ur4 ur4Var2, sr4 sr4Var, sr4 sr4Var2) {
-        this.a = ur4Var;
-        this.b = ur4Var2;
-        this.c = sr4Var;
-        this.d = sr4Var2;
+    public /* synthetic */ rr7(byte b) {
+        this.a = b;
     }
 
-    public final void onBackCancelled() {
-        this.d.invoke();
-    }
-
-    public final void onBackInvoked() {
-        this.c.invoke();
-    }
-
-    public final void onBackProgressed(BackEvent backEvent) {
-        backEvent.getClass();
-        this.b.invoke(new hd0(backEvent));
-    }
-
-    public final void onBackStarted(BackEvent backEvent) {
-        backEvent.getClass();
-        this.a.invoke(new hd0(backEvent));
+    @Override // java.util.function.ToDoubleFunction
+    public final double applyAsDouble(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 1:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 2:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 3:
+                return bua.a1((TL_stars.starGiftAttributeBackdrop) obj);
+            case 4:
+                return bua.a1((TL_stars.starGiftAttributePattern) obj);
+            case 5:
+                return bua.a1((TL_stars.starGiftAttributeModel) obj);
+            default:
+                return ((djc) obj).a;
+        }
     }
 }

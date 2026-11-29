@@ -1,25 +1,42 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class u2a extends ReplacementSpan {
-    public final byte a;
+public final class u2a extends m75 {
+    public final /* synthetic */ byte Q;
+    public final /* synthetic */ g4a R;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public u2a(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ u2a(g4a g4aVar, byte b) {
+        super(40);
+        this.Q = b;
+        this.R = g4aVar;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return hl.L(this.a);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    @Override // ia9
+    public final void u0(RecyclerView recyclerView, ua9 ua9Var, int i) {
+        switch (this.Q) {
+            case 0:
+                try {
+                    gx3 gx3Var = new gx3((byte) 3, recyclerView.getContext(), this);
+                    gx3Var.a = i;
+                    v0(gx3Var);
+                    break;
+                } catch (Exception e) {
+                    fd4.g(e, true);
+                }
+            default:
+                try {
+                    gx3 gx3Var2 = new gx3((byte) 5, recyclerView.getContext(), this);
+                    gx3Var2.a = i;
+                    v0(gx3Var2);
+                    break;
+                } catch (Exception e2) {
+                    fd4.g(e2, true);
+                    return;
+                }
+        }
     }
 }

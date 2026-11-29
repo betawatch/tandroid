@@ -1,61 +1,22 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class s01 {
+    public final t01 a;
+    public final String b;
+    public final int c;
+    public final int d;
+    public l01 e;
+    public l01 f;
+    public int g;
+    public long h;
+    public boolean i;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class s01 extends v01 {
-    @Override // v01
-    public final float a() {
-        return 0.7f;
-    }
-
-    @Override // v01
-    public final int b() {
-        return -13318311;
-    }
-
-    @Override // v01
-    public final float c() {
-        return 0.5f;
-    }
-
-    @Override // v01
-    public final int d() {
-        return R.raw.photo_neon;
-    }
-
-    @Override // v01
-    public final float f() {
-        return 0.2f;
-    }
-
-    @Override // v01
-    public final float g() {
-        return 1.45f;
-    }
-
-    @Override // v01
-    public final String h(int i) {
-        if (i == 0) {
-            return "blitWithMaskLight";
-        }
-        if (i == 1) {
-            return "compositeWithMaskLight";
-        }
-        if (i != 2) {
-            return null;
-        }
-        return "brushLight";
-    }
-
-    @Override // v01
-    public final float j() {
-        return 0.07f;
-    }
-
-    @Override // v01
-    public final int k() {
-        return R.drawable.paint_neon_brush;
+    public s01(t01 t01Var, String str, int i, int i2) {
+        this.a = t01Var;
+        this.b = str;
+        this.c = i;
+        this.d = i2;
     }
 }

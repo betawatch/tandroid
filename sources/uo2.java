@@ -1,53 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class uo2 extends zb3 {
-    public final /* synthetic */ vo2 F;
+public final /* synthetic */ class uo2 implements ih7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ie b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ kp7 e;
 
-    public uo2(vo2 vo2Var) {
-        this.F = vo2Var;
+    public /* synthetic */ uo2(kp7 kp7Var, ie ieVar, long j, boolean z, byte b) {
+        this.a = b;
+        this.e = kp7Var;
+        this.b = ieVar;
+        this.c = j;
+        this.d = z;
     }
 
-    @Override // zb3
-    public final void M() {
-        vo2 vo2Var = this.F;
-        xo2 xo2Var = vo2Var.f;
-        int i = xo2.P1;
-        xo2Var.b.invalidate();
-        vo2Var.c.invalidate();
-    }
-
-    @Override // zb3
-    public final void O() {
-        vo2 vo2Var = this.F;
-        xo2 xo2Var = vo2Var.f;
-        int i = xo2.P1;
-        xo2Var.b.invalidate();
-        vo2Var.c.invalidate();
-    }
-
-    @Override // zb3
-    public final void P(f89 f89Var) {
-        vo2 vo2Var = this.F;
-        xo2 xo2Var = vo2Var.f;
-        int i = xo2.P1;
-        xo2Var.b.invalidate();
-        vo2Var.c.invalidate();
-        vo2Var.d.invalidate();
-    }
-
-    @Override // zb3
-    public final void Q() {
-        vo2 vo2Var = this.F;
-        xo2 xo2Var = vo2Var.f;
-        int i = xo2.P1;
-        xo2Var.b.invalidate();
-        vo2Var.c.invalidate();
-    }
-
-    @Override // cma
-    public final boolean t(f89 f89Var) {
-        return true;
+    @Override // ih7
+    public final void run(long j) {
+        byte b = this.a;
+        boolean z = this.d;
+        long j2 = this.c;
+        ie ieVar = this.b;
+        kp7 kp7Var = this.e;
+        switch (b) {
+            case 0:
+                wo2 wo2Var = (wo2) kp7Var;
+                ieVar.dismiss();
+                if (j != 0) {
+                    wo2Var.b = -j;
+                    wo2Var.c = wo2Var.getMessagesController().N0(Long.valueOf(j));
+                    wo2Var.a0(j2, z);
+                    break;
+                }
+                break;
+            default:
+                dq2 dq2Var = (dq2) kp7Var;
+                ieVar.dismiss();
+                if (j != 0) {
+                    dq2Var.G0(ye7.t1(dq2Var.a).N0(Long.valueOf(j)), j2, z);
+                    break;
+                }
+                break;
+        }
     }
 }

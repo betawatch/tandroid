@@ -1,75 +1,49 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import android.webkit.WebView;
-import org.telegram.ui.p;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class t28 extends WebView {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ Object b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t28(p pVar, Context context) {
-        super(context);
-        this.b = pVar;
-    }
-
-    @Override // android.webkit.WebView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                hl.u((Activity) this.b, true);
-                super.onAttachedToWindow();
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
+public final class t28 implements Comparator {
+    public final int a(TLRPC.SecureValueError secureValueError) {
+        if (secureValueError instanceof TLRPC.TL_secureValueError) {
+            return 0;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                hl.u((Activity) this.b, false);
-                super.onDetachedFromWindow();
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorFrontSide) {
+            return 1;
         }
-    }
-
-    @Override // android.webkit.WebView, android.widget.AbsoluteLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorReverseSide) {
+            return 2;
         }
-    }
-
-    @Override // android.webkit.WebView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                ((ViewGroup) ((p) this.b).fragmentView).requestDisallowInterceptTouchEvent(true);
-                break;
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorSelfie) {
+            return 3;
         }
-        return super.onTouchEvent(motionEvent);
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorTranslationFile) {
+            return 4;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorTranslationFiles) {
+            return 5;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorFile) {
+            return 6;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorFiles) {
+            return 7;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorData) {
+            return j38.h1(((TLRPC.TL_secureValueErrorData) secureValueError).field);
+        }
+        return 100;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t28(Activity activity, Activity activity2) {
-        super(activity);
-        this.b = activity2;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int a = a((TLRPC.SecureValueError) obj);
+        int a2 = a((TLRPC.SecureValueError) obj2);
+        if (a < a2) {
+            return -1;
+        }
+        return a > a2 ? 1 : 0;
     }
 }

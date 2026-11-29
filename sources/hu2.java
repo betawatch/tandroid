@@ -1,36 +1,41 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.ui.ContactsActivity;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class hu2 extends lv9 {
-    public final /* synthetic */ ContactsActivity L;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hu2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-    public hu2(ContactsActivity contactsActivity, Context context, zh6 zh6Var, boolean z, boolean z2, boolean z3) {
-        this.L = contactsActivity;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.I = new ArrayList();
-        this.c = context;
-        this.h = zh6Var;
-        this.r = z;
-        this.s = z2;
-        this.y = 0L;
-        this.w = z3;
-        this.x = true;
-        sv9 sv9Var = new sv9(true);
-        this.f = sv9Var;
-        sv9Var.a = new jv9(this);
+    public /* synthetic */ hu2(boolean z, int i, int i2) {
+        this.a = (byte) 1;
+        this.b = z;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // lv9
-    public final void F() {
-        if (this.E || this.f.e() || b() != 0) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ConnectionsManager.lambda$onPremiumFloodWait$24(this.c, this.b, this.d);
+                break;
+            case 1:
+                ConnectionsManager.lambda$onPremiumFloodWait$23(this.b, this.c, this.d);
+                break;
+            default:
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(this.c, this.b, this.d);
+                break;
         }
-        this.L.c.e(false, true);
+    }
+
+    public /* synthetic */ hu2(int i, boolean z, int i2, byte b) {
+        this.a = b;
+        this.c = i;
+        this.b = z;
+        this.d = i2;
     }
 }

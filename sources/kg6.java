@@ -1,40 +1,31 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kg6 implements RequestDelegate {
+public final /* synthetic */ class kg6 implements fe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ tg6 b;
-    public final /* synthetic */ Bundle c;
+    public final /* synthetic */ rj6 b;
 
-    public /* synthetic */ kg6(tg6 tg6Var, Bundle bundle, byte b) {
+    public /* synthetic */ kg6(rj6 rj6Var, byte b) {
         this.a = b;
-        this.b = tg6Var;
-        this.c = bundle;
+        this.b = rj6Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        byte b = this.a;
+        rj6 rj6Var = this.b;
+        switch (b) {
             case 0:
-                tg6 tg6Var = this.b;
-                if (tLObject == null) {
-                    if (tL_error != null && tL_error.text != null) {
-                        hl.c3(new z56(tg6Var, tL_error, (byte) 19));
-                        break;
-                    }
-                } else {
-                    hl.c3(new ls5(tg6Var, this.c, tLObject, (byte) 28));
-                    break;
-                }
+                rj6Var.b[rj6Var.a].d();
+                rj6Var.y1(true, true);
                 break;
             default:
-                hl.c3(new g65(this.b, tL_error, this.c, tLObject, (byte) 18));
+                rj6Var.m0 = true;
+                if (rj6Var.a != 0) {
+                    rj6Var.J1(0, true, null, true);
+                    break;
+                }
                 break;
         }
     }

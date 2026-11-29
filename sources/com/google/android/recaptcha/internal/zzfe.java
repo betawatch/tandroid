@@ -3,36 +3,36 @@ package com.google.android.recaptcha.internal;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-final class zzfe extends yfb implements is4 {
+final class zzfe extends yib implements kt4 {
     final /* synthetic */ zzyg zza;
     final /* synthetic */ zzfp zzb;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfe(zzyg zzygVar, zzfp zzfpVar, zw2 zw2Var) {
-        super(2, zw2Var);
+    public zzfe(zzyg zzygVar, zzfp zzfpVar, fy2 fy2Var) {
+        super(2, fy2Var);
         this.zza = zzygVar;
         this.zzb = zzfpVar;
     }
 
-    @Override // qf0
-    public final zw2 create(Object obj, zw2 zw2Var) {
-        return new zzfe(this.zza, this.zzb, zw2Var);
+    @Override // qg0
+    public final fy2 create(Object obj, fy2 fy2Var) {
+        return new zzfe(this.zza, this.zzb, fy2Var);
     }
 
-    @Override // is4
+    @Override // kt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfe) create((zzgr) obj, (zw2) obj2)).invokeSuspend(g9c.a);
+        return ((zzfe) create((zzgr) obj, (fy2) obj2)).invokeSuspend(icc.a);
     }
 
-    @Override // qf0
+    @Override // qg0
     public final Object invokeSuspend(Object obj) {
-        ixe.b(obj);
+        w0f.b(obj);
         try {
             zzyg zzygVar = this.zza;
             List<zzyi> zzk = zzygVar.zzk();
-            int b = uk6.b(ul2.c(zzk, 10));
+            int b = um6.b(bn2.c(zzk, 10));
             if (b < 16) {
                 b = 16;
             }
@@ -43,7 +43,7 @@ final class zzfe extends yfb implements is4 {
             zzfp zzfpVar = this.zzb;
             zzfp.zze(zzfpVar).zzb(linkedHashMap);
             zzfp.zzb(zzfpVar).zze(zzygVar);
-            return g9c.a;
+            return icc.a;
         } catch (zzcg e) {
             throw e;
         } catch (Exception e2) {

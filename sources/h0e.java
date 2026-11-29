@@ -1,19 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class h0e implements zq7 {
-    public static final h0e a = new h0e();
-
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)), 3)));
+public abstract class h0e {
+    public static Object a(int i) {
+        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
+            return i <= 256 ? new byte[i] : i <= 65536 ? new short[i] : new int[i];
+        }
+        no5.i(mk9.k(i, "must be power of 2 between 2^1 and 2^30: "));
+        return null;
     }
 
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static int b(int i, int i2, int i3) {
+        return (i & (~i3)) | (i2 & i3);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x002a, code lost:
+    
+        r6 = r6 & r11;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x002b, code lost:
+    
+        if (r5 != (-1)) goto L16;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x002d, code lost:
+    
+        e(r1, r6, r12);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x0030, code lost:
+    
+        return r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0031, code lost:
+    
+        r13[r5] = b(r13[r5], r6, r11);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0039, code lost:
+    
+        return r2;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int c(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
+        int b = kre.b(obj);
+        int i2 = b & i;
+        int d = d(i2, obj3);
+        if (d != 0) {
+            int i3 = ~i;
+            int i4 = b & i3;
+            int i5 = -1;
+            while (true) {
+                int i6 = d - 1;
+                int i7 = iArr[i6];
+                if ((i7 & i3) != i4 || !eye.a(obj, objArr[i6]) || (objArr2 != null && !eye.a(obj2, objArr2[i6]))) {
+                    int i8 = i7 & i;
+                    if (i8 == 0) {
+                        break;
+                    }
+                    i5 = i6;
+                    d = i8;
+                }
+            }
         }
-        throw null;
+        return -1;
+    }
+
+    public static int d(int i, Object obj) {
+        return obj instanceof byte[] ? ((byte[]) obj)[i] & 255 : obj instanceof short[] ? ((short[]) obj)[i] & 65535 : ((int[]) obj)[i];
+    }
+
+    public static void e(int i, int i2, Object obj) {
+        if (obj instanceof byte[]) {
+            ((byte[]) obj)[i] = (byte) i2;
+        } else if (obj instanceof short[]) {
+            ((short[]) obj)[i] = (short) i2;
+        } else {
+            ((int[]) obj)[i] = i2;
+        }
     }
 }

@@ -1,27 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ig6 implements fd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tg6 b;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-    public /* synthetic */ ig6(tg6 tg6Var, byte b) {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ig6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rj6 b;
+
+    public /* synthetic */ ig6(rj6 rj6Var, byte b) {
         this.a = b;
-        this.b = tg6Var;
+        this.b = rj6Var;
     }
 
-    @Override // fd
-    public final void w(id idVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        tg6 tg6Var = this.b;
+        rj6 rj6Var = this.b;
         switch (b) {
             case 0:
-                tg6Var.c(true);
-                tg6Var.v0.J1(0, true, null, true);
+                rj6Var.d0 = false;
+                break;
+            case 1:
+                rj6Var.y0 = false;
+                rj6Var.N1(true, true);
                 break;
             default:
-                tg6Var.v0.J1(0, true, null, true);
+                if (rj6Var.getParentActivity() != null && !rj6Var.getParentActivity().isFinishing() && rj6Var.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(rj6Var.getParentActivity());
+                    String M0 = nd6.M0(2131745766, null);
+                    ie ieVar = alertDialog$Builder.a;
+                    ieVar.S = M0;
+                    ieVar.U = nd6.M0(2131745645, null);
+                    alertDialog$Builder.j(nd6.M0(2131747526, null), new kg6(rj6Var, (byte) 1));
+                    alertDialog$Builder.o();
+                    break;
+                }
                 break;
         }
     }

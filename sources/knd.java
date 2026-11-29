@@ -1,52 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class knd implements Cloneable {
-    public final mnd a;
-    public mnd b;
-    public boolean c = false;
+public final class knd implements et7 {
+    public static final knd a = new knd();
 
-    public knd(mnd mndVar) {
-        this.a = mndVar;
-        this.b = (mnd) mndVar.a(4);
+    static {
+        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)), 4)));
     }
 
-    public final void a(mnd mndVar) {
-        b();
-        mnd mndVar2 = this.b;
-        jyd jydVar = jyd.c;
-        jydVar.getClass();
-        jydVar.a(mndVar2.getClass()).d(mndVar2, mndVar);
-    }
-
-    public final void b() {
-        if (this.c) {
-            mnd mndVar = (mnd) this.b.a(4);
-            mnd mndVar2 = this.b;
-            jyd jydVar = jyd.c;
-            jydVar.getClass();
-            jydVar.a(mndVar.getClass()).d(mndVar, mndVar2);
-            this.b = mndVar;
-            this.c = false;
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public final mnd c() {
-        boolean z = this.c;
-        mnd mndVar = this.b;
-        if (z) {
-            return mndVar;
-        }
-        jyd jydVar = jyd.c;
-        jydVar.getClass();
-        jydVar.a(mndVar.getClass()).b(mndVar);
-        this.c = true;
-        return this.b;
-    }
-
-    public final /* synthetic */ Object clone() {
-        knd kndVar = (knd) this.a.a(5);
-        kndVar.a(c());
-        return kndVar;
+        throw null;
     }
 }

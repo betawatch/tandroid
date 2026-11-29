@@ -1,30 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dv8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gv8 b;
-    public final /* synthetic */ int c;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.Build;
 
-    public /* synthetic */ dv8(gv8 gv8Var, int i, byte b) {
-        this.a = b;
-        this.b = gv8Var;
-        this.c = i;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class dv8 implements f15, p05 {
+    public final lm0 a;
+
+    public dv8(lm0 lm0Var) {
+        this.a = lm0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        gv8 gv8Var = this.b;
-        switch (b) {
-            case 0:
-                gv8Var.b.e(i, gv8Var.d.i(i));
-                break;
-            default:
-                gv8Var.b.e(i, gv8Var.d.i(i));
-                break;
-        }
+    @Override // p05
+    public final int a() {
+        return ((p05) b()).a();
+    }
+
+    public final f15 b() {
+        e15 f = o05.f();
+        boolean z = f.a;
+        lm0 lm0Var = this.a;
+        return !z ? lm0Var.c : (!f.b || Build.VERSION.SDK_INT < 33) ? lm0Var.b : lm0Var.a;
+    }
+
+    @Override // p05
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        ((p05) b()).d(f, f2, i, canvas, rectF);
+    }
+
+    @Override // f15
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        b().e(f, f2, f3, f4, canvas);
+    }
+
+    @Override // p05
+    public final int f() {
+        return ((p05) b()).f();
+    }
+
+    @Override // p05
+    public final int g() {
+        return ((p05) b()).g();
+    }
+
+    @Override // p05
+    public final boolean h() {
+        f15 b = b();
+        return (b instanceof p05) && ((p05) b).h();
     }
 }

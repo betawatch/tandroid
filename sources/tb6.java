@@ -1,46 +1,55 @@
 // default package
 
-import android.os.LocaleList;
-import java.util.Locale;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class tb6 implements sb6 {
-    public final LocaleList a;
+public final /* synthetic */ class tb6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wb6 b;
 
-    public tb6(Object obj) {
-        this.a = (LocaleList) obj;
+    public /* synthetic */ tb6(wb6 wb6Var, byte b) {
+        this.a = b;
+        this.b = wb6Var;
     }
 
-    @Override // sb6
-    public final String a() {
-        return this.a.toLanguageTags();
-    }
-
-    @Override // sb6
-    public final Object b() {
-        return this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        return this.a.equals(((sb6) obj).b());
-    }
-
-    @Override // sb6
-    public final Locale get(int i) {
-        return this.a.get(i);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    @Override // sb6
-    public final int size() {
-        return this.a.size();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        wb6 wb6Var = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject instanceof TLRPC.Updates) {
+                    ye7.t1(wb6Var.e).Z3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
+            case 1:
+                hm.c3(new gu5(wb6Var, tLObject, tL_error, (byte) 15));
+                break;
+            case 2:
+                int i = wb6Var.e;
+                if (!(tLObject instanceof TLRPC.Updates)) {
+                    if (tL_error != null && "GROUPCALL_ALREADY_DISCARDED".equalsIgnoreCase(tL_error.text)) {
+                        hm.c3(new ub6(wb6Var, (byte) 7));
+                        break;
+                    }
+                } else {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    ye7.t1(i).k4(updates.users, false);
+                    ye7.t1(i).d4(updates.chats, false);
+                    ye7.t1(i).Z3(updates, false);
+                    break;
+                }
+                break;
+            default:
+                if (tLObject instanceof TLRPC.Updates) {
+                    ye7.t1(wb6Var.e).Z3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
+        }
     }
 }

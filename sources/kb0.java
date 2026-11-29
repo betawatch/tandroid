@@ -1,100 +1,61 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class kb0 extends sp9 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final long f;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class kb0 extends d79 {
-    public final ArrayList f3;
-    public final int g3;
-    public int h3;
-    public final kr i3;
-    public jb0 j3;
-    public final /* synthetic */ ob0 k3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kb0(ob0 ob0Var, Activity activity) {
-        super(activity, null);
-        byte b;
-        this.k3 = ob0Var;
-        this.f3 = new ArrayList();
-        this.g3 = jn7.d3;
-        this.h3 = -1;
-        x46 x46Var = new x46();
-        x46Var.i1(0);
-        setLayoutManager(x46Var);
-        int i = 0;
-        while (true) {
-            b = 1;
-            if (i >= 7) {
-                break;
-            }
-            jb0 jb0Var = new jb0();
-            int i2 = this.g3;
-            this.g3 = i2 + 1;
-            jb0Var.a = i2;
-            int[] iArr = ob0.d0[i];
-            jb0Var.c = iArr[0];
-            jb0Var.d = iArr[1];
-            jb0Var.e = iArr[2];
-            jb0Var.f = iArr[3];
-            this.f3.add(jb0Var);
-            i++;
+    public kb0(String str, String str2, String str3, String str4, long j) {
+        if (str == null) {
+            w3d.j("Null rolloutId");
+            throw null;
         }
-        for (int i3 = 0; i3 < 30; i3++) {
-            jb0 jb0Var2 = new jb0();
-            int i4 = this.g3;
-            this.g3 = i4 + 1;
-            jb0Var2.a = i4;
-            int[] iArr2 = ob0.e0[i3];
-            jb0Var2.c = iArr2[0];
-            jb0Var2.d = iArr2[1];
-            jb0Var2.e = 0;
-            jb0Var2.f = 0;
-            jb0Var2.b = true;
-            this.f3.add(jb0Var2);
+        this.b = str;
+        if (str2 == null) {
+            w3d.j("Null parameterKey");
+            throw null;
         }
-        setPadding(hl.L(4.0f), 0, hl.L(4.0f), 0);
-        setClipToPadding(false);
-        this.g1 = true;
-        setOnItemClickListener(new u(this, (byte) 6));
-        kr krVar = new kr(this, b);
-        this.i3 = krVar;
-        setAdapter(krVar);
-        setOverScrollMode(1);
+        this.c = str2;
+        this.d = str3;
+        if (str4 == null) {
+            w3d.j("Null variantId");
+            throw null;
+        }
+        this.e = str4;
+        this.f = j;
     }
 
-    public final void A1(jb0 jb0Var) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.f3;
-            if (i >= arrayList.size()) {
-                this.j3 = jb0Var;
-                this.h3 = 1;
-                break;
-            } else {
-                if (((jb0) arrayList.get(i)).equals(jb0Var)) {
-                    this.h3 = ((jb0) arrayList.get(i)).a;
-                    break;
-                }
-                i++;
-            }
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        this.i3.f();
+        if (!(obj instanceof sp9)) {
+            return false;
+        }
+        kb0 kb0Var = (kb0) ((sp9) obj);
+        return this.b.equals(kb0Var.b) && this.c.equals(kb0Var.c) && this.d.equals(kb0Var.d) && this.e.equals(kb0Var.e) && this.f == kb0Var.f;
     }
 
-    @Override // d79, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i) / this.i3.b();
-        ob0 ob0Var = this.k3;
-        ob0Var.Q = size;
-        if (size < hl.L(39.0f)) {
-            ob0Var.Q = hl.L(39.0f);
-        } else if (ob0Var.Q > hl.L(150.0f)) {
-            ob0Var.Q = hl.L(48.0f);
-        }
-        super.onMeasure(i, i2);
+    public final int hashCode() {
+        int hashCode = (((((((this.b.hashCode() ^ 1000003) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003;
+        long j = this.f;
+        return hashCode ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutId=");
+        sb.append(this.b);
+        sb.append(", parameterKey=");
+        sb.append(this.c);
+        sb.append(", parameterValue=");
+        sb.append(this.d);
+        sb.append(", variantId=");
+        sb.append(this.e);
+        sb.append(", templateVersion=");
+        return ow6.p(sb, this.f, "}");
     }
 }

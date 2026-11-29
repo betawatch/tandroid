@@ -1,106 +1,145 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ki1 extends ef0 {
-    public lo5 i;
-    public lo5 j;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ki1 extends FrameLayout implements tqb {
+    public yoa a;
+    public qnb b;
+    public um c;
+    public wqb d;
+    public boolean e;
+    public int f;
 
-    @Override // q20
-    public final void d(ByteBuffer byteBuffer) {
-        lo5 lo5Var = this.j;
-        lo5Var.getClass();
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
-        while (position < limit) {
-            for (int i = 0; i < lo5Var.b; i++) {
-                int u = (gcc.u(this.b.c) * lo5Var.b(i)) + position;
-                int i2 = this.b.c;
-                if (i2 != 2) {
-                    if (i2 != 3) {
-                        if (i2 != 4) {
-                            if (i2 != 21) {
-                                if (i2 != 22) {
-                                    if (i2 != 268435456) {
-                                        if (i2 != 1342177280) {
-                                            if (i2 != 1610612736) {
-                                                if (i2 != 1879048192) {
-                                                    if (i2 != 1895825408) {
-                                                        if (i2 != 1912602624) {
-                                                            p3d.e(this.b.c, "Unexpected encoding: ");
-                                                            return;
-                                                        }
-                                                    }
-                                                }
-                                                l.putDouble(byteBuffer.getDouble(u));
-                                            }
-                                        }
-                                    }
-                                }
-                                l.putInt(byteBuffer.getInt(u));
-                            }
-                            ByteOrder order = byteBuffer.order();
-                            ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
-                            byte b = byteBuffer.get(order == byteOrder ? u : u + 2);
-                            byte b2 = byteBuffer.get(u + 1);
-                            if (byteBuffer.order() == byteOrder) {
-                                u += 2;
-                            }
-                            int i3 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(u) << 8) & 65280)) >> 8;
-                            yve.h(((-16777216) & i3) == 0 || (i3 & (-8388608)) == -8388608, "Value out of range of 24-bit integer: %s", Integer.toHexString(i3));
-                            yve.f(l.remaining() >= 3);
-                            l.put((byte) (l.order() == byteOrder ? (i3 & 16711680) >> 16 : i3 & jn7.d4)).put((byte) ((65280 & i3) >> 8)).put((byte) (l.order() == byteOrder ? i3 & jn7.d4 : (i3 & 16711680) >> 16));
-                        }
-                        l.putFloat(byteBuffer.getFloat(u));
-                    } else {
-                        l.put(byteBuffer.get(u));
-                    }
-                }
-                l.putShort(byteBuffer.getShort(u));
+    public final void a(int i, int i2, boolean z) {
+        if (i2 < 0) {
+            b(null);
+        } else if (i2 < 7) {
+            this.f = brb.v0(brb.r8[i2], this.d);
+        } else {
+            ye7 t1 = ye7.t1(i);
+            pe7 pe7Var = z ? t1.F3 : t1.G3;
+            b(pe7Var != null ? pe7Var.d(i2) : null);
+        }
+        invalidate();
+    }
+
+    public final void b(oe7 oe7Var) {
+        wqb wqbVar = this.d;
+        if (oe7Var != null) {
+            this.f = oe7Var.e(0, wqbVar);
+            return;
+        }
+        int i = brb.s8;
+        if (hm.B(brb.v0(i, wqbVar)) > 0.8f) {
+            this.f = brb.v0(brb.n6, wqbVar);
+        } else if (hm.B(brb.v0(i, wqbVar)) < 0.2f) {
+            this.f = brb.p1(0.5f, brb.v0(brb.A8, wqbVar));
+        } else {
+            this.f = brb.v(brb.v0(brb.d6, wqbVar), brb.p1(0.7f, p68.z0(brb.v0(i, wqbVar))));
+        }
+    }
+
+    public final void c(long j, boolean z, boolean z2) {
+        um umVar = this.c;
+        if (j == 0) {
+            umVar.g(null, z2);
+            if (this.b == null) {
+                this.b = new qnb(nd6.M0(2131752245, null), 16.0f, null);
             }
-            position += this.b.d;
+        } else {
+            umVar.j(j, z2);
+            this.b = null;
         }
-        byteBuffer.position(limit);
-        l.flip();
+        umVar.m(z, z2);
     }
 
-    @Override // ef0
-    public final m20 h(m20 m20Var) {
-        int i = m20Var.c;
-        lo5 lo5Var = this.i;
-        if (lo5Var == null) {
-            return m20.e;
-        }
-        int i2 = m20Var.b;
-        if (!gcc.N(i)) {
-            throw new p20(m20Var);
-        }
-        int i3 = lo5Var.b;
-        boolean z = i2 != i3;
-        int i4 = 0;
-        while (i4 < i3) {
-            int b = lo5Var.b(i4);
-            if (b >= i2) {
-                throw new p20("Channel map (" + lo5Var + ") trying to access non-existent input channel.", m20Var);
+    public final void d(TLRPC.Document document) {
+        um umVar = this.c;
+        if (document == null) {
+            umVar.g(null, false);
+            if (this.b == null) {
+                this.b = new qnb(nd6.M0(2131752245, null), 16.0f, null);
             }
-            z |= b != i4;
-            i4++;
+        } else {
+            umVar.i(document, false);
+            this.b = null;
         }
-        return z ? new m20(m20Var.a, i3, i) : m20.e;
+        umVar.m(false, false);
     }
 
-    @Override // ef0
-    public final void i() {
-        this.j = this.i;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        wqb wqbVar = this.d;
+        super.dispatchDraw(canvas);
+        f();
+        um umVar = this.c;
+        umVar.k(Integer.valueOf(this.f));
+        qnb qnbVar = this.b;
+        if (qnbVar != null) {
+            canvas2 = canvas;
+            qnbVar.c((getMeasuredWidth() - this.b.j()) - hm.L(19.0f), getMeasuredHeight() / 2.0f, 1.0f, brb.v0(brb.q6, wqbVar), canvas2);
+        } else {
+            canvas2 = canvas;
+            umVar.draw(canvas2);
+        }
+        if (this.e) {
+            Paint d = wqbVar != null ? wqbVar.d("paintDivider") : brb.j0;
+            if (d != null) {
+                canvas2.drawLine(nd6.a0 ? 0.0f : hm.L(23.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (nd6.a0 ? hm.L(23.0f) : 0), getMeasuredHeight() - 1, d);
+            }
+        }
     }
 
-    @Override // ef0
-    public final void k() {
-        this.j = null;
-        this.i = null;
+    public final void e(int i) {
+        yoa yoaVar = this.a;
+        if (i <= 0) {
+            yoaVar.i(null);
+            return;
+        }
+        yoaVar.i(new id(i, this.d, getContext(), false));
+        yoaVar.setDrawablePadding(hm.L(6.0f));
+    }
+
+    public final void f() {
+        um umVar = this.c;
+        umVar.setBounds((getWidth() - umVar.s) - hm.L(21.0f), (getHeight() - umVar.s) / 2, getWidth() - hm.L(21.0f), (getHeight() + umVar.s) / 2);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.b();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(50.0f), TLObject.FLAG_30));
+    }
+
+    @Override // tqb
+    public final void updateColors() {
+        yoa yoaVar = this.a;
+        if (yoaVar != null) {
+            yoaVar.setTextColor(brb.v0(brb.G6, this.d));
+        }
+    }
+
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

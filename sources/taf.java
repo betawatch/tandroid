@@ -1,38 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class taf extends ljf {
-    private static final taf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private s7f zzg;
+import java.util.ListIterator;
 
-    static {
-        taf tafVar = new taf();
-        zzb = tafVar;
-        ljf.e(taf.class, tafVar);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class taf extends xcc implements ListIterator {
+    public final int b;
+    public int c;
+    public final fff d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public taf(fff fffVar, int i) {
+        super((byte) 3);
+        int size = fffVar.size();
+        if (i < 0 || i > size) {
+            et3.g(s9f.c(i, size, "index"));
+            throw null;
+        }
+        this.b = size;
+        this.c = i;
+        this.d = fffVar;
     }
 
-    @Override // ljf
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new ilf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", uif.n, "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new taf();
-        }
-        if (i2 == 4) {
-            return new lde(zzb);
-        }
-        if (i2 != 5) {
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            no5.n();
             return null;
         }
-        return zzb;
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            no5.n();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

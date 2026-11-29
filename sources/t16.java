@@ -1,41 +1,96 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class t16 implements Runnable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class t16 implements rfc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ u16 b;
-    public final /* synthetic */ k5 c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ e e;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ hi5 c;
+    public final /* synthetic */ Long d;
 
-    public /* synthetic */ t16(u16 u16Var, k5 k5Var, long j, e eVar, byte b) {
+    public /* synthetic */ t16(LaunchActivity launchActivity, hi5 hi5Var, Long l, byte b) {
         this.a = b;
-        this.b = u16Var;
-        this.c = k5Var;
-        this.d = j;
-        this.e = eVar;
+        this.b = launchActivity;
+        this.c = hi5Var;
+        this.d = l;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // rfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        Long l = this.d;
+        hi5 hi5Var = this.c;
+        LaunchActivity launchActivity = this.b;
+        TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
+        switch (b) {
             case 0:
-                hl.c3(new t16(this.b, this.c, this.d, this.e, (byte) 1));
+                String str = LaunchActivity.C1;
+                try {
+                    hi5Var.run();
+                } catch (Exception e) {
+                    fd4.g(e, true);
+                }
+                e Q = LaunchActivity.Q();
+                if (storyItem != null) {
+                    if (!(storyItem instanceof TL_stories.TL_storyItemDeleted)) {
+                        if (Q != null) {
+                            storyItem.dialogId = l.longValue();
+                            lfb createOverlayStoryViewer = Q.createOverlayStoryViewer();
+                            createOverlayStoryViewer.z();
+                            createOverlayStoryViewer.J(launchActivity, storyItem, null);
+                            break;
+                        }
+                    } else {
+                        d41 Y = d41.Y();
+                        if (Y != null) {
+                            ht2.v(null, 2131744228, Y, R.raw.story_bomb1, 36);
+                            break;
+                        }
+                    }
+                } else {
+                    d41 Y2 = d41.Y();
+                    if (Y2 != null) {
+                        ht2.v(null, 2131744228, Y2, R.raw.story_bomb2, 36);
+                        break;
+                    }
+                }
                 break;
             default:
-                k5 k5Var = this.c;
-                int i = k5Var.a;
-                uc7 s1 = uc7.s1(i);
-                long j = this.d;
-                long j2 = -j;
-                vc2 g1 = s1.g1(j2, false, null);
-                TLRPC.Chat M0 = uc7.s1(i).M0(Long.valueOf(j2));
-                uc7.s1(i).j1(j);
-                xkc.l(M0, null, false, Boolean.valueOf(g1 == null || !g1.b.rtmp_stream), this.b.h, this.e, k5Var);
+                String str2 = LaunchActivity.C1;
+                try {
+                    hi5Var.run();
+                } catch (Exception e2) {
+                    fd4.g(e2, true);
+                }
+                e Q2 = LaunchActivity.Q();
+                if (storyItem != null) {
+                    if (!(storyItem instanceof TL_stories.TL_storyItemDeleted)) {
+                        if (Q2 != null) {
+                            storyItem.dialogId = l.longValue();
+                            lfb createOverlayStoryViewer2 = Q2.createOverlayStoryViewer();
+                            createOverlayStoryViewer2.z();
+                            createOverlayStoryViewer2.J(launchActivity, storyItem, null);
+                            break;
+                        }
+                    } else {
+                        d41 Y3 = d41.Y();
+                        if (Y3 != null) {
+                            ht2.v(null, 2131744228, Y3, R.raw.story_bomb1, 36);
+                            break;
+                        }
+                    }
+                } else {
+                    d41 Y4 = d41.Y();
+                    if (Y4 != null) {
+                        ht2.v(null, 2131744228, Y4, R.raw.story_bomb2, 36);
+                        break;
+                    }
+                }
                 break;
         }
     }

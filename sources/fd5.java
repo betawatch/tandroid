@@ -1,27 +1,50 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class fd5 {
-    public ArrayList a;
-    public ArrayList b;
-    public HashMap c;
-    public int d;
-    public int e;
-    public int f;
-    public float g;
-    public short h;
-    public float i;
+public final class fd5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gd5 b;
 
-    public final float a(int i, int i2, float[] fArr) {
-        float f = 0.0f;
-        while (i < i2) {
-            f += fArr[i];
-            i++;
+    public /* synthetic */ fd5(gd5 gd5Var, byte b) {
+        this.a = b;
+        this.b = gd5Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        gd5 gd5Var = this.b;
+        switch (b) {
+            case 0:
+                gd5Var.O0 = null;
+                gd5Var.E.F = false;
+                ec5 ec5Var = gd5Var.F;
+                if (ec5Var != null) {
+                    if (ec5Var.getParent() != null) {
+                        gd5Var.removeView(gd5Var.F);
+                        gd5Var.F.e();
+                    }
+                    gd5Var.F = null;
+                    break;
+                }
+                break;
+            case 1:
+                super.onAnimationEnd(animator);
+                gd5Var.K0 = null;
+                gd5Var.J0 = 0.0f;
+                gd5Var.invalidate();
+                break;
+            default:
+                gd5Var.C0 = null;
+                gd5Var.z0 = 1.0f;
+                gd5Var.s0 = 0.0f;
+                gd5Var.t0 = 0.0f;
+                gd5Var.invalidate();
+                break;
         }
-        return this.h / f;
     }
 }

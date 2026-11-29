@@ -1,36 +1,39 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class wo5 extends v9c {
-    public int b;
-    public Object c;
-    public final /* synthetic */ v9c d;
+public final /* synthetic */ class wo5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yo5 b;
+    public final /* synthetic */ Boolean c;
 
-    public wo5(v9c v9cVar) {
-        super((byte) 0);
-        this.d = v9cVar;
+    public /* synthetic */ wo5(yo5 yo5Var, Boolean bool, byte b) {
+        this.a = b;
+        this.b = yo5Var;
+        this.c = bool;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b > 0 || this.d.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        int i = this.b;
-        if (i <= 0) {
-            vq7 vq7Var = (vq7) this.d.next();
-            this.c = vq7Var.a;
-            i = vq7Var.a();
-            this.b = i;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Boolean bool = this.c;
+        yo5 yo5Var = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                yo5Var.h.u.remove(yo5Var.a.e);
+                hm.c3(new wo5(yo5Var, bool, b2));
+                break;
+            default:
+                boolean booleanValue = bool.booleanValue();
+                ro5 ro5Var = yo5Var.a;
+                if (!booleanValue) {
+                    op7.f(ro5Var.o).k(op7.Z1, ro5Var.e, 2);
+                    break;
+                } else {
+                    op7.f(ro5Var.o).k(op7.Y1, ro5Var.e, ro5Var.p);
+                    break;
+                }
         }
-        this.b = i - 1;
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return obj;
     }
 }

@@ -1,29 +1,31 @@
 // default package
 
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Parcel;
-import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class t7d extends c4 {
-    public static final Parcelable.Creator<t7d> CREATOR = new s5d((byte) 12);
-    public final int a;
-    public final ws2 b;
-    public final c8d c;
-
-    public t7d(int i, ws2 ws2Var, c8d c8dVar) {
-        this.a = i;
-        this.b = ws2Var;
-        this.c = c8dVar;
+public abstract class t7d extends Binder implements IInterface {
+    public t7d(String str) {
+        attachInterface(this, str);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        bye.k(parcel, 2, this.b, i);
-        bye.k(parcel, 3, this.c, i);
-        bye.s(parcel, r);
+    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
+
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i <= 16777215) {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        } else if (super.onTransact(i, parcel, parcel2, i2)) {
+            return true;
+        }
+        return a(i, parcel, parcel2, i2);
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

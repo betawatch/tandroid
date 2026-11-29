@@ -1,56 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class bta extends ClickableSpan {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ vnb d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ String f;
-    public final /* synthetic */ String h;
+public final class bta extends m66 {
+    public final Paint q;
+    public int r;
+    public final wqb s;
 
-    public bta(boolean[] zArr, int i, Context context, vnb vnbVar, long j, String str, String str2) {
-        this.a = zArr;
-        this.b = i;
-        this.c = context;
-        this.d = vnbVar;
-        this.e = j;
-        this.f = str;
-        this.h = str2;
+    public bta(nl1 nl1Var, wqb wqbVar) {
+        super(nl1Var, false, null);
+        Paint paint = new Paint();
+        this.q = paint;
+        this.r = 0;
+        this.s = wqbVar;
+        this.c.setStrokeWidth(hm.N(1.0f));
+        Paint paint2 = this.c;
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        paint.setStyle(style);
+        this.c.setAntiAlias(false);
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        int i = this.b;
-        f fVar = new f(zArr, i, this.c, this.d, (byte) 9);
-        long j = this.e;
-        String str = this.f;
-        if (j != 0) {
-            fVar.a(Long.valueOf(j), str);
-            return;
-        }
-        TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-        getuniquestargift.slug = this.h.concat("-1");
-        ConnectionsManager.getInstance(i).sendRequest(getuniquestargift, new isa(fVar, str, (byte) 1));
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
-        textPaint.setUnderlineText(false);
+    @Override // m66
+    public final void a() {
+        super.a();
+        this.r = co2.f(0.3f, brb.v0(brb.d6, this.s), this.m);
     }
 }

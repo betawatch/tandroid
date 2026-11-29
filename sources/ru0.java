@@ -1,32 +1,43 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ru0 extends zu1 {
-    public boolean Jd;
-    public final /* synthetic */ TLRPC.User Kd;
-    public final /* synthetic */ long Ld;
-    public final /* synthetic */ rv0 Md;
+public final /* synthetic */ class ru0 implements View.OnFocusChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ EditTextBoldCursor c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ru0(rv0 rv0Var, Bundle bundle, TLRPC.User user, long j) {
-        super(bundle);
-        this.Md = rv0Var;
-        this.Kd = user;
-        this.Ld = j;
+    public /* synthetic */ ru0(Object obj, EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = editTextBoldCursor;
     }
 
-    @Override // zu1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.Jd) {
-            return;
+    @Override // android.view.View.OnFocusChangeListener
+    public final void onFocusChange(View view, boolean z) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((qw7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                break;
+            case 1:
+                ((qw7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                break;
+            case 2:
+                ((qw7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                break;
+            default:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                passcodeActivity.w.setEditText((vl2) editTextBoldCursor);
+                passcodeActivity.w.setDispatchBackWhenEmpty(true);
+                break;
         }
-        this.Jd = true;
-        d31.b0(this).I(R.raw.contact_check, ob6.a0(null, null, 2131751704, lbc.r(this.Kd)), hl.N2(ob6.a0(null, null, 2131751705, lbc.r(this.Md.V)), -1, 0, new kt(this, this.Ld, (byte) 3), null)).j();
     }
 }

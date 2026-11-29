@@ -1,60 +1,22 @@
 // default package
 
-import android.util.LongSparseArray;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.WallpapersListActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class wvc extends d6 {
-    public final /* synthetic */ WallpapersListActivity a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class wvc extends View {
+    public final /* synthetic */ cwc a;
 
-    public wvc(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wvc(cwc cwcVar, Context context) {
+        super(context);
+        this.a = cwcVar;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        jla jlaVar;
-        jla jlaVar2;
-        WallpapersListActivity wallpapersListActivity = this.a;
-        LongSparseArray longSparseArray = wallpapersListActivity.f0;
-        if (i == -1) {
-            jlaVar = ((e) wallpapersListActivity).simpleActionBar;
-            if (!jlaVar.z()) {
-                wallpapersListActivity.finishFragment();
-                return;
-            }
-            longSparseArray.clear();
-            jlaVar2 = ((e) wallpapersListActivity).simpleActionBar;
-            jlaVar2.y();
-            wallpapersListActivity.I0();
-            return;
-        }
-        if (i != 4) {
-            if (i == 3) {
-                uj3 uj3Var = new uj3(qd4.j(3, "onlySelect", "dialogsType", true));
-                uj3Var.E2 = new vvc(this);
-                wallpapersListActivity.presentFragment(uj3Var);
-                return;
-            }
-            return;
-        }
-        if (wallpapersListActivity.getParentActivity() != null) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(wallpapersListActivity.getParentActivity());
-            String G = ob6.G(longSparseArray.size(), "DeleteBackground", new Object[0]);
-            id idVar = alertDialog$Builder.a;
-            idVar.S = G;
-            idVar.U = ob6.a0("DeleteChatBackgroundsAlert", null, 2131751519, new Object[0]);
-            alertDialog$Builder.j(ob6.M0(2131751563, null), new vvc(this));
-            alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-            wallpapersListActivity.showDialog(idVar);
-            TextView textView = (TextView) idVar.c(-1);
-            if (textView != null) {
-                yob.X(textView, aob.q7, null);
-            }
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        this.a.s(canvas);
     }
 }

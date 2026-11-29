@@ -1,55 +1,32 @@
 // default package
 
-import android.text.TextUtils;
+import android.media.MediaRoute2Info;
+import java.util.Set;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hy6 implements py6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qy6 b;
-    public final /* synthetic */ Object c;
-
-    public /* synthetic */ hy6(qy6 qy6Var, Object obj, byte b) {
-        this.a = b;
-        this.b = qy6Var;
-        this.c = obj;
+public abstract class hy6 {
+    public static void a(MediaRoute2Info.Builder builder, cx6 cx6Var) {
+        if (cx6Var.a.getBoolean("isVisibilityPublic", true)) {
+            builder.setVisibilityPublic();
+        } else {
+            builder.setVisibilityRestricted(cx6Var.a());
+        }
     }
 
-    @Override // py6
-    public final void a(xw6 xw6Var) {
-        byte b = this.a;
-        Object obj = this.c;
-        qy6 qy6Var = this.b;
-        switch (b) {
-            case 0:
-                yx6 yx6Var = qy6Var.j;
-                yx6Var.t();
-                ((bn2) obj).e(yx6Var.t);
-                break;
-            default:
-                String str = ((os6) obj).a;
-                if (TextUtils.isEmpty(str)) {
-                    efd.f("MediaSessionLegacyStub", "onRemoveQueueItem(): Media ID shouldn't be null");
-                    break;
-                } else {
-                    yx6 yx6Var2 = qy6Var.j;
-                    yx6Var2.t();
-                    og8 og8Var = yx6Var2.t;
-                    if (og8Var.m0(17)) {
-                        asb y0 = og8Var.y0();
-                        zrb zrbVar = new zrb();
-                        for (int i = 0; i < y0.o(); i++) {
-                            if (TextUtils.equals(y0.m(i, zrbVar, 0L).b.a, str)) {
-                                og8Var.O(i);
-                                break;
-                            }
-                        }
-                        break;
-                    } else {
-                        efd.f("MediaSessionLegacyStub", "Can't remove item by ID without COMMAND_GET_TIMELINE being available");
-                        break;
-                    }
-                }
-        }
+    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getDeduplicationIds();
+    }
+
+    public static int c(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getType();
+    }
+
+    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
+        builder.setDeduplicationIds(set);
+    }
+
+    public static void e(MediaRoute2Info.Builder builder, int i) {
+        builder.setType(i);
     }
 }

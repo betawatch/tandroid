@@ -1,61 +1,145 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.messenger.Utilities;
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d44 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h44 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class d44 implements Map, Serializable, j$.util.Map {
+    public static final d44 a = new d44();
 
-    public /* synthetic */ d44(h44 h44Var, byte b) {
-        this.a = b;
-        this.b = h44Var;
+    @Override // java.util.Map
+    public final void clear() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        h44 h44Var = this.b;
-        switch (b) {
-            case 0:
-                h44Var.g(hl.Z1(h44Var.N, h44Var.k0, h44Var.S.getAnimatedFraction()));
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h44Var.p0 = floatValue;
-                h44Var.setAlpha(floatValue);
-                g44 g44Var = h44Var.J;
-                if (g44Var != null) {
-                    g44Var.setScaleX(Utilities.i(h44Var.p0 * 1.25f, 1.0f, 0.0f) * hl.R1(0.9f, 1.0f, h44Var.l0));
-                    h44Var.J.setScaleY(Utilities.i(h44Var.p0 * 1.25f, 1.0f, 0.0f) * hl.R1(0.9f, 1.0f, h44Var.l0));
-                    h44Var.J.setAlpha(Math.max(0.0f, h44Var.p0 - 0.8f) * h44Var.l0 * 5.0f);
-                }
-                h44Var.invalidate();
-                break;
-            case 2:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h44Var.l0 = floatValue2;
-                g44 g44Var2 = h44Var.J;
-                if (g44Var2 != null) {
-                    g44Var2.setScaleX(Utilities.i(h44Var.p0 * 1.25f, 1.0f, 0.0f) * hl.R1(0.9f, 1.0f, floatValue2));
-                    h44Var.J.setScaleY(Utilities.i(h44Var.p0 * 1.25f, 1.0f, 0.0f) * hl.R1(0.9f, 1.0f, h44Var.l0));
-                    h44Var.J.setAlpha(Math.max(0.0f, h44Var.p0 - 0.8f) * h44Var.l0 * 5.0f);
-                    break;
-                }
-                break;
-            case 3:
-                h44Var.k();
-                break;
-            case 4:
-                h44Var.k();
-                break;
-            default:
-                float Z1 = hl.Z1(h44Var.k0, h44Var.N, valueAnimator.getAnimatedFraction());
-                h44Var.Q = Z1;
-                h44Var.g(Z1);
-                break;
-        }
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$compute(this, obj, biFunction);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
+        return Map.-CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final boolean containsKey(Object obj) {
+        return false;
+    }
+
+    @Override // java.util.Map
+    public final /* bridge */ boolean containsValue(Object obj) {
+        return false;
+    }
+
+    @Override // java.util.Map
+    public final /* bridge */ Set entrySet() {
+        return f44.a;
+    }
+
+    @Override // java.util.Map
+    public final boolean equals(Object obj) {
+        return (obj instanceof java.util.Map) && ((java.util.Map) obj).isEmpty();
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
+        Map.-CC.$default$forEach(this, biConsumer);
+    }
+
+    @Override // java.util.Map
+    public final Object get(Object obj) {
+        return null;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object getOrDefault(Object obj, Object obj2) {
+        return Map.-CC.$default$getOrDefault(this, obj, obj2);
+    }
+
+    @Override // java.util.Map
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override // java.util.Map
+    public final boolean isEmpty() {
+        return true;
+    }
+
+    @Override // java.util.Map
+    public final /* bridge */ Set keySet() {
+        return f44.a;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final /* bridge */ /* synthetic */ Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object putIfAbsent(Object obj, Object obj2) {
+        return Map.-CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override // java.util.Map
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object replace(Object obj, Object obj2) {
+        return Map.-CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
+        Map.-CC.$default$replaceAll(this, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        return 0;
+    }
+
+    public final String toString() {
+        return "{}";
+    }
+
+    @Override // java.util.Map
+    public final /* bridge */ Collection values() {
+        return c44.a;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.-CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final boolean remove(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

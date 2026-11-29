@@ -1,107 +1,45 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class p54 extends o54 implements vd3 {
-    public final Executor c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class p54 {
+    public final String a;
+    public final Enum b;
+    public volatile boolean c;
+    public volatile Enum d;
 
-    public p54(Executor executor) {
-        this.c = executor;
-        if (executor instanceof ScheduledThreadPoolExecutor) {
-            ((ScheduledThreadPoolExecutor) executor).setRemoveOnCancelPolicy(true);
-        }
+    public p54(String str, Enum r2) {
+        this.a = str;
+        this.b = r2;
     }
 
-    @Override // vd3
-    public final ep3 a(long j, nsb nsbVar, mx2 mx2Var) {
-        Executor executor = this.c;
-        ScheduledFuture<?> scheduledFuture = null;
-        ScheduledExecutorService scheduledExecutorService = executor instanceof ScheduledExecutorService ? (ScheduledExecutorService) executor : null;
-        if (scheduledExecutorService != null) {
-            try {
-                scheduledFuture = scheduledExecutorService.schedule(nsbVar, j, TimeUnit.MILLISECONDS);
-            } catch (RejectedExecutionException e) {
-                CancellationException cancellationException = new CancellationException("The task was rejected");
-                cancellationException.initCause(e);
-                ev5 ev5Var = (ev5) mx2Var.get(qf5.c);
-                if (ev5Var != null) {
-                    ev5Var.cancel(cancellationException);
+    public final Enum a() {
+        if (!this.c) {
+            synchronized (this) {
+                if (!this.c) {
+                    SharedPreferences sharedPreferences = sea.a;
+                    String str = this.a;
+                    Enum r2 = this.b;
+                    String string = sharedPreferences.getString(str, r2.name());
+                    if (string != null) {
+                        try {
+                            r2 = Enum.valueOf(r2.getDeclaringClass(), string);
+                        } catch (IllegalArgumentException unused) {
+                        }
+                    }
+                    this.d = r2;
+                    this.c = true;
                 }
             }
         }
-        return scheduledFuture != null ? new dp3(scheduledFuture) : ab3.w.a(j, nsbVar, mx2Var);
+        return this.d;
     }
 
-    @Override // vd3
-    public final void b(long j, va1 va1Var) {
-        Executor executor = this.c;
-        ScheduledFuture<?> scheduledFuture = null;
-        ScheduledExecutorService scheduledExecutorService = executor instanceof ScheduledExecutorService ? (ScheduledExecutorService) executor : null;
-        if (scheduledExecutorService != null) {
-            iqd iqdVar = new iqd(this, va1Var, (byte) 8);
-            mx2 mx2Var = va1Var.e;
-            try {
-                scheduledFuture = scheduledExecutorService.schedule(iqdVar, j, TimeUnit.MILLISECONDS);
-            } catch (RejectedExecutionException e) {
-                CancellationException cancellationException = new CancellationException("The task was rejected");
-                cancellationException.initCause(e);
-                ev5 ev5Var = (ev5) mx2Var.get(qf5.c);
-                if (ev5Var != null) {
-                    ev5Var.cancel(cancellationException);
-                }
-            }
-        }
-        if (scheduledFuture != null) {
-            va1Var.v(new qa1(scheduledFuture, (byte) 0));
-        } else {
-            ab3.w.b(j, va1Var);
-        }
-    }
-
-    @Override // px2
-    public final void c(mx2 mx2Var, Runnable runnable) {
-        try {
-            this.c.execute(runnable);
-        } catch (RejectedExecutionException e) {
-            CancellationException cancellationException = new CancellationException("The task was rejected");
-            cancellationException.initCause(e);
-            ev5 ev5Var = (ev5) mx2Var.get(qf5.c);
-            if (ev5Var != null) {
-                ev5Var.cancel(cancellationException);
-            }
-            qc3 qc3Var = bp3.a;
-            qb3.c.c(mx2Var, runnable);
-        }
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        Executor executor = this.c;
-        ExecutorService executorService = executor instanceof ExecutorService ? (ExecutorService) executor : null;
-        if (executorService != null) {
-            executorService.shutdown();
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof p54) && ((p54) obj).c == this.c;
-    }
-
-    public final int hashCode() {
-        return System.identityHashCode(this.c);
-    }
-
-    @Override // px2
-    public final String toString() {
-        return this.c.toString();
+    public final synchronized void b(Enum r3) {
+        this.d = r3;
+        this.c = true;
+        sea.a.edit().putString(this.a, r3.name()).apply();
     }
 }

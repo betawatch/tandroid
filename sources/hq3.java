@@ -1,76 +1,86 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hq3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lq3 b;
+public abstract class hq3 extends wmb {
+    public int c;
 
-    public /* synthetic */ hq3(lq3 lq3Var, byte b) {
-        this.a = b;
-        this.b = lq3Var;
+    public hq3(int i) {
+        super(0L, false);
+        this.c = i;
     }
+
+    public abstract fy2 d();
+
+    public Throwable f(Object obj) {
+        er2 er2Var = obj instanceof er2 ? (er2) obj : null;
+        if (er2Var != null) {
+            return er2Var.a;
+        }
+        return null;
+    }
+
+    public final void h(Throwable th) {
+        hhe.a(d().getContext(), new ez2("Fatal exception in coroutines machinery for " + this + ". Please read KDoc to 'handleFatalException' method and report this incident to maintainers", th));
+    }
+
+    public abstract Object i();
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        lq3 lq3Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                try {
-                    lq3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1 AND rowid NOT IN (SELECT rowid FROM downloading_documents WHERE state = 1 ORDER BY date DESC LIMIT 100)").stepThis().dispose();
-                    SQLiteCursor queryFinalized = lq3Var.getMessagesStorage().b.queryFinalized("SELECT data, state FROM downloading_documents ORDER BY date DESC", new Object[0]);
-                    while (queryFinalized.next()) {
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                        int intValue = queryFinalized.intValue(1);
-                        if (byteBufferValue != null) {
-                            TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            if (TLdeserialize != null) {
-                                TLdeserialize.readAttachPath(byteBufferValue, yac.h(lq3Var.currentAccount).n);
-                                r47 r47Var = new r47(lq3Var.currentAccount, TLdeserialize, false, false);
-                                arrayList3.add(r47Var);
-                                if (intValue == 0) {
-                                    arrayList.add(r47Var);
-                                } else {
-                                    arrayList2.add(r47Var);
-                                }
-                            }
-                            byteBufferValue.reuse();
-                        }
+        try {
+            fy2 d = d();
+            d.getClass();
+            fq3 fq3Var = (fq3) d;
+            gy2 gy2Var = fq3Var.e;
+            Object obj = fq3Var.h;
+            sy2 context = gy2Var.getContext();
+            Object c = lld.c(context, obj);
+            ax5 ax5Var = null;
+            acc c2 = c != lld.a ? wge.c(gy2Var, context, c) : null;
+            try {
+                sy2 context2 = gy2Var.getContext();
+                Object i = i();
+                Throwable f = f(i);
+                if (f == null) {
+                    int i2 = this.c;
+                    boolean z = true;
+                    if (i2 != 1 && i2 != 2) {
+                        z = false;
                     }
-                    queryFinalized.dispose();
-                } catch (Exception e) {
-                    cc4.g(e, true);
+                    if (z) {
+                        ax5Var = (ax5) context2.get(jh5.c);
+                    }
                 }
-                lq3Var.getFileLoader().l(arrayList);
-                lq3Var.getFileLoader().l(arrayList2);
-                hl.c3(new cv2(lq3Var, arrayList, arrayList2, (byte) 14));
-                break;
-            case 1:
-                lq3Var.getNotificationCenter().a(lq3Var, jn7.Z1);
-                lq3Var.getNotificationCenter().a(lq3Var, jn7.Y1);
-                lq3Var.getNotificationCenter().a(lq3Var, jn7.X1);
-                lq3Var.getNotificationCenter().a(lq3Var, jn7.W1);
-                lq3Var.getNotificationCenter().a(lq3Var, jn7.R1);
-                lq3Var.getNotificationCenter().a(lq3Var, jn7.S1);
-                lq3Var.s(false);
-                break;
-            default:
-                try {
-                    lq3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1").stepThis().dispose();
-                    break;
-                } catch (Exception e2) {
-                    cc4.g(e2, true);
-                    return;
+                if (ax5Var != null && !ax5Var.isActive()) {
+                    CancellationException cancellationException = ax5Var.getCancellationException();
+                    c(cancellationException);
+                    gy2Var.resumeWith(w0f.a(cancellationException));
+                } else if (f != null) {
+                    gy2Var.resumeWith(new ah9(f));
+                } else {
+                    gy2Var.resumeWith(g(i));
                 }
+                if (c2 == null || c2.S()) {
+                    lld.a(context, c);
+                }
+            } catch (Throwable th) {
+                if (c2 == null || c2.S()) {
+                    lld.a(context, c);
+                }
+                throw th;
+            }
+        } catch (Throwable th2) {
+            h(th2);
         }
+    }
+
+    public void c(CancellationException cancellationException) {
+    }
+
+    public Object g(Object obj) {
+        return obj;
     }
 }

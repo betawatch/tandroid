@@ -1,233 +1,258 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.nio.ByteBuffer;
+import java.util.Arrays;
+
 /* loaded from: classes.dex */
-public abstract class tke {
-    public static final /* synthetic */ int a = 0;
+public final class tke extends mce implements Cloneable {
+    public boolean E;
+    public long a;
+    public long b;
+    public int c;
+    public yke[] d;
+    public byte[] e;
+    public byte[] f;
+    public String h;
+    public String n;
+    public String r;
+    public long s;
+    public byte[] w;
+    public String x;
+    public int[] y;
 
-    static {
-        if (eke.e && eke.d) {
-            int i = uwd.a;
+    @Override // mce
+    public final void a(obd obdVar) {
+        String str = this.x;
+        String str2 = this.r;
+        String str3 = this.n;
+        String str4 = this.h;
+        byte[] bArr = this.e;
+        long j = this.a;
+        if (j != 0) {
+            obdVar.r(1, 0);
+            obdVar.t(j);
         }
-    }
-
-    public static /* bridge */ /* synthetic */ int a(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4 = i2 - i;
-        int i5 = bArr[i - 1];
-        if (i4 == 0) {
-            if (i5 <= -12) {
-                return i5;
-            }
-            return -1;
-        }
-        if (i4 == 1) {
-            int i6 = bArr[i];
-            if (i5 > -12 || i6 > -65) {
-                return -1;
-            }
-            i3 = i6 << 8;
-        } else {
-            if (i4 != 2) {
-                lq5.f();
-                return 0;
-            }
-            int i7 = bArr[i];
-            int i8 = bArr[i + 1];
-            if (i5 > -12 || i7 > -65 || i8 > -65) {
-                return -1;
-            }
-            i3 = i8 << 16;
-            i5 ^= i7 << 8;
-        }
-        return i5 ^ i3;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x001f, code lost:
-    
-        return r11 + r0;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int b(String str, byte[] bArr, int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        char charAt;
-        int length = str.length();
-        int i6 = 0;
-        while (true) {
-            i3 = i + i2;
-            if (i6 >= length || (i5 = i6 + i) >= i3 || (charAt = str.charAt(i6)) >= 128) {
-                break;
-            }
-            bArr[i5] = (byte) charAt;
-            i6++;
-        }
-        int i7 = i + i6;
-        while (i6 < length) {
-            char charAt2 = str.charAt(i6);
-            if (charAt2 < 128 && i7 < i3) {
-                bArr[i7] = (byte) charAt2;
-                i7++;
-            } else if (charAt2 < 2048 && i7 <= i3 - 2) {
-                bArr[i7] = (byte) ((charAt2 >>> 6) | 960);
-                bArr[i7 + 1] = (byte) ((charAt2 & '?') | 128);
-                i7 += 2;
-            } else {
-                if ((charAt2 >= 55296 && charAt2 <= 57343) || i7 > i3 - 3) {
-                    if (i7 > i3 - 4) {
-                        if (charAt2 >= 55296 && charAt2 <= 57343 && ((i4 = i6 + 1) == str.length() || !Character.isSurrogatePair(charAt2, str.charAt(i4)))) {
-                            throw new oke(i6, length);
-                        }
-                        p3d.k(charAt2, i7);
-                        return 0;
-                    }
-                    int i8 = i6 + 1;
-                    if (i8 != str.length()) {
-                        char charAt3 = str.charAt(i8);
-                        if (Character.isSurrogatePair(charAt2, charAt3)) {
-                            int i9 = i7 + 3;
-                            int codePoint = Character.toCodePoint(charAt2, charAt3);
-                            bArr[i7] = (byte) ((codePoint >>> 18) | jn7.O3);
-                            bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
-                            bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
-                            i7 += 4;
-                            bArr[i9] = (byte) ((codePoint & 63) | 128);
-                            i6 = i8;
-                        } else {
-                            i6 = i8;
-                        }
-                    }
-                    throw new oke(i6 - 1, length);
+        yke[] ykeVarArr = this.d;
+        if (ykeVarArr != null && ykeVarArr.length > 0) {
+            int i = 0;
+            while (true) {
+                yke[] ykeVarArr2 = this.d;
+                if (i >= ykeVarArr2.length) {
+                    break;
                 }
-                bArr[i7] = (byte) ((charAt2 >>> '\f') | 480);
-                bArr[i7 + 1] = (byte) (((charAt2 >>> 6) & 63) | 128);
-                bArr[i7 + 2] = (byte) ((charAt2 & '?') | 128);
-                i7 += 3;
+                yke ykeVar = ykeVarArr2[i];
+                i++;
             }
-            i6++;
         }
-        return i7;
+        byte[] bArr2 = xmd.b;
+        if (!Arrays.equals(bArr, bArr2)) {
+            obdVar.l(4, bArr);
+        }
+        if (!Arrays.equals(this.f, bArr2)) {
+            obdVar.l(6, this.f);
+        }
+        if (str4 != null && !str4.equals("")) {
+            obdVar.i(8, str4);
+        }
+        int i2 = this.c;
+        if (i2 != 0) {
+            obdVar.r(11, 0);
+            if (i2 >= 0) {
+                obdVar.n(i2);
+            } else {
+                obdVar.t(i2);
+            }
+        }
+        if (str3 != null && !str3.equals("")) {
+            obdVar.i(13, str3);
+        }
+        if (str2 != null && !str2.equals("")) {
+            obdVar.i(14, str2);
+        }
+        long j2 = this.s;
+        if (j2 != 180000) {
+            obdVar.r(15, 0);
+            obdVar.t((j2 << 1) ^ (j2 >> 63));
+        }
+        long j3 = this.b;
+        if (j3 != 0) {
+            obdVar.r(17, 0);
+            obdVar.t(j3);
+        }
+        if (!Arrays.equals(this.w, bArr2)) {
+            obdVar.l(18, this.w);
+        }
+        int[] iArr = this.y;
+        if (iArr != null && iArr.length > 0) {
+            int i3 = 0;
+            while (true) {
+                int[] iArr2 = this.y;
+                if (i3 >= iArr2.length) {
+                    break;
+                }
+                int i4 = iArr2[i3];
+                obdVar.r(20, 0);
+                if (i4 >= 0) {
+                    obdVar.n(i4);
+                } else {
+                    obdVar.t(i4);
+                }
+                i3++;
+            }
+        }
+        if (str != null && !str.equals("")) {
+            obdVar.i(24, str);
+        }
+        boolean z = this.E;
+        if (z) {
+            obdVar.r(25, 0);
+            byte b = z ? (byte) 1 : (byte) 0;
+            ByteBuffer byteBuffer = (ByteBuffer) obdVar.b;
+            if (!byteBuffer.hasRemaining()) {
+                throw new dm2(byteBuffer.position(), byteBuffer.limit());
+            }
+            byteBuffer.put(b);
+        }
     }
 
-    public static int c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
-        }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (charAt2 >= 55296 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) < 65536) {
-                                throw new oke(i, length2);
-                            }
-                            i++;
-                        }
+    public final Object clone() {
+        try {
+            tke tkeVar = (tke) d();
+            yke[] ykeVarArr = this.d;
+            if (ykeVarArr != null && ykeVarArr.length > 0) {
+                tkeVar.d = new yke[ykeVarArr.length];
+                int i = 0;
+                while (true) {
+                    yke[] ykeVarArr2 = this.d;
+                    if (i >= ykeVarArr2.length) {
+                        break;
                     }
+                    yke ykeVar = ykeVarArr2[i];
                     i++;
                 }
-                i2 += i3;
             }
+            int[] iArr = this.y;
+            if (iArr != null && iArr.length > 0) {
+                tkeVar.y = (int[]) iArr.clone();
+            }
+            return tkeVar;
+        } catch (CloneNotSupportedException e) {
+            c17.c(e);
+            return null;
         }
-        if (i2 >= length) {
-            return i2;
-        }
-        p3d.g(i2 + 4294967296L);
-        return 0;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0074 A[ORIG_RETURN, RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0070 A[ORIG_RETURN, RETURN] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean d(int i, int i2, byte[] bArr) {
-        while (i < i2) {
-            if (bArr[i] < 0) {
-                while (i < i2) {
-                    int i3 = i + 1;
-                    int i4 = bArr[i];
-                    if (i4 >= 0) {
-                        i = i3;
-                    } else if (i4 < -32) {
-                        if (i3 >= i2) {
-                            return i4 == 0;
-                        }
-                        if (i4 < -62) {
-                            return false;
-                        }
-                        i += 2;
-                        if (bArr[i3] > 65471) {
-                            return false;
-                        }
-                    } else if (i4 < -16) {
-                        if (i3 >= i2 - 1) {
-                            i4 = a(bArr, i3, i2);
-                            if (i4 == 0) {
-                            }
-                        } else {
-                            int i5 = i + 2;
-                            char c = bArr[i3];
-                            if (c > 65471) {
-                                return false;
-                            }
-                            if (i4 == -32 && c < 65440) {
-                                return false;
-                            }
-                            if (i4 == -19 && c >= 65440) {
-                                return false;
-                            }
-                            i += 3;
-                            if (bArr[i5] > 65471) {
-                                return false;
-                            }
-                        }
-                    } else if (i3 >= i2 - 2) {
-                        i4 = a(bArr, i3, i2);
-                        if (i4 == 0) {
-                        }
-                    } else {
-                        int i6 = i + 2;
-                        int i7 = bArr[i3];
-                        if (i7 > -65) {
-                            return false;
-                        }
-                        if ((((i7 + jn7.w1) + (i4 << 28)) >> 30) != 0) {
-                            return false;
-                        }
-                        int i8 = i + 3;
-                        if (bArr[i6] > 65471) {
-                            return false;
-                        }
-                        i += 4;
-                        if (bArr[i8] > 65471) {
-                            return false;
-                        }
-                    }
-                }
-                return true;
-            }
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof tke)) {
+            return false;
+        }
+        tke tkeVar = (tke) obj;
+        if (this.a != tkeVar.a || this.b != tkeVar.b || this.c != tkeVar.c) {
+            return false;
+        }
+        yke[] ykeVarArr = this.d;
+        yke[] ykeVarArr2 = tkeVar.d;
+        Object obj2 = kde.a;
+        int length = ykeVarArr == null ? 0 : ykeVarArr.length;
+        int length2 = ykeVarArr2 == null ? 0 : ykeVarArr2.length;
+        int i = 0;
+        while (i < length) {
+            yke ykeVar = ykeVarArr[i];
             i++;
         }
-        return true;
+        int i2 = 0;
+        while (i2 < length2) {
+            yke ykeVar2 = ykeVarArr2[i2];
+            i2++;
+        }
+        boolean z = i >= length;
+        boolean z2 = i2 >= length2;
+        if (!z || !z2) {
+            if (z != z2) {
+                return false;
+            }
+            yke ykeVar3 = ykeVarArr[i];
+            yke ykeVar4 = ykeVarArr2[i2];
+            throw null;
+        }
+        if (!Arrays.equals(this.e, tkeVar.e) || !Arrays.equals(this.f, tkeVar.f)) {
+            return false;
+        }
+        String str = this.h;
+        String str2 = tkeVar.h;
+        if (str == null) {
+            if (str2 != null) {
+                return false;
+            }
+        } else if (!str.equals(str2)) {
+            return false;
+        }
+        String str3 = this.n;
+        String str4 = tkeVar.n;
+        if (str3 == null) {
+            if (str4 != null) {
+                return false;
+            }
+        } else if (!str3.equals(str4)) {
+            return false;
+        }
+        String str5 = this.r;
+        String str6 = tkeVar.r;
+        if (str5 == null) {
+            if (str6 != null) {
+                return false;
+            }
+        } else if (!str5.equals(str6)) {
+            return false;
+        }
+        if (this.s != tkeVar.s || !Arrays.equals(this.w, tkeVar.w)) {
+            return false;
+        }
+        String str7 = this.x;
+        String str8 = tkeVar.x;
+        if (str7 == null) {
+            if (str8 != null) {
+                return false;
+            }
+        } else if (!str7.equals(str8)) {
+            return false;
+        }
+        int[] iArr = this.y;
+        int[] iArr2 = tkeVar.y;
+        return ((iArr == null || iArr.length == 0) ? iArr2 == null || iArr2.length == 0 : Arrays.equals(iArr, iArr2)) && this.E == tkeVar.E;
+    }
+
+    public final int hashCode() {
+        int hashCode = (tke.class.getName().hashCode() + 527) * 31;
+        long j = this.a;
+        int i = (hashCode + ((int) (j ^ (j >>> 32)))) * 31;
+        long j2 = this.b;
+        int i2 = ((((i + ((int) (j2 ^ (j2 >>> 32)))) * 29791) + this.c) * 29791) + 1237;
+        yke[] ykeVarArr = this.d;
+        Object obj = kde.a;
+        int i3 = 0;
+        int length = ykeVarArr == null ? 0 : ykeVarArr.length;
+        for (int i4 = 0; i4 < length; i4++) {
+            yke ykeVar = ykeVarArr[i4];
+        }
+        int hashCode2 = (Arrays.hashCode(this.f) + ((Arrays.hashCode(this.e) + (i2 * 961)) * 961)) * 31;
+        String str = this.h;
+        int hashCode3 = (hashCode2 + (str == null ? 0 : str.hashCode())) * 31;
+        String str2 = this.n;
+        int hashCode4 = (hashCode3 + (str2 == null ? 0 : str2.hashCode())) * 961;
+        String str3 = this.r;
+        int hashCode5 = str3 == null ? 0 : str3.hashCode();
+        long j3 = this.s;
+        int hashCode6 = (Arrays.hashCode(this.w) + ((((hashCode4 + hashCode5) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 961)) * 31;
+        String str4 = this.x;
+        int hashCode7 = (hashCode6 + (str4 == null ? 0 : str4.hashCode())) * 961;
+        int[] iArr = this.y;
+        if (iArr != null && iArr.length != 0) {
+            i3 = Arrays.hashCode(iArr);
+        }
+        return (((hashCode7 + i3) * 29791) + (this.E ? 1231 : 1237)) * 31;
     }
 }

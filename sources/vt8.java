@@ -1,384 +1,199 @@
 // default package
 
-import android.graphics.Point;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.RectF;
+import android.util.SparseArray;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import java.io.Serializable;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vt8 implements ncc, occ {
-    public final /* synthetic */ au8 a;
+public final class vt8 extends zla {
+    public boolean x2;
+    public final /* synthetic */ ProfileActivity y2;
 
-    public /* synthetic */ vt8(au8 au8Var) {
-        this.a = au8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vt8(ProfileActivity profileActivity, Context context, long j, rla rlaVar, int i, ArrayList arrayList, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i2, int i3, ProfileActivity profileActivity2, ProfileActivity profileActivity3, wqb wqbVar, lm0 lm0Var) {
+        super(context, j, rlaVar, i, arrayList, chatFull, userFull, i2, i3, profileActivity2, profileActivity3, 1, wqbVar, lm0Var);
+        this.y2 = profileActivity;
     }
 
-    @Override // occ
-    public final Boolean e(b8c b8cVar, View view, Integer num, Float f, Float f2) {
-        boolean z;
-        au8 au8Var;
-        TL_stars.SavedStarGift savedStarGift;
-        sx4 sx4Var;
-        final au8 au8Var2;
-        final TL_stars.SavedStarGift savedStarGift2;
-        sx4 sx4Var2;
-        boolean z2;
-        String str;
+    @Override // zla
+    public final void J0(SparseArray sparseArray) {
+        ProfileActivity profileActivity = this.y2;
+        if (profileActivity.s1) {
+            int size = sparseArray.size();
+            int selectedTab = getSelectedTab();
+            char c = (zla.t0(selectedTab) || selectedTab == 8) ? (char) 0 : selectedTab == 9 ? (char) 1 : (char) 65535;
+            if (c >= 0) {
+                if (c == 0) {
+                    profileActivity.L1(size);
+                }
+                profileActivity.H5[c].c(size, true);
+            }
+        }
+    }
+
+    @Override // zla
+    public final void K0() {
+        FrameLayout frameLayout;
+        vt8 vt8Var;
+        ProfileActivity profileActivity = this.y2;
+        if (!profileActivity.s1 || (frameLayout = profileActivity.E5[0]) == null || (vt8Var = profileActivity.O) == null) {
+            return;
+        }
+        ProfileActivity.s3(frameLayout, 1.0f - vt8Var.getBottomButtonStoriesVisibility());
+    }
+
+    @Override // zla
+    public final void N1(boolean z) {
         int i;
         int i2;
-        String str2;
-        int i3;
-        int i4;
-        String str3;
-        String M0;
-        int i5;
-        sx4 sx4Var3;
-        boolean z3;
-        TL_stars.SavedStarGift savedStarGift3;
-        au8 au8Var3 = this.a;
-        int i6 = au8Var3.b;
-        cga cgaVar = au8Var3.a;
-        boolean z4 = false;
-        int i7 = 0;
-        if (au8Var3.e != null) {
-            if (view instanceof sx4) {
-                Object obj = b8cVar.H;
-                if (obj instanceof TL_stars.SavedStarGift) {
-                    sx4 sx4Var4 = (sx4) view;
-                    TL_stars.SavedStarGift savedStarGift4 = (TL_stars.SavedStarGift) obj;
-                    e eVar = cgaVar.a;
-                    zwa zwaVar = cgaVar.e;
-                    fu5 J = fu5.J(eVar, view);
-                    cgaVar.J = J;
-                    byte b = 5;
-                    byte b2 = 2;
-                    if (zwaVar.h()) {
-                        if (!au8Var3.d) {
-                            zwaVar.d().size();
-                        }
-                        fu5 K = J.K();
-                        K.b(R.drawable.ic_ab_back, ob6.M0(2131753749, null), new vn1(J, b2), false);
-                        K.j();
-                        ti3 ti3Var = new ti3(au8Var3.getContext(), b);
-                        LinearLayout linearLayout = new LinearLayout(au8Var3.getContext());
-                        ti3Var.addView(linearLayout);
-                        linearLayout.setOrientation(1);
-                        boolean z5 = true;
-                        K.q(ti3Var, tre.o(-1, -2));
-                        if (zwaVar.d().size() + 1 < uc7.s1(i6).l4.z.f()) {
-                            b8 b8Var = new b8(0, au8Var3.c, au8Var3.getContext(), false, false);
-                            b8Var.setPadding(hl.L(18.0f), 0, hl.L(18.0f), 0);
-                            int i8 = aob.E8;
-                            b8Var.c(i8, aob.F8);
-                            b8Var.h(0.12f, i8);
-                            b8Var.j(ob6.M0(2131750057, null), R.drawable.menu_folder_add, null);
-                            b8Var.setOnClickListener(new lw4(au8Var3, J, savedStarGift4, (byte) 17));
-                            linearLayout.addView(b8Var, tre.o(-1, -2));
-                        }
-                        ArrayList d = zwaVar.d();
-                        int size = d.size();
-                        int i9 = 0;
-                        LinearLayout linearLayout2 = linearLayout;
-                        while (i9 < size) {
-                            int i10 = i9 + 1;
-                            TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) d.get(i9);
-                            ArrayList arrayList = zwaVar.e(tL_starGiftCollection.collection_id).l;
-                            int size2 = arrayList.size();
-                            while (true) {
-                                if (i7 >= size2) {
-                                    sx4Var3 = sx4Var4;
-                                    z3 = false;
-                                    break;
-                                }
-                                Object obj2 = arrayList.get(i7);
-                                i7++;
-                                sx4Var3 = sx4Var4;
-                                if (jxa.h((TL_stars.SavedStarGift) obj2, savedStarGift4)) {
-                                    z3 = z5;
-                                    break;
-                                }
-                                sx4Var4 = sx4Var3;
-                            }
-                            b8 b8Var2 = new b8(2, au8Var3.c, au8Var3.getContext(), false, false);
-                            b8Var2.setChecked(z3);
-                            au8 au8Var4 = au8Var3;
-                            b8Var2.setPadding(hl.L(18.0f), 0, hl.L(18.0f), 0);
-                            int i11 = aob.E8;
-                            b8Var2.c(i11, aob.F8);
-                            b8Var2.h(0.12f, i11);
-                            if (tL_starGiftCollection.icon != null) {
-                                yt8 yt8Var = new yt8(3, i6, tL_starGiftCollection.icon);
-                                ImageView imageView = b8Var2.getImageView();
-                                savedStarGift3 = savedStarGift4;
-                                imageView.addOnAttachStateChangeListener(new xc(yt8Var, z5 ? (byte) 1 : (byte) 0));
-                                b8Var2.j(tL_starGiftCollection.title, 0, yt8Var);
-                            } else {
-                                savedStarGift3 = savedStarGift4;
-                                b8Var2.j(tL_starGiftCollection.title, R.drawable.msg_folders, null);
-                            }
-                            ArrayList arrayList2 = d;
-                            TL_stars.SavedStarGift savedStarGift5 = savedStarGift3;
-                            boolean z6 = z3;
-                            LinearLayout linearLayout3 = linearLayout2;
-                            b8Var2.setOnClickListener(new e57(au8Var4, z6, tL_starGiftCollection, savedStarGift5, J, (byte) 1));
-                            linearLayout3.addView(b8Var2, tre.o(-1, -2));
-                            savedStarGift4 = savedStarGift5;
-                            d = arrayList2;
-                            size = size;
-                            i9 = i10;
-                            z5 = true;
-                            i7 = 0;
-                            au8Var3 = au8Var4;
-                            linearLayout2 = linearLayout3;
-                            sx4Var4 = sx4Var3;
-                        }
-                        au8Var = au8Var3;
-                        savedStarGift = savedStarGift4;
-                        sx4Var = sx4Var4;
-                        J.b(R.drawable.msg_addfolder, ob6.M0(2131750356, null), new c10(J, K, (byte) 7), false);
-                        J.j();
-                    } else {
-                        au8Var = au8Var3;
-                        savedStarGift = savedStarGift4;
-                        sx4Var = sx4Var4;
-                    }
-                    if (savedStarGift.gift instanceof TL_stars.TL_starGiftUnique) {
-                        if (!cgaVar.c() || au8Var.d || (savedStarGift.unsaved && savedStarGift.pinned_to_top)) {
-                            au8Var2 = au8Var;
-                            savedStarGift2 = savedStarGift;
-                            sx4Var2 = sx4Var;
-                            z2 = true;
-                            z2 = true;
-                            z2 = true;
-                            str = null;
-                            if (cgaVar.c() && au8Var2.d) {
-                                J.b(R.drawable.tabs_reorder, ob6.M0(2131749991, null), new qt8(au8Var2, z2 ? (byte) 1 : (byte) 0), false);
-                            }
-                        } else {
-                            if (savedStarGift.pinned_to_top) {
-                                str3 = null;
-                                M0 = ob6.M0(2131749830, null);
-                                i5 = R.drawable.msg_unpin;
-                            } else {
-                                str3 = null;
-                                M0 = ob6.M0(2131750036, null);
-                                i5 = R.drawable.msg_pin;
-                            }
-                            int i12 = i5;
-                            TL_stars.SavedStarGift savedStarGift6 = savedStarGift;
-                            str = str3;
-                            savedStarGift2 = savedStarGift6;
-                            au8Var2 = au8Var;
-                            sx4Var2 = sx4Var;
-                            z2 = true;
-                            J.b(i12, M0, new vp8((Object) au8Var2, (Object) savedStarGift2, (Object) sx4Var2, (Object) view, (byte) 4), false);
-                            J.k(R.drawable.tabs_reorder, ob6.M0(2131749991, str), new qt8(au8Var2, (byte) 0), savedStarGift2.pinned_to_top);
-                        }
-                        TL_stars.StarGift starGift = savedStarGift2.gift;
-                        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
-                        if (starGift.slug != null) {
-                            str2 = uc7.s1(i6).N2 + "/nft/" + savedStarGift2.gift.slug;
-                        } else {
-                            str2 = str;
-                        }
-                        if (wua.H1(i6, wf3.n(tL_starGiftUnique.owner_id))) {
-                            if (wua.J1(i6, tL_starGiftUnique)) {
-                                i3 = R.drawable.menu_takeoff;
-                                i4 = 2131749825;
-                            } else {
-                                i3 = R.drawable.menu_wear;
-                                i4 = 2131749788;
-                            }
-                            final byte b3 = 0;
-                            J.b(i3, ob6.M0(i4, str), new Runnable() { // from class: rt8
-                                @Override // java.lang.Runnable
-                                public final void run() {
-                                    byte b4 = b3;
-                                    TL_stars.SavedStarGift savedStarGift7 = savedStarGift2;
-                                    switch (b4) {
-                                        case 0:
-                                            au8 au8Var5 = au8Var2;
-                                            zt8 zt8Var = new zt8(au8Var5, au8Var5.getContext(), au8Var5.b, au8Var5.a.c, au8Var5.c, (byte) 0);
-                                            zt8Var.o2(savedStarGift7, null);
-                                            zt8Var.B2(false);
-                                            break;
-                                        case 1:
-                                            au8 au8Var6 = au8Var2;
-                                            zt8 zt8Var2 = new zt8(au8Var6, au8Var6.getContext(), au8Var6.b, au8Var6.a.c, au8Var6.c, (byte) 1);
-                                            zt8Var2.o2(savedStarGift7, null);
-                                            zt8Var2.O1();
-                                            break;
-                                        default:
-                                            au8 au8Var7 = au8Var2;
-                                            zt8 zt8Var3 = new zt8(au8Var7, au8Var7.getContext(), au8Var7.b, au8Var7.a.c, au8Var7.c, (byte) 2);
-                                            zt8Var3.o2(savedStarGift7, null);
-                                            zt8Var3.b2();
-                                            break;
-                                    }
-                                }
-                            }, false);
-                        }
-                        J.k(R.drawable.msg_link2, ob6.M0(2131751727, str), new ep8(au8Var2, str2, (byte) 17), str2 != null ? z2 ? 1 : 0 : false);
-                        boolean z7 = str2 != null ? z2 ? 1 : 0 : false;
-                        String M02 = ob6.M0(2131745187, str);
-                        final byte b4 = z2 ? (byte) 1 : (byte) 0;
-                        J.k(R.drawable.msg_share, M02, new Runnable() { // from class: rt8
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b42 = b4;
-                                TL_stars.SavedStarGift savedStarGift7 = savedStarGift2;
-                                switch (b42) {
-                                    case 0:
-                                        au8 au8Var5 = au8Var2;
-                                        zt8 zt8Var = new zt8(au8Var5, au8Var5.getContext(), au8Var5.b, au8Var5.a.c, au8Var5.c, (byte) 0);
-                                        zt8Var.o2(savedStarGift7, null);
-                                        zt8Var.B2(false);
-                                        break;
-                                    case 1:
-                                        au8 au8Var6 = au8Var2;
-                                        zt8 zt8Var2 = new zt8(au8Var6, au8Var6.getContext(), au8Var6.b, au8Var6.a.c, au8Var6.c, (byte) 1);
-                                        zt8Var2.o2(savedStarGift7, null);
-                                        zt8Var2.O1();
-                                        break;
-                                    default:
-                                        au8 au8Var7 = au8Var2;
-                                        zt8 zt8Var3 = new zt8(au8Var7, au8Var7.getContext(), au8Var7.b, au8Var7.a.c, au8Var7.c, (byte) 2);
-                                        zt8Var3.o2(savedStarGift7, null);
-                                        zt8Var3.b2();
-                                        break;
-                                }
-                            }
-                        }, z7);
-                    } else {
-                        au8Var2 = au8Var;
-                        savedStarGift2 = savedStarGift;
-                        sx4Var2 = sx4Var;
-                        z2 = true;
-                        z2 = true;
-                        z2 = true;
-                        str = null;
-                        if (cgaVar.c() && au8Var2.d) {
-                            J.b(R.drawable.tabs_reorder, ob6.M0(2131749991, null), new qt8(au8Var2, (byte) 3), false);
-                        }
-                    }
-                    if (wua.H1(i6, cgaVar.c)) {
-                        if (savedStarGift2.unsaved) {
-                            i = R.drawable.msg_message;
-                            i2 = 2131749927;
-                        } else {
-                            i = R.drawable.menu_hide_gift;
-                            i2 = 2131750146;
-                        }
-                        z = false;
-                        J.b(i, ob6.M0(i2, str), new sa8(au8Var2, savedStarGift2, sx4Var2, (byte) 12), false);
-                    } else {
-                        z = false;
-                    }
-                    TL_stars.StarGift starGift2 = savedStarGift2.gift;
-                    if (starGift2 instanceof TL_stars.TL_starGiftUnique) {
-                        final byte b5 = 2;
-                        J.k(R.drawable.menu_transfer, ob6.M0(2131749864, str), new Runnable() { // from class: rt8
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b42 = b5;
-                                TL_stars.SavedStarGift savedStarGift7 = savedStarGift2;
-                                switch (b42) {
-                                    case 0:
-                                        au8 au8Var5 = au8Var2;
-                                        zt8 zt8Var = new zt8(au8Var5, au8Var5.getContext(), au8Var5.b, au8Var5.a.c, au8Var5.c, (byte) 0);
-                                        zt8Var.o2(savedStarGift7, null);
-                                        zt8Var.B2(false);
-                                        break;
-                                    case 1:
-                                        au8 au8Var6 = au8Var2;
-                                        zt8 zt8Var2 = new zt8(au8Var6, au8Var6.getContext(), au8Var6.b, au8Var6.a.c, au8Var6.c, (byte) 1);
-                                        zt8Var2.o2(savedStarGift7, null);
-                                        zt8Var2.O1();
-                                        break;
-                                    default:
-                                        au8 au8Var7 = au8Var2;
-                                        zt8 zt8Var3 = new zt8(au8Var7, au8Var7.getContext(), au8Var7.b, au8Var7.a.c, au8Var7.c, (byte) 2);
-                                        zt8Var3.o2(savedStarGift7, null);
-                                        zt8Var3.b2();
-                                        break;
-                                }
-                            }
-                        }, wf3.n(((TL_stars.TL_starGiftUnique) starGift2).owner_id) == yac.h(i6).e() ? z2 : z);
-                    }
-                    if (zwaVar.h() && au8Var2.d) {
-                        J.b(R.drawable.msg_removefolder, ob6.M0(2131749997, str), new sa8(au8Var2, savedStarGift2, J, (byte) 11), z2);
-                        J.F();
-                        J.t();
-                    }
-                    if (J.y() > 0) {
-                        J.W(5);
-                        J.u = z2;
-                        J.v = z2;
-                        J.L = z2;
-                        Point point = hl.q;
-                        int min = Math.min(point.x, point.y);
-                        J.N = min - hl.L(32.0f);
-                        J.O = (int) (min * 0.6f);
-                        J.V = z2;
-                        J.c0 = z2;
-                        J.a0();
-                        sx4Var2.E.getImageReceiver().w0(z2);
-                        z4 = z2;
-                    }
-                    z4 = z;
-                }
+        super.N1(z);
+        ProfileActivity profileActivity = this.y2;
+        boolean z2 = profileActivity.t1;
+        xia xiaVar = this.b0;
+        if (z2 && !profileActivity.w1 && this.L0.d(14)) {
+            if (!this.x2 && (i2 = profileActivity.u1) > 0 && xiaVar != null) {
+                this.x2 = true;
+                xiaVar.Q = i2;
+                xiaVar.e();
             }
-            z = false;
-            z4 = z;
+            profileActivity.w1 = true;
+            f1(14);
+            return;
         }
-        return Boolean.valueOf(z4);
+        if (!profileActivity.t1 || !profileActivity.w1 || this.x2 || (i = profileActivity.u1) <= 0 || xiaVar == null) {
+            return;
+        }
+        this.x2 = true;
+        xiaVar.Q = i;
+        xiaVar.e();
     }
 
-    @Override // ncc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        b8c b8cVar = (b8c) obj;
-        au8 au8Var = this.a;
-        cga cgaVar = au8Var.a;
-        int i = au8Var.b;
-        if (au8Var.e != null) {
-            Object obj3 = b8cVar.H;
-            if (obj3 instanceof TL_stars.SavedStarGift) {
-                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj3;
-                if (!au8Var.h) {
-                    wua wuaVar = new wua(au8Var.getContext(), au8Var.b, cgaVar.c, au8Var.c, null);
-                    wuaVar.i3 = new qt8(au8Var, (byte) 2);
-                    wuaVar.M2 = new m88((Object) au8Var, (Object) savedStarGift, (byte) 15);
-                    wuaVar.o2(savedStarGift, au8Var.e);
-                    wuaVar.show();
-                    return;
+    @Override // zla
+    public final boolean O0(TLRPC.ChatParticipant chatParticipant, boolean z, View view) {
+        return this.y2.g(chatParticipant, z, false, view);
+    }
+
+    @Override // zla
+    public final void Q0() {
+        RectF rectF = ProfileActivity.e7;
+        this.y2.a4(true);
+    }
+
+    @Override // zla
+    public final void R0(boolean z) {
+        int i;
+        ProfileActivity profileActivity = this.y2;
+        Activity parentActivity = profileActivity.getParentActivity();
+        i = ((e) profileActivity).classGuid;
+        hm.y2(parentActivity, i);
+        profileActivity.a.E0();
+        profileActivity.Z.setPivotY((profileActivity.Y.getMeasuredHeight() / 2.0f) + profileActivity.Y.getPivotY());
+        profileActivity.Z.setPivotX(r0.getMeasuredWidth() / 2.0f);
+        hm.T3(profileActivity.Z, !z, 0.95f, true, true);
+        profileActivity.l4(false);
+    }
+
+    @Override // zla
+    public final void S0() {
+        this.y2.V();
+    }
+
+    @Override // zla
+    public final void T0(float f) {
+        K0();
+        ProfileActivity profileActivity = this.y2;
+        vt8 vt8Var = profileActivity.O;
+        if (vt8Var == null || !profileActivity.s1) {
+            return;
+        }
+        if (profileActivity.E5[0] != null) {
+            profileActivity.E5[0].setTranslationX(vt8Var.a0(8, true));
+        }
+        if (profileActivity.E5[1] != null) {
+            profileActivity.E5[1].setTranslationX(profileActivity.O.a0(9, false));
+        }
+        profileActivity.L1(profileActivity.Q6);
+        profileActivity.M3();
+    }
+
+    @Override // zla
+    public final int c1(int i) {
+        RectF rectF = ProfileActivity.e7;
+        return i;
+    }
+
+    @Override // zla
+    public final int getInitialTab() {
+        return 8;
+    }
+
+    @Override // zla
+    public final boolean h0() {
+        ProfileActivity profileActivity = this.y2;
+        return profileActivity.i1 == profileActivity.getUserConfig().e() && !profileActivity.h1;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x0031, code lost:
+    
+        if (ye7.t1(r6).l5() != false) goto L15;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x003e  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0042  */
+    @Override // zla
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void l1(boolean z) {
+        int i;
+        super.l1(z);
+        ProfileActivity profileActivity = this.y2;
+        if (profileActivity.s1) {
+            if (z) {
+                r1(null);
+            }
+            this.P1 = z;
+            int selectedTab = getSelectedTab() - 8;
+            if (selectedTab >= 0) {
+                boolean z2 = true;
+                if (selectedTab <= 1) {
+                    FrameLayout frameLayout = profileActivity.E5[selectedTab];
+                    if (!z) {
+                        if (selectedTab == 0) {
+                            i = ((e) profileActivity).currentAccount;
+                        }
+                        frameLayout.setVisibility(0);
+                        frameLayout.animate().translationY(!z2 ? ProfileActivity.f7 : 0.0f).alpha(z2 ? 0.0f : 1.0f).setDuration(320L).setInterpolator(r53.h).setUpdateListener(new fx7(this, (byte) 18)).withEndAction(new z58((byte) 3, (Object) frameLayout, z2)).start();
+                    }
+                    z2 = false;
+                    frameLayout.setVisibility(0);
+                    frameLayout.animate().translationY(!z2 ? ProfileActivity.f7 : 0.0f).alpha(z2 ? 0.0f : 1.0f).setDuration(320L).setInterpolator(r53.h).setUpdateListener(new fx7(this, (byte) 18)).withEndAction(new z58((byte) 3, (Object) frameLayout, z2)).start();
                 }
-                if (au8Var.d || !(savedStarGift.gift instanceof TL_stars.TL_starGiftUnique)) {
-                    return;
-                }
-                boolean z = savedStarGift.pinned_to_top;
-                boolean z2 = !z;
-                if (!z && savedStarGift.unsaved) {
-                    savedStarGift.unsaved = false;
-                    TL_stars.saveStarGift savestargift = new TL_stars.saveStarGift();
-                    savestargift.stargift = au8Var.e.h(savedStarGift);
-                    savestargift.unsave = savedStarGift.unsaved;
-                    ConnectionsManager.getInstance(i).sendRequest(savestargift, null, 64);
-                }
-                if (au8Var.e.q(savedStarGift, z2, true)) {
-                    d31.b0(cgaVar.a).Q(R.raw.chats_infotip, 36, ob6.H(',', "GiftsPinLimit", uc7.s1(i).l4.R1.f())).j();
-                }
-                if (z) {
-                    return;
-                }
-                au8Var.f.x0(0);
             }
         }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        hm.c3(new aj8(this, (byte) 11));
+    }
+
+    @Override // zla
+    public final boolean r0() {
+        return this.y2.s1;
+    }
+
+    @Override // zla
+    public final boolean s0() {
+        return this.y2.s1;
     }
 }

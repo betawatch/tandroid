@@ -1,19 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class x0f implements zq7 {
-    public static final x0f a = new x0f();
-
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public abstract class x0f {
+    public static void a(td9 td9Var, wqb wqbVar) {
+        td9Var.p(brb.v0(brb.Fi, wqbVar), wqbVar != null ? wqbVar.a() : brb.I.o());
     }
 
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static int b(ml0 ml0Var) {
+        if (ml0Var == null) {
+            return 0;
         }
-        throw null;
+        return c(ml0Var) + (Math.max(0, ml0Var.c) > 0 ? hm.L(bq1.h(r4, 1, 24, 28)) : 0);
+    }
+
+    public static int c(ml0 ml0Var) {
+        if ((ml0Var == null ? 0 : ml0Var.k.size()) <= 0) {
+            return 0;
+        }
+        return hm.L(((r1 - 1) << 4) + 12);
+    }
+
+    public static int d(ml0 ml0Var) {
+        if ((ml0Var == null ? 0 : ml0Var.k.size()) <= 0) {
+            return 0;
+        }
+        return hm.L(((r1 - 1) << 4) + 8);
     }
 }

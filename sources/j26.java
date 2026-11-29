@@ -1,73 +1,37 @@
 // default package
 
-import java.util.logging.Logger;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class j26 {
-    public final Object a;
-    public final Object b;
-    public volatile Object c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class j26 implements rfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j7a b;
 
-    public j26(Class cls, byte b) {
+    public /* synthetic */ j26(j7a j7aVar, byte b) {
+        this.a = b;
+        this.b = j7aVar;
+    }
+
+    @Override // rfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        j7a j7aVar = this.b;
+        String str = (String) obj;
         switch (b) {
-            case 3:
-                this.b = new r91();
-                this.a = cls.getName();
+            case 0:
+                String str2 = LaunchActivity.C1;
+                if (j7aVar != null && "paid".equals(str)) {
+                    j7aVar.run();
+                    break;
+                }
                 break;
             default:
-                this.b = new Object();
-                this.a = cls.getName();
+                if (j7aVar != null && "paid".equals(str)) {
+                    j7aVar.run();
+                    break;
+                }
                 break;
         }
-    }
-
-    public final Logger a() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
-        }
-        synchronized (this.b) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
-        }
-    }
-
-    public final synchronized int[] b() {
-        if (((int[]) this.c) == null) {
-            this.c = ((xm8) this.a).b(this);
-        }
-        return (int[]) this.c;
-    }
-
-    public final Logger c() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
-        }
-        synchronized (((r91) this.b)) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
-        }
-    }
-
-    public j26(String str, j09 j09Var, ur4 ur4Var, ux2 ux2Var) {
-        this.a = str;
-        this.b = new Object();
-    }
-
-    public j26(int[] iArr, xm8 xm8Var) {
-        this.b = iArr;
-        this.a = xm8Var;
     }
 }

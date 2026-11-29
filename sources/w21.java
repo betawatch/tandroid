@@ -1,26 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w21 implements Runnable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class w21 implements zt3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ c21 b;
+    public final /* synthetic */ z21 b;
+    public final /* synthetic */ uu2 c;
 
-    public /* synthetic */ w21(c21 c21Var, byte b) {
+    public /* synthetic */ w21(uu2 uu2Var, z21 z21Var, byte b) {
         this.a = b;
-        this.b = c21Var;
+        this.c = uu2Var;
+        this.b = z21Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // zt3
+    public final void a(qsa qsaVar, float f, float f2) {
         byte b = this.a;
-        c21 c21Var = this.b;
+        z21 z21Var = this.b;
+        uu2 uu2Var = this.c;
         switch (b) {
             case 0:
-                c21Var.performHapticFeedback(3, 2);
+                ((gx) uu2Var).accept(Float.valueOf(z21Var.getTranslationY()));
                 break;
             default:
-                c21Var.performHapticFeedback(3, 2);
+                ((z52) uu2Var).accept(Float.valueOf(z21Var.getTranslationY()));
                 break;
         }
     }

@@ -1,61 +1,41 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class pf9 implements kmb {
-    public final /* synthetic */ Layout a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ rf9 d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class pf9 extends LinearLayout {
+    public final TextView a;
 
-    public pf9(rf9 rf9Var, Layout layout, int i, int i2) {
-        this.d = rf9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    public pf9(Context context, wqb wqbVar) {
+        super(context);
+        setOrientation(1);
+        df0 df0Var = new df0(context);
+        df0Var.setImageDrawable(new q49(R.raw.utyan_empty, hm.L(130.0f), hm.L(130.0f)));
+        addView(df0Var, dve.t(64, 64, 17, 0, 32, 0, 0));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        asb.X(textView, brb.A6, wqbVar);
+        textView.setTextSize(1, 14.0f);
+        textView.setGravity(17);
+        addView(textView, dve.t(-1, -2, 7, 12, 12, 12, 24));
     }
 
-    @Override // kmb
-    public final Layout a() {
-        return this.a;
-    }
-
-    @Override // kmb
-    public final Rect c() {
-        return null;
-    }
-
-    @Override // kmb
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override // kmb
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override // kmb
-    public final CharSequence getText() {
-        mk0 mk0Var = this.d.f;
-        if (mk0Var == null) {
-            return "";
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = hm.L(250.0f);
         }
-        TL_iv.PageBlock pageBlock = mk0Var.b;
-        return pageBlock instanceof TL_iv.pageBlockDetails ? mm9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true) : "";
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 
-    @Override // kmb
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override // kmb
-    public final int getY() {
-        return this.c;
+    public void set(CharSequence charSequence) {
+        this.a.setText(charSequence);
     }
 }

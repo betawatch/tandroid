@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ja extends qie {
+public final class ja extends eme {
     public final /* synthetic */ byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -15,7 +15,7 @@ public final class ja extends qie {
         this.c = arrayList2;
     }
 
-    @Override // qie
+    @Override // eme
     public final boolean a(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -30,7 +30,7 @@ public final class ja extends qie {
         }
     }
 
-    @Override // qie
+    @Override // eme
     public final boolean b(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -41,20 +41,20 @@ public final class ja extends qie {
                 }
                 return false;
             default:
-                k0c k0cVar = (k0c) this.b.get(i);
-                k0c k0cVar2 = (k0c) this.c.get(i2);
-                return k0cVar.a == k0cVar2.a && Objects.equals(k0cVar.b, k0cVar2.b);
+                l3c l3cVar = (l3c) this.b.get(i);
+                l3c l3cVar2 = (l3c) this.c.get(i2);
+                return l3cVar.a == l3cVar2.a && Objects.equals(l3cVar.b, l3cVar2.b);
         }
     }
 
-    @Override // qie
+    @Override // eme
     public final int c() {
         switch (this.a) {
         }
         return this.c.size();
     }
 
-    @Override // qie
+    @Override // eme
     public final int d() {
         switch (this.a) {
         }

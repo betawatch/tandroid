@@ -1,126 +1,104 @@
 // default package
 
+import android.content.Context;
+import android.view.View;
 import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class bib extends y1 {
-    public final ArrayList c;
-    public final ArrayList d;
-    public final aib a = new aib();
-    public final ArrayList b = new ArrayList();
-    public boolean e = true;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class bib extends e implements kp7 {
+    public final long a;
+    public ge0 b;
+    public scc c;
 
-    public bib(ArrayList arrayList, ArrayList arrayList2) {
-        this.c = arrayList;
-        this.d = arrayList2;
+    public bib(long j) {
+        super(null);
+        this.a = j;
     }
 
-    public static ArrayList i(CharSequence charSequence) {
-        String trim = charSequence.toString().trim();
-        if (trim.startsWith("|")) {
-            trim = trim.substring(1);
+    public final void Z(ArrayList arrayList, ncc nccVar) {
+        iu0 e = ku0.g(this.currentAccount).e(this.a);
+        ArrayList arrayList2 = e.e;
+        for (int i = 0; i < arrayList2.size(); i++) {
+            Object obj = arrayList2.get(i);
+            int i2 = jh1.b;
+            ebc K = ebc.K(jh1.class);
+            K.H = obj;
+            K.s = false;
+            arrayList.add(K);
         }
-        ArrayList arrayList = new ArrayList();
-        StringBuilder sb = new StringBuilder();
-        int i = 0;
-        while (i < trim.length()) {
-            char charAt = trim.charAt(i);
-            if (charAt == '\\') {
-                int i2 = i + 1;
-                if (i2 >= trim.length() || trim.charAt(i2) != '|') {
-                    sb.append('\\');
-                } else {
-                    sb.append('|');
-                    i = i2;
-                }
-            } else if (charAt != '|') {
-                sb.append(charAt);
-            } else {
-                arrayList.add(sb.toString());
-                sb.setLength(0);
-            }
-            i++;
-        }
-        if (sb.length() > 0) {
-            arrayList.add(sb.toString());
-        }
-        return arrayList;
-    }
-
-    @Override // y1
-    public final void a(CharSequence charSequence) {
-        if (this.e) {
-            this.e = false;
-        } else {
-            this.b.add(charSequence);
+        if (e.h) {
+            arrayList.add(ebc.p(29));
+            arrayList.add(ebc.p(29));
+            arrayList.add(ebc.p(29));
         }
     }
 
-    @Override // y1
-    public final hk0 e() {
-        return this.a;
-    }
-
-    @Override // y1
-    public final void g(tp5 tp5Var) {
-        ArrayList arrayList;
-        ArrayList arrayList2 = this.d;
-        int size = arrayList2.size();
-        kib kibVar = new kib();
-        aib aibVar = this.a;
-        aibVar.b(kibVar);
-        yi6 bjbVar = new bjb();
-        kibVar.b(bjbVar);
-        int i = 0;
-        while (true) {
-            arrayList = this.c;
-            if (i >= size) {
-                break;
-            }
-            String str = (String) arrayList2.get(i);
-            iib iibVar = new iib();
-            if (i < arrayList.size()) {
-                iibVar.h = (gib) arrayList.get(i);
-            }
-            tp5Var.a(str.trim(), iibVar);
-            iibVar.g = true;
-            bjbVar.b(iibVar);
-            i++;
-        }
-        ArrayList arrayList3 = this.b;
-        int size2 = arrayList3.size();
-        yi6 yi6Var = null;
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj = arrayList3.get(i2);
-            i2++;
-            ArrayList i3 = i((CharSequence) obj);
-            yi6 bjbVar2 = new bjb();
-            int i4 = 0;
-            while (i4 < size) {
-                String str2 = i4 < i3.size() ? (String) i3.get(i4) : "";
-                iib iibVar2 = new iib();
-                if (i4 < arrayList.size()) {
-                    iibVar2.h = (gib) arrayList.get(i4);
-                }
-                tp5Var.a(str2.trim(), iibVar2);
-                bjbVar2.b(iibVar2);
-                i4++;
-            }
-            if (yi6Var == null) {
-                yi6Var = new cib();
-                aibVar.b(yi6Var);
-            }
-            yi6Var.b(bjbVar2);
+    public final void a0(ebc ebcVar) {
+        Object obj = ebcVar.H;
+        if (obj instanceof TL_payments.starRefProgram) {
+            nh1.J0(getParentActivity(), this.currentAccount, (TL_payments.starRefProgram) obj, this.a, this.resourceProvider, false);
         }
     }
 
-    @Override // y1
-    public final qk2 h(mp3 mp3Var) {
-        if (mp3Var.a.toString().contains("|")) {
-            return qk2.a(mp3Var.b);
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        a aVar = this.actionBar;
+        ge0 ge0Var = new ge0(false);
+        this.b = ge0Var;
+        aVar.setBackButtonDrawable(ge0Var);
+        this.b.k = 240.0f;
+        this.actionBar.setActionBarMenuOnItemClick(new eq8(this, (byte) 19));
+        asb.h(brb.d6, null, this.actionBar);
+        a aVar2 = this.actionBar;
+        int i = brb.G6;
+        asb.l(aVar2, 1, i, null);
+        asb.b(this.actionBar, i, null, true);
+        asb.l(this.actionBar, 3, brb.z8, null);
+        asb.l(this.actionBar, 5, i, null);
+        this.actionBar.setTitle(nd6.M0(2131752414, null));
+        rpa rpaVar = new rpa(context, null);
+        scc sccVar = new scc(this, new jbb(this, (byte) 2), new eha(this, (byte) 26), null);
+        this.c = sccVar;
+        rpaVar.addView(sccVar, dve.e(-1, -1, op7.D1));
+        this.fragmentView = rpaVar;
+        return rpaVar;
+    }
+
+    @Override // kp7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        scc sccVar;
+        if (i == op7.M3 && ((Long) objArr[0]).longValue() == this.a && (sccVar = this.c) != null && (sccVar.getAdapter() instanceof ncc)) {
+            ((ncc) this.c.getAdapter()).O(true);
         }
-        return null;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        if (getLastStoryViewer() == null || getLastStoryViewer().H0) {
+            int w0 = brb.w0(null, brb.d6, false);
+            if (this.actionBar.z()) {
+                w0 = brb.w0(null, brb.w8, false);
+            }
+            if (co2.h(w0) > 0.699999988079071d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        op7.f(this.currentAccount).b(this, op7.M3);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        op7.f(this.currentAccount).n(this, op7.M3);
+        super.onFragmentDestroy();
     }
 }

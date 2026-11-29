@@ -1,33 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qt8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ au8 b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-    public /* synthetic */ qt8(au8 au8Var, byte b) {
-        this.a = b;
-        this.b = au8Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class qt8 implements te2 {
+    public final /* synthetic */ bl3 a;
+    public final /* synthetic */ rt8 b;
+
+    public qt8(rt8 rt8Var, bl3 bl3Var) {
+        this.b = rt8Var;
+        this.a = bl3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        au8 au8Var = this.b;
-        switch (b) {
-            case 0:
-                au8Var.b();
-                break;
-            case 1:
-                au8Var.c();
-                break;
-            case 2:
-                au8Var.f(false);
-                break;
-            default:
-                au8Var.d();
-                break;
-        }
+    @Override // te2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        ProfileActivity profileActivity = this.b.b;
+        profileActivity.N1 = true;
+        this.a.removeSelfFromStack();
+        op7 notificationCenter = profileActivity.getNotificationCenter();
+        int i2 = op7.s;
+        notificationCenter.n(profileActivity, i2);
+        profileActivity.getNotificationCenter().k(i2, new Object[0]);
+    }
+
+    @Override // te2
+    public final void a(TLRPC.User user) {
     }
 }

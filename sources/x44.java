@@ -1,16 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class x44 {
-    public final vw8 a;
-
-    public x44(vw8 vw8Var) {
-        vw8Var.getClass();
-        this.a = vw8Var;
-    }
-
-    public final void a(u9a u9aVar) {
-        ((f5c) ((e5c) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new n34("json"), new su3(this, (byte) 9)).a(p90.a(u9aVar), new grb((byte) 10));
-    }
+public abstract class x44 {
 }

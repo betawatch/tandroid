@@ -1,45 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class x3d extends j5d {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ Object n;
+import org.telegram.utils.twidget.z;
 
-    public /* synthetic */ x3d(Object obj, byte b) {
-        this.h = b;
-        this.n = obj;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class x3d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y3d b;
+
+    public /* synthetic */ x3d(y3d y3dVar, byte b) {
+        this.a = b;
+        this.b = y3dVar;
     }
 
-    @Override // j5d
-    public final void b() {
-        switch (this.h) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        y3d y3dVar = this.b;
+        switch (b) {
             case 0:
-                y3d y3dVar = (y3d) ((t8a) this.n).b;
-                y3dVar.b.b("unlinkToDeath", new Object[0]);
-                y3dVar.n.asBinder().unlinkToDeath(y3dVar.k, 0);
-                y3dVar.n = null;
-                y3dVar.g = false;
-                return;
-            default:
-                synchronized (((y3d) this.n).f) {
-                    if (((y3d) this.n).l.get() > 0 && ((y3d) this.n).l.decrementAndGet() > 0) {
-                        ((y3d) this.n).b.b("Leaving the connection open for other ongoing calls.", new Object[0]);
-                        return;
-                    }
-                    y3d y3dVar2 = (y3d) this.n;
-                    if (y3dVar2.n != null) {
-                        y3dVar2.b.b("Unbind from service.", new Object[0]);
-                        y3d y3dVar3 = (y3d) this.n;
-                        y3dVar3.a.unbindService(y3dVar3.m);
-                        y3dVar2 = (y3d) this.n;
-                        y3dVar2.g = false;
-                        y3dVar2.n = null;
-                        y3dVar2.m = null;
-                    }
-                    y3dVar2.e();
-                    return;
+                z zVar = y3dVar.e;
+                if (zVar != null) {
+                    zVar.f(y3dVar.w);
+                    break;
                 }
+                break;
+            default:
+                z zVar2 = y3dVar.e;
+                if (zVar2 != null) {
+                    zVar2.f(y3dVar.w);
+                    break;
+                }
+                break;
         }
     }
 }

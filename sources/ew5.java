@@ -1,36 +1,187 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ew5 implements Runnable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class ew5 {
+    public static final rg3 c = new rg3(1);
+    public static final rg3 d = new rg3(2);
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jw5 b;
-    public final /* synthetic */ TLRPC.TL_chatInviteJoinResultWebView c;
-    public final /* synthetic */ long d;
+    public int b;
 
-    public /* synthetic */ ew5(jw5 jw5Var, TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView, long j, byte b) {
-        this.a = b;
-        this.b = jw5Var;
-        this.c = tL_chatInviteJoinResultWebView;
-        this.d = j;
+    public ew5() {
+        this.a = (byte) 0;
+        this.b = -1;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView = this.c;
-        jw5 jw5Var = this.b;
-        switch (b) {
-            case 0:
-                uc7.s1(jw5Var.a).j4(tL_chatInviteJoinResultWebView.users, false);
-                bq0.b(jw5Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
-                break;
-            default:
-                uc7.s1(jw5Var.a).j4(tL_chatInviteJoinResultWebView.users, false);
-                bq0.b(jw5Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
-                break;
+    public static int c(int i, int i2) {
+        int i3 = i & 789516;
+        if (i3 == 0) {
+            return i;
         }
+        int i4 = i & (~i3);
+        if (i2 != 0) {
+            int i5 = i3 << 1;
+            i4 |= (-789517) & i5;
+            i3 = i5 & 789516;
+        }
+        return i4 | (i3 << 2);
+    }
+
+    public static String e(int i) {
+        return "" + ((char) ((i >> 24) & op7.d4)) + ((char) ((i >> 16) & op7.d4)) + ((char) ((i >> 8) & op7.d4)) + ((char) (i & op7.d4));
+    }
+
+    public static int m(int i, int i2) {
+        return i2 | i | (i2 << 8) | (i << 16);
+    }
+
+    public static void t(StringBuilder sb) {
+        sb.delete(0, sb.length());
+    }
+
+    public void a(RecyclerView recyclerView, xa9 xa9Var) {
+        View view = xa9Var.a;
+        Object tag = view.getTag();
+        if (tag instanceof Float) {
+            float floatValue = ((Float) tag).floatValue();
+            WeakHashMap weakHashMap = lkc.a;
+            dkc.h(view, floatValue);
+        }
+        view.setTag(null);
+        view.setTranslationX(0.0f);
+        view.setTranslationY(0.0f);
+    }
+
+    public int b(int i, int i2) {
+        int i3 = i & 3158064;
+        if (i3 == 0) {
+            return i;
+        }
+        int i4 = i & (~i3);
+        if (i2 != 0) {
+            int i5 = i3 >> 1;
+            i4 |= (-3158065) & i5;
+            i3 = i5 & 3158064;
+        }
+        return i4 | (i3 >> 2);
+    }
+
+    public long d(RecyclerView recyclerView, int i, float f, float f2) {
+        fa9 itemAnimator = recyclerView.getItemAnimator();
+        return itemAnimator == null ? i == 8 ? 200L : 250L : i == 8 ? itemAnimator.j() : itemAnimator.d;
+    }
+
+    public int f(RecyclerView recyclerView, xa9 xa9Var) {
+        return xa9Var.f != 3 ? m(0, 0) : m(3, 0);
+    }
+
+    public float h() {
+        return 0.5f;
+    }
+
+    public final int j(int i, int i2, long j) {
+        int i3 = this.b;
+        if (i3 == -1) {
+            i3 = hm.L(20.0f);
+            this.b = i3;
+        }
+        int interpolation = (int) (c.getInterpolation(j <= 500 ? j / 500.0f : 1.0f) * ((int) (d.getInterpolation(Math.min(1.0f, (Math.abs(i2) * 1.0f) / i)) * ((int) Math.signum(i2)) * i3)));
+        return interpolation == 0 ? i2 > 0 ? 1 : -1 : interpolation;
+    }
+
+    public boolean k() {
+        return true;
+    }
+
+    public boolean l() {
+        return !(this instanceof vv3);
+    }
+
+    public void n(Canvas canvas, RecyclerView recyclerView, xa9 xa9Var, float f, float f2, int i, boolean z) {
+        View view = xa9Var.a;
+        if (z && view.getTag() == null) {
+            WeakHashMap weakHashMap = lkc.a;
+            Float valueOf = Float.valueOf(dkc.e(view));
+            int childCount = recyclerView.getChildCount();
+            float f3 = 0.0f;
+            for (int i2 = 0; i2 < childCount; i2++) {
+                View childAt = recyclerView.getChildAt(i2);
+                if (childAt != view) {
+                    WeakHashMap weakHashMap2 = lkc.a;
+                    float e = dkc.e(childAt);
+                    if (e > f3) {
+                        f3 = e;
+                    }
+                }
+            }
+            dkc.h(view, f3 + 1.0f);
+            view.setTag(valueOf);
+        }
+        view.setTranslationX(f);
+        view.setTranslationY(f2);
+    }
+
+    public abstract boolean o(RecyclerView recyclerView, xa9 xa9Var, xa9 xa9Var2);
+
+    public void p(RecyclerView recyclerView, xa9 xa9Var, xa9 xa9Var2, int i, int i2, int i3) {
+        View view = xa9Var2.a;
+        ia9 layoutManager = recyclerView.getLayoutManager();
+        if (layoutManager instanceof v66) {
+            ((v66) layoutManager).a1(xa9Var.a, view, i2, i3);
+            return;
+        }
+        if (layoutManager.d()) {
+            if (ia9.w(view) <= recyclerView.getPaddingLeft()) {
+                recyclerView.x0(i);
+            }
+            if (ia9.x(view) >= recyclerView.getWidth() - recyclerView.getPaddingRight()) {
+                recyclerView.x0(i);
+            }
+        }
+        if (layoutManager.e()) {
+            if (ia9.y(view) <= recyclerView.getPaddingTop()) {
+                recyclerView.x0(i);
+            }
+            if (ia9.v(view) >= recyclerView.getHeight() - recyclerView.getPaddingBottom()) {
+                recyclerView.x0(i);
+            }
+        }
+    }
+
+    public String toString() {
+        switch (this.a) {
+            case 1:
+                return e(this.b);
+            default:
+                return super.toString();
+        }
+    }
+
+    public /* synthetic */ ew5(int i, byte b) {
+        this.a = b;
+        this.b = i;
+    }
+
+    public ew5 s() {
+        return this;
+    }
+
+    public float g(float f) {
+        return f;
+    }
+
+    public float i(float f) {
+        return f;
+    }
+
+    public void r(xa9 xa9Var) {
+    }
+
+    public void q(xa9 xa9Var, int i) {
     }
 }

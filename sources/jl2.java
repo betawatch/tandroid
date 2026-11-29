@@ -1,153 +1,187 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.net.Uri;
-import android.view.TextureView;
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.text.Spannable;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class jl2 {
-    public int a;
-    public final mm b;
-    public final ImageReceiver c;
-    public il2 d;
-    public TextureView e;
-    public boolean f;
-    public zk2 h;
-    public boolean m;
-    public c8b n;
-    public ValueAnimator o;
-    public final /* synthetic */ kl2 p;
-    public volatile long g = -1;
-    public boolean i = false;
-    public final RectF j = new RectF();
-    public final RectF k = new RectF();
-    public float l = 1.0f;
+public final /* synthetic */ class jl2 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public jl2(kl2 kl2Var) {
-        this.p = kl2Var;
-        this.b = new mm(kl2Var, 0L, 1200L, k43.g);
-        this.c = new ImageReceiver(kl2Var);
+    public /* synthetic */ jl2(sl2 sl2Var, long j, pl2 pl2Var, int i, boolean z, do4 do4Var) {
+        this.e = sl2Var;
+        this.c = j;
+        this.f = pl2Var;
+        this.b = i;
+        this.d = z;
+        this.h = do4Var;
     }
 
-    public final void a(c8b c8bVar) {
-        float f;
-        il2 il2Var = this.d;
-        if (il2Var != null) {
-            il2Var.pause();
-            this.d.release(null);
-            this.d = null;
-        }
-        TextureView textureView = this.e;
-        if (textureView != null) {
-            hl.B2(textureView);
-            this.e = null;
-        }
-        byte b = 0;
-        this.f = false;
-        this.n = c8bVar;
-        StringBuilder sb = new StringBuilder();
-        Point point = hl.q;
-        sb.append((int) Math.ceil(point.x / hl.p));
-        sb.append("_");
-        sb.append((int) Math.ceil(point.y / hl.p));
-        String k = c00.k(sb, (c8bVar == null || !c8bVar.K) ? "" : "_g", "_exif");
-        c8b c8bVar2 = this.n;
-        kl2 kl2Var = this.p;
-        ImageReceiver imageReceiver = this.c;
-        if (c8bVar2 == null) {
-            imageReceiver.f();
-        } else if (c8bVar2.K) {
-            Bitmap bitmap = c8bVar2.M0;
-            if (bitmap != null) {
-                imageReceiver.f0(bitmap);
-            } else {
-                Bitmap bitmap2 = c8bVar2.b1;
-                if (bitmap2 != null) {
-                    imageReceiver.f0(bitmap2);
-                } else {
-                    String str = c8bVar2.N;
-                    if (str != null) {
-                        imageReceiver.e0(str, k, null, null, 0L);
-                    } else {
-                        imageReceiver.f();
+    /* JADX WARN: Removed duplicated region for block: B:84:0x018a A[Catch: all -> 0x01aa, TryCatch #0 {, blocks: (B:62:0x0133, B:64:0x013d, B:66:0x0149, B:68:0x0151, B:71:0x0158, B:73:0x015e, B:75:0x0168, B:81:0x0172, B:82:0x0179, B:84:0x018a, B:86:0x0193, B:88:0x0199, B:89:0x01a4, B:93:0x01a6), top: B:61:0x0133 }] */
+    /* JADX WARN: Removed duplicated region for block: B:88:0x0199 A[Catch: all -> 0x01aa, TryCatch #0 {, blocks: (B:62:0x0133, B:64:0x013d, B:66:0x0149, B:68:0x0151, B:71:0x0158, B:73:0x015e, B:75:0x0168, B:81:0x0172, B:82:0x0179, B:84:0x018a, B:86:0x0193, B:88:0x0199, B:89:0x01a4, B:93:0x01a6), top: B:61:0x0133 }] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        boolean z;
+        y3d y3dVar;
+        TLRPC.User user;
+        switch (this.a) {
+            case 0:
+                sl2 sl2Var = (sl2) this.e;
+                long j = this.c;
+                pl2 pl2Var = (pl2) this.f;
+                int i = this.b;
+                boolean z2 = this.d;
+                do4 do4Var = (do4) this.h;
+                synchronized (tl2.d) {
+                    Spannable spannable = (Spannable) sl2Var.a.get();
+                    if (spannable == null || sl2Var.b.get(Long.valueOf(j)) != pl2Var) {
+                        return;
+                    }
+                    String str = pl2Var.a;
+                    if (i <= spannable.length() && i == str.length()) {
+                        for (int i2 = 0; i2 < str.length(); i2++) {
+                            if (spannable.charAt(i2) == str.charAt(i2)) {
+                            }
+                        }
+                        z = true;
+                        if (z && !z2) {
+                            tl2.a(spannable, i, (g46) do4Var.b);
+                        }
+                        sl2Var.b.remove(Long.valueOf(j));
+                        if (sl2Var.b.isEmpty()) {
+                            tl2.e.remove(sl2Var);
+                            if (spannable instanceof nl2) {
+                                ((nl2) spannable).a = true;
+                            }
+                        }
+                        if (z) {
+                            op7.e().k(op7.l4, new Object[0]);
+                        }
+                        return;
+                    }
+                    z = false;
+                    if (z) {
+                        tl2.a(spannable, i, (g46) do4Var.b);
+                    }
+                    sl2Var.b.remove(Long.valueOf(j));
+                    if (sl2Var.b.isEmpty()) {
+                    }
+                    if (z) {
+                    }
+                    return;
+                }
+            case 1:
+                VoIPPreNotificationService.lambda$show$1((Intent) this.e, (TL_phone.PhoneCall) this.f, (Context) this.h, this.b, this.c, this.d);
+                return;
+            default:
+                z zVar = (z) this.e;
+                int i3 = this.b;
+                long j2 = this.c;
+                JSONObject jSONObject = (JSONObject) this.f;
+                String str2 = (String) this.h;
+                boolean z3 = this.d;
+                if (zVar.A || (y3dVar = zVar.R) == null) {
+                    return;
+                }
+                if (i3 != 19) {
+                    i7f i7fVar = y3dVar.d;
+                    if (i7fVar == null) {
+                        y3dVar.b(3, null, j2);
+                        return;
+                    }
+                    i7fVar.getClass();
+                    o3d g = r3d.g(y3dVar);
+                    if (g == null || !g.i || (z3 && !r3d.G(g))) {
+                        y3dVar.b(3, null, j2);
+                        return;
+                    }
+                    TLRPC.TL_widgetQueryTypeData tL_widgetQueryTypeData = new TLRPC.TL_widgetQueryTypeData();
+                    tL_widgetQueryTypeData.with_wallet = z3;
+                    r3d.x(g, y3dVar, j2, tL_widgetQueryTypeData, str2.getBytes(StandardCharsets.UTF_8));
+                    return;
+                }
+                if (y3dVar.d == null) {
+                    y3dVar.b(3, null, j2);
+                    return;
+                }
+                o3d g2 = r3d.g(y3dVar);
+                if (g2 != null) {
+                    long j3 = g2.n;
+                    if (j3 != 0) {
+                        user = ye7.t1(g2.b).Y1(Long.valueOf(j3));
+                        e S = LaunchActivity.S();
+                        if (g2 != null || !r3d.G(g2) || user == null || !user.bot) {
+                            y3dVar.b(5, null, j2);
+                            return;
+                        }
+                        if (S == null || S.getContext() == null) {
+                            y3dVar.b(3, null, j2);
+                            return;
+                        }
+                        byte[] bytes = jSONObject.optString("data").getBytes(StandardCharsets.UTF_8);
+                        Context context = S.getContext();
+                        int i4 = g2.b;
+                        wqb resourceProvider = S.getResourceProvider();
+                        n3d n3dVar = new n3d(g2, y3dVar, j2, bytes);
+                        ArrayList arrayList = g75.a;
+                        d75 d75Var = new d75(new boolean[]{false}, n3dVar);
+                        c C = c.C(i4);
+                        boolean[] zArr = {false};
+                        ru ruVar = new ru((Object) zArr, (Object) context, i4, (Object) user, (Object) jSONObject, (Object) resourceProvider, (Object) d75Var, (byte) 7);
+                        if (C.M()) {
+                            ruVar.run();
+                            return;
+                        }
+                        g75.a.add(ruVar);
+                        C.A0(ruVar);
+                        hm.d3(new wf4((Object) ruVar, (Object) zArr, (Object) d75Var, (byte) 20), 10000L);
+                        return;
                     }
                 }
-            }
-            TextureView textureView2 = new TextureView(kl2Var.getContext());
-            this.e = textureView2;
-            kl2Var.addView(textureView2);
-            il2 il2Var2 = new il2(this, b);
-            this.d = il2Var2;
-            il2Var2.allowMultipleInstances(true);
-            this.d.with(this.e);
-            this.d.preparePlayer(Uri.fromFile(this.n.L), false, 1.0f);
-            il2 il2Var3 = this.d;
-            if (!kl2Var.w0) {
-                c8b c8bVar3 = this.n;
-                if (!c8bVar3.Y && kl2Var.o0) {
-                    f = c8bVar3.P;
-                    il2Var3.setVolume(f);
-                    if (kl2Var.o0 || kl2Var.r0) {
-                        this.d.play();
-                    } else {
-                        this.d.pause();
-                    }
+                user = null;
+                e S2 = LaunchActivity.S();
+                if (g2 != null) {
                 }
-            }
-            f = 0.0f;
-            il2Var3.setVolume(f);
-            if (kl2Var.o0) {
-            }
-            this.d.play();
-        } else {
-            imageReceiver.e0(c8bVar2.L.getAbsolutePath(), k, null, null, 0L);
+                y3dVar.b(5, null, j2);
+                return;
         }
-        kl2Var.invalidate();
     }
 
-    public final void b(zk2 zk2Var, boolean z) {
-        zk2 zk2Var2 = this.h;
-        if (zk2Var != null) {
-            this.h = zk2Var;
-        }
-        ValueAnimator valueAnimator = this.o;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.o = null;
-        }
-        RectF rectF = this.k;
-        kl2 kl2Var = this.p;
-        if (z) {
-            boolean z2 = this.i;
-            RectF rectF2 = this.j;
-            if (z2) {
-                hl.X1(rectF2, rectF, this.l, rectF2);
-            } else {
-                kl2Var.k(rectF2, zk2Var);
-            }
-            if (zk2Var == null) {
-                kl2Var.k(rectF, zk2Var2);
-            } else {
-                kl2Var.j(rectF, zk2Var);
-            }
-            this.l = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.o = ofFloat;
-            ofFloat.addUpdateListener(new ce0(this, (byte) 3));
-            this.o.addListener(new jb1((Object) this, (byte) 29));
-            this.o.setInterpolator(k43.h);
-            this.o.setDuration(360L);
-            this.o.start();
-        } else {
-            kl2Var.j(rectF, zk2Var);
-            this.l = 1.0f;
-        }
-        kl2Var.invalidate();
-        this.i = true;
+    public /* synthetic */ jl2(Intent intent, TL_phone.PhoneCall phoneCall, Context context, int i, long j, boolean z) {
+        this.e = intent;
+        this.f = phoneCall;
+        this.h = context;
+        this.b = i;
+        this.c = j;
+        this.d = z;
+    }
+
+    public /* synthetic */ jl2(z zVar, int i, long j, JSONObject jSONObject, String str, boolean z) {
+        this.e = zVar;
+        this.b = i;
+        this.c = j;
+        this.f = jSONObject;
+        this.h = str;
+        this.d = z;
     }
 }

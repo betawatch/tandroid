@@ -1,30 +1,11 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class eu9 {
-    public static final eu9 a;
-    public static final eu9 b;
-    public static final eu9 c;
-    public static final /* synthetic */ eu9[] d;
+public interface eu9 {
+    void onRejoinRequested();
 
-    static {
-        eu9 eu9Var = new eu9("NETWORK_UNMETERED", 0);
-        a = eu9Var;
-        eu9 eu9Var2 = new eu9("DEVICE_IDLE", 1);
-        b = eu9Var2;
-        eu9 eu9Var3 = new eu9("DEVICE_CHARGING", 2);
-        c = eu9Var3;
-        d = new eu9[]{eu9Var, eu9Var2, eu9Var3};
-    }
-
-    public static eu9 valueOf(String str) {
-        return (eu9) Enum.valueOf(eu9.class, str);
-    }
-
-    public static eu9[] values() {
-        return (eu9[]) d.clone();
-    }
+    void onStreamChannels(ArrayList arrayList);
 }

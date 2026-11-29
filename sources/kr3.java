@@ -1,29 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
+import android.view.ViewGroup;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class kr3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mr3 b;
-    public final /* synthetic */ nr3 c;
+    public final /* synthetic */ lr3 b;
 
-    public /* synthetic */ kr3(mr3 mr3Var, nr3 nr3Var, byte b) {
+    public /* synthetic */ kr3(lr3 lr3Var, byte b) {
         this.a = b;
-        this.b = mr3Var;
-        this.c = nr3Var;
+        this.b = lr3Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        nr3 nr3Var = this.c;
-        mr3 mr3Var = this.b;
+        lr3 lr3Var = this.b;
         switch (b) {
             case 0:
-                nr3Var.I(mr3Var.a, mr3Var.b);
+                if (lr3Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) lr3Var.getParent()).removeView(lr3Var);
+                    break;
+                }
                 break;
             default:
-                nr3Var.y(mr3Var.a, mr3Var.b);
+                lr3Var.a();
                 break;
         }
     }

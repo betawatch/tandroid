@@ -1,46 +1,61 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ki7 {
+    public final ti7 a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final /* synthetic */ wn3 e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ki7 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qi7 b;
-
-    public /* synthetic */ ki7(qi7 qi7Var, byte b) {
-        this.a = b;
-        this.b = qi7Var;
+    public ki7(wn3 wn3Var, ti7 ti7Var, int i, int i2, int i3) {
+        this.e = wn3Var;
+        this.a = ti7Var;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        qi7 qi7Var = this.b;
-        switch (b) {
-            case 0:
-                pi7 pi7Var = qi7Var.l2;
-                HashSet hashSet = qi7Var.Y1;
-                if (hashSet.size() != 0 && pi7Var != null) {
-                    ArrayList arrayList = new ArrayList();
-                    for (TLRPC.User user : qi7Var.d2.values()) {
-                        if (hashSet.contains(Long.valueOf(user.id))) {
-                            arrayList.add(Long.valueOf(user.id));
-                        }
-                    }
-                    pi7Var.a(arrayList);
-                    qi7Var.dismiss();
-                    break;
-                }
-                break;
-            default:
-                qi7Var.Y1.clear();
-                qi7Var.T1.d.b(true);
-                qi7Var.c1(true, false);
-                break;
+    public final int a() {
+        ti7 ti7Var = this.a;
+        ti7 ti7Var2 = ti7.h;
+        int i = this.d;
+        if (ti7Var != ti7Var2) {
+            return i;
         }
+        bj4 bj4Var = (bj4) this.e.c;
+        gu3 gu3Var = (gu3) bj4Var.c;
+        String str = (String) bj4Var.b;
+        int i2 = this.b;
+        return str.substring(i2, i + i2).getBytes(gu3Var.a[this.c].charset()).length;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        ti7 ti7Var = this.a;
+        sb.append(ti7Var);
+        sb.append('(');
+        bj4 bj4Var = (bj4) this.e.c;
+        if (ti7Var == ti7.n) {
+            gu3 gu3Var = (gu3) bj4Var.c;
+            sb.append(gu3Var.a[this.c].charset().displayName());
+        } else {
+            String str = (String) bj4Var.b;
+            int i = this.d;
+            int i2 = this.b;
+            String substring = str.substring(i2, i + i2);
+            StringBuilder sb2 = new StringBuilder();
+            for (int i3 = 0; i3 < substring.length(); i3++) {
+                if (substring.charAt(i3) < ' ' || substring.charAt(i3) > '~') {
+                    sb2.append('.');
+                } else {
+                    sb2.append(substring.charAt(i3));
+                }
+            }
+            sb.append(sb2.toString());
+        }
+        sb.append(')');
+        return sb.toString();
     }
 }

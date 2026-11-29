@@ -1,42 +1,45 @@
 // default package
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class pu5 implements Iterator {
-    public static final pu5 a;
-    public static final /* synthetic */ pu5[] b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class pu5 implements s76 {
+    public final /* synthetic */ qu5 a;
 
-    static {
-        pu5 pu5Var = new pu5("INSTANCE", 0);
-        a = pu5Var;
-        b = new pu5[]{pu5Var};
+    public pu5(qu5 qu5Var) {
+        this.a = qu5Var;
     }
 
-    public static pu5 valueOf(String str) {
-        return (pu5) Enum.valueOf(pu5.class, str);
+    @Override // s76
+    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
+        int i;
+        lg1 lg1Var = this.a.a.c.d2;
+        if (lg1Var != null) {
+            TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
+            TLRPC.TL_channelAdminLogEventActionExportedInviteEdit tL_channelAdminLogEventActionExportedInviteEdit = new TLRPC.TL_channelAdminLogEventActionExportedInviteEdit();
+            tL_channelAdminLogEventActionExportedInviteEdit.new_invite = tL_chatInviteExported;
+            tL_channelAdminLogEventActionExportedInviteEdit.prev_invite = tL_chatInviteExported;
+            tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteEdit;
+            tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
+            wg1 wg1Var = lg1Var.a;
+            tL_channelAdminLogEvent.user_id = aec.h(wg1Var.getAccountInstance().a).n;
+            i = ((e) wg1Var).currentAccount;
+            if (new s67(i, tL_channelAdminLogEvent, wg1Var.p0, wg1Var.o0, wg1Var.f, wg1Var.U, true).U >= 0) {
+                wg1Var.O0();
+                wg1Var.F.f();
+                wg1Var.Y0();
+            }
+        }
     }
 
-    public static pu5[] values() {
-        return (pu5[]) b.clone();
+    @Override // s76
+    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        yve.o("no calls to next() since the last call to remove()", false);
+    @Override // s76
+    public final void c(TLObject tLObject) {
     }
 }

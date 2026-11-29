@@ -1,80 +1,34 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class t92 extends c79 {
-    public final /* synthetic */ u92 c;
+public final class t92 extends t63 {
+    public final /* synthetic */ w92 j2;
 
-    public t92(u92 u92Var) {
-        this.c = u92Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t92(w92 w92Var, Context context, wqb wqbVar, int i) {
+        super(i, wqbVar, context);
+        this.j2 = w92Var;
     }
 
-    @Override // c79
-    public final boolean D(f89 f89Var) {
-        return f89Var.f == 1;
+    @Override // gv3
+    public final void G(int i, int i2) {
+        if (i2 > i) {
+            this.j2.F.y0(0, hm.L(30.0f), null);
+        }
     }
 
-    @Override // j79
-    public final int b() {
-        return this.c.i3.O.size() + 2;
-    }
-
-    @Override // j79
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
+    @Override // gv3, android.widget.EditText, android.widget.TextView
+    public final boolean onTextContextMenuItem(int i) {
+        if (i == R.id.menu_delete || i == 16908320) {
+            return this.j2.g0();
         }
-        return i <= this.c.i3.O.size() ? 1 : 2;
-    }
-
-    @Override // j79
-    public final void t(f89 f89Var, int i) {
-        u92 u92Var = this.c;
-        v92 v92Var = u92Var.i3;
-        int i2 = f89Var.f;
-        View view = f89Var.a;
-        if (i2 == 0) {
-            mf5 mf5Var = (mf5) view;
-            yob.h(aob.d6, u92Var.o2, mf5Var);
-            mf5Var.setText(ob6.M0(2131743299, null));
-            return;
+        if (i == 16908322 || i == 16908321) {
+            return false;
         }
-        if (i2 != 1) {
-            if (i2 == 2) {
-                ((ilb) view).setText(ob6.M0(2131743298, null));
-                return;
-            }
-            return;
-        }
-        TLRPC.TL_username tL_username = (TLRPC.TL_username) v92Var.O.get(i - 1);
-        re1 re1Var = (re1) view;
-        if (re1Var.I) {
-            v92Var.P = null;
-        }
-        re1Var.a(tL_username, i < v92Var.O.size(), false, 0L);
-        if (tL_username == null || !tL_username.editable) {
-            return;
-        }
-        v92Var.P = re1Var;
-    }
-
-    @Override // j79
-    public final f89 x(ViewGroup viewGroup, int i) {
-        u92 u92Var = this.c;
-        vnb vnbVar = u92Var.o2;
-        if (i == 0) {
-            return new n69(new mf5(u92Var.getContext(), vnbVar));
-        }
-        if (i == 1) {
-            return new n69(new ne1(this, u92Var.getContext(), vnbVar));
-        }
-        if (i != 2) {
-            return null;
-        }
-        return new n69(new ilb(12, vnbVar, u92Var.getContext()));
+        return super.onTextContextMenuItem(i);
     }
 }

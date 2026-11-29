@@ -1,87 +1,64 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.content.Context;
+import android.content.res.Resources;
+import android.content.res.XmlResourceParser;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.util.Log;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class og9 implements l12 {
-    public final /* synthetic */ n12 a;
-    public final /* synthetic */ yg9 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class og9 {
+    public final /* synthetic */ byte a;
 
-    public og9(yg9 yg9Var, n12 n12Var) {
-        this.b = yg9Var;
-        this.a = n12Var;
+    public /* synthetic */ og9(byte b) {
+        this.a = b;
     }
 
-    @Override // l12
-    public final boolean E0() {
-        return false;
-    }
-
-    @Override // l12
-    public final void O0(vq0 vq0Var) {
-        jn7.f(this.b.getCurrentAccount()).d(vq0Var);
-    }
-
-    @Override // l12
-    public final boolean o() {
-        return false;
-    }
-
-    @Override // l12
-    public final void z0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        n12 n12Var = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = n12Var.d2;
-        yg9 yg9Var = this.b;
-        if (i == 7 || i == 8) {
-            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            pi9 pi9Var = yg9Var.Q;
-            mk0 mk0Var = pi9Var.j4;
-            pi9Var.j4 = null;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= selectedPhotosOrder.size()) {
-                    break;
-                }
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                if (obj instanceof no6) {
-                    pi9 pi9Var2 = yg9Var.Q;
-                    if (mk0Var != null) {
-                        pi9Var2.Q1(mk0Var, (no6) obj);
-                    } else {
-                        pi9Var2.b2((no6) obj);
+    public final Drawable a(Context context, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
+        switch (this.a) {
+            case 0:
+                String classAttribute = attributeSet.getClassAttribute();
+                if (classAttribute != null) {
+                    try {
+                        Drawable drawable = (Drawable) og9.class.getClassLoader().loadClass(classAttribute).asSubclass(Drawable.class).getDeclaredConstructor(null).newInstance(null);
+                        zq2.c(drawable, context.getResources(), xmlResourceParser, attributeSet, theme);
+                        break;
+                    } catch (Exception e) {
+                        Log.e("DrawableDelegate", "Exception while inflating <drawable>", e);
+                        return null;
                     }
-                } else {
-                    i4++;
                 }
-            }
+                break;
+            case 1:
+                try {
+                    break;
+                } catch (Exception e2) {
+                    Log.e("AsldcInflateDelegate", "Exception while inflating <animated-selector>", e2);
+                    return null;
+                }
+            case 2:
+                try {
+                    Resources resources = context.getResources();
+                    no noVar = new no(context);
+                    noVar.inflate(resources, xmlResourceParser, attributeSet, theme);
+                    break;
+                } catch (Exception e3) {
+                    Log.e("AvdcInflateDelegate", "Exception while inflating <animated-vector>", e3);
+                    return null;
+                }
+            default:
+                try {
+                    Resources resources2 = context.getResources();
+                    tgc tgcVar = new tgc();
+                    tgcVar.inflate(resources2, xmlResourceParser, attributeSet, theme);
+                    break;
+                } catch (Exception e4) {
+                    Log.e("VdcInflateDelegate", "Exception while inflating <vector>", e4);
+                    return null;
+                }
         }
-        yg9Var.Q.j4 = null;
-        n12Var.a(true);
-    }
-
-    @Override // l12
-    public final void R() {
-    }
-
-    @Override // l12
-    public final void V() {
-    }
-
-    @Override // l12
-    public final void e0(Object obj) {
-    }
-
-    @Override // l12
-    public final void i0(TLRPC.User user) {
-    }
-
-    @Override // l12
-    public final void f0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        return null;
     }
 }

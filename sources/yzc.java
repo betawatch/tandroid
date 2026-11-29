@@ -1,72 +1,91 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class yzc {
-    public final ByteBuffer a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
-    public final String[] g;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yzc implements Runnable {
+    public final /* synthetic */ ye7 a;
+    public final /* synthetic */ TLRPC.User[] b;
+    public final /* synthetic */ double c;
+    public final /* synthetic */ double d;
+    public final /* synthetic */ int[] e;
+    public final /* synthetic */ ConnectionsManager f;
+    public final /* synthetic */ f62 h;
+    public final /* synthetic */ String n;
 
-    public yzc(ByteBuffer byteBuffer, int i, boolean z, int i2, int[] iArr, int[] iArr2) {
-        this.a = byteBuffer;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
+    public /* synthetic */ yzc(ye7 ye7Var, TLRPC.User[] userArr, double d, double d2, int[] iArr, ConnectionsManager connectionsManager, f62 f62Var, String str) {
+        this.a = ye7Var;
+        this.b = userArr;
+        this.c = d;
+        this.d = d2;
         this.e = iArr;
-        this.f = iArr2;
-        this.g = new String[iArr.length];
+        this.f = connectionsManager;
+        this.h = f62Var;
+        this.n = str;
     }
 
-    public static IllegalArgumentException a() {
-        return new IllegalArgumentException("Display list");
-    }
-
-    public static yzc b(byte[] bArr) {
-        if (bArr.length < 24 || (bArr.length & 3) != 0) {
-            throw a();
-        }
-        ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
-        if (order.getInt(0) != 1279547220 || order.getInt(4) != 1) {
-            throw a();
-        }
-        int i = order.getInt(8);
-        int i2 = order.getInt(12);
-        long j = order.getInt(16) << 2;
-        if (i < 0 || i > 200000 || j < 20 || 4 + j > bArr.length) {
-            throw a();
-        }
-        int i3 = (int) j;
-        int i4 = order.getInt(i3);
-        int i5 = i3 + 4;
-        if (i4 < 0 || i4 > i || i4 > (bArr.length - i5) / 4) {
-            throw a();
-        }
-        int[] iArr = new int[i4];
-        int i6 = i5;
-        int[] iArr2 = new int[i4];
-        for (int i7 = 0; i7 < i4; i7++) {
-            int i8 = i6 + 4;
-            if (i8 > bArr.length) {
-                throw a();
+    @Override // java.lang.Runnable
+    public final void run() {
+        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+        tL_messages_getInlineBotResults.bot = this.a.r1(this.b[0]);
+        tL_messages_getInlineBotResults.query = "";
+        tL_messages_getInlineBotResults.offset = "";
+        tL_messages_getInlineBotResults.flags |= 1;
+        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
+        tL_messages_getInlineBotResults.geo_point = tL_inputGeoPoint;
+        final double d = this.c;
+        tL_inputGeoPoint.lat = d;
+        final double d2 = this.d;
+        tL_inputGeoPoint._long = d2;
+        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+        final int[] iArr = this.e;
+        final f62 f62Var = this.h;
+        final String str = this.n;
+        iArr[0] = this.f.sendRequest(tL_messages_getInlineBotResults, new RequestDelegate() { // from class: xzc
+            @Override // org.telegram.tgnet.RequestDelegate
+            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+                final int[] iArr2 = iArr;
+                final f62 f62Var2 = f62Var;
+                final double d3 = d;
+                final double d4 = d2;
+                final String str2 = str;
+                hm.c3(new Runnable() { // from class: wzc
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        iArr2[0] = 0;
+                        TLObject tLObject2 = tLObject;
+                        boolean z = tLObject2 instanceof TLRPC.messages_BotResults;
+                        f62 f62Var3 = f62Var2;
+                        if (z) {
+                            TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject2;
+                            if (!messages_botresults.results.isEmpty()) {
+                                TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(0);
+                                String str3 = botInlineResult.title;
+                                try {
+                                    float parseFloat = Float.parseFloat(botInlineResult.description);
+                                    a0d a0dVar = new a0d();
+                                    a0dVar.a = d3;
+                                    a0dVar.b = d4;
+                                    a0dVar.c = str3;
+                                    a0dVar.d = parseFloat;
+                                    b0d.a = str2;
+                                    b0d.b = a0dVar;
+                                    f62Var3.a(a0dVar);
+                                    return;
+                                } catch (Exception unused) {
+                                    f62Var3.a(null);
+                                    return;
+                                }
+                            }
+                        }
+                        f62Var3.a(null);
+                    }
+                });
             }
-            int i9 = order.getInt(i6);
-            if (i9 < 0 || i9 > (bArr.length - i6) - 4) {
-                throw a();
-            }
-            iArr[i7] = i8;
-            iArr2[i7] = i9;
-            i6 += ((i9 + 3) & (-4)) + 4;
-        }
-        if (i6 <= bArr.length) {
-            return new yzc(order, i, (i2 & 1) != 0, i3, iArr, iArr2);
-        }
-        throw a();
+        });
     }
 }

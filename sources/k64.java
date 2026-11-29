@@ -1,70 +1,39 @@
 // default package
 
-import android.os.Bundle;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
+import java.util.Map;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class k64 implements b86, nu4, ot2, NativeLifecycleLock.NativePointerCallable, rs4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
+public final class k64 {
+    public final String a;
+    public final long b;
+    public final Map c;
 
-    public /* synthetic */ k64(byte b, boolean z) {
-        this.a = b;
-        this.b = z;
+    public k64(String str, long j, Map map) {
+        map.getClass();
+        this.a = str;
+        this.b = j;
+        this.c = map;
     }
 
-    @Override // ot2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        boolean z = this.b;
-        og8 og8Var = (og8) obj;
-        switch (b) {
-            case 3:
-                og8Var.V(z);
-                break;
-            case 4:
-                og8Var.o0(z);
-                break;
-            default:
-                og8Var.v(z);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // rs4
-    public final v21 b(d31 d31Var) {
-        return d31Var.k(this.b);
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$setEnabled$3;
-        lambda$setEnabled$3 = MediaStreamTrack.lambda$setEnabled$3(this.b, j);
-        return lambda$setEnabled$3;
-    }
-
-    @Override // nu4
-    public final Object h(Object obj) {
-        Bundle l = bs2.l("afterSignup", this.b);
-        fj6 fj6Var = new fj6();
-        fj6Var.s0(l);
-        return fj6Var;
-    }
-
-    @Override // b86
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        boolean z = this.b;
-        bg8 bg8Var = (bg8) obj;
-        switch (b) {
-            case 0:
-                bg8Var.v(z);
-                break;
-            default:
-                bg8Var.h(z);
-                break;
+        if (!(obj instanceof k64)) {
+            return false;
         }
+        k64 k64Var = (k64) obj;
+        return this.a.equals(k64Var.a) && this.b == k64Var.b && pt5.a(this.c, k64Var.c);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        long j = this.b;
+        return this.c.hashCode() + ((hashCode + ((int) (j ^ (j >>> 32)))) * 31);
+    }
+
+    public final String toString() {
+        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
     }
 }

@@ -1,43 +1,68 @@
 // default package
 
-import java.util.Iterator;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-import org.webrtc.VideoSource;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class c01 implements VideoSink {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public abstract class c01 extends FrameLayout {
+    public final byte a;
+    public final ImageView b;
+    public final ImageView c;
+    public final b01 d;
 
-    public /* synthetic */ c01(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public c01(Context context) {
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, dve.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
+        b01 b01Var = new b01(context, true, null, (byte) 0);
+        this.d = b01Var;
+        b01Var.setReportChanges(true);
+        b01Var.setDelegate(new rk6(this, (byte) 11));
+        b01Var.setImportantForAccessibility(2);
+        addView(b01Var, dve.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        addView(imageView2, dve.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
+        imageView.setImageResource(R.drawable.msg_brightness_low);
+        imageView2.setImageResource(R.drawable.msg_brightness_high);
+        this.a = (byte) 48;
     }
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                d01 d01Var = (d01) obj;
-                VideoSink incomingVideoSink = d01Var.v.a.getIncomingVideoSink(d01Var.a);
-                if (incomingVideoSink != null) {
-                    incomingVideoSink.onFrame(videoFrame);
-                    break;
-                }
-                break;
-            case 1:
-                Iterator it = ((sr9) obj).a.iterator();
-                while (it.hasNext()) {
-                    ((VideoSink) it.next()).onFrame(videoFrame);
-                }
-                break;
-            default:
-                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = brb.m6;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        asb.s(this.b, i, null, mode);
+        asb.s(this.c, i, null, mode);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.d.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(this.a), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return super.performAccessibilityAction(i, bundle) || this.d.getSeekBarAccessibilityDelegate().g(this, i, bundle);
+    }
+
+    public void setProgress(float f) {
+        this.d.setProgress(f);
     }
 }

@@ -1,138 +1,89 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public class yk8 extends FrameLayout {
-    public final ema a;
-    public final TextView b;
-    public final ImageView c;
-    public final ImageView d;
-    public boolean e;
-    public sl8 f;
-    public ul h;
-    public Drawable n;
-
-    public yk8(Context context, vnb vnbVar) {
-        super(context);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        setClipChildren(false);
-        linearLayout.setClipChildren(false);
-        ema emaVar = new ema(context);
-        this.a = emaVar;
-        emaVar.setTypeface(hl.o());
-        emaVar.setTextSize(15);
-        yob.W(emaVar, aob.G6, vnbVar);
-        linearLayout.addView(emaVar, tre.o(-1, -2));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 14.0f);
-        yob.X(textView, aob.y6, vnbVar);
-        textView.setLineSpacing(hl.L(2.0f), 1.0f);
-        linearLayout.addView(textView, tre.q(-1, -2, 0.0f, 0, 0, 1, 0, 0));
-        addView(linearLayout, tre.d(-1, -2.0f, 0, 62.0f, 8.0f, 48.0f, 9.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER_INSIDE;
-        imageView.setScaleType(scaleType);
-        addView(imageView, tre.d(28, 28.0f, 0, 18.0f, 12.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.d = imageView2;
-        imageView2.setScaleType(scaleType);
-        imageView2.setImageResource(R.drawable.msg_arrowright);
-        yob.s(imageView2, aob.M6, vnbVar, PorterDuff.Mode.SRC_ATOP);
-        addView(imageView2, tre.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+public abstract class yk8 {
+    public static int a(s67 s67Var) {
+        if (s67Var.D == 17) {
+            TLRPC.Message message = s67Var.k;
+            int i = s67Var.K1;
+            TLRPC.MessageMedia n1 = s67.n1(message);
+            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) (TLRPC.TL_messageMediaPoll.class.isInstance(n1) ? (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(n1) : null);
+            if (tL_messageMediaPoll != null) {
+                TLRPC.Poll poll = tL_messageMediaPoll.poll;
+                int i2 = poll.closed ? 8 : 0;
+                if (poll.subscribers_only) {
+                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
+                    TLRPC.Chat N0 = ye7.t1(i).N0(Long.valueOf(-(messageFwdHeader != null ? fh3.n(messageFwdHeader.from_id) : s67.B0(s67Var.k))));
+                    if (N0 != null) {
+                        if (N0.left || N0.kicked) {
+                            i2 |= 1;
+                        }
+                        TLRPC.MessageFwdHeader messageFwdHeader2 = message.fwd_from;
+                        if ((messageFwdHeader2 != null ? messageFwdHeader2.date : message.date) - N0.date < 86400) {
+                            i2 |= 2;
+                        }
+                    }
+                }
+                ArrayList<String> arrayList = tL_messageMediaPoll.poll.countries_iso2;
+                if (arrayList == null || arrayList.isEmpty()) {
+                    return i2;
+                }
+                return !tL_messageMediaPoll.poll.countries_iso2.contains(ye7.t1(i).m4.Z.f) ? i2 | 4 : i2;
+            }
+        }
+        return 0;
     }
 
-    public final void a(sl8 sl8Var, boolean z) {
-        boolean p = yac.h(yac.t0).p();
-        ImageView imageView = this.d;
-        if (p && sl8Var.a == 12 && sl8Var.b == R.drawable.filled_premium_status2) {
-            imageView.setVisibility(8);
-            if (this.h == null) {
-                this.h = new ul(hl.L(24.0f), 13, this, false);
-                if (isAttachedToWindow()) {
-                    this.h.a();
+    public static SpannableStringBuilder b(int i, s67 s67Var) {
+        if (s67Var.D == 17) {
+            TLRPC.Message message = s67Var.k;
+            int i2 = s67Var.K1;
+            TLRPC.MessageMedia n1 = s67.n1(message);
+            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) (TLRPC.TL_messageMediaPoll.class.isInstance(n1) ? (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(n1) : null);
+            if (tL_messageMediaPoll != null) {
+                if (nwd.a(i, 4)) {
+                    ArrayList arrayList = new ArrayList(tL_messageMediaPoll.poll.countries_iso2.size());
+                    ArrayList<String> arrayList2 = tL_messageMediaPoll.poll.countries_iso2;
+                    int size = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        String str = arrayList2.get(i3);
+                        i3++;
+                        String str2 = str;
+                        String i0 = nd6.i0(2131750449, str2);
+                        if (!TextUtils.isEmpty(i0)) {
+                            str2 = i0;
+                        }
+                        arrayList.add(str2);
+                    }
+                    boolean z = tL_messageMediaPoll.poll.subscribers_only;
+                    if (arrayList.size() == 1) {
+                        return hm.S2(nd6.a0(null, null, z ? 2131746812 : 2131746809, arrayList.get(0)));
+                    }
+                    StringBuffer stringBuffer = new StringBuffer();
+                    for (int i4 = 0; i4 < arrayList.size() - 1; i4++) {
+                        if (stringBuffer.length() > 0) {
+                            stringBuffer.append(", ");
+                        }
+                        stringBuffer.append((String) arrayList.get(i4));
+                    }
+                    return hm.S2(nd6.a0(null, null, z ? 2131746811 : 2131746808, stringBuffer, b10.g(1, arrayList)));
+                }
+                if (nwd.a(i, 1)) {
+                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
+                    return hm.S2(nd6.a0(null, null, 2131746813, fh3.t(ye7.t1(i2).N0(Long.valueOf(-(messageFwdHeader != null ? fh3.n(messageFwdHeader.from_id) : s67.B0(s67Var.k)))))));
+                }
+                if (nwd.a(i, 2)) {
+                    return hm.S2(nd6.M0(2131746810, null));
                 }
             }
-            Long i = lbc.i(yac.h(yac.t0).f());
-            b(i == null ? 0L : i.longValue(), false);
-        } else {
-            imageView.setVisibility(0);
-            ul ulVar = this.h;
-            if (ulVar != null) {
-                ulVar.b();
-                this.h = null;
-            }
         }
-        this.f = sl8Var;
-        this.a.l(sl8Var.c, false);
-        this.b.setText(sl8Var.d);
-        this.c.setImageResource(sl8Var.b);
-        this.e = z;
-    }
-
-    public final void b(long j, boolean z) {
-        if (this.h == null) {
-            this.h = new ul(hl.L(24.0f), 13, this, false);
-            if (isAttachedToWindow()) {
-                this.h.a();
-            }
-        }
-        if (j != 0) {
-            this.h.j(j, z);
-            return;
-        }
-        if (this.n == null) {
-            Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_premium_prolfilestar).mutate();
-            this.n = mutate;
-            yob.x(this, mutate, aob.v6, null, PorterDuff.Mode.SRC_IN);
-        }
-        this.h.g(this.n, z);
-    }
-
-    public final void c() {
-        this.h.setBounds((getWidth() - this.h.s) - hl.L(21.0f), (getHeight() - this.h.s) / 2, getWidth() - hl.L(21.0f), (getHeight() + this.h.s) / 2);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.h != null) {
-            c();
-            this.h.k(Integer.valueOf(aob.w0(null, aob.v6, false)));
-            this.h.draw(canvas);
-        }
-        if (this.e) {
-            canvas.drawRect(hl.L(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), aob.j0);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        ul ulVar = this.h;
-        if (ulVar != null) {
-            ulVar.a();
-        }
-        super.onAttachedToWindow();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        ul ulVar = this.h;
-        if (ulVar != null) {
-            ulVar.b();
-        }
-        super.onDetachedFromWindow();
+        return null;
     }
 }

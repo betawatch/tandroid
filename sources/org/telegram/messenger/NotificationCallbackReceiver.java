@@ -4,18 +4,18 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public class NotificationCallbackReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
     public final void onReceive(Context context, Intent intent) {
         if (intent != null) {
             a.v();
-            int intExtra = intent.getIntExtra("currentAccount", yac.t0);
-            if (yac.q(intExtra)) {
+            int intExtra = intent.getIntExtra("currentAccount", aec.t0);
+            if (aec.q(intExtra)) {
                 long longExtra = intent.getLongExtra("did", 777000L);
                 byte[] byteArrayExtra = intent.getByteArrayExtra("data");
-                hl.c3(new r77((Object) r7a.B(intExtra), longExtra, intent.getIntExtra("mid", 0), (Object) byteArrayExtra, (byte) 17));
+                hm.c3(new u97((Object) jaa.B(intExtra), longExtra, intent.getIntExtra("mid", 0), (Object) byteArrayExtra, (byte) 17));
             }
         }
     }

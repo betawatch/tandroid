@@ -1,67 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xm2 implements is4 {
-    public final /* synthetic */ byte a;
+import android.content.Context;
+import android.view.View;
 
-    public /* synthetic */ xm2(byte b) {
-        this.a = b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class xm2 extends dbc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        dbc.h(new xm2());
     }
 
-    @Override // is4
-    public final Object invoke(Object obj, Object obj2) {
-        ym2 ym2Var;
-        switch (this.a) {
-            case 0:
-                String str = (String) obj;
-                kx2 kx2Var = (kx2) obj2;
-                str.getClass();
-                kx2Var.getClass();
-                if (str.length() == 0) {
-                    return kx2Var.toString();
-                }
-                return str + ", " + kx2Var;
-            case 1:
-                mx2 mx2Var = (mx2) obj;
-                kx2 kx2Var2 = (kx2) obj2;
-                mx2Var.getClass();
-                kx2Var2.getClass();
-                mx2 minusKey = mx2Var.minusKey(kx2Var2.getKey());
-                u24 u24Var = u24.a;
-                if (minusKey == u24Var) {
-                    return kx2Var2;
-                }
-                rj2 rj2Var = rj2.b;
-                px2 px2Var = (px2) minusKey.get(rj2Var);
-                if (px2Var == null) {
-                    ym2Var = new ym2(kx2Var2, minusKey);
-                } else {
-                    mx2 minusKey2 = minusKey.minusKey(rj2Var);
-                    if (minusKey2 == u24Var) {
-                        return new ym2(px2Var, kx2Var2);
-                    }
-                    ym2Var = new ym2(px2Var, new ym2(kx2Var2, minusKey2));
-                }
-                return ym2Var;
-            case 2:
-                return Boolean.valueOf(((Boolean) obj).booleanValue());
-            case 3:
-                return ((mx2) obj).plus((kx2) obj2);
-            case 4:
-                return ((mx2) obj).plus((kx2) obj2);
-            case 5:
-                return Integer.valueOf(((Integer) obj).intValue() + 1);
-            case 6:
-                return obj;
-            case 7:
-                if (obj == null) {
-                    return null;
-                }
-                grb.o();
-                return null;
-            default:
-                return (erb) obj;
-        }
+    @Override // dbc
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        view.requestLayout();
+    }
+
+    @Override // dbc
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        ym2 ym2Var = new ym2(context, wqbVar, (byte) 0);
+        ym2Var.setIsSingleCell(true);
+        ym2Var.setViewType(35);
+        return ym2Var;
+    }
+
+    @Override // dbc
+    public final boolean e(ebc ebcVar, ebc ebcVar2) {
+        return ebcVar.d == ebcVar2.d;
+    }
+
+    @Override // dbc
+    public final boolean f() {
+        return false;
     }
 }

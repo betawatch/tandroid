@@ -1,63 +1,25 @@
 // default package
 
-import android.util.SparseIntArray;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class pu0 extends uk5 {
-    public final /* synthetic */ byte d;
+public final class pu0 extends FrameLayout {
+    public TextView a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pu0(vnb vnbVar, byte b) {
-        super(vnbVar);
-        this.d = b;
+    public TextView getTextView() {
+        return this.a;
     }
 
-    @Override // uk5
-    public final void k() {
-        switch (this.d) {
-            case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) this.b;
-                sparseIntArray.append(aob.h5, -14803426);
-                sparseIntArray.append(aob.a7, -16777216);
-                break;
-            case 1:
-                SparseIntArray sparseIntArray2 = (SparseIntArray) this.b;
-                sparseIntArray2.append(aob.h5, -14803426);
-                sparseIntArray2.append(aob.a7, -16777216);
-                break;
-            case 2:
-                ((SparseIntArray) this.b).put(aob.zf, vm2.o(-1, 30));
-                break;
-            case 3:
-                SparseIntArray sparseIntArray3 = (SparseIntArray) this.b;
-                sparseIntArray3.append(aob.h5, -14737633);
-                sparseIntArray3.append(aob.a7, -13421773);
-                break;
-            case 4:
-                ((SparseIntArray) this.b).put(aob.zf, -1071635414);
-                break;
-            case 5:
-                SparseIntArray sparseIntArray4 = (SparseIntArray) this.b;
-                sparseIntArray4.put(aob.zf, vm2.f(0.2f, -16777216, -1));
-                sparseIntArray4.put(aob.Oe, vm2.f(0.5f, -16777216, -1));
-                break;
-            case 6:
-                ((SparseIntArray) this.b).put(aob.zf, vm2.o(-1, 30));
-                break;
-            case 7:
-                ((SparseIntArray) this.b).put(aob.zf, vm2.o(-1, 30));
-                break;
-            case 8:
-                SparseIntArray sparseIntArray5 = (SparseIntArray) this.b;
-                sparseIntArray5.append(aob.h5, -14737633);
-                sparseIntArray5.append(aob.a7, -13421773);
-                break;
-            default:
-                SparseIntArray sparseIntArray6 = (SparseIntArray) this.b;
-                sparseIntArray6.append(aob.h5, -14803426);
-                sparseIntArray6.append(aob.a7, -16777216);
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(36.0f), TLObject.FLAG_30));
+    }
+
+    public void setText(String str) {
+        this.a.setText(str);
     }
 }

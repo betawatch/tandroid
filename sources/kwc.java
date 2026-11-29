@@ -1,54 +1,48 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kwc implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class kwc extends dbc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ kwc(int i, String str, VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.c = voIPService;
-        this.d = tLObject;
-        this.b = i;
-        this.e = str;
-        this.f = tL_error;
+    static {
+        dbc.h(new kwc());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        int i = this.b;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
-            case 0:
-                rb0 rb0Var = (rb0) obj3;
-                TLRPC.User user = (TLRPC.User) obj2;
-                ((int[]) obj4)[0] = i;
-                rb0Var.q(user);
-                ((de0) obj).f(user, rb0Var);
-                break;
-            default:
-                ((VoIPService) obj4).lambda$startConferenceGroupCall$36((TLObject) obj3, i, (String) obj2, (TLRPC.TL_error) obj);
-                break;
+    @Override // dbc
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        lwc lwcVar = (lwc) view;
+        String charSequence = ebcVar.m.toString();
+        long j = ebcVar.C;
+        int i = ebcVar.A;
+        boolean z2 = ebcVar.r;
+        TextView textView = lwcVar.c;
+        TextView textView2 = lwcVar.b;
+        textView2.setText(gwc.a0(charSequence));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (j < 0) {
+            spannableStringBuilder.append((CharSequence) nd6.M0(2131748501, null));
+            spannableStringBuilder.setSpan(new xc6(hm.L(35.0f), textView), 0, spannableStringBuilder.length(), 33);
+        } else {
+            spannableStringBuilder.append((CharSequence) c.w(j, false));
         }
+        if (i > 0) {
+            spannableStringBuilder = new SpannableStringBuilder(nd6.V(null, null, 2131742649, spannableStringBuilder, nd6.Q(i)));
+        }
+        textView.setText(spannableStringBuilder);
+        textView2.setAlpha(z2 ? 0.5f : 1.0f);
+        textView.setAlpha(z2 ? 0.5f : 1.0f);
+        lwcVar.d.setAlpha(z2 ? 0.5f : 1.0f);
     }
 
-    public /* synthetic */ kwc(int[] iArr, int i, rb0 rb0Var, TLRPC.User user, de0 de0Var) {
-        this.c = iArr;
-        this.b = i;
-        this.d = rb0Var;
-        this.e = user;
-        this.f = de0Var;
+    @Override // dbc
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new lwc(context, wqbVar);
     }
 }

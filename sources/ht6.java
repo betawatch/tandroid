@@ -1,33 +1,67 @@
 // default package
 
-import android.os.Bundle;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ht6 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
+public final /* synthetic */ class ht6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iu6 b;
+    public final /* synthetic */ byte c;
 
-    static {
-        String str = gcc.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ ht6(iu6 iu6Var, int i, byte b) {
+        this.a = b;
+        this.b = iu6Var;
+        this.c = i;
     }
 
-    public static ht6 a(Bundle bundle) {
-        Bundle o = gcc.o(bundle.getBundle(a));
-        bundle.getBoolean(b, false);
-        bundle.getBoolean(c, false);
-        bundle.getBoolean(d, false);
-        if (o == null) {
-            o = Bundle.EMPTY;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = 2;
+        byte b2 = 7;
+        switch (this.a) {
+            case 0:
+                iu6 iu6Var = this.b;
+                Long[] lArr = iu6Var.G0;
+                Long valueOf = Long.valueOf(System.currentTimeMillis() / 1000);
+                byte b3 = this.c;
+                lArr[b3] = valueOf;
+                if (!(tLObject instanceof TL_account.TL_emojiStatusesNotModified)) {
+                    if (tLObject instanceof TL_account.TL_emojiStatuses) {
+                        TL_account.TL_emojiStatuses tL_emojiStatuses = (TL_account.TL_emojiStatuses) tLObject;
+                        iu6Var.E0[b3] = tL_emojiStatuses.hash;
+                        iu6Var.F0[b3] = tL_emojiStatuses.statuses;
+                        iu6Var.getMessagesStorage().a.c(new vc4(iu6Var, b3, tL_emojiStatuses, b2));
+                        hm.c3(new gr6(iu6Var, b));
+                        break;
+                    }
+                } else {
+                    iu6Var.I0[b3] = false;
+                    break;
+                }
+                break;
+            case 1:
+                this.b.A1(this.c, tLObject instanceof TLRPC.TL_messages_savedGifs ? ((TLRPC.TL_messages_savedGifs) tLObject).gifs : null, true, 0, true);
+                break;
+            default:
+                byte b4 = this.c;
+                if (b4 == 3 || b4 == 7) {
+                    if (tLObject instanceof TLRPC.TL_messages_stickers) {
+                        r2 = ((TLRPC.TL_messages_stickers) tLObject).stickers;
+                    }
+                } else if (b4 == 2) {
+                    if (tLObject instanceof TLRPC.TL_messages_favedStickers) {
+                        r2 = ((TLRPC.TL_messages_favedStickers) tLObject).stickers;
+                    }
+                } else if (tLObject instanceof TLRPC.TL_messages_recentStickers) {
+                    r2 = ((TLRPC.TL_messages_recentStickers) tLObject).stickers;
+                }
+                this.b.A1(b4, r2, false, 0, true);
+                break;
         }
-        ht6 ht6Var = new ht6();
-        new Bundle(o);
-        return ht6Var;
     }
 }

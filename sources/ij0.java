@@ -1,48 +1,59 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Iterator;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class ij0 {
-    public String a = null;
-    public String b = null;
-    public String c = null;
-    public byte d = 0;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class ij0 {
+    public static void a(HashMap hashMap) {
+        if (hashMap.isEmpty()) {
+            try {
+                InputStream open = a.b.getAssets().open("currencies.json");
+                String str = ifc.a;
+                JSONObject jSONObject = new JSONObject(new String(j61.b(open), ll1.a));
+                Iterator<String> keys = jSONObject.keys();
+                while (keys.hasNext()) {
+                    String next = keys.next();
+                    hashMap.put(next, Integer.valueOf(jSONObject.optJSONObject(next).optInt("exp")));
+                }
+                open.close();
+            } catch (Exception e) {
+                fd4.g(e, true);
+            }
+        }
+    }
 
-    public final ij0 a() {
-        if (TextUtils.isEmpty(this.a)) {
-            lq5.j("Title must be set and non-empty.");
+    public static TLRPC.InputStorePaymentPurpose b(String str) {
+        fd4.b("BillingUtilities.getPurpose " + str);
+        SerializedData serializedData = new SerializedData(Utilities.v(str));
+        hj0 a = hj0.a(serializedData.readInt32(true), serializedData);
+        serializedData.cleanup();
+        if (a.c != null) {
+            fd4.b("BillingUtilities.getPurpose: got purpose from received obfuscated profile id");
+            return a.c;
+        }
+        SerializedData serializedData2 = new SerializedData(8);
+        serializedData2.writeInt64(a.b);
+        String f = Utilities.f(serializedData2.toByteArray());
+        serializedData2.cleanup();
+        fd4.b("BillingUtilities.getPurpose: searching purpose under ".concat(f));
+        String string = a.b.getSharedPreferences("purchases", 0).getString(f, null);
+        if (string == null) {
+            fd4.b("BillingUtilities.getPurpose: purpose under " + f + " not found");
+            qj4.k(te4.y("no purpose under ", f, " found :("));
             return null;
         }
-        if (!nrd.c(this.d)) {
-            StringBuilder sb = new StringBuilder("Authenticator combination is unsupported on API ");
-            sb.append(Build.VERSION.SDK_INT);
-            sb.append(": ");
-            byte b = this.d;
-            sb.append(b != 15 ? b != 255 ? b != 32768 ? b != 32783 ? b != 33023 ? String.valueOf((int) b) : "BIOMETRIC_WEAK | DEVICE_CREDENTIAL" : "BIOMETRIC_STRONG | DEVICE_CREDENTIAL" : "DEVICE_CREDENTIAL" : "BIOMETRIC_WEAK" : "BIOMETRIC_STRONG");
-            throw new IllegalArgumentException(sb.toString());
-        }
-        byte b2 = this.d;
-        boolean b3 = b2 != 0 ? nrd.b(b2) : false;
-        if (TextUtils.isEmpty(this.c) && !b3) {
-            lq5.j("Negative text must be set and non-empty.");
-            return null;
-        }
-        if (!TextUtils.isEmpty(this.c) && b3) {
-            lq5.j("Negative text must not be set if device credential authentication is allowed.");
-            return null;
-        }
-        String str = this.a;
-        String str2 = this.b;
-        String str3 = this.c;
-        byte b4 = this.d;
-        ij0 ij0Var = new ij0();
-        ij0Var.a = str;
-        ij0Var.b = str2;
-        ij0Var.c = str3;
-        ij0Var.d = b4;
-        return ij0Var;
+        fd4.b("BillingUtilities.getPurpose: got {" + string + "} under " + f);
+        SerializedData serializedData3 = new SerializedData(Utilities.v(string));
+        hj0 a2 = hj0.a(serializedData3.readInt32(true), serializedData3);
+        serializedData3.cleanup();
+        return a2.c;
     }
 }

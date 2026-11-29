@@ -1,44 +1,107 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.math.RoundingMode;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public enum wvb extends rwb {
-    public wvb() {
-        super("BeforeDoctypeName", 51);
+public final class wvb {
+    public long a;
+    public long b;
+    public long c;
+    public final ThreadLocal d = new ThreadLocal();
+
+    public wvb(long j) {
+        g(j);
     }
 
-    @Override // rwb
-    public final void c(bub bubVar, ik1 ik1Var) {
-        stb stbVar = bubVar.m;
-        boolean o = ik1Var.o();
-        xvb xvbVar = rwb.q0;
-        if (o) {
-            stbVar.s();
-            bubVar.c = xvbVar;
+    public final synchronized long a(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        if (!f()) {
+            long j2 = this.a;
+            if (j2 == 9223372036854775806L) {
+                Long l = (Long) this.d.get();
+                l.getClass();
+                j2 = l.longValue();
+            }
+            this.b = j2 - j;
+            notifyAll();
+        }
+        this.c = j;
+        return j + this.b;
+    }
+
+    public final synchronized long b(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = ifc.a;
+            long b0 = ifc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = (4294967296L + b0) / 8589934592L;
+            long j4 = ((j3 - 1) * 8589934592L) + j;
+            long j5 = (j3 * 8589934592L) + j;
+            j = Math.abs(j4 - b0) < Math.abs(j5 - b0) ? j4 : j5;
+        }
+        long j6 = j;
+        String str2 = ifc.a;
+        return a(ifc.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long c(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = ifc.a;
+            long b0 = ifc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = b0 / 8589934592L;
+            Long.signum(j3);
+            long j4 = (j3 * 8589934592L) + j;
+            j = j4 >= b0 ? j4 : ((j3 + 1) * 8589934592L) + j;
+        }
+        long j5 = j;
+        String str2 = ifc.a;
+        return a(ifc.b0(j5, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long d() {
+        long j;
+        j = this.a;
+        if (j == Long.MAX_VALUE || j == 9223372036854775806L) {
+            j = -9223372036854775807L;
+        }
+        return j;
+    }
+
+    public final synchronized long e() {
+        return this.b;
+    }
+
+    public final synchronized boolean f() {
+        return this.b != -9223372036854775807L;
+    }
+
+    public final synchronized void g(long j) {
+        this.a = j;
+        this.b = j == Long.MAX_VALUE ? 0L : -9223372036854775807L;
+        this.c = -9223372036854775807L;
+    }
+
+    public final synchronized void h(long j, boolean z) {
+        kze.p(this.a == 9223372036854775806L);
+        if (f()) {
             return;
         }
-        char d = ik1Var.d();
-        if (d == 0) {
-            bubVar.m(this);
-            stbVar.s();
-            stbVar.e.append((char) 65533);
-            bubVar.c = xvbVar;
-            return;
-        }
-        if (d != ' ') {
-            if (d == 65535) {
-                bubVar.l(this);
-                stbVar.s();
-                bubVar.j();
-                bubVar.c = rwb.a;
-                return;
+        if (z) {
+            this.d.set(Long.valueOf(j));
+        } else {
+            while (!f()) {
+                wait();
             }
-            if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                return;
-            }
-            stbVar.s();
-            stbVar.e.append(d);
-            bubVar.c = xvbVar;
         }
     }
 }

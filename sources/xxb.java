@@ -1,51 +1,30 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class xxb extends FrameLayout implements snb {
-    public boolean a;
-    public de0 b;
-    public TextView c;
-    public TextView d;
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aob.c9));
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public enum xxb extends szb {
+    public xxb() {
+        super("ScriptDataDoubleEscaped", 28);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.a) {
-            canvas.drawLine(hl.L(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, aob.j0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(56.0f), TLObject.FLAG_30));
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        de0 de0Var = this.b;
-        if (de0Var != null) {
-            try {
-                if (de0Var.getImageReceiver() == null || !(de0Var.getImageReceiver().t() instanceof qo4)) {
-                    return;
-                }
-                ((qo4) de0Var.getImageReceiver().t()).a(aob.w0(null, aob.c9, false));
-                de0Var.invalidate();
-            } catch (Exception e) {
-                cc4.g(e, true);
-            }
+    @Override // szb
+    public final void c(cxb cxbVar, il1 il1Var) {
+        char i = il1Var.i();
+        if (i == 0) {
+            cxbVar.m(this);
+            il1Var.a();
+            cxbVar.f((char) 65533);
+        } else if (i == '-') {
+            cxbVar.f(i);
+            cxbVar.a(szb.T);
+        } else if (i == '<') {
+            cxbVar.f(i);
+            cxbVar.a(szb.V);
+        } else if (i != 65535) {
+            cxbVar.h(il1Var.g('-', '<', 0));
+        } else {
+            cxbVar.l(this);
+            cxbVar.c = szb.a;
         }
     }
 }

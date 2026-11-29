@@ -1,14 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class ixa extends o21 {
-    public int y;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
 
-    @Override // o21
-    public final void setColor(int i) {
-        super.setColor(i);
-        this.y = i;
-        invalidate();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ixa extends y51 {
+    public final wqb Q;
+    public String R;
+    public int S;
+
+    public ixa(Context context, wqb wqbVar) {
+        super(context);
+        this.Q = wqbVar;
+        asb.X(this, brb.G6, wqbVar);
+        setTextSize(1, 14.0f);
+        setPadding(0, hm.L(4.0f), 0, hm.L(4.0f));
+    }
+
+    public final void e(String str, int i, jua juaVar) {
+        if (str == this.R && this.S == i) {
+            return;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(uw3.m(str, getPaint().getFontMetricsInt(), false, null, 0));
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) z51.b(cc.J0(i), juaVar != null ? new p59(this, juaVar, i, (byte) 13) : null, this.Q, null));
+        setText(spannableStringBuilder);
+        this.R = str;
+        this.S = i;
     }
 }

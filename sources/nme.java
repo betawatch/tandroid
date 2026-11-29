@@ -1,6 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class nme extends v3d implements xwe {
+public final class nme implements et7 {
+    public static final nme a = new nme();
+    public static final vb4 b = new vb4("durationMs", b10.n(yqb.p(gqd.class, new bod(1))));
+    public static final vb4 c = new vb4("errorCode", b10.n(yqb.p(gqd.class, new bod(2))));
+    public static final vb4 d = new vb4("isColdCall", b10.n(yqb.p(gqd.class, new bod(3))));
+    public static final vb4 e = new vb4("autoManageModelOnBackground", b10.n(yqb.p(gqd.class, new bod(4))));
+    public static final vb4 f = new vb4("autoManageModelOnLowMemory", b10.n(yqb.p(gqd.class, new bod(5))));
+    public static final vb4 g = new vb4("isNnApiEnabled", b10.n(yqb.p(gqd.class, new bod(6))));
+    public static final vb4 h = new vb4("eventsCount", b10.n(yqb.p(gqd.class, new bod(7))));
+    public static final vb4 i = new vb4("otherErrors", b10.n(yqb.p(gqd.class, new bod(8))));
+    public static final vb4 j = new vb4("remoteConfigValueForAcceleration", b10.n(yqb.p(gqd.class, new bod(9))));
+    public static final vb4 k = new vb4("isAccelerated", b10.n(yqb.p(gqd.class, new bod(10))));
+
+    @Override // q44
+    public final void a(Object obj, Object obj2) {
+        acf acfVar = (acf) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, acfVar.a);
+        ft7Var.a(c, acfVar.b);
+        ft7Var.a(d, acfVar.c);
+        ft7Var.a(e, null);
+        ft7Var.a(f, null);
+        ft7Var.a(g, null);
+        ft7Var.a(h, null);
+        ft7Var.a(i, null);
+        ft7Var.a(j, null);
+        ft7Var.a(k, null);
+    }
 }

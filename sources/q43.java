@@ -1,133 +1,145 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class q43 implements heb {
-    public static final d51 c = new d51(new p31(3), qk7.b);
-    public final po5 a;
-    public final long[] b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class q43 implements z43 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FrameLayout b;
 
-    /* JADX WARN: Removed duplicated region for block: B:45:0x0104  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0110 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public q43(j99 j99Var) {
-        long j;
-        int i = j99Var.d;
-        long j2 = -9223372036854775807L;
-        int i2 = 0;
-        if (i == 1) {
-            no5 listIterator = j99Var.listIterator(0);
-            Object next = listIterator.next();
-            if (listIterator.hasNext()) {
-                StringBuilder sb = new StringBuilder("expected one element but was: <");
-                sb.append(next);
-                while (i2 < 4 && listIterator.hasNext()) {
-                    sb.append(", ");
-                    sb.append(listIterator.next());
-                    i2++;
+    public /* synthetic */ q43(FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.b = frameLayout;
+    }
+
+    @Override // z43
+    public final boolean a() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                s43 s43Var = (s43) frameLayout;
+                s43Var.d.invalidate();
+                return s43Var.f.j();
+            case 1:
+                x43 x43Var = (x43) frameLayout;
+                x43Var.e.invalidate();
+                return x43Var.h.j();
+            default:
+                sa8 sa8Var = ((ta8) frameLayout).a;
+                if (sa8Var == null) {
+                    return false;
                 }
-                if (listIterator.hasNext()) {
-                    sb.append(", ...");
+                PhotoViewer photoViewer = ((dd8) sa8Var).a;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return photoViewer.J();
+        }
+    }
+
+    @Override // z43
+    public final void b() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((s43) frameLayout).f.o();
+                break;
+            case 1:
+                ((x43) frameLayout).h.o();
+                break;
+            default:
+                ((ta8) frameLayout).b.o();
+                break;
+        }
+    }
+
+    @Override // z43
+    public final void c() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((s43) frameLayout).f.a.g(1, true);
+                break;
+            case 1:
+                ((x43) frameLayout).h.a.g(1, true);
+                break;
+            default:
+                ((ta8) frameLayout).b.a.g(1, true);
+                break;
+        }
+    }
+
+    @Override // z43
+    public final boolean d() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                s43 s43Var = (s43) frameLayout;
+                p43 p43Var = s43Var.f;
+                boolean m = p43Var.m(-90.0f);
+                p43Var.i();
+                s43Var.d.invalidate();
+                return m;
+            case 1:
+                x43 x43Var = (x43) frameLayout;
+                p43 p43Var2 = x43Var.h;
+                boolean m2 = p43Var2.m(-90.0f);
+                p43Var2.i();
+                x43Var.e.invalidate();
+                return m2;
+            default:
+                sa8 sa8Var = ((ta8) frameLayout).a;
+                if (sa8Var == null) {
+                    return false;
                 }
-                sb.append('>');
-                throw new IllegalArgumentException(sb.toString());
-            }
-            p43 p43Var = (p43) next;
-            long j3 = p43Var.b;
-            long j4 = p43Var.c;
-            long j5 = j3 == -9223372036854775807L ? 0L : j3;
-            po5 po5Var = p43Var.a;
-            if (j4 == -9223372036854775807L) {
-                this.a = po5.u(po5Var);
-                this.b = new long[]{j5};
-                return;
-            } else {
-                no5 no5Var = po5.b;
-                this.a = po5.v(po5Var, j99.e);
-                this.b = new long[]{j5, j4 + j5};
-                return;
-            }
+                PhotoViewer photoViewer = ((dd8) sa8Var).a;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return photoViewer.K(-90.0f, false, null);
         }
-        long[] jArr = new long[i << 1];
-        this.b = jArr;
-        Arrays.fill(jArr, Long.MAX_VALUE);
-        ArrayList arrayList = new ArrayList();
-        j99 w = po5.w(c, j99Var);
-        int i3 = 0;
-        while (i2 < w.d) {
-            p43 p43Var2 = (p43) w.get(i2);
-            long j6 = p43Var2.b;
-            long j7 = p43Var2.c;
-            po5 po5Var2 = p43Var2.a;
-            j6 = j6 == j2 ? 0L : j6;
-            long j8 = j6 + j7;
-            if (i3 != 0) {
-                int i4 = i3 - 1;
-                long j9 = this.b[i4];
-                if (j9 >= j6) {
-                    if (j9 == j6 && ((po5) arrayList.get(i4)).isEmpty()) {
-                        arrayList.set(i4, po5Var2);
-                        j = j2;
-                    } else {
-                        j = j2;
-                        efd.f("CuesWithTimingSubtitle", "Truncating unsupported overlapping cues.");
-                        this.b[i4] = j6;
-                        arrayList.set(i4, po5Var2);
-                    }
-                    if (j7 == j) {
-                        this.b[i3] = j8;
-                        arrayList.add(j99.e);
-                        i3++;
-                    }
-                    i2++;
-                    j2 = j;
+    }
+
+    @Override // z43
+    public final void e() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((s43) frameLayout).f.k();
+                break;
+            case 1:
+                ((x43) frameLayout).h.k();
+                break;
+            default:
+                ((ta8) frameLayout).b.k();
+                break;
+        }
+    }
+
+    @Override // z43
+    public final void f(float f) {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((s43) frameLayout).f.setRotation(f);
+                break;
+            case 1:
+                ((x43) frameLayout).h.setRotation(f);
+                break;
+            default:
+                ta8 ta8Var = (ta8) frameLayout;
+                ta8Var.b.setRotation(f);
+                sa8 sa8Var = ta8Var.a;
+                if (sa8Var != null) {
+                    ((dd8) sa8Var).b(false);
+                    break;
                 }
-            }
-            j = j2;
-            this.b[i3] = j6;
-            arrayList.add(po5Var2);
-            i3++;
-            if (j7 == j) {
-            }
-            i2++;
-            j2 = j;
+                break;
         }
-        this.a = po5.q(arrayList);
-    }
-
-    @Override // heb
-    public final int b(long j) {
-        int b = gcc.b(this.b, j, false);
-        if (b < this.a.size()) {
-            return b;
-        }
-        return -1;
-    }
-
-    @Override // heb
-    public final long i(int i) {
-        yve.f(i < this.a.size());
-        return this.b[i];
-    }
-
-    @Override // heb
-    public final List l(long j) {
-        int f = gcc.f(this.b, j, false);
-        if (f != -1) {
-            return (po5) this.a.get(f);
-        }
-        no5 no5Var = po5.b;
-        return j99.e;
-    }
-
-    @Override // heb
-    public final int q() {
-        return this.a.size();
     }
 }

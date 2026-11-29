@@ -1,246 +1,37 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Rect;
-import android.view.MotionEvent;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class uk1 {
-    public pf0 a;
-    public float b;
-    public boolean c;
-    public float d;
-    public float e;
-    public long f;
-    public ValueAnimator g;
-    public Rect h;
-    public Rect i;
-    public Rect j;
-    public float k;
-    public float l;
-    public float m;
-    public sk1[] n;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class uk1 extends qn5 {
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final String[] e;
+    public final qn5[] f;
 
-    public final boolean a(int i, int i2, int i3) {
-        sk1 sk1Var;
-        Rect rect = this.i;
-        Rect rect2 = this.h;
-        sk1[] sk1VarArr = this.n;
-        if (i3 != 0) {
-            if (i3 == 1 && (sk1Var = sk1VarArr[0]) != null && sk1Var.a != 4) {
-                if (rect2.contains(i, i2) && sk1VarArr[0].a != 1) {
-                    sk1 sk1Var2 = new sk1(this, 1);
-                    sk1VarArr[1] = sk1Var2;
-                    sk1Var2.c = this.k;
-                    sk1Var2.b = i;
-                    sk1Var2.a();
-                    ValueAnimator valueAnimator = this.g;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        return true;
-                    }
-                } else if (rect.contains(i, i2) && sk1VarArr[0].a != 2) {
-                    sk1 sk1Var3 = new sk1(this, 2);
-                    sk1VarArr[1] = sk1Var3;
-                    sk1Var3.d = this.l;
-                    sk1Var3.b = i;
-                    sk1Var3.a();
-                    ValueAnimator valueAnimator2 = this.g;
-                    if (valueAnimator2 != null) {
-                        valueAnimator2.cancel();
-                    }
-                }
-                return true;
-            }
-            return false;
-        }
-        if (rect2.contains(i, i2)) {
-            sk1 sk1Var4 = sk1VarArr[0];
-            if (sk1Var4 != null) {
-                sk1VarArr[1] = sk1Var4;
-            }
-            sk1 sk1Var5 = new sk1(this, 1);
-            sk1VarArr[0] = sk1Var5;
-            sk1Var5.c = this.k;
-            sk1Var5.b = i;
-            sk1Var5.a();
-            ValueAnimator valueAnimator3 = this.g;
-            if (valueAnimator3 != null) {
-                valueAnimator3.cancel();
-                return true;
-            }
-        } else if (rect.contains(i, i2)) {
-            sk1 sk1Var6 = sk1VarArr[0];
-            if (sk1Var6 != null) {
-                sk1VarArr[1] = sk1Var6;
-            }
-            sk1 sk1Var7 = new sk1(this, 2);
-            sk1VarArr[0] = sk1Var7;
-            sk1Var7.d = this.l;
-            sk1Var7.b = i;
-            sk1Var7.a();
-            ValueAnimator valueAnimator4 = this.g;
-            if (valueAnimator4 != null) {
-                valueAnimator4.cancel();
-                return true;
-            }
-        } else {
-            if (!this.j.contains(i, i2)) {
-                if (i2 < rect2.bottom && i2 > rect2.top) {
-                    this.c = true;
-                    this.d = i;
-                    this.e = i2;
-                    this.f = System.currentTimeMillis();
-                    ValueAnimator valueAnimator5 = this.g;
-                    if (valueAnimator5 != null) {
-                        if (valueAnimator5.isRunning()) {
-                            this.a.a(this.k, this.l, true);
-                        }
-                        this.g.cancel();
-                        return true;
-                    }
-                }
-                return false;
-            }
-            sk1 sk1Var8 = new sk1(this, 4);
-            sk1VarArr[0] = sk1Var8;
-            sk1Var8.d = this.l;
-            sk1Var8.c = this.k;
-            sk1Var8.b = i;
-            sk1Var8.a();
-            ValueAnimator valueAnimator6 = this.g;
-            if (valueAnimator6 != null) {
-                valueAnimator6.cancel();
-                return true;
-            }
-        }
-        return true;
+    public uk1(String str, boolean z, boolean z2, String[] strArr, qn5[] qn5VarArr) {
+        super("CTOC");
+        this.b = str;
+        this.c = z;
+        this.d = z2;
+        this.e = strArr;
+        this.f = qn5VarArr;
     }
 
-    public final boolean b(int i, int i2) {
-        sk1 sk1Var;
-        boolean z;
-        if (this.c || (sk1Var = this.n[i2]) == null) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || uk1.class != obj.getClass()) {
             return false;
         }
-        byte b = sk1Var.a;
-        float f = sk1Var.c;
-        float f2 = sk1Var.d;
-        int i3 = sk1Var.b;
-        if (b == 1) {
-            float f3 = f - ((i3 - i) / this.b);
-            this.k = f3;
-            if (f3 < 0.0f) {
-                this.k = 0.0f;
-                f3 = 0.0f;
-            }
-            float f4 = this.l;
-            float f5 = f4 - f3;
-            float f6 = this.m;
-            if (f5 < f6) {
-                this.k = f4 - f6;
-            }
-            z = true;
-        } else {
-            z = false;
-        }
-        if (b == 2) {
-            float f7 = f2 - ((i3 - i) / this.b);
-            this.l = f7;
-            if (f7 > 1.0f) {
-                this.l = 1.0f;
-                f7 = 1.0f;
-            }
-            float f8 = this.k;
-            float f9 = f7 - f8;
-            float f10 = this.m;
-            if (f9 < f10) {
-                this.l = f8 + f10;
-            }
-            z = true;
-        }
-        if (b == 4) {
-            float f11 = (i3 - i) / this.b;
-            float f12 = f - f11;
-            this.k = f12;
-            float f13 = f2 - f11;
-            this.l = f13;
-            if (f12 < 0.0f) {
-                this.k = 0.0f;
-                f13 = f2 - f;
-                this.l = f13;
-            }
-            if (f13 > 1.0f) {
-                this.l = 1.0f;
-                this.k = 1.0f - (f2 - f);
-            }
-            z = true;
-        }
-        if (z) {
-            this.a.A(true, false, false);
-        }
-        return true;
+        uk1 uk1Var = (uk1) obj;
+        return this.c == uk1Var.c && this.d == uk1Var.d && this.b.equals(uk1Var.b) && Arrays.equals(this.e, uk1Var.e) && Arrays.equals(this.f, uk1Var.f);
     }
 
-    public final boolean c(int i, MotionEvent motionEvent) {
-        ValueAnimator valueAnimator;
-        ValueAnimator valueAnimator2;
-        float f;
-        float f2;
-        sk1[] sk1VarArr = this.n;
-        if (i != 0) {
-            sk1 sk1Var = sk1VarArr[1];
-            if (sk1Var != null && (valueAnimator = sk1Var.e) != null) {
-                valueAnimator.cancel();
-            }
-            sk1VarArr[1] = null;
-            return false;
-        }
-        if (!this.c) {
-            sk1 sk1Var2 = sk1VarArr[0];
-            if (sk1Var2 != null && (valueAnimator2 = sk1Var2.e) != null) {
-                valueAnimator2.cancel();
-            }
-            sk1VarArr[0] = null;
-            sk1 sk1Var3 = sk1VarArr[1];
-            if (sk1Var3 != null) {
-                sk1VarArr[0] = sk1Var3;
-                sk1VarArr[1] = null;
-            }
-            return false;
-        }
-        this.c = false;
-        float x = this.d - motionEvent.getX();
-        float y = this.e - motionEvent.getY();
-        if (motionEvent.getAction() == 1 && System.currentTimeMillis() - this.f < 300) {
-            if (Math.sqrt((y * y) + (x * x)) < hl.L(10.0f)) {
-                float f3 = (this.d - pf0.l1) / this.b;
-                float f4 = this.l;
-                float f5 = this.k;
-                float f6 = f4 - f5;
-                float f7 = f6 / 2.0f;
-                float f8 = f3 - f7;
-                float f9 = f3 + f7;
-                if (f8 < 0.0f) {
-                    f = f6;
-                    f2 = 0.0f;
-                } else {
-                    if (f9 > 1.0f) {
-                        f8 = 1.0f - f6;
-                        f = 1.0f;
-                    } else {
-                        f = f9;
-                    }
-                    f2 = f8;
-                }
-                this.g = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.a.a(f2, f, true);
-                this.g.addUpdateListener(new am(this, f5, f2, f4, f, (byte) 1));
-                this.g.setInterpolator(pf0.D1);
-                this.g.start();
-            }
-        }
-        return true;
+    public final int hashCode() {
+        return this.b.hashCode() + ((((527 + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31);
     }
 }

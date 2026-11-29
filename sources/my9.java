@@ -1,95 +1,79 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class my9 implements m6c {
-    public final ly9 a;
-    public final ey7 b = new ey7(32);
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
+import java.util.ArrayList;
 
-    public my9(ly9 ly9Var) {
-        this.a = ly9Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class my9 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ sy9 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ ArrayList e;
+
+    public /* synthetic */ my9(sy9 sy9Var, String str, ArrayList arrayList, ArrayList arrayList2) {
+        this.b = sy9Var;
+        this.c = str;
+        this.d = arrayList;
+        this.e = arrayList2;
     }
 
-    @Override // m6c
-    public final void a(int i, ey7 ey7Var) {
-        boolean z = (i & 1) != 0;
-        int A = z ? ey7Var.b + ey7Var.A() : -1;
-        if (this.f) {
-            if (!z) {
-                return;
-            }
-            this.f = false;
-            ey7Var.N(A);
-            this.d = 0;
-        }
-        while (ey7Var.a() > 0) {
-            int i2 = this.d;
-            ey7 ey7Var2 = this.b;
-            if (i2 < 3) {
-                if (i2 == 0) {
-                    int A2 = ey7Var.A();
-                    ey7Var.N(ey7Var.b - 1);
-                    if (A2 == 255) {
-                        this.f = true;
-                        return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.d;
+        String str = this.c;
+        sy9 sy9Var = this.b;
+        switch (b) {
+            case 0:
+                int i = sy9Var.d;
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                    String B = ad4.B(((s67) arrayList2.get(i2)).F0());
+                    if (B != null && B.toLowerCase().contains(str)) {
+                        s67 s67Var = new s67(i, ((s67) arrayList2.get(i2)).k, false, false);
+                        s67Var.z0 = ((s67) arrayList2.get(i2)).z0;
+                        s67Var.J5(sy9Var.L, true);
+                        arrayList3.add(s67Var);
                     }
                 }
-                int min = Math.min(ey7Var.a(), 3 - this.d);
-                ey7Var.k(this.d, min, ey7Var2.a);
-                int i3 = this.d + min;
-                this.d = i3;
-                if (i3 == 3) {
-                    ey7Var2.N(0);
-                    ey7Var2.M(3);
-                    ey7Var2.O(1);
-                    int A3 = ey7Var2.A();
-                    int A4 = ey7Var2.A();
-                    this.e = (A3 & 128) != 0;
-                    int i4 = (((A3 & 15) << 8) | A4) + 3;
-                    this.c = i4;
-                    byte[] bArr = ey7Var2.a;
-                    if (bArr.length < i4) {
-                        ey7Var2.c(Math.min(4098, Math.max(i4, bArr.length << 1)));
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    String B2 = ad4.B(((s67) arrayList.get(i3)).F0());
+                    if (B2 != null && B2.toLowerCase().contains(str)) {
+                        s67 s67Var2 = new s67(i, ((s67) arrayList.get(i3)).k, false, false);
+                        s67Var2.z0 = ((s67) arrayList.get(i3)).z0;
+                        s67Var2.J5(sy9Var.L, true);
+                        arrayList4.add(s67Var2);
                     }
                 }
-            } else {
-                int min2 = Math.min(ey7Var.a(), this.c - this.d);
-                ey7Var.k(this.d, min2, ey7Var2.a);
-                int i5 = this.d + min2;
-                this.d = i5;
-                int i6 = this.c;
-                if (i5 != i6) {
-                    continue;
-                } else {
-                    if (!this.e) {
-                        ey7Var2.M(i6);
-                    } else {
-                        if (gcc.p(0, i6, -1, ey7Var2.a) != 0) {
-                            this.f = true;
-                            return;
-                        }
-                        ey7Var2.M(this.c - 4);
+                hm.c3(new my9(sy9Var, str, arrayList3, arrayList4));
+                break;
+            default:
+                v5b v5bVar = sy9Var.a;
+                if (str.equals(sy9Var.M)) {
+                    if (sy9Var.r == 0) {
+                        sy9Var.O.b(0);
                     }
-                    ey7Var2.N(0);
-                    this.a.b(ey7Var2);
-                    this.d = 0;
+                    sy9Var.e(arrayList2, arrayList, true);
+                    if (sy9Var.r == 0) {
+                        v5bVar.e(false, true);
+                        n86 n86Var = v5bVar.e;
+                        v5bVar.d.setText(nd6.M0(2131745496, null));
+                        n86Var.setVisibility(0);
+                        n86Var.setText(nd6.M0(2131745503, null));
+                        break;
+                    }
                 }
-            }
+                break;
         }
     }
 
-    @Override // m6c
-    public final void c(usb usbVar, g84 g84Var, l6c l6cVar) {
-        this.a.c(usbVar, g84Var, l6cVar);
-        this.f = true;
-    }
-
-    @Override // m6c
-    public final void d() {
-        this.f = true;
+    public /* synthetic */ my9(sy9 sy9Var, ArrayList arrayList, String str, ArrayList arrayList2) {
+        this.b = sy9Var;
+        this.d = arrayList;
+        this.c = str;
+        this.e = arrayList2;
     }
 }

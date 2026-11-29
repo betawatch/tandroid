@@ -1,78 +1,148 @@
 // default package
 
-import j$.time.LocalDate;
-import j$.time.ZoneOffset;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.View;
+import android.widget.ScrollView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yd implements dq7, o69, b86, ot2 {
+public final class yd extends ScrollView {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ yd(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yd(Context context, fa5 fa5Var) {
+        super(context, null, 0, R.style.scrollbarShapeStyle);
+        this.a = (byte) 2;
+        this.b = fa5Var;
     }
 
-    @Override // ot2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        int i = this.b;
-        og8 og8Var = (og8) obj;
-        switch (b) {
-            case 6:
-                og8Var.e0(i);
-                break;
-            case 7:
-                og8Var.K(i);
-                break;
-            case 8:
-                og8Var.n0(i);
-                break;
-            default:
-                og8Var.I0(i);
-                break;
-        }
-    }
-
-    @Override // dq7
-    public final String c(int i) {
-        byte b = this.a;
-        int i2 = this.b;
-        switch (b) {
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
             case 0:
-                return i == i2 ? "—" : String.format("%02d", Integer.valueOf(i));
+                boolean drawChild = super.drawChild(canvas, view, j);
+                BitmapDrawable[] bitmapDrawableArr = ((ie) this.b).E;
+                if (bitmapDrawableArr[0].getPaint().getAlpha() != 0) {
+                    bitmapDrawableArr[0].setBounds(0, getScrollY(), getMeasuredWidth(), hm.L(3.0f) + getScrollY());
+                    bitmapDrawableArr[0].draw(canvas);
+                }
+                if (bitmapDrawableArr[1].getPaint().getAlpha() != 0) {
+                    bitmapDrawableArr[1].setBounds(0, (getMeasuredHeight() + getScrollY()) - hm.L(3.0f), getMeasuredWidth(), getMeasuredHeight() + getScrollY());
+                    bitmapDrawableArr[1].draw(canvas);
+                }
+                return drawChild;
             default:
-                if (i == 0) {
-                    return ob6.M0(2131748285, null);
-                }
-                LocalDate plusDays = LocalDate.now().plusDays(i);
-                int year = plusDays.getYear();
-                long epochMilli = plusDays.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli();
-                if (year != i2) {
-                    return ob6.D0().x0().format(epochMilli);
-                }
-                return ob6.D0().z0().format(epochMilli) + ", " + ob6.D0().v0().format(epochMilli);
+                return super.drawChild(canvas, view, j);
         }
     }
 
-    @Override // b86
-    public final void invoke(Object obj) {
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int L;
         byte b = this.a;
-        int i = this.b;
-        bg8 bg8Var = (bg8) obj;
+        Object obj = this.b;
         switch (b) {
-            case 3:
-                bg8Var.g(i);
+            case 2:
+                super.onMeasure(i, i2);
+                setMeasuredDimension(((fa5) obj).getMeasuredWidth(), getMeasuredHeight());
                 break;
+            case 3:
+                gv5 gv5Var = (gv5) obj;
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                if (hm.O1() || size2 > size) {
+                    L = hm.L(144.0f);
+                    gv5Var.m2 = L;
+                } else {
+                    L = hm.L(56.0f);
+                    gv5Var.m2 = L;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(L, TLObject.FLAG_31));
+                break;
+            case 4:
             default:
-                bg8Var.d(i);
+                super.onMeasure(i, i2);
+                break;
+            case 5:
+                ((j38) obj).t0 = View.MeasureSpec.getSize(i2) - hm.L(30.0f);
+                super.onMeasure(i, i2);
                 break;
         }
     }
 
-    @Override // o69
-    public final int run() {
-        return this.b;
+    @Override // android.widget.ScrollView, android.view.ViewGroup
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        switch (this.a) {
+            case 5:
+                return false;
+            default:
+                return super.onRequestFocusInDescendants(i, rect);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                super.onScrollChanged(i, i2, i3, i4);
+                ((os0) this.b).a();
+                break;
+            default:
+                super.onScrollChanged(i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 4:
+                int i = ((rj6) obj).a;
+                if (i == 1 || i == 2 || i == 4) {
+                    rect.bottom = hm.L(40.0f) + rect.bottom;
+                }
+                break;
+            case 5:
+                byte b2 = ((j38) obj).J1;
+                if (b2 == 1 || b2 == 2 || b2 == 4) {
+                    rect.bottom = hm.L(40.0f) + rect.bottom;
+                }
+                break;
+            case 6:
+                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) obj;
+                if (!usersSelectActivity.w) {
+                    rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+                    rect.top = mk9.w(20.0f, usersSelectActivity.S, rect.top);
+                    rect.bottom = mk9.w(50.0f, usersSelectActivity.S, rect.bottom);
+                    break;
+                } else {
+                    usersSelectActivity.w = false;
+                    break;
+                }
+        }
+        return super.requestChildRectangleOnScreen(view, rect, z);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yd(Context context, os0 os0Var) {
+        super(context);
+        this.a = (byte) 1;
+        this.b = os0Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yd(kp7 kp7Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = kp7Var;
     }
 }

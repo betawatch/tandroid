@@ -1,79 +1,44 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class bm7 implements vb1, rrc {
+    public final xb1 a;
+    public final /* synthetic */ cm7 b;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class bm7 extends yc8 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ r47 b;
-    public final /* synthetic */ lm7 c;
-
-    public bm7(int i, r47 r47Var, lm7 lm7Var) {
-        this.c = lm7Var;
-        this.a = i;
-        this.b = r47Var;
+    public bm7(cm7 cm7Var, xb1 xb1Var) {
+        this.b = cm7Var;
+        this.a = xb1Var;
     }
 
-    @Override // yc8, ed8
-    public final fd8 M(r47 r47Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        if (r47Var != null) {
-            lm7 lm7Var = this.c;
-            jm7[] jm7VarArr = lm7Var.b;
-            int length = jm7VarArr.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= length) {
-                    break;
-                }
-                im7 im7Var = jm7VarArr[i2].f;
-                if (im7Var != null && im7Var.H) {
-                    for (int i3 = 0; i3 < im7Var.getChildCount(); i3++) {
-                        View childAt = im7Var.getChildAt(i3);
-                        if (childAt instanceof v94) {
-                            v94 v94Var = (v94) childAt;
-                            ArrayList<r47> media = v94Var.getMedia();
-                            int i4 = 0;
-                            while (i4 < media.size()) {
-                                r47 r47Var2 = media.get(i4);
-                                if (r47Var2.e1() == r47Var.e1() && r47.B0(r47Var2.k) == r47.B0(r47Var.k)) {
-                                    ArrayList arrayList = v94Var.F;
-                                    de0 de0Var = (i4 < 0 || i4 >= arrayList.size()) ? null : (de0) arrayList.get(i4);
-                                    if (de0Var != null && de0Var.isAttachedToWindow() && de0Var.getAlpha() > 0.0f) {
-                                        int[] iArr = new int[2];
-                                        de0Var.getLocationInWindow(iArr);
-                                        fd8 fd8Var = new fd8();
-                                        fd8Var.b = iArr[0];
-                                        fd8Var.c = iArr[1];
-                                        fd8Var.d = im7Var;
-                                        im7Var.getLocationInWindow(iArr);
-                                        fd8Var.n = -iArr[1];
-                                        ImageReceiver imageReceiver = de0Var.getImageReceiver();
-                                        fd8Var.a = imageReceiver;
-                                        fd8Var.e = imageReceiver.p();
-                                        fd8Var.h = fd8Var.a.z();
-                                        fd8Var.f = r47.B0(r47Var.k);
-                                        fd8Var.j = lm7Var.o0();
-                                        return fd8Var;
-                                    }
-                                } else {
-                                    i4++;
-                                }
-                            }
-                        }
-                    }
-                }
-                i2++;
-            }
+    @Override // rrc
+    public final void a(a2a a2aVar, int i) {
+        this.a.a(a2aVar, i);
+    }
+
+    @Override // vb1
+    public final ky5 b(Object obj, mt4 mt4Var) {
+        cm7 cm7Var = this.b;
+        wb1 wb1Var = new wb1(cm7Var, this);
+        ky5 E = this.a.E((icc) obj, wb1Var);
+        if (E != null) {
+            cm7.h.set(cm7Var, null);
         }
-        return null;
+        return E;
     }
 
-    @Override // yc8, ed8
-    public final void Y(zu1 zu1Var) {
-        this.c.B0(zu1Var, this.a, this.b);
+    @Override // vb1
+    public final void e(Object obj) {
+        this.a.e(obj);
+    }
+
+    @Override // fy2
+    public final sy2 getContext() {
+        return this.a.e;
+    }
+
+    @Override // fy2
+    public final void resumeWith(Object obj) {
+        this.a.resumeWith(obj);
     }
 }

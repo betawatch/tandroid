@@ -1,70 +1,31 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class mlb extends ReplacementSpan {
-    public ImageReceiver a;
-    public int b;
-    public int c;
-    public final boolean d;
-    public final int e;
+public final class mlb extends qlb {
+    public int d;
 
-    public mlb(View view, Bitmap bitmap, int i, int i2, int i3, int i4) {
-        this.b = i;
-        this.c = i2;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.K0 = true;
-        imageReceiver.f0(bitmap);
-        imageReceiver.p1 = new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN);
-        this.e = i4;
-        this.d = true;
+    @Override // qlb
+    public final int a(zlb zlbVar, slb slbVar, llb llbVar, int i, boolean z) {
+        return Math.max(0, this.a - llbVar.a(slbVar, i));
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6 = this.b;
-        int i7 = this.c;
-        ImageReceiver imageReceiver = this.a;
-        canvas.save();
-        if (this.d) {
-            imageReceiver.i0((int) f, i4 - (i7 - this.e), i6, i7);
-        } else {
-            imageReceiver.i0((int) f, ik8.g(qu6.x(4.0f, i5, i3), i7, 2, i3), i6, i7);
-        }
-        imageReceiver.h(canvas, null);
-        canvas.restore();
+    @Override // qlb
+    public final void b(int i, int i2) {
+        super.b(i, i2);
+        this.d = Math.max(this.d, i + i2);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        int i3 = this.c;
-        if (fontMetricsInt != null) {
-            if (this.d) {
-                int i4 = this.e;
-                int i5 = -(i3 - i4);
-                fontMetricsInt.ascent = i5;
-                fontMetricsInt.top = i5;
-                fontMetricsInt.descent = i4;
-                fontMetricsInt.bottom = i4;
-            } else {
-                int L = ((-i3) / 2) - hl.L(4.0f);
-                fontMetricsInt.ascent = L;
-                fontMetricsInt.top = L;
-                int L2 = (i3 - (i3 / 2)) - hl.L(4.0f);
-                fontMetricsInt.descent = L2;
-                fontMetricsInt.bottom = L2;
-            }
-        }
-        return this.b;
+    @Override // qlb
+    public final void c() {
+        super.c();
+        this.d = TLObject.FLAG_31;
+    }
+
+    @Override // qlb
+    public final int d(boolean z) {
+        return Math.max(super.d(z), this.d);
     }
 }

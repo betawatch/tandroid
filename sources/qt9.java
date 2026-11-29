@@ -1,54 +1,33 @@
 // default package
 
-import android.os.Bundle;
-import java.util.Map;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class qt9 implements ut9 {
-    public final po a;
-    public boolean b;
-    public Bundle c;
-    public final tgb d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class qt9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wt9 b;
 
-    public qt9(po poVar, shc shcVar) {
-        poVar.getClass();
-        this.a = poVar;
-        this.d = new tgb(new ad4(shcVar, (byte) 3));
+    public /* synthetic */ qt9(wt9 wt9Var, byte b) {
+        this.a = b;
+        this.b = wt9Var;
     }
 
-    public final void a() {
-        if (this.b) {
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wt9 wt9Var = this.b;
+        switch (b) {
+            case 0:
+                wt9Var.Y = null;
+                break;
+            case 1:
+                wt9Var.V = null;
+                break;
+            default:
+                wt9Var.p0 = null;
+                break;
         }
-        Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        if (c != null) {
-            bundle.putAll(c);
-        }
-        this.c = bundle;
-        this.b = true;
-    }
-
-    @Override // ut9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        for (Map.Entry entry : ((rt9) this.d.getValue()).b.entrySet()) {
-            String str = (String) entry.getKey();
-            Bundle c = ((ot9) entry.getValue()).e.c();
-            if (!ur5.a(c, Bundle.EMPTY)) {
-                bundle.putBundle(str, c);
-            }
-        }
-        this.b = false;
-        return bundle;
     }
 }

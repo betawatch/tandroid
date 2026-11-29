@@ -1,44 +1,22 @@
 // default package
 
-import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
+import j$.util.Objects;
+import java.util.Comparator;
 
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class rge extends jg0 {
-    public final cyd q;
+public abstract class rge {
+    public static final Comparator a;
 
-    public rge(cyd cydVar, o6d o6dVar) {
-        super(bj2.j, o6dVar);
-        this.q = cydVar;
-    }
-
-    @Override // jg0
-    public final void n(d05 d05Var) {
-        cyd cydVar = this.q;
-        qre qreVar = (qre) d05Var;
-        lme lmeVar = new lme(this);
+    static {
+        Comparator comparator;
         try {
-            khe kheVar = cydVar.r;
-            int c = kheVar.c();
-            byte[] bArr = new byte[c];
-            b9e.b(kheVar, bArr, c);
-            cydVar.b = bArr;
-            aaf aafVar = (aaf) qreVar.k();
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-            int i = bld.a;
-            obtain.writeStrongBinder(lmeVar);
-            obtain.writeInt(1);
-            cydVar.writeToParcel(obtain, 0);
-            try {
-                aafVar.a.transact(1, obtain, null, 1);
-            } finally {
-                obtain.recycle();
-            }
-        } catch (RuntimeException e) {
-            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
-            o(new Status(10, "MessageProducer", null, null));
+            Object[] enumConstants = Class.forName(rge.class.getName().concat("$UnsafeComparator")).getEnumConstants();
+            Objects.requireNonNull(enumConstants);
+            comparator = (Comparator) enumConstants[0];
+        } catch (Throwable unused) {
+            comparator = mge.a;
         }
+        a = comparator;
     }
 }

@@ -1,14 +1,23 @@
 // default package
 
-import dalvik.system.DelegateLastClassLoader;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class rs3 {
-    public static /* synthetic */ DelegateLastClassLoader a(ClassLoader classLoader, String str) {
-        return new DelegateLastClassLoader(str, classLoader);
-    }
+public interface rs3 {
+    UUID a();
 
-    public static /* synthetic */ void b() {
-    }
+    boolean b();
+
+    void c(us3 us3Var);
+
+    void d(us3 us3Var);
+
+    int e();
+
+    boolean f(String str);
+
+    qs3 g();
+
+    qs4 h();
 }

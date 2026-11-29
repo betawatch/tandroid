@@ -1,86 +1,116 @@
 // default package
 
-import android.view.View;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.widget.Button;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class hga extends q74 {
-    public final qma X;
-    public final /* synthetic */ gga Y;
-    public final /* synthetic */ eja Z;
+public final class hga extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dha b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hga(eja ejaVar, gga ggaVar) {
-        super(100, false);
-        this.Z = ejaVar;
-        this.Y = ggaVar;
-        this.X = new qma();
+    public /* synthetic */ hga(dha dhaVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = dhaVar;
     }
 
-    @Override // q74
-    public final qma B1(int i) {
-        int i2;
-        int i3;
-        j79 adapter = this.Y.h.getAdapter();
-        eja ejaVar = this.Z;
-        tia[] tiaVarArr = ejaVar.w1;
-        TLRPC.Document F0 = (adapter != ejaVar.R || tiaVarArr[5].a.isEmpty()) ? null : ((r47) tiaVarArr[5].a.get(i)).F0();
-        qma qmaVar = this.X;
-        qmaVar.b = 100.0f;
-        qmaVar.a = 100.0f;
-        if (F0 != null) {
-            TLRPC.PhotoSize w = xb4.w(F0.thumbs, 90, false, null, false);
-            if (w != null && (i2 = w.w) != 0 && (i3 = w.h) != 0) {
-                qmaVar.a = i2;
-                qmaVar.b = i3;
-            }
-            ArrayList<TLRPC.DocumentAttribute> arrayList = F0.attributes;
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    qmaVar.a = documentAttribute.w;
-                    qmaVar.b = documentAttribute.h;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                dha dhaVar = this.b;
+                jm0 jm0Var = dhaVar.R2;
+                jm0Var.setBounds(0, (int) dhaVar.p2, getMeasuredWidth(), getMeasuredHeight());
+                jm0Var.draw(canvas);
+                canvas.save();
+                canvas.clipRect(0.0f, dhaVar.p2, getMeasuredWidth(), getMeasuredHeight());
+                super.dispatchDraw(canvas);
+                canvas.restore();
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                dha dhaVar = this.b;
+                hga hgaVar = dhaVar.m1;
+                float f = dhaVar.q2;
+                if (f != 0.0f && f != hgaVar.getTop() + dhaVar.q2) {
+                    ValueAnimator valueAnimator = dhaVar.r2;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    float top = dhaVar.q2 - (hgaVar.getTop() + dhaVar.p2);
+                    dhaVar.p2 = top;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
+                    dhaVar.r2 = ofFloat;
+                    ofFloat.addUpdateListener(new o69(this, (byte) 27));
+                    dhaVar.r2.setInterpolator(r53.f);
+                    dhaVar.r2.setDuration(200L);
+                    dhaVar.r2.start();
+                    dhaVar.q2 = 0.0f;
+                }
+                dhaVar.N1[1].setTranslationY((-(hgaVar.getMeasuredHeight() - hm.L(48.0f))) + dhaVar.p2 + dhaVar.o2 + ((1.0f - getAlpha()) * (hgaVar.getMeasuredHeight() - hm.L(48.0f))));
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(nd6.G(this.b.P1.m(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 0:
+                super.setAlpha(f);
+                invalidate();
+                break;
+            default:
+                super.setAlpha(f);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                if (i != 0) {
+                    this.b.N1[1].setTranslationY(0.0f);
                     break;
                 }
-            }
+                break;
+            default:
+                super.setVisibility(i);
+                break;
         }
-        return qmaVar;
-    }
-
-    @Override // u55, q79
-    public final void S(oh2 oh2Var, c89 c89Var, View view, v4 v4Var) {
-        super.S(oh2Var, c89Var, view, v4Var);
-        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-        AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
-        wz4 wz4Var = collectionItemInfo != null ? new wz4(collectionItemInfo) : null;
-        if (wz4Var != null) {
-            AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) wz4Var.a;
-            if (collectionItemInfo2.isHeading()) {
-                accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
-            }
-        }
-    }
-
-    @Override // x46
-    public final void y0(c89 c89Var, int[] iArr) {
-        super.y0(c89Var, iArr);
-        gga ggaVar = this.Y;
-        int i = ggaVar.F;
-        if (i == 0 || eja.j0(i)) {
-            iArr[1] = Math.max(iArr[1], kja.a(1) << 1);
-        } else if (ggaVar.F == 1) {
-            iArr[1] = Math.max(iArr[1], hl.L(56.0f) << 1);
-        }
-    }
-
-    @Override // q79
-    public final int z() {
-        if (this.Y.h.getAdapter() != this.Z.R) {
-            return 0;
-        }
-        return A();
     }
 }

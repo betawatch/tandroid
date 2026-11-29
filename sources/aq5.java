@@ -1,51 +1,41 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Set;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class aq5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ vg8 a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ v01 c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ ja9 e;
-    public final /* synthetic */ bq5 f;
-
-    public aq5(bq5 bq5Var, vg8 vg8Var, float f, v01 v01Var, boolean z, ja9 ja9Var) {
-        this.f = bq5Var;
-        this.a = vg8Var;
-        this.b = f;
-        this.c = v01Var;
-        this.d = z;
-        this.e = ja9Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class aq5 extends oq5 {
+    public static aq5 g(HashMap hashMap) {
+        Set entrySet = hashMap.entrySet();
+        zp5 zp5Var = new zp5(entrySet != null ? entrySet.size() : 4);
+        zp5Var.G(entrySet);
+        return zp5Var.E();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        oa9 oa9Var;
-        bq5 bq5Var = this.f;
-        bq5Var.x = null;
-        j18 j18Var = new j18(new vg8[]{this.a});
-        pa9 pa9Var = bq5Var.a;
-        int currentColor = pa9Var.getCurrentColor();
-        float f = this.b * 1.0f;
-        j18Var.c = currentColor;
-        j18Var.d = f;
-        v01 v01Var = this.c;
-        j18Var.e = v01Var;
-        v01Var.getClass();
-        int currentColor2 = v01Var instanceof r01 ? -1 : pa9Var.getCurrentColor();
-        nx7 painting = pa9Var.getPainting();
-        boolean z = this.d;
-        painting.c(j18Var, currentColor2, z, null);
-        if (z && (oa9Var = pa9Var.a) != null) {
-            oa9Var.O();
+    @Override // oq5
+    /* renamed from: f */
+    public final eq5 values() {
+        ac9 ac9Var = ((ac9) this).n;
+        wq5 wq5Var = ac9Var.b;
+        if (wq5Var != null) {
+            return wq5Var;
         }
-        ja9 ja9Var = this.e;
-        if (ja9Var != null) {
-            ja9Var.run();
+        ec9 d = ac9Var.d();
+        ac9Var.b = d;
+        return d;
+    }
+
+    @Override // oq5, java.util.Map
+    public final Collection values() {
+        ac9 ac9Var = ((ac9) this).n;
+        wq5 wq5Var = ac9Var.b;
+        if (wq5Var != null) {
+            return wq5Var;
         }
+        ec9 d = ac9Var.d();
+        ac9Var.b = d;
+        return d;
     }
 }

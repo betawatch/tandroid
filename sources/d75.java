@@ -1,20 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class d75 extends zb3 {
-    public final /* synthetic */ j95 F;
+import org.telegram.tgnet.TLRPC;
 
-    public d75(j95 j95Var) {
-        this.F = j95Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class d75 implements e75 {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ n3d b;
+
+    public d75(boolean[] zArr, n3d n3dVar) {
+        this.a = zArr;
+        this.b = n3dVar;
     }
 
-    @Override // zb3
-    public final void P(f89 f89Var) {
-        j95 j95Var = this.F;
-        j95Var.J1.invalidate();
-        j95Var.T3.invalidate();
-        j95Var.b.invalidate();
-        j95Var.G1();
+    @Override // e75
+    public final void a() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        this.b.a();
+    }
+
+    @Override // e75
+    public final void b() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        this.b.b();
+    }
+
+    public final void c() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        n3d n3dVar = this.b;
+        n3dVar.b.b(4, null, n3dVar.c);
+    }
+
+    public final void d(TLRPC.WidgetQueryType widgetQueryType) {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        n3d n3dVar = this.b;
+        r3d.x(n3dVar.a, n3dVar.b, n3dVar.c, widgetQueryType, n3dVar.d);
     }
 }

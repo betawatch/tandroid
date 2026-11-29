@@ -1,43 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
 public final class km7 {
-    public float a;
-    public float b;
-    public vpa c;
-    public final /* synthetic */ lm7 d;
+    public final int a;
+    public final boolean b;
 
-    public km7(lm7 lm7Var, float f, float f2) {
-        this.d = lm7Var;
-        this.a = f;
-        this.b = f2;
-    }
-
-    public final void a(float f) {
-        this.b = f;
-        if (this.c == null) {
-            vpa vpaVar = new vpa(new xk4(this.a));
-            this.c = vpaVar;
-            vpaVar.m = bp1.j(f, 460.0f, 1.0f);
-            this.c.f(0.001f);
-            this.c.b(new i10(this, (byte) 8));
-            this.c.a(new iw0(this, (byte) 5));
-        }
-        vpa vpaVar2 = this.c;
-        if (!vpaVar2.f) {
-            float f2 = this.a;
-            if (f2 == f) {
-                return;
-            }
-            vpaVar2.b = f2;
-            vpaVar2.c = true;
-        }
-        vpaVar2.c(f);
-    }
-
-    public final boolean b() {
-        vpa vpaVar = this.c;
-        return vpaVar != null && vpaVar.f;
+    public km7(int i, int i2, boolean z) {
+        this.a = i2;
+        this.b = z;
     }
 }

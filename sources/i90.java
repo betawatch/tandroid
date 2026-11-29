@@ -1,45 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class i90 extends wz2 {
-    public final j90 a;
-    public final String b;
-    public final String c;
-    public final long d;
+import java.util.List;
 
-    public i90(j90 j90Var, String str, String str2, long j) {
-        this.a = j90Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class i90 extends k03 {
+    public final List a;
+    public final String b;
+
+    public i90(String str, List list) {
+        this.a = list;
         this.b = str;
-        this.c = str2;
-        this.d = j;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof wz2)) {
+        if (!(obj instanceof k03)) {
             return false;
         }
-        i90 i90Var = (i90) ((wz2) obj);
-        return this.a.equals(i90Var.a) && this.b.equals(i90Var.b) && this.c.equals(i90Var.c) && this.d == i90Var.d;
+        i90 i90Var = (i90) ((k03) obj);
+        if (!this.a.equals(i90Var.a)) {
+            return false;
+        }
+        String str = i90Var.b;
+        String str2 = this.b;
+        return str2 == null ? str == null : str2.equals(str);
     }
 
     public final int hashCode() {
-        int hashCode = (((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
-        long j = this.d;
-        return hashCode ^ ((int) ((j >>> 32) ^ j));
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        String str = this.b;
+        return hashCode ^ (str == null ? 0 : str.hashCode());
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutVariant=");
+        StringBuilder sb = new StringBuilder("FilesPayload{files=");
         sb.append(this.a);
-        sb.append(", parameterKey=");
-        sb.append(this.b);
-        sb.append(", parameterValue=");
-        sb.append(this.c);
-        sb.append(", templateVersion=");
-        return qu6.p(sb, this.d, "}");
+        sb.append(", orgId=");
+        return b10.k(sb, this.b, "}");
     }
 }

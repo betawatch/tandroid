@@ -1,74 +1,32 @@
 // default package
 
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import java.util.concurrent.locks.ReentrantLock;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class b6d extends b99 {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b6d implements rfc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ b6d(Object obj, Looper looper, byte b) {
-        super(looper, (byte) 1);
+    public /* synthetic */ b6d(Object obj, byte b) {
         this.a = b;
         this.b = obj;
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        switch (this.a) {
+    @Override // rfc
+    public final void a(Object obj) {
+        byte b;
+        byte b2 = this.a;
+        Object obj2 = this.b;
+        switch (b2) {
             case 0:
-                d6d d6dVar = (d6d) this.b;
-                int i = message.what;
-                if (i == 1) {
-                    ReentrantLock reentrantLock = d6dVar.b;
-                    reentrantLock.lock();
-                    try {
-                        if (d6dVar.e()) {
-                            d6dVar.i();
-                        }
-                        return;
-                    } finally {
-                        reentrantLock.unlock();
-                    }
+                d6d d6dVar = (d6d) obj2;
+                if (((oz5) obj) == oz5.d && ((b = d6dVar.s) == 2 || b == 3)) {
+                    d6dVar.s = (byte) 1;
                 }
-                if (i == 2) {
-                    d6dVar.g();
-                    return;
-                }
-                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                sb.append("Unknown message id: ");
-                sb.append(i);
-                Log.w("GoogleApiClientImpl", sb.toString());
-                return;
+                d6dVar.h.run();
+                break;
             default:
-                int i2 = message.what;
-                if (i2 != 1) {
-                    if (i2 == 2) {
-                        throw ((RuntimeException) message.obj);
-                    }
-                    StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 20);
-                    sb2.append("Unknown message id: ");
-                    sb2.append(i2);
-                    Log.w("GACStateManager", sb2.toString());
-                    return;
-                }
-                h6d h6dVar = (h6d) message.obj;
-                i6d i6dVar = (i6d) this.b;
-                h6dVar.getClass();
-                i6dVar.a.lock();
-                try {
-                    if (i6dVar.m == h6dVar.a) {
-                        h6dVar.a();
-                    }
-                    return;
-                } finally {
-                    i6dVar.a.unlock();
-                }
+                ((xg3) obj2).m0(true);
+                break;
         }
     }
 }

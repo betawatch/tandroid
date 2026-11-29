@@ -1,187 +1,106 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.text.Spannable;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.c;
-import org.telegram.utils.twidget.z;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ck2 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ck2 extends NestedScrollView {
+    public boolean W;
+    public final /* synthetic */ gk2 a0;
 
-    public /* synthetic */ ck2(lk2 lk2Var, long j, ik2 ik2Var, int i, boolean z, um4 um4Var) {
-        this.e = lk2Var;
-        this.c = j;
-        this.f = ik2Var;
-        this.b = i;
-        this.d = z;
-        this.h = um4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ck2(gk2 gk2Var, Activity activity) {
+        super(activity);
+        this.a0 = gk2Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:84:0x018a A[Catch: all -> 0x01aa, TryCatch #0 {, blocks: (B:62:0x0133, B:64:0x013d, B:66:0x0149, B:68:0x0151, B:71:0x0158, B:73:0x015e, B:75:0x0168, B:81:0x0172, B:82:0x0179, B:84:0x018a, B:86:0x0193, B:88:0x0199, B:89:0x01a4, B:93:0x01a6), top: B:61:0x0133 }] */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x0199 A[Catch: all -> 0x01aa, TryCatch #0 {, blocks: (B:62:0x0133, B:64:0x013d, B:66:0x0149, B:68:0x0151, B:71:0x0158, B:73:0x015e, B:75:0x0168, B:81:0x0172, B:82:0x0179, B:84:0x018a, B:86:0x0193, B:88:0x0199, B:89:0x01a4, B:93:0x01a6), top: B:61:0x0133 }] */
-    @Override // java.lang.Runnable
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        gk2 gk2Var = this.a0;
+        int scrollY = (int) ((getScrollY() + (gk2Var.q1 - gk2Var.t0)) - getTranslationY());
+        Drawable drawable = gk2Var.l1;
+        drawable.setBounds(0, scrollY, getMeasuredWidth(), hm.L(19.0f) + gk2Var.n1.getMeasuredHeight() + scrollY + gk2Var.t0);
+        drawable.draw(canvas);
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            gk2 gk2Var = this.a0;
+            if (gk2Var.q1 != 0 && motionEvent.getY() < gk2Var.q1) {
+                gk2Var.dismiss();
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a0.E0();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0049  */
+    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
-        boolean z;
-        q0d q0dVar;
-        TLRPC.User user;
-        switch (this.a) {
-            case 0:
-                lk2 lk2Var = (lk2) this.e;
-                long j = this.c;
-                ik2 ik2Var = (ik2) this.f;
-                int i = this.b;
-                boolean z2 = this.d;
-                um4 um4Var = (um4) this.h;
-                synchronized (mk2.d) {
-                    Spannable spannable = (Spannable) lk2Var.a.get();
-                    if (spannable == null || lk2Var.b.get(Long.valueOf(j)) != ik2Var) {
-                        return;
-                    }
-                    String str = ik2Var.a;
-                    if (i <= spannable.length() && i == str.length()) {
-                        for (int i2 = 0; i2 < str.length(); i2++) {
-                            if (spannable.charAt(i2) == str.charAt(i2)) {
-                            }
-                        }
-                        z = true;
-                        if (z && !z2) {
-                            mk2.a(spannable, i, (j26) um4Var.b);
-                        }
-                        lk2Var.b.remove(Long.valueOf(j));
-                        if (lk2Var.b.isEmpty()) {
-                            mk2.e.remove(lk2Var);
-                            if (spannable instanceof gk2) {
-                                ((gk2) spannable).a = true;
-                            }
-                        }
-                        if (z) {
-                            jn7.e().k(jn7.l4, new Object[0]);
-                        }
-                        return;
-                    }
-                    z = false;
-                    if (z) {
-                        mk2.a(spannable, i, (j26) um4Var.b);
-                    }
-                    lk2Var.b.remove(Long.valueOf(j));
-                    if (lk2Var.b.isEmpty()) {
-                    }
-                    if (z) {
-                    }
-                    return;
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        gk2 gk2Var = this.a0;
+        measureChildWithMargins(gk2Var.n1, i, 0, i2, 0);
+        int measuredHeight = gk2Var.n1.getMeasuredHeight();
+        int i3 = (size / 5) * 3;
+        int i4 = size - i3;
+        if (!gk2Var.p1 && measuredHeight - i4 >= hm.L(90.0f)) {
+            if (measuredHeight >= hm.L(90.0f) + (size / 2)) {
+                int L = hm.L(108.0f) + (measuredHeight / 2);
+                if (i4 < L) {
+                    i3 = size - L;
                 }
-            case 1:
-                VoIPPreNotificationService.lambda$show$1((Intent) this.e, (TL_phone.PhoneCall) this.f, (Context) this.h, this.b, this.c, this.d);
-                return;
-            default:
-                z zVar = (z) this.e;
-                int i3 = this.b;
-                long j2 = this.c;
-                JSONObject jSONObject = (JSONObject) this.f;
-                String str2 = (String) this.h;
-                boolean z3 = this.d;
-                if (zVar.A || (q0dVar = zVar.R) == null) {
-                    return;
+                if (getPaddingTop() != i3) {
+                    this.W = true;
+                    setPadding(0, i3, 0, 0);
+                    this.W = false;
                 }
-                if (i3 != 19) {
-                    z3f z3fVar = q0dVar.d;
-                    if (z3fVar == null) {
-                        q0dVar.b(3, null, j2);
-                        return;
-                    }
-                    z3fVar.getClass();
-                    h0d g = k0d.g(q0dVar);
-                    if (g == null || !g.i || (z3 && !k0d.G(g))) {
-                        q0dVar.b(3, null, j2);
-                        return;
-                    }
-                    TLRPC.TL_widgetQueryTypeData tL_widgetQueryTypeData = new TLRPC.TL_widgetQueryTypeData();
-                    tL_widgetQueryTypeData.with_wallet = z3;
-                    k0d.x(g, q0dVar, j2, tL_widgetQueryTypeData, str2.getBytes(StandardCharsets.UTF_8));
-                    return;
-                }
-                if (q0dVar.d == null) {
-                    q0dVar.b(3, null, j2);
-                    return;
-                }
-                h0d g2 = k0d.g(q0dVar);
-                if (g2 != null) {
-                    long j3 = g2.n;
-                    if (j3 != 0) {
-                        user = uc7.s1(g2.b).X1(Long.valueOf(j3));
-                        e S = LaunchActivity.S();
-                        if (g2 != null || !k0d.G(g2) || user == null || !user.bot) {
-                            q0dVar.b(5, null, j2);
-                            return;
-                        }
-                        if (S == null || S.getContext() == null) {
-                            q0dVar.b(3, null, j2);
-                            return;
-                        }
-                        byte[] bytes = jSONObject.optString("data").getBytes(StandardCharsets.UTF_8);
-                        Context context = S.getContext();
-                        int i4 = g2.b;
-                        vnb resourceProvider = S.getResourceProvider();
-                        g0d g0dVar = new g0d(g2, q0dVar, j2, bytes);
-                        ArrayList arrayList = o55.a;
-                        l55 l55Var = new l55(new boolean[]{false}, g0dVar);
-                        c C = c.C(i4);
-                        boolean[] zArr = {false};
-                        st stVar = new st((Object) zArr, (Object) context, i4, (Object) user, (Object) jSONObject, (Object) resourceProvider, (Object) l55Var, (byte) 7);
-                        if (C.M()) {
-                            stVar.run();
-                            return;
-                        }
-                        o55.a.add(stVar);
-                        C.A0(stVar);
-                        hl.d3(new re4((Object) stVar, (Object) zArr, (Object) l55Var, (byte) 20), 10000L);
-                        return;
-                    }
-                }
-                user = null;
-                e S2 = LaunchActivity.S();
-                if (g2 != null) {
-                }
-                q0dVar.b(5, null, j2);
-                return;
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+            }
         }
+        i3 = size - measuredHeight;
+        if (getPaddingTop() != i3) {
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
     }
 
-    public /* synthetic */ ck2(Intent intent, TL_phone.PhoneCall phoneCall, Context context, int i, long j, boolean z) {
-        this.e = intent;
-        this.f = phoneCall;
-        this.h = context;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        this.a0.E0();
     }
 
-    public /* synthetic */ ck2(z zVar, int i, long j, JSONObject jSONObject, String str, boolean z) {
-        this.e = zVar;
-        this.b = i;
-        this.c = j;
-        this.f = jSONObject;
-        this.h = str;
-        this.d = z;
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.a0.J && super.onTouchEvent(motionEvent);
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.W) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.a0.E0();
     }
 }

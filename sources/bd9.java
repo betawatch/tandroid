@@ -1,61 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class bd9 extends a8c {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class bd9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hd9 b;
 
-    static {
-        a8c.h(new bd9());
+    public /* synthetic */ bd9(hd9 hd9Var, byte b) {
+        this.a = b;
+        this.b = hd9Var;
     }
 
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        cd9 cd9Var = (cd9) view;
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) b8cVar.H;
-        int i = b8cVar.A;
-        String str = (String) b8cVar.m;
-        boolean z2 = b8cVar.e;
-        vnb vnbVar = cd9Var.P;
-        e29 e29Var = cd9Var.c;
-        ad9 ad9Var = cd9Var.b0;
-        if (ad9Var == null || cd9Var.a0 != stargiftattributepattern.document.id) {
-            cd9Var.a0 = stargiftattributepattern.document.id;
-            if (ad9Var != null) {
-                ad9Var.o(e29Var);
-            }
-            ad9 ad9Var2 = new ad9(3, cd9Var.W, stargiftattributepattern.document);
-            cd9Var.b0 = ad9Var2;
-            yob.x(cd9Var, ad9Var2, aob.E8, vnbVar, PorterDuff.Mode.SRC_IN);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hd9 hd9Var = this.b;
+        switch (b) {
+            case 0:
+                gd9 gd9Var = hd9Var.a;
+                if (gd9Var != null) {
+                    gd9Var.r();
+                    break;
+                }
+                break;
+            case 1:
+                hd9Var.c.a(hd9Var.r);
+                fd9 fd9Var = hd9Var.d;
+                fd9Var.getClass();
+                fd9Var.postRunnable(new ed9(fd9Var, (byte) 1));
+                hd9Var.d = null;
+                break;
+            default:
+                hd9Var.c.q(hd9Var.y);
+                break;
         }
-        if (e29Var.isAttachedToWindow()) {
-            cd9Var.b0.b(e29Var);
-        }
-        CharSequence charSequence = stargiftattributepattern.name;
-        if (!TextUtils.isEmpty(str)) {
-            charSequence = hl.u1(charSequence, str, vnbVar);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-            spannableStringBuilder.append((CharSequence) "  ");
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder.setSpan(new y7c(hl.o()), length, spannableStringBuilder.length(), 33);
-            charSequence = spannableStringBuilder;
-        }
-        cd9Var.j(charSequence, 0, cd9Var.b0);
-        cd9Var.setChecked(z2);
-    }
-
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new cd9(i, vnbVar, context);
     }
 }

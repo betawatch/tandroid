@@ -1,81 +1,164 @@
 // default package
 
-import android.database.DataSetObserver;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.ScaleGestureDetector;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class u43 extends DataSetObserver {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class u43 {
+    public final ScaleGestureDetector a;
+    public i53 b;
+    public float c;
+    public float d;
+    public final float f;
+    public VelocityTracker g;
+    public boolean h;
+    public long k;
+    public boolean l;
+    public final float e = hm.L(1.0f);
+    public int i = -1;
+    public int j = 0;
 
-    public /* synthetic */ u43(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public u43(Context context) {
+        this.f = ViewConfiguration.get(context).getScaledMinimumFlingVelocity();
+        this.a = new ScaleGestureDetector(context, new t43(this, (byte) 0));
     }
 
-    @Override // android.database.DataSetObserver
-    public final void onChanged() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                gfb gfbVar = (gfb) obj;
-                gfbVar.a = true;
-                gfbVar.notifyDataSetChanged();
-                break;
-            case 1:
-                s76 s76Var = (s76) obj;
-                if (s76Var.P.isShowing()) {
-                    s76Var.g();
-                    break;
-                }
-                break;
-            case 2:
-                yr8 yr8Var = (yr8) obj;
-                ProfileActivity profileActivity = yr8Var.n;
-                int realCount = profileActivity.o0.getRealCount();
-                if (profileActivity.B0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.N.F) {
-                    profileActivity.B0 = (byte) 1;
-                }
-                yr8Var.a(false);
-                yr8Var.b(1.0f);
-                if (profileActivity.r0 != null) {
-                    if (!profileActivity.T0.y()) {
-                        yr8Var.c();
-                        break;
-                    } else {
-                        hl.d3(new uk8(yr8Var, (byte) 10), 500L);
-                        break;
-                    }
-                }
-                break;
-            default:
-                ((fic) obj).f();
-                break;
+    public final void a(MotionEvent motionEvent) {
+        float x;
+        float y;
+        float x2;
+        float y2;
+        float x3;
+        float y3;
+        h53 h53Var;
+        this.a.onTouchEvent(motionEvent);
+        int action = motionEvent.getAction() & op7.d4;
+        if (action == 0) {
+            this.i = motionEvent.getPointerId(0);
+            this.k = SystemClock.elapsedRealtime();
+        } else if (action == 1 || action == 3) {
+            if (!this.h && SystemClock.elapsedRealtime() - this.k < 800 && (h53Var = this.b.N) != null) {
+                h53Var.Y0();
+            }
+            this.i = -1;
+        } else if (action == 6) {
+            int action2 = (motionEvent.getAction() & 65280) >> 8;
+            if (motionEvent.getPointerId(action2) == this.i) {
+                int i = action2 == 0 ? 1 : 0;
+                this.i = motionEvent.getPointerId(i);
+                this.c = motionEvent.getX(i);
+                this.d = motionEvent.getY(i);
+            }
         }
-    }
-
-    @Override // android.database.DataSetObserver
-    public final void onInvalidated() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                gfb gfbVar = (gfb) obj;
-                gfbVar.a = false;
-                gfbVar.notifyDataSetInvalidated();
-                break;
-            case 1:
-                ((s76) obj).dismiss();
-                break;
-            case 2:
-            default:
-                super.onInvalidated();
-                break;
-            case 3:
-                ((fic) obj).f();
-                break;
+        int i2 = this.i;
+        if (i2 == -1) {
+            i2 = 0;
+        }
+        this.j = motionEvent.findPointerIndex(i2);
+        int action3 = motionEvent.getAction();
+        if (action3 != 0) {
+            if (action3 == 1) {
+                if (this.h) {
+                    if (this.g != null) {
+                        try {
+                            x3 = motionEvent.getX(this.j);
+                        } catch (Exception unused) {
+                            x3 = motionEvent.getX();
+                        }
+                        this.c = x3;
+                        try {
+                            y3 = motionEvent.getY(this.j);
+                        } catch (Exception unused2) {
+                            y3 = motionEvent.getY();
+                        }
+                        this.d = y3;
+                        this.g.addMovement(motionEvent);
+                        this.g.computeCurrentVelocity(1000);
+                        if (Math.max(Math.abs(this.g.getXVelocity()), Math.abs(this.g.getYVelocity())) >= this.f) {
+                            this.b.getClass();
+                        }
+                    }
+                    this.h = false;
+                }
+                VelocityTracker velocityTracker = this.g;
+                if (velocityTracker != null) {
+                    velocityTracker.recycle();
+                    this.g = null;
+                }
+                this.l = false;
+                return;
+            }
+            if (action3 != 2) {
+                if (action3 == 3) {
+                    VelocityTracker velocityTracker2 = this.g;
+                    if (velocityTracker2 != null) {
+                        velocityTracker2.recycle();
+                        this.g = null;
+                    }
+                    this.l = false;
+                    this.h = false;
+                    return;
+                }
+                return;
+            }
+        }
+        if (!this.l) {
+            VelocityTracker obtain = VelocityTracker.obtain();
+            this.g = obtain;
+            if (obtain != null) {
+                obtain.addMovement(motionEvent);
+            }
+            try {
+                x2 = motionEvent.getX(this.j);
+            } catch (Exception unused3) {
+                x2 = motionEvent.getX();
+            }
+            this.c = x2;
+            try {
+                y2 = motionEvent.getY(this.j);
+            } catch (Exception unused4) {
+                y2 = motionEvent.getY();
+            }
+            this.d = y2;
+            this.h = false;
+            this.l = true;
+            return;
+        }
+        try {
+            x = motionEvent.getX(this.j);
+        } catch (Exception unused5) {
+            x = motionEvent.getX();
+        }
+        try {
+            y = motionEvent.getY(this.j);
+        } catch (Exception unused6) {
+            y = motionEvent.getY();
+        }
+        float f = x - this.c;
+        float f2 = y - this.d;
+        boolean z = this.h;
+        if (!z) {
+            boolean z2 = ((float) Math.sqrt((double) ((f2 * f2) + (f * f)))) >= this.e;
+            this.h = z2;
+            z = z2;
+        }
+        if (z) {
+            i53 i53Var = this.b;
+            if (!i53Var.G) {
+                i53Var.M.g(f, f2);
+                i53Var.r(false);
+            }
+            this.c = x;
+            this.d = y;
+            VelocityTracker velocityTracker3 = this.g;
+            if (velocityTracker3 != null) {
+                velocityTracker3.addMovement(motionEvent);
+            }
         }
     }
 }

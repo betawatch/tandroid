@@ -1,27 +1,22 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class q70 implements zq7 {
+public final class q70 implements et7 {
     public static final q70 a = new q70();
-    public static final sa4 b = sa4.c("packageName");
-    public static final sa4 c = sa4.c("versionName");
-    public static final sa4 d = sa4.c("appBuildVersion");
-    public static final sa4 e = sa4.c("deviceManufacturer");
-    public static final sa4 f = sa4.c("currentProcessDetails");
-    public static final sa4 g = sa4.c("appProcessDetails");
+    public static final vb4 b = vb4.c("platform");
+    public static final vb4 c = vb4.c("version");
+    public static final vb4 d = vb4.c("buildVersion");
+    public static final vb4 e = vb4.c("jailbroken");
 
-    @Override // l34
+    @Override // q44
     public final void a(Object obj, Object obj2) {
-        yj yjVar = (yj) obj;
-        ar7 ar7Var = (ar7) obj2;
-        ar7Var.a(b, yjVar.a);
-        ar7Var.a(c, yjVar.b);
-        ar7Var.a(d, yjVar.c);
-        ar7Var.a(e, Build.MANUFACTURER);
-        ar7Var.a(f, yjVar.d);
-        ar7Var.a(g, yjVar.e);
+        e13 e13Var = (e13) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.e(b, ((ma0) e13Var).a);
+        ma0 ma0Var = (ma0) e13Var;
+        ft7Var.a(c, ma0Var.b);
+        ft7Var.a(d, ma0Var.c);
+        ft7Var.d(e, ma0Var.d);
     }
 }

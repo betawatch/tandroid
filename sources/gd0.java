@@ -1,153 +1,130 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.animation.DecelerateInterpolator;
+import android.text.Spannable;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class gd0 extends Drawable {
+public final class gd0 extends ReplacementSpan {
     public final Paint a;
-    public boolean b;
-    public long c;
+    public final ImageReceiver b;
+    public final rc0 c;
     public float d;
-    public float e;
-    public int f;
-    public final boolean g;
-    public final DecelerateInterpolator h;
-    public int i;
-    public int j;
-    public float k;
-    public short l;
+    public final int e;
+    public View f;
+    public boolean h;
+    public final xd n;
+    public float r;
+    public int s;
+    public boolean w;
 
-    public gd0(boolean z) {
+    public gd0(float f, int i, View view) {
+        this.h = true;
+        this.n = new xd(this, (byte) 2);
+        this.s = op7.d4;
+        this.w = true;
+        this.e = i;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.b = imageReceiver;
+        imageReceiver.K0 = true;
+        this.c = new rc0((wqb) null);
+        imageReceiver.q0(hm.L(f));
+        this.d = f;
         Paint paint = new Paint(1);
         this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.h = new DecelerateInterpolator();
-        this.i = -1;
-        this.j = -9079435;
-        this.k = 300.0f;
-        paint.setStrokeWidth(hl.L(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(hl.L(2.0f));
-        paint2.setColor(-65536);
-        this.g = z;
+        paint.setShadowLayer(hm.L(1.0f), 0.0f, hm.L(0.66f), 855638016);
+        d(view);
     }
 
-    public final void a(int i) {
-        this.i = i;
-        invalidateSelf();
-    }
-
-    public final void b(int i) {
-        this.j = i;
-        invalidateSelf();
-    }
-
-    public final void c(boolean z, float f) {
-        this.c = 0L;
-        float f2 = this.e;
-        if (f2 == 1.0f) {
-            this.b = true;
-        } else if (f2 == 0.0f) {
-            this.b = false;
+    public static void a(CharSequence charSequence, xnb xnbVar) {
+        if (charSequence == null || !(charSequence instanceof Spannable)) {
+            return;
         }
-        this.c = 0L;
-        if (z) {
-            float f3 = this.k;
-            if (f2 < f) {
-                this.f = (int) (f2 * f3);
-            } else {
-                this.f = (int) ((1.0f - f2) * f3);
-            }
-            this.c = System.currentTimeMillis();
-            this.d = f;
+        Spannable spannable = (Spannable) charSequence;
+        for (gd0 gd0Var : (gd0[]) spannable.getSpans(0, spannable.length(), gd0.class)) {
+            gd0Var.d(xnbVar);
+        }
+    }
+
+    public final void b(TLRPC.Chat chat) {
+        rc0 rc0Var = this.c;
+        rc0Var.p(chat);
+        this.b.U(chat, rc0Var, null);
+    }
+
+    public final void c(long j) {
+        int i = this.e;
+        if (j >= 0) {
+            e(ye7.t1(i).Y1(Long.valueOf(j)));
         } else {
-            this.e = f;
-            this.d = f;
+            b(ye7.t1(i).N0(Long.valueOf(-j)));
         }
-        invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.e != this.d) {
-            if (this.c != 0) {
-                int currentTimeMillis = this.f + ((int) (System.currentTimeMillis() - this.c));
-                this.f = currentTimeMillis;
-                float f = currentTimeMillis;
-                float f2 = this.k;
-                if (f >= f2) {
-                    this.e = this.d;
-                } else {
-                    float f3 = this.e;
-                    float f4 = this.d;
-                    DecelerateInterpolator decelerateInterpolator = this.h;
-                    float f5 = f / f2;
-                    if (f3 < f4) {
-                        this.e = decelerateInterpolator.getInterpolation(f5) * this.d;
-                    } else {
-                        this.e = 1.0f - decelerateInterpolator.getInterpolation(f5);
-                    }
+    public final void d(View view) {
+        View view2 = this.f;
+        if (view2 != view) {
+            xd xdVar = this.n;
+            ImageReceiver imageReceiver = this.b;
+            if (view2 != null) {
+                view2.removeOnAttachStateChangeListener(xdVar);
+                if (this.f.isAttachedToWindow() && !view.isAttachedToWindow()) {
+                    imageReceiver.K();
                 }
             }
-            this.c = System.currentTimeMillis();
-            invalidateSelf();
+            View view3 = this.f;
+            if ((view3 == null || !view3.isAttachedToWindow()) && view != null && view.isAttachedToWindow()) {
+                imageReceiver.I();
+            }
+            this.f = view;
+            imageReceiver.p0(view);
+            if (view != null) {
+                view.addOnAttachStateChangeListener(xdVar);
+            }
         }
-        int f6 = vm2.f(this.e, this.i, this.j);
-        Paint paint = this.a;
-        paint.setColor(f6);
-        canvas.save();
-        canvas.translate(hl.L(24.0f) / 2.0f, hl.L(24.0f) / 2.0f);
-        short s = this.l;
-        if (s != 0) {
-            canvas.rotate(s);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        if (this.h) {
+            int i6 = this.s;
+            int alpha = paint.getAlpha();
+            Paint paint2 = this.a;
+            if (i6 != alpha) {
+                int alpha2 = paint.getAlpha();
+                this.s = alpha2;
+                paint2.setAlpha(alpha2);
+                paint2.setShadowLayer(hm.L(1.0f), 0.0f, hm.L(0.66f), brb.p1(this.s / 255.0f, 855638016));
+            }
+            canvas.drawCircle((hm.L(this.d) / 2.0f) + 0.0f + f, ((i3 + i5) / 2.0f) + this.r, hm.L(this.d) / 2.0f, paint2);
         }
-        float f7 = this.e;
-        canvas.translate(-hl.L(0.66f), 0.0f);
-        float f8 = this.e;
-        boolean z = this.b;
-        if (this.g) {
-            canvas.rotate((f8 * (z ? -180 : jn7.J2)) + 135.0f);
-            f7 = 1.0f;
-        } else {
-            canvas.rotate(f8 * (z ? -225 : 135));
-        }
-        float f9 = 1.0f - f7;
-        canvas.drawLine(hl.L(hl.R1(-6.75f, -8.0f, f7)), 0.0f, hl.L(8.0f) - ((paint.getStrokeWidth() / 2.0f) * f9), 0.0f, paint);
-        float L = hl.L(-0.25f);
-        float L2 = hl.L(hl.R1(7.0f, 8.0f, f7)) - ((paint.getStrokeWidth() / 4.0f) * f9);
-        float L3 = hl.L(hl.R1(-7.25f, 0.0f, f7));
-        canvas.drawLine(L3, -L, 0.0f, -L2, paint);
-        canvas.drawLine(L3, L, 0.0f, L2, paint);
-        canvas.restore();
+        float f2 = 0.0f + f;
+        float L = (((i3 + i5) / 2.0f) + this.r) - (hm.L(this.d) / 2.0f);
+        float L2 = hm.L(this.d);
+        float L3 = hm.L(this.d);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.i0(f2, L, L2, L3);
+        imageReceiver.setAlpha(this.w ? paint.getAlpha() / 255.0f : 1.0f);
+        imageReceiver.h(canvas, null);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return hl.L(24.0f);
+    public final void e(TLRPC.User user) {
+        rc0 rc0Var = this.c;
+        rc0Var.q(user);
+        this.b.U(user, rc0Var, null);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return hl.L(24.0f);
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return hm.L(this.d);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public gd0(int i, View view) {
+        this(18.0f, i, view);
     }
 }

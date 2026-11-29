@@ -1,166 +1,30 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oaa implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SessionsActivity b;
+public final class oaa extends LinearLayout {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
 
-    public /* synthetic */ oaa(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oaa(Context context, int i, int i2) {
+        super(context);
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 0;
-        final SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                hl.c3(new ux9(sessionsActivity, (byte) 17));
-                break;
-            case 1:
-                final byte b3 = 1;
-                hl.c3(new Runnable() { // from class: qaa
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        SessionsActivity sessionsActivity2 = sessionsActivity;
-                        switch (b4) {
-                            case 0:
-                                if (sessionsActivity2.getParentActivity() != null) {
-                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                        bs2.v(null, 2131754278, d31.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    } else {
-                                        bs2.v(null, 2131743534, d31.b0(sessionsActivity2), R.raw.error, 36);
-                                    }
-                                    sessionsActivity2.o0(false);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                    bs2.v(null, 2131754283, d31.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    sessionsActivity2.o0(false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                    bs2.v(null, 2131754283, d31.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    sessionsActivity2.o0(false);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                for (int i = 0; i < 4; i++) {
-                    yac h = yac.h(i);
-                    if (h.o()) {
-                        h.d = false;
-                        h.u(false);
-                        uc7.s1(i).k4(xea.e, xea.f);
-                        ConnectionsManager.getInstance(i).setUserId(h.e());
-                    }
-                }
-                break;
-            case 2:
-                final byte b4 = 2;
-                hl.c3(new Runnable() { // from class: qaa
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b42 = b4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        SessionsActivity sessionsActivity2 = sessionsActivity;
-                        switch (b42) {
-                            case 0:
-                                if (sessionsActivity2.getParentActivity() != null) {
-                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                        bs2.v(null, 2131754278, d31.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    } else {
-                                        bs2.v(null, 2131743534, d31.b0(sessionsActivity2), R.raw.error, 36);
-                                    }
-                                    sessionsActivity2.o0(false);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                    bs2.v(null, 2131754283, d31.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    sessionsActivity2.o0(false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                    bs2.v(null, 2131754283, d31.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    sessionsActivity2.o0(false);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                for (int i2 = 0; i2 < 4; i2++) {
-                    yac h2 = yac.h(i2);
-                    if (h2.o()) {
-                        h2.d = false;
-                        h2.u(false);
-                        uc7.s1(i2).k4(xea.e, xea.f);
-                        ConnectionsManager.getInstance(i2).setUserId(h2.e());
-                    }
-                }
-                break;
-            default:
-                hl.c3(new Runnable() { // from class: qaa
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b42 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        SessionsActivity sessionsActivity2 = sessionsActivity;
-                        switch (b42) {
-                            case 0:
-                                if (sessionsActivity2.getParentActivity() != null) {
-                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                        bs2.v(null, 2131754278, d31.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    } else {
-                                        bs2.v(null, 2131743534, d31.b0(sessionsActivity2), R.raw.error, 36);
-                                    }
-                                    sessionsActivity2.o0(false);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                    bs2.v(null, 2131754283, d31.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    sessionsActivity2.o0(false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                    bs2.v(null, 2131754283, d31.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    sessionsActivity2.o0(false);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-        }
+    @Override // android.view.View
+    public final int getSuggestedMinimumWidth() {
+        return hm.L(260.0f);
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), this.a), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), this.b), View.MeasureSpec.getMode(i2)));
     }
 }

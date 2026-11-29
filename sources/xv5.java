@@ -1,23 +1,430 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.os.Build;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class xv5 extends d79 {
-    public final /* synthetic */ bw5 f3;
+public final class xv5 extends View {
+    public final int[] E;
+    public final int[] F;
+    public final /* synthetic */ bw5 G;
+    public final Bitmap a;
+    public final Paint b;
+    public Bitmap c;
+    public final Paint d;
+    public final float e;
+    public final float f;
+    public final int h;
+    private final Path n;
+    public final RectF r;
+    public float s;
+    public float w;
+    public float x;
+    private final Path y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public xv5(bw5 bw5Var, Context context) {
-        super(context, null);
-        this.f3 = bw5Var;
+        super(context);
+        float f;
+        this.G = bw5Var;
+        this.n = new Path();
+        this.r = new RectF();
+        this.y = new Path();
+        this.E = new int[2];
+        this.F = new int[2];
+        View view = bw5Var.f;
+        Rect rect = bw5Var.z;
+        if (view == null || !(view.getParent() instanceof View)) {
+            this.e = 0.0f;
+            this.f = 0.0f;
+        } else {
+            this.e = view.getY() + ((View) view.getParent()).getY();
+            if (bw5Var.L) {
+                f = Math.min(hm.L(68.0f), Math.max(0.0f, view.getY() + ((View) view.getParent()).getY() + view.getHeight()));
+            } else {
+                f = 0.0f;
+            }
+            this.f = f;
+        }
+        this.h = co2.p(0, bw5Var.s);
+        if (bw5Var.t && (view instanceof xdc) && (bw5Var.c instanceof ProfileActivity)) {
+            this.b = new Paint(3);
+            Bitmap createBitmap = Bitmap.createBitmap(rect.width() + view.getWidth(), rect.height() + view.getHeight(), Bitmap.Config.ARGB_8888);
+            this.a = createBitmap;
+            Canvas canvas = new Canvas(createBitmap);
+            canvas.translate(rect.left, rect.top);
+            view.draw(canvas);
+        } else {
+            this.b = null;
+            this.a = null;
+        }
+        if (bw5Var.u || bw5Var.v) {
+            this.d = new Paint(3);
+            view.setAlpha(0.0f);
+            ViewGroup viewGroup = bw5Var.b;
+            iv4 iv4Var = new iv4((Object) this, (byte) 12);
+            if (viewGroup == null) {
+                ex9.d(iv4Var);
+            } else {
+                int i = ex9.P;
+                hm.j2(new xt9(viewGroup, iv4Var, (byte) 1), 15.0f);
+            }
+        }
     }
 
-    @Override // d79, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.f3.t1) {
+    public final /* synthetic */ void a(float f, float f2, Path path) {
+        this.y.addPath(path, f, f2);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:155:0x0259, code lost:
+    
+        if (r8 != 0.0f) goto L62;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r10v0, types: [android.view.View] */
+    /* JADX WARN: Type inference failed for: r11v40, types: [android.view.View] */
+    /* JADX WARN: Type inference failed for: r19v1 */
+    /* JADX WARN: Type inference failed for: r19v10 */
+    /* JADX WARN: Type inference failed for: r19v11 */
+    /* JADX WARN: Type inference failed for: r19v12 */
+    /* JADX WARN: Type inference failed for: r19v7 */
+    /* JADX WARN: Type inference failed for: r19v8 */
+    /* JADX WARN: Type inference failed for: r19v9 */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        ?? r19;
+        float f4;
+        float f5;
+        float f6;
+        float width;
+        int height;
+        int[] iArr;
+        int[] iArr2;
+        float f7;
+        int[] iArr3;
+        xv5 xv5Var;
+        int[] iArr4;
+        Canvas canvas2 = canvas;
+        bw5 bw5Var = this.G;
+        float[] fArr = bw5Var.o;
+        ?? r10 = bw5Var.f;
+        Rect rect = bw5Var.z;
+        super.onDraw(canvas);
+        float f8 = 255.0f;
+        float f9 = 0.0f;
+        if (this.c != null) {
+            canvas2.save();
+            float max = Math.max(getWidth() / this.c.getWidth(), getHeight() / this.c.getHeight());
+            canvas2.scale(max, max);
+            int i = (int) (this.x * 255.0f);
+            Paint paint = this.d;
+            paint.setAlpha(i);
+            canvas2.drawBitmap(this.c, 0.0f, 0.0f, paint);
+            canvas2.restore();
+        } else {
+            canvas2.drawColor(brb.p1(this.x, this.h));
+        }
+        if (bw5Var.t) {
+            float f10 = this.e;
+            Bitmap bitmap = this.a;
+            boolean z = true;
+            if (bitmap != null && (r10.getParent() instanceof View)) {
+                canvas2.save();
+                if (f10 < 1.0f) {
+                    canvas2.clipRect(-rect.left, (((-rect.top) + fArr[1]) - (f10 * (bw5Var.u ? 1.0f - this.x : 1.0f))) + 1.0f, getMeasuredWidth() + rect.right, getMeasuredHeight() + rect.bottom);
+                }
+                if (bw5Var.L) {
+                    bw5.B(r10, bw5Var.b, fArr);
+                    canvas2.translate(hm.R1(fArr[0], this.s, this.x), hm.R1(fArr[1], this.w, this.x));
+                } else {
+                    canvas2.translate(fArr[0], fArr[1]);
+                }
+                Drawable drawable = bw5Var.g;
+                if (drawable != null) {
+                    if (drawable.getIntrinsicWidth() <= 0 || bw5Var.g.getIntrinsicHeight() <= 0) {
+                        bw5Var.g.setBounds(-rect.left, -rect.top, r10.getWidth() + rect.right, r10.getHeight() + rect.bottom);
+                    } else {
+                        bw5Var.g.setBounds((((r10.getWidth() + rect.right) - bw5Var.g.getIntrinsicWidth()) / 2) + (-rect.left), (((r10.getHeight() + rect.bottom) - bw5Var.g.getIntrinsicHeight()) / 2) + (-rect.top), ((bw5Var.g.getIntrinsicWidth() + (r10.getWidth() + rect.right)) / 2) + (-rect.left), ((bw5Var.g.getIntrinsicHeight() + (r10.getHeight() + rect.bottom)) / 2) + (-rect.top));
+                    }
+                    bw5Var.g.draw(canvas2);
+                }
+                if (bw5Var.k > 0 || bw5Var.l > 0) {
+                    this.n.rewind();
+                    RectF rectF = hm.P;
+                    float f11 = -rect.left;
+                    float f12 = bw5Var.k;
+                    rectF.set((this.x * f12) + f11, (getAlpha() * f12) + (-rect.top), (bitmap.getWidth() + (-rect.left)) - (getAlpha() * bw5Var.k), (bitmap.getHeight() + (-rect.top)) - (getAlpha() * bw5Var.k));
+                    Path path = this.n;
+                    float f13 = bw5Var.l * this.x;
+                    path.addRoundRect(rectF, f13, f13, Path.Direction.CW);
+                    canvas2.clipPath(this.n);
+                }
+                Paint paint2 = this.b;
+                paint2.setAlpha(op7.d4);
+                canvas2.drawBitmap(bitmap, -rect.left, -rect.top, paint2);
+                canvas2.restore();
+                return;
+            }
+            if (r10 == 0 || !(r10.getParent() instanceof View)) {
+                return;
+            }
+            canvas2.save();
+            ArrayList arrayList = bw5Var.R;
+            int[] iArr5 = this.F;
+            int[] iArr6 = this.E;
+            if (arrayList != null) {
+                this.y.rewind();
+                getLocationInWindow(iArr5);
+                ArrayList arrayList2 = bw5Var.R;
+                int size = arrayList2.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList2.get(i2);
+                    i2++;
+                    float f14 = f8;
+                    ?? r11 = (View) obj;
+                    if (!r11.isShown() || r11.getAlpha() <= f9) {
+                        f8 = f14;
+                    } else {
+                        r11.getLocationInWindow(iArr6);
+                        boolean z2 = z;
+                        ((yv5) r11).f(new wv5(this, iArr6[0] - iArr5[0], iArr6[z2 ? 1 : 0] - iArr5[z2 ? 1 : 0], (byte) 0));
+                        f9 = f9;
+                        f8 = f14;
+                        z = z2 ? 1 : 0;
+                    }
+                }
+                f = f8;
+                boolean z3 = z;
+                r19 = z3;
+                if (!this.y.isEmpty()) {
+                    int i3 = Build.VERSION.SDK_INT;
+                    Path path2 = this.y;
+                    if (i3 >= 26) {
+                        canvas2.clipOutPath(path2);
+                        r19 = z3;
+                    } else {
+                        canvas2.clipPath(path2, Region.Op.DIFFERENCE);
+                        r19 = z3;
+                    }
+                }
+            } else {
+                f = 255.0f;
+                boolean z4 = true;
+                float f15 = this.f;
+                if (f10 >= 1.0f) {
+                    r19 = z4;
+                }
+                if (bw5Var.L) {
+                    canvas2.clipRect(-rect.left, hm.R1((((-rect.top) + fArr[1]) - (f10 * (bw5Var.u ? 1.0f - this.x : 1.0f))) + 1.0f, 0.0f, this.x), getMeasuredWidth() + rect.right, ow6.B(1.0f, this.x, f15, getMeasuredHeight() + rect.bottom));
+                    r19 = z4;
+                } else {
+                    float f16 = -rect.left;
+                    float f17 = (-rect.top) + fArr[1];
+                    if (bw5Var.u) {
+                        f2 = 1.0f;
+                        f3 = 1.0f - this.x;
+                    } else {
+                        f2 = 1.0f;
+                        f3 = 1.0f;
+                    }
+                    canvas2.clipRect(f16, (f17 - (f10 * f3)) + f2, getMeasuredWidth() + rect.right, getMeasuredHeight() + rect.bottom);
+                    r19 = z4;
+                }
+            }
+            float f18 = this.x;
+            if (bw5Var.L) {
+                bw5.B(r10, bw5Var.b, fArr);
+                f4 = hm.R1(fArr[0], this.s, f18);
+                f5 = hm.R1(fArr[r19], this.w, f18);
+                float R1 = hm.R1(1.0f, bw5Var.U, f18);
+                canvas2.translate(f4, f5);
+                if (R1 != 1.0f) {
+                    canvas2.scale(R1, R1, r10.getWidth() / 2.0f, 0.0f);
+                }
+                f6 = R1;
+            } else {
+                f4 = fArr[0];
+                f5 = fArr[r19];
+                canvas2.translate(f4, f5);
+                f6 = 1.0f;
+            }
+            float f19 = f5;
+            float f20 = f4;
+            if (bw5Var.N == 0 || bw5Var.O == 0) {
+                width = r10.getWidth();
+                height = r10.getHeight();
+            } else {
+                width = hm.U1(f18, r10.getWidth(), bw5Var.N);
+                height = hm.U1(f18, r10.getHeight(), bw5Var.O);
+            }
+            float f21 = height;
+            float f22 = width;
+            Drawable drawable2 = bw5Var.g;
+            if (drawable2 != null) {
+                if (drawable2.getIntrinsicWidth() <= 0 || bw5Var.g.getIntrinsicHeight() <= 0) {
+                    iArr = iArr5;
+                    iArr2 = iArr6;
+                    f7 = 2.0f;
+                    bw5Var.g.setBounds(-rect.left, -rect.top, r10.getWidth() + rect.right, r10.getHeight() + rect.bottom);
+                } else {
+                    f7 = 2.0f;
+                    iArr = iArr5;
+                    iArr2 = iArr6;
+                    bw5Var.g.setBounds((((r10.getWidth() + rect.right) - bw5Var.g.getIntrinsicWidth()) / 2) + (-rect.left), (((r10.getHeight() + rect.bottom) - bw5Var.g.getIntrinsicHeight()) / 2) + (-rect.top), ((bw5Var.g.getIntrinsicWidth() + (r10.getWidth() + rect.right)) / 2) + (-rect.left), ((bw5Var.g.getIntrinsicHeight() + (r10.getHeight() + rect.bottom)) / 2) + (-rect.top));
+                }
+                bw5Var.g.setAlpha((int) (this.x * f));
+                if (Build.VERSION.SDK_INT >= 29) {
+                    Drawable drawable3 = bw5Var.g;
+                    if (drawable3 instanceof ShapeDrawable) {
+                        Paint paint3 = ((ShapeDrawable) drawable3).getPaint();
+                        paint3.setShadowLayer(paint3.getShadowLayerRadius(), paint3.getShadowLayerDx(), paint3.getShadowLayerDy(), brb.p1(this.x, bw5Var.h));
+                    }
+                }
+                bw5Var.g.draw(canvas2);
+            } else {
+                iArr = iArr5;
+                iArr2 = iArr6;
+                f7 = 2.0f;
+            }
+            if (bw5Var.k > 0 || bw5Var.l > 0) {
+                this.n.rewind();
+                boolean z5 = r10 instanceof aw5;
+                RectF rectF2 = this.r;
+                if (z5) {
+                    ((aw5) r10).e(rectF2);
+                } else {
+                    rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+                }
+                RectF rectF3 = hm.P;
+                float f23 = -rect.left;
+                float f24 = rectF2.left + f23;
+                float f25 = bw5Var.k * this.x;
+                float f26 = -rect.top;
+                rectF3.set(f24 + f25, rectF2.top + f26 + f25, (f23 + rectF2.right) - f25, (f26 + rectF2.bottom) - f25);
+                Path path3 = this.n;
+                float f27 = bw5Var.l * this.x;
+                path3.addRoundRect(rectF3, f27, f27, Path.Direction.CW);
+                canvas2.clipPath(this.n);
+            }
+            if (r10 instanceof dma) {
+                if (r10.getAlpha() >= 1.0f) {
+                    ((dma) r10).a(canvas2, f22, f21, this.x);
+                    xv5Var = this;
+                    iArr3 = iArr;
+                } else {
+                    iArr3 = iArr;
+                    canvas2.saveLayerAlpha(0.0f, 0.0f, f22, f21, (int) (this.x * f), 31);
+                    float R12 = hm.R1(1.0f, 0.9f, this.x);
+                    canvas2.scale(R12, R12, f22 / f7, f21 / f7);
+                    ((dma) r10).a(canvas2, f22, f21, this.x);
+                    canvas2.restore();
+                    xv5Var = this;
+                }
+                iArr4 = iArr2;
+            } else {
+                iArr3 = iArr;
+                if (!(r10 instanceof lz4) || bw5Var.N == 0 || bw5Var.O == 0) {
+                    xv5Var = this;
+                    iArr4 = iArr2;
+                    if (!bw5Var.L || bw5Var.T) {
+                        canvas2 = canvas;
+                        canvas2.save();
+                    } else {
+                        canvas2 = canvas;
+                        canvas2.saveLayerAlpha(0.0f, 0.0f, r10.getWidth(), r10.getHeight(), (int) (xv5Var.x * f), 31);
+                    }
+                    if (r10 instanceof aw5) {
+                        ((aw5) r10).f(canvas2, xv5Var.x);
+                    } else {
+                        canvas2.translate(-r10.getScrollX(), -r10.getScrollY());
+                        r10.draw(canvas2);
+                    }
+                    canvas2.restore();
+                } else if (r10.getAlpha() >= 1.0f) {
+                    iArr4 = iArr2;
+                    ((lz4) r10).b(this, canvas, f22, f21, this.x);
+                    canvas2 = canvas;
+                    xv5Var = this;
+                } else {
+                    xv5Var = this;
+                    iArr4 = iArr2;
+                    canvas.saveLayerAlpha(0.0f, 0.0f, f22, f21, (int) (xv5Var.x * f), 31);
+                    float R13 = hm.R1(1.0f, 0.9f, xv5Var.x);
+                    canvas.scale(R13, R13, f22 / f7, f21 / f7);
+                    ((lz4) r10).b(xv5Var, canvas, f22, f21, xv5Var.x);
+                    canvas.restore();
+                    canvas2 = canvas;
+                }
+            }
+            float f28 = 1.0f - xv5Var.x;
+            ArrayList arrayList3 = bw5Var.S;
+            if (arrayList3 != null && !arrayList3.isEmpty() && f28 > 0.0f) {
+                xv5Var.getLocationInWindow(iArr3);
+                canvas2.save();
+                canvas2.clipRect(0, 0, r10.getWidth(), r10.getHeight());
+                float f29 = 1.0f / f6;
+                canvas2.scale(f29, f29, r10.getWidth() / f7, 0.0f);
+                canvas2.translate(-f20, -f19);
+                ArrayList arrayList4 = bw5Var.S;
+                int size2 = arrayList4.size();
+                int i4 = 0;
+                while (i4 < size2) {
+                    int i5 = i4 + 1;
+                    View view = (View) arrayList4.get(i4);
+                    if (view.isShown() && view.getAlpha() > 0.0f) {
+                        view.getLocationInWindow(iArr4);
+                        canvas2.save();
+                        canvas2.translate(iArr4[0] - iArr3[0], iArr4[r19] - iArr3[r19]);
+                        canvas2.saveLayerAlpha(0.0f, 0.0f, view.getWidth(), view.getHeight(), (int) (view.getAlpha() * f28 * f));
+                        view.draw(canvas2);
+                        canvas2.restore();
+                        canvas2.restore();
+                    }
+                    i4 = i5;
+                }
+                canvas2.restore();
+            }
+            canvas2.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        bw5 bw5Var = this.G;
+        ul0.c(bw5Var.n, this);
+        ViewGroup viewGroup = bw5Var.A;
+        if (viewGroup != null) {
+            viewGroup.invalidate();
+        }
+    }
+
+    public void setProgress(float f) {
+        if (this.x == f) {
             return;
         }
-        super.requestLayout();
+        this.x = f;
+        invalidate();
     }
 }

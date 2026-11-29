@@ -1,34 +1,80 @@
 // default package
 
-import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class kr1 extends sd2 {
-    public final /* synthetic */ zu1 f;
+public final class kr1 extends cm0 {
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ zv1 w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kr1(zu1 zu1Var, Context context) {
-        super(context);
-        this.f = zu1Var;
+    public /* synthetic */ kr1(zv1 zv1Var, wqb wqbVar, int i, byte b) {
+        super(i, wqbVar);
+        this.s = b;
+        this.w = zv1Var;
     }
 
-    @Override // sd2
-    public final void a(boolean z) {
-        zu1 zu1Var = this.f;
-        zu1Var.F5();
-        zu1Var.D5();
-        zu1Var.G5();
-        zu1Var.H5();
-        gs1 gs1Var = zu1Var.Mb;
-        if (gs1Var != null) {
-            gs1Var.setTranslationY(zu1Var.T9 + getCurrentHeight());
+    @Override // cm0, bm0
+    public final int Q1() {
+        int i;
+        int i2;
+        byte b = this.s;
+        zv1 zv1Var = this.w;
+        switch (b) {
+            case 0:
+                i = ((e) zv1Var).currentAccount;
+                if (!swd.d(i, zv1Var.Ca)) {
+                    return co2.p(zv1Var.getThemedColor(brb.Je), op7.d4);
+                }
+                xv1 xv1Var = zv1Var.Ca;
+                if (xv1Var == null || xv1Var.a()) {
+                    a();
+                    return this.d;
+                }
+                a();
+                return co2.p(this.d, op7.s3);
+            case 1:
+                return zv1Var.x.Q1();
+            default:
+                i2 = ((e) zv1Var).currentAccount;
+                if (!swd.d(i2, zv1Var.Ca)) {
+                    return co2.p(zv1Var.getThemedColor(brb.d6), op7.d4);
+                }
+                xv1 xv1Var2 = zv1Var.Ca;
+                if (xv1Var2 == null || xv1Var2.a()) {
+                    a();
+                    return this.d;
+                }
+                a();
+                return co2.p(this.d, op7.s3);
         }
-        if (!z) {
-            zu1Var.O7();
-        } else {
-            zu1Var.aa = true;
-            zu1Var.Rc();
+    }
+
+    @Override // cm0, bm0
+    public final int X() {
+        xv1 xv1Var;
+        switch (this.s) {
+            case 0:
+                int X = super.X();
+                if (X == 0 || (xv1Var = this.w.Ca) == null || !xv1Var.a()) {
+                    return X;
+                }
+                return 385875967;
+            case 1:
+                return 0;
+            default:
+                return super.X();
+        }
+    }
+
+    @Override // cm0, bm0
+    public final int x0() {
+        switch (this.s) {
+            case 1:
+                return 0;
+            default:
+                return super.x0();
         }
     }
 }

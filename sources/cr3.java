@@ -1,50 +1,44 @@
 // default package
 
-import android.R;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class cr3 {
-    public static final int[] a = {R.attr.state_checked};
-    public static final int[] b = new int[0];
+public final class cr3 implements dz5 {
+    public static final cr3 a = new cr3();
+    public static final cp8 b = new cp8("kotlin.Double", bp8.c);
 
-    public static void a(Drawable drawable) {
-        String name = drawable.getClass().getName();
-        int i = Build.VERSION.SDK_INT;
-        if (i < 29 || i >= 31 || !"android.graphics.drawable.ColorStateListDrawable".equals(name)) {
-            return;
-        }
-        int[] state = drawable.getState();
-        if (state == null || state.length == 0) {
-            drawable.setState(a);
+    @Override // dz5
+    public final void b(c40 c40Var, Object obj) {
+        double doubleValue = ((Number) obj).doubleValue();
+        wk1 wk1Var = (wk1) ((n41) c40Var.b).c;
+        if (c40Var.a) {
+            c40Var.k(String.valueOf(doubleValue));
         } else {
-            drawable.setState(b);
+            wk1Var.c(String.valueOf(doubleValue));
         }
-        drawable.setState(state);
+        if (Double.isInfinite(doubleValue) || Double.isNaN(doubleValue)) {
+            throw new sy5("Unexpected special floating-point value " + Double.valueOf(doubleValue) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) rte.b(-1, wk1Var.toString())));
+        }
     }
 
-    public static PorterDuff.Mode b(int i, PorterDuff.Mode mode) {
-        if (i == 3) {
-            return PorterDuff.Mode.SRC_OVER;
+    @Override // dz5
+    public final Object c(hof hofVar) {
+        e5c e5cVar = (e5c) hofVar.d;
+        String k = e5cVar.k();
+        try {
+            double parseDouble = Double.parseDouble(k);
+            if (!Double.isInfinite(parseDouble) && !Double.isNaN(parseDouble)) {
+                return Double.valueOf(parseDouble);
+            }
+            e5c.m(e5cVar, "Unexpected special floating-point value " + Double.valueOf(parseDouble) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
+            throw null;
+        } catch (IllegalArgumentException unused) {
+            e5c.m(e5cVar, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
+            throw null;
         }
-        if (i == 5) {
-            return PorterDuff.Mode.SRC_IN;
-        }
-        if (i == 9) {
-            return PorterDuff.Mode.SRC_ATOP;
-        }
-        switch (i) {
-            case 14:
-                return PorterDuff.Mode.MULTIPLY;
-            case 15:
-                return PorterDuff.Mode.SCREEN;
-            case 16:
-                return PorterDuff.Mode.ADD;
-            default:
-                return mode;
-        }
+    }
+
+    @Override // dz5
+    public final hba d() {
+        return b;
     }
 }

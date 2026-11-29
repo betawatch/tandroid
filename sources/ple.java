@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ple implements zq7 {
+public final class ple implements et7 {
     public static final ple a = new ple();
+    public static final vb4 b = new vb4("imageFormat", b10.n(yqb.p(gqd.class, new bod(1))));
+    public static final vb4 c = new vb4("originalImageSize", b10.n(yqb.p(gqd.class, new bod(2))));
+    public static final vb4 d = new vb4("compressedImageSize", b10.n(yqb.p(gqd.class, new bod(3))));
+    public static final vb4 e = new vb4("isOdmlImage", b10.n(yqb.p(gqd.class, new bod(4))));
 
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
-    }
-
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // q44
+    public final void a(Object obj, Object obj2) {
+        pbf pbfVar = (pbf) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, pbfVar.a);
+        ft7Var.a(c, pbfVar.b);
+        ft7Var.a(d, null);
+        ft7Var.a(e, null);
     }
 }

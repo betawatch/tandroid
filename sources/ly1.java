@@ -1,32 +1,37 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.app.Dialog;
+import android.view.ViewTreeObserver;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class ly1 extends zu1 {
-    public boolean Jd;
-    public final /* synthetic */ TLRPC.User Kd;
-    public final /* synthetic */ TLRPC.User Ld;
-    public final /* synthetic */ long Md;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ly1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Dialog b;
+    public final /* synthetic */ ChatActivityEnterView c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ly1(Bundle bundle, TLRPC.User user, TLRPC.User user2, long j) {
-        super(bundle);
-        this.Kd = user;
-        this.Ld = user2;
-        this.Md = j;
+    public /* synthetic */ ly1(ChatActivityEnterView chatActivityEnterView, Dialog dialog, byte b) {
+        this.a = b;
+        this.c = chatActivityEnterView;
+        this.b = dialog;
     }
 
-    @Override // zu1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.Jd) {
-            return;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        Dialog dialog = this.b;
+        ChatActivityEnterView chatActivityEnterView = this.c;
+        switch (b) {
+            case 0:
+                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
+                chatActivityEnterView.q0.postDelayed(new zo1(dialog, (byte) 14), 100L);
+                break;
+            default:
+                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
+                chatActivityEnterView.q0.postDelayed(new zo1(dialog, (byte) 14), 100L);
+                break;
         }
-        this.Jd = true;
-        d31.b0(this).I(R.raw.contact_check, ob6.a0(null, null, 2131751704, lbc.r(this.Kd)), hl.N2(ob6.a0(null, null, 2131751705, lbc.r(this.Ld)), -1, 0, new kt(this, this.Md, (byte) 6), null)).j();
+        return true;
     }
 }

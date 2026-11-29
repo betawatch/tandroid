@@ -1,28 +1,160 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class yw7 extends pa9 {
-    public final /* synthetic */ wab F;
+public final class yw7 {
+    public Paint a;
+    public Paint b;
+    public View c;
+    public ar1 d;
+    public long e;
+    public RectF f;
+    public float g;
+    public float h;
+    public float i;
+    private Path j;
+    public boolean k;
+    public boolean l;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yw7(wab wabVar, Context context, nx7 nx7Var, Bitmap bitmap, Bitmap bitmap2, tl0 tl0Var) {
-        super(context, nx7Var, bitmap, bitmap2, tl0Var);
-        this.F = wabVar;
-    }
-
-    @Override // pa9
-    public final void g(v01 v01Var) {
-        int indexOf = v01.a.indexOf(v01Var);
-        int i = indexOf + 1;
-        if (i <= 1) {
-            indexOf = i;
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x00e3, code lost:
+    
+        if (r27.k != r27.l) goto L20;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(Canvas canvas, int i) {
+        float f;
+        Paint paint = this.b;
+        View view = this.c;
+        RectF rectF = this.f;
+        Paint paint2 = this.a;
+        int L = hm.L(110.0f);
+        int L2 = hm.L(rha.l1 ? 78.0f : 72.0f);
+        float measuredWidth = ((view.getMeasuredWidth() + r2) * this.h) - mk9.y(62.0f, 3, L);
+        int i2 = L / 2;
+        paint2.setColor(brb.w0(null, brb.d6, false));
+        int i3 = L2 / 2;
+        float f2 = measuredWidth + i2;
+        canvas.drawRect(0.0f, i - i3, f2, i + i3 + 1, paint2);
+        paint2.setColor(-69120);
+        float f3 = L + measuredWidth;
+        rectF.set(measuredWidth, i - i2, f3, r14 + L);
+        float f4 = this.g;
+        int e = (int) (f4 < 0.5f ? mk9.e(f4, 0.5f, 1.0f, 35.0f) : ((f4 - 0.5f) * 35.0f) / 0.5f);
+        float f5 = e;
+        float f6 = 360 - (e << 1);
+        canvas.drawArc(rectF, f5, f6, true, paint);
+        canvas.drawArc(rectF, f5, f6, true, paint2);
+        int i4 = -16777216;
+        paint2.setColor(-16777216);
+        float f7 = 8.0f;
+        canvas.drawCircle(f2 - hm.L(8.0f), (L / 4) + r14, hm.L(8.0f), paint2);
+        canvas.save();
+        float f8 = 20.0f;
+        canvas.translate(f3 + hm.L(20.0f), i - hm.L(25.0f));
+        int i5 = 0;
+        for (int i6 = 3; i5 < i6; i6 = 3) {
+            Path path = this.j;
+            float f9 = f7;
+            if (path != null) {
+                f = f8;
+            } else {
+                f = f8;
+                path = new Path();
+                this.j = path;
+            }
+            path.reset();
+            boolean z = this.k;
+            this.l = z;
+            Path path2 = this.j;
+            if (z) {
+                path2.moveTo(0.0f, hm.L(50.0f));
+                this.j.lineTo(0.0f, hm.L(24.0f));
+                rectF.set(0.0f, 0.0f, hm.L(42.0f), hm.L(24.0f));
+                this.j.arcTo(rectF, 180.0f, 180.0f, false);
+                this.j.lineTo(hm.L(42.0f), hm.L(50.0f));
+                this.j.lineTo(hm.L(35.0f), hm.L(43.0f));
+                this.j.lineTo(hm.L(28.0f), hm.L(50.0f));
+                this.j.lineTo(hm.L(21.0f), hm.L(43.0f));
+                this.j.lineTo(hm.L(14.0f), hm.L(50.0f));
+                this.j.lineTo(hm.L(7.0f), hm.L(43.0f));
+            } else {
+                path2.moveTo(0.0f, hm.L(43.0f));
+                this.j.lineTo(0.0f, hm.L(24.0f));
+                rectF.set(0.0f, 0.0f, hm.L(42.0f), hm.L(24.0f));
+                this.j.arcTo(rectF, 180.0f, 180.0f, false);
+                this.j.lineTo(hm.L(42.0f), hm.L(43.0f));
+                this.j.lineTo(hm.L(35.0f), hm.L(50.0f));
+                this.j.lineTo(hm.L(28.0f), hm.L(43.0f));
+                this.j.lineTo(hm.L(21.0f), hm.L(50.0f));
+                this.j.lineTo(hm.L(14.0f), hm.L(43.0f));
+                this.j.lineTo(hm.L(7.0f), hm.L(50.0f));
+            }
+            this.j.close();
+            canvas.drawPath(this.j, paint);
+            if (i5 == 0) {
+                paint2.setColor(-90112);
+            } else if (i5 == 1) {
+                paint2.setColor(-85326);
+            } else {
+                paint2.setColor(-16720161);
+            }
+            canvas.drawPath(this.j, paint2);
+            paint2.setColor(-1);
+            rectF.set(hm.L(f9), hm.L(14.0f), hm.L(f), hm.L(28.0f));
+            canvas.drawOval(rectF, paint2);
+            rectF.set(hm.L(24.0f), hm.L(14.0f), hm.L(36.0f), hm.L(28.0f));
+            canvas.drawOval(rectF, paint2);
+            paint2.setColor(i4);
+            rectF.set(hm.L(14.0f), hm.L(18.0f), hm.L(19.0f), hm.L(24.0f));
+            canvas.drawOval(rectF, paint2);
+            rectF.set(hm.L(30.0f), hm.L(18.0f), hm.L(35.0f), hm.L(24.0f));
+            canvas.drawOval(rectF, paint2);
+            canvas.translate(hm.L(62.0f), 0.0f);
+            i5++;
+            f7 = f9;
+            f8 = f;
+            i4 = -16777216;
         }
-        wab wabVar = this.F;
-        wabVar.U0.b(indexOf);
-        wabVar.s(v01Var);
+        canvas.restore();
+        if (this.h >= 1.0f) {
+            this.d.run();
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.e;
+        this.e = currentTimeMillis;
+        if (j > 17) {
+            j = 17;
+        }
+        float f10 = this.g;
+        if (f10 >= 1.0f) {
+            this.g = 0.0f;
+            f10 = 0.0f;
+        }
+        float f11 = j;
+        float f12 = (f11 / 400.0f) + f10;
+        this.g = f12;
+        if (f12 > 1.0f) {
+            this.g = 1.0f;
+        }
+        float f13 = (f11 / 2000.0f) + this.h;
+        this.h = f13;
+        if (f13 > 1.0f) {
+            this.h = 1.0f;
+        }
+        float f14 = (f11 / 200.0f) + this.i;
+        this.i = f14;
+        if (f14 >= 1.0f) {
+            this.k = !this.k;
+            this.i = 0.0f;
+        }
+        view.invalidate();
     }
 }

@@ -1,52 +1,28 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class tj6 implements u56 {
-    public final /* synthetic */ ck6 a;
+public final /* synthetic */ class tj6 implements j99, fe {
+    public final /* synthetic */ uj6 a;
 
-    public tj6(ck6 ck6Var) {
-        this.a = ck6Var;
+    @Override // j99
+    public final void h(float f, float f2, int i, View view) {
+        this.a.Z(i);
     }
 
-    @Override // u56
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        this.a.i0(tL_chatInviteExported);
+    @Override // j99
+    public final boolean u(View view) {
+        return false;
     }
 
-    @Override // u56
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        ck6 ck6Var = this.a;
-        ArrayList arrayList = ck6Var.j0;
-        if (tLObject instanceof TLRPC.TL_messages_exportedChatInvite) {
-            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject).invite;
-            ck6Var.e0(tL_chatInviteExported2);
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (((TLRPC.TL_chatInviteExported) arrayList.get(i)).link.equals(tL_chatInviteExported.link)) {
-                    if (!tL_chatInviteExported2.revoked) {
-                        arrayList.set(i, tL_chatInviteExported2);
-                        ck6Var.n0(true);
-                        return;
-                    } else {
-                        uj6 k0 = ck6Var.k0();
-                        arrayList.remove(i);
-                        ck6Var.k0.add(0, tL_chatInviteExported2);
-                        ck6Var.m0(k0);
-                        return;
-                    }
-                }
-            }
-        }
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        this.a.b0();
     }
 
-    @Override // u56
-    public final void c(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.TL_chatInviteExported) {
-            hl.d3(new z56(this, tLObject, (byte) 27), 200L);
-        }
+    @Override // j99
+    public final void r(View view, float f, float f2) {
     }
 }

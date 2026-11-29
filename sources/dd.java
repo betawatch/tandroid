@@ -2,357 +2,151 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.MotionEvent;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_agent;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class dd extends LinearLayout implements snb {
-    public boolean a;
-    public final mm b;
-    public final Paint c;
-    public final /* synthetic */ id d;
+public final class dd extends FrameLayout {
+    public final wqb a;
+    public final df0 b;
+    public final rc0 c;
+    public final um d;
+    public final TextView e;
+    public final TextView f;
+    public final ImageView h;
+    public final ImageView n;
+    public boolean r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dd(id idVar, Context context) {
+    public dd(int i, wqb wqbVar, Context context) {
         super(context);
-        this.d = idVar;
-        mm mmVar = new mm();
-        mmVar.f = (short) 0;
-        mmVar.g = 200L;
-        mmVar.h = k43.f;
-        mmVar.a = this;
-        mmVar.d = 0.0f;
-        mmVar.c = 0.0f;
-        mmVar.e = false;
-        this.b = mmVar;
-        this.c = new Paint(1);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        float L;
-        RectF rectF;
-        id idVar = this.d;
-        if (idVar.U0) {
-            if (idVar.g0 != 3 || idVar.r == null) {
-                L = hl.L(20.0f);
-                rectF = hl.P;
-                rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
-            } else {
-                L = hl.L(18.0f);
-                float scaleX = idVar.r.getScaleX() * idVar.r.getWidth();
-                float scaleY = idVar.r.getScaleY() * idVar.r.getHeight();
-                rectF = hl.P;
-                rectF.set((getWidth() - scaleX) / 2.0f, (getHeight() - scaleY) / 2.0f, (getWidth() + scaleX) / 2.0f, (getHeight() + scaleY) / 2.0f);
-            }
-            float e = this.b.e(false, idVar.G0 != null ? 1.0f : 0.0f);
-            Paint paint = idVar.G0;
-            if (paint != null) {
-                paint.setAlpha((int) (e * 255.0f));
-                canvas.drawRoundRect(rectF, L, L, idVar.G0);
-            }
-            if (idVar.H0 == null) {
-                Paint paint2 = new Paint(1);
-                idVar.H0 = paint2;
-                paint2.setColor(vm2.o(-16777216, (int) (idVar.R0 * 255.0f)));
-            }
-            canvas.drawRoundRect(rectF, L, L, idVar.H0);
-            int i = idVar.V0;
-            Paint paint3 = this.c;
-            paint3.setColor(i);
-            paint3.setAlpha((int) ((((idVar.C0 - 1.0f) * e) + 1.0f) * paint3.getAlpha()));
-            canvas.drawRoundRect(rectF, L, L, paint3);
+        rc0 rc0Var = new rc0((wqb) null);
+        this.c = rc0Var;
+        this.a = wqbVar;
+        df0 df0Var = new df0(context);
+        this.b = df0Var;
+        df0Var.setRoundRadius(hm.L(8.0f));
+        rc0Var.r = hm.L(8.0f);
+        addView(df0Var, dve.d(28, 28.0f, (nd6.a0 ? 5 : 3) | 16, 15.0f, 0.0f, 15.0f, 0.0f));
+        um umVar = new um(hm.L(28.0f), 7, df0Var, false);
+        this.d = umVar;
+        umVar.y = Integer.valueOf(i);
+        LinearLayout j = mk9.j(context, 1);
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 16.0f);
+        textView.setTextColor(brb.v0(brb.G6, wqbVar));
+        textView.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setGravity(nd6.a0 ? 5 : 3);
+        j.addView(textView, dve.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.f = textView2;
+        textView2.setTextSize(1, 13.0f);
+        textView2.setTextColor(brb.v0(brb.y6, wqbVar));
+        textView2.setSingleLine();
+        textView2.setEllipsize(truncateAt);
+        textView2.setGravity(nd6.a0 ? 5 : 3);
+        j.addView(textView2, dve.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        boolean z = nd6.a0;
+        addView(j, dve.d(-1, -2.0f, 23, z ? 56.0f : 61.0f, 0.0f, z ? 61.0f : 56.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.h = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(R.drawable.checkbig);
+        int v0 = brb.v0(brb.Di, wqbVar);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        imageView.setColorFilter(new PorterDuffColorFilter(v0, mode));
+        addView(imageView, dve.d(24, 24.0f, (nd6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.n = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(R.drawable.msg_arrowright);
+        imageView2.setColorFilter(new PorterDuffColorFilter(brb.v0(brb.m6, wqbVar), mode));
+        if (nd6.a0) {
+            imageView2.setScaleX(-1.0f);
         }
-        super.draw(canvas);
+        addView(imageView2, dve.d(24, 24.0f, (nd6.a0 ? 3 : 5) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
+        setWillNotDraw(false);
     }
 
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        id idVar = this.d;
-        if (!idVar.I) {
-            return super.onInterceptTouchEvent(motionEvent);
-        }
-        idVar.p();
-        return false;
-    }
-
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        id idVar = this.d;
-        int[] iArr = idVar.y0;
-        byte b = 0;
-        if (idVar.g0 == 3) {
-            int measuredWidth = ((i3 - i) - idVar.r.getMeasuredWidth()) / 2;
-            int measuredHeight = ((i4 - i2) - idVar.r.getMeasuredHeight()) / 2;
-            FrameLayout frameLayout = idVar.r;
-            frameLayout.layout(measuredWidth, measuredHeight, frameLayout.getMeasuredWidth() + measuredWidth, idVar.r.getMeasuredHeight() + measuredHeight);
-        } else {
-            yc ycVar = idVar.w;
-            if (ycVar != null) {
-                if (idVar.y == null) {
-                    idVar.y = new cd(this, b);
-                    ycVar.getViewTreeObserver().addOnScrollChangedListener(idVar.y);
-                }
-                idVar.y.onScrollChanged();
-            }
-        }
-        getLocationOnScreen(iArr);
-        Matrix matrix = idVar.E0;
-        if (matrix == null || idVar.F0 == null) {
-            return;
-        }
-        matrix.reset();
-        idVar.E0.postScale(8.0f, 8.0f);
-        idVar.E0.postTranslate(-iArr[0], -iArr[1]);
-        idVar.F0.setLocalMatrix(idVar.E0);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:93:0x0216  */
-    @Override // android.widget.LinearLayout, android.view.View
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0061  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x006b  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0063  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int measuredHeight;
-        int i4;
-        n46 n46Var;
-        ViewGroup viewGroup;
-        id idVar = this.d;
-        byte b = idVar.g0;
-        if (b == 3) {
-            idVar.r.measure(View.MeasureSpec.makeMeasureSpec(hl.L(86.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(86.0f), TLObject.FLAG_30));
-            setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-            return;
+    public final void a(TL_agent.agentProvider agentprovider, String str, boolean z, boolean z2, boolean z3, boolean z4) {
+        if (agentprovider != null) {
+            str = agentprovider.title;
         }
-        this.a = true;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int i5 = idVar.a;
-        if (i5 > 0) {
-            Rect rect = idVar.B0;
-            size = rect.right + i5 + rect.left;
-        }
-        int paddingTop = (size2 - getPaddingTop()) - getPaddingBottom();
-        int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
-        int f = ik8.f(48.0f, paddingLeft, TLObject.FLAG_30);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30);
-        ViewGroup viewGroup2 = idVar.u0;
-        if (viewGroup2 != null) {
-            int childCount = viewGroup2.getChildCount();
-            int i6 = 0;
-            while (true) {
-                viewGroup = idVar.u0;
-                if (i6 >= childCount) {
-                    break;
-                }
-                View childAt = viewGroup.getChildAt(i6);
-                if (childAt instanceof TextView) {
-                    ((TextView) childAt).setMaxWidth(hl.L(ik8.D(24.0f, paddingLeft, 2)));
-                }
-                i6++;
-            }
-            viewGroup.measure(makeMeasureSpec, i2);
-            LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) idVar.u0.getLayoutParams();
-            i3 = paddingTop - ((idVar.u0.getMeasuredHeight() + layoutParams.bottomMargin) + layoutParams.topMargin);
+        String str2 = str;
+        this.e.setText(str2);
+        TextView textView = this.f;
+        if (agentprovider == null) {
+            textView.setText("");
+        } else if (z || !agentprovider.models_searchable) {
+            textView.setText(agentprovider.vendor);
         } else {
-            i3 = paddingTop;
+            textView.setText(nd6.M0(2131754282, null));
         }
-        tpa tpaVar = idVar.f;
-        if (tpaVar != null) {
-            tpaVar.measure(f, i2);
-        }
-        FrameLayout frameLayout = idVar.s;
-        if (frameLayout != null) {
-            frameLayout.measure(f, i2);
-            LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) idVar.s.getLayoutParams();
-            i3 -= (idVar.s.getMeasuredHeight() + layoutParams2.bottomMargin) + layoutParams2.topMargin;
-        }
-        TextView textView = idVar.h;
-        if (textView != null) {
-            textView.measure(f, i2);
-            LinearLayout.LayoutParams layoutParams3 = (LinearLayout.LayoutParams) idVar.h.getLayoutParams();
-            i3 -= (idVar.h.getMeasuredHeight() + layoutParams3.bottomMargin) + layoutParams3.topMargin;
-        }
-        e29 e29Var = idVar.l0;
-        if (e29Var != null) {
-            e29Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(idVar.b0), TLObject.FLAG_30));
-            i3 -= idVar.l0.getMeasuredHeight();
-        }
-        View view = idVar.W;
-        if (view != null) {
-            float f2 = idVar.P0;
-            if (f2 >= 0.0f) {
-                float f3 = size;
-                if (f2 == 0.0f) {
-                    f3 /= 936.0f;
-                    f2 = 354.0f;
-                }
-                int i7 = (int) (f3 * f2);
-                view.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i7, TLObject.FLAG_30));
-                idVar.W.getLayoutParams().height = i7;
-            } else {
-                view.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
-            }
-            i3 -= idVar.W.getMeasuredHeight();
-        }
-        byte b2 = 8;
-        if (b == 0) {
-            LinearLayout.LayoutParams layoutParams4 = (LinearLayout.LayoutParams) idVar.w.getLayoutParams();
-            if (idVar.b != null) {
-                layoutParams4.topMargin = (idVar.f == null && idVar.n.getVisibility() == 8 && idVar.Q == null) ? hl.L(16.0f) : 0;
-                layoutParams4.bottomMargin = idVar.u0 == null ? hl.L(8.0f) : 0;
-            } else if (idVar.Q != null) {
-                layoutParams4.topMargin = (idVar.f == null && idVar.n.getVisibility() == 8) ? hl.L(8.0f) : 0;
-                layoutParams4.bottomMargin = hl.L(8.0f);
-            } else if (idVar.n.getVisibility() == 0) {
-                layoutParams4.topMargin = idVar.f == null ? hl.L(19.0f) : 0;
-                layoutParams4.bottomMargin = hl.L(20.0f);
-            }
-            int i8 = i3 - (layoutParams4.bottomMargin + layoutParams4.topMargin);
-            idVar.w.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i8, TLObject.FLAG_31));
-            i3 = i8 - idVar.w.getMeasuredHeight();
-        } else {
-            FrameLayout frameLayout2 = idVar.r;
-            if (frameLayout2 != null) {
-                frameLayout2.measure(f, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31));
-                LinearLayout.LayoutParams layoutParams5 = (LinearLayout.LayoutParams) idVar.r.getLayoutParams();
-                measuredHeight = idVar.r.getMeasuredHeight() + layoutParams5.bottomMargin;
-                i4 = layoutParams5.topMargin;
-            } else {
-                uu3 uu3Var = idVar.n;
-                if (uu3Var != null) {
-                    uu3Var.measure(f, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31));
-                    if (idVar.n.getVisibility() != 8) {
-                        LinearLayout.LayoutParams layoutParams6 = (LinearLayout.LayoutParams) idVar.n.getLayoutParams();
-                        measuredHeight = idVar.n.getMeasuredHeight() + layoutParams6.bottomMargin;
-                        i4 = layoutParams6.topMargin;
-                    }
-                }
-                n46Var = idVar.v0;
-                if (n46Var != null) {
-                    n46Var.measure(f, View.MeasureSpec.makeMeasureSpec(hl.L(4.0f), TLObject.FLAG_30));
-                    LinearLayout.LayoutParams layoutParams7 = (LinearLayout.LayoutParams) idVar.v0.getLayoutParams();
-                    int measuredHeight2 = i3 - ((idVar.v0.getMeasuredHeight() + layoutParams7.bottomMargin) + layoutParams7.topMargin);
-                    idVar.w0.measure(f, View.MeasureSpec.makeMeasureSpec(measuredHeight2, TLObject.FLAG_31));
-                    LinearLayout.LayoutParams layoutParams8 = (LinearLayout.LayoutParams) idVar.w0.getLayoutParams();
-                    i3 = measuredHeight2 - ((idVar.w0.getMeasuredHeight() + layoutParams8.bottomMargin) + layoutParams8.topMargin);
-                }
-            }
-            i3 -= measuredHeight + i4;
-            n46Var = idVar.v0;
-            if (n46Var != null) {
+        df0 df0Var = this.b;
+        um umVar = this.d;
+        if (agentprovider != null && (agentprovider.flags & 2) != 0) {
+            long j = agentprovider.icon_emoji_id;
+            if (j != 0) {
+                umVar.j(j, false);
+                df0Var.setImageDrawable(umVar);
+                this.h.setVisibility(!z2 ? 0 : 8);
+                this.n.setVisibility(z3 ? 0 : 8);
+                this.r = z4;
+                invalidate();
             }
         }
-        setMeasuredDimension(size, (getPaddingBottom() + (getPaddingTop() + (paddingTop - i3))) - (idVar.X ? hl.L(8.0f) : 0));
-        this.a = false;
-        if (idVar.M != hl.q.x) {
-            hl.c3(new c1(this, b2));
-        }
+        umVar.i(null, false);
+        long hashCode = str2 != null ? str2.hashCode() : 0L;
+        rc0 rc0Var = this.c;
+        rc0Var.j(hashCode, str2, null, null);
+        df0Var.setImageDrawable(rc0Var);
+        this.h.setVisibility(!z2 ? 0 : 8);
+        this.n.setVisibility(z3 ? 0 : 8);
+        this.r = z4;
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d.a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.b();
     }
 
     @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        id idVar = this.d;
-        if (idVar.I) {
-            idVar.p();
-            return false;
-        }
-        super.onTouchEvent(motionEvent);
-        return true;
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        int e;
-        int e2;
-        id idVar = this.d;
-        try {
-            idVar.r();
-            int i = idVar.c1;
-            if (i >= 0 && (e2 = idVar.e(i)) != idVar.V0) {
-                idVar.V0 = e2;
-                Drawable drawable = idVar.A0;
-                if (drawable != null) {
-                    drawable.setColorFilter(new PorterDuffColorFilter(idVar.V0, PorterDuff.Mode.MULTIPLY));
-                }
-                FrameLayout frameLayout = idVar.r;
-                if (frameLayout != null && (frameLayout.getBackground() instanceof ShapeDrawable)) {
-                    aob.A1(idVar.V0, idVar.r.getBackground());
-                }
-                dd ddVar = idVar.b1;
-                if (ddVar != null) {
-                    ddVar.invalidate();
-                }
-            }
-            n46 n46Var = idVar.v0;
-            if (n46Var != null) {
-                n46Var.setProgressColor(idVar.e(aob.F5));
-                idVar.v0.setBackColor(idVar.e(aob.G5));
-                idVar.v0.invalidate();
-            }
-            if (idVar.w != null && (e = idVar.e(aob.A5)) != idVar.e1) {
-                idVar.e1 = e;
-                hl.u3(idVar.w, e);
-            }
-            if (idVar.h1) {
-                return;
-            }
-            tpa tpaVar = idVar.f;
-            if (tpaVar != null && tpaVar.getCurrentTextColor() == idVar.f1) {
-                tpa tpaVar2 = idVar.f;
-                int e3 = idVar.e(aob.j5);
-                idVar.f1 = e3;
-                tpaVar2.setTextColor(e3);
-            }
-            uu3 uu3Var = idVar.n;
-            if (uu3Var == null || uu3Var.getCurrentTextColor() != idVar.g1) {
-                return;
-            }
-            uu3 uu3Var2 = idVar.n;
-            int e4 = idVar.e(idVar.X ? aob.y6 : aob.j5);
-            idVar.g1 = e4;
-            uu3Var2.setTextColor(e4);
-        } catch (Exception e5) {
-            cc4.g(e5, true);
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.r) {
+            canvas.drawLine(nd6.a0 ? 0.0f : hm.L(61.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (nd6.a0 ? hm.L(61.0f) : 0), getMeasuredHeight() - 1, brb.U0("paintDivider", this.a));
         }
     }
 
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(60.0f) + (this.r ? 1 : 0), TLObject.FLAG_30));
     }
 }

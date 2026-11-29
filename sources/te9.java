@@ -1,36 +1,47 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class te9 {
+    public static final /* synthetic */ Throwable a;
+    public static final /* synthetic */ te9 b;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class te9 implements TextWatcher {
-    public final /* synthetic */ ue9 a;
-
-    public te9(ue9 ue9Var) {
-        this.a = ue9Var;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        ue9 ue9Var = this.a;
-        if (ue9Var.d2 != null) {
-            ue9Var.d2 = null;
-            ue9Var.a2.i(ob6.M0(2131754052, null), true, true);
-            l9c l9cVar = ue9Var.U1;
-            if (l9cVar != null) {
-                l9cVar.O(true);
-            }
+    static {
+        try {
+            b = new te9();
+        } catch (Throwable th) {
+            a = th;
         }
-        ue9Var.Z0();
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public static te9 a() {
+        String stringBuffer;
+        te9 te9Var = b;
+        if (te9Var != null) {
+            return te9Var;
+        }
+        Throwable th = a;
+        if (th == null) {
+            stringBuffer = "com.googlecode.mp4parser.RequiresParseDetailAspect";
+        } else {
+            StringBuffer stringBuffer2 = new StringBuffer("Exception while initializing com.googlecode.mp4parser.RequiresParseDetailAspect: ");
+            stringBuffer2.append(th);
+            stringBuffer = stringBuffer2.toString();
+        }
+        ro7 ro7Var = new ro7(stringBuffer);
+        ro7Var.a = th;
+        throw ro7Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public static void b(t1d t1dVar) {
+        Object obj = t1dVar.c;
+        if (obj instanceof z1) {
+            if (((z1) obj).isParsed()) {
+                return;
+            }
+            ((z1) obj).parseDetails();
+        } else {
+            throw new RuntimeException("Only methods in subclasses of " + z1.class.getName() + " can  be annotated with ParseDetail");
+        }
     }
 }

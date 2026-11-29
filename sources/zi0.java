@@ -1,56 +1,26 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.RejectedExecutionException;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class zi0 implements Executor {
+public final /* synthetic */ class zi0 implements cj0, v09 {
     public final /* synthetic */ byte a;
-    public final Handler b;
+    public final /* synthetic */ dj0 b;
 
-    public zi0(byte b) {
+    public /* synthetic */ zi0(dj0 dj0Var, byte b) {
         this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new Handler(Looper.getMainLooper());
-                break;
-            default:
-                this.b = new Handler(Looper.getMainLooper());
-                break;
-        }
+        this.b = dj0Var;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
+    @Override // v09
+    public final void a(gj0 gj0Var, List list) {
+        this.b.m(gj0Var, list, null);
+    }
+
+    @Override // cj0
+    public final void b(gj0 gj0Var, List list) {
         byte b = this.a;
-        Handler handler = this.b;
-        switch (b) {
-            case 0:
-                handler.post(runnable);
-                return;
-            case 1:
-                handler.post(runnable);
-                return;
-            case 2:
-                runnable.getClass();
-                if (handler.post(runnable)) {
-                    return;
-                }
-                throw new RejectedExecutionException(handler + " is shutting down");
-            default:
-                runnable.getClass();
-                if (handler.post(runnable)) {
-                    return;
-                }
-                throw new RejectedExecutionException(handler + " is shutting down");
-        }
-    }
-
-    public /* synthetic */ zi0(Handler handler, byte b) {
-        this.a = b;
-        this.b = handler;
+        this.b.n(gj0Var, list);
     }
 }

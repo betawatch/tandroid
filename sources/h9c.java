@@ -1,48 +1,58 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class h9c extends FrameLayout {
-    public int a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class h9c {
+    public final byte[] a = new byte[10];
     public boolean b;
+    public int c;
+    public long d;
+    public int e;
+    public int f;
+    public int g;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.a;
-        View view = getParent() instanceof View ? (View) getParent() : null;
-        if (this.b && view != null) {
-            i3 = view.getPaddingBottom() + view.getPaddingTop() + i3;
+    public final void a(y4c y4cVar, x4c x4cVar) {
+        if (this.c > 0) {
+            y4cVar.a(this.d, this.e, this.f, this.g, x4cVar);
+            this.c = 0;
         }
-        if (view != null && view.getMeasuredHeight() > 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(view.getMeasuredHeight() - i3, TLObject.FLAG_30));
-            return;
-        }
-        if (View.MeasureSpec.getMode(i2) != 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2) - i3, TLObject.FLAG_30));
-            return;
-        }
-        int size = View.MeasureSpec.getSize(i2);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-        measureChildren(makeMeasureSpec, i2);
-        int i4 = 0;
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            i4 = Math.max(i4, getChildAt(i5).getMeasuredHeight());
-        }
-        if (size > 0) {
-            i4 = Math.min(i4, size - i3);
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30));
     }
 
-    public void setMinusHeight(int i) {
-        this.a = i;
+    public final void b(y4c y4cVar, long j, int i, int i2, int i3, x4c x4cVar) {
+        kze.o("TrueHD chunk samples must be contiguous in the sample queue.", this.g <= i2 + i3);
+        if (this.b) {
+            int i4 = this.c;
+            int i5 = i4 + 1;
+            this.c = i5;
+            if (i4 == 0) {
+                this.d = j;
+                this.e = i;
+                this.f = 0;
+            }
+            this.f += i2;
+            this.g = i3;
+            if (i5 >= 16) {
+                a(y4cVar, x4cVar);
+            }
+        }
     }
 
-    public void setMinusPadding(boolean z) {
-        this.b = z;
+    public final void c(i94 i94Var) {
+        if (this.b) {
+            return;
+        }
+        byte[] bArr = this.a;
+        i94Var.b(0, 10, bArr);
+        i94Var.h();
+        if (bArr[4] == -8 && bArr[5] == 114 && bArr[6] == 111) {
+            byte b = bArr[7];
+            if ((b & 254) == 186) {
+                r1 = 40 << ((bArr[((b & 255) == 187 ? 1 : 0) != 0 ? '\t' : '\b'] >> 4) & 7);
+            }
+        }
+        if (r1 == 0) {
+            return;
+        }
+        this.b = true;
     }
 }

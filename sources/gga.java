@@ -1,61 +1,50 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class gga extends zha {
-    public final /* synthetic */ eja Q;
+public final class gga extends na9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dha b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gga(eja ejaVar, Context context) {
-        super(context);
-        this.Q = ejaVar;
+    public /* synthetic */ gga(dha dhaVar, byte b) {
+        this.a = b;
+        this.b = dhaVar;
     }
 
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        zha zhaVar;
-        float translationX = getTranslationX();
-        super.setTranslationX(f);
-        eja ejaVar = this.Q;
-        zha[] zhaVarArr = ejaVar.n0;
-        if (zhaVarArr[0] == this) {
-            float f2 = translationX - f;
-            vy4 vy4Var = ejaVar.h2;
-            if (vy4Var != null) {
-                float f3 = ejaVar.i2 + f2;
-                ejaVar.i2 = f3;
-                int i = (int) f3;
-                if (i != 0) {
-                    ejaVar.i2 = f3 - i;
-                    vy4Var.h(i, 0);
+    @Override // na9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        z21 z21Var;
+        byte b = this.a;
+        dha dhaVar = this.b;
+        switch (b) {
+            case 0:
+                if (i2 != 0) {
+                    dhaVar.V0();
+                    dhaVar.l2 = dhaVar.k2;
                 }
-            }
-        }
-        if (ejaVar.j1 && (zhaVar = zhaVarArr[0]) == this) {
-            float abs = Math.abs(zhaVar.getTranslationX()) / zhaVarArr[0].getMeasuredWidth();
-            ejaVar.g1(abs, zhaVarArr[1].F);
-            if (ejaVar.q()) {
-                byte b = ejaVar.A0;
-                if (b == 2) {
-                    ejaVar.r0 = 1.0f - abs;
-                } else if (b == 1) {
-                    ejaVar.r0 = abs;
+                v31 v31Var = v31.x;
+                if (v31Var != null && (z21Var = v31Var.e) != null && (z21Var.getParent() instanceof View) && ((View) v31.x.e.getParent()).getParent() == dhaVar.w1) {
+                    v31.e();
+                    break;
                 }
-                ejaVar.K1(abs);
-                float U = ejaVar.U(abs);
-                ejaVar.s0 = U;
-                ejaVar.u0.setVisibility((U == 0.0f || !ejaVar.q() || ejaVar.k0()) ? 4 : 0);
-            } else {
-                ejaVar.r0 = 0.0f;
-            }
-            ejaVar.G1(false);
-        }
-        ejaVar.C();
-        xj3 xj3Var = ejaVar.S0;
-        if (xj3Var != null) {
-            xj3Var.setTranslationY(ejaVar.O1);
+                break;
+            case 1:
+                if (i2 != 0) {
+                    dhaVar.V0();
+                    dhaVar.l2 = dhaVar.k2;
+                    break;
+                }
+                break;
+            default:
+                if (i2 != 0) {
+                    dhaVar.V0();
+                    dhaVar.l2 = dhaVar.k2;
+                    break;
+                }
+                break;
         }
     }
 }

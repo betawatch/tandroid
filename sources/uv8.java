@@ -1,94 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.Button;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class uv8 extends Button {
-    public final RectF a;
-    public final Paint b;
-    public boolean c;
-    public float d;
-    public long e;
-    public int f;
+public final /* synthetic */ class uv8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xia b;
 
-    public uv8(Context context) {
-        super(context);
-        setAllCaps(false);
-        setTextSize(1, 14.0f);
-        setTypeface(hl.o());
-        setOutlineProvider(null);
-        l2f.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
-        int L = hl.L(60.0f);
-        setMinWidth(L);
-        setMinimumWidth(L);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.L(2.0f));
+    public /* synthetic */ uv8(xia xiaVar, byte b) {
+        this.a = b;
+        this.b = xiaVar;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.c != z) {
-            this.c = z;
-            if (!z2) {
-                this.d = z ? 1.0f : 0.0f;
-            }
-            this.e = System.currentTimeMillis();
-            invalidate();
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c || this.d != 0.0f) {
-            int measuredWidth = getMeasuredWidth() - hl.L(11.0f);
-            float f = measuredWidth;
-            float L = hl.L(3.0f);
-            float L2 = hl.L(8.0f) + measuredWidth;
-            float L3 = hl.L(11.0f);
-            RectF rectF = this.a;
-            rectF.set(f, L, L2, L3);
-            int min = Math.min(jn7.d4, (int) (this.d * 255.0f));
-            Paint paint = this.b;
-            paint.setAlpha(min);
-            canvas.drawArc(rectF, this.f, 220.0f, false, paint);
-            long currentTimeMillis = System.currentTimeMillis();
-            if (Math.abs(this.e - System.currentTimeMillis()) < 1000) {
-                long j = currentTimeMillis - this.e;
-                int i = (int) (this.f + ((360 * j) / 2000.0f));
-                this.f = i - ((i / 360) * 360);
-                boolean z = this.c;
-                float f2 = this.d;
-                if (z) {
-                    if (f2 < 1.0f) {
-                        float f3 = (j / 200.0f) + f2;
-                        this.d = f3;
-                        if (f3 > 1.0f) {
-                            this.d = 1.0f;
-                        }
-                    }
-                } else if (f2 > 0.0f) {
-                    float f4 = f2 - (j / 200.0f);
-                    this.d = f4;
-                    if (f4 < 0.0f) {
-                        this.d = 0.0f;
-                    }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xia xiaVar = this.b;
+        switch (b) {
+            case 0:
+                uza uzaVar = xiaVar.e;
+                uzaVar.getClass();
+                TL_stars.reorderStarGiftCollections reorderstargiftcollections = new TL_stars.reorderStarGiftCollections();
+                int i = uzaVar.a;
+                reorderstargiftcollections.peer = ye7.t1(i).k1(uzaVar.b);
+                ArrayList arrayList = uzaVar.e;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    reorderstargiftcollections.order.add(Integer.valueOf(((TL_stars.TL_starGiftCollection) obj).collection_id));
                 }
-            }
-            this.e = currentTimeMillis;
-            postInvalidateOnAnimation();
+                ConnectionsManager.getInstance(i).sendRequest(reorderstargiftcollections, null);
+                uzaVar.j();
+                break;
+            case 1:
+                xiaVar.setReorderingCollections(true);
+                break;
+            case 2:
+                xiaVar.a();
+                break;
+            default:
+                xiaVar.p();
+                break;
         }
-    }
-
-    public void setProgressColor(int i) {
-        this.b.setColor(i);
     }
 }

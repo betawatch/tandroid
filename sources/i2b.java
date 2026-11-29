@@ -1,35 +1,34 @@
 // default package
 
-import j$.util.Objects;
-import java.util.HashMap;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i2b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y2b b;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class i2b {
-    public final String a;
-    public final to5 b;
-    public final to5 c;
-    public final to5 d;
-
-    public i2b(String str, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
-        this.a = str;
-        this.b = to5.b(hashMap);
-        this.c = to5.b(hashMap2);
-        this.d = to5.b(hashMap3);
+    public /* synthetic */ i2b(y2b y2bVar, byte b) {
+        this.a = b;
+        this.b = y2bVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        y2b y2bVar = this.b;
+        switch (b) {
+            case 0:
+                y2bVar.N1 = true;
+                y2bVar.F0(null);
+                hm.d3(new i2b(y2bVar, (byte) 1), 240L);
+                break;
+            case 1:
+                y2bVar.dismiss();
+                break;
+            default:
+                n2b n2bVar = y2bVar.s1;
+                n2bVar.G = false;
+                n2bVar.invalidate();
+                break;
         }
-        if (!(obj instanceof i2b)) {
-            return false;
-        }
-        i2b i2bVar = (i2b) obj;
-        return Objects.equals(this.a, i2bVar.a) && this.b.equals(i2bVar.b) && this.c.equals(i2bVar.c) && this.d.equals(i2bVar.d);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c, this.d);
     }
 }

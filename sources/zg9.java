@@ -1,18 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class zg9 {
-    public static final zg9 e = new zg9(-1, 0, 0, -1);
-    public final long a;
-    public final int b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class zg9 extends qg0 implements ut4 {
+    public final byte a;
 
-    public zg9(int i, int i2, int i3, long j) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    /* JADX WARN: Multi-variable type inference failed */
+    public zg9(int i, fy2 fy2Var) {
+        super(fy2Var);
+        if (fy2Var == null || fy2Var.getContext() == z34.a) {
+            this.a = i;
+        } else {
+            no5.i("Coroutines with restricted suspension must have EmptyCoroutineContext");
+            throw null;
+        }
+    }
+
+    @Override // ut4
+    public final int getArity() {
+        return this.a;
+    }
+
+    @Override // fy2
+    public final sy2 getContext() {
+        return z34.a;
+    }
+
+    @Override // qg0
+    public final String toString() {
+        if (getCompletion() != null) {
+            return super.toString();
+        }
+        kb9.a.getClass();
+        return lb9.a(this);
     }
 }

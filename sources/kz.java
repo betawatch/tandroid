@@ -2,21 +2,35 @@
 
 import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class kz extends View {
-    public final /* synthetic */ float a;
+public final /* synthetic */ class kz implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ wqb c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kz(Context context, float f) {
-        super(context);
-        this.a = f;
+    public /* synthetic */ kz(Context context, wqb wqbVar, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = wqbVar;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.a), TLObject.FLAG_30), i2);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                new y1b(this.b, this.c).show();
+                break;
+            case 1:
+                new y1b(this.b, this.c).show();
+                break;
+            case 2:
+                new y1b(this.b, this.c).show();
+                break;
+            default:
+                new y1b(this.b, this.c).show();
+                break;
+        }
     }
 }

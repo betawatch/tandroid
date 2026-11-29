@@ -1,40 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class m8f extends ljf {
-    private static final m8f zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private boolean zzh;
-    private int zzi;
-
-    static {
-        m8f m8fVar = new m8f();
-        zzb = m8fVar;
-        ljf.e(m8f.class, m8fVar);
+public abstract class m8f {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = n8f.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    no5.i(mk9.k(i2, "negative size: "));
+                    return;
+                }
+                a = n8f.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
+        }
     }
 
-    @Override // ljf
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : n8f.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
-        if (i2 == 2) {
-            return new ilf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", qf5.w, "zzf", sjf.x, "zzg", rj2.w, "zzh", "zzi"});
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return n8f.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        if (i2 == 3) {
-            return new m8f();
+        if (i2 >= 0) {
+            return n8f.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        if (i2 == 4) {
-            return new lde(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        no5.i(mk9.k(i2, "negative size: "));
+        return null;
     }
 }

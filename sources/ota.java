@@ -1,151 +1,112 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.opengl.Matrix;
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.MenuItem;
+import android.view.View;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ota {
-    public final pta a;
-    public kta d;
-    public int f;
-    public byte g;
-    public float j;
-    public float k;
-    public final ArrayList b = new ArrayList();
-    public int c = 0;
-    public boolean e = false;
-    public final float[] h = new float[16];
-    public float[] i = new float[16];
-    public boolean l = false;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ota extends f9 implements b47 {
+    public Context c;
+    public ActionBarContextView d;
+    public nz6 e;
+    public WeakReference f;
+    public boolean h;
+    public d47 n;
 
-    public ota(pta ptaVar) {
-        this.a = ptaVar;
+    @Override // b47
+    public final boolean B(d47 d47Var, MenuItem menuItem) {
+        return ((nba) this.e.b).z(this, menuItem);
     }
 
-    public final void a(int i) {
-        this.b.add(new nta(3, 0.0f, 0.0f, i, -1, 0.0f, null, null));
-    }
-
-    public final void b() {
-        kta ktaVar;
-        boolean z = this.e;
-        pta ptaVar = this.a;
-        if (!z) {
-            int i = this.c;
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                nta ntaVar = (nta) arrayList.get(this.c);
-                this.c++;
-                int i2 = ntaVar.a;
-                int i3 = ntaVar.e;
-                float f = ntaVar.b;
-                byte b = ntaVar.d;
-                int F = ik8.F(i2);
-                if (F == 0) {
-                    a39 a39Var = ntaVar.h;
-                    if (a39Var != null) {
-                        a39Var.run();
-                    }
-                    b();
-                    return;
-                }
-                if (F == 1) {
-                    ptaVar.d = (ntaVar.c * 0.01f) + ptaVar.d;
-                    ptaVar.e = (f * 0.01f) + ptaVar.e;
-                    this.f = 1;
-                    this.g = (byte) 1;
-                    return;
-                }
-                if (F == 2) {
-                    this.f = b;
-                    this.g = b;
-                    return;
-                }
-                if (F == 3) {
-                    System.arraycopy(ptaVar.c, 0, this.h, 0, 16);
-                    float f2 = ntaVar.f;
-                    float[] fArr = new float[16];
-                    Matrix.setIdentityM(fArr, 0);
-                    if (f2 != 0.0f) {
-                        Matrix.rotateM(fArr, 0, -f2, 0.0f, 0.0f, 1.0f);
-                    }
-                    if (i3 == 0) {
-                        Matrix.rotateM(fArr, 0, 90.0f, 0.0f, 1.0f, 0.0f);
-                    } else if (i3 == 1) {
-                        Matrix.rotateM(fArr, 0, -90.0f, 0.0f, 1.0f, 0.0f);
-                    } else if (i3 == 2) {
-                        Matrix.rotateM(fArr, 0, 90.0f, 1.0f, 0.0f, 0.0f);
-                    } else if (i3 == 3) {
-                        Matrix.rotateM(fArr, 0, -90.0f, 1.0f, 0.0f, 0.0f);
-                    } else if (i3 == 4) {
-                        Matrix.rotateM(fArr, 0, 180.0f, 0.0f, 1.0f, 0.0f);
-                    }
-                    this.i = fArr;
-                    this.g = b;
-                    this.f = b;
-                    this.j = ptaVar.d;
-                    this.k = ptaVar.e;
-                    return;
-                }
-                byte b2 = 5;
-                if (F != 4) {
-                    if (F == 5) {
-                        ptaVar.f = f > 0.0f;
-                        b();
-                        return;
-                    }
-                    return;
-                }
-                this.l = true;
-                tta ttaVar = ntaVar.g;
-                int i4 = pta.K;
-                ValueAnimator valueAnimator = ptaVar.H;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    ptaVar.H = null;
-                }
-                RectF rectF = new RectF();
-                rectF.left = ttaVar.getX() - ptaVar.getX();
-                rectF.top = ttaVar.getY() - ptaVar.getY();
-                rectF.right = rectF.left + ttaVar.getWidth();
-                rectF.bottom = rectF.top + ttaVar.getHeight();
-                hl.B2(ttaVar);
-                int childCount = ptaVar.getChildCount();
-                ptaVar.addView(ttaVar, tre.e(64, 64, 17));
-                ptaVar.w.add(Integer.valueOf(i3));
-                ptaVar.x.put(Integer.valueOf(childCount), Integer.valueOf(i3));
-                ptaVar.y.put(Integer.valueOf(childCount), rectF);
-                ptaVar.G = childCount;
-                ptaVar.F = 0.0f;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ptaVar.H = ofFloat;
-                ofFloat.addUpdateListener(new ija(ptaVar, b2));
-                ptaVar.H.addListener(new po9(ptaVar, (byte) 18));
-                ptaVar.H.setDuration(b << 4);
-                ptaVar.H.setInterpolator(k43.h);
-                ptaVar.H.start();
-                return;
-            }
+    @Override // b47
+    public final void Q1(d47 d47Var) {
+        h();
+        b9 b9Var = this.d.d;
+        if (b9Var != null) {
+            b9Var.l();
         }
-        ptaVar.I = null;
-        if (this.e || (ktaVar = this.d) == null) {
+    }
+
+    @Override // f9
+    public final void b() {
+        if (this.h) {
             return;
         }
-        ktaVar.run();
+        this.h = true;
+        this.e.s(this);
     }
 
-    public final void c(float f, float f2) {
-        this.b.add(new nta(2, f, f2, 0, -1, 0.0f, null, null));
+    @Override // f9
+    public final View c() {
+        WeakReference weakReference = this.f;
+        if (weakReference != null) {
+            return (View) weakReference.get();
+        }
+        return null;
     }
 
-    public final void d(boolean z) {
-        this.b.add(new nta(6, z ? 1.0f : -1.0f, 0.0f, 0, -1, 0.0f, null, null));
+    @Override // f9
+    public final d47 d() {
+        return this.n;
     }
 
-    public final void e(tta ttaVar, int i, float f) {
-        this.b.add(new nta(5, 0.0f, 0.0f, 32, i, f, ttaVar, null));
+    @Override // f9
+    public final tib e() {
+        return new tib(this.d.getContext());
+    }
+
+    @Override // f9
+    public final CharSequence f() {
+        return this.d.getSubtitle();
+    }
+
+    @Override // f9
+    public final CharSequence g() {
+        return this.d.getTitle();
+    }
+
+    @Override // f9
+    public final void h() {
+        this.e.B(this, this.n);
+    }
+
+    @Override // f9
+    public final boolean i() {
+        return this.d.J;
+    }
+
+    @Override // f9
+    public final void l(View view) {
+        this.d.setCustomView(view);
+        this.f = view != null ? new WeakReference(view) : null;
+    }
+
+    @Override // f9
+    public final void m(int i) {
+        n(this.c.getString(i));
+    }
+
+    @Override // f9
+    public final void n(CharSequence charSequence) {
+        this.d.setSubtitle(charSequence);
+    }
+
+    @Override // f9
+    public final void o(int i) {
+        p(this.c.getString(i));
+    }
+
+    @Override // f9
+    public final void p(CharSequence charSequence) {
+        this.d.setTitle(charSequence);
+    }
+
+    @Override // f9
+    public final void q(boolean z) {
+        this.a = z;
+        this.d.setTitleOptional(z);
     }
 }

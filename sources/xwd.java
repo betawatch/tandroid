@@ -1,11 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
 /* loaded from: classes.dex */
-public abstract class xwd {
-    public static vp2 a() {
-        vp2 vp2Var = new vp2(true);
-        vp2Var.y(null);
-        return vp2Var;
+public final class xwd implements pyd {
+    public pyd[] a;
+
+    @Override // pyd
+    public final boolean zza(Class cls) {
+        for (pyd pydVar : this.a) {
+            if (pydVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // pyd
+    public final f2e zzb(Class cls) {
+        for (pyd pydVar : this.a) {
+            if (pydVar.zza(cls)) {
+                return pydVar.zzb(cls);
+            }
+        }
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

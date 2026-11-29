@@ -1,19 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.io.PrintStream;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class g8e implements zq7 {
-    public static final g8e a = new g8e();
+public abstract class g8e {
+    public static final w9f a;
 
     static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)));
-    }
-
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+        w9f a8eVar;
+        Integer num = null;
+        try {
+            try {
+                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+            } catch (Exception e) {
+                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
+                e.printStackTrace(System.err);
+            }
+            a8eVar = (num == null || num.intValue() < 19) ? !Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic") ? new w8e() : new a8e((byte) 0) : new a8e((byte) 1);
+        } catch (Throwable th) {
+            PrintStream printStream = System.err;
+            String name = a8e.class.getName();
+            StringBuilder sb = new StringBuilder(name.length() + op7.Q1);
+            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
+            sb.append(name);
+            sb.append("will be used. The error is: ");
+            printStream.println(sb.toString());
+            th.printStackTrace(System.err);
+            a8eVar = new a8e((byte) 0);
         }
-        throw null;
+        a = a8eVar;
     }
 }

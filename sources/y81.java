@@ -1,40 +1,9 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import java.util.Set;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class y81 extends FragmentContextView {
-    public final /* synthetic */ byte X0 = 0;
-    public final /* synthetic */ e Y0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y81(tzb tzbVar, Context context, tzb tzbVar2) {
-        super(context, tzbVar2, null, false, null);
-        this.Y0 = tzbVar;
-    }
-
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        byte b = this.X0;
-        e eVar = this.Y0;
-        switch (b) {
-            case 0:
-                i91 i91Var = (i91) eVar;
-                i91Var.I.j(i91Var.J, i == 0, true);
-                break;
-            default:
-                tzb tzbVar = (tzb) eVar;
-                tzbVar.V0.j(tzbVar.G0, i == 0, true);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y81(i91 i91Var, Context context, i91 i91Var2, w81 w81Var, vnb vnbVar) {
-        super(context, i91Var2, w81Var, false, vnbVar);
-        this.Y0 = i91Var;
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public interface y81 {
+    Set b();
 }

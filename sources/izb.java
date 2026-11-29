@@ -1,49 +1,38 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class izb extends View {
-    public final HashMap a;
-    public final /* synthetic */ jzb b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public izb(jzb jzbVar, Activity activity) {
-        super(activity);
-        this.b = jzbVar;
-        this.a = new HashMap();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public enum izb extends szb {
+    public izb() {
+        super("BeforeDoctypeSystemIdentifier", 61);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        tzb tzbVar = this.b.d;
-        int size = View.MeasureSpec.getSize(i);
-        int L = hl.L(64.0f);
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < tzbVar.b.size(); i5++) {
-            if (tzbVar.b.get(i5) != null && ((kzb) tzbVar.b.get(i5)).c != null) {
-                String str = ((kzb) tzbVar.b.get(i5)).c.title;
-                HashMap hashMap = this.a;
-                Boolean bool = (Boolean) hashMap.get(str);
-                if (bool == null) {
-                    bool = Boolean.valueOf(aob.A0[0].measureText(str) <= ((float) (((size - hl.L(ob6.a0 ? 18.0f : (tzbVar.isInPreviewMode() ? 11 : 50) + 4)) - (ob6.a0 ? hl.L((tzbVar.isInPreviewMode() ? 11 : 50) + 13) : hl.L(22.0f))) - ((int) Math.ceil((double) aob.H0.measureText("00:00"))))));
-                    hashMap.put(str, bool);
-                }
-                int L2 = hl.L((!bool.booleanValue() ? 20 : 0) + 64);
-                if (((kzb) tzbVar.b.get(i5)).c.id == 1) {
-                    L = L2;
-                }
-                if (((kzb) tzbVar.b.get(i5)).c.hidden) {
-                    i3++;
-                }
-                i4 += L2;
-            }
+    @Override // szb
+    public final void c(cxb cxbVar, il1 il1Var) {
+        char d = il1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3 > 0 ? (((tzbVar.O.getMeasuredHeight() - tzbVar.O.getPaddingTop()) - tzbVar.O.getPaddingBottom()) - i4) + L : 0), TLObject.FLAG_30));
+        if (d == '\"') {
+            cxbVar.c = szb.A0;
+            return;
+        }
+        if (d == '\'') {
+            cxbVar.c = szb.B0;
+            return;
+        }
+        nxb nxbVar = szb.a;
+        if (d == '>') {
+            cxbVar.m(this);
+            cxbVar.j();
+            cxbVar.c = nxbVar;
+        } else if (d != 65535) {
+            cxbVar.m(this);
+            cxbVar.c = szb.D0;
+        } else {
+            cxbVar.l(this);
+            cxbVar.j();
+            cxbVar.c = nxbVar;
+        }
     }
 }

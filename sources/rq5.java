@@ -1,38 +1,36 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.q;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rq5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class rq5 extends xcc {
+    public int b;
+    public Object c;
+    public final /* synthetic */ xcc d;
 
-    public /* synthetic */ rq5(q qVar, byte b) {
-        this.a = b;
-        this.b = qVar;
+    public rq5(xcc xccVar) {
+        super((byte) 0);
+        this.d = xccVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        q qVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * qVar.getMeasuredHeight() * 0.5f;
-                qVar.z0 = floatValue;
-                qVar.w.setTranslationY(floatValue + qVar.y0);
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qVar.B0 = floatValue2;
-                jp9 jp9Var = qVar.Q;
-                if (jp9Var != null) {
-                    jp9Var.y(floatValue2);
-                    break;
-                }
-                break;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b > 0 || this.d.hasNext();
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        int i = this.b;
+        if (i <= 0) {
+            at7 at7Var = (at7) this.d.next();
+            this.c = at7Var.a;
+            i = at7Var.a();
+            this.b = i;
         }
+        this.b = i - 1;
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return obj;
     }
 }

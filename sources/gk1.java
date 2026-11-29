@@ -1,43 +1,25 @@
 // default package
 
-import java.util.Iterator;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class gk1 implements Iterator {
-    public final int a;
-    public boolean b;
-    public int c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class gk1 {
+    public String b;
+    public String c;
+    public long d;
+    public long e;
+    public String f;
+    public boolean g;
+    public String h;
+    public long j;
+    public boolean a = true;
+    public TL_stars.StarsAmount i = TL_stars.StarsAmount.ofStars(0);
 
-    public gk1(char c, char c2) {
-        this.a = c2;
-        boolean z = ur5.b(c, c2) <= 0;
-        this.b = z;
-        this.c = z ? c : c2;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        int i = this.c;
-        if (i != this.a) {
-            this.c = i + 1;
-        } else {
-            if (!this.b) {
-                lq5.n();
-                return null;
-            }
-            this.b = false;
-        }
-        return Character.valueOf((char) i);
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public static gk1 a(String str, String str2) {
+        gk1 gk1Var = new gk1();
+        gk1Var.b = str;
+        gk1Var.c = str2;
+        return gk1Var;
     }
 }

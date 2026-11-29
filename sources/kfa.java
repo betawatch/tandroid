@@ -1,39 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kfa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eja b;
-    public final /* synthetic */ int c;
+import android.content.Context;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ kfa(eja ejaVar, int i, byte b) {
-        this.a = b;
-        this.b = ejaVar;
-        this.c = i;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class kfa extends View {
+    public int a;
+    public final int b;
+    public boolean c;
+    public boolean d;
+
+    public kfa(Context context, mk9 mk9Var) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.a = 12;
+        int i = this.b;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        eja ejaVar = this.b;
-        switch (b) {
-            case 0:
-                ejaVar.U0(i, ejaVar.m1, ejaVar.y1);
-                break;
-            case 1:
-                ejaVar.n1(i, false);
-                break;
-            case 2:
-                ejaVar.o1(i);
-                break;
-            case 3:
-                ejaVar.V0(i, ejaVar.m1, ejaVar.y1);
-                break;
-            default:
-                ejaVar.o1(i);
-                break;
+    private int getBackgroundResId() {
+        boolean z = this.c;
+        boolean z2 = this.d;
+        return z ? z2 ? R.drawable.greydivider : R.drawable.greydivider_bottom : z2 ? R.drawable.greydivider_top : R.drawable.transparent;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(this.a), TLObject.FLAG_30));
+    }
+
+    public void setSize(int i) {
+        this.a = i;
+    }
+
+    public kfa(Context context, Object obj) {
+        this(context, (mk9) null);
+    }
+
+    public kfa(Context context) {
+        this(context, (mk9) null);
+    }
+
+    public kfa(Context context, int i, int i2) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.b = i;
+        this.a = 12;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
         }
     }
 }

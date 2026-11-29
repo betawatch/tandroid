@@ -1,18 +1,39 @@
 // default package
 
-import android.graphics.RectF;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class fbc {
-    public final pkb a;
-    public pkb b;
-    public final boolean c;
-    public final RectF d = new RectF();
+public final class fbc extends ibc {
+    public static boolean h = true;
+    public final int e;
+    public final spb f;
 
-    public fbc(CharSequence charSequence, String str, boolean z) {
-        this.a = new pkb(str, 12.0f, null);
-        this.b = new pkb(charSequence, 12.0f, hl.o());
-        this.c = z;
+    public fbc(String str, int i, spb spbVar) {
+        super(str, (spb) null);
+        this.e = i;
+        this.f = spbVar;
+    }
+
+    @Override // ibc, android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        int i = this.e;
+        if (i == 2) {
+            textPaint.setColor(-1);
+        } else {
+            boolean z = h;
+            if (i == 1) {
+                textPaint.setColor(brb.w0(null, z ? brb.Yc : brb.Wc, false));
+            } else {
+                textPaint.setColor(brb.w0(null, z ? brb.Xc : brb.Vc, false));
+            }
+        }
+        spb spbVar = this.f;
+        if (spbVar != null) {
+            spbVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
+        }
     }
 }

@@ -1,33 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xva implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iv4 b;
+import android.content.Context;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.TextView;
 
-    public /* synthetic */ xva(iv4 iv4Var, byte b) {
-        this.a = b;
-        this.b = iv4Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class xva extends TextView {
+    public final /* synthetic */ float a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xva(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        iv4 iv4Var = this.b;
-        switch (b) {
-            case 0:
-                iv4Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
-                break;
-            case 1:
-                iv4Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                break;
-            case 2:
-                hl.c3(new xva(iv4Var, (byte) 3));
-                break;
-            default:
-                iv4Var.a(Boolean.FALSE, null);
-                break;
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (View.MeasureSpec.getMode(i) != 0) {
+            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+            TextPaint textPaint = new TextPaint(getPaint());
+            float f = this.a;
+            textPaint.setTextSize(f);
+            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
+                f = (float) Math.floor((f * r3) / r1);
+            }
+            if (getTextSize() != f) {
+                setTextSize(0, f);
+            }
         }
+        super.onMeasure(i, i2);
     }
 }

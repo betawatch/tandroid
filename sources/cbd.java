@@ -1,51 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class cbd extends kbd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ kbd w;
+public final class cbd extends c4 {
+    public static final Parcelable.Creator<cbd> CREATOR = new b9d((byte) 12);
+    public final int a;
+    public final cu2 b;
+    public final lbd c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cbd(kbd kbdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = kbdVar;
-        this.r = i;
-        this.s = i2;
+    public cbd(int i, cu2 cu2Var, lbd lbdVar) {
+        this.a = i;
+        this.b = cu2Var;
+        this.c = lbdVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        d9f.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // b4d
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // b4d
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // b4d
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // kbd, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final kbd subList(int i, int i2) {
-        d9f.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        m1f.k(parcel, 2, this.b, i);
+        m1f.k(parcel, 3, this.c, i);
+        m1f.s(parcel, r);
     }
 }

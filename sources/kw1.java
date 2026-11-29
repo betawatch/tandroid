@@ -1,61 +1,61 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Space;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kw1 implements mcc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
-    public final /* synthetic */ long c;
+public abstract class kw1 extends LinearLayout {
+    public ImageView a;
+    public TextView b;
+    public Space c;
+    public boolean d;
 
-    public /* synthetic */ kw1(ChatActivityEnterView chatActivityEnterView, long j, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
-        this.c = j;
+    public final void a(ImageView imageView, LinearLayout.LayoutParams layoutParams) {
+        if (this.a == null) {
+            this.a = imageView;
+            addView(imageView, layoutParams);
+        }
     }
 
-    @Override // mcc
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        long j = this.c;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj2;
-                Integer num2 = (Integer) obj3;
-                Boolean bool = (Boolean) obj4;
-                int i = ChatActivityEnterView.X7;
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                chatActivityEnterView.C1((TL_iv.RichMessage) obj);
-                if (!chatActivityEnterView.c() || num.intValue() != 0) {
-                    chatActivityEnterView.F1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
-                    break;
-                } else {
-                    jj.J(chatActivityEnterView.D3, j, new hx1(chatActivityEnterView), chatActivityEnterView.K4);
-                    break;
-                }
-                break;
-            default:
-                Integer num3 = (Integer) obj2;
-                Integer num4 = (Integer) obj3;
-                Boolean bool2 = (Boolean) obj4;
-                int i2 = ChatActivityEnterView.X7;
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                chatActivityEnterView2.F0.setText((CharSequence) obj);
-                if (chatActivityEnterView2.O2 == null) {
-                    if (!chatActivityEnterView2.c() || num3.intValue() != 0) {
-                        chatActivityEnterView2.F1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
-                        break;
-                    } else {
-                        jj.J(chatActivityEnterView2.D3, j, new ex1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
-                        break;
-                    }
-                } else {
-                    chatActivityEnterView2.w0();
-                    break;
-                }
-                break;
+    public final void b(Space space, LinearLayout.LayoutParams layoutParams) {
+        if (this.c == null) {
+            this.c = space;
+            addView(space, layoutParams);
+        }
+    }
+
+    public final void c(TextView textView, LinearLayout.LayoutParams layoutParams) {
+        if (this.b == null) {
+            this.b = textView;
+            addView(textView, layoutParams);
+        }
+    }
+
+    public abstract void d();
+
+    public ImageView getImageView() {
+        return this.a;
+    }
+
+    public TextView getTextView() {
+        return this.b;
+    }
+
+    public void setEditButton(boolean z) {
+        this.d = z;
+    }
+
+    public void setOnlyIconMode(boolean z) {
+        TextView textView = this.b;
+        if (textView != null) {
+            textView.setVisibility(z ? 8 : 0);
+        }
+        Space space = this.c;
+        if (space != null) {
+            space.setVisibility(z ? 8 : 0);
         }
     }
 }

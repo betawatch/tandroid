@@ -1,33 +1,48 @@
 // default package
 
-import android.content.res.Resources;
-import j$.util.Objects;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class xd9 {
-    public final Resources a;
-    public final Resources.Theme b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xd9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zv1 b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ wqb d;
+    public final /* synthetic */ s67 e;
 
-    public xd9(Resources resources, Resources.Theme theme) {
-        this.a = resources;
-        this.b = theme;
+    public /* synthetic */ xd9(zv1 zv1Var, Activity activity, wqb wqbVar, s67 s67Var, byte b) {
+        this.a = b;
+        this.b = zv1Var;
+        this.c = activity;
+        this.d = wqbVar;
+        this.e = s67Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        s67 s67Var = this.e;
+        wqb wqbVar = this.d;
+        Activity activity = this.c;
+        zv1 zv1Var = this.b;
+        byte b2 = 2;
+        switch (b) {
+            case 0:
+                d41.b0(zv1Var).c(hm.N2(nd6.M0(2131754480, null), -1, 2, new m9(activity, (byte) 3), wqbVar)).j();
+                zv1Var.ab(s67Var);
+                zv1Var.cb(s67Var);
+                break;
+            case 1:
+                d41.b0(zv1Var).c(hm.N2(nd6.M0(2131754480, null), -1, 2, new m9(activity, b2), wqbVar)).j();
+                zv1Var.ab(s67Var);
+                zv1Var.cb(s67Var);
+                break;
+            default:
+                d41.b0(zv1Var).c(hm.N2(nd6.M0(2131754480, null), -1, 2, new m9(activity, (byte) 4), wqbVar)).j();
+                zv1Var.ab(s67Var);
+                zv1Var.cb(s67Var);
+                break;
         }
-        if (obj != null && xd9.class == obj.getClass()) {
-            xd9 xd9Var = (xd9) obj;
-            if (this.a.equals(xd9Var.a) && Objects.equals(this.b, xd9Var.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
     }
 }

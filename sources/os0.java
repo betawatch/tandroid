@@ -1,34 +1,29 @@
 // default package
 
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class os0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ at0 b;
-    public final /* synthetic */ TwoStepVerificationActivity c;
+public final class os0 {
+    public final /* synthetic */ rs0 a;
 
-    public /* synthetic */ os0(at0 at0Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = at0Var;
-        this.c = twoStepVerificationActivity;
+    public os0(rs0 rs0Var) {
+        this.a = rs0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        at0 at0Var = this.b;
-        switch (b) {
-            case 0:
-                at0Var.i0.setLoading(false);
-                at0Var.presentFragment(twoStepVerificationActivity);
-                break;
-            default:
-                at0Var.b0.setLoading(false);
-                at0Var.presentFragment(twoStepVerificationActivity);
-                break;
+    public final void a() {
+        o05 o05Var;
+        rs0 rs0Var = this.a;
+        ls0 ls0Var = rs0Var.n;
+        o05Var = ((e) rs0Var).glassEngine;
+        o05Var.g();
+        su suVar = rs0Var.c;
+        if (suVar != null) {
+            suVar.invalidate();
+        }
+        if (rs0Var.s == null) {
+            hm.r(ls0Var);
+            hm.d3(ls0Var, 300L);
         }
     }
 }

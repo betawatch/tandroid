@@ -1,85 +1,62 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 import android.view.View;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fpc implements pcc {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fpc implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uqc b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ fpc(uqc uqcVar, byte b) {
+    public /* synthetic */ fpc(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = uqcVar;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // pcc
-    public final void a(Object obj) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        byte b2 = 3;
-        uqc uqcVar = this.b;
+        Object obj = this.c;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                Boolean bool = (Boolean) obj;
-                uqcVar.E0.setClickable(!bool.booleanValue());
-                uqcVar.F0.setClickable(!bool.booleanValue());
-                if (bool.booleanValue()) {
-                    uqcVar.f0 = 1;
-                    uqcVar.s0.setPosition(1);
-                    uqcVar.s0.post(new cpc(uqcVar, b2));
-                    break;
-                }
+                View view = (View) obj2;
+                View view2 = (View) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f = 1.0f - floatValue;
+                view.setTranslationY(hm.L(8.0f) * f);
+                view.setAlpha(floatValue);
+                view2.setTranslationY((-hm.L(6.0f)) * floatValue);
+                view2.setAlpha(f);
                 break;
             case 1:
-                uqcVar.l0 = ((String) obj).trim().toLowerCase(Locale.ROOT);
-                q9c[] q9cVarArr = uqcVar.u0;
-                q9c q9cVar = q9cVarArr[1];
-                if (q9cVar != null) {
-                    uqc.c1(q9cVar, true);
-                    q9cVarArr[1].x0(0);
-                    q9cVarArr[1].post(new cpc(uqcVar, b2));
-                    break;
+                zpc zpcVar = (zpc) obj2;
+                mmc mmcVar = (mmc) obj;
+                mmcVar.h = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                mmcVar.c();
+                int i = mmcVar.h;
+                if (((i >= 0 && i <= 2) || (i >= 180 && i <= 182)) && zpcVar.S) {
+                    zpcVar.R.pause();
+                    AnimatorSet animatorSet = zpcVar.Q;
+                    if (animatorSet != null) {
+                        animatorSet.pause();
+                        break;
+                    }
                 }
                 break;
             case 2:
-                float floatValue = ((Float) obj).floatValue();
-                if (uqcVar.D0 != floatValue) {
-                    uqcVar.D0 = floatValue;
-                    float x = bp1.x(floatValue, 0.6f, 1.0f, 0.0f);
-                    int i = 0;
-                    while (true) {
-                        int childCount = uqcVar.C0.getChildCount();
-                        oob oobVar = uqcVar.C0;
-                        if (i >= childCount) {
-                            oobVar.setImportantForAccessibility(floatValue != 0.0f ? 4 : 0);
-                            uqcVar.C0.requestLayout();
-                            break;
-                        } else {
-                            View childAt = oobVar.getChildAt(i);
-                            childAt.setAlpha(x);
-                            childAt.setPivotY(0.0f);
-                            childAt.setScaleY(1.0f - floatValue);
-                            i++;
-                        }
-                    }
-                }
-                break;
-            case 3:
-                uqcVar.F0((String) obj);
+                ((crc) obj2).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ((n22) obj).invalidate();
                 break;
             default:
-                TLRPC.User user = (TLRPC.User) obj;
-                if (!uqcVar.isFinished) {
-                    if (user != null) {
-                        uqcVar.presentFragment(new euc(user));
-                        break;
-                    } else {
-                        hl.c3(new cpc(uqcVar, (byte) 9));
-                        break;
-                    }
-                }
+                jrc jrcVar = (jrc) obj2;
+                jrcVar.g = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (jrcVar.c - r0)) + jrcVar.e);
+                jrcVar.h = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (jrcVar.d - r0)) + jrcVar.f);
+                ((wpc) obj).invalidate();
                 break;
         }
     }

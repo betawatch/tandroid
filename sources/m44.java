@@ -1,47 +1,57 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.AbstractMap;
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_ephemeral;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class m44 extends l44 {
-    public final void b(int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, int i2) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            TLRPC.TL_message b = o44.b((TL_ephemeral.EphemeralMessage) obj);
-            int i4 = i;
-            ConcurrentHashMap concurrentHashMap3 = concurrentHashMap;
-            ConcurrentHashMap concurrentHashMap4 = concurrentHashMap2;
-            r47 r47Var = new r47(i4, (TLRPC.Message) b, (AbstractMap) concurrentHashMap3, (AbstractMap) concurrentHashMap4, true, true);
-            long B0 = r47.B0(b);
-            if (i2 != 0) {
-                b.edit_date = i2;
-                b.flags |= 32768;
-            }
-            zh6 zh6Var = this.b;
-            TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) zh6Var.f(B0);
-            if (tL_messages_messages == null) {
-                tL_messages_messages = new TLRPC.TL_messages_messages();
-                zh6Var.k(B0, tL_messages_messages);
-            }
-            tL_messages_messages.messages.add(b);
-            zh6 zh6Var2 = this.c;
-            ArrayList arrayList2 = (ArrayList) zh6Var2.f(B0);
-            if (arrayList2 == null) {
-                arrayList2 = qd4.s(zh6Var2, B0);
-            }
-            arrayList2.add(r47Var);
-            i = i4;
-            concurrentHashMap = concurrentHashMap3;
-            concurrentHashMap2 = concurrentHashMap4;
-        }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class m44 extends e {
+    public long a;
+    public TLRPC.Chat b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public i44 f;
+    public qp0 h;
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new qh2(this, (byte) 15));
+        this.simpleActionBar.setTitle(nd6.M0(2131743604, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        i44 i44Var = new i44(this, new q92(this, (byte) 27), new ks3(this, (byte) 9), null, (byte) 0);
+        this.f = i44Var;
+        i44Var.t1();
+        this.f.setSectionsDrawBackground(true);
+        frameLayout.addView(this.f, dve.e(-1, -1, op7.D1));
+        this.fragmentView = frameLayout;
+        return frameLayout;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final u99 getListViewForSimpleGlass() {
+        return this.f;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.b = getMessagesController().N0(Long.valueOf(-this.a));
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

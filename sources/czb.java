@@ -1,50 +1,38 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class czb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ tzb c;
-
-    public /* synthetic */ czb(tzb tzbVar, boolean z, byte b) {
-        this.a = b;
-        this.c = tzbVar;
-        this.b = z;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public enum czb extends szb {
+    public czb() {
+        super("DoctypePublicIdentifier_doubleQuoted", 56);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        byte b = this.a;
-        tzb tzbVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                tzbVar.W0(z ? 1.0f : 0.0f);
-                if (!z) {
-                    Activity parentActivity = tzbVar.getParentActivity();
-                    i = ((e) tzbVar).classGuid;
-                    hl.g3(parentActivity, i);
-                    tzbVar.s0.setVisibility(8);
-                    tzbVar.U0(true);
-                    break;
-                } else {
-                    tzbVar.r0.setVisibility(8);
-                    break;
-                }
-            default:
-                if (!z) {
-                    tzbVar.p0.setVisibility(8);
-                    break;
-                }
-                break;
+    @Override // szb
+    public final void c(cxb cxbVar, il1 il1Var) {
+        twb twbVar = cxbVar.m;
+        char d = il1Var.d();
+        if (d == 0) {
+            cxbVar.m(this);
+            twbVar.f.append((char) 65533);
+            return;
+        }
+        if (d == '\"') {
+            cxbVar.c = szb.w0;
+            return;
+        }
+        nxb nxbVar = szb.a;
+        if (d == '>') {
+            cxbVar.m(this);
+            cxbVar.j();
+            cxbVar.c = nxbVar;
+        } else {
+            if (d != 65535) {
+                twbVar.f.append(d);
+                return;
+            }
+            cxbVar.l(this);
+            cxbVar.j();
+            cxbVar.c = nxbVar;
         }
     }
 }

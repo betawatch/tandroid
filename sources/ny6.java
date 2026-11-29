@@ -1,63 +1,23 @@
 // default package
 
-import j$.util.Objects;
+import android.media.MediaRouter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ny6 implements ww6 {
-    public final ry6 a;
+public final class ny6 extends MediaRouter.VolumeCallback {
+    public final my6 a;
 
-    public ny6(ry6 ry6Var) {
-        this.a = ry6Var;
+    public ny6(my6 my6Var) {
+        this.a = my6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || obj.getClass() != ny6.class) {
-            return false;
-        }
-        return Objects.equals(this.a, ((ny6) obj).a);
+    @Override // android.media.MediaRouter.VolumeCallback
+    public final void onVolumeSetRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.a(routeInfo, i);
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a);
-    }
-
-    @Override // ww6
-    public final void e() {
-    }
-
-    @Override // ww6
-    public final void b(int i) {
-    }
-
-    @Override // ww6
-    public final void a(int i, h9a h9aVar) {
-    }
-
-    @Override // ww6
-    public final void d(int i, u26 u26Var) {
-    }
-
-    @Override // ww6
-    public final void f(int i, zf8 zf8Var) {
-    }
-
-    @Override // ww6
-    public final void g(int i, gaa gaaVar) {
-    }
-
-    @Override // ww6
-    public final void c(int i, int i2, int i3) {
-    }
-
-    @Override // ww6
-    public final void h(int i, kg8 kg8Var, zf8 zf8Var, boolean z, boolean z2) {
-    }
-
-    @Override // ww6
-    public final void i(int i, daa daaVar, boolean z, boolean z2, int i2) {
+    @Override // android.media.MediaRouter.VolumeCallback
+    public final void onVolumeUpdateRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.b(routeInfo, i);
     }
 }

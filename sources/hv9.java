@@ -1,74 +1,142 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.util.Log;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class hv9 implements ServiceConnection {
-    public fl5 a;
-    public final /* synthetic */ iv9 b;
+public class hv9 implements Iterable {
+    public ev9 a;
+    public ev9 b;
+    public final WeakHashMap c = new WeakHashMap();
+    public int d = 0;
 
-    public hv9(iv9 iv9Var) {
-        this.b = iv9Var;
-    }
-
-    public final boolean a() {
-        return this.a != null;
-    }
-
-    public final boolean b(Intent intent, Bundle bundle) {
-        fl5 fl5Var = this.a;
-        if (fl5Var != null) {
-            dl5 dl5Var = (dl5) fl5Var;
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.search.verification.api.ISearchActionVerificationService");
-            int i = sk2.a;
-            if (intent == null) {
-                obtain.writeInt(0);
-            } else {
-                obtain.writeInt(1);
-                intent.writeToParcel(obtain, 0);
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0047, code lost:
+    
+        if (r1.hasNext() != false) goto L28;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x004f, code lost:
+    
+        if (((dv9) r6).hasNext() != false) goto L28;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x0051, code lost:
+    
+        return true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0052, code lost:
+    
+        return false;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof hv9)) {
+            return false;
+        }
+        hv9 hv9Var = (hv9) obj;
+        if (this.d != hv9Var.d) {
+            return false;
+        }
+        Iterator it = iterator();
+        Iterator it2 = hv9Var.iterator();
+        while (true) {
+            dv9 dv9Var = (dv9) it;
+            if (!dv9Var.hasNext()) {
+                break;
             }
-            obtain.writeInt(1);
-            bundle.writeToParcel(obtain, 0);
-            Parcel a = dl5Var.a(obtain, 1);
-            boolean z = a.readInt() != 0;
-            a.recycle();
-            if (z) {
-                return true;
+            dv9 dv9Var2 = (dv9) it2;
+            if (!dv9Var2.hasNext()) {
+                break;
+            }
+            Map.Entry entry = (Map.Entry) dv9Var.next();
+            Object next = dv9Var2.next();
+            if (entry == null) {
+                if (next != null) {
+                    break;
+                }
+            } else if (!entry.equals(next)) {
+                break;
             }
         }
         return false;
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        fl5 dl5Var;
-        if (this.b.a) {
-            Log.d("SAVerificationClientS", "onServiceConnected");
+    public ev9 h(Object obj) {
+        ev9 ev9Var = this.a;
+        while (ev9Var != null && !ev9Var.a.equals(obj)) {
+            ev9Var = ev9Var.c;
         }
-        int i = el5.a;
-        if (iBinder == null) {
-            dl5Var = null;
-        } else {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.search.verification.api.ISearchActionVerificationService");
-            dl5Var = queryLocalInterface instanceof fl5 ? (fl5) queryLocalInterface : new dl5(iBinder);
-        }
-        this.a = dl5Var;
+        return ev9Var;
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        this.a = null;
-        if (this.b.a) {
-            Log.d("SAVerificationClientS", "onServiceDisconnected");
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (true) {
+            dv9 dv9Var = (dv9) it;
+            if (!dv9Var.hasNext()) {
+                return i;
+            }
+            i += ((Map.Entry) dv9Var.next()).hashCode();
+        }
+    }
+
+    public Object i(Object obj) {
+        ev9 h = h(obj);
+        if (h == null) {
+            return null;
+        }
+        this.d--;
+        WeakHashMap weakHashMap = this.c;
+        if (!weakHashMap.isEmpty()) {
+            Iterator it = weakHashMap.keySet().iterator();
+            while (it.hasNext()) {
+                ((gv9) it.next()).a(h);
+            }
+        }
+        ev9 ev9Var = h.d;
+        ev9 ev9Var2 = h.c;
+        if (ev9Var != null) {
+            ev9Var.c = ev9Var2;
+        } else {
+            this.a = ev9Var2;
+        }
+        ev9 ev9Var3 = h.c;
+        if (ev9Var3 != null) {
+            ev9Var3.d = ev9Var;
+        } else {
+            this.b = ev9Var;
+        }
+        h.c = null;
+        h.d = null;
+        return h.b;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        dv9 dv9Var = new dv9(this.a, this.b, (byte) 0);
+        this.c.put(dv9Var, Boolean.FALSE);
+        return dv9Var;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        Iterator it = iterator();
+        while (true) {
+            dv9 dv9Var = (dv9) it;
+            if (!dv9Var.hasNext()) {
+                sb.append("]");
+                return sb.toString();
+            }
+            sb.append(((Map.Entry) dv9Var.next()).toString());
+            if (dv9Var.hasNext()) {
+                sb.append(", ");
+            }
         }
     }
 }

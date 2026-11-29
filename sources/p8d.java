@@ -1,61 +1,23 @@
 // default package
 
-import android.content.Context;
 import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class p8d extends d05 {
-    public final o8d F;
-
-    public p8d(Context context, Looper looper, oxb oxbVar, o8d o8dVar, k05 k05Var, l05 l05Var) {
-        super(68, k05Var, l05Var, oxbVar, context, looper);
-        o8dVar = o8dVar == null ? o8d.c : o8dVar;
-        zhc zhcVar = new zhc((byte) 7, false);
-        zhcVar.b = Boolean.FALSE;
-        o8d o8dVar2 = o8d.c;
-        o8dVar.getClass();
-        zhcVar.b = Boolean.valueOf(o8dVar.a);
-        zhcVar.c = o8dVar.b;
-        zhcVar.c = j8d.a();
-        this.F = new o8d(zhcVar);
-    }
-
-    @Override // hg0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public abstract class p8d extends t7d {
+    @Override // t7d
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 2) {
+            return false;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
-        return queryLocalInterface instanceof r8d ? (r8d) queryLocalInterface : new r8d(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) y7d.a(parcel);
+        y7d.b(parcel);
+        b(bundle);
+        return true;
     }
 
-    @Override // hg0
-    public final Bundle h() {
-        o8d o8dVar = this.F;
-        o8dVar.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putString("consumer_package", null);
-        bundle.putBoolean("force_save_dialog", o8dVar.a);
-        bundle.putString("log_session_id", o8dVar.b);
-        return bundle;
-    }
-
-    @Override // hg0
-    public final int i() {
-        return 12800000;
-    }
-
-    @Override // hg0
-    public final String l() {
-        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
-    }
-
-    @Override // hg0
-    public final String n() {
-        return "com.google.android.gms.auth.api.credentials.service.START";
-    }
+    public abstract void b(Bundle bundle);
 }

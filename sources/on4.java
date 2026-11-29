@@ -1,185 +1,446 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
+import android.text.TextUtils;
+import android.util.Property;
+import android.util.Size;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.SubMenu;
 import android.view.View;
-import java.util.HashSet;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
+import android.widget.RelativeLayout;
+import android.widget.Space;
+import android.widget.TextView;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class on4 extends View implements snb {
-    public Matrix E;
-    public hn F;
-    public TextPaint a;
-    public TextPaint b;
-    public Paint c;
-    public Path d;
-    public float[] e;
-    public pkb f;
-    public pkb h;
-    public pkb n;
-    public LinearGradient r;
-    public LinearGradient s;
-    public Paint w;
-    public Paint x;
-    public Matrix y;
+public final class on4 {
+    public static final bn4 p = new bn4();
+    public static final List q;
+    public static final List r;
+    public final View a;
+    public final mn4 b;
+    public Menu e;
+    public final int i;
+    public Runnable j;
+    public yg0 k;
+    public final wqb n;
+    public final lm0 o;
+    public final Rect c = new Rect();
+    public final Rect d = new Rect();
+    public ArrayList f = new ArrayList();
+    public MenuItem.OnMenuItemClickListener g = p;
+    public boolean h = true;
+    public final xl0 l = new xl0(this);
+    public final k13 m = new k13(18);
 
-    public static CharSequence a(CharSequence charSequence) {
-        return "ALL_CHATS".equals(charSequence.toString()) ? ob6.M0(2131750772, null) : charSequence;
+    static {
+        Integer valueOf = Integer.valueOf(R.id.menu_regular);
+        Integer valueOf2 = Integer.valueOf(R.id.menu_bold);
+        Integer valueOf3 = Integer.valueOf(R.id.menu_italic);
+        Integer valueOf4 = Integer.valueOf(R.id.menu_strike);
+        Integer valueOf5 = Integer.valueOf(R.id.menu_mono);
+        Integer valueOf6 = Integer.valueOf(R.id.menu_underline);
+        Integer valueOf7 = Integer.valueOf(R.id.menu_spoiler);
+        Integer valueOf8 = Integer.valueOf(R.id.menu_link);
+        Integer valueOf9 = Integer.valueOf(R.id.menu_quote);
+        q = Arrays.asList(valueOf, valueOf2, valueOf3, valueOf4, valueOf5, valueOf6, valueOf7, valueOf8, valueOf9, Integer.valueOf(R.id.menu_date));
+        r = Arrays.asList(valueOf2, valueOf3, valueOf4, valueOf8, valueOf5, valueOf6, valueOf7, valueOf9);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        pkb pkbVar;
-        float f5;
-        float f6;
-        Paint paint = this.c;
-        Matrix matrix = this.E;
-        Matrix matrix2 = this.y;
-        Path path = this.d;
-        pkb pkbVar2 = this.n;
-        pkb pkbVar3 = this.f;
-        hn hnVar = this.F;
-        super.onDraw(canvas);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), jn7.d4, 31);
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        pkb pkbVar4 = this.h;
-        if (pkbVar4 != null) {
-            canvas.save();
-            float f7 = pkbVar4.c;
-            f = 15.32f;
-            CharSequence charSequence = hnVar.i;
-            if (charSequence == null || charSequence.length() == 0) {
-                f6 = 0.0f;
+    public on4(Context context, View view, int i, wqb wqbVar, lm0 lm0Var) {
+        this.a = view;
+        this.i = i;
+        this.o = lm0Var;
+        this.n = wqbVar;
+        this.b = new mn4(this, context, view);
+    }
+
+    public static AnimatorSet a(RelativeLayout relativeLayout, int i, AnimatorListenerAdapter animatorListenerAdapter) {
+        AnimatorSet animatorSet = new AnimatorSet();
+        animatorSet.playTogether(ObjectAnimator.ofFloat(relativeLayout, (Property<RelativeLayout, Float>) View.ALPHA, 1.0f, 0.0f).setDuration(100L));
+        animatorSet.setStartDelay(i);
+        animatorSet.addListener(animatorListenerAdapter);
+        return animatorSet;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0046  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void e(View view, MenuItem menuItem, boolean z) {
+        boolean z2;
+        ViewGroup viewGroup = (ViewGroup) view;
+        TextView textView = (TextView) viewGroup.getChildAt(0);
+        textView.setEllipsize(null);
+        if (TextUtils.isEmpty(menuItem.getTitle())) {
+            textView.setVisibility(8);
+        } else {
+            textView.setVisibility(0);
+            textView.setText(menuItem.getTitle());
+        }
+        textView.setPaddingRelative(0, 0, 0, 0);
+        if (z) {
+            if (r.contains(Integer.valueOf(menuItem.getItemId()))) {
+                z2 = true;
+                viewGroup.getChildAt(2).setVisibility(z2 ? 0 : 8);
+            }
+        }
+        z2 = false;
+        viewGroup.getChildAt(2).setVisibility(z2 ? 0 : 8);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x00a4  */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x00b4  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x00bc  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x00d4  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0106  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x015f  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x0135  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00d7  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00bf  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00b8  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x00b0  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final LinearLayout b(Context context, MenuItem menuItem, boolean z, boolean z2, boolean z3) {
+        int v0;
+        int i;
+        int i2;
+        int i3;
+        ImageView imageView;
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
+        linearLayout.setOrientation(0);
+        linearLayout.setMinimumWidth(hm.L(48.0f));
+        linearLayout.setMinimumHeight(hm.L(z ? 42.0f : 48.0f));
+        linearLayout.setPaddingRelative(hm.L(16.0f), 0, hm.L(16.0f), 0);
+        TextView textView = new TextView(context);
+        textView.setGravity(17);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setTypeface(hm.o());
+        textView.setTextSize(1, 14.0f);
+        textView.setFocusable(false);
+        textView.setImportantForAccessibility(2);
+        textView.setFocusableInTouchMode(false);
+        int i4 = brb.i6;
+        wqb wqbVar = this.n;
+        int v02 = brb.v0(i4, wqbVar);
+        int i5 = this.i;
+        if (i5 == 0) {
+            i = brb.j5;
+            v0 = brb.v0(i, wqbVar);
+            asb.X(textView, i, wqbVar);
+        } else {
+            if (i5 == 2) {
+                textView.setTextColor(-328966);
+                i2 = -328966;
+                v02 = 553648127;
+                i = -1;
+                if (!z2) {
+                    i3 = 12;
+                } else {
+                    if (!z3) {
+                        linearLayout.setBackground(brb.f0(v02, 2, -1));
+                        textView.setPaddingRelative(hm.L(11.0f), 0, 0, 0);
+                        linearLayout.addView(textView, new LinearLayout.LayoutParams(-2, hm.L(z ? 42.0f : 48.0f)));
+                        linearLayout.addView(new Space(context), new LinearLayout.LayoutParams(-1, 1, 1.0f));
+                        ImageView k = te4.k(context, R.drawable.msg_mini_lock3);
+                        k.setScaleType(ImageView.ScaleType.CENTER);
+                        if (i5 != 2) {
+                            if (i < 0) {
+                                i = brb.G6;
+                            }
+                            wrb K = asb.K(0.4f, i);
+                            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+                            int i6 = K.a;
+                            float f = K.d;
+                            int P = asb.P(i6, -1, 2, f, wqbVar);
+                            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(P, mode);
+                            k.setColorFilter(porterDuffColorFilter);
+                            imageView = k;
+                            asb.N(imageView, 5, i6, -1, 2, f, wqbVar, P, porterDuffColorFilter).h = mode;
+                        } else {
+                            imageView = k;
+                            imageView.setColorFilter(new PorterDuffColorFilter(brb.p1(0.4f, i2), PorterDuff.Mode.SRC_IN));
+                        }
+                        imageView.setVisibility(8);
+                        linearLayout.addView(imageView, dve.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
+                        if (menuItem != null) {
+                            e(linearLayout, menuItem, this.j != null);
+                        }
+                        return linearLayout;
+                    }
+                    i3 = 0;
+                }
+                int i7 = !z3 ? 12 : 0;
+                linearLayout.setBackground(brb.a0(v02, i3, i7, i7, !z2 ? 12 : 0));
+                textView.setPaddingRelative(hm.L(11.0f), 0, 0, 0);
+                linearLayout.addView(textView, new LinearLayout.LayoutParams(-2, hm.L(z ? 42.0f : 48.0f)));
+                linearLayout.addView(new Space(context), new LinearLayout.LayoutParams(-1, 1, 1.0f));
+                ImageView k2 = te4.k(context, R.drawable.msg_mini_lock3);
+                k2.setScaleType(ImageView.ScaleType.CENTER);
+                if (i5 != 2) {
+                }
+                imageView.setVisibility(8);
+                linearLayout.addView(imageView, dve.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
+                if (menuItem != null) {
+                }
+                return linearLayout;
+            }
+            if (i5 == 1) {
+                i = brb.G6;
+                v0 = brb.v0(i, wqbVar);
+                asb.X(textView, i, wqbVar);
             } else {
-                f6 = hnVar.c() + hl.L(15.32f);
+                v0 = brb.v0(brb.G6, wqbVar);
+                i = -1;
             }
-            float f8 = f7 + f6;
-            f2 = measuredWidth - (f8 / 2.0f);
-            canvas.translate(f2, measuredHeight - (pkbVar4.h() / 2.0f));
-            pkbVar4.d(canvas);
-            canvas.restore();
-            f3 = f8;
+        }
+        i2 = v0;
+        if (!z2) {
+        }
+        if (!z3) {
+        }
+        linearLayout.setBackground(brb.a0(v02, i3, i7, i7, !z2 ? 12 : 0));
+        textView.setPaddingRelative(hm.L(11.0f), 0, 0, 0);
+        linearLayout.addView(textView, new LinearLayout.LayoutParams(-2, hm.L(z ? 42.0f : 48.0f)));
+        linearLayout.addView(new Space(context), new LinearLayout.LayoutParams(-1, 1, 1.0f));
+        ImageView k22 = te4.k(context, R.drawable.msg_mini_lock3);
+        k22.setScaleType(ImageView.ScaleType.CENTER);
+        if (i5 != 2) {
+        }
+        imageView.setVisibility(8);
+        linearLayout.addView(imageView, dve.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
+        if (menuItem != null) {
+        }
+        return linearLayout;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x006a, code lost:
+    
+        if (r26.h != false) goto L19;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c() {
+        List list;
+        boolean z;
+        int i;
+        List list2;
+        boolean z2;
+        ArrayList d = d(this.e);
+        Collections.sort(d, this.m);
+        ArrayList arrayList = this.f;
+        mn4 mn4Var = this.b;
+        if (arrayList != null && d.size() == this.f.size()) {
+            int size = d.size();
+            int i2 = 0;
+            while (true) {
+                if (i2 < size) {
+                    MenuItem menuItem = (MenuItem) d.get(i2);
+                    MenuItem menuItem2 = (MenuItem) this.f.get(i2);
+                    if (menuItem.getItemId() != menuItem2.getItemId() || !TextUtils.equals(menuItem.getTitle(), menuItem2.getTitle()) || !Objects.equals(menuItem.getIcon(), menuItem2.getIcon()) || menuItem.getGroupId() != menuItem2.getGroupId()) {
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+            }
+        }
+        boolean z3 = mn4Var.F;
+        Rect rect = mn4Var.A;
+        on4 on4Var = mn4Var.Q;
+        boolean z4 = true;
+        if (!z3) {
+            mn4Var.G = false;
+            mn4Var.F = true;
+            mn4Var.x.cancel();
+            mn4Var.w.start();
+            mn4Var.D.setEmpty();
+        }
+        MenuItem.OnMenuItemClickListener onMenuItemClickListener = this.g;
+        Size size2 = mn4Var.H;
+        mn4Var.K = onMenuItemClickListener;
+        mn4Var.b();
+        mn4Var.I = null;
+        mn4Var.J = null;
+        mn4Var.N = false;
+        mn4Var.n();
+        qrb qrbVar = mn4Var.g;
+        qrbVar.removeAllViews();
+        qrbVar.setPaddingRelative(0, 0, 0, 0);
+        kn4 kn4Var = mn4Var.h;
+        ArrayAdapter arrayAdapter = (ArrayAdapter) kn4Var.getAdapter();
+        arrayAdapter.clear();
+        kn4Var.setAdapter((ListAdapter) arrayAdapter);
+        mn4Var.f.removeAllViews();
+        mn4Var.b.getWindowVisibleDisplayFrame(rect);
+        int min = Math.min(hm.L(400.0f), rect.width() - (hm.L(16.0f) << 1));
+        LinkedList linkedList = new LinkedList(d);
+        Iterator it = linkedList.iterator();
+        int i3 = min;
+        boolean z5 = true;
+        while (true) {
+            boolean hasNext = it.hasNext();
+            List list3 = r;
+            if (!hasNext) {
+                list = list3;
+                z = z4;
+                break;
+            }
+            MenuItem menuItem3 = (MenuItem) it.next();
+            boolean hasNext2 = it.hasNext();
+            boolean z6 = !hasNext2;
+            z = z4;
+            if (menuItem3 == null || on4Var.j == null || !list3.contains(Integer.valueOf(menuItem3.getItemId()))) {
+                int i4 = i3;
+                list = list3;
+                LinearLayout b = on4Var.b(mn4Var.a, menuItem3, false, z5, z6);
+                b.setGravity(17);
+                int i5 = min;
+                b.setPaddingRelative((int) ((z5 ? 1.5d : 1.0d) * b.getPaddingStart()), b.getPaddingTop(), (int) (b.getPaddingEnd() * (hasNext2 ? 1.0d : 1.5d)), b.getPaddingBottom());
+                b.measure(0, 0);
+                min = i5;
+                int min2 = Math.min(b.getMeasuredWidth(), min);
+                boolean z7 = min2 <= i4 - size2.getWidth() ? z : false;
+                boolean z8 = (hasNext2 || min2 > i4) ? false : z;
+                if (!z7 && !z8) {
+                    break;
+                }
+                b.setTag(menuItem3);
+                b.setOnClickListener(mn4Var.L);
+                qrbVar.addView(b);
+                ViewGroup.LayoutParams layoutParams = b.getLayoutParams();
+                layoutParams.width = min2;
+                b.setLayoutParams(layoutParams);
+                i3 = i4 - min2;
+                it.remove();
+                z4 = z;
+                z5 = false;
+            } else {
+                z4 = z;
+            }
+        }
+        if (linkedList.isEmpty()) {
+            i = 0;
         } else {
-            f = 15.32f;
-            f2 = measuredWidth;
-            f3 = 0.0f;
+            i = 0;
+            qrbVar.setPaddingRelative(0, 0, size2.getWidth(), 0);
         }
-        CharSequence charSequence2 = hnVar.i;
-        if (charSequence2 == null || charSequence2.length() == 0) {
-            f4 = measuredHeight;
-            pkbVar = pkbVar4;
-            f5 = 2.0f;
-        } else {
-            Rect rect = hl.Q;
-            f5 = 2.0f;
-            int L = (int) (pkbVar4.c + f2 + hl.L(4.66f));
-            int L2 = (int) (measuredHeight - hl.L(9.0f));
-            f4 = measuredHeight;
-            int c = (int) (hnVar.c() + pkbVar4.c + f2 + hl.L(f));
-            pkbVar = pkbVar4;
-            rect.set(L, L2, c, (int) (f4 + hl.L(9.0f)));
-            RectF rectF = hl.P;
-            rectF.set(rect);
-            canvas.drawRoundRect(rectF, hl.L(9.0f), hl.L(9.0f), paint);
-            rect.offset(-hl.L(0.33f), -hl.L(0.66f));
-            hnVar.setBounds(rect);
-            hnVar.draw(canvas);
+        qrbVar.measure(i, i);
+        mn4Var.J = new Size(qrbVar.getMeasuredWidth(), qrbVar.getMeasuredHeight());
+        if (!linkedList.isEmpty()) {
+            ArrayAdapter arrayAdapter2 = (ArrayAdapter) kn4Var.getAdapter();
+            arrayAdapter2.clear();
+            if (on4Var.j != null) {
+                Collections.sort(linkedList, new k13((byte) 19));
+            }
+            int size3 = linkedList.size();
+            boolean N3 = ye7.t1(aec.t0).N3();
+            int i6 = 0;
+            while (i6 < size3) {
+                MenuItem menuItem4 = (MenuItem) linkedList.get(i6);
+                if (on4Var.j == null) {
+                    z2 = z;
+                    list2 = list;
+                } else {
+                    list2 = list;
+                    z2 = list2.contains(Integer.valueOf(menuItem4.getItemId())) ? !N3 : z;
+                }
+                if (z2) {
+                    arrayAdapter2.add(menuItem4);
+                }
+                i6++;
+                list = list2;
+            }
+            kn4Var.setAdapter((ListAdapter) arrayAdapter2);
+            if (mn4Var.M) {
+                kn4Var.setY(0.0f);
+            } else {
+                kn4Var.setY(size2.getHeight());
+            }
+            int count = kn4Var.getAdapter().getCount();
+            int i7 = 0;
+            for (int i8 = 0; i8 < count; i8++) {
+                MenuItem menuItem5 = (MenuItem) kn4Var.getAdapter().getItem(i8);
+                ln4 ln4Var = mn4Var.q;
+                LinearLayout linearLayout = ln4Var.a;
+                e(linearLayout, menuItem5, ln4Var.e.Q.j != null ? z : false);
+                linearLayout.measure(0, 0);
+                i7 = Math.max(linearLayout.getMeasuredWidth(), i7);
+            }
+            Size size4 = new Size(Math.max(i7, size2.getWidth()), mn4Var.a(4));
+            mn4Var.I = size4;
+            mn4.m(kn4Var, size4);
         }
-        float L3 = hl.L(30.0f);
-        float f9 = (f2 - L3) - pkbVar3.c;
-        canvas.save();
-        canvas.translate(f9, (f4 - (pkbVar3.h() / f5)) + hl.L(1.0f));
-        pkbVar3.d(canvas);
-        canvas.restore();
-        float f10 = f2 + f3;
-        if (pkbVar2 != null) {
-            canvas.save();
-            canvas.translate(f10 + L3, (f4 - (pkbVar2.h() / f5)) + hl.L(1.0f));
-            pkbVar2.d(canvas);
-            canvas.restore();
-            f10 += L3 + pkbVar2.c;
+        mn4Var.p();
+        this.f = d;
+        boolean e = mn4Var.e();
+        Point point = mn4Var.B;
+        PopupWindow popupWindow = mn4Var.c;
+        Rect rect2 = this.d;
+        Rect rect3 = this.c;
+        if (e) {
+            if (!rect2.equals(rect3) && mn4Var.e() && popupWindow.isShowing()) {
+                mn4Var.b();
+                mn4Var.i(rect3);
+                mn4Var.h();
+                popupWindow.update(point.x, point.y, popupWindow.getWidth(), popupWindow.getHeight());
+            }
+        } else if (!mn4Var.e()) {
+            mn4Var.G = false;
+            mn4Var.F = false;
+            mn4Var.w.cancel();
+            mn4Var.x.cancel();
+            mn4Var.b();
+            mn4Var.i(rect3);
+            mn4Var.h();
+            popupWindow.showAtLocation(mn4Var.b, 0, point.x, point.y);
+            mn4Var.v.start();
         }
-        float f11 = f10;
-        float L4 = hl.L(12.0f) + (pkbVar.h() / f5) + f4;
-        canvas.drawRect(0.0f, L4, getMeasuredWidth(), 1.0f + L4, this.a);
-        path.rewind();
-        RectF rectF2 = hl.P;
-        float f12 = f3 / f5;
-        float f13 = measuredWidth + f12;
-        rectF2.set((measuredWidth - f12) - hl.L(4.0f), L4 - hl.L(4.0f), hl.L(4.0f) + f13, L4);
-        path.addRoundRect(rectF2, this.e, Path.Direction.CW);
-        canvas.drawPath(path, paint);
-        canvas.save();
-        float max = Math.max(hl.L(8.0f), f9);
-        matrix2.reset();
-        matrix2.postTranslate(Math.min(f2, max + hl.L(8.0f)), 0.0f);
-        this.r.setLocalMatrix(matrix2);
-        float min = Math.min(getMeasuredWidth() - hl.L(8.0f), f11);
-        matrix.reset();
-        matrix.postTranslate(Math.max(f13, min - hl.L(88.0f)), 0.0f);
-        this.s.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, measuredWidth, getMeasuredHeight(), this.w);
-        canvas.drawRect(measuredWidth, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.x);
-        canvas.restore();
-        canvas.restore();
+        this.h = false;
+        rect2.set(rect3);
     }
 
-    @Override // snb
-    public final void updateColors() {
-        Paint paint = this.c;
-        TextPaint textPaint = this.b;
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 == null || textPaint == null || paint == null) {
-            return;
+    public final ArrayList d(Menu menu) {
+        yg0 yg0Var;
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; menu != null && i < menu.size(); i++) {
+            MenuItem item = menu.getItem(i);
+            if (item.isVisible() && item.isEnabled()) {
+                SubMenu subMenu = item.getSubMenu();
+                if (subMenu != null) {
+                    arrayList.addAll(d(subMenu));
+                } else if ((item.getItemId() != R.id.menu_quote || (yg0Var = this.k) == null || ((Boolean) yg0Var.run()).booleanValue()) && item.getItemId() != 16908353 && item.getItemId() != 16909808 && (item.getItemId() != R.id.menu_regular || this.j == null)) {
+                    arrayList.add(item);
+                }
+            }
         }
-        int i = aob.vi;
-        textPaint2.setColor(aob.p1(0.8f, aob.w0(null, i, false)));
-        int i2 = aob.o6;
-        textPaint.setColor(aob.w0(null, i2, false));
-        paint.setColor(aob.w0(null, aob.Ki, false));
-        try {
-            hn hnVar = this.F;
-            if (hnVar != null) {
-                hnVar.u(aob.w0(null, aob.d6, false));
-            }
-            int p1 = aob.p1(0.8f, aob.w0(null, i, false));
-            pkb pkbVar = this.f;
-            if (pkbVar != null) {
-                pkbVar.m(p1);
-            }
-            pkb pkbVar2 = this.h;
-            if (pkbVar2 != null) {
-                pkbVar2.m(aob.w0(null, i2, false));
-            }
-            pkb pkbVar3 = this.n;
-            if (pkbVar3 != null) {
-                pkbVar3.m(p1);
-            }
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.F || super.verifyDrawable(drawable);
-    }
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
+        return arrayList;
     }
 }

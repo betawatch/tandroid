@@ -1,25 +1,34 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class pt0 extends FrameLayout {
-    public TextView a;
+public final /* synthetic */ class pt0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ au0 b;
+    public final /* synthetic */ TwoStepVerificationActivity c;
 
-    public TextView getTextView() {
-        return this.a;
+    public /* synthetic */ pt0(au0 au0Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = au0Var;
+        this.c = twoStepVerificationActivity;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(36.0f), TLObject.FLAG_30));
-    }
-
-    public void setText(String str) {
-        this.a.setText(str);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
+        au0 au0Var = this.b;
+        switch (b) {
+            case 0:
+                au0Var.i0.setLoading(false);
+                au0Var.presentFragment(twoStepVerificationActivity);
+                break;
+            default:
+                au0Var.b0.setLoading(false);
+                au0Var.presentFragment(twoStepVerificationActivity);
+                break;
+        }
     }
 }

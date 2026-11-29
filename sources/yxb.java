@@ -1,43 +1,20 @@
 // default package
 
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class yxb {
-    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
-    public final String a;
-    public final String b;
-    public final String c;
+public enum yxb extends szb {
+    public yxb() {
+        super("CharacterReferenceInData", 1);
+    }
 
-    public yxb(String str, String str2) {
-        String str3;
-        if (str2 == null || !str2.startsWith("/topics/")) {
-            str3 = str2;
+    @Override // szb
+    public final void c(cxb cxbVar, il1 il1Var) {
+        int[] c = cxbVar.c(null, false);
+        if (c == null) {
+            cxbVar.f('&');
         } else {
-            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
-            str3 = str2.substring(8);
+            cxbVar.h(new String(c, 0, c.length));
         }
-        if (str3 == null || !d.matcher(str3).matches()) {
-            lq5.j(qd4.y("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
-            throw null;
-        }
-        this.a = str3;
-        this.b = str;
-        this.c = qd4.p(str, "!", str2);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof yxb)) {
-            return false;
-        }
-        yxb yxbVar = (yxb) obj;
-        return this.a.equals(yxbVar.a) && this.b.equals(yxbVar.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, this.a);
+        cxbVar.c = szb.a;
     }
 }

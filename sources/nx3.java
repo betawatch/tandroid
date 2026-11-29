@@ -1,50 +1,76 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class nx3 implements InputFilter {
-    public final TextView a;
-    public mx3 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class nx3 extends t84 {
+    public final kpa X;
+    public final /* synthetic */ ox3 Y;
 
-    public nx3(TextView textView) {
-        this.a = textView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nx3(ox3 ox3Var) {
+        super(100, true);
+        this.Y = ox3Var;
+        this.X = new kpa();
+        this.O = new as1(this, (byte) 3);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0016, code lost:
-    
-        if (r1 != 3) goto L24;
-     */
-    @Override // android.text.InputFilter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        TextView textView = this.a;
-        if (!textView.isInEditMode()) {
-            int b = gx3.a().b();
-            if (b != 0) {
-                if (b == 1) {
-                    if ((i4 != 0 || i3 != 0 || spanned.length() != 0 || charSequence != textView.getText()) && charSequence != null) {
-                        if (i != 0 || i2 != charSequence.length()) {
-                            charSequence = charSequence.subSequence(i, i2);
-                        }
-                        return gx3.a().e(0, charSequence.length(), charSequence);
-                    }
+    @Override // t84
+    public final kpa B1(int i) {
+        TLRPC.Document document;
+        ArrayList<TLRPC.DocumentAttribute> arrayList;
+        TLRPC.PhotoSize w;
+        int i2;
+        int i3;
+        kpa kpaVar = this.X;
+        kpaVar.c = false;
+        Object E = this.Y.c.E(i);
+        if (E instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) E;
+            document = botInlineResult.document;
+            if (document != null) {
+                arrayList = document.attributes;
+            } else {
+                TLRPC.WebDocument webDocument = botInlineResult.content;
+                if (webDocument != null) {
+                    arrayList = webDocument.attributes;
+                } else {
+                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
+                    arrayList = webDocument2 != null ? webDocument2.attributes : null;
                 }
             }
-            gx3 a = gx3.a();
-            mx3 mx3Var = this.b;
-            if (mx3Var == null) {
-                mx3Var = new mx3(textView, this);
-                this.b = mx3Var;
+        } else {
+            if (!(E instanceof TLRPC.Document)) {
+                kpaVar.c = true;
+                return kpaVar;
             }
-            a.f(mx3Var);
-            return charSequence;
+            document = (TLRPC.Document) E;
+            arrayList = document.attributes;
         }
-        return charSequence;
+        kpaVar.b = 100.0f;
+        kpaVar.a = 100.0f;
+        kpaVar.c = false;
+        if (document != null && (w = ad4.w(document.thumbs, 90, false, null, false)) != null && (i2 = w.w) != 0 && (i3 = w.h) != 0) {
+            kpaVar.a = i2;
+            kpaVar.b = i3;
+        }
+        if (arrayList != null) {
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    kpaVar.a = documentAttribute.w;
+                    kpaVar.b = documentAttribute.h;
+                    break;
+                }
+            }
+        }
+        return kpaVar;
+    }
+
+    @Override // ia9
+    public final int z() {
+        return A();
     }
 }

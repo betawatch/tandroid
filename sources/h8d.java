@@ -1,41 +1,20 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class h8d extends h05 {
-    public static final zn m = new zn("Auth.Api.Identity.SignIn.API", new rr5(8), new xn());
-    public final String l;
+public final class h8d implements ek4 {
+    public static final mi0 b = new mi0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
+    public final c7d a;
 
-    public h8d(Context context, b9d b9dVar) {
-        super(context, m, b9dVar, g05.c);
-        this.l = j8d.a();
-    }
-
-    public static yka f(Intent intent) {
-        Status status = Status.h;
-        if (intent == null) {
-            throw new ao(status);
-        }
-        Parcelable.Creator<Status> creator = Status.CREATOR;
-        byte[] byteArrayExtra = intent.getByteArrayExtra("status");
-        Status status2 = (Status) (byteArrayExtra == null ? null : dye.a(byteArrayExtra, creator));
-        if (status2 == null) {
-            throw new ao(Status.r);
-        }
-        if (!status2.b()) {
-            throw new ao(status2);
-        }
-        Parcelable.Creator<yka> creator2 = yka.CREATOR;
-        byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
-        yka ykaVar = (yka) (byteArrayExtra2 != null ? dye.a(byteArrayExtra2, creator2) : null);
-        if (ykaVar != null) {
-            return ykaVar;
-        }
-        throw new ao(status);
+    public h8d(Context context, c7d c7dVar, vk0 vk0Var, a8d a8dVar, String str, String str2) {
+        context.getClass();
+        str.getClass();
+        str2.getClass();
+        this.a = c7dVar;
+        lib libVar = new lib();
+        yd3 yd3Var = iq3.a;
+        r7e.c(libVar, zk6.a);
     }
 }

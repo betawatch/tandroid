@@ -1,200 +1,144 @@
 // default package
 
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.os.Parcelable;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
-import androidx.core.graphics.drawable.IconCompat;
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
-import java.io.File;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class kka implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ sd9 c;
-    public final /* synthetic */ ShortcutInfoCompatSaverImpl d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class kka extends ew5 {
+    public eja e;
+    public final /* synthetic */ zla f;
 
-    public /* synthetic */ kka(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, ArrayList arrayList, sd9 sd9Var, byte b) {
-        this.a = b;
-        this.d = shortcutInfoCompatSaverImpl;
-        this.b = arrayList;
-        this.c = sd9Var;
+    public kka(zla zlaVar) {
+        this.f = zlaVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0035, code lost:
-    
-        if (r9 != 5) goto L21;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x009c  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00a9  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00b6  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00c2  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0117 A[SYNTHETIC] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        String str;
-        String str2;
-        hka hkaVar;
-        b78[] b78VarArr;
-        PersistableBundle persistableBundle;
-        byte b = this.a;
-        sd9 sd9Var = this.c;
-        ArrayList arrayList = this.b;
-        ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl = this.d;
-        switch (b) {
-            case 0:
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    String str3 = (String) obj;
-                    shortcutInfoCompatSaverImpl.b.remove(str3);
-                    x76 x76Var = (x76) shortcutInfoCompatSaverImpl.c.remove(str3);
-                    if (x76Var != null) {
-                        x76Var.cancel(false);
-                    }
-                }
-                shortcutInfoCompatSaverImpl.h(sd9Var);
-                break;
-            default:
-                int size2 = arrayList.size();
-                int i2 = 0;
-                while (i2 < size2) {
-                    Object obj2 = arrayList.get(i2);
-                    i2++;
-                    hka hkaVar2 = (hka) obj2;
-                    Set set = hkaVar2.j;
-                    if (set != null && !set.isEmpty()) {
-                        IconCompat iconCompat = hkaVar2.h;
-                        if (iconCompat != null) {
-                            int i3 = iconCompat.i();
-                            if (i3 != 1) {
-                                if (i3 == 2) {
-                                    str = shortcutInfoCompatSaverImpl.a.getResources().getResourceName(iconCompat.g());
-                                    str2 = null;
-                                    hkaVar = new hka();
-                                    hkaVar.a = hkaVar2.a;
-                                    hkaVar.b = hkaVar2.b;
-                                    Intent[] intentArr = hkaVar2.c;
-                                    hkaVar.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
-                                    hkaVar.d = hkaVar2.d;
-                                    hkaVar.e = hkaVar2.e;
-                                    hkaVar.f = hkaVar2.f;
-                                    hkaVar.g = hkaVar2.g;
-                                    hkaVar.h = hkaVar2.h;
-                                    hkaVar.k = hkaVar2.k;
-                                    hkaVar.l = hkaVar2.l;
-                                    hkaVar.m = hkaVar2.m;
-                                    b78VarArr = hkaVar2.i;
-                                    if (b78VarArr != null) {
-                                        hkaVar.i = (b78[]) Arrays.copyOf(b78VarArr, b78VarArr.length);
-                                    }
-                                    if (hkaVar2.j != null) {
-                                        hkaVar.j = new HashSet(hkaVar2.j);
-                                    }
-                                    persistableBundle = hkaVar2.n;
-                                    if (persistableBundle != null) {
-                                        hkaVar.n = persistableBundle;
-                                    }
-                                    hkaVar.h = null;
-                                    if (TextUtils.isEmpty(hkaVar.e)) {
-                                        lq5.j("Shortcut must have a non-empty label");
-                                        break;
-                                    } else {
-                                        Intent[] intentArr2 = hkaVar.c;
-                                        if (intentArr2 == null || intentArr2.length == 0) {
-                                            lq5.j("Shortcut must have an intent");
-                                            break;
-                                        } else {
-                                            nka nkaVar = new nka(hkaVar, str, str2);
-                                            Bitmap f = str2 != null ? hkaVar2.h.f() : null;
-                                            String str4 = hkaVar2.b;
-                                            shortcutInfoCompatSaverImpl.b.put(str4, nkaVar);
-                                            if (f != null) {
-                                                iqd iqdVar = new iqd((Object) shortcutInfoCompatSaverImpl, (Parcelable) f, (Object) str2, (byte) 11);
-                                                sd9 sd9Var2 = new sd9();
-                                                shortcutInfoCompatSaverImpl.e.submit(new xs4((Object) sd9Var2, (Object) iqdVar, (byte) 14));
-                                                x76 x76Var2 = (x76) shortcutInfoCompatSaverImpl.c.put(str4, sd9Var2);
-                                                if (x76Var2 != null) {
-                                                    x76Var2.cancel(false);
-                                                }
-                                                sd9Var2.b(new uy1((Object) this, (Object) str4, (Object) sd9Var2, (byte) 3), shortcutInfoCompatSaverImpl.d);
-                                            }
-                                        }
-                                    }
-                                } else {
-                                    break;
-                                }
-                            }
-                            str2 = new File(shortcutInfoCompatSaverImpl.g, UUID.randomUUID().toString()).getAbsolutePath();
-                            str = null;
-                            hkaVar = new hka();
-                            hkaVar.a = hkaVar2.a;
-                            hkaVar.b = hkaVar2.b;
-                            Intent[] intentArr3 = hkaVar2.c;
-                            hkaVar.c = (Intent[]) Arrays.copyOf(intentArr3, intentArr3.length);
-                            hkaVar.d = hkaVar2.d;
-                            hkaVar.e = hkaVar2.e;
-                            hkaVar.f = hkaVar2.f;
-                            hkaVar.g = hkaVar2.g;
-                            hkaVar.h = hkaVar2.h;
-                            hkaVar.k = hkaVar2.k;
-                            hkaVar.l = hkaVar2.l;
-                            hkaVar.m = hkaVar2.m;
-                            b78VarArr = hkaVar2.i;
-                            if (b78VarArr != null) {
-                            }
-                            if (hkaVar2.j != null) {
-                            }
-                            persistableBundle = hkaVar2.n;
-                            if (persistableBundle != null) {
-                            }
-                            hkaVar.h = null;
-                            if (TextUtils.isEmpty(hkaVar.e)) {
-                            }
-                        }
-                        str = null;
-                        str2 = null;
-                        hkaVar = new hka();
-                        hkaVar.a = hkaVar2.a;
-                        hkaVar.b = hkaVar2.b;
-                        Intent[] intentArr32 = hkaVar2.c;
-                        hkaVar.c = (Intent[]) Arrays.copyOf(intentArr32, intentArr32.length);
-                        hkaVar.d = hkaVar2.d;
-                        hkaVar.e = hkaVar2.e;
-                        hkaVar.f = hkaVar2.f;
-                        hkaVar.g = hkaVar2.g;
-                        hkaVar.h = hkaVar2.h;
-                        hkaVar.k = hkaVar2.k;
-                        hkaVar.l = hkaVar2.l;
-                        hkaVar.m = hkaVar2.m;
-                        b78VarArr = hkaVar2.i;
-                        if (b78VarArr != null) {
-                        }
-                        if (hkaVar2.j != null) {
-                        }
-                        persistableBundle = hkaVar2.n;
-                        if (persistableBundle != null) {
-                        }
-                        hkaVar.h = null;
-                        if (TextUtils.isEmpty(hkaVar.e)) {
-                        }
-                    }
-                }
-                shortcutInfoCompatSaverImpl.h(sd9Var);
-                break;
+    @Override // ew5
+    public final void a(RecyclerView recyclerView, xa9 xa9Var) {
+        super.a(recyclerView, xa9Var);
+        xa9Var.a.setPressed(false);
+    }
+
+    @Override // ew5
+    public final int f(RecyclerView recyclerView, xa9 xa9Var) {
+        aa9 adapter = recyclerView.getAdapter();
+        wla wlaVar = adapter instanceof wla ? (wla) adapter : null;
+        if (!l() || wlaVar == null || !wlaVar.M(xa9Var.b())) {
+            return ew5.m(0, 0);
         }
+        uka ukaVar = this.f.n0[0];
+        eja ejaVar = ukaVar != null ? ukaVar.h : null;
+        this.e = ejaVar;
+        if (ejaVar != null) {
+            ejaVar.setItemAnimator(ukaVar.d);
+        }
+        return ew5.m(15, 0);
+    }
+
+    @Override // ew5
+    public final boolean l() {
+        zla zlaVar = this.f;
+        if (zlaVar.F1) {
+            return true;
+        }
+        aja ajaVar = zlaVar.c0;
+        return ajaVar != null && ajaVar.f;
+    }
+
+    @Override // ew5
+    public final boolean o(RecyclerView recyclerView, xa9 xa9Var, xa9 xa9Var2) {
+        s8b s8bVar;
+        ArrayList arrayList;
+        aa9 adapter = recyclerView.getAdapter();
+        wla wlaVar = adapter instanceof wla ? (wla) adapter : null;
+        if (wlaVar == null || !wlaVar.M(xa9Var.b()) || !wlaVar.M(xa9Var2.b())) {
+            return false;
+        }
+        int b = xa9Var.b();
+        int b2 = xa9Var2.b();
+        ArrayList arrayList2 = wlaVar.E;
+        if (!wlaVar.h && (s8bVar = wlaVar.s) != null && b >= 0 && b < s8bVar.i.size() && b2 >= 0 && b2 < wlaVar.s.i.size()) {
+            if ((wlaVar.s instanceof m8b) || wlaVar.n > 0) {
+                arrayList = new ArrayList();
+                for (int i = 0; i < wlaVar.s.i.size(); i++) {
+                    arrayList.add(Integer.valueOf(((s67) wlaVar.s.i.get(i)).e1()));
+                }
+            } else {
+                arrayList = new ArrayList(wlaVar.s.g);
+            }
+            if (!wlaVar.F) {
+                arrayList2.clear();
+                arrayList2.addAll(arrayList);
+                wlaVar.F = true;
+            }
+            s67 s67Var = (s67) wlaVar.s.i.get(b);
+            arrayList.remove(Integer.valueOf(s67Var.e1()));
+            arrayList.add(Utilities.j(b2, arrayList.size(), 0), Integer.valueOf(s67Var.e1()));
+            wlaVar.s.C(arrayList, false);
+            wlaVar.j(b, b2);
+        }
+        return true;
+    }
+
+    @Override // ew5
+    public final void q(xa9 xa9Var, int i) {
+        s8b s8bVar;
+        ArrayList arrayList;
+        eja ejaVar = this.e;
+        if (ejaVar != null && xa9Var != null) {
+            ejaVar.g1(false);
+        }
+        eja ejaVar2 = this.e;
+        if (i != 0) {
+            if (ejaVar2 != null) {
+                ejaVar2.K0(false);
+            }
+            if (xa9Var != null) {
+                xa9Var.a.setPressed(true);
+                return;
+            }
+            return;
+        }
+        if (ejaVar2 != null && (ejaVar2.getAdapter() instanceof wla)) {
+            wla wlaVar = (wla) this.e.getAdapter();
+            ArrayList arrayList2 = wlaVar.E;
+            if (!wlaVar.h && (s8bVar = wlaVar.s) != null && wlaVar.F) {
+                if ((s8bVar instanceof m8b) || wlaVar.n > 0) {
+                    arrayList = new ArrayList();
+                    for (int i2 = 0; i2 < wlaVar.s.i.size(); i2++) {
+                        arrayList.add(Integer.valueOf(((s67) wlaVar.s.i.get(i2)).e1()));
+                    }
+                } else {
+                    arrayList = s8bVar.g;
+                }
+                boolean z = arrayList2.size() != arrayList.size();
+                if (!z) {
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= arrayList2.size()) {
+                            break;
+                        }
+                        if (arrayList2.get(i3) != arrayList.get(i3)) {
+                            z = true;
+                            break;
+                        }
+                        i3++;
+                    }
+                }
+                if (z) {
+                    wlaVar.s.C(arrayList, true);
+                }
+                wlaVar.F = false;
+            }
+        }
+        eja ejaVar3 = this.e;
+        if (ejaVar3 != null) {
+            ejaVar3.setItemAnimator(null);
+        }
+    }
+
+    @Override // ew5
+    public final void r(xa9 xa9Var) {
     }
 }

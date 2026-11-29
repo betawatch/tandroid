@@ -1,85 +1,36 @@
 // default package
 
-import org.json.JSONArray;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class z35 implements icc {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ a55 b;
-    public final /* synthetic */ TL_wallet.tonConnectSession c;
-    public final /* synthetic */ String d;
-    public final /* synthetic */ byte[] e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
+public final /* synthetic */ class z35 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kfc b;
+    public final /* synthetic */ Exception c;
 
-    public /* synthetic */ z35(a55 a55Var, qe2 qe2Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, JSONArray jSONArray, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest) {
-        this.b = a55Var;
-        this.f = qe2Var;
-        this.c = tonconnectsession;
-        this.d = str;
-        this.e = bArr;
-        this.g = jSONArray;
-        this.h = tL_urlAuthResultRequest;
+    public /* synthetic */ z35(kfc kfcVar, Exception exc, byte b) {
+        this.a = b;
+        this.b = kfcVar;
+        this.c = exc;
     }
 
-    @Override // icc
-    public final void a(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        a55 a55Var = this.b;
+        Exception exc = this.c;
+        kfc kfcVar = this.b;
         switch (b) {
             case 0:
-                v35 v35Var = (v35) this.f;
-                c35 c35Var = (c35) this.g;
-                TL_wallet.tonConnectSession tonconnectsession = this.c;
-                String str = this.d;
-                byte[] bArr = this.e;
-                v45 v45Var = (v45) this.h;
-                TL_wallet.tonConnectChallenge tonconnectchallenge = (TL_wallet.tonConnectChallenge) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                a55Var.getClass();
-                if (tL_error == null && tonconnectchallenge != null) {
-                    Utilities.e.c(new nn0((Object) a55Var, (Object) c35Var, (Object) tonconnectsession, (Object) str, (Object) bArr, (Object) v45Var, (Object) tonconnectchallenge, (Object) v35Var, (byte) 4));
-                    break;
-                } else {
-                    v35Var.a(a55.z(tL_error, "registerKey"));
-                    break;
-                }
+                kfcVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
+                break;
+            case 1:
+                kfcVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
+                break;
+            case 2:
+                kfcVar.a(null, exc.getMessage());
+                break;
             default:
-                qe2 qe2Var = (qe2) this.f;
-                TL_wallet.tonConnectSession tonconnectsession2 = this.c;
-                String str2 = this.d;
-                byte[] bArr2 = this.e;
-                JSONArray jSONArray = (JSONArray) this.g;
-                TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest = (TLRPC.TL_urlAuthResultRequest) this.h;
-                c35 c35Var2 = (c35) obj;
-                String str3 = (String) obj2;
-                a55Var.getClass();
-                if (str3 == null && c35Var2 != null) {
-                    c35 b2 = c35Var2.b();
-                    Utilities.e.c(new nn0((Object) a55Var, (Object) b2, (Object) tonconnectsession2, (Object) str2, (Object) bArr2, (Object) jSONArray, (Object) tL_urlAuthResultRequest, (Object) new qe2(b2, qe2Var, (byte) 23), (byte) 5));
-                    break;
-                } else {
-                    if (str3 == null) {
-                        str3 = "Recovery phrase is unavailable";
-                    }
-                    qe2Var.a(null, str3);
-                    break;
-                }
+                kfcVar.a(null, exc.getMessage());
+                break;
         }
-    }
-
-    public /* synthetic */ z35(a55 a55Var, v35 v35Var, c35 c35Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, v45 v45Var) {
-        this.b = a55Var;
-        this.f = v35Var;
-        this.g = c35Var;
-        this.c = tonconnectsession;
-        this.d = str;
-        this.e = bArr;
-        this.h = v45Var;
     }
 }

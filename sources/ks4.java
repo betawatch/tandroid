@@ -1,7 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.view.FrameMetrics;
+import android.view.Window;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public interface ks4 extends js4 {
-    Object a(Object obj, Object obj2, Object obj3);
+public final /* synthetic */ class ks4 implements Window.OnFrameMetricsAvailableListener {
+    @Override // android.view.Window.OnFrameMetricsAvailableListener
+    public final void onFrameMetricsAvailable(Window window, FrameMetrics frameMetrics, int i) {
+        os4.c(frameMetrics);
+    }
 }

@@ -1,147 +1,34 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.view.animation.AccelerateInterpolator;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class u2b extends FrameLayout {
-    public de0 a;
-    public TLRPC.Document b;
-    public Object c;
-    public long d;
-    public boolean e;
-    public float f;
-    public boolean h;
-    public cl8 n;
-    public boolean r;
-    public boolean s;
-    public vnb w;
+public final class u2b extends AnimatorListenerAdapter {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ v2b e;
 
-    static {
-        new AccelerateInterpolator(0.5f);
+    public u2b(v2b v2bVar, int i, int i2, int i3, int i4) {
+        this.e = v2bVar;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        boolean drawChild = super.drawChild(canvas, view, j);
-        de0 de0Var = this.a;
-        if (view == de0Var) {
-            boolean z = this.e;
-            float f = 1.0f;
-            float f2 = 0.8f;
-            if ((z && this.f != 0.8f) || (!z && this.f != 1.0f)) {
-                long currentTimeMillis = System.currentTimeMillis();
-                long j2 = currentTimeMillis - this.d;
-                this.d = currentTimeMillis;
-                if (this.e) {
-                    float f3 = this.f;
-                    if (f3 != 0.8f) {
-                        f = f3 - (j2 / 400.0f);
-                        this.f = f;
-                        if (f < 0.8f) {
-                            this.f = 0.8f;
-                            f = f2;
-                        }
-                        de0Var.setScaleX(f);
-                        de0Var.setScaleY(this.f);
-                        de0Var.invalidate();
-                        invalidate();
-                    }
-                }
-                f2 = (j2 / 400.0f) + this.f;
-                this.f = f2;
-                if (f2 > 1.0f) {
-                    this.f = 1.0f;
-                    de0Var.setScaleX(f);
-                    de0Var.setScaleY(this.f);
-                    de0Var.invalidate();
-                    invalidate();
-                }
-                f = f2;
-                de0Var.setScaleX(f);
-                de0Var.setScaleY(this.f);
-                de0Var.invalidate();
-                invalidate();
-            }
-        }
-        return drawChild;
-    }
-
-    public Object getParentObject() {
-        return this.c;
-    }
-
-    public n47 getSendAnimationData() {
-        de0 de0Var = this.a;
-        ImageReceiver imageReceiver = de0Var.getImageReceiver();
-        if (!imageReceiver.E()) {
-            return null;
-        }
-        n47 n47Var = new n47();
-        de0Var.getLocationInWindow(new int[2]);
-        n47Var.a = imageReceiver.r() + r2[0];
-        n47Var.b = imageReceiver.s() + r2[1];
-        n47Var.c = imageReceiver.N0;
-        return n47Var;
-    }
-
-    public TLRPC.Document getSticker() {
-        return this.b;
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.b == null) {
-            return;
-        }
-        String str = null;
-        for (int i = 0; i < this.b.attributes.size(); i++) {
-            TLRPC.DocumentAttribute documentAttribute = this.b.attributes.get(i);
-            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
-                String str2 = documentAttribute.alt;
-                str = (str2 == null || str2.length() <= 0) ? null : documentAttribute.alt;
-            }
-        }
-        if (str != null) {
-            StringBuilder l = c00.l(str, " ");
-            l.append(ob6.M0(2131753929, null));
-            accessibilityNodeInfo.setText(l.toString());
-        } else {
-            accessibilityNodeInfo.setText(ob6.M0(2131753929, null));
-        }
-        accessibilityNodeInfo.setEnabled(true);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + hl.L(76.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(78.0f), TLObject.FLAG_30));
-    }
-
-    public void setClearsInputField(boolean z) {
-        this.h = z;
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        de0 de0Var = this.a;
-        if ((de0Var.getImageReceiver().f1 != 0) != z) {
-            de0Var.getImageReceiver().f1 = z ? 1 : 0;
-            de0Var.invalidate();
-        }
-        super.setPressed(z);
-    }
-
-    public void setScaled(boolean z) {
-        this.e = z;
-        this.d = System.currentTimeMillis();
-        invalidate();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int f = co2.f(1.0f, this.a, this.b);
+        v2b v2bVar = this.e;
+        v2bVar.r = f;
+        v2bVar.s = co2.f(1.0f, this.c, this.d);
+        v2bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{v2bVar.r, v2bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        v2bVar.invalidate();
     }
 }

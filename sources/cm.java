@@ -1,40 +1,27 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.view.View;
-import java.lang.ref.WeakReference;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class cm implements em {
-    public final WeakReference a;
-    public final boolean b;
-    public Layout c;
-    public hm d;
-    public Rect e;
-    public wl f;
-    public lv3 h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class cm extends CharacterStyle {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ wqb c;
 
-    public cm(View view, boolean z) {
-        this.a = new WeakReference(view);
-        this.b = z;
+    public cm(boolean z, int i, wqb wqbVar) {
+        this.a = z;
+        this.b = i;
+        this.c = wqbVar;
     }
 
-    @Override // em
-    public final void invalidate() {
-        View view = (View) this.a.get();
-        if (view == null) {
-            return;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
+        if (this.a) {
+            textPaint.setTypeface(hm.o());
         }
-        if (!this.b || view.getParent() == null) {
-            view.invalidate();
-        } else {
-            ((View) view.getParent()).invalidate();
-        }
+        textPaint.setColor(brb.v0(this.b, this.c));
     }
 }

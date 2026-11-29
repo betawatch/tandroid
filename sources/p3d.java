@@ -1,96 +1,33 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import com.google.android.recaptcha.internal.zzdm;
-import com.google.android.recaptcha.internal.zzsw;
-import com.google.android.recaptcha.internal.zzsx;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class p3d implements Continuation {
-    public static /* synthetic */ void a() {
-        throw new UnsupportedOperationException();
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class p3d {
+    public final ArrayList a = new ArrayList();
 
-    public static /* synthetic */ void b(int i, int i2) {
-        throw new IllegalArgumentException("Length too large: " + i + i2);
-    }
-
-    public static /* synthetic */ void c(int i, int i2, Object obj) {
-        StringBuilder sb = new StringBuilder(i);
-        sb.append(obj);
-        sb.append(i2);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static /* synthetic */ void d(int i, int i2, Throwable th) {
-        throw new zzdm(i, i2, th);
-    }
-
-    public static /* synthetic */ void e(int i, String str) {
-        throw new IllegalStateException(str + i);
-    }
-
-    public static /* synthetic */ void f(int i, StringBuilder sb) {
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static /* synthetic */ void g(long j) {
-        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
-    }
-
-    public static /* synthetic */ void h(String str) {
-        throw new NullPointerException(str);
-    }
-
-    public static /* synthetic */ void i(Throwable th) {
-        throw new zp2(th);
-    }
-
-    public static /* synthetic */ void j() {
-        throw new zzsw("Protocol message tag had invalid wire type.");
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static /* synthetic */ void k(int i, int i2) {
-        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
-    }
-
-    public static /* synthetic */ void l(String str) {
-        throw new j8e(str);
-    }
-
-    public static /* synthetic */ void m(String str) {
-        throw new zzsx(str);
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        Task forException;
-        String message;
-        task.getClass();
-        zc4 zc4Var = zc4.e;
-        boolean isSuccessful = task.isSuccessful();
-        mh0 mh0Var = y4d.b;
-        if (isSuccessful) {
-            mh0Var.a("Successfully completed the operation", new Object[0]);
-            Task forResult = Tasks.forResult(zc4Var.invoke(task.getResult()));
-            forResult.getClass();
-            return forResult;
+    public final synchronized boolean a(int i, int i2, boolean z) {
+        int i3 = 0;
+        while (true) {
+            if (i3 >= this.a.size()) {
+                break;
+            }
+            int[] iArr = (int[]) this.a.get(i3);
+            if (iArr[0] != i) {
+                i3++;
+            } else {
+                if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
+                    return false;
+                }
+                this.a.remove(i3);
+            }
         }
-        Log.e(mh0Var.b, mh0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
-        Exception exception = task.getException();
-        if (exception == null || (message = exception.getMessage()) == null || ddb.f(0, 2, message, "test_number_token is invalid") < 0) {
-            forException = Tasks.forException(new fi4(exception instanceof ao ? ((ao) exception).getStatus().a : 55501, "Failed to fetch the Verification Support Info"));
-        } else {
-            mh0Var.a("Backend rejected the test number token.", new Object[0]);
-            forException = Tasks.forException(new fi4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
+        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
+        while (this.a.size() > 4) {
+            ArrayList arrayList = this.a;
+            arrayList.remove(arrayList.size() - 1);
         }
-        forException.getClass();
-        return forException;
+        return true;
     }
 }

@@ -1,37 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.ResolveInfo;
+import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class a3f implements vw8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f5c b;
-
-    public /* synthetic */ a3f(f5c f5cVar, byte b) {
-        this.a = b;
-        this.b = f5cVar;
-    }
-
-    @Override // vw8
-    public final Object get() {
-        byte b = this.a;
-        f5c f5cVar = this.b;
-        switch (b) {
-            case 0:
-                return f5cVar.a("FIREBASE_ML_SDK", new n34("json"), z3f.y);
-            case 1:
-                return f5cVar.a("FIREBASE_ML_SDK", new n34("proto"), sg7.x);
-            case 2:
-                return f5cVar.a("FIREBASE_ML_SDK", new n34("json"), uif.y);
-            case 3:
-                return f5cVar.a("FIREBASE_ML_SDK", new n34("proto"), z6f.E);
-            case 4:
-                return f5cVar.a("FIREBASE_ML_SDK", new n34("json"), qf5.E);
-            case 5:
-                return f5cVar.a("FIREBASE_ML_SDK", new n34("proto"), rj2.E);
-            case 6:
-                return f5cVar.a("FIREBASE_ML_SDK", new n34("json"), sae.y);
-            default:
-                return f5cVar.a("FIREBASE_ML_SDK", new n34("proto"), sg7.E);
+public abstract class a3f {
+    public static boolean a(Context context) {
+        ApplicationInfo applicationInfo;
+        Intent putExtra = new Intent().addFlags(TLObject.FLAG_28).setAction("com.android.settings.panel.action.MEDIA_OUTPUT").putExtra("com.android.settings.panel.extra.PACKAGE_NAME", context.getPackageName());
+        Iterator<ResolveInfo> it = context.getPackageManager().queryIntentActivities(putExtra, 0).iterator();
+        while (it.hasNext()) {
+            ActivityInfo activityInfo = it.next().activityInfo;
+            if (activityInfo != null && (applicationInfo = activityInfo.applicationInfo) != null && (applicationInfo.flags & op7.M1) != 0) {
+                context.startActivity(putExtra);
+                return true;
+            }
         }
+        return false;
     }
 }

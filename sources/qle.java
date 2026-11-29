@@ -1,50 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class qle extends jne {
-    public final int e;
-    public final int f;
+public abstract class qle {
+    protected int zza;
 
-    public qle(byte[] bArr, int i, int i2) {
-        super(bArr);
-        jne.l(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
-    }
-
-    @Override // jne
-    public final byte h(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.e + i];
+    public static void a(List list, List list2) {
+        Charset charset = gwe.a;
+        list.getClass();
+        if (list instanceof eze) {
+            List zzd = ((eze) list).zzd();
+            eze ezeVar = (eze) list2;
+            int size = list2.size();
+            for (Object obj : zzd) {
+                if (obj == null) {
+                    int size2 = ezeVar.size() - size;
+                    StringBuilder sb = new StringBuilder(37);
+                    sb.append("Element at index ");
+                    sb.append(size2);
+                    sb.append(" is null.");
+                    String sb2 = sb.toString();
+                    for (int size3 = ezeVar.size() - 1; size3 >= size; size3--) {
+                        ezeVar.remove(size3);
+                    }
+                    w3d.j(sb2);
+                    return;
+                }
+                if (obj instanceof sqe) {
+                    ezeVar.e((sqe) obj);
+                } else {
+                    ezeVar.add((String) obj);
+                }
+            }
+            return;
         }
-        if (i < 0) {
-            StringBuilder sb = new StringBuilder(22);
-            sb.append("Index < 0: ");
-            sb.append(i);
-            throw new ArrayIndexOutOfBoundsException(sb.toString());
+        if (list instanceof y3f) {
+            list2.addAll(list);
+            return;
         }
-        StringBuilder sb2 = new StringBuilder(40);
-        sb2.append("Index > length: ");
-        sb2.append(i);
-        sb2.append(", ");
-        sb2.append(i2);
-        throw new ArrayIndexOutOfBoundsException(sb2.toString());
+        if ((list2 instanceof ArrayList) && (list instanceof Collection)) {
+            ((ArrayList) list2).ensureCapacity(list.size() + list2.size());
+        }
+        int size4 = list2.size();
+        for (Object obj2 : list) {
+            if (obj2 == null) {
+                int size5 = list2.size() - size4;
+                StringBuilder sb3 = new StringBuilder(37);
+                sb3.append("Element at index ");
+                sb3.append(size5);
+                sb3.append(" is null.");
+                String sb4 = sb3.toString();
+                for (int size6 = list2.size() - 1; size6 >= size4; size6--) {
+                    list2.remove(size6);
+                }
+                w3d.j(sb4);
+                return;
+            }
+            list2.add(obj2);
+        }
     }
 
-    @Override // jne
-    public final int i() {
-        return this.f;
-    }
+    public abstract void b(int i);
 
-    @Override // jne
-    public final byte k(int i) {
-        return this.b[this.e + i];
-    }
-
-    @Override // jne
-    public final int m() {
-        return this.e;
-    }
+    public abstract int c();
 }

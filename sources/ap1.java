@@ -1,44 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ap1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ zu1 c;
-    public final /* synthetic */ boolean d;
+import android.content.DialogInterface;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.LaunchActivity;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ap1(int i, zu1 zu1Var, boolean z) {
-        this.b = i;
-        this.c = zu1Var;
-        this.d = z;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ap1 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+
+    public /* synthetic */ ap1(boolean[] zArr, byte b) {
+        this.a = b;
+        this.b = zArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        boolean z = this.d;
-        zu1 zu1Var = this.c;
-        byte b2 = this.b;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                zu1Var.gd(b2, z);
+                zArr[0] = true;
+                break;
+            case 1:
+                String str = LaunchActivity.C1;
+                zArr[0] = true;
+                break;
+            case 2:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                zArr[0] = true;
+                break;
+            case 3:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
+                zArr[0] = true;
                 break;
             default:
-                if (b2 != 2) {
-                    zu1Var.ka();
-                    zu1Var.Dc();
-                }
-                gp2.f(d31.b0(zu1Var), b2, z);
+                zArr[0] = true;
                 break;
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ap1(zu1 zu1Var, boolean z, int i) {
-        this.c = zu1Var;
-        this.d = z;
-        this.b = i;
     }
 }

@@ -1,29 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.ViewSwitcher;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class cf6 extends ViewSwitcher {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class cf6 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ hf6 b;
+    public final /* synthetic */ gf6 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ cf6(Context context, byte b) {
-        super(context);
+    public /* synthetic */ cf6(hf6 hf6Var, gf6 gf6Var, byte b) {
         this.a = b;
+        this.b = hf6Var;
+        this.c = gf6Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gf6 gf6Var = this.c;
+        hf6 hf6Var = this.b;
+        switch (b) {
             case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(100.0f), TLObject.FLAG_31));
+                ArrayList arrayList = hf6Var.J;
+                arrayList.remove(gf6Var);
+                hf6Var.K.l(gf6Var.a);
+                if (arrayList.isEmpty()) {
+                    hf6.s();
+                }
+                op7.e().k(op7.G4, new Object[0]);
+                break;
+            case 1:
+                ArrayList arrayList2 = hf6Var.J;
+                arrayList2.remove(gf6Var);
+                hf6Var.K.l(gf6Var.a);
+                if (arrayList2.isEmpty()) {
+                    hf6.s();
+                }
+                op7.e().k(op7.G4, new Object[0]);
                 break;
             default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(100.0f), TLObject.FLAG_31));
+                ArrayList arrayList3 = hf6Var.J;
+                arrayList3.remove(gf6Var);
+                hf6Var.K.l(gf6Var.a);
+                if (arrayList3.isEmpty()) {
+                    hf6.s();
+                }
+                op7.e().k(op7.G4, new Object[0]);
                 break;
         }
     }

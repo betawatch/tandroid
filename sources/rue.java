@@ -1,14 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class rue {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                p3d.h(uh9.k(i2, "at index "));
-                return;
-            }
-        }
+public final class rue extends h9f {
+    public final AtomicReferenceFieldUpdater a;
+    public final AtomicReferenceFieldUpdater b;
+    public final AtomicReferenceFieldUpdater c;
+    public final AtomicReferenceFieldUpdater d;
+    public final AtomicReferenceFieldUpdater e;
+
+    public rue(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
+        this.a = atomicReferenceFieldUpdater;
+        this.b = atomicReferenceFieldUpdater2;
+        this.c = atomicReferenceFieldUpdater3;
+        this.d = atomicReferenceFieldUpdater4;
+        this.e = atomicReferenceFieldUpdater5;
+    }
+
+    @Override // h9f
+    public final void a(y7f y7fVar, y7f y7fVar2) {
+        this.b.lazySet(y7fVar, y7fVar2);
+    }
+
+    @Override // h9f
+    public final void b(y7f y7fVar, Thread thread) {
+        this.a.lazySet(y7fVar, thread);
+    }
+
+    @Override // h9f
+    public final boolean c(ycf ycfVar, gke gkeVar, gke gkeVar2) {
+        return paf.a(this.d, ycfVar, gkeVar, gkeVar2);
+    }
+
+    @Override // h9f
+    public final boolean d(ycf ycfVar, Object obj, Object obj2) {
+        return paf.a(this.e, ycfVar, obj, obj2);
+    }
+
+    @Override // h9f
+    public final boolean e(ycf ycfVar, y7f y7fVar, y7f y7fVar2) {
+        return paf.a(this.c, ycfVar, y7fVar, y7fVar2);
     }
 }

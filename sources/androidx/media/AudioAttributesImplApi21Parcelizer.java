@@ -2,19 +2,19 @@ package androidx.media;
 
 import android.media.AudioAttributes;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public class AudioAttributesImplApi21Parcelizer {
-    public static AudioAttributesImplApi21 read(ydc ydcVar) {
+    public static AudioAttributesImplApi21 read(ahc ahcVar) {
         AudioAttributesImplApi21 audioAttributesImplApi21 = new AudioAttributesImplApi21();
-        audioAttributesImplApi21.a = (AudioAttributes) ydcVar.g(audioAttributesImplApi21.a, 1);
-        audioAttributesImplApi21.b = ydcVar.f(audioAttributesImplApi21.b, 2);
+        audioAttributesImplApi21.a = (AudioAttributes) ahcVar.g(audioAttributesImplApi21.a, 1);
+        audioAttributesImplApi21.b = ahcVar.f(audioAttributesImplApi21.b, 2);
         return audioAttributesImplApi21;
     }
 
-    public static void write(AudioAttributesImplApi21 audioAttributesImplApi21, ydc ydcVar) {
-        ydcVar.getClass();
-        ydcVar.k(audioAttributesImplApi21.a, 1);
-        ydcVar.j(audioAttributesImplApi21.b, 2);
+    public static void write(AudioAttributesImplApi21 audioAttributesImplApi21, ahc ahcVar) {
+        ahcVar.getClass();
+        ahcVar.k(audioAttributesImplApi21.a, 1);
+        ahcVar.j(audioAttributesImplApi21.b, 2);
     }
 }

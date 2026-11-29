@@ -1,173 +1,50 @@
 // default package
 
-import j$.util.Objects;
-import java.util.HashMap;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_chatlists;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ek3 extends ka {
-    public final TLRPC.Dialog c;
-    public final TLRPC.RecentMeUrl d;
-    public final TLRPC.TL_contact e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final TL_chatlists.TL_chatlists_chatlistUpdates i;
-    public final int j;
-    public final int k;
-    public final String l;
-    public final TLRPC.Chat m;
-    public final TLRPC.User n;
+public final class ek3 implements hk, sr4 {
+    public final /* synthetic */ bl3 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ek3(gk3 gk3Var, int i, TLRPC.Dialog dialog) {
-        super(i, true);
-        LongSparseIntArray longSparseIntArray = gk3Var.Y;
-        this.c = dialog;
-        if (dialog != null) {
-            int i2 = longSparseIntArray.get(dialog.id, -1);
-            if (i2 >= 0) {
-                this.k = i2;
-            } else {
-                int i3 = gk3Var.X;
-                gk3Var.X = i3 + 1;
-                this.k = i3;
-                longSparseIntArray.put(dialog.id, i3);
+    public /* synthetic */ ek3(bl3 bl3Var) {
+        this.a = bl3Var;
+    }
+
+    public final void a(vi4 vi4Var) {
+        bl3 bl3Var = this.a;
+        if (bl3Var.s3) {
+            hk3 hk3Var = bl3Var.D0;
+            if (hk3Var != null) {
+                hk3Var.D0.remove(vi4Var);
+                hk3 hk3Var2 = bl3Var.D0;
+                String obj = bl3Var.k0.getSearchField().getText().toString();
+                View currentView = hk3Var2.getCurrentView();
+                boolean z = TextUtils.isEmpty(hk3Var2.N0) ? true : !hk3Var2.h0;
+                hk3Var2.N0 = obj;
+                hk3Var2.Q(currentView, hk3Var2.getCurrentPosition(), obj, z);
             }
-        } else if (i == 19) {
-            this.k = 5;
-        } else {
-            int i4 = gk3Var.X;
-            gk3Var.X = i4 + 1;
-            this.k = i4;
-        }
-        if (dialog != null) {
-            int i5 = gk3Var.h;
-            int i6 = gk3Var.G;
-            if (i5 == 7 || i5 == 8) {
-                ac7 ac7Var = uc7.s1(i6).N[gk3Var.h == 8 ? (char) 1 : (char) 0];
-                this.g = ac7Var != null && ac7Var.j.indexOfKey(dialog.id) >= 0;
-            } else {
-                this.g = dialog.pinned;
-            }
-            this.h = dialog.isFolder;
-            this.f = uc7.s1(i6).v2(dialog.id);
+            bl3Var.t5(true, null, null, false, true);
+            bl3Var.Z.a.l(bl3Var.Y.r);
         }
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.c, this.m, this.d, this.e, this.l);
-    }
-
-    public ek3(gk3 gk3Var, String str) {
-        super(22, false);
-        HashMap hashMap = gk3Var.Z;
-        Integer num = (Integer) hashMap.get(str);
-        if (num != null) {
-            this.k = num.intValue();
-        } else {
-            int i = gk3Var.X;
-            gk3Var.X = i + 1;
-            this.k = i;
-            hashMap.put(str, Integer.valueOf(i));
-        }
-        this.l = str;
-    }
-
-    public ek3(gk3 gk3Var, TLRPC.User user) {
-        super(23, false);
-        this.n = user;
-        long j = user.id;
-        LongSparseIntArray longSparseIntArray = gk3Var.Y;
-        int i = longSparseIntArray.get(j, -1);
-        if (i >= 0) {
-            this.k = i;
+    @Override // hk
+    public final void y(int i, int i2, boolean z) {
+        bl3 bl3Var = this.a;
+        ArrayList arrayList = bl3Var.K2;
+        bl3Var.M2 = i;
+        bl3Var.N2 = i2;
+        bl3Var.O2 = false;
+        if (bl3Var.E2 == null || arrayList.isEmpty()) {
             return;
         }
-        int i2 = gk3Var.X;
-        gk3Var.X = i2 + 1;
-        this.k = i2;
-        longSparseIntArray.put(user.id, i2);
-    }
-
-    public ek3(gk3 gk3Var, TLRPC.Chat chat) {
-        super(23, false);
-        this.m = chat;
-        long j = chat.id;
-        LongSparseIntArray longSparseIntArray = gk3Var.Y;
-        int i = longSparseIntArray.get(-j, -1);
-        if (i >= 0) {
-            this.k = i;
-            return;
+        ArrayList arrayList2 = new ArrayList();
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            arrayList2.add(mh7.a(((Long) bl3Var.K2.get(i3)).longValue(), 0L));
         }
-        int i2 = gk3Var.X;
-        gk3Var.X = i2 + 1;
-        this.k = i2;
-        longSparseIntArray.put(-chat.id, i2);
-    }
-
-    public ek3(gk3 gk3Var, TL_chatlists.TL_chatlists_chatlistUpdates tL_chatlists_chatlistUpdates) {
-        super(17, true);
-        this.i = tL_chatlists_chatlistUpdates;
-        int i = gk3Var.X;
-        gk3Var.X = i + 1;
-        this.k = i;
-    }
-
-    public ek3(gk3 gk3Var, TLRPC.RecentMeUrl recentMeUrl) {
-        super(4, true);
-        this.d = recentMeUrl;
-        int i = gk3Var.X;
-        gk3Var.X = i + 1;
-        this.k = i;
-    }
-
-    public ek3(gk3 gk3Var, int i) {
-        super(i, true);
-        this.j = i;
-        if (i == 10) {
-            this.k = 1;
-        } else {
-            if (i == 19) {
-                this.k = 5;
-                return;
-            }
-            int i2 = gk3Var.X;
-            gk3Var.X = i2 + 1;
-            this.k = i2;
-        }
-    }
-
-    public ek3(gk3 gk3Var, int i, int i2) {
-        super(5, true);
-        this.j = i;
-        int i3 = gk3Var.X;
-        gk3Var.X = i3 + 1;
-        this.k = i3;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ek3(gk3 gk3Var, TLRPC.TL_contact tL_contact) {
-        super(6, true);
-        LongSparseIntArray longSparseIntArray = gk3Var.Y;
-        this.e = tL_contact;
-        if (tL_contact != null) {
-            int i = longSparseIntArray.get(tL_contact.user_id, -1);
-            if (i > 0) {
-                this.k = i;
-                return;
-            }
-            int i2 = gk3Var.X;
-            gk3Var.X = i2 + 1;
-            this.k = i2;
-            longSparseIntArray.put(tL_contact.user_id, i2);
-            return;
-        }
-        int i3 = gk3Var.X;
-        gk3Var.X = i3 + 1;
-        this.k = i3;
+        bl3Var.E2.q(bl3Var, arrayList2, bl3Var.D1.getFieldText(), false, z, i, i2, null);
     }
 }

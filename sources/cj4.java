@@ -1,69 +1,91 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.CancellationToken;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.CancellationException;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+import android.security.keystore.KeyGenParameterSpec;
+import java.security.InvalidAlgorithmParameterException;
+import java.security.KeyPairGenerator;
+import java.util.Iterator;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.OpusDred;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class cj4 implements h23 {
-    public final /* synthetic */ CancellationToken a;
-    public final /* synthetic */ TaskCompletionSource b;
-    public final /* synthetic */ z56 c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Runnable[] e;
+public final /* synthetic */ class cj4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
 
-    public cj4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, z56 z56Var, int i, Runnable[] runnableArr) {
-        this.a = cancellationToken;
-        this.b = taskCompletionSource;
-        this.c = z56Var;
-        this.d = i;
-        this.e = runnableArr;
+    public /* synthetic */ cj4(byte b, boolean z) {
+        this.a = b;
+        this.b = z;
     }
 
-    @Override // h23
-    public final void B(Object obj) {
-        yu4 yu4Var = (yu4) obj;
-        if (this.a.isCancellationRequested()) {
-            return;
-        }
-        boolean z = yu4Var instanceof om7;
-        TaskCompletionSource taskCompletionSource = this.b;
-        if (z) {
-            taskCompletionSource.trySetException(new Exception("EMPTY"));
-        } else if ((yu4Var instanceof vu4) || (yu4Var instanceof zu4)) {
-            taskCompletionSource.trySetException(new CancellationException());
-        } else {
-            taskCompletionSource.trySetException(yu4Var);
-        }
-    }
-
-    @Override // h23
-    public final void onResult(Object obj) {
-        bv4 bv4Var = (bv4) obj;
-        TaskCompletionSource taskCompletionSource = this.b;
-        CancellationToken cancellationToken = this.a;
-        if (cancellationToken.isCancellationRequested()) {
-            return;
-        }
-        try {
-            String string = new JSONObject(((Bundle) bv4Var.a.a).getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON")).getJSONObject("data").getJSONObject("vp_token").getJSONArray("firebase").getString(0);
-            this.c.run();
-            TLRPC.TL_auth_finishFirebasePnvLogin tL_auth_finishFirebasePnvLogin = new TLRPC.TL_auth_finishFirebasePnvLogin();
-            tL_auth_finishFirebasePnvLogin.google_token = string;
-            int i = this.d;
-            zs2 zs2Var = new zs2(i, ConnectionsManager.getInstance(i).sendRequestTyped(tL_auth_finishFirebasePnvLogin, new ic((byte) 0), new qe2(cancellationToken, taskCompletionSource, (byte) 13), 8), (byte) 3);
-            Runnable[] runnableArr = this.e;
-            runnableArr[0] = zs2Var;
-            if (cancellationToken.isCancellationRequested()) {
-                runnableArr[0].run();
-            }
-        } catch (Exception e) {
-            taskCompletionSource.trySetException(e);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                KeyPairGenerator keyPairGenerator = qoe.b;
+                if (keyPairGenerator == null) {
+                    try {
+                        keyPairGenerator = KeyPairGenerator.getInstance("RSA", "AndroidKeyStore");
+                        qoe.b = keyPairGenerator;
+                    } catch (Exception e) {
+                        fd4.g(e, true);
+                        keyPairGenerator = null;
+                    }
+                }
+                if (keyPairGenerator != null) {
+                    try {
+                        Locale locale = Locale.getDefault();
+                        Locale locale2 = Locale.ENGLISH;
+                        Locale.setDefault(locale2);
+                        Resources resources = a.b.getResources();
+                        Configuration configuration = resources.getConfiguration();
+                        configuration.setLocale(locale2);
+                        resources.updateConfiguration(configuration, resources.getDisplayMetrics());
+                        keyPairGenerator.initialize(new KeyGenParameterSpec.Builder("tmessages_passcode", 3).setDigests("SHA-256", "SHA-512").setEncryptionPaddings("OAEPPadding").setUserAuthenticationRequired(true).build());
+                        keyPairGenerator.generateKeyPair();
+                        Locale.setDefault(locale);
+                        Resources resources2 = a.b.getResources();
+                        Configuration configuration2 = resources2.getConfiguration();
+                        configuration2.setLocale(locale);
+                        resources2.updateConfiguration(configuration2, resources2.getDisplayMetrics());
+                        hm.c3(new cj4(b2, z));
+                        break;
+                    } catch (InvalidAlgorithmParameterException e2) {
+                        fd4.g(e2, true);
+                        return;
+                    } catch (Exception e3) {
+                        if (e3.getClass().getName().equals("android.security.KeyStoreException")) {
+                            return;
+                        }
+                        fd4.g(e3, true);
+                        return;
+                    }
+                }
+                break;
+            case 1:
+                op7.e().k(op7.Q1, Boolean.valueOf(z));
+                break;
+            case 2:
+                Iterator it = ga6.n.iterator();
+                while (it.hasNext()) {
+                    rfc rfcVar = (rfc) it.next();
+                    if (rfcVar != null) {
+                        rfcVar.a(Boolean.valueOf(z));
+                    }
+                }
+                break;
+            case 3:
+                OpusDred.lambda$loadDocument$9(z);
+                break;
+            default:
+                op7.e().k(op7.q4, Boolean.FALSE, Boolean.valueOf(z));
+                break;
         }
     }
 }

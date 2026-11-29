@@ -1,28 +1,23 @@
 // default package
 
-import android.os.Build;
-import android.webkit.WebView;
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class x2f {
-    public static InvocationHandler a() {
-        ClassLoader classLoader;
-        if (Build.VERSION.SDK_INT >= 28) {
-            classLoader = go.v();
-        } else {
-            try {
-                Method declaredMethod = WebView.class.getDeclaredMethod("getFactory", null);
-                declaredMethod.setAccessible(true);
-                classLoader = declaredMethod.invoke(null, null).getClass().getClassLoader();
-            } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
-                grb.m(e);
-                return null;
-            }
-        }
-        return (InvocationHandler) Class.forName("org.chromium.support_lib_glue.SupportLibReflectionUtil", false, classLoader).getDeclaredMethod("createWebViewProviderFactory", null).invoke(null, null);
+public final class x2f implements et7 {
+    public static final x2f a = new x2f();
+    public static final vb4 b = new vb4("inferenceCommonLogEvent", b10.n(yqb.p(gqd.class, new bod(1))));
+    public static final vb4 c = new vb4("imageInfo", b10.n(yqb.p(gqd.class, new bod(2))));
+    public static final vb4 d = new vb4("subjectSegmenterOptions", b10.n(yqb.p(gqd.class, new bod(3))));
+    public static final vb4 e = new vb4("subjectInfos", b10.n(yqb.p(gqd.class, new bod(4))));
+    public static final vb4 f = new vb4("qualityScores", b10.n(yqb.p(gqd.class, new bod(5))));
+
+    @Override // q44
+    public final void a(Object obj, Object obj2) {
+        ijf ijfVar = (ijf) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, ijfVar.a);
+        ft7Var.a(c, ijfVar.b);
+        ft7Var.a(d, ijfVar.c);
+        ft7Var.a(e, ijfVar.d);
+        ft7Var.a(f, ijfVar.e);
     }
 }

@@ -1,52 +1,33 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class zk extends CharacterStyle {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class zk implements Runnable {
     public final /* synthetic */ byte a;
-    public final Object b;
+    public final /* synthetic */ bl b;
 
-    public zk(r19 r19Var) {
-        this.a = (byte) 1;
-        this.b = r19Var;
+    public /* synthetic */ zk(bl blVar, byte b) {
+        this.a = b;
+        this.b = blVar;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        bl blVar = this.b;
         switch (b) {
             case 0:
-                textPaint.setTypeface(hl.o());
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(aob.v0(aob.n6, (vnb) obj));
-                textPaint.setAlpha(alpha);
+                blVar.a.unregisterReceiver(blVar.d);
                 break;
             case 1:
-                textPaint.setColor(aob.v(aob.p1(0.55f, textPaint.getColor()), aob.p1(0.4f, ((r19) obj).J)));
-                break;
-            case 2:
-                textPaint.setColor(aob.v(aob.p1(0.55f, textPaint.getColor()), aob.p1(0.4f, aob.v0(aob.Fi, ((km9) obj).a))));
-                break;
-            case 3:
-                textPaint.setColor(((zoc) obj).t0);
+                blVar.a();
                 break;
             default:
-                float[] fArr = ((frc) obj).b0;
-                int i = -9577217;
-                if (fArr != null) {
-                    i = vm2.f(fArr[8], lsc.p(-9577217, 0, fArr), lsc.p(-9577217, 3, fArr));
-                }
-                textPaint.setColor(i);
+                Uri uri = bl.g;
+                blVar.b();
                 break;
         }
-    }
-
-    public /* synthetic */ zk(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
     }
 }

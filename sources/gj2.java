@@ -1,28 +1,50 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.maps.model.LatLng;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class gj2 {
-    public static final gj2 a;
-    public static final /* synthetic */ gj2[] b;
+public final class gj2 extends c4 {
+    public static final Parcelable.Creator<gj2> CREATOR = new iod((byte) 2);
+    public LatLng a;
+    public double b;
+    public float c;
+    public int d;
+    public int e;
+    public float f;
+    public boolean h;
+    public boolean n;
+    public ArrayList r;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    gj2 EF0;
-
-    static {
-        gj2 gj2Var = new gj2("UNKNOWN", 0);
-        gj2 gj2Var2 = new gj2("ANDROID_FIREBASE", 1);
-        a = gj2Var2;
-        b = new gj2[]{gj2Var, gj2Var2};
-    }
-
-    public static gj2 valueOf(String str) {
-        return (gj2) Enum.valueOf(gj2.class, str);
-    }
-
-    public static gj2[] values() {
-        return (gj2[]) b.clone();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.k(parcel, 2, this.a, i);
+        double d = this.b;
+        m1f.q(parcel, 3, 8);
+        parcel.writeDouble(d);
+        float f = this.c;
+        m1f.q(parcel, 4, 4);
+        parcel.writeFloat(f);
+        int i2 = this.d;
+        m1f.q(parcel, 5, 4);
+        parcel.writeInt(i2);
+        int i3 = this.e;
+        m1f.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        float f2 = this.f;
+        m1f.q(parcel, 7, 4);
+        parcel.writeFloat(f2);
+        boolean z = this.h;
+        m1f.q(parcel, 8, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.n;
+        m1f.q(parcel, 9, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        m1f.p(parcel, 10, this.r);
+        m1f.s(parcel, r);
     }
 }

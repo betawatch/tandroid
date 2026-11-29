@@ -1,55 +1,28 @@
 // default package
 
-import android.animation.ValueAnimator;
-import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class z85 extends zb3 {
-    public float F;
-    public ValueAnimator G;
-    public final HashSet H = new HashSet();
-    public final HashSet I = new HashSet();
-    public float J;
-    public float K;
-    public final /* synthetic */ j95 L;
+public final class z85 extends sc0 {
+    public final /* synthetic */ db5 V;
 
-    public z85(j95 j95Var) {
-        this.L = j95Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z85(db5 db5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.V = db5Var;
     }
 
-    @Override // zb3, o79
-    public final void g() {
-        super.g();
-        this.I.clear();
-        this.H.clear();
-        this.K = Float.MAX_VALUE;
-        this.L.J1.invalidate();
-    }
-
-    @Override // zb3, o79
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.q.isEmpty();
-        ValueAnimator valueAnimator = this.G;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.G = null;
+    @Override // sc0, pv8
+    public final void c() {
+        db5 db5Var = this.V;
+        k5 k5Var = db5Var.n1;
+        a95 a95Var = db5Var.l1;
+        long dialogId = a95Var.getDialogId();
+        if (dialogId > 0) {
+            TLRPC.User Y1 = ye7.t1(k5Var.a).Y1(Long.valueOf(dialogId));
+            a95Var.H(null, ep5.m(k5Var.a, 0, Y1), ep5.m(k5Var.a, 1, Y1), false);
         }
-        if (!isEmpty || !isEmpty2 || !isEmpty3) {
-            this.F = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.G = ofFloat;
-            ofFloat.addUpdateListener(new ch4(this, (byte) 7));
-            this.G.addListener(new cn2(this, (byte) 27));
-            this.G.setDuration(350L);
-            this.G.setInterpolator(k43.f);
-            this.G.start();
-            j95 j95Var = this.L;
-            j95Var.J1.invalidate();
-            j95Var.T3.invalidate();
-        }
-        super.m();
     }
 }

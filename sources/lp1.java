@@ -1,68 +1,32 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class lp1 extends yc8 {
-    public final /* synthetic */ zu1 a;
+public final /* synthetic */ class lp1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pz b;
 
-    public lp1(zu1 zu1Var) {
-        this.a = zu1Var;
+    public /* synthetic */ lp1(pz pzVar, byte b) {
+        this.a = b;
+        this.b = pzVar;
     }
 
-    @Override // yc8, ed8
-    public final void L(int i, oec oecVar, boolean z, int i2, int i3, boolean z2) {
-        if (i >= 0) {
-            zu1 zu1Var = this.a;
-            if (i < zu1Var.fb.size()) {
-                zu1Var.zb((TLRPC.BotInlineResult) zu1Var.fb.get(i), z, i2, 0L);
-            }
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0075 A[LOOP:0: B:10:0x0029->B:17:0x0075, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x004a A[SYNTHETIC] */
-    @Override // yc8, ed8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final fd8 M(r47 r47Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        fr1 fr1Var;
-        ImageReceiver imageReceiver;
-        if (i >= 0) {
-            zu1 zu1Var = this.a;
-            if (i < zu1Var.fb.size() && (fr1Var = zu1Var.X1) != null && fr1Var.getListView() != null) {
-                int childCount = zu1Var.X1.getListView().getChildCount();
-                Object obj = zu1Var.fb.get(i);
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = zu1Var.X1.getListView().getChildAt(i2);
-                    if (childAt instanceof vw2) {
-                        vw2 vw2Var = (vw2) childAt;
-                        if (vw2Var.getResult() == obj) {
-                            imageReceiver = vw2Var.getPhotoImage();
-                            if (imageReceiver == null) {
-                                int[] iArr = new int[2];
-                                childAt.getLocationInWindow(iArr);
-                                fd8 fd8Var = new fd8();
-                                fd8Var.b = iArr[0];
-                                fd8Var.c = iArr[1];
-                                fd8Var.d = zu1Var.X1.getListView();
-                                fd8Var.a = imageReceiver;
-                                fd8Var.e = imageReceiver.p();
-                                fd8Var.h = imageReceiver.z();
-                                return fd8Var;
-                            }
-                        }
-                    }
-                    imageReceiver = null;
-                    if (imageReceiver == null) {
-                    }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pz pzVar = this.b;
+        switch (b) {
+            case 0:
+                hm.E3(pzVar);
+                break;
+            default:
+                jj8 jj8Var = (jj8) pzVar.g2;
+                bd2 bd2Var = jj8Var.n;
+                if (bd2Var != null && bd2Var.getDelegate() != null) {
+                    jj8Var.n.getDelegate().l1(jj8Var.n, false);
+                    break;
                 }
-            }
+                break;
         }
-        return null;
     }
 }

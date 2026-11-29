@@ -1,40 +1,115 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
+import android.graphics.Point;
+import android.view.KeyEvent;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class jm2 extends ScrollView {
-    public final /* synthetic */ LinearLayout a;
-    public final /* synthetic */ sm2 b;
+public final class jm2 extends aa9 {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ KeyEvent.Callback f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jm2(sm2 sm2Var, Context context, LinearLayout linearLayout) {
-        super(context);
-        this.b = sm2Var;
-        this.a = linearLayout;
-        setWillNotDraw(false);
+    public /* synthetic */ jm2(KeyEvent.Callback callback, Context context, Object obj, byte b) {
+        this.c = b;
+        this.f = callback;
+        this.d = context;
+        this.e = obj;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float y = this.a.getY() + hl.L(1.0f);
-        int L = hl.L(36.0f);
-        RectF rectF = hl.P;
-        rectF.set((getMeasuredWidth() - L) / 2.0f, y, (getMeasuredWidth() + L) / 2.0f, hl.L(4.0f) + y);
-        aob.s0.setColor(-10790053);
-        canvas.drawRoundRect(rectF, hl.L(2.0f), hl.L(2.0f), aob.s0);
+    @Override // aa9
+    public final int b() {
+        switch (this.c) {
+            case 0:
+                return hm2.a().size();
+            default:
+                return ((r87) this.f).N.size();
+        }
     }
 
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ((LinearLayout.LayoutParams) this.b.l1.getLayoutParams()).height = (int) (((View.MeasureSpec.getSize(i) - hl.L(24.0f)) * 0.8333333f) + hl.L(88.0f));
+    @Override // aa9
+    public final void t(xa9 xa9Var, int i) {
+        byte b = this.c;
+        KeyEvent.Callback callback = this.f;
+        int i2 = 0;
+        switch (b) {
+            case 0:
+                km2 km2Var = (km2) xa9Var.a;
+                hm2 hm2Var = (hm2) hm2.a().get(i);
+                boolean z = i == km2Var.s;
+                km2Var.setDrawable(new im2(hm2Var, false));
+                km2Var.b(hm2Var.equals(((lm2) callback).b), z);
+                km2Var.s = i;
+                break;
+            default:
+                r87 r87Var = (r87) callback;
+                ArrayList arrayList = r87Var.N;
+                s67 s67Var = (s67) arrayList.get((b() - 1) - i);
+                bd2 bd2Var = (bd2) xa9Var.a;
+                n67 j = r87Var.j(s67Var);
+                bd2Var.setInvalidatesParent(j != null);
+                bd2Var.z3(s67Var, j, false, false, false, false);
+                if (!r87Var.P.i() && arrayList.size() >= 10) {
+                    i2 = arrayList.size() % 10;
+                }
+                if (i == i2 && !s67Var.m5()) {
+                    r87Var.Q = bd2Var;
+                    Point point = hm.q;
+                    bd2Var.B3(point.x, point.y);
+                    r87Var.R = s67Var.e1();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // aa9
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        byte b = this.c;
+        Context context = this.d;
+        switch (b) {
+            case 0:
+                km2 km2Var = new km2((Activity) context);
+                km2Var.setLayoutParams(new ja9(hm.L(46.0f), hm.L(56.0f)));
+                km2Var.setBackground(brb.f0(553648127, 1, -1));
+                return new e99(km2Var);
+            default:
+                r87 r87Var = (r87) this.f;
+                q87 q87Var = new q87(r87Var, context, r87Var.c, (wqb) this.e);
+                q87Var.setDelegate(new jh5((byte) 22));
+                return new e99(q87Var);
+        }
+    }
+
+    @Override // aa9
+    public final void y(xa9 xa9Var) {
+        switch (this.c) {
+            case 0:
+                km2 km2Var = (km2) xa9Var.a;
+                ((vl4) this.e).a(km2Var);
+                int i = km2Var.s;
+                if (i >= 0 && i < hm2.a().size()) {
+                    hm2 hm2Var = (hm2) hm2.a().get(km2Var.s);
+                    km2Var.setDrawable(new im2(hm2Var, false));
+                    km2Var.b(hm2Var.equals(((lm2) this.f).b), false);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // aa9
+    public final void z(xa9 xa9Var) {
+        switch (this.c) {
+            case 0:
+                vl4 vl4Var = (vl4) this.e;
+                vl4Var.d.remove((km2) xa9Var.a);
+                break;
+        }
     }
 }

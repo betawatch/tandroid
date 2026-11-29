@@ -1,63 +1,87 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.lang.reflect.Method;
+import android.graphics.drawable.Drawable;
+import android.view.WindowManager;
+import java.util.AbstractList;
+import org.telegram.messenger.MediaController;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class kc8 extends AnimatorListenerAdapter {
+public final /* synthetic */ class kc8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lc8 b;
+    public final /* synthetic */ PhotoViewer b;
+    public final /* synthetic */ pf8 c;
 
-    public /* synthetic */ kc8(lc8 lc8Var, byte b) {
+    public /* synthetic */ kc8(PhotoViewer photoViewer, pf8 pf8Var, byte b) {
         this.a = b;
-        this.b = lc8Var;
+        this.b = photoViewer;
+        this.c = pf8Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        nja njaVar;
+        AbstractList abstractList;
+        AbstractList abstractList2;
         byte b = this.a;
-        lc8 lc8Var = this.b;
+        pf8 pf8Var = this.c;
+        PhotoViewer photoViewer = this.b;
         switch (b) {
             case 0:
-                PhotoViewer photoViewer = (PhotoViewer) lc8Var.b;
-                photoViewer.R1.getNextView().setText((CharSequence) null);
-                ic8 ic8Var = photoViewer.U1;
-                ic8Var.l0 = false;
-                if (ic8Var.m0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) ic8Var.o0.getLayoutParams()).topMargin = ic8Var.m0;
-                    ic8Var.m0 = -1;
-                    ic8Var.requestLayout();
+                Drawable[] drawableArr = PhotoViewer.e9;
+                photoViewer.i0.setImageBitmap(null);
+                if (pf8Var != null && !hm.O1() && (njaVar = pf8Var.m) != null) {
+                    njaVar.setImageBitmap(null);
+                }
+                try {
+                    if (photoViewer.h0.getParent() != null) {
+                        ((WindowManager) photoViewer.E.getSystemService("window")).removeView(photoViewer.h0);
+                        photoViewer.a1();
+                        break;
+                    }
+                } catch (Exception e) {
+                    fd4.g(e, true);
+                    return;
+                }
+                break;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.e9;
+                photoViewer.o4 = null;
+                photoViewer.f0.setLayerType(0, null);
+                photoViewer.m4 = (byte) 0;
+                photoViewer.H0();
+                photoViewer.c1(pf8Var);
+                MediaController.z().J0();
+                if (photoViewer.B7 && !photoViewer.C7 && (abstractList = photoViewer.g7) != null && !(abstractList instanceof dv4)) {
+                    for (Object obj : abstractList) {
+                        if (obj instanceof lq6) {
+                            ((lq6) obj).g();
+                        }
+                    }
                     break;
                 }
                 break;
             default:
-                ((PhotoViewer) lc8Var.b).R1.setTranslationY(0.0f);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                ic8 ic8Var = ((PhotoViewer) this.b.b).U1;
-                Method method = ic8Var.f0;
-                if (method != null) {
-                    try {
-                        method.invoke(ic8Var, null);
+                Drawable[] drawableArr3 = PhotoViewer.e9;
+                photoViewer.o4 = null;
+                kf8 kf8Var = photoViewer.f0;
+                if (kf8Var != null) {
+                    kf8Var.setLayerType(0, null);
+                    photoViewer.m4 = (byte) 0;
+                    photoViewer.c1(pf8Var);
+                    photoViewer.f0.setScaleX(1.0f);
+                    photoViewer.f0.setScaleY(1.0f);
+                    MediaController.z().J0();
+                    if (photoViewer.B7 && !photoViewer.C7 && (abstractList2 = photoViewer.g7) != null && !(abstractList2 instanceof dv4)) {
+                        for (Object obj2 : abstractList2) {
+                            if (obj2 instanceof lq6) {
+                                ((lq6) obj2).g();
+                            }
+                        }
                         break;
-                    } catch (Exception e) {
-                        cc4.g(e, true);
-                        return;
                     }
                 }
-                break;
-            default:
-                super.onAnimationStart(animator);
                 break;
         }
     }

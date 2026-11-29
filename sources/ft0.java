@@ -1,114 +1,41 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ft0 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final class ft0 implements kp7 {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ kp7[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ct0 d;
 
-    public /* synthetic */ ft0(id idVar, long j, k5 k5Var, cf7 cf7Var) {
-        this.a = (byte) 2;
-        this.d = idVar;
-        this.b = j;
-        this.c = k5Var;
-        this.e = cf7Var;
+    public ft0(long j, kp7[] kp7VarArr, int i, ct0 ct0Var) {
+        this.a = j;
+        this.b = kp7VarArr;
+        this.c = i;
+        this.d = ct0Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                hl.c3(new da7((kt0) obj3, (id) obj2, tLObject, this.b, (pcc) obj));
-                break;
-            case 1:
-                hl.c3(new nm1(obj3, (Object) tLObject, obj2, (TLObject) tL_error, obj, this.b, (byte) 2));
-                break;
-            case 2:
-                hl.c3(new da7(obj2, (Object) tLObject, this.b, obj3, obj, (byte) 8));
-                break;
-            case 3:
-                hl.c3(new da7(obj3, (Object) tLObject, this.b, obj2, obj, (byte) 11));
-                break;
-            case 4:
-                uc7 uc7Var = (uc7) obj3;
-                int[] iArr = (int[]) obj2;
-                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
-                if (tL_error == null) {
-                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
-                    int i = tL_messages_affectedHistory.offset;
-                    long j = this.b;
-                    if (i > 0) {
-                        uc7Var.g0(j, iArr[0], inputPeer);
-                    }
-                    uc7Var.W3(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
-                    kf7 messagesStorage = uc7Var.getMessagesStorage();
-                    messagesStorage.a.c(new me7(messagesStorage, j, (byte) 4));
-                    break;
-                }
-                break;
-            case 5:
-                hl.c3(new nm1(obj3, (Object) tLObject, obj2, (TLObject) obj, (Object) tL_error, this.b, (byte) 3));
-                break;
-            case 6:
-                hl.c3(new da7(obj3, (Object) tLObject, obj2, this.b, obj, (byte) 17));
-                break;
-            default:
-                qyb qybVar = (qyb) obj3;
-                e eVar = (e) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                qybVar.getClass();
-                if (tL_error != null) {
-                    boolean equals = "PINNED_TOO_MUCH".equals(tL_error.text);
-                    long j2 = this.b;
-                    if (!equals) {
-                        if ("PINNED_TOPIC_NOT_MODIFIED".equals(tL_error.text)) {
-                            hl.c3(new dp2((Object) qybVar, j2, false, (byte) 4));
-                            break;
-                        }
-                    } else if (eVar != null) {
-                        qybVar.a(j2, arrayList, true);
-                        hl.c3(new ve2(qybVar, eVar, (byte) 14));
-                        break;
-                    }
-                }
-                break;
+    @Override // kp7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        zj6 zj6Var;
+        int i3 = op7.w0;
+        if (i != i3 || (zj6Var = (zj6) objArr[0]) == null) {
+            return;
         }
-    }
-
-    public /* synthetic */ ft0(uc7 uc7Var, long j, Object obj, TLObject tLObject, byte b) {
-        this.a = b;
-        this.c = uc7Var;
-        this.b = j;
-        this.d = obj;
-        this.e = tLObject;
-    }
-
-    public /* synthetic */ ft0(Object obj, Object obj2, long j, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
-        this.e = obj3;
-    }
-
-    public /* synthetic */ ft0(Object obj, Object obj2, Object obj3, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = j;
+        long j = this.a;
+        if (zj6Var.d(j)) {
+            TLRPC.WebPage webPage = (TLRPC.WebPage) zj6Var.f(j);
+            kp7[] kp7VarArr = this.b;
+            if (kp7VarArr[0] != null) {
+                op7.f(this.c).n(kp7VarArr[0], i3);
+                kp7VarArr[0] = null;
+            }
+            if (!(webPage instanceof TLRPC.TL_webPage)) {
+                webPage = null;
+            }
+            this.d.a(webPage);
+        }
     }
 }

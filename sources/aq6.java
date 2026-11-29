@@ -1,111 +1,91 @@
 // default package
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.SurfaceTexture;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class aq6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ls6 b;
-    public final /* synthetic */ String c;
+public final class aq6 implements kic {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ s67 b;
+    public final /* synthetic */ int[] c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ MediaController e;
 
-    public /* synthetic */ aq6(ls6 ls6Var, String str, byte b) {
-        this.a = b;
-        this.b = ls6Var;
-        this.c = str;
+    public aq6(MediaController mediaController, int i, s67 s67Var, int[] iArr, boolean z) {
+        this.e = mediaController;
+        this.a = i;
+        this.b = s67Var;
+        this.c = iArr;
+        this.d = z;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00b8  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00c0  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        int i2;
-        TLRPC.TL_messages_getEmojiKeywordsDifference tL_messages_getEmojiKeywordsDifference;
-        byte b = this.a;
-        String str = this.c;
-        ls6 ls6Var = this.b;
-        switch (b) {
-            case 0:
-                ls6 ls6Var2 = this.b;
-                String str2 = this.c;
-                String str3 = null;
-                try {
-                    SQLiteCursor queryFinalized = ls6Var2.getMessagesStorage().b.queryFinalized("SELECT alias, version, date FROM emoji_keywords_info_v2 WHERE lang = ?", str2);
-                    if (queryFinalized.next()) {
-                        str3 = queryFinalized.stringValue(0);
-                        i = queryFinalized.intValue(1);
-                        try {
-                            queryFinalized.longValue(2);
-                        } catch (Exception e) {
-                            e = e;
-                            cc4.g(e, true);
-                            String str4 = str3;
-                            i2 = i;
-                            boolean z = f11.a;
-                            if (i2 != -1) {
-                            }
-                            ls6Var2.getConnectionsManager().sendRequest(tL_messages_getEmojiKeywordsDifference, new lh((Object) ls6Var2, i2, (Object) str4, (Object) str2, (byte) 5));
-                            return;
-                        }
-                    } else {
-                        i = -1;
-                    }
-                    queryFinalized.dispose();
-                } catch (Exception e2) {
-                    e = e2;
-                    i = -1;
-                }
-                String str42 = str3;
-                i2 = i;
-                boolean z2 = f11.a;
-                if (i2 != -1) {
-                    TLRPC.TL_messages_getEmojiKeywords tL_messages_getEmojiKeywords = new TLRPC.TL_messages_getEmojiKeywords();
-                    tL_messages_getEmojiKeywords.lang_code = str2;
-                    tL_messages_getEmojiKeywordsDifference = tL_messages_getEmojiKeywords;
-                } else {
-                    TLRPC.TL_messages_getEmojiKeywordsDifference tL_messages_getEmojiKeywordsDifference2 = new TLRPC.TL_messages_getEmojiKeywordsDifference();
-                    tL_messages_getEmojiKeywordsDifference2.lang_code = str2;
-                    tL_messages_getEmojiKeywordsDifference2.from_version = i2;
-                    tL_messages_getEmojiKeywordsDifference = tL_messages_getEmojiKeywordsDifference2;
-                }
-                ls6Var2.getConnectionsManager().sendRequest(tL_messages_getEmojiKeywordsDifference, new lh((Object) ls6Var2, i2, (Object) str42, (Object) str2, (byte) 5));
-            case 1:
-                try {
-                    SQLitePreparedStatement executeFast = ls6Var.getMessagesStorage().b.executeFast("DELETE FROM emoji_keywords_info_v2 WHERE lang = ?");
-                    executeFast.bindString(1, str);
-                    executeFast.step();
-                    executeFast.dispose();
-                    hl.c3(new aq6(ls6Var, str, (byte) 3));
-                    break;
-                } catch (Exception e3) {
-                    cc4.g(e3, true);
-                    return;
-                }
-            case 2:
-                ls6Var.C1.remove(str);
-                ls6Var.D1.add(str);
-                ls6Var.getNotificationCenter().k(jn7.n3, new Object[0]);
-                break;
-            case 3:
-                ls6Var.C1.remove(str);
-                ls6Var.D1.add(str);
-                ls6Var.O(new String[]{str}, false);
-                ls6Var.getNotificationCenter().k(jn7.n3, new Object[0]);
-                break;
-            case 4:
-                ls6Var.C1.remove(str);
-                ls6Var.getNotificationCenter().k(jn7.L2, str);
-                break;
-            default:
-                ls6Var.T.remove(str);
-                break;
+    @Override // kic
+    public final void onError(mic micVar, Exception exc) {
+        fd4.g(exc, true);
+    }
+
+    @Override // kic
+    public final void onRenderedFirstFrame() {
+        ConcurrentHashMap concurrentHashMap = MediaController.W1;
+        MediaController mediaController = this.e;
+        mediaController.E();
+        jy jyVar = mediaController.M0;
+        if (jyVar != null && !jyVar.d) {
+            mediaController.N0 = true;
+            jyVar.setDrawingReady(true);
+            mediaController.O0.setTag(1);
         }
+        if (mediaController.F0 == null || !gp.w()) {
+            return;
+        }
+        mediaController.F0.s0(true);
+    }
+
+    @Override // kic
+    public final void onStateChanged(boolean z, int i) {
+        MediaController mediaController = this.e;
+        if (this.a != mediaController.n0) {
+            return;
+        }
+        mediaController.L0(this.b, this.c, this.d, z, i);
+    }
+
+    @Override // kic
+    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
+        if (this.e.F0 == null || !PhotoViewer.C0() || PhotoViewer.r0().S2 == null) {
+            return false;
+        }
+        PhotoViewer.r0().T2 = surfaceTexture;
+        return true;
+    }
+
+    @Override // kic
+    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
+        float f2 = i2 == 0 ? 1.0f : (i * f) / i2;
+        MediaController mediaController = this.e;
+        mediaController.P0 = f2;
+        jy jyVar = mediaController.M0;
+        if (jyVar != null) {
+            jyVar.a(f2, 0);
+        }
+    }
+
+    @Override // kic
+    public final void onSeekFinished(uk ukVar) {
+    }
+
+    @Override // kic
+    public final void onSeekStarted(uk ukVar) {
+    }
+
+    @Override // kic
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    }
+
+    @Override // kic
+    public final void onRenderedFirstFrame(uk ukVar) {
     }
 }

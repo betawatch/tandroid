@@ -1,35 +1,44 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class la2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ma2 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ ya2 b;
 
-    public /* synthetic */ la2(ma2 ma2Var, String str, byte b) {
+    public /* synthetic */ la2(ya2 ya2Var, byte b) {
         this.a = b;
-        this.b = ma2Var;
-        this.c = str;
+        this.b = ya2Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        ya2 ya2Var = this.b;
+        switch (b) {
             case 0:
-                ma2 ma2Var = this.b;
-                String str = this.c;
-                ma2Var.getClass();
-                hl.c3(new la2(ma2Var, str, (byte) 1));
+                ya2Var.d0 = true;
+                ya2Var.h0();
+                break;
+            case 1:
+                ya2Var.Y = ya2Var.getMessagesController().N0(Long.valueOf(ya2Var.a0));
+                ya2Var.e0();
+                break;
+            case 2:
+                ya2Var.g0(false);
+                break;
+            case 3:
+                ya2Var.d0 = true;
+                if (ya2Var.b.length() > 0) {
+                    ya2Var.c0(ya2Var.b.getText().toString());
+                }
+                ya2Var.h0();
+                break;
+            case 4:
+                ya2Var.e0();
                 break;
             default:
-                ma2 ma2Var2 = this.b;
-                String str2 = this.c;
-                ma2Var2.f = null;
-                Utilities.g.c(new on1(ma2Var2, str2, new ArrayList(ma2Var2.h.w), (byte) 18));
+                ya2Var.g0(true);
                 break;
         }
     }

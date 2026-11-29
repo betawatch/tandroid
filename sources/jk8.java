@@ -1,179 +1,132 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class jk8 extends ju4 {
-    public static final int BOOLEAN_FIELD_NUMBER = 1;
-    public static final int BYTES_FIELD_NUMBER = 8;
-    private static final jk8 DEFAULT_INSTANCE;
-    public static final int DOUBLE_FIELD_NUMBER = 7;
-    public static final int FLOAT_FIELD_NUMBER = 2;
-    public static final int INTEGER_FIELD_NUMBER = 3;
-    public static final int LONG_FIELD_NUMBER = 4;
-    private static volatile gy7 PARSER = null;
-    public static final int STRING_FIELD_NUMBER = 5;
-    public static final int STRING_SET_FIELD_NUMBER = 6;
-    private int valueCase_ = 0;
-    private Object value_;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextUtils;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.Components.Switch;
 
-    static {
-        jk8 jk8Var = new jk8();
-        DEFAULT_INSTANCE = jk8Var;
-        ju4.j(jk8.class, jk8Var);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class jk8 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public final Switch d;
+    public boolean e;
+    public boolean f;
+    public final wqb h;
+
+    public jk8(Context context, wqb wqbVar) {
+        super(context);
+        this.h = wqbVar;
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setFocusable(false);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, dve.d(28, 28.0f, (nd6.a0 ? 5 : 3) | 48, 18.0f, 16.0f, 18.0f, 9.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        asb.X(textView, brb.G6, wqbVar);
+        um8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((nd6.a0 ? 5 : 3) | 16);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z = nd6.a0;
+        addView(textView, dve.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 66.0f : 64.0f, 8.0f, z ? 64.0f : 66.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        asb.X(textView2, brb.z6, wqbVar);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setGravity(nd6.a0 ? 5 : 3);
+        textView2.setLines(0);
+        textView2.setMaxLines(0);
+        textView2.setSingleLine(false);
+        textView2.setEllipsize(null);
+        textView2.setLineSpacing(hm.L(1.66f), 1.0f);
+        boolean z2 = nd6.a0;
+        addView(textView2, dve.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 66.0f : 64.0f, 31.0f, z2 ? 64.0f : 66.0f, 10.0f));
+        Switch r3 = new Switch(context, wqbVar);
+        this.d = r3;
+        int i = brb.M6;
+        int i2 = brb.N6;
+        int i3 = brb.d6;
+        r3.d(i, i2, i3, i3);
+        addView(r3, dve.d(37, 40.0f, (nd6.a0 ? 3 : 5) | 48, 21.0f, 10.0f, 19.0f, 0.0f));
+        r3.setFocusable(false);
     }
 
-    public static jk8 n() {
-        return DEFAULT_INSTANCE;
+    public final void a(String str, String str2, in5 in5Var, int i, boolean z) {
+        this.a.setText(str);
+        wqb wqbVar = this.h;
+        boolean a = wqbVar != null ? wqbVar.a() : brb.I.o();
+        o77 o77Var = new o77((byte) 1);
+        o77Var.b(in5Var.a, in5Var.b);
+        o77Var.b = a;
+        ImageView imageView = this.c;
+        imageView.setBackground(o77Var);
+        imageView.setImageResource(i);
+        boolean z2 = this.e;
+        Switch r0 = this.d;
+        r0.b(0, z, z2);
+        this.b.setText(str2);
+        r0.setContentDescription(str);
     }
 
-    public static hk8 v() {
-        return (hk8) ((hu4) DEFAULT_INSTANCE.c(5));
-    }
-
-    public final void A(int i) {
-        this.valueCase_ = 3;
-        this.value_ = Integer.valueOf(i);
-    }
-
-    public final void B(long j) {
-        this.valueCase_ = 4;
-        this.value_ = Long.valueOf(j);
-    }
-
-    public final void C(String str) {
-        this.valueCase_ = 5;
-        this.value_ = str;
-    }
-
-    public final void D(gk8 gk8Var) {
-        this.value_ = gk8Var;
-        this.valueCase_ = 6;
-    }
-
-    @Override // ju4
-    public final Object c(int i) {
-        gy7 gy7Var;
-        switch (ik8.F(i)) {
-            case 0:
-                return (byte) 1;
-            case 1:
-                return null;
-            case 2:
-                return new v29(DEFAULT_INSTANCE, "\u0001\b\u0001\u0000\u0001\b\b\u0000\u0000\u0000\u0001:\u0000\u00024\u0000\u00037\u0000\u00045\u0000\u0005;\u0000\u0006<\u0000\u00073\u0000\b=\u0000", new Object[]{"value_", "valueCase_", gk8.class});
-            case 3:
-                return new jk8();
-            case 4:
-                return new hk8(DEFAULT_INSTANCE);
-            case 5:
-                return DEFAULT_INSTANCE;
-            case 6:
-                gy7 gy7Var2 = PARSER;
-                if (gy7Var2 != null) {
-                    return gy7Var2;
-                }
-                synchronized (jk8.class) {
-                    gy7Var = PARSER;
-                    if (gy7Var == null) {
-                        gy7Var = new iu4();
-                        PARSER = gy7Var;
-                    }
-                }
-                return gy7Var;
-            default:
-                p3d.a();
-                return null;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            wqb wqbVar = this.h;
+            Paint d = wqbVar != null ? wqbVar.d("paintDivider") : brb.j0;
+            if (d == null) {
+                d = brb.j0;
+            }
+            Paint paint = d;
+            if (paint != null) {
+                canvas.drawLine(nd6.a0 ? 0.0f : hm.L(19.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (nd6.a0 ? hm.L(19.0f) : 0), getMeasuredHeight() - 1, paint);
+            }
         }
     }
 
-    public final boolean l() {
-        if (this.valueCase_ == 1) {
-            return ((Boolean) this.value_).booleanValue();
+    public Switch getCheckBox() {
+        return this.d;
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a.getText());
+        TextView textView = this.b;
+        if (textView != null && !TextUtils.isEmpty(textView.getText())) {
+            sb.append("\n");
+            sb.append(textView.getText());
         }
-        return false;
+        accessibilityNodeInfo.setContentDescription(sb);
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.d.h);
     }
 
-    public final n51 m() {
-        return this.valueCase_ == 8 ? (n51) this.value_ : n51.c;
+    public void setAnimationsEnabled(boolean z) {
+        this.e = z;
     }
 
-    public final double o() {
-        if (this.valueCase_ == 7) {
-            return ((Double) this.value_).doubleValue();
-        }
-        return 0.0d;
+    public void setChecked(boolean z) {
+        this.d.b(0, z, true);
     }
 
-    public final float p() {
-        if (this.valueCase_ == 2) {
-            return ((Float) this.value_).floatValue();
-        }
-        return 0.0f;
+    public void setDivider(boolean z) {
+        this.f = z;
+        invalidate();
     }
 
-    public final int q() {
-        if (this.valueCase_ == 3) {
-            return ((Integer) this.value_).intValue();
-        }
-        return 0;
-    }
-
-    public final long r() {
-        if (this.valueCase_ == 4) {
-            return ((Long) this.value_).longValue();
-        }
-        return 0L;
-    }
-
-    public final String s() {
-        return this.valueCase_ == 5 ? (String) this.value_ : "";
-    }
-
-    public final gk8 t() {
-        return this.valueCase_ == 6 ? (gk8) this.value_ : gk8.m();
-    }
-
-    public final int u() {
-        switch (this.valueCase_) {
-            case 0:
-                return 9;
-            case 1:
-                return 1;
-            case 2:
-                return 2;
-            case 3:
-                return 3;
-            case 4:
-                return 4;
-            case 5:
-                return 5;
-            case 6:
-                return 6;
-            case 7:
-                return 7;
-            case 8:
-                return 8;
-            default:
-                return 0;
-        }
-    }
-
-    public final void w(boolean z) {
-        this.valueCase_ = 1;
-        this.value_ = Boolean.valueOf(z);
-    }
-
-    public final void x(n51 n51Var) {
-        this.valueCase_ = 8;
-        this.value_ = n51Var;
-    }
-
-    public final void y(double d) {
-        this.valueCase_ = 7;
-        this.value_ = Double.valueOf(d);
-    }
-
-    public final void z(float f) {
-        this.valueCase_ = 2;
-        this.value_ = Float.valueOf(f);
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

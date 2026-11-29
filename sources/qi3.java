@@ -1,191 +1,58 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.Utilities;
+import java.util.Collections;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class qi3 implements wc5 {
-    public final /* synthetic */ id a;
-    public final /* synthetic */ uj3 b;
+public final /* synthetic */ class qi3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bl3 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
 
-    public qi3(uj3 uj3Var, id idVar) {
-        this.b = uj3Var;
-        this.a = idVar;
+    public /* synthetic */ qi3(bl3 bl3Var, long j, boolean z, byte b) {
+        this.a = b;
+        this.b = bl3Var;
+        this.c = j;
+        this.d = z;
     }
 
-    @Override // wc5
-    public final void a(xc5 xc5Var, final long j) {
-        final byte b = 0;
-        final byte b2 = 1;
-        final e[] eVarArr = {xc5Var, null};
-        final byte b3 = 0;
-        pcc pccVar = new pcc(this) { // from class: oi3
-            public final /* synthetic */ qi3 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // pcc
-            public final void a(Object obj) {
-                byte b4 = b3;
-                e[] eVarArr2 = eVarArr;
-                long j2 = j;
-                qi3 qi3Var = this.b;
-                Runnable runnable = (Runnable) obj;
-                switch (b4) {
-                    case 0:
-                        uj3 uj3Var = qi3Var.b;
-                        Boolean bool = uj3Var.H.has_username;
-                        if (bool != null && bool.booleanValue()) {
-                            Bundle bundle = new Bundle();
-                            bundle.putInt("step", 1);
-                            bundle.putLong("chat_id", j2);
-                            bundle.putBoolean("forcePublic", uj3Var.H.has_username.booleanValue());
-                            gi1 gi1Var = new gi1(bundle);
-                            gi1Var.v0 = new n82(runnable, (byte) 18);
-                            uj3Var.presentFragment(gi1Var);
-                            eVarArr2[1] = gi1Var;
-                            break;
-                        } else {
-                            runnable.run();
-                            break;
-                        }
-                    default:
-                        uj3 uj3Var2 = qi3Var.b;
-                        uj3Var2.m5(uj3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new wd3(qi3Var, eVarArr2, (byte) 5));
-                        break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        String str;
+        TLRPC.Chat chat;
+        byte b = this.a;
+        boolean z = this.d;
+        long j = this.c;
+        bl3 bl3Var = this.b;
+        switch (b) {
+            case 0:
+                bl3 bl3Var2 = this.b;
+                z8b P1 = bl3Var2.getMessagesController().P1();
+                long j2 = this.c;
+                boolean z2 = this.d;
+                P1.l0(j2, z2, false);
+                si2 si2Var = new si2((byte) 12, false);
+                si2Var.b = new qi3(bl3Var2, j2, z2, (byte) 1);
+                si2Var.c = new qi3(bl3Var2, j2, z2, (byte) 2);
+                if (j2 >= 0) {
+                    TLRPC.User Y1 = bl3Var2.getMessagesController().Y1(Long.valueOf(j2));
+                    str = rw2.m(15, Y1.first_name, null);
+                    chat = Y1;
+                } else {
+                    TLRPC.Chat N0 = bl3Var2.getMessagesController().N0(Long.valueOf(-j2));
+                    str = N0.title;
+                    chat = N0;
                 }
-            }
-        };
-        final byte b4 = 1;
-        pcc pccVar2 = new pcc(this) { // from class: oi3
-            public final /* synthetic */ qi3 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // pcc
-            public final void a(Object obj) {
-                byte b42 = b4;
-                e[] eVarArr2 = eVarArr;
-                long j2 = j;
-                qi3 qi3Var = this.b;
-                Runnable runnable = (Runnable) obj;
-                switch (b42) {
-                    case 0:
-                        uj3 uj3Var = qi3Var.b;
-                        Boolean bool = uj3Var.H.has_username;
-                        if (bool != null && bool.booleanValue()) {
-                            Bundle bundle = new Bundle();
-                            bundle.putInt("step", 1);
-                            bundle.putLong("chat_id", j2);
-                            bundle.putBoolean("forcePublic", uj3Var.H.has_username.booleanValue());
-                            gi1 gi1Var = new gi1(bundle);
-                            gi1Var.v0 = new n82(runnable, (byte) 18);
-                            uj3Var.presentFragment(gi1Var);
-                            eVarArr2[1] = gi1Var;
-                            break;
-                        } else {
-                            runnable.run();
-                            break;
-                        }
-                    default:
-                        uj3 uj3Var2 = qi3Var.b;
-                        uj3Var2.m5(uj3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new wd3(qi3Var, eVarArr2, (byte) 5));
-                        break;
-                }
-            }
-        };
-        id idVar = this.a;
-        Utilities.u(0, pccVar, pccVar2, new p4c((Object) this, (Object) idVar, j, (byte) 2), new pcc(this) { // from class: pi3
-            public final /* synthetic */ qi3 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // pcc
-            public final void a(Object obj) {
-                byte b5 = b;
-                qi3 qi3Var = this.b;
-                switch (b5) {
-                    case 0:
-                        Runnable runnable = (Runnable) obj;
-                        uj3 uj3Var = qi3Var.b;
-                        if (uj3Var.H.bot_admin_rights == null) {
-                            runnable.run();
-                            break;
-                        } else {
-                            TLRPC.User X1 = uj3Var.getMessagesController().X1(Long.valueOf(uj3Var.I));
-                            uc7 messagesController = uj3Var.getMessagesController();
-                            TLRPC.RequestPeerType requestPeerType = uj3Var.H;
-                            TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
-                            Boolean bool = requestPeerType.bot_participant;
-                            messagesController.d5(j, X1, tL_chatAdminRights, null, false, uj3Var, bool == null || !bool.booleanValue(), true, null, runnable, new td(runnable, (byte) 14));
-                            break;
-                        }
-                        break;
-                    default:
-                        Runnable runnable2 = (Runnable) obj;
-                        uj3 uj3Var2 = qi3Var.b;
-                        if (uj3Var2.H.user_admin_rights == null) {
-                            runnable2.run();
-                            break;
-                        } else {
-                            uc7 messagesController2 = uj3Var2.getMessagesController();
-                            long j2 = j;
-                            uj3Var2.getMessagesController().d5(j2, yac.h(uj3Var2.getAccountInstance().a).f(), pd2.o0(messagesController2.M0(Long.valueOf(j2)).admin_rights, uj3Var2.H.user_admin_rights), null, false, uj3Var2, false, true, null, runnable2, new td(runnable2, (byte) 13));
-                            break;
-                        }
-                }
-            }
-        }, new pcc(this) { // from class: pi3
-            public final /* synthetic */ qi3 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // pcc
-            public final void a(Object obj) {
-                byte b5 = b2;
-                qi3 qi3Var = this.b;
-                switch (b5) {
-                    case 0:
-                        Runnable runnable = (Runnable) obj;
-                        uj3 uj3Var = qi3Var.b;
-                        if (uj3Var.H.bot_admin_rights == null) {
-                            runnable.run();
-                            break;
-                        } else {
-                            TLRPC.User X1 = uj3Var.getMessagesController().X1(Long.valueOf(uj3Var.I));
-                            uc7 messagesController = uj3Var.getMessagesController();
-                            TLRPC.RequestPeerType requestPeerType = uj3Var.H;
-                            TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
-                            Boolean bool = requestPeerType.bot_participant;
-                            messagesController.d5(j, X1, tL_chatAdminRights, null, false, uj3Var, bool == null || !bool.booleanValue(), true, null, runnable, new td(runnable, (byte) 14));
-                            break;
-                        }
-                        break;
-                    default:
-                        Runnable runnable2 = (Runnable) obj;
-                        uj3 uj3Var2 = qi3Var.b;
-                        if (uj3Var2.H.user_admin_rights == null) {
-                            runnable2.run();
-                            break;
-                        } else {
-                            uc7 messagesController2 = uj3Var2.getMessagesController();
-                            long j2 = j;
-                            uj3Var2.getMessagesController().d5(j2, yac.h(uj3Var2.getAccountInstance().a).f(), pd2.o0(messagesController2.M0(Long.valueOf(j2)).admin_rights, uj3Var2.H.user_admin_rights), null, false, uj3Var2, false, true, null, runnable2, new td(runnable2, (byte) 13));
-                            break;
-                        }
-                }
-            }
-        }, new r4c((Object) this, (Object) idVar, j, (Object) eVarArr, (byte) 3));
+                bl3Var2.T = d41.Y().V(Collections.singletonList(chat), bl3Var2.F3() ? hm.S2(nd6.a0("StoriesMovedToDialogs", null, 2131744383, str)) : hm.S2(nd6.a0("StoriesMovedToContacts", null, 2131744384, rw2.m(15, str, null))), null, si2Var).j();
+                break;
+            case 1:
+                bl3Var.getMessagesController().P1().l0(j, !z, false);
+                break;
+            default:
+                bl3Var.getMessagesController().P1().l0(j, z, true);
+                break;
+        }
     }
 }

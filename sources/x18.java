@@ -1,52 +1,27 @@
 // default package
 
-import org.telegram.ui.p;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class x18 implements fy2 {
+    public final /* synthetic */ po1 a;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x18 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
-
-    public /* synthetic */ x18(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    public x18(po1 po1Var) {
+        this.a = po1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                pVar.f[0].requestFocus();
-                hl.E3(pVar.f[0]);
-                break;
-            case 1:
-                if (pVar.e0 != null) {
-                    pVar.A0();
-                    pVar.e0 = null;
-                    break;
-                }
-                break;
-            case 2:
-                pVar.h0();
-                break;
-            default:
-                pVar.getMessagesController().c4 = null;
-                if (pVar.g1 == 3 && !pVar.isFinishing()) {
-                    pVar.g1 = 4;
-                    z28 z28Var = pVar.a1;
-                    if (z28Var != null) {
-                        z28Var.c(4);
-                    }
-                    pVar.finishFragment();
-                    break;
-                } else if (pVar.g1 == 1 && !pVar.isFinishing()) {
-                    pVar.finishFragment();
-                    break;
-                }
-                break;
+    @Override // fy2
+    public final sy2 getContext() {
+        return z34.a;
+    }
+
+    @Override // fy2
+    public final void resumeWith(Object obj) {
+        boolean z = obj instanceof ah9;
+        po1 po1Var = this.a;
+        if (z) {
+            po1Var.a(null, ((ah9) obj).a);
+        } else {
+            po1Var.a(obj, null);
         }
     }
 }

@@ -1,14 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class jj5 {
-    public int a;
-    public int b;
-    public byte c;
-    public boolean d;
+    public final np4 a;
+    public final String b;
+    public final String c;
 
-    public final String toString() {
-        return String.format("%s[version=%s, totalTagSize=%d]", jj5.class.getSimpleName(), Integer.valueOf(this.a), Integer.valueOf(this.b));
+    public jj5(np4 np4Var, String str, String str2) {
+        mp4 a = np4Var.a();
+        a.a = null;
+        a.l = null;
+        this.a = new np4(a);
+        this.b = str;
+        this.c = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof jj5)) {
+            return false;
+        }
+        jj5 jj5Var = (jj5) obj;
+        return this.a.equals(jj5Var.a) && Objects.equals(this.b, jj5Var.b) && Objects.equals(this.c, jj5Var.c);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

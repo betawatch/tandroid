@@ -1,27 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class fa0 extends hl7 {
-    public final gl7 a;
-    public final fl7 b;
+public final class fa0 extends y03 {
+    public final Double a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
 
-    public fa0(gl7 gl7Var, fl7 fl7Var) {
-        this.a = gl7Var;
-        this.b = fl7Var;
+    public fa0(Double d, int i, boolean z, int i2, long j, long j2) {
+        this.a = d;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = j;
+        this.f = j2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof hl7) {
-            hl7 hl7Var = (hl7) obj;
-            gl7 gl7Var = this.a;
-            if (gl7Var != null ? gl7Var.equals(((fa0) hl7Var).a) : ((fa0) hl7Var).a == null) {
-                fl7 fl7Var = this.b;
-                fa0 fa0Var = (fa0) hl7Var;
-                if (fl7Var != null ? fl7Var.equals(fa0Var.b) : fa0Var.b == null) {
+        if (obj instanceof y03) {
+            y03 y03Var = (y03) obj;
+            Double d = this.a;
+            if (d != null ? d.equals(((fa0) y03Var).a) : ((fa0) y03Var).a == null) {
+                fa0 fa0Var = (fa0) y03Var;
+                if (this.b == fa0Var.b && this.c == fa0Var.c && this.d == fa0Var.d && this.e == fa0Var.e && this.f == fa0Var.f) {
                     return true;
                 }
             }
@@ -30,13 +37,25 @@ public final class fa0 extends hl7 {
     }
 
     public final int hashCode() {
-        gl7 gl7Var = this.a;
-        int hashCode = ((gl7Var == null ? 0 : gl7Var.hashCode()) ^ 1000003) * 1000003;
-        fl7 fl7Var = this.b;
-        return hashCode ^ (fl7Var != null ? fl7Var.hashCode() : 0);
+        Double d = this.a;
+        int hashCode = ((((((((d == null ? 0 : d.hashCode()) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ (this.c ? 1231 : 1237)) * 1000003) ^ this.d) * 1000003;
+        long j = this.e;
+        long j2 = this.f;
+        return ((hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
+        StringBuilder sb = new StringBuilder("Device{batteryLevel=");
+        sb.append(this.a);
+        sb.append(", batteryVelocity=");
+        sb.append(this.b);
+        sb.append(", proximityOn=");
+        sb.append(this.c);
+        sb.append(", orientation=");
+        sb.append(this.d);
+        sb.append(", ramUsed=");
+        sb.append(this.e);
+        sb.append(", diskUsed=");
+        return ow6.p(sb, this.f, "}");
     }
 }

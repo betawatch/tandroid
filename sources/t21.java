@@ -1,124 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class t21 extends p11 implements snb {
-    public final vnb a;
-    public Runnable b;
-    public Runnable c;
-    public v21 d;
-    public final TextView e;
-    public boolean f;
-    public final Drawable h;
-    public final Drawable n;
+public final class t21 extends zl4 {
+    public final /* synthetic */ byte a;
 
-    public t21(vnb vnbVar, Context context, boolean z, boolean z2) {
-        super(context);
-        float f;
-        this.a = vnbVar;
-        int i = aob.xj;
-        int h = vnbVar != null ? vnbVar.h(i) : aob.w0(null, i, false);
-        if (z) {
-            TextView textView = new TextView(context);
-            this.e = textView;
-            textView.setBackground(aob.f0((h & 16777215) | 419430400, 7, -1));
-            this.h = textView.getBackground();
-            bs2.t(textView, 1, 14.0f);
-            ik8.x(textView, i, vnbVar, null, 2131743540);
-            textView.setGravity(16);
-            float f2 = z2 ? 34.0f : 12.0f;
-            if (ob6.a0) {
-                f = 12.0f;
-            } else {
-                f = f2;
-                f2 = 12.0f;
-            }
-            l2f.a(textView, f, 8.0f, f2, 8.0f);
-            addView(textView, tre.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
-        }
-        if (z2) {
-            ImageView imageView = new ImageView(getContext());
-            imageView.setImageResource(R.drawable.chats_undo);
-            yob.s(imageView, i, vnbVar, PorterDuff.Mode.MULTIPLY);
-            if (!z) {
-                imageView.setBackground(aob.f0((h & 16777215) | 419430400, 1, -1));
-                this.n = imageView.getBackground();
-            }
-            l2f.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
-            addView(imageView, tre.h(56.0f, 48.0f, 16));
-        }
-        setOnClickListener(new k1(this, (byte) 24));
+    public /* synthetic */ t21(byte b) {
+        this.a = b;
     }
 
-    @Override // u11
-    public final void c() {
-        this.d = null;
-        Runnable runnable = this.c;
-        if (runnable == null || this.f) {
-            return;
-        }
-        runnable.run();
-    }
-
-    @Override // u11
-    public final void d(v21 v21Var) {
-        this.d = v21Var;
-    }
-
-    public final void e(String str) {
-        TextView textView = this.e;
-        if (textView != null) {
-            textView.setText(str);
+    @Override // zl4
+    public final float a(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((z21) obj).inOutOffset;
+            case 1:
+                return ((hl6) obj).O;
+            default:
+                return ((hl6) obj).N;
         }
     }
 
-    public final void f() {
-        if (this.d != null) {
-            this.f = true;
-            Runnable runnable = this.b;
-            if (runnable != null) {
-                runnable.run();
-            }
-            v21 v21Var = this.d;
-            if (v21Var != null) {
-                v21Var.b();
-            }
+    @Override // zl4
+    public final void b(Object obj, float f) {
+        switch (this.a) {
+            case 0:
+                ((z21) obj).setInOutOffset(f);
+                break;
+            case 1:
+                hl6 hl6Var = (hl6) obj;
+                hl6Var.O = f;
+                hl6Var.invalidate();
+                break;
+            default:
+                hl6 hl6Var2 = (hl6) obj;
+                hl6Var2.N = f;
+                hl6Var2.invalidate();
+                break;
         }
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        Drawable drawable;
-        try {
-            int i = aob.xj;
-            vnb vnbVar = this.a;
-            int h = ((vnbVar != null ? vnbVar.h(i) : aob.w0(null, i, false)) & 16777215) | 419430400;
-            TextView textView = this.e;
-            if (textView != null && (drawable = this.h) != null && textView.getBackground() == drawable) {
-                aob.F1(drawable, h, true);
-            }
-            Drawable drawable2 = this.n;
-            if (drawable2 != null) {
-                aob.F1(drawable2, h, true);
-            }
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
-    }
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public t21(vnb vnbVar, Context context, boolean z) {
-        this(vnbVar, context, z, !z);
     }
 }

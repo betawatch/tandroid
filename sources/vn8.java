@@ -1,280 +1,78 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.ImageView;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.b0;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class vn8 extends e implements fn7 {
-    public final boolean E;
-    public d79 a;
-    public x46 b;
-    public un8 c;
-    public b34 d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public final boolean y;
+public final class vn8 extends kn8 {
+    public final /* synthetic */ byte r = 0;
+    public final /* synthetic */ t99 s;
 
-    public vn8() {
-        super(null);
-        this.E = true;
-        this.y = true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vn8(b0 b0Var, Context context) {
+        super(context, null);
+        this.s = b0Var;
     }
 
-    public final void Y(Long l, View view) {
-        if (getParentActivity() == null) {
-            return;
-        }
-        fu5 I = fu5.I(this, view);
-        I.X(new ColorDrawable(aob.w0(null, aob.d6, false)));
-        boolean z = this.E;
-        I.k(0, ob6.M0(2131743566, null), new a58(this, l, (byte) 27), z);
-        boolean z2 = !z;
-        I.l(z ? 0 : R.drawable.msg_user_remove, new pg6(this, l), ob6.M0(2131746048, null), z2, true);
-        I.Y = jn7.T2;
-        I.a0();
-    }
-
-    public final void Z() {
-        this.e = 0;
-        this.f = -1;
-        this.n = -1;
-        this.h = -1;
-        this.x = -1;
-        if (!this.y || getMessagesController().y0 >= 0) {
-            int i = this.e;
-            int i2 = i + 1;
-            this.e = i2;
-            this.f = i;
-            boolean z = this.E;
-            if (!z) {
-                throw null;
-            }
-            this.e = i + 2;
-            this.h = i2;
-            int size = getMessagesController().x0.size();
-            if (size != 0) {
-                if (z) {
-                    int i3 = this.e;
-                    this.e = i3 + 1;
-                    this.n = i3;
+    @Override // kn8, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        wqb wqbVar;
+        boolean o;
+        wqb wqbVar2;
+        byte b = this.r;
+        t99 t99Var = this.s;
+        ImageView imageView = this.c;
+        switch (b) {
+            case 0:
+                RectF rectF = hm.P;
+                rectF.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
+                wn8 wn8Var = (wn8) ((ny0) t99Var).d;
+                wn8Var.k2.d(0, 0.0f, 0, getMeasuredWidth(), -this.f.e, wn8Var.Z1);
+                canvas.drawRoundRect(rectF, hm.L(8.0f), hm.L(8.0f), wn8Var.k2.f);
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                float L = hm.L(10.0f);
+                RectF rectF2 = hm.P;
+                rectF2.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
+                PremiumPreviewFragment premiumPreviewFragment = ((b0) t99Var).c;
+                premiumPreviewFragment.T.reset();
+                premiumPreviewFragment.T.postScale(1.0f, premiumPreviewFragment.O / 100.0f, 0.0f, 0.0f);
+                premiumPreviewFragment.T.postTranslate(0.0f, -this.f.e);
+                premiumPreviewFragment.S.setLocalMatrix(premiumPreviewFragment.T);
+                canvas.drawRoundRect(rectF2, L, L, premiumPreviewFragment.U);
+                wqbVar = ((e) premiumPreviewFragment).resourceProvider;
+                if (wqbVar != null) {
+                    wqbVar2 = ((e) premiumPreviewFragment).resourceProvider;
+                    o = wqbVar2.a();
+                } else {
+                    o = brb.I.o();
                 }
-                int i4 = this.e;
-                this.r = i4;
-                int i5 = i4 + size;
-                this.s = i5;
-                int i6 = i5 + 1;
-                this.e = i6;
-                this.w = i5;
-                if (!z) {
-                    this.e = i5 + 2;
-                    this.x = i6;
+                if (o) {
+                    float L2 = hm.L(1.0f);
+                    premiumPreviewFragment.R.setStrokeWidth(L2);
+                    canvas.save();
+                    canvas.translate(rectF2.left, rectF2.top);
+                    rectF2.offset(-rectF2.left, -rectF2.top);
+                    float f = L2 / 2.0f;
+                    rectF2.inset(f, f);
+                    canvas.drawRoundRect(rectF2, L, L, premiumPreviewFragment.R);
+                    canvas.restore();
                 }
-            } else {
-                this.n = -1;
-                this.r = -1;
-                this.s = -1;
-                this.w = -1;
-                this.x = -1;
-            }
-        }
-        un8 un8Var = this.c;
-        if (un8Var != null) {
-            un8Var.f();
+                super.dispatchDraw(canvas);
+                break;
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(aob.v6));
-        hashSet.add(Integer.valueOf(aob.u6));
-        hashSet.add(Integer.valueOf(aob.m6));
-        hashSet.add(Integer.valueOf(aob.G6));
-        hashSet.add(Integer.valueOf(aob.L6));
-        hashSet.add(Integer.valueOf(aob.U7));
-        hashSet.add(Integer.valueOf(aob.T7));
-        hashSet.add(Integer.valueOf(aob.S7));
-        hashSet.add(Integer.valueOf(aob.R7));
-        hashSet.add(Integer.valueOf(aob.Q7));
-        hashSet.add(Integer.valueOf(aob.P7));
-        hashSet.add(Integer.valueOf(aob.O7));
-        hashSet.add(Integer.valueOf(aob.J7));
-        hashSet.add(Integer.valueOf(aob.b7));
-        hashSet.add(Integer.valueOf(aob.i6));
-        hashSet.add(Integer.valueOf(aob.t8));
-        hashSet.add(Integer.valueOf(aob.A8));
-        hashSet.add(Integer.valueOf(aob.v8));
-        hashSet.add(Integer.valueOf(aob.s8));
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        byte b = 1;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        jla jlaVar = this.simpleActionBar;
-        boolean z = this.E;
-        if (z == 1) {
-            jlaVar.setTitle(ob6.M0(2131753674, null));
-        } else if (z == 2) {
-            jlaVar.setTitle(ob6.M0(2131750694, null));
-        } else {
-            jlaVar.setTitle(ob6.M0(2131748044, null));
-        }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new rn8(this, b));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        b34 b34Var = new b34(context, null);
-        this.d = b34Var;
-        if (z == 1) {
-            b34Var.setText(ob6.M0(2131747970, null));
-        } else {
-            b34Var.setText(ob6.M0(2131747954, null));
-        }
-        d79 d79Var = new d79(context, null);
-        this.a = d79Var;
-        d79Var.s1();
-        this.a.setItemSelectorColorProvider(new tn8(this));
-        this.a.setSectionsDrawBackground(true);
-        this.a.setEmptyView(this.d);
-        d79 d79Var2 = this.a;
-        x46 x46Var = new x46(1, false);
-        this.b = x46Var;
-        d79Var2.setLayoutManager(x46Var);
-        this.a.setVerticalScrollBarEnabled(false);
-        d79 d79Var3 = this.a;
-        un8 un8Var = new un8(this, context);
-        this.c = un8Var;
-        d79Var3.setAdapter(un8Var);
-        this.a.setVerticalScrollbarPosition(ob6.a0 ? 1 : 2);
-        frameLayout.addView(this.a, tre.c(-1.0f, -1));
-        frameLayout.addView(this.d, tre.c(-1.0f, -1));
-        this.a.setOnItemClickListener(new zg4(this, (byte) 25));
-        this.a.setOnItemLongClickListener(new tn8(this));
-        if (z == 1) {
-            this.a.setOnScrollListener(new e98(this, (byte) 6));
-            int i = getMessagesController().y0;
-            b34 b34Var2 = this.d;
-            if (i < 0) {
-                b34Var2.b();
-            } else {
-                b34Var2.c();
-            }
-        }
-        Z();
-        return this.fragmentView;
-    }
-
-    @Override // fn7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        d79 d79Var;
-        if (i != 2) {
-            if (i == jn7.g0) {
-                this.d.c();
-                Z();
-                return;
-            }
-            return;
-        }
-        int intValue = ((Integer) objArr[0]).intValue();
-        int i3 = uc7.s5;
-        if (((intValue & 2) == 0 && (intValue & 1) == 0) || (d79Var = this.a) == null) {
-            return;
-        }
-        int childCount = d79Var.getChildCount();
-        for (int i4 = 0; i4 < childCount; i4++) {
-            View childAt = this.a.getChildAt(i4);
-            if (childAt instanceof lj6) {
-                ((lj6) childAt).d(intValue);
-            }
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final d79 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        da2 da2Var = new da2(this, (byte) 6);
-        arrayList.add(new apb(this.a, 16, new Class[]{lj6.class, ij6.class, mf5.class}, (Paint) null, (Drawable[]) null, (zob) null, aob.d6));
-        arrayList.add(new apb(this.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (zob) null, aob.c7));
-        arrayList.add(new apb(this.d, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (zob) null, aob.h6));
-        arrayList.add(new apb(this.a, 0, new Class[]{lj6.class}, new String[]{"statusColor"}, (Drawable[]) null, da2Var, aob.y6));
-        arrayList.add(new apb(this.a, 0, new Class[]{lj6.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, da2Var, aob.n6));
-        return arrayList;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        super.onFragmentCreate();
-        jn7.f(this.currentAccount).b(this, 2);
-        if (this.E) {
-            jn7.f(this.currentAccount).b(this, jn7.g0);
-        }
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        jn7.f(this.currentAccount).n(this, 2);
-        if (this.E) {
-            jn7.f(this.currentAccount).n(this, jn7.g0);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        un8 un8Var = this.c;
-        if (un8Var != null) {
-            un8Var.f();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        try {
-            b34 b34Var = this.d;
-            if (b34Var != null) {
-                b34Var.setProgressBarColor(aob.w0(null, aob.h6, false));
-            }
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
-        try {
-            super.onThemeColorsChanged();
-        } catch (Exception e2) {
-            cc4.g(e2, true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vn8(ny0 ny0Var, Context context, wqb wqbVar) {
+        super(context, wqbVar);
+        this.s = ny0Var;
     }
 }

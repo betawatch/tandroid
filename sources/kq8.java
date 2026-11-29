@@ -1,66 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class kq8 extends kl {
-    public final /* synthetic */ ProfileActivity V0;
+public final class kq8 implements flc {
+    public int a = 0;
+    public byte b;
+    public final /* synthetic */ mq8 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kq8(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.V0 = profileActivity;
+    public kq8(mq8 mq8Var) {
+        this.c = mq8Var;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        RectF rectF = ProfileActivity.Z6;
-        this.V0.I1();
-    }
-
-    @Override // ema
-    public final void setTextColor(int i) {
-        int p1;
-        ProfileActivity profileActivity = this.V0;
-        profileActivity.K5 = i;
-        int f = vm2.f(profileActivity.G5, i, aob.v0(aob.y6, profileActivity.A0));
-        super.setTextColor(f);
-        gs8 gs8Var = profileActivity.F6;
-        if (gs8Var == null || gs8Var.c == (p1 = aob.p1(1.4f, aob.a(-0.02f, 0.15f, f)))) {
+    /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
+    @Override // flc
+    public final void a(int i) {
+        int i2 = this.a;
+        mq8 mq8Var = this.c;
+        ?? r2 = mq8Var.E;
+        if (i2 == 0) {
+            if (i <= r2) {
+                mq8Var.n = (byte) 1;
+            } else {
+                mq8Var.n = (byte) 2;
+            }
+            mq8Var.b();
             return;
         }
-        gs8Var.c = p1;
-        gs8Var.invalidateSelf();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        super.setTranslationX(f);
-        RectF rectF = ProfileActivity.Z6;
-        ProfileActivity profileActivity = this.V0;
-        profileActivity.l2();
-        jva jvaVar = profileActivity.T;
-        if (jvaVar != null) {
-            jvaVar.setTranslationX(f - profileActivity.l2());
+        if (i <= r2) {
+            this.b = (byte) 1;
+        } else {
+            this.b = (byte) 2;
         }
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        RectF rectF = ProfileActivity.Z6;
-        ProfileActivity profileActivity = this.V0;
-        if (profileActivity.T != null) {
-            hl.L(3.0f);
-            profileActivity.T.getVisibilityFactor();
-        }
-        jva jvaVar = profileActivity.T;
-        if (jvaVar != null) {
-            jvaVar.setTranslationY(f - hl.L(5.0f));
+    @Override // flc
+    public final void b(float f, int i, int i2) {
+        mq8 mq8Var = this.c;
+        mq8Var.y = i;
+        mq8Var.x = f;
+        mq8Var.d();
+    }
+
+    @Override // flc
+    public final void c(int i) {
+        this.a = i;
+        if (i == 0) {
+            byte b = this.b;
+            mq8 mq8Var = this.c;
+            mq8Var.n = b;
+            mq8Var.b();
         }
     }
 }

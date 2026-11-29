@@ -1,38 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class k30 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lh2 b;
-    public final /* synthetic */ Exception c;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-    public /* synthetic */ k30(lh2 lh2Var, Exception exc, byte b) {
-        this.a = b;
-        this.b = lh2Var;
-        this.c = exc;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class k30 {
+    public final bc9 a;
+    public final ArrayList b = new ArrayList();
+    public ByteBuffer[] c = new ByteBuffer[0];
+    public boolean d;
+
+    public k30(bc9 bc9Var) {
+        this.a = bc9Var;
+        l30 l30Var = l30.e;
+        this.d = false;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Exception exc = this.c;
-        lh2 lh2Var = this.b;
-        switch (b) {
-            case 0:
-                p30 p30Var = (p30) lh2Var.c;
-                String str = gcc.a;
-                ea3 ea3Var = ((n64) p30Var).a.s;
-                uj U = ea3Var.U();
-                ea3Var.V(U, 1029, new aa3(U, exc, (byte) 3));
-                break;
-            default:
-                p30 p30Var2 = (p30) lh2Var.c;
-                String str2 = gcc.a;
-                ea3 ea3Var2 = ((n64) p30Var2).a.s;
-                uj U2 = ea3Var2.U();
-                ea3Var2.V(U2, 1014, new aa3(U2, exc, (byte) 25));
-                break;
+    public final int a() {
+        return this.c.length - 1;
+    }
+
+    public final boolean b() {
+        return this.d && ((p30) this.b.get(a())).a() && !this.c[a()].hasRemaining();
+    }
+
+    public final boolean c() {
+        return !this.b.isEmpty();
+    }
+
+    public final void d(ByteBuffer byteBuffer) {
+        boolean z;
+        for (boolean z2 = true; z2; z2 = z) {
+            z = false;
+            int i = 0;
+            while (i <= a()) {
+                if (!this.c[i].hasRemaining()) {
+                    ArrayList arrayList = this.b;
+                    p30 p30Var = (p30) arrayList.get(i);
+                    if (!p30Var.a()) {
+                        ByteBuffer byteBuffer2 = i > 0 ? this.c[i - 1] : byteBuffer.hasRemaining() ? byteBuffer : p30.a;
+                        long remaining = byteBuffer2.remaining();
+                        p30Var.d(byteBuffer2);
+                        this.c[i] = p30Var.b();
+                        z |= remaining - ((long) byteBuffer2.remaining()) > 0 || this.c[i].hasRemaining();
+                    } else if (!this.c[i].hasRemaining() && i < a()) {
+                        ((p30) arrayList.get(i + 1)).f();
+                    }
+                }
+                i++;
+            }
         }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof k30) {
+            bc9 bc9Var = ((k30) obj).a;
+            bc9 bc9Var2 = this.a;
+            if (bc9Var2.d == bc9Var.d) {
+                for (int i = 0; i < bc9Var2.d; i++) {
+                    if (bc9Var2.get(i) == bc9Var.get(i)) {
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

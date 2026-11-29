@@ -1,15 +1,19 @@
 // default package
 
-import android.webkit.WebView;
-import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
-import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
+import java.io.File;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public interface fzc {
-    String[] O0();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class fzc {
+    public String a;
+    public int b;
+    public int c;
+    public File d;
+    public final File e;
 
-    WebViewProviderBoundaryInterface createWebView(WebView webView);
-
-    StaticsBoundaryInterface getStatics();
+    public fzc(File file, File file2, String str) {
+        this.a = str;
+        this.d = file;
+        this.e = file2;
+    }
 }

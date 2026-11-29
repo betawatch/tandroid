@@ -1,88 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class pze implements o1f {
-    public final hie a;
-    public final d4f b;
-    public final npe c;
-
-    public pze(d4f d4fVar, npe npeVar, hie hieVar) {
-        this.b = d4fVar;
-        npeVar.getClass();
-        this.c = npeVar;
-        this.a = hieVar;
-    }
-
-    @Override // o1f
-    public final boolean a(Object obj) {
-        this.c.getClass();
-        bs2.u(obj);
-        throw null;
-    }
-
-    @Override // o1f
-    public final void b(Object obj) {
-        this.b.getClass();
-        ((ese) obj).zzb.e = false;
-        this.c.getClass();
-        bs2.u(obj);
-        throw null;
-    }
-
-    @Override // o1f
-    public final void c(Object obj, byte[] bArr, int i, int i2, lfd lfdVar) {
-        ese eseVar = (ese) obj;
-        if (eseVar.zzb == h4f.f) {
-            eseVar.zzb = h4f.b();
+public abstract class pze {
+    /* JADX WARN: Removed duplicated region for block: B:18:0x002e  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0020  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final Object a(gr8 gr8Var, de4 de4Var, gy2 gy2Var) {
+        fr8 fr8Var;
+        int i;
+        try {
+            if (gy2Var instanceof fr8) {
+                fr8Var = (fr8) gy2Var;
+                int i2 = fr8Var.c;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    fr8Var.c = i2 - TLObject.FLAG_31;
+                    Object obj = fr8Var.b;
+                    i = fr8Var.c;
+                    if (i != 0) {
+                        w0f.b(obj);
+                        if (fr8Var.getContext().get(jh5.c) != gr8Var) {
+                            okb.g("awaitClose() can only be invoked from the producer context");
+                            return null;
+                        }
+                        fr8Var.a = de4Var;
+                        fr8Var.c = 1;
+                        xb1 xb1Var = new xb1(1, hte.a(fr8Var));
+                        xb1Var.s();
+                        gr8Var.S(new m33(xb1Var, (byte) 1));
+                        Object q = xb1Var.q();
+                        bz2 bz2Var = bz2.a;
+                        if (q == bz2Var) {
+                            return bz2Var;
+                        }
+                    } else {
+                        if (i != 1) {
+                            okb.g("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        de4Var = fr8Var.a;
+                        w0f.b(obj);
+                    }
+                    de4Var.invoke();
+                    return icc.a;
+                }
+            }
+            if (i != 0) {
+            }
+            de4Var.invoke();
+            return icc.a;
+        } catch (Throwable th) {
+            de4Var.invoke();
+            throw th;
         }
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // o1f
-    public final void d(ese eseVar, ese eseVar2) {
-        w1f.h(this.b, eseVar, eseVar2);
-    }
-
-    @Override // o1f
-    public final void e(Object obj, g9d g9dVar) {
-        this.c.getClass();
-        bs2.u(obj);
-        throw null;
-    }
-
-    @Override // o1f
-    public final boolean f(ese eseVar, ese eseVar2) {
-        this.b.getClass();
-        return eseVar.zzb.equals(eseVar2.zzb);
-    }
-
-    @Override // o1f
-    public final int g(ese eseVar) {
-        this.b.getClass();
-        return eseVar.zzb.hashCode();
-    }
-
-    @Override // o1f
-    public final Object zza() {
-        return ((ase) ((ese) this.a).d(5)).e();
-    }
-
-    @Override // o1f
-    public final int zzb(Object obj) {
-        this.b.getClass();
-        h4f h4fVar = ((ese) obj).zzb;
-        int i = h4fVar.d;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < h4fVar.a; i3++) {
-            int i4 = h4fVar.b[i3] >>> 3;
-            i2 += coe.i(3, (jne) h4fVar.c[i3]) + coe.s(2, i4) + (coe.t(8) << 1);
-        }
-        h4fVar.d = i2;
-        return i2;
+        fr8Var = new fr8(gy2Var);
+        Object obj2 = fr8Var.b;
+        i = fr8Var.c;
     }
 }

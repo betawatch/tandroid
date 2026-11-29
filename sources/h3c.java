@@ -1,22 +1,49 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class h3c extends r3c {
-    public final /* synthetic */ Runnable T1;
+public final class h3c extends Drawable {
+    public final Paint a = new Paint(1);
+    public final RectF b = new RectF();
+    public final /* synthetic */ int c;
+    public final /* synthetic */ o3c d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h3c(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
-        super(activity, str, str2, charSequence, inputPeer, i, z, null);
-        this.T1 = runnable;
+    public h3c(o3c o3cVar, int i) {
+        this.d = o3cVar;
+        this.c = i;
     }
 
-    @Override // r3c, nx0, android.app.Dialog, android.content.DialogInterface, ag0
-    public final void dismiss() {
-        super.dismiss();
-        this.T1.run();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float f = this.c;
+        rectF.inset(f, f);
+        float height = rectF.height() / 2.0f;
+        int v0 = brb.v0(brb.O5, this.d.e);
+        Paint paint = this.a;
+        paint.setColor(v0);
+        canvas.drawRoundRect(rectF, height, height, paint);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

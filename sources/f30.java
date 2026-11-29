@@ -1,27 +1,36 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class f30 {
-    public static final f30 a;
-    public static final f30 b;
-    public static final /* synthetic */ f30[] c;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-    static {
-        f30 f30Var = new f30("DISABLED", 0);
-        a = f30Var;
-        f30 f30Var2 = new f30("RNNOISE", 1);
-        b = f30Var2;
-        c = new f30[]{f30Var, f30Var2};
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class f30 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h30 b;
+    public final /* synthetic */ String c;
+
+    public /* synthetic */ f30(h30 h30Var, String str, byte b) {
+        this.a = b;
+        this.b = h30Var;
+        this.c = str;
     }
 
-    public static f30 valueOf(String str) {
-        return (f30) Enum.valueOf(f30.class, str);
-    }
-
-    public static f30[] values() {
-        return (f30[]) c.clone();
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                h30 h30Var = this.b;
+                String str = this.c;
+                h30Var.f = null;
+                hm.c3(new f30(h30Var, str, (byte) 1));
+                break;
+            default:
+                h30 h30Var2 = this.b;
+                String str2 = this.c;
+                h30Var2.getClass();
+                Utilities.g.c(new g30(h30Var2, str2, new ArrayList(h30Var2.n.q2)));
+                break;
+        }
     }
 }

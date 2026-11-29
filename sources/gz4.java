@@ -1,16 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class gz4 {
-    public static final gz4 b = new gz4(Float.POSITIVE_INFINITY);
-    public final float a;
+import android.view.ViewTreeObserver;
 
-    public gz4(float f) {
-        if (Float.isNaN(f) || f < 0.0f) {
-            lq5.j("epsY must be >= 0");
-            throw null;
-        }
-        this.a = f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class gz4 extends hg9 {
+    public final /* synthetic */ ViewTreeObserver d0;
+    public final /* synthetic */ yy4 e0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gz4(long j, String str, long j2, wqb wqbVar, ViewTreeObserver viewTreeObserver, yy4 yy4Var) {
+        super(j, str, j2, wqbVar);
+        this.d0 = viewTreeObserver;
+        this.e0 = yy4Var;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onPause() {
+        super.onPause();
+        this.d0.removeOnPreDrawListener(this.e0);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        this.d0.addOnPreDrawListener(this.e0);
     }
 }

@@ -1,83 +1,138 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gn6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class gn6 extends TextView {
+    public final Matrix a;
+    public LinearGradient b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public float f;
+    public long h;
+    public final z76 n;
+    public boolean r;
+    public int s;
 
-    public /* synthetic */ gn6(Object obj, int i, long j, int i2, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
+    public gn6(Context context) {
+        super(context);
+        this.a = new Matrix();
+        this.n = new z76(this, (byte) 17);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                MediaController mediaController = (MediaController) this.e;
-                int i = this.b;
-                long j = this.c;
-                int i2 = this.d;
-                String[] strArr = MediaController.W1;
-                mediaController.H1 = null;
-                if (mediaController.I1) {
-                    MediaController.l0(true);
-                    TLRPC.TL_document tL_document = new TLRPC.TL_document();
-                    mediaController.g1 = tL_document;
-                    tL_document.file_reference = new byte[0];
-                    tL_document.dc_id = TLObject.FLAG_31;
-                    tL_document.id = xea.p();
-                    mediaController.g1.user_id = yac.h(i).e();
-                    mediaController.g1.mime_type = "audio/ogg";
-                    xea.x();
-                    try {
-                        v20 v20Var = new v20(a.b, xb4.z(1), new sn6(mediaController));
-                        mediaController.G1 = v20Var;
-                        if (!v20Var.c()) {
-                            throw new IllegalStateException("Unable to start AudioRecorderV2");
-                        }
-                        if (f11.a) {
-                            cc4.b("AudioRecorderV2 selected: account=" + i + ", dialog=" + j + ", guid=" + i2);
-                            return;
-                        }
-                        return;
-                    } catch (Exception e) {
-                        cc4.e("AudioRecorderV2 failed", e);
-                        jn7.f(mediaController.i1).k(jn7.m2, Integer.valueOf(mediaController.h1));
-                        mediaController.u(false);
-                        return;
-                    }
-                }
-                return;
-            default:
-                kf7 kf7Var = (kf7) this.e;
-                int i3 = this.b;
-                long j2 = this.c;
-                int i4 = this.d;
-                try {
-                    SQLiteDatabase sQLiteDatabase = kf7Var.b;
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("UPDATE OR REPLACE widget_state SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
-                    kf7Var.b.executeFast("UPDATE OR REPLACE widget_heights SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
-                    return;
-                } catch (Exception e2) {
-                    kf7Var.p(e2, true);
-                    return;
-                }
+    public final void a() {
+        float min = Math.min(hm.L(10.0f) / this.c, 0.49f);
+        int currentTextColor = getCurrentTextColor();
+        int i = 1048575 & currentTextColor;
+        this.b = new LinearGradient(0.0f, 0.0f, this.c, 0.0f, new int[]{i, currentTextColor, currentTextColor, i}, new float[]{0.0f, min, 1.0f - min, 1.0f}, Shader.TileMode.CLAMP);
+        if (this.d) {
+            getPaint().setShader(this.b);
+        } else {
+            getPaint().setShader(null);
         }
+        this.b.setLocalMatrix(this.a);
+        invalidate();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        int measuredWidth = getMeasuredWidth();
+        int L = hm.L(40.0f);
+        float f = this.f;
+        float f2 = measuredWidth;
+        float a = f < f2 ? owe.a(f / hm.L(10.0f), 0.0f, 1.0f) : 0.0f;
+        Matrix matrix = this.a;
+        matrix.reset();
+        float L2 = hm.L(10.0f);
+        float f3 = this.c;
+        matrix.postScale(te4.A(1.0f, a, L2 / f3, 1.0f), 1.0f, f3, 0.0f);
+        matrix.postScale(1.0f - (this.s / this.c), 1.0f, 0.0f, 0.0f);
+        matrix.postTranslate(this.f, 0.0f);
+        this.b.setLocalMatrix(matrix);
+        canvas.save();
+        canvas.translate(-this.f, 0.0f);
+        super.onDraw(canvas);
+        canvas.restore();
+        if (measuredWidth > 0) {
+            float f4 = this.f;
+            if (f4 > 0.0f && f4 + getWidth() > f2 && this.d && this.e) {
+                float f5 = -this.f;
+                float f6 = L;
+                matrix.postTranslate(f5 - ((f5 + f2) + f6), 0.0f);
+                this.b.setLocalMatrix(matrix);
+                canvas.save();
+                canvas.translate((-this.f) + f2 + f6, 0.0f);
+                super.onDraw(canvas);
+                canvas.restore();
+            }
+        }
+        boolean z2 = ((double) this.f) < 1.0E-4d;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        long j = this.h;
+        long min = (j == 0 || z2) ? 16L : Math.min(uptimeMillis - j, 120L);
+        this.h = uptimeMillis;
+        boolean z3 = this.d;
+        z76 z76Var = this.n;
+        if ((z3 && this.e) || !z2) {
+            float B = b10.B(min, 1000.0f, hm.L(60.0f), this.f);
+            this.f = B;
+            if (B > measuredWidth + L) {
+                hm.r(z76Var);
+                this.r = false;
+                this.e = false;
+                this.f = 0.0f;
+            }
+            invalidate();
+        }
+        if (!this.d || this.e || (z = this.r) || z) {
+            return;
+        }
+        this.r = true;
+        hm.d3(z76Var, 1500L);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(0, i2);
+        this.c = View.MeasureSpec.getSize(i);
+        this.d = getMeasuredWidth() > this.c - this.s;
+        a();
+    }
+
+    public void setCustomPaddingRight(int i) {
+        this.s = i;
+        boolean z = getMeasuredWidth() > this.c - this.s;
+        this.d = z;
+        if (z) {
+            getPaint().setShader(this.b);
+        } else {
+            getPaint().setShader(null);
+        }
+        invalidate();
+    }
+
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        hm.r(this.n);
+        this.r = false;
+        this.e = false;
+        this.f = 0.0f;
+    }
+
+    @Override // android.widget.TextView
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        a();
     }
 }

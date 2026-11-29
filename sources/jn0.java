@@ -1,120 +1,114 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.ShortcutResultReceiver;
-import org.telegram.ui.LaunchActivity;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jn0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pcc b;
+public final class jn0 extends ka {
+    public CharSequence c;
+    public TLRPC.InputPeer d;
+    public TLRPC.Chat e;
+    public Object f;
+    public boolean g;
+    public long h;
+    public int i;
+    public int j;
+    public List k;
+    public byte l;
+    public TLObject m;
 
-    public /* synthetic */ jn0(pcc pccVar, byte b) {
-        this.a = b;
-        this.b = pccVar;
+    public static jn0 b(int i, TLRPC.Chat chat, boolean z) {
+        jn0 jn0Var = new jn0(9, false);
+        jn0Var.e = chat;
+        jn0Var.d = null;
+        jn0Var.g = z;
+        jn0Var.i = i;
+        return jn0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        pcc pccVar = this.b;
-        switch (b) {
-            case 0:
-                pccVar.a(null);
-                break;
-            case 1:
-                pccVar.a(null);
-                break;
-            case 2:
-                hl.c3(new jn0(pccVar, b2));
-                break;
-            case 3:
-                z61.i0 = false;
-                long m0 = z61.m0(xb4.j(4), 5);
-                long m02 = z61.m0(xb4.j(4), 4);
-                long m03 = z61.m0(xb4.j(100), 0) + z61.m0(xb4.j(0), 0);
-                long m04 = z61.m0(xb4.j(101), 0) + z61.m0(xb4.j(2), 0);
-                long m05 = z61.m0(xb4.j(5), 1) + z61.m0(xb4.j(3), 1);
-                long m06 = z61.m0(xb4.j(5), 2) + z61.m0(xb4.j(3), 2);
-                long m07 = z61.m0(xb4.j(4), 3) + z61.m0(new File(xb4.j(4), "acache"), 0);
-                long m08 = z61.m0(xb4.j(1), 0);
-                long m09 = z61.m0(xb4.j(6), 0);
-                long m010 = z61.m0(hl.O0(), 1);
-                boolean z = f11.a;
-                long j = m0 + m02 + m04 + m08 + m03 + m05 + m06 + m07 + m09 + m010;
-                z61.k0 = Long.valueOf(j);
-                z61.j0 = System.currentTimeMillis();
-                if (!z61.i0) {
-                    hl.c3(new ve(pccVar, j, (byte) 1));
-                    break;
+    public static jn0 c(CharSequence charSequence, boolean z) {
+        jn0 jn0Var = new jn0(7, false);
+        jn0Var.c = charSequence;
+        jn0Var.g = z;
+        return jn0Var;
+    }
+
+    public static jn0 d(TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption, int i, long j, boolean z, boolean z2) {
+        jn0 jn0Var = new jn0(17, z);
+        jn0Var.i = i;
+        jn0Var.h = j;
+        jn0Var.m = tL_starsGiveawayOption;
+        jn0Var.g = z2;
+        return jn0Var;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static jn0 e(int i, int i2, ArrayList arrayList, boolean z) {
+        jn0 jn0Var = new jn0(11, i2 == i);
+        jn0Var.l = i;
+        jn0Var.g = z;
+        jn0Var.f = arrayList;
+        return jn0Var;
+    }
+
+    public static jn0 f(String str) {
+        jn0 jn0Var = new jn0(6, false);
+        jn0Var.c = str;
+        return jn0Var;
+    }
+
+    public static boolean g(List list, List list2) {
+        if (list != null) {
+            if (list2 == null || list.size() != list2.size()) {
+                return false;
+            }
+            for (int i = 0; i < list.size(); i++) {
+                if (((Integer) list.get(i)).intValue() != ((Integer) list2.get(i)).intValue()) {
+                    return false;
                 }
-                break;
-            case 4:
-                if (pccVar != null) {
-                    pccVar.a(null);
-                    break;
-                }
-                break;
-            case 5:
-                if (pccVar != null) {
-                    pccVar.a(null);
-                    break;
-                }
-                break;
-            case 6:
-                if (pccVar != null) {
-                    pccVar.a(null);
-                    break;
-                }
-                break;
-            case 7:
-                if (pccVar != null) {
-                    pccVar.a(null);
-                    break;
-                }
-                break;
-            case 8:
-                if (pccVar != null) {
-                    pccVar.a(null);
-                    break;
-                }
-                break;
-            case 9:
-                pccVar.a(null);
-                break;
-            case 10:
-                if (pccVar != null) {
-                    pccVar.a(null);
-                    break;
-                }
-                break;
-            case 11:
-                if (pccVar != null) {
-                    pccVar.a(null);
-                    break;
-                }
-                break;
-            case 12:
-                pccVar.a(new nza());
-                break;
-            case 13:
-                int i = ShortcutResultReceiver.a;
-                pccVar.a(Boolean.TRUE);
-                break;
-            case 14:
-                pccVar.a(LaunchActivity.S());
-                break;
-            case 15:
-                pccVar.a("Wallet engine is closed");
-                break;
-            case 16:
-                pccVar.a(null);
-                break;
-            default:
-                pccVar.a(null);
-                break;
+            }
+            return true;
         }
+        if (list2 == null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override // ka
+    public final boolean a(ka kaVar) {
+        jn0 jn0Var;
+        int i;
+        int i2;
+        if (this == kaVar) {
+            return true;
+        }
+        if (jn0.class == kaVar.getClass() && (i = (jn0Var = (jn0) kaVar).a) == (i2 = this.a)) {
+            return i2 == 0 ? this.g == jn0Var.g : i == 17 ? this.i == jn0Var.i && this.h == jn0Var.h && this.m == jn0Var.m && this.g == jn0Var.g && this.b == jn0Var.b : i2 == 5 ? this.i == jn0Var.i && g(this.k, jn0Var.k) : i2 == 13 && this.i == jn0Var.i && TextUtils.equals(this.c, jn0Var.c);
+        }
+        return false;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || jn0.class != obj.getClass()) {
+            return false;
+        }
+        jn0 jn0Var = (jn0) obj;
+        int i = this.a;
+        if (i != jn0Var.a) {
+            return false;
+        }
+        if (i != 0) {
+            return i == 17 ? this.i == jn0Var.i && this.m == jn0Var.m : i == 5 ? g(this.k, jn0Var.k) : i == 13 ? TextUtils.equals(this.c, jn0Var.c) : this.e == jn0Var.e && this.f == jn0Var.f && this.d == jn0Var.d && this.m == jn0Var.m && this.g == jn0Var.g && this.i == jn0Var.i && this.j == jn0Var.j && this.h == jn0Var.h && this.l == jn0Var.l && TextUtils.equals(this.c, jn0Var.c);
+        }
+        return true;
     }
 }

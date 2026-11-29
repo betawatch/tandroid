@@ -1,101 +1,289 @@
 // default package
 
-import android.media.AudioAttributes;
-import android.os.Build;
-import android.os.Bundle;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class oz implements r21 {
+    public final /* synthetic */ byte a;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class oz {
-    public static final oz i = new oz(0, 0, 1, 1, false, 0, true);
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final boolean f;
-    public final boolean g;
-    public AudioAttributes h;
-
-    static {
-        String str = gcc.a;
-        j = "0";
-        k = "1";
-        l = "2";
-        m = "3";
-        n = "4";
-        o = "5";
-        p = "6";
+    public /* synthetic */ oz(byte b) {
+        this.a = b;
     }
 
-    public oz(int i2, int i3, int i4, int i5, boolean z, int i6, boolean z2) {
-        this.a = i2;
-        this.b = i3;
-        this.c = i4;
-        this.d = i5;
-        this.e = i6;
-        this.f = z;
-        this.g = z2;
+    @Override // r21
+    public final boolean a() {
+        byte b = this.a;
+        return true;
     }
 
-    public static oz a(Bundle bundle) {
-        String str = j;
-        int i2 = bundle.containsKey(str) ? bundle.getInt(str) : 0;
-        String str2 = k;
-        int i3 = bundle.containsKey(str2) ? bundle.getInt(str2) : 0;
-        String str3 = l;
-        int i4 = bundle.containsKey(str3) ? bundle.getInt(str3) : 1;
-        String str4 = m;
-        int i5 = bundle.containsKey(str4) ? bundle.getInt(str4) : 1;
-        String str5 = n;
-        int i6 = bundle.containsKey(str5) ? bundle.getInt(str5) : 0;
-        String str6 = o;
-        boolean z = bundle.containsKey(str6) ? bundle.getBoolean(str6) : false;
-        String str7 = p;
-        return new oz(i2, i3, i4, i5, z, i6, bundle.containsKey(str7) ? bundle.getBoolean(str7) : true);
+    @Override // r21
+    public final void b(float f) {
+        byte b = this.a;
     }
 
-    public final AudioAttributes b() {
-        AudioAttributes audioAttributes = this.h;
-        if (audioAttributes != null) {
-            return audioAttributes;
-        }
-        AudioAttributes.Builder usage = new AudioAttributes.Builder().setContentType(this.a).setFlags(this.b).setUsage(this.c);
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 29) {
-            sr.p(usage, this.d);
-            sr.t(usage, this.g);
-        }
-        if (i2 >= 32) {
-            nz.b(usage, this.e);
-            nz.a(usage, this.f);
-        }
-        AudioAttributes build = usage.build();
-        this.h = build;
-        return build;
+    @Override // r21
+    public final void c(v31 v31Var) {
+        byte b = this.a;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // r21
+    public final boolean d() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override // r21
+    public final int e(int i) {
+        int i2;
+        int L;
+        switch (this.a) {
+            case 0:
+                return hm.L(64.0f);
+            case 1:
+            case 2:
+            case 3:
+            case 7:
+            case 13:
+            case 14:
+            case 15:
+                return 0;
+            case 4:
+                return hm.L(51.0f);
+            case 5:
+                i2 = hm.n;
+                L = hm.L(64.0f);
+                break;
+            case 6:
+                i2 = hm.n;
+                L = hm.L(60.0f);
+                break;
+            case 8:
+                i2 = hm.n;
+                L = hm.L(16.0f);
+                break;
+            case 9:
+                return hm.L(62.0f);
+            case 10:
+                return hm.L(74.0f);
+            case 11:
+                return hm.L(68.0f);
+            case 12:
+                return hm.L(64.0f);
+            default:
+                return hm.L(80.0f);
         }
-        if (obj != null && oz.class == obj.getClass()) {
-            oz ozVar = (oz) obj;
-            if (this.a == ozVar.a && this.b == ozVar.b && this.c == ozVar.c && this.d == ozVar.d && this.e == ozVar.e && this.f == ozVar.f && this.g == ozVar.g) {
+        return L + i2;
+    }
+
+    @Override // r21
+    public final boolean f(int i) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            default:
+                return false;
+            case 9:
+            case 14:
+            case 15:
                 return true;
-            }
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return ((((((((((((527 + this.a) * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + this.e) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0);
+    @Override // r21
+    public final void g(v31 v31Var) {
+        byte b = this.a;
+    }
+
+    @Override // r21
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+            case 4:
+            case 5:
+            case 6:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 14:
+            default:
+                return 0;
+            case 1:
+                return hm.m;
+            case 2:
+                return hm.m;
+            case 3:
+                return hm.m;
+            case 7:
+                return hm.m;
+            case 13:
+                return hm.m;
+            case 15:
+                return hm.L(56.0f);
+        }
+    }
+
+    private final void A(v31 v31Var) {
+    }
+
+    private final void B(v31 v31Var) {
+    }
+
+    private final void C(v31 v31Var) {
+    }
+
+    private final void D(v31 v31Var) {
+    }
+
+    private final void E(v31 v31Var) {
+    }
+
+    private final void F(v31 v31Var) {
+    }
+
+    private final void G(v31 v31Var) {
+    }
+
+    private final void H(v31 v31Var) {
+    }
+
+    private final void I(v31 v31Var) {
+    }
+
+    private final void J(v31 v31Var) {
+    }
+
+    private final void K(v31 v31Var) {
+    }
+
+    private final void L(v31 v31Var) {
+    }
+
+    private final void M(v31 v31Var) {
+    }
+
+    private final void N(v31 v31Var) {
+    }
+
+    private final void O(v31 v31Var) {
+    }
+
+    private final void P(v31 v31Var) {
+    }
+
+    private final void Q(v31 v31Var) {
+    }
+
+    private final void R(v31 v31Var) {
+    }
+
+    private final void S(v31 v31Var) {
+    }
+
+    private final void T(v31 v31Var) {
+    }
+
+    private final void U(v31 v31Var) {
+    }
+
+    private final void V(v31 v31Var) {
+    }
+
+    private final void W(v31 v31Var) {
+    }
+
+    private final void X(v31 v31Var) {
+    }
+
+    private final void Y(v31 v31Var) {
+    }
+
+    private final void Z(v31 v31Var) {
+    }
+
+    private final void a0(v31 v31Var) {
+    }
+
+    private final void b0(v31 v31Var) {
+    }
+
+    private final void c0(v31 v31Var) {
+    }
+
+    private final void d0(v31 v31Var) {
+    }
+
+    private final void e0(v31 v31Var) {
+    }
+
+    private final void f0(v31 v31Var) {
+    }
+
+    private final void g0(v31 v31Var) {
+    }
+
+    private final void i(float f) {
+    }
+
+    private final void j(float f) {
+    }
+
+    private final void k(float f) {
+    }
+
+    private final void l(float f) {
+    }
+
+    private final void m(float f) {
+    }
+
+    private final void n(float f) {
+    }
+
+    private final void o(float f) {
+    }
+
+    private final void p(float f) {
+    }
+
+    private final void q(float f) {
+    }
+
+    private final void r(float f) {
+    }
+
+    private final void s(float f) {
+    }
+
+    private final void t(float f) {
+    }
+
+    private final void u(float f) {
+    }
+
+    private final void v(float f) {
+    }
+
+    private final void w(float f) {
+    }
+
+    private final void x(float f) {
+    }
+
+    private final void y(float f) {
+    }
+
+    private final void z(v31 v31Var) {
     }
 }

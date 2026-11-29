@@ -1,45 +1,42 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class rlc implements NativeInstance.AudioLevelsCallback, Instance.OnStateUpdatedListener, Instance.OnSignalBarsUpdatedListener, Instance.OnSignalingDataListener, Instance.OnRemoteMediaStateUpdatedListener, NativeInstance.BroadcastStateCallback {
-    public final /* synthetic */ VoIPService a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class rlc extends w66 {
+    public final /* synthetic */ ug2 r;
 
-    public /* synthetic */ rlc(VoIPService voIPService) {
-        this.a = voIPService;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rlc(ug2 ug2Var, Context context) {
+        super(context);
+        this.r = ug2Var;
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
-    public final void onBroadcastStateChanged(boolean z, boolean z2) {
-        this.a.lambda$createGroupInstance$77(z, z2);
-    }
-
-    @Override // org.telegram.messenger.voip.Instance.OnRemoteMediaStateUpdatedListener
-    public final void onMediaStateUpdated(int i, int i2) {
-        this.a.lambda$initiateActualEncryptedCall$84(i, i2);
-    }
-
-    @Override // org.telegram.messenger.voip.Instance.OnSignalBarsUpdatedListener
-    public final void onSignalBarsUpdated(int i) {
-        this.a.onSignalBarCountChanged(i);
-    }
-
-    @Override // org.telegram.messenger.voip.Instance.OnSignalingDataListener
-    public final void onSignalingData(byte[] bArr) {
-        this.a.onSignalingData(bArr);
-    }
-
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        this.a.onConnectionStateChanged(i, z);
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
-        this.a.lambda$initiateActualEncryptedCall$82(iArr, fArr, zArr);
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((hm.L(21.0f) + r6.getRight()) > ((wlc) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // w66, ta9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, sa9 sa9Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - hm.L(21.0f) < 0)) {
+            j += hm.L(60.0f);
+        } else {
+            if (j >= 0) {
+                if (j == 0) {
+                }
+            }
+            j -= hm.L(60.0f);
+        }
+        int k = k(p(), view);
+        int max = Math.max(op7.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            sa9Var.b(-j, -k, max, this.j);
+        }
     }
 }

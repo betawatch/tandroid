@@ -1,42 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class yff extends ljf {
-    private static final pjf zzb = new rad();
-    private static final yff zzd;
+public final class yff extends umf {
+    private static final yff zzb;
+    private int zzd;
     private int zze;
     private int zzf;
-    private int zzg;
-    private int zzi;
-    private long zzk;
-    private ojf zzh = mjf.d;
-    private tjf zzj = hlf.d;
 
     static {
         yff yffVar = new yff();
-        zzd = yffVar;
-        ljf.e(yff.class, yffVar);
+        zzb = yffVar;
+        umf.e(yff.class, yffVar);
     }
 
-    @Override // ljf
-    public final Object h(int i, ljf ljfVar) {
+    @Override // umf
+    public final Object h(int i, umf umfVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new ilf(zzd, "\u0001\u0006\u0000\u0001\u0001\u0007\u0006\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003ࠞ\u0005᠌\u0002\u0006\u001b\u0007ဂ\u0003", new Object[]{"zze", "zzf", sae.x, "zzg", rj2.r, "zzh", sg7.y, "zzi", sg7.n, "zzj", nff.class, "zzk"});
+            return new rof(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", bnf.s, "zzf"});
         }
         if (i2 == 3) {
             return new yff();
         }
         if (i2 == 4) {
-            return new mdf(zzd);
+            return new vge(zzb);
         }
         if (i2 != 5) {
             return null;
         }
-        return zzd;
+        return zzb;
     }
 }

@@ -1,37 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bc9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nd9 b;
+import j$.util.Objects;
 
-    public /* synthetic */ bc9(nd9 nd9Var, byte b) {
-        this.a = b;
-        this.b = nd9Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class bc9 extends kq5 {
+    public static final bc9 e = new bc9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
+
+    public bc9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nd9 nd9Var = this.b;
-        switch (b) {
-            case 0:
-                ed9 ed9Var = nd9Var.e;
-                if (ed9Var != null) {
-                    ed9Var.s(nd9Var.K);
-                    break;
-                }
-                break;
-            case 1:
-                nd9Var.e.t(dd9.a);
-                break;
-            case 2:
-                nd9Var.e.t(dd9.b);
-                break;
-            default:
-                nd9Var.e.t(dd9.c);
-                break;
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        kze.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // kq5, eq5
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override // eq5
+    public final Object[] j() {
+        return this.c;
+    }
+
+    @Override // eq5
+    public final int k() {
+        return this.d;
+    }
+
+    @Override // eq5
+    public final int l() {
+        return 0;
+    }
+
+    @Override // eq5
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 }

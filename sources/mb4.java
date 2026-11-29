@@ -1,77 +1,148 @@
 // default package
 
-import java.io.File;
 import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class mb4 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ArrayList c;
+public final class mb4 {
+    public final fb4 a;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public int k;
+    public kb4 l;
+    public final ArrayList b = new ArrayList();
+    public final HashMap c = new HashMap();
+    public final zw3 d = new zw3((Object) this, (byte) 18);
+    public int j = 100;
 
-    public /* synthetic */ mb4(int i, ArrayList arrayList) {
-        this.b = i;
-        this.c = arrayList;
+    public mb4(fb4 fb4Var) {
+        this.a = fb4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ArrayList arrayList = this.c;
-                int i = this.b;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    File file = (File) arrayList.get(i2);
-                    File file2 = new File(file.getAbsolutePath() + ".enc");
-                    if (file2.exists()) {
-                        try {
-                            if (!file2.delete()) {
-                                file2.deleteOnExit();
-                            }
-                        } catch (Exception e) {
-                            cc4.g(e, true);
-                        }
-                        try {
-                            File file3 = new File(a.b.getCacheDir(), file.getName() + ".enc.key");
-                            if (!file3.delete()) {
-                                file3.deleteOnExit();
-                            }
-                        } catch (Exception e2) {
-                            cc4.g(e2, true);
-                        }
-                    } else if (file.exists()) {
-                        try {
-                            if (!file.delete()) {
-                                file.deleteOnExit();
-                            }
-                        } catch (Exception e3) {
-                            cc4.g(e3, true);
-                        }
-                    }
-                    try {
-                        File file4 = new File(file.getParentFile(), "q_" + file.getName());
-                        if (file4.exists() && !file4.delete()) {
-                            file4.deleteOnExit();
-                        }
-                    } catch (Exception e4) {
-                        cc4.g(e4, true);
+    public final void a(int i, int i2, ArrayList arrayList) {
+        if (i == this.k && this.f) {
+            this.f = false;
+            int size = arrayList.size();
+            HashMap hashMap = this.c;
+            ArrayList arrayList2 = this.b;
+            if (i2 == -1 || i2 == -2) {
+                arrayList2.subList(0, size).clear();
+                int size2 = arrayList.size();
+                int i3 = 0;
+                while (i3 < size2) {
+                    Object obj = arrayList.get(i3);
+                    i3++;
+                    hashMap.remove(Long.valueOf(((kb4) obj).c));
+                }
+                c();
+                this.j = 100;
+                this.i = 0;
+                if (arrayList2.isEmpty()) {
+                    return;
+                }
+                d(0L);
+                return;
+            }
+            if (i2 >= 0) {
+                d(Math.max(i2 * 1000, 2000L));
+                return;
+            }
+            if (i2 == -3) {
+                if (size > 1) {
+                    this.j = size / 2;
+                    d(0L);
+                    return;
+                }
+                kb4 kb4Var = (kb4) arrayList2.remove(0);
+                Integer num = (Integer) hashMap.remove(Long.valueOf(kb4Var.c));
+                int intValue = num == null ? 1 : num.intValue() + 1;
+                if (intValue < 3) {
+                    arrayList2.add(kb4Var);
+                    hashMap.put(Long.valueOf(kb4Var.c), Integer.valueOf(intValue));
+                }
+                c();
+                this.j = 100;
+                int size3 = arrayList2.size();
+                int i4 = 0;
+                while (i4 < size3) {
+                    Object obj2 = arrayList2.get(i4);
+                    i4++;
+                    if (!hashMap.containsKey(Long.valueOf(((kb4) obj2).c))) {
+                        d(0L);
+                        return;
                     }
                 }
-                if (i == 2) {
-                    in5.z().f();
-                    break;
-                }
-                break;
-            default:
-                uc7.s1(this.b).j4(this.c, true);
-                break;
+            }
+            if (i2 != -5) {
+                this.i = Math.min(this.i + 1, 8);
+            }
+            this.h = i2 == -3;
+            d(i2 != -5 ? 2000 << (this.i - 1) : 2000L);
         }
     }
 
-    public /* synthetic */ mb4(ArrayList arrayList, int i) {
-        this.c = arrayList;
-        this.b = i;
+    public final void b() {
+        fb4 fb4Var = this.a;
+        if (this.e) {
+            return;
+        }
+        this.e = true;
+        ArrayList arrayList = new ArrayList();
+        String[] split = a.b.getSharedPreferences("feed_events", 0).getString("outbox" + fb4Var.a, "").split("\n");
+        int length = split.length;
+        boolean z = false;
+        for (int i = 0; i < length; i++) {
+            String trim = split[i].trim();
+            if (!trim.isEmpty()) {
+                try {
+                    boolean startsWith = trim.startsWith("~");
+                    if (startsWith) {
+                        trim = trim.substring(1);
+                    }
+                    arrayList.add(kb4.a(trim));
+                    z |= startsWith;
+                } catch (RuntimeException unused) {
+                    z = true;
+                }
+            }
+        }
+        this.b.addAll(0, arrayList);
+        if (z) {
+            c();
+        }
+    }
+
+    public final void c() {
+        StringBuilder sb = new StringBuilder();
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            sb.append(((kb4) obj).b());
+            sb.append('\n');
+        }
+        if (this.l != null) {
+            sb.append('~');
+            sb.append(this.l.b());
+            sb.append('\n');
+        }
+        fb4 fb4Var = this.a;
+        String sb2 = sb.toString();
+        a.b.getSharedPreferences("feed_events", 0).edit().putString("outbox" + fb4Var.a, sb2).apply();
+    }
+
+    public final void d(long j) {
+        if (this.g || this.f) {
+            return;
+        }
+        this.g = true;
+        hb4.e.postRunnable(this.d, j);
     }
 }

@@ -1,90 +1,60 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
 import java.util.ArrayList;
-import java.util.Locale;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class rm {
-    public static final qm h = new qm("progress", (byte) 0);
-    public final TextPaint c;
-    public ObjectAnimator d;
-    public final wb2 g;
-    public final ArrayList a = new ArrayList();
-    public final ArrayList b = new ArrayList();
-    public float e = 0.0f;
-    public int f = 1;
+public final /* synthetic */ class rm implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sm b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ TLObject d;
 
-    public rm(wb2 wb2Var, TextPaint textPaint) {
-        this.c = textPaint;
-        this.g = wb2Var;
+    public /* synthetic */ rm(sm smVar, ArrayList arrayList, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = smVar;
+        this.c = arrayList;
+        this.d = tLObject;
     }
 
-    public final int a() {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        float f = 0.0f;
-        for (int i = 0; i < size; i++) {
-            f += ((StaticLayout) arrayList.get(i)).getLineWidth(0);
-        }
-        return (int) Math.ceil(f);
-    }
-
-    public final void b(int i, boolean z) {
-        float f;
-        ArrayList arrayList;
-        int i2 = this.f;
-        ArrayList arrayList2 = this.a;
-        if (i2 != i || arrayList2.isEmpty()) {
-            ObjectAnimator objectAnimator = this.d;
-            if (objectAnimator != null) {
-                objectAnimator.cancel();
-                this.d = null;
-            }
-            ArrayList arrayList3 = this.b;
-            arrayList3.clear();
-            arrayList3.addAll(arrayList2);
-            arrayList2.clear();
-            Locale locale = Locale.US;
-            String valueOf = String.valueOf(this.f);
-            String valueOf2 = String.valueOf(i);
-            boolean z2 = i > this.f;
-            this.f = i;
-            float f2 = 0.0f;
-            this.e = 0.0f;
-            int i3 = 0;
-            while (i3 < valueOf2.length()) {
-                int i4 = i3 + 1;
-                String substring = valueOf2.substring(i3, i4);
-                String substring2 = (arrayList3.isEmpty() || i3 >= valueOf.length()) ? null : valueOf.substring(i3, i4);
-                if (substring2 == null || !substring2.equals(substring)) {
-                    f = f2;
-                    arrayList = arrayList3;
-                    arrayList2.add(new StaticLayout(substring, this.c, (int) Math.ceil(r14.measureText(substring)), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false));
-                } else {
-                    arrayList2.add((StaticLayout) arrayList3.get(i3));
-                    arrayList3.set(i3, null);
-                    f = f2;
-                    arrayList = arrayList3;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.d;
+        ArrayList arrayList = this.c;
+        sm smVar = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                hm.c3(new rm(smVar, arrayList, tLObject, b2));
+                break;
+            default:
+                int i = smVar.e;
+                HashSet hashSet = new HashSet(arrayList);
+                if (tLObject instanceof Vector) {
+                    ArrayList arrayList2 = ((Vector) tLObject).objects;
+                    nh7.a0(i).a.c(new om(smVar, arrayList2, b2));
+                    smVar.d(arrayList2);
+                    byte b3 = 0;
+                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                        if (arrayList2.get(i2) instanceof TLRPC.Document) {
+                            hashSet.remove(Long.valueOf(((TLRPC.Document) arrayList2.get(i2)).id));
+                        }
+                    }
+                    if (!hashSet.isEmpty()) {
+                        ArrayList<Long> arrayList3 = new ArrayList<>(hashSet);
+                        TLRPC.TL_messages_getCustomEmojiDocuments tL_messages_getCustomEmojiDocuments = new TLRPC.TL_messages_getCustomEmojiDocuments();
+                        tL_messages_getCustomEmojiDocuments.document_id = arrayList3;
+                        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCustomEmojiDocuments, new qm(smVar, arrayList3, b3));
+                        break;
+                    }
                 }
-                f2 = f;
-                i3 = i4;
-                arrayList3 = arrayList;
-            }
-            float f3 = f2;
-            ArrayList arrayList4 = arrayList3;
-            if (z && !arrayList4.isEmpty()) {
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, h, z2 ? -1.0f : 1.0f, f3);
-                this.d = ofFloat;
-                ofFloat.setDuration(150L);
-                this.d.addListener(new h0(this, (byte) 7));
-                this.d.start();
-            }
-            this.g.invalidate();
+                break;
         }
     }
 }

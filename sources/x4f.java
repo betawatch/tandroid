@@ -1,20 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class x4f extends cac {
-    @Override // cac
-    public final void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
+public interface x4f {
+    boolean a(Object obj);
 
-    @Override // cac
-    public final void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
+    void b(Object obj);
 
-    @Override // cac
-    public final void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, uid uidVar);
+
+    void d(Object obj, ptd ptdVar);
+
+    void e(nve nveVar, nve nveVar2);
+
+    boolean f(nve nveVar, nve nveVar2);
+
+    int g(nve nveVar);
+
+    Object zza();
+
+    int zzb(Object obj);
 }

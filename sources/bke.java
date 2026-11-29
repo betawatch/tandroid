@@ -1,108 +1,44 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.FileInputStream;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.util.zip.DataFormatException;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
-import java.util.zip.Inflater;
+import android.os.Parcel;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
 /* loaded from: classes.dex */
-public abstract class bke {
-    public static byte[] a(byte[] bArr) {
-        Deflater deflater = new Deflater(1);
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+public final class bke extends kh0 {
+    public final m1e q;
+
+    public bke(m1e m1eVar, x9d x9dVar) {
+        super(ik2.j, x9dVar);
+        this.q = m1eVar;
+    }
+
+    @Override // kh0
+    public final void n(w15 w15Var) {
+        m1e m1eVar = this.q;
+        zue zueVar = (zue) w15Var;
+        upe upeVar = new upe(this);
         try {
-            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
+            tke tkeVar = m1eVar.r;
+            int c = tkeVar.c();
+            byte[] bArr = new byte[c];
+            mce.b(tkeVar, bArr, c);
+            m1eVar.b = bArr;
+            jdf jdfVar = (jdf) zueVar.k();
+            Parcel obtain = Parcel.obtain();
+            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+            int i = kod.a;
+            obtain.writeStrongBinder(upeVar);
+            obtain.writeInt(1);
+            m1eVar.writeToParcel(obtain, 0);
             try {
-                deflaterOutputStream.write(bArr);
-                deflaterOutputStream.close();
-                deflater.end();
-                return byteArrayOutputStream.toByteArray();
+                jdfVar.a.transact(1, obtain, null, 1);
             } finally {
+                obtain.recycle();
             }
-        } catch (Throwable th) {
-            deflater.end();
-            throw th;
+        } catch (RuntimeException e) {
+            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
+            o(new Status(10, "MessageProducer", null, null));
         }
-    }
-
-    public static byte[] b(int i, InputStream inputStream) {
-        byte[] bArr = new byte[i];
-        int i2 = 0;
-        while (i2 < i) {
-            int read = inputStream.read(bArr, i2, i - i2);
-            if (read < 0) {
-                grb.i(uh9.k(i, "Not enough bytes to read: "));
-                return null;
-            }
-            i2 += read;
-        }
-        return bArr;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x005b, code lost:
-    
-        if (r0.finished() == false) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0060, code lost:
-    
-        return r1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0068, code lost:
-    
-        throw new java.lang.IllegalStateException("Inflater did not finish");
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static byte[] c(FileInputStream fileInputStream, int i, int i2) {
-        Inflater inflater = new Inflater();
-        try {
-            byte[] bArr = new byte[i2];
-            byte[] bArr2 = new byte[2048];
-            int i3 = 0;
-            int i4 = 0;
-            while (!inflater.finished() && !inflater.needsDictionary() && i3 < i) {
-                int read = fileInputStream.read(bArr2);
-                if (read < 0) {
-                    throw new IllegalStateException("Invalid zip data. Stream ended after $totalBytesRead bytes. Expected " + i + " bytes");
-                }
-                inflater.setInput(bArr2, 0, read);
-                try {
-                    i4 += inflater.inflate(bArr, i4, i2 - i4);
-                    i3 += read;
-                } catch (DataFormatException e) {
-                    throw new IllegalStateException(e.getMessage());
-                }
-            }
-            throw new IllegalStateException("Didn't read enough bytes during decompression. expected=" + i + " actual=" + i3);
-        } finally {
-            inflater.end();
-        }
-    }
-
-    public static long d(int i, InputStream inputStream) {
-        byte[] b = b(i, inputStream);
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j += (b[i2] & 255) << (i2 << 3);
-        }
-        return j;
-    }
-
-    public static void e(OutputStream outputStream, long j, int i) {
-        byte[] bArr = new byte[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            bArr[i2] = (byte) ((j >> (i2 << 3)) & 255);
-        }
-        outputStream.write(bArr);
-    }
-
-    public static void f(ByteArrayOutputStream byteArrayOutputStream, int i) {
-        e(byteArrayOutputStream, i, 2);
     }
 }

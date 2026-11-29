@@ -1,41 +1,82 @@
 // default package
 
-import org.telegram.ui.Dictation.DictationAsr;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class em3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ s2c c;
+public final class em3 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ xa9 b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ ViewPropertyAnimator d;
+    public final /* synthetic */ zi3 e;
 
-    public /* synthetic */ em3(boolean[] zArr, s2c s2cVar, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = s2cVar;
+    public em3(zi3 zi3Var, xa9 xa9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
+        this.e = zi3Var;
+        this.b = xa9Var;
+        this.d = viewPropertyAnimator;
+        this.c = view;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
         switch (this.a) {
-            case 0:
-                boolean[] zArr = this.b;
-                s2c s2cVar = this.c;
-                nm3[] nm3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    s2cVar.a(null, null, true);
-                    break;
-                }
+            case 1:
+                this.c.setAlpha(1.0f);
                 break;
             default:
-                boolean[] zArr2 = this.b;
-                s2c s2cVar2 = this.c;
-                nm3[] nm3VarArr2 = DictationAsr.a;
-                if (!zArr2[0]) {
-                    s2cVar2.a(null, null, true);
+                super.onAnimationCancel(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xa9 xa9Var = this.b;
+        zi3 zi3Var = this.e;
+        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                this.c.setAlpha(1.0f);
+                zi3Var.d(xa9Var);
+                zi3Var.x.remove(xa9Var);
+                zi3Var.A();
+                break;
+            default:
+                viewPropertyAnimator.setListener(null);
+                zi3Var.u(xa9Var);
+                zi3Var.v.remove(xa9Var);
+                zi3Var.A();
+                View view = xa9Var.a;
+                if (view instanceof xg3) {
+                    ((xg3) view).setMoving(false);
                     break;
                 }
                 break;
         }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.e.y();
+                break;
+        }
+    }
+
+    public em3(zi3 zi3Var, xa9 xa9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
+        this.e = zi3Var;
+        this.b = xa9Var;
+        this.c = view;
+        this.d = viewPropertyAnimator;
+    }
+
+    private final void a(Animator animator) {
     }
 }

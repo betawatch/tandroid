@@ -1,33 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public enum qub extends rwb {
-    public qub() {
-        super("ScriptDataEscapedDash", 22);
+public final class qub {
+    public static final pub Companion = new pub();
+    public final long a;
+    public final long b;
+    public final long c;
+
+    public /* synthetic */ qub(int i, long j, long j2, long j3) {
+        if (1 != (i & 1)) {
+            fze.a(i, 1, oub.a.d());
+            throw null;
+        }
+        this.a = j;
+        this.b = (i & 2) == 0 ? j * 1000 : j2;
+        if ((i & 4) == 0) {
+            this.c = j / 1000;
+        } else {
+            this.c = j3;
+        }
     }
 
-    @Override // rwb
-    public final void c(bub bubVar, ik1 ik1Var) {
-        if (ik1Var.j()) {
-            bubVar.l(this);
-            bubVar.c = rwb.a;
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        char d = ik1Var.d();
-        pub pubVar = rwb.L;
-        if (d == 0) {
-            bubVar.m(this);
-            bubVar.f((char) 65533);
-            bubVar.c = pubVar;
-        } else if (d == '-') {
-            bubVar.f(d);
-            bubVar.c = rwb.N;
-        } else if (d == '<') {
-            bubVar.c = rwb.O;
-        } else {
-            bubVar.f(d);
-            bubVar.c = pubVar;
-        }
+        return (obj instanceof qub) && this.a == ((qub) obj).a;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public final String toString() {
+        return "Time(ms=" + this.a + ')';
+    }
+
+    public qub(long j) {
+        this.a = j;
+        this.b = j * 1000;
+        this.c = j / 1000;
     }
 }

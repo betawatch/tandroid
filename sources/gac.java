@@ -1,6 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class gac extends Exception {
+import org.telegram.ui.Components.EditTextBoldCursor;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gac implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rac b;
+
+    public /* synthetic */ gac(rac racVar, byte b) {
+        this.a = b;
+        this.b = racVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        rac racVar = this.b;
+        switch (b) {
+            case 0:
+                break;
+            case 1:
+                EditTextBoldCursor editTextBoldCursor = racVar.n;
+                if (editTextBoldCursor != null) {
+                    if (editTextBoldCursor.length() == 0) {
+                        racVar.K0(true);
+                        return;
+                    }
+                    racVar.g0[2].K(49);
+                    racVar.g0[2].O(false, 0.0f);
+                    racVar.a.d();
+                    return;
+                }
+                return;
+            case 2:
+                EditTextBoldCursor editTextBoldCursor2 = racVar.n;
+                if (editTextBoldCursor2 == null || editTextBoldCursor2.getVisibility() != 0) {
+                    return;
+                }
+                racVar.n.requestFocus();
+                hm.E3(racVar.n);
+                return;
+            case 3:
+                bh6 bh6Var = racVar.x;
+                if (bh6Var == null || bh6Var.getVisibility() != 0) {
+                    return;
+                }
+                racVar.x.f[0].requestFocus();
+                return;
+            case 4:
+                if (racVar.h0 != null) {
+                    racVar.K0(false);
+                    return;
+                }
+                return;
+            case 5:
+                racVar.v0();
+                return;
+            case 6:
+                hm.d3(new gac(racVar, (byte) 7), 150L);
+                return;
+            default:
+                vl2[] vl2VarArr = racVar.x.f;
+                int length = vl2VarArr.length;
+                while (i < length) {
+                    vl2VarArr[i].A(0.0f);
+                    i++;
+                }
+                return;
+        }
+        while (true) {
+            vl2[] vl2VarArr2 = racVar.x.f;
+            if (i >= vl2VarArr2.length) {
+                return;
+            }
+            vl2VarArr2[i].A(0.0f);
+            i++;
+        }
+    }
 }

@@ -1,57 +1,11 @@
 // default package
 
-import android.content.DialogInterface;
-import android.content.SharedPreferences;
-import org.telegram.ui.NotificationsSettingsActivity;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.d0;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mu3 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-
-    public /* synthetic */ mu3(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-    }
-
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        byte b = this.a;
-        int i2 = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ru3 ru3Var = (ru3) ((qx6) obj).c;
-                if (i == 0) {
-                    ru3Var.e.remove(i2 - ru3Var.n);
-                    ru3Var.d0();
-                    qu3 qu3Var = ru3Var.f;
-                    if (qu3Var != null) {
-                        qu3Var.a();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                ((NotificationsSettingsActivity) obj).C0(i2, i);
-                break;
-            default:
-                ThemeActivity themeActivity = (ThemeActivity) obj;
-                themeActivity.getClass();
-                SharedPreferences.Editor edit = uc7.e1().edit();
-                edit.putInt("sortContactsBy", i);
-                edit.commit();
-                d0 d0Var = themeActivity.a;
-                if (d0Var != null) {
-                    d0Var.g(i2);
-                    break;
-                }
-                break;
-        }
-    }
+public abstract class mu3 {
+    public static final r53 a = new r53(0.39d, 0.575d, 0.565d, 1.0d);
+    public static final r53 b = new r53(0.445d, 0.05d, 0.55d, 0.95d);
+    public static final r53 c = new r53(0.55d, 0.085d, 0.68d, 0.53d);
+    public static final r53 d = new r53(0.25d, 0.46d, 0.45d, 0.94d);
+    public static final r53 e = new r53(0.455d, 0.03d, 0.515d, 0.955d);
 }

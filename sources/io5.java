@@ -1,24 +1,104 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class io5 {
-    public static int b(int i, int i2) {
-        if (i2 < 0) {
-            lq5.j("cannot store more than MAX_VALUE elements");
-            return 0;
-        }
-        if (i2 <= i) {
-            return i;
-        }
-        int i3 = i + (i >> 1) + 1;
-        if (i3 < i2) {
-            i3 = Integer.highestOneBit(i2 - 1) << 1;
-        }
-        return i3 < 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : i3;
+public final class io5 extends ir {
+    public final /* synthetic */ byte e;
+    public final /* synthetic */ dp5 f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public io5(dp5 dp5Var) {
+        super(10485760);
+        this.e = (byte) 2;
+        this.f = dp5Var;
     }
 
-    public abstract io5 a(Object obj);
+    @Override // ir
+    public final void e(Object obj, Object obj2, String str) {
+        byte b = this.e;
+        dp5 dp5Var = this.f;
+        switch (b) {
+            case 0:
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
+                String str2 = dp5Var.F;
+                if (str2 == null || !str2.equals(str)) {
+                    Integer num = (Integer) dp5Var.a.get(str);
+                    if (num == null || num.intValue() == 0) {
+                        Bitmap bitmap = bitmapDrawable.getBitmap();
+                        if (!bitmap.isRecycled()) {
+                            ArrayList arrayList = new ArrayList();
+                            arrayList.add(bitmap);
+                            hm.x2(arrayList);
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 1:
+                BitmapDrawable bitmapDrawable2 = (BitmapDrawable) obj;
+                String str3 = dp5Var.F;
+                if (str3 == null || !str3.equals(str)) {
+                    Integer num2 = (Integer) dp5Var.a.get(str);
+                    if (num2 == null || num2.intValue() == 0) {
+                        Bitmap bitmap2 = bitmapDrawable2.getBitmap();
+                        if (!bitmap2.isRecycled()) {
+                            ArrayList arrayList2 = new ArrayList();
+                            arrayList2.add(bitmap2);
+                            hm.x2(arrayList2);
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                BitmapDrawable bitmapDrawable3 = (BitmapDrawable) obj;
+                Integer num3 = (Integer) dp5Var.a.get(str);
+                boolean z = bitmapDrawable3 instanceof ln;
+                if (z) {
+                    dp5Var.f.remove((ln) bitmapDrawable3);
+                }
+                if (num3 == null || num3.intValue() == 0) {
+                    if (z) {
+                        ((ln) bitmapDrawable3).u();
+                    }
+                    if (bitmapDrawable3 instanceof q49) {
+                        ((q49) bitmapDrawable3).x(false);
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // ir
+    public final Object l(String str, Object obj) {
+        switch (this.e) {
+            case 2:
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
+                if (bitmapDrawable instanceof ln) {
+                    this.f.f.add((ln) bitmapDrawable);
+                }
+                return (BitmapDrawable) super.l(str, bitmapDrawable);
+            default:
+                return super.l(str, obj);
+        }
+    }
+
+    @Override // ir
+    public final int q(Object obj) {
+        switch (this.e) {
+        }
+        return dp5.Z((BitmapDrawable) obj);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ io5(dp5 dp5Var, int i, byte b) {
+        super(i);
+        this.e = b;
+        this.f = dp5Var;
+    }
 }

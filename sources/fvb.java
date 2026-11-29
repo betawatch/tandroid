@@ -1,66 +1,96 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public enum fvb extends rwb {
-    public fvb() {
-        super("BeforeAttributeValue", 36);
-    }
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
 
-    @Override // rwb
-    public final void c(bub bubVar, ik1 ik1Var) {
-        char d = ik1Var.d();
-        jvb jvbVar = rwb.d0;
-        if (d == 0) {
-            bubVar.m(this);
-            bubVar.i.v((char) 65533);
-            bubVar.c = jvbVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class fvb {
+    public final mn a;
+    public final int b;
+    public final short[] d;
+    public short e;
+    public final MediaExtractor f;
+    public final MediaFormat g;
+    public final long h;
+    public final FfmpegAudioWaveformLoader k;
+    public final /* synthetic */ mvb l;
+    public int c = 0;
+    public final Object i = new Object();
+    public boolean j = false;
+
+    public fvb(mvb mvbVar, String str, int i) {
+        this.l = mvbVar;
+        this.a = new mn(mvbVar, 0L, 600L, r53.h);
+        int i2 = 0;
+        MediaExtractor mediaExtractor = new MediaExtractor();
+        this.f = mediaExtractor;
+        String str2 = null;
+        try {
+            mediaExtractor.setDataSource(str);
+            int trackCount = mediaExtractor.getTrackCount();
+            while (true) {
+                if (i2 < trackCount) {
+                    MediaFormat trackFormat = this.f.getTrackFormat(i2);
+                    str2 = trackFormat.getString("mime");
+                    if (str2 != null && str2.startsWith("audio/")) {
+                        this.f.selectTrack(i2);
+                        this.g = trackFormat;
+                        break;
+                    }
+                    i2++;
+                } else {
+                    break;
+                }
+            }
+            MediaFormat mediaFormat = this.g;
+            if (mediaFormat != null) {
+                this.h = mediaFormat.getLong("durationUs") / 1000000;
+            }
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
+        int min = Math.min(Math.round((((this.h * 1000) / Math.min(mvbVar.h != null ? r8.e : !mvbVar.s.isEmpty() ? mvbVar.getBaseDuration() : mvbVar.F ? mvbVar.I : this.h * 1000, mvbVar.getMaxScrollDuration())) * i) / Math.round(hm.N(3.3333f))), 4000);
+        this.b = min;
+        this.d = new short[min];
+        if (this.h <= 0 || this.g == null) {
             return;
         }
-        if (d != ' ') {
-            if (d == '\"') {
-                bubVar.c = rwb.b0;
-                return;
-            }
-            if (d != '`') {
-                mub mubVar = rwb.a;
-                if (d == 65535) {
-                    bubVar.l(this);
-                    bubVar.k();
-                    bubVar.c = mubVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                if (d == '&') {
-                    ik1Var.q();
-                    bubVar.c = jvbVar;
-                    return;
-                }
-                if (d == '\'') {
-                    bubVar.c = rwb.c0;
-                    return;
-                }
-                switch (d) {
-                    case jn7.w0 /* 60 */:
-                    case jn7.x0 /* 61 */:
-                        break;
-                    case jn7.y0 /* 62 */:
-                        bubVar.m(this);
-                        bubVar.k();
-                        bubVar.c = mubVar;
-                        break;
-                    default:
-                        ik1Var.q();
-                        bubVar.c = jvbVar;
-                        break;
-                }
-                return;
-            }
-            bubVar.m(this);
-            bubVar.i.v(d);
-            bubVar.c = jvbVar;
+        if ("audio/mpeg".equals(str2) || "audio/mp3".equals(str2) || "audio/mp4a".equals(str2) || "audio/mp4a-latm".equals(str2)) {
+            this.k = new FfmpegAudioWaveformLoader(str, min, new jbb(this, (byte) 5));
+        } else {
+            Utilities.h.c(new bab(this, (byte) 27));
         }
+    }
+
+    public final void a() {
+        FfmpegAudioWaveformLoader ffmpegAudioWaveformLoader = this.k;
+        if (ffmpegAudioWaveformLoader != null) {
+            ffmpegAudioWaveformLoader.destroy();
+        }
+        Utilities.h.a(new bab(this, (byte) 27));
+        synchronized (this.i) {
+            this.j = true;
+        }
+    }
+
+    public final void b(short[] sArr, int i) {
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = this.c + i2;
+            short[] sArr2 = this.d;
+            if (i3 >= sArr2.length) {
+                break;
+            }
+            sArr2[i3] = sArr[i2];
+            short s = this.e;
+            short s2 = sArr[i2];
+            if (s < s2) {
+                this.e = s2;
+            }
+        }
+        this.c += i;
+        this.l.invalidate();
     }
 }

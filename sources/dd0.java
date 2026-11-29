@@ -1,354 +1,310 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.drawable.BitmapDrawable;
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.KeyEvent;
 import android.view.View;
+import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class dd0 extends e implements fn7 {
-    public int E;
-    public int F;
-    public int G;
-    public nla a;
-    public q9c b;
-    public u41 c;
-    public boolean d;
-    public boolean e;
-    public int f;
-    public TL_account.TL_businessAwayMessage h;
-    public byte n;
+public abstract class dd0 extends FrameLayout implements kp7 {
+    public static final /* synthetic */ int G = 0;
+    public ad0 E;
+    public boolean F;
+    public final OvershootInterpolator a;
+    public final zd b;
+    public final vc0 c;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout d;
+    public final wc0 e;
+    public final wqb f;
+    public final g15 h;
+    public AnimatorSet n;
     public boolean r;
-    public boolean s;
-    public boolean w;
-    public byte x;
-    public int y;
+    public ed0[] s;
+    public final View w;
+    public boolean x;
+    public String y;
 
-    public final void Y(boolean z) {
-        if (this.a == null) {
+    public dd0(Context context, wqb wqbVar, wc0 wc0Var) {
+        super(context);
+        this.a = new OvershootInterpolator(1.02f);
+        g15 g15Var = new g15();
+        this.h = g15Var;
+        lm0 lm0Var = new lm0(g15Var, g15Var, g15Var);
+        this.e = wc0Var;
+        this.f = wqbVar;
+        lm0Var.h = new amc(this);
+        lm0Var.i = this;
+        View view = new View(context);
+        this.w = view;
+        view.setOnClickListener(new k1(this, (byte) 16));
+        addView(view, dve.c(-1.0f, -1));
+        zd zdVar = new zd((byte) 2, context, (Object) this);
+        this.b = zdVar;
+        addView(zdVar, dve.c(-1.0f, -1));
+        vc0 vc0Var = new vc0(context, wqbVar);
+        this.c = vc0Var;
+        float L = hm.L(12.0f);
+        yj yjVar = blc.a;
+        vc0Var.setOutlineProvider(new zkc(0, L));
+        vc0Var.setElevation(hm.L(4.0f));
+        vc0Var.setClipToOutline(true);
+        zdVar.addView(vc0Var, dve.e(0, 0, 1));
+        if (Build.VERSION.SDK_INT >= 28) {
+            vc0Var.setOutlineSpotShadowColor(TLObject.FLAG_31);
+            vc0Var.setOutlineAmbientShadowColor(TLObject.FLAG_31);
+        }
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert, 0, wqbVar, context);
+        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        jm0 c = lm0Var.c(actionBarPopupWindow$ActionBarPopupWindowLayout, null, false);
+        c.q(swd.k(wqbVar));
+        c.r(hm.L(8.0f));
+        c.S.e = true;
+        c.s(hm.L(12.0f));
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(c);
+        zdVar.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, dve.h(-2.0f, -2.0f, 8388611));
+    }
+
+    public final void a(yc0 yc0Var) {
+        this.s = yc0Var.i;
+        byte b = 0;
+        boolean z = yc0Var.c != null;
+        vc0 vc0Var = this.c;
+        vc0Var.c = z;
+        vc0Var.invalidate();
+        this.y = yc0Var.f;
+        ad0 ad0Var = this.E;
+        if (ad0Var != null) {
+            if (ad0Var.g) {
+                ad0Var.g = false;
+                ad0Var.b.n(ad0Var.a, ad0Var.e);
+            }
+            this.E = null;
+        }
+        ad0 ad0Var2 = yc0Var.j;
+        if (ad0Var2 != null) {
+            this.E = ad0Var2;
+            cd0 cd0Var = new cd0(this, yc0Var, b);
+            if (!ad0Var2.g) {
+                ad0Var2.g = true;
+                ad0Var2.f = cd0Var;
+                ad0Var2.b.a(ad0Var2.a, ad0Var2.e);
+                ad0Var2.a();
+            }
+        }
+        int i = aec.t0;
+        ep5 ep5Var = yc0Var.c;
+        String str = yc0Var.e;
+        ep5 ep5Var2 = yc0Var.a;
+        ep5 ep5Var3 = yc0Var.b;
+        String str2 = yc0Var.d;
+        BitmapDrawable bitmapDrawable = yc0Var.g;
+        Object obj = yc0Var.h;
+        df0 df0Var = (df0) vc0Var.d;
+        df0Var.getImageReceiver().d = i;
+        df0Var.getImageReceiver().Y(ep5Var, str, ep5Var2, null, ep5Var3, str2, bitmapDrawable, 0L, null, obj, 1);
+        df0Var.f();
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.d;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.d();
+        int i2 = 0;
+        while (true) {
+            ed0[] ed0VarArr = this.s;
+            if (i2 >= ed0VarArr.length) {
+                b(true);
+                return;
+            }
+            ed0 ed0Var = ed0VarArr[i2];
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = actionBarPopupWindow$ActionBarPopupWindowLayout;
+            a8 c = r7.c(i2 == 0, i2 == this.s.length - 1, actionBarPopupWindow$ActionBarPopupWindowLayout2, ed0Var.c, nd6.M0(ed0Var.b, ed0Var.a), false, this.f);
+            c.setTag(Integer.valueOf(i2));
+            c.setOnClickListener(new t(this, ed0Var, (byte) 23));
+            i2++;
+            actionBarPopupWindow$ActionBarPopupWindowLayout = actionBarPopupWindow$ActionBarPopupWindowLayout2;
+        }
+    }
+
+    public final void b(final boolean z) {
+        if (this.r == z) {
             return;
         }
-        this.a.a(a0(), z);
+        this.r = z;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.setInterpolator(z ? this.a : r53.h);
+        final byte b = 0;
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: bd0
+            public final /* synthetic */ dd0 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                byte b2 = b;
+                boolean z2 = z;
+                dd0 dd0Var = this.b;
+                switch (b2) {
+                    case 0:
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = dd0Var.d;
+                        zd zdVar = dd0Var.b;
+                        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        if (!z2) {
+                            floatValue = 1.0f - floatValue;
+                        }
+                        float a = owe.a(floatValue, 0.0f, 1.0f);
+                        float f = (0.3f * floatValue) + 0.7f;
+                        zdVar.setScaleX(f);
+                        zdVar.setScaleY(f);
+                        zdVar.setAlpha(a);
+                        float f2 = 1.0f - floatValue;
+                        dd0Var.c.setTranslationY(hm.L(40.0f) * f2);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((-hm.L(70.0f)) * f2);
+                        float f3 = (floatValue * 0.05f) + 0.95f;
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleX(f3);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleY(f3);
+                        break;
+                    default:
+                        float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        if (!z2) {
+                            floatValue2 = 1.0f - floatValue2;
+                        }
+                        dd0Var.w.setAlpha(floatValue2);
+                        dd0Var.invalidate();
+                        break;
+                }
+            }
+        });
+        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+        final byte b2 = 1;
+        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: bd0
+            public final /* synthetic */ dd0 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                byte b22 = b2;
+                boolean z2 = z;
+                dd0 dd0Var = this.b;
+                switch (b22) {
+                    case 0:
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = dd0Var.d;
+                        zd zdVar = dd0Var.b;
+                        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        if (!z2) {
+                            floatValue = 1.0f - floatValue;
+                        }
+                        float a = owe.a(floatValue, 0.0f, 1.0f);
+                        float f = (0.3f * floatValue) + 0.7f;
+                        zdVar.setScaleX(f);
+                        zdVar.setScaleY(f);
+                        zdVar.setAlpha(a);
+                        float f2 = 1.0f - floatValue;
+                        dd0Var.c.setTranslationY(hm.L(40.0f) * f2);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((-hm.L(70.0f)) * f2);
+                        float f3 = (floatValue * 0.05f) + 0.95f;
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleX(f3);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleY(f3);
+                        break;
+                    default:
+                        float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        if (!z2) {
+                            floatValue2 = 1.0f - floatValue2;
+                        }
+                        dd0Var.w.setAlpha(floatValue2);
+                        dd0Var.invalidate();
+                        break;
+                }
+            }
+        });
+        AnimatorSet animatorSet = this.n;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.n = animatorSet2;
+        animatorSet2.setDuration(z ? 190L : 150L);
+        this.n.playTogether(ofFloat, ofFloat2);
+        this.n.addListener(new y7((byte) 4, (Object) this, z));
+        this.n.start();
     }
 
-    public final void Z(ArrayList arrayList, l9c l9cVar) {
-        String M0 = ob6.M0(2131752819, null);
-        String M02 = ob6.M0(2131752816, null);
-        b8c b8cVar = new b8c(2);
-        b8cVar.m = M0;
-        b8cVar.p = M02;
-        b8cVar.n = "RestrictedEmoji";
-        b8cVar.o = "💤";
-        arrayList.add(b8cVar);
-        b8c i = b8c.i(1, ob6.M0(2131752802, null));
-        i.L(this.r);
-        arrayList.add(i);
-        arrayList.add(b8c.C(null));
-        if (this.r) {
-            a19 d = b19.f(this.currentAccount).d("away");
-            if (d != null) {
-                b8c b8cVar2 = new b8c(17);
-                b8cVar2.H = d;
-                arrayList.add(b8cVar2);
-            } else {
-                b8c c = b8c.c(2, R.drawable.msg2_chats_add, ob6.M0(2131752818, null));
-                c.r = true;
-                arrayList.add(c);
+    @Override // kp7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        vc0 vc0Var = this.c;
+        boolean z = vc0Var.c;
+        RadialProgress2 radialProgress2 = (RadialProgress2) vc0Var.e;
+        if (!z || TextUtils.isEmpty(this.y)) {
+            return;
+        }
+        if (i == op7.Y1) {
+            if (TextUtils.equals((String) objArr[0], this.y)) {
+                radialProgress2.o(true, 1.0f);
             }
-            arrayList.add(b8c.C(null));
-            arrayList.add(b8c.u(ob6.M0(2131752811, null)));
-            b8c x = b8c.x(3, ob6.M0(2131752810, null));
-            x.L(this.x == 0);
-            arrayList.add(x);
-            if (this.d) {
-                b8c x2 = b8c.x(4, ob6.M0(2131752803, null));
-                x2.L(this.x == 1);
-                arrayList.add(x2);
-            }
-            b8c x3 = b8c.x(5, ob6.M0(2131752809, null));
-            x3.L(this.x == 2);
-            arrayList.add(x3);
-            if (this.x == 2) {
-                arrayList.add(b8c.C(null));
-                arrayList.add(b8c.u(ob6.M0(2131752811, null)));
-                arrayList.add(b8c.f(ob6.M0(2131752805, null), ob6.Q(this.F), 8));
-                arrayList.add(b8c.f(ob6.M0(2131752808, null), ob6.Q(this.G), 9));
-            }
-            arrayList.add(b8c.C(null));
-            b8c i2 = b8c.i(10, ob6.M0(2131752813, null));
-            i2.L(this.w);
-            arrayList.add(i2);
-            arrayList.add(b8c.C(ob6.M0(2131752812, null)));
-            arrayList.add(b8c.u(ob6.M0(2131752669, null)));
-            b8c x4 = b8c.x(6, ob6.M0(2131752762, null));
-            x4.L(this.s);
-            arrayList.add(x4);
-            b8c x5 = b8c.x(7, ob6.M0(2131752757, null));
-            x5.L(!this.s);
-            arrayList.add(x5);
-            arrayList.add(b8c.C(null));
-            this.c.a(arrayList, l9cVar, true);
-            arrayList.add(b8c.C(null));
+        } else if (i == op7.X1 && TextUtils.equals((String) objArr[0], this.y)) {
+            radialProgress2.o(true, Math.min(1.0f, ((Long) objArr[1]).longValue() / ((Long) objArr[2]).longValue()));
         }
     }
 
-    public final boolean a0() {
-        u41 u41Var;
-        if (this.e) {
-            boolean z = this.r;
-            TL_account.TL_businessAwayMessage tL_businessAwayMessage = this.h;
-            if (z == (tL_businessAwayMessage != null)) {
-                if (z && tL_businessAwayMessage != null) {
-                    if (tL_businessAwayMessage.recipients.exclude_selected == this.s && ((u41Var = this.c) == null || !u41Var.g())) {
-                        byte b = this.n;
-                        byte b2 = this.x;
-                        if (b != b2 || this.h.offline_only != this.w || (b2 == 2 && (this.y != this.F || this.E != this.G))) {
-                        }
-                    }
-                }
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        KeyEvent.DispatcherState keyDispatcherState;
+        if (keyEvent.getKeyCode() != 4 && keyEvent.getKeyCode() != 111) {
+            return super.dispatchKeyEvent(keyEvent);
+        }
+        if (getKeyDispatcherState() == null) {
+            return super.dispatchKeyEvent(keyEvent);
+        }
+        if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
+            KeyEvent.DispatcherState keyDispatcherState2 = getKeyDispatcherState();
+            if (keyDispatcherState2 != null) {
+                keyDispatcherState2.startTracking(keyEvent, this);
             }
             return true;
         }
-        return false;
-    }
-
-    public final void b0() {
-        if (this.a.y.f) {
-            return;
+        if (keyEvent.getAction() != 1 || (keyDispatcherState = getKeyDispatcherState()) == null || !keyDispatcherState.isTracking(keyEvent) || keyEvent.isCanceled()) {
+            return super.dispatchKeyEvent(keyEvent);
         }
-        if (!a0()) {
-            finishFragment();
-            return;
-        }
-        a19 d = b19.f(this.currentAccount).d("away");
-        byte b = 2;
-        if (this.r) {
-            if (d == null) {
-                yw0.E.a();
-                View C1 = this.b.C1(2);
-                int i = -this.f;
-                this.f = i;
-                hl.A3(i, C1, null);
-                q9c q9cVar = this.b;
-                q9cVar.A0(q9cVar.B1(2));
-                return;
-            }
-            if (!this.c.k(this.b)) {
-                return;
-            }
-        }
-        this.a.b(true);
-        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
-        TL_account.updateBusinessAwayMessage updatebusinessawaymessage = new TL_account.updateBusinessAwayMessage();
-        if (this.r) {
-            TL_account.TL_inputBusinessAwayMessage tL_inputBusinessAwayMessage = new TL_account.TL_inputBusinessAwayMessage();
-            updatebusinessawaymessage.message = tL_inputBusinessAwayMessage;
-            tL_inputBusinessAwayMessage.offline_only = this.w;
-            tL_inputBusinessAwayMessage.shortcut_id = d.a;
-            tL_inputBusinessAwayMessage.recipients = this.c.e();
-            byte b2 = this.x;
-            if (b2 == 0) {
-                updatebusinessawaymessage.message.schedule = new TL_account.TL_businessAwayMessageScheduleAlways();
-            } else if (b2 == 1) {
-                updatebusinessawaymessage.message.schedule = new TL_account.TL_businessAwayMessageScheduleOutsideWorkHours();
-            } else if (b2 == 2) {
-                TL_account.TL_businessAwayMessageScheduleCustom tL_businessAwayMessageScheduleCustom = new TL_account.TL_businessAwayMessageScheduleCustom();
-                tL_businessAwayMessageScheduleCustom.start_date = this.F;
-                tL_businessAwayMessageScheduleCustom.end_date = this.G;
-                updatebusinessawaymessage.message.schedule = tL_businessAwayMessageScheduleCustom;
-            }
-            updatebusinessawaymessage.flags |= 1;
-            if (Y1 != null) {
-                Y1.flags2 |= 8;
-                TL_account.TL_businessAwayMessage tL_businessAwayMessage = new TL_account.TL_businessAwayMessage();
-                Y1.business_away_message = tL_businessAwayMessage;
-                tL_businessAwayMessage.offline_only = this.w;
-                tL_businessAwayMessage.shortcut_id = d.a;
-                tL_businessAwayMessage.recipients = this.c.f();
-                Y1.business_away_message.schedule = updatebusinessawaymessage.message.schedule;
-            }
-        } else if (Y1 != null) {
-            Y1.flags2 &= -9;
-            Y1.business_away_message = null;
-        }
-        getConnectionsManager().sendRequest(updatebusinessawaymessage, new ye(this, b));
-        getMessagesStorage().l2(Y1, false);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00b6  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c0() {
-        q9c q9cVar;
-        l9c l9cVar;
-        if (this.e) {
-            return;
-        }
-        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
-        if (Y1 == null) {
-            getMessagesController().o3(getClassGuid(), getUserConfig().f(), true);
-            return;
-        }
-        TL_account.TL_businessAwayMessage tL_businessAwayMessage = Y1.business_away_message;
-        this.h = tL_businessAwayMessage;
-        this.d = Y1.business_work_hours != null;
-        this.r = tL_businessAwayMessage != null;
-        this.s = tL_businessAwayMessage != null ? tL_businessAwayMessage.recipients.exclude_selected : true;
-        this.w = tL_businessAwayMessage != null ? tL_businessAwayMessage.offline_only : true;
-        u41 u41Var = this.c;
-        if (u41Var != null) {
-            u41Var.j(tL_businessAwayMessage == null ? null : tL_businessAwayMessage.recipients);
-        }
-        TL_account.TL_businessAwayMessage tL_businessAwayMessage2 = this.h;
-        if (tL_businessAwayMessage2 != null) {
-            TL_account.BusinessAwayMessageSchedule businessAwayMessageSchedule = tL_businessAwayMessage2.schedule;
-            if (businessAwayMessageSchedule instanceof TL_account.TL_businessAwayMessageScheduleCustom) {
-                this.n = (byte) 2;
-                this.x = (byte) 2;
-                TL_account.TL_businessAwayMessageScheduleCustom tL_businessAwayMessageScheduleCustom = (TL_account.TL_businessAwayMessageScheduleCustom) businessAwayMessageSchedule;
-                int i = tL_businessAwayMessageScheduleCustom.start_date;
-                this.y = i;
-                this.F = i;
-                int i2 = tL_businessAwayMessageScheduleCustom.end_date;
-                this.E = i2;
-                this.G = i2;
-                q9cVar = this.b;
-                if (q9cVar != null && (l9cVar = q9cVar.g3) != null) {
-                    l9cVar.O(true);
-                }
-                Y(true);
-                this.e = true;
-            }
-        }
-        this.F = getConnectionsManager().getCurrentTime();
-        this.G = getConnectionsManager().getCurrentTime() + 86400;
-        TL_account.TL_businessAwayMessage tL_businessAwayMessage3 = this.h;
-        if (tL_businessAwayMessage3 != null) {
-            TL_account.BusinessAwayMessageSchedule businessAwayMessageSchedule2 = tL_businessAwayMessage3.schedule;
-            if (businessAwayMessageSchedule2 instanceof TL_account.TL_businessAwayMessageScheduleAlways) {
-                this.n = (byte) 0;
-                this.x = (byte) 0;
-            } else if (businessAwayMessageSchedule2 instanceof TL_account.TL_businessAwayMessageScheduleOutsideWorkHours) {
-                this.n = (byte) 1;
-                this.x = (byte) 1;
-            }
-            q9cVar = this.b;
-            if (q9cVar != null) {
-                l9cVar.O(true);
-            }
-            Y(true);
-            this.e = true;
-        }
-        this.n = (byte) 0;
-        this.x = (byte) 0;
-        q9cVar = this.b;
-        if (q9cVar != null) {
-        }
-        Y(true);
-        this.e = true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ob6.M0(2131752819, null));
-        byte b = 6;
-        this.simpleActionBar.setActionBarMenuOnItemClick(new s8(this, b));
-        this.a = this.simpleActionBar.u(ob6.M0(2131745674, null));
-        byte b2 = 0;
-        Y(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        u41 u41Var = new u41(this, new pz(this, b));
-        this.c = u41Var;
-        u41Var.h = this.s;
-        TL_account.TL_businessAwayMessage tL_businessAwayMessage = this.h;
-        u41Var.j(tL_businessAwayMessage == null ? null : tL_businessAwayMessage.recipients);
-        q9c q9cVar = new q9c(this, new c(this, (byte) 14), new bd0(this, b2), null);
-        this.b = q9cVar;
-        q9cVar.s1();
-        this.b.setSectionsDrawBackground(true);
-        q9c q9cVar2 = this.b;
-        q9cVar2.g3.r = false;
-        frameLayout.addView(q9cVar2, tre.c(-1.0f, -1));
-        c0();
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    @Override // fn7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        l9c l9cVar;
-        if (i != jn7.F1) {
-            if (i == jn7.E0) {
-                c0();
-            }
-        } else {
-            q9c q9cVar = this.b;
-            if (q9cVar != null && (l9cVar = q9cVar.g3) != null) {
-                l9cVar.O(true);
-            }
-            Y(true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final d79 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
+        b(false);
         return true;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onBackPressed(boolean z) {
-        if (!a0()) {
-            return super.onBackPressed(z);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        op7.f(aec.t0).b(this, op7.Y1);
+        op7.f(aec.t0).b(this, op7.X1);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        op7.f(aec.t0).n(this, op7.Y1);
+        op7.f(aec.t0).n(this, op7.X1);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        if (i != 0 && i2 != 0 && this.r) {
+            this.w.setBackground(null);
+            hm.c3(new f00(this, (byte) 7));
         }
-        if (z) {
-            if (!this.r) {
-                b0();
-                return false;
-            }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ob6.M0(2131743490, null);
-            id idVar = alertDialog$Builder.a;
-            idVar.S = M0;
-            idVar.U = ob6.M0(2131752801, null);
-            alertDialog$Builder.j(ob6.M0(2131754209, null), new bd0(this, (byte) 1));
-            alertDialog$Builder.g(ob6.M0(2131747307, null), new bd0(this, (byte) 2));
-            showDialog(idVar);
+        ul0.c(this.h, this);
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.d;
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
+            actionBarPopupWindow$ActionBarPopupWindowLayout.invalidate();
         }
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, jn7.F1);
-        getNotificationCenter().b(this, jn7.E0);
-        b19.f(this.currentAccount).h();
-        c0();
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, jn7.F1);
-        getNotificationCenter().n(this, jn7.E0);
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

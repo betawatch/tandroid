@@ -1,24 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ip9 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public final char d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [char, int] */
-    public ip9(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
-        this.a = i;
-        this.b = j;
-        this.c = j2;
-        this.d = (int) j3;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ip9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jp9 b;
+
+    public /* synthetic */ ip9(jp9 jp9Var, byte b) {
+        this.a = b;
+        this.b = jp9Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        jp9 jp9Var = this.b;
+        switch (b) {
+            case 0:
+                if (jp9Var.h != null) {
+                    jp9Var.h = null;
+                    jp9Var.e = 0.0f;
+                    jp9Var.g();
+                    jp9Var.n.e();
+                    zj3 zj3Var = jp9Var.a;
+                    if (zj3Var != null) {
+                        zj3Var.onPause();
+                        jp9Var.a.onFragmentDestroy();
+                        jp9Var.removeAllViews();
+                        jp9Var.a = null;
+                        op7.e().k(op7.u4, new Object[0]);
+                    }
+                    jp9Var.d(false);
+                    break;
+                }
+                break;
+            default:
+                if (jp9Var.h != null) {
+                    jp9Var.h = null;
+                    jp9Var.d(true);
+                    break;
+                }
+                break;
+        }
     }
 }

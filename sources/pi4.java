@@ -1,89 +1,84 @@
 // default package
 
-import java.io.IOException;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pi4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qi4 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class pi4 extends FrameLayout implements tqb {
+    public yoa a;
+    public ImageView b;
+    public go2 c;
+    public int d;
+    public int e;
 
-    public /* synthetic */ pi4(qi4 qi4Var, byte b) {
-        this.a = b;
-        this.b = qi4Var;
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(brb.N6));
+        hashSet.add(Integer.valueOf(brb.k7));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:26:0x004f  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0058  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0061  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        ia0 F0;
-        ia0 j;
-        int i;
-        byte b = this.a;
-        qi4 qi4Var = this.b;
-        switch (b) {
-            case 0:
-                qi4Var.c();
-                return;
-            case 1:
-                qi4Var.c();
-                return;
-            default:
-                synchronized (qi4.l) {
-                    ji4 ji4Var = qi4Var.a;
-                    ji4Var.a();
-                    lh2 e = lh2.e(ji4Var.a);
-                    try {
-                        F0 = qi4Var.c.F0();
-                    } finally {
-                        if (e != null) {
-                            e.Q();
-                        }
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int L;
+        ImageView imageView = this.b;
+        int i5 = i3 - i;
+        yoa yoaVar = this.a;
+        int textHeight = ((i4 - i2) - yoaVar.getTextHeight()) / 2;
+        if (nd6.a0) {
+            L = (getMeasuredWidth() - yoaVar.getMeasuredWidth()) - hm.L(imageView.getVisibility() == 0 ? 64.0f : 23.0f);
+        } else {
+            L = hm.L(imageView.getVisibility() == 0 ? 64.0f : 23.0f);
+        }
+        yoaVar.layout(L, textHeight, yoaVar.getMeasuredWidth() + L, yoaVar.getMeasuredHeight() + textHeight);
+        int L2 = !nd6.a0 ? hm.L(20.0f) : (i5 - imageView.getMeasuredWidth()) - hm.L(20.0f);
+        imageView.layout(L2, 0, imageView.getMeasuredWidth() + L2, imageView.getMeasuredHeight());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        Typeface typeface = hm.a;
+        this.a.measure(um8.f(94.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hm.L(20.0f), TLObject.FLAG_30));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hm.L(50.0f), TLObject.FLAG_30));
+        setMeasuredDimension(size, hm.L(50.0f));
+    }
+
+    @Override // tqb
+    public final void updateColors() {
+        ImageView imageView = this.b;
+        if (imageView != null) {
+            try {
+                if (imageView.getDrawable() instanceof go2) {
+                    go2 go2Var = (go2) imageView.getDrawable();
+                    int w0 = brb.w0(null, brb.N6, false);
+                    int w02 = brb.w0(null, brb.k7, false);
+                    if (go2Var == this.c && w0 == this.d && w02 == this.e) {
+                        return;
                     }
+                    this.c = go2Var;
+                    this.d = w0;
+                    this.e = w02;
+                    Drawable drawable = go2Var.a;
+                    if (drawable != null) {
+                        drawable.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
+                    }
+                    Drawable drawable2 = go2Var.b;
+                    if (drawable2 != null) {
+                        drawable2.setColorFilter(new PorterDuffColorFilter(w02, PorterDuff.Mode.MULTIPLY));
+                    }
+                    imageView.invalidate();
                 }
-                try {
-                    int i2 = F0.b;
-                    if (!(i2 == 5)) {
-                        if (!(i2 == 3)) {
-                            if (qi4Var.d.a(F0)) {
-                                j = qi4Var.d(F0);
-                                qi4Var.g(j);
-                                qi4Var.b(F0, j);
-                                if (j.b == 4) {
-                                    qi4Var.m(j.a);
-                                }
-                                i = j.b;
-                                if (i != 5) {
-                                    qi4Var.k(new si4());
-                                    return;
-                                } else if (i == 2 || i == 1) {
-                                    qi4Var.k(new IOException("Installation ID could not be validated with the Firebase servers (maybe it was deleted). Firebase Installations will need to create a new Installation ID and auth token. Please retry your last request."));
-                                    return;
-                                } else {
-                                    qi4Var.l(j);
-                                    return;
-                                }
-                            }
-                            return;
-                        }
-                    }
-                    j = qi4Var.j(F0);
-                    qi4Var.g(j);
-                    qi4Var.b(F0, j);
-                    if (j.b == 4) {
-                    }
-                    i = j.b;
-                    if (i != 5) {
-                    }
-                } catch (si4 e2) {
-                    qi4Var.k(e2);
-                    return;
-                }
+            } catch (Exception e) {
+                fd4.g(e, true);
+            }
         }
     }
 }

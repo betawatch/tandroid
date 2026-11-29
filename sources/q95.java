@@ -1,62 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public abstract class q95 extends FrameLayout {
-    public int a;
-    public sb5 b;
-    public ka5 c;
-    public wc2 d;
-    public boolean e;
-    public final boolean f;
+public final class q95 extends AnimatorListenerAdapter {
+    public final /* synthetic */ db5 a;
 
-    public q95(Context context, boolean z) {
-        super(context);
-        this.f = z;
+    public q95(db5 db5Var) {
+        this.a = db5Var;
     }
 
-    public float getItemHeight() {
-        return this.b != null ? r0.F() : getMeasuredHeight();
-    }
-
-    public wc2 getParticipant() {
-        return this.d;
-    }
-
-    public ka5 getRenderer() {
-        return this.c;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.f) {
-            ((View) getParent()).getMeasuredWidth();
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), TLObject.FLAG_30));
-        } else {
-            float f = j95.u5 ? 3.0f : 2.0f;
-            float L = (hl.q.x - (hl.L(14.0f) << 1)) + (j95.u5 ? -hl.L(90.0f) : 0);
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) ((j95.v5 ? L / 2.0f : L / f) + hl.L(4.0f)), TLObject.FLAG_30));
-        }
-    }
-
-    public void setRenderer(ka5 ka5Var) {
-        this.c = ka5Var;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.a.Q2 = null;
     }
 }

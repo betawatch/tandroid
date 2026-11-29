@@ -1,40 +1,43 @@
 // default package
 
-import android.view.KeyEvent;
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s78 implements hj, l8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w78 b;
+public final class s78 implements w37 {
+    public final /* synthetic */ x88 a;
 
-    public /* synthetic */ s78(w78 w78Var, byte b) {
-        this.a = b;
-        this.b = w78Var;
+    public s78(x88 x88Var) {
+        this.a = x88Var;
     }
 
-    @Override // l8
-    public final void o(KeyEvent keyEvent) {
-        w78 w78Var;
-        n8 n8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (n8Var = (w78Var = this.b).J) != null && n8Var.isShowing()) {
-            w78Var.J.d(true);
-        }
+    @Override // w37
+    public final void B0(TLRPC.TL_document tL_document, String str, Object obj) {
+        x88 x88Var = this.a;
+        jk.X(x88Var.s2, x88Var.r1, 1, new kv0(this, tL_document, str, obj, (byte) 13));
     }
 
-    @Override // hj
-    public final void y(int i, int i2, boolean z) {
-        byte b = this.a;
-        w78 w78Var = this.b;
-        switch (b) {
-            case 0:
-                w78Var.Z(w78Var.b, w78Var.c, z, i);
-                w78Var.finishFragment();
-                break;
-            default:
-                w78Var.Z(w78Var.b, w78Var.c, z, i);
-                w78Var.finishFragment();
-                break;
-        }
+    @Override // w37
+    public final void W0(int i, int i2, CharSequence charSequence, boolean z) {
+        this.a.R1.A1(i, i2, charSequence, z);
+    }
+
+    @Override // w37
+    public final void e1(String str) {
+        p78 p78Var = this.a.R1;
+        p78Var.a0();
+        p78Var.V0.d(str);
+    }
+
+    @Override // w37
+    public final Paint.FontMetricsInt p0() {
+        return this.a.R1.getEditField().getPaint().getFontMetricsInt();
+    }
+
+    @Override // w37
+    public final void v(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
+        x88 x88Var = this.a;
+        jk.X(x88Var.s2, x88Var.r1, 1, new h42(this, i, botInlineResult, z, (byte) 1));
     }
 }

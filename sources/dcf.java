@@ -1,53 +1,69 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class dcf extends v3d {
-    public final al5 Z(br7 br7Var, String str, int i) {
-        Parcel R = R();
-        dld.b(R, br7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 2);
-        al5 T = br7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+public final class dcf extends umf {
+    private static final dcf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private int zzi;
+
+    static {
+        dcf dcfVar = new dcf();
+        zzb = dcfVar;
+        umf.e(dcf.class, dcfVar);
     }
 
-    public final al5 a0(br7 br7Var, String str, int i) {
-        Parcel R = R();
-        dld.b(R, br7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 4);
-        al5 T = br7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    public static bcf l() {
+        return (bcf) zzb.j();
     }
 
-    public final al5 b0(br7 br7Var, String str, boolean z, long j) {
-        Parcel R = R();
-        dld.b(R, br7Var);
-        R.writeString(str);
-        R.writeInt(z ? 1 : 0);
-        R.writeLong(j);
-        Parcel P = P(R, 7);
-        al5 T = br7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    public static /* synthetic */ void m(dcf dcfVar, int i) {
+        dcfVar.zzd |= 2;
+        dcfVar.zzf = i;
     }
 
-    public final al5 c0(br7 br7Var, String str, int i, br7 br7Var2) {
-        Parcel R = R();
-        dld.b(R, br7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        dld.b(R, br7Var2);
-        Parcel P = P(R, 8);
-        al5 T = br7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    public static /* synthetic */ void n(dcf dcfVar, int i) {
+        dcfVar.zzd |= 4;
+        dcfVar.zzg = i;
+    }
+
+    public static /* synthetic */ void o(dcf dcfVar, int i) {
+        dcfVar.zzd |= 8;
+        dcfVar.zzh = i;
+    }
+
+    public static /* synthetic */ void p(dcf dcfVar, int i) {
+        dcfVar.zzd |= 16;
+        dcfVar.zzi = i;
+    }
+
+    public static /* synthetic */ void q(dcf dcfVar, int i) {
+        dcfVar.zze = i - 1;
+        dcfVar.zzd |= 1;
+    }
+
+    @Override // umf
+    public final Object h(int i, umf umfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new rof(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003\u0005င\u0004", new Object[]{"zzd", "zze", bnf.y, "zzf", "zzg", "zzh", "zzi"});
+        }
+        if (i2 == 3) {
+            return new dcf();
+        }
+        if (i2 == 4) {
+            return new bcf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

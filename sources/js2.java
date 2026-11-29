@@ -1,13 +1,40 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class js2 {
-    public final HashMap a = new HashMap();
-    public final HashSet b = new HashSet();
-    public final ArrayList c = new ArrayList();
+public final class js2 implements bba {
+    public final bba a;
+    public final kq5 b;
+
+    public js2(bba bbaVar, List list) {
+        this.a = bbaVar;
+        this.b = kq5.q(list);
+    }
+
+    @Override // bba
+    public final boolean e() {
+        return this.a.e();
+    }
+
+    @Override // bba
+    public final long f() {
+        return this.a.f();
+    }
+
+    @Override // bba
+    public final boolean s(wc6 wc6Var) {
+        return this.a.s(wc6Var);
+    }
+
+    @Override // bba
+    public final long t() {
+        return this.a.t();
+    }
+
+    @Override // bba
+    public final void u(long j) {
+        this.a.u(j);
+    }
 }

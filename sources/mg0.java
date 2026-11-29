@@ -1,51 +1,39 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.messenger.Utilities;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mg0 implements Runnable {
+public final class mg0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wc6 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ pg0 b;
 
-    public /* synthetic */ mg0(wc6 wc6Var, String str, byte b) {
+    public /* synthetic */ mg0(pg0 pg0Var, byte b) {
         this.a = b;
-        this.b = wc6Var;
-        this.c = str;
+        this.b = pg0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Locale locale;
-        byte b = 1;
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        pg0 pg0Var = this.b;
+        switch (b) {
             case 0:
-                wc6 wc6Var = this.b;
-                String str = this.c;
-                wc6Var.getClass();
-                hl.c3(new mg0(wc6Var, str, b));
+                pg0Var.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pg0Var.I = true;
+                pg0Var.invalidate();
+                break;
+            case 1:
+                pg0Var.l0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pg0Var.I = true;
+                pg0Var.invalidate();
                 break;
             default:
-                wc6 wc6Var2 = this.b;
-                String str2 = this.c;
-                Locale locale2 = null;
-                wc6Var2.r = null;
-                int i = wc6Var2.s + 1;
-                wc6Var2.s = i;
-                Locale locale3 = ob6.D0().y;
-                if (wc6Var2.d) {
-                    if (locale3.getLanguage().contains("en")) {
-                        locale = locale3;
-                        Utilities.e.c(new l77((Object) wc6Var2, (Object) locale3, (Object) str2, (Object) locale, i, (byte) 5));
-                        break;
-                    } else {
-                        locale2 = Locale.US;
-                    }
-                }
-                locale = locale2;
-                Utilities.e.c(new l77((Object) wc6Var2, (Object) locale3, (Object) str2, (Object) locale, i, (byte) 5));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pg0Var.w0 = floatValue;
+                pg0Var.u0.setAlpha(floatValue);
+                pg0Var.invalidate();
+                break;
         }
     }
 }

@@ -1,289 +1,171 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.view.ViewGroup;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class veb implements pw2 {
-    public final /* synthetic */ zeb a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class veb implements GestureDetector.OnGestureListener {
+    public final /* synthetic */ lfb a;
 
-    public veb(zeb zebVar) {
-        this.a = zebVar;
+    public veb(lfb lfbVar) {
+        this.a = lfbVar;
     }
 
-    @Override // pw2
-    public final boolean A() {
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        lfb lfbVar = this.a;
+        lfbVar.g1 = false;
+        return !lfbVar.v(lfbVar.s, motionEvent.getX(), motionEvent.getY(), false);
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        lfb lfbVar = this.a;
+        if (lfbVar.a0 != 0.0f && lfbVar.u1 == null && f2 < -1000.0f && !lfbVar.b0) {
+            lfbVar.b0 = true;
+            try {
+                lfbVar.s.performHapticFeedback(3);
+            } catch (Exception unused) {
+            }
+            lfbVar.R();
+        }
+        if (lfbVar.f0 != 0.0f) {
+            if (f2 < -1000.0f) {
+                lfbVar.k(true);
+            } else if (f2 > 1000.0f) {
+                lfbVar.k(false);
+            } else {
+                lfbVar.k(lfbVar.x.f > 0.5f);
+            }
+        }
+        lfbVar.g1 = true;
         return false;
     }
 
-    @Override // pw2
-    public final boolean C(TLRPC.Document document) {
-        if (this.a.E) {
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        float f3;
+        v31 v31Var;
+        lfb lfbVar = this.a;
+        if (!lfbVar.k0) {
             return false;
         }
-        return yac.h(yac.t0).p();
-    }
-
-    @Override // pw2
-    public final String E(boolean z) {
-        return null;
-    }
-
-    @Override // pw2
-    public final void G(TLRPC.Document document) {
-        xeb xebVar;
-        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(r47.U(document));
-        valueOf.setSpan(new hm(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
-        if (!hl.g(valueOf) || (xebVar = this.a.c) == null) {
-            return;
-        }
-        d31.b0(xebVar.getParentFragment()).i(ob6.M0(2131751149, null)).j();
-    }
-
-    @Override // pw2
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // pw2
-    public final fu5 J(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // pw2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // pw2
-    public final boolean Q(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // pw2
-    public final Boolean S(TLRPC.Document document) {
-        TLRPC.User f;
-        if (this.a.F || !yac.h(yac.t0).p() || (f = yac.h(yac.t0).f()) == null) {
-            return null;
-        }
-        Long i = lbc.i(f);
-        return Boolean.valueOf(document != null && (i == null || i.longValue() != document.id));
-    }
-
-    @Override // pw2
-    public final boolean T() {
-        return true;
-    }
-
-    @Override // pw2
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // pw2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // pw2
-    public final boolean c() {
-        xeb xebVar = this.a.c;
-        if (xebVar == null) {
-            return false;
-        }
-        e parentFragment = xebVar.getParentFragment();
-        if (parentFragment instanceof zu1) {
-            return ((zu1) parentFragment).X7();
-        }
-        return false;
-    }
-
-    @Override // pw2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override // pw2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // pw2
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // pw2
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override // pw2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // pw2
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // pw2
-    public final boolean j(int i) {
-        xeb xebVar = this.a.c;
-        if (xebVar == null) {
-            return false;
-        }
-        e parentFragment = xebVar.getParentFragment();
-        if (!(parentFragment instanceof zu1)) {
-            return false;
-        }
-        zu1 zu1Var = (zu1) parentFragment;
-        if (!zu1Var.N4()) {
-            return false;
-        }
-        if (yac.h(yac.t0).p()) {
+        if (lfbVar.m0) {
+            lfbVar.a0 += f2;
+            float L = hm.L(200.0f);
+            if (lfbVar.a0 > L && !lfbVar.b0) {
+                lfbVar.b0 = true;
+                lfbVar.R();
+                try {
+                    lfbVar.s.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
+            lfbVar.e0 = Utilities.i(lfbVar.a0 / L, 1.0f, 0.0f);
+            if (lfbVar.o0.getCurrentPeerView() != null) {
+                lfbVar.o0.getCurrentPeerView().invalidate();
+            }
+            if (lfbVar.a0 < 0.0f) {
+                lfbVar.a0 = 0.0f;
+                lfbVar.m0 = false;
+            }
             return true;
         }
-        return zu1Var.h() != null && lbc.D(zu1Var.h());
-    }
-
-    @Override // pw2
-    public final boolean n() {
-        return false;
-    }
-
-    @Override // pw2
-    public final void s(TLRPC.Document document) {
-        TLRPC.EmojiStatus emojiStatus;
-        zeb zebVar = this.a;
-        vnb vnbVar = zebVar.b;
-        if (document == null) {
-            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = document.id;
-            emojiStatus = tL_emojiStatus;
-        }
-        TLRPC.User f = yac.h(yac.t0).f();
-        Object tL_emojiStatusEmpty = f == null ? new TLRPC.TL_emojiStatusEmpty() : f.emoji_status;
-        uc7.s1(zebVar.a).v5(emojiStatus, null);
-        hab habVar = new hab((Object) this, tL_emojiStatusEmpty, (byte) 2);
-        xeb xebVar = zebVar.c;
-        e parentFragment = xebVar == null ? null : xebVar.getParentFragment();
-        if (parentFragment != null) {
-            if (document != null) {
-                d31.b0(parentFragment).r(document, ob6.M0(2131745273, null), ob6.M0(2131743540, null), habVar).j();
-                return;
+        if (lfbVar.d0) {
+            float f4 = lfbVar.f0;
+            if (f4 <= lfbVar.x.c || f2 <= 0.0f) {
+                lfbVar.f0 = f4 + f2;
+            } else {
+                lfbVar.f0 = (0.05f * f2) + f4;
             }
-            n21 n21Var = new n21(zebVar.getContext(), vnbVar);
-            n21Var.b.setText(ob6.M0(2131746014, null));
-            n21Var.a.setImageResource(R.drawable.msg_settings_premium);
-            t21 t21Var = new t21(vnbVar, zebVar.getContext(), true);
-            t21Var.b = habVar;
-            n21Var.setButton(t21Var);
-            v21.g(parentFragment, n21Var, 1500).j();
+            zeb zebVar = lfbVar.s;
+            v31 v31Var2 = v31.x;
+            if (v31Var2 != null && v31Var2.h == zebVar) {
+                v31Var2.b();
+            }
+            if (lfbVar.o0.getCurrentPeerView() != null) {
+                lfbVar.o0.getCurrentPeerView().invalidate();
+            }
+            lfbVar.w.invalidate();
+            if (lfbVar.f0 < 0.0f) {
+                lfbVar.f0 = 0.0f;
+                lfbVar.d0 = false;
+            }
+            return true;
         }
-    }
-
-    @Override // pw2
-    public final boolean u() {
+        if (lfbVar.W > 0.8f) {
+            float f5 = -f2;
+            if ((f5 > 0.0f && lfbVar.X > 0.0f) || (f5 < 0.0f && lfbVar.X < 0.0f)) {
+                f3 = 0.3f;
+                lfbVar.X -= f2 * f3;
+                zeb zebVar2 = lfbVar.s;
+                v31Var = v31.x;
+                if (v31Var != null && v31Var.h == zebVar2) {
+                    v31Var.b();
+                }
+                lfbVar.V();
+                return true;
+            }
+        }
+        f3 = 0.6f;
+        lfbVar.X -= f2 * f3;
+        zeb zebVar22 = lfbVar.s;
+        v31Var = v31.x;
+        if (v31Var != null) {
+            v31Var.b();
+        }
+        lfbVar.V();
         return true;
     }
 
-    @Override // pw2
-    public final r47 x() {
-        return null;
-    }
-
-    @Override // pw2
-    public final boolean y() {
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        x88 currentPeerView;
+        lfb lfbVar = this.a;
+        if (lfbVar.f0 == 0.0f && lfbVar.g0) {
+            if (lfbVar.y || lfbVar.L0 || lfbVar.m1 || lfbVar.i1 || lfbVar.j1) {
+                bfb bfbVar = lfbVar.o0;
+                if (bfbVar != null && (currentPeerView = bfbVar.getCurrentPeerView()) != null) {
+                    currentPeerView.i0();
+                }
+            } else {
+                x88 w = lfbVar.w();
+                if (w == null || !w.E1.f) {
+                    boolean z = motionEvent.getX() > ((float) lfbVar.w.getMeasuredWidth()) * 0.33f;
+                    x88 currentPeerView2 = lfbVar.o0.getCurrentPeerView();
+                    if (currentPeerView2 != null && !currentPeerView2.Z0(z)) {
+                        if (lfbVar.o0.E(z)) {
+                            bfb bfbVar2 = lfbVar.o0;
+                            bfbVar2.M0 = true;
+                            bfbVar2.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
+                            mpa mpaVar = bfbVar2.N0;
+                            hm.r(mpaVar);
+                            hm.d3(mpaVar, 150L);
+                            return false;
+                        }
+                        if (z) {
+                            lfbVar.o(true);
+                            return false;
+                        }
+                        kfb kfbVar = lfbVar.A0;
+                        if (kfbVar != null) {
+                            kfbVar.loopBack();
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
         return false;
     }
 
-    @Override // pw2
-    public final void z(TLRPC.Document document) {
-        zeb zebVar = this.a;
-        xeb xebVar = zebVar.c;
-        if (xebVar != null) {
-            e parentFragment = xebVar.getParentFragment();
-            if (parentFragment instanceof zu1) {
-                ((zu1) parentFragment).yb(document);
-                zebVar.c.setFieldText("");
-            }
-        }
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
     }
 
-    @Override // pw2
-    public final void N() {
-    }
-
-    @Override // pw2
-    public final void O() {
-    }
-
-    @Override // pw2
-    public final void p() {
-    }
-
-    @Override // pw2
-    public final void r() {
-    }
-
-    @Override // pw2
-    public final void D(TLRPC.Document document) {
-    }
-
-    @Override // pw2
-    public final void K(k7a k7aVar) {
-    }
-
-    @Override // pw2
-    public final void R(String str) {
-    }
-
-    @Override // pw2
-    public final void l(String str) {
-    }
-
-    @Override // pw2
-    public final void m(TLRPC.Document document) {
-    }
-
-    @Override // pw2
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override // pw2
-    public final void w(String str) {
-    }
-
-    @Override // pw2
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override // pw2
-    public final void P(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // pw2
-    public final void t(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // pw2
-    public final void F(CharSequence charSequence, String str, rx1 rx1Var) {
-    }
-
-    @Override // pw2
-    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // pw2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

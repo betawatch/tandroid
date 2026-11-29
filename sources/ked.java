@@ -1,7 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class ked {
-    public static final rj2 a = new rj2((byte) 20);
+public final class ked extends w15 {
+    @Override // ih0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        return queryLocalInterface instanceof jdd ? (jdd) queryLocalInterface : new jdd(iBinder);
+    }
+
+    @Override // ih0
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override // ih0
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
+    }
+
+    @Override // ih0
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
+    }
+
+    @Override // ih0
+    public final boolean x() {
+        return true;
+    }
 }

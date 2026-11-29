@@ -1,24 +1,22 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class k90 extends xz2 {
-    public final List a;
+public final class k90 extends m03 {
+    public final l90 a;
 
-    public k90(List list) {
-        this.a = list;
+    public k90(l90 l90Var) {
+        this.a = l90Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof xz2)) {
+        if (!(obj instanceof m03)) {
             return false;
         }
-        return this.a.equals(((k90) ((xz2) obj)).a);
+        return this.a.equals(((k90) ((m03) obj)).a);
     }
 
     public final int hashCode() {
@@ -26,6 +24,6 @@ public final class k90 extends xz2 {
     }
 
     public final String toString() {
-        return "RolloutsState{rolloutAssignments=" + this.a + "}";
+        return "ProfilingManagerInfo{profilingTrigger=" + this.a + "}";
     }
 }

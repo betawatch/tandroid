@@ -1,30 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class c68 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w9b b;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public /* synthetic */ c68(w9b w9bVar, byte b) {
-        this.a = b;
-        this.b = w9bVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class c68 extends na9 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ i68 b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public c68(i68 i68Var, int i) {
+        this.b = i68Var;
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        w9b w9bVar = this.b;
-        switch (b) {
-            case 0:
-                w9bVar.dismiss();
-                break;
-            case 1:
-                w9bVar.dismiss();
-                break;
-            default:
-                w9bVar.onBackPressed();
-                break;
+    @Override // na9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        i68 i68Var = this.b;
+        i68Var.h();
+        if (i68Var.L != null) {
+            if (i68Var.K == null || !i68Var.b()) {
+                return;
+            }
+            i68Var.K.o(false);
+            return;
         }
+        p68 p68Var = i68Var.q0;
+        vza vzaVar = this.a ? p68Var.c : p68Var.b;
+        if (vzaVar == null || !i68Var.b()) {
+            return;
+        }
+        vzaVar.a();
     }
 }

@@ -1,27 +1,30 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class vzb implements yu8 {
-    public final /* synthetic */ TLRPC.TL_forumTopic a;
+public final class vzb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
     public final /* synthetic */ wzb b;
 
-    public vzb(wzb wzbVar, TLRPC.TL_forumTopic tL_forumTopic) {
+    public /* synthetic */ vzb(wzb wzbVar, byte b) {
+        this.a = b;
         this.b = wzbVar;
-        this.a = tL_forumTopic;
     }
 
-    @Override // yu8
-    public final void l() {
-        zzb zzbVar = this.b.a;
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        zzbVar.Y(tL_forumTopic.id);
-        hl.d3(new hab((Object) this, (Object) tL_forumTopic, (byte) 17), 300L);
-    }
-
-    @Override // yu8
-    public final void i(vp7 vp7Var) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wzb wzbVar = this.b;
+        switch (b) {
+            case 0:
+                wzbVar.b.s.setVisibility(8);
+                break;
+            default:
+                wzbVar.b.a.setVisibility(8);
+                break;
+        }
     }
 }

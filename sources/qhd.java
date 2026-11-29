@@ -1,171 +1,138 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class qhd {
-    public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
+import android.util.Log;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x014c  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x0146 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static una a(f84 f84Var, boolean z) {
-        una unaVar;
-        boolean z2;
-        int i;
-        long j;
-        int i2;
-        int i3;
-        long j2;
-        boolean z3;
-        int[] iArr;
-        long length = f84Var.getLength();
-        long j3 = -1;
-        long j4 = 4096;
-        if (length != -1 && length <= 4096) {
-            j4 = length;
-        }
-        int i4 = (int) j4;
-        ey7 ey7Var = new ey7(64);
-        int i5 = 0;
-        int i6 = 0;
-        boolean z4 = false;
-        while (i6 < i4) {
-            ey7Var.K(8);
-            if (!f84Var.d(ey7Var.a, i5, 8, true)) {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class qhd extends old {
+    public final /* synthetic */ byte r;
+    public final /* synthetic */ nc9 s;
+    public final /* synthetic */ Object t;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qhd(nc9 nc9Var, int[] iArr) {
+        super(nc9Var, true);
+        this.r = (byte) 0;
+        this.s = nc9Var;
+        this.t = iArr;
+    }
+
+    @Override // old
+    public final void n() {
+        byte b = this.r;
+        Object obj = this.t;
+        nc9 nc9Var = this.s;
+        switch (b) {
+            case 0:
+                ahd ahdVar = nc9Var.c;
+                hhd o = o();
+                int[] iArr = (int[]) obj;
+                ahdVar.getClass();
+                JSONObject jSONObject = new JSONObject();
+                long l = ahdVar.l();
+                try {
+                    jSONObject.put("requestId", l);
+                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "QUEUE_GET_ITEMS");
+                    jSONObject.put("mediaSessionId", ahdVar.p());
+                    JSONArray jSONArray = new JSONArray();
+                    for (int i : iArr) {
+                        jSONArray.put(i);
+                    }
+                    jSONObject.put("itemIds", jSONArray);
+                } catch (JSONException unused) {
+                }
+                ahdVar.n(l, jSONObject.toString());
+                ahdVar.s.a(l, o);
                 break;
-            }
-            long C = ey7Var.C();
-            int m = ey7Var.m();
-            if (C == 1) {
-                f84Var.b(8, 8, ey7Var.a);
-                i2 = 16;
-                ey7Var.M(16);
-                i = i6;
-                j = ey7Var.u();
-            } else {
-                if (C == 0) {
-                    long length2 = f84Var.getLength();
-                    if (length2 != j3) {
-                        C = (length2 - f84Var.e()) + 8;
-                    }
-                }
-                i = i6;
-                j = C;
-                i2 = 8;
-            }
-            long j5 = i2;
-            if (j < j5) {
-                unaVar = null;
-                if (m != 1718773093 || i2 != 8) {
-                    return new xx(m, j, i2);
-                }
-                j = j5;
-            } else {
-                unaVar = null;
-            }
-            int i7 = i + i2;
-            if (m == 1836019574 || m == 1970628964) {
-                i4 += (int) j;
-                i3 = m;
-                if (length != -1 && i4 > length) {
-                    i4 = (int) length;
-                }
-                if (i3 == 1836019574) {
-                    i6 = i7;
-                    j3 = -1;
-                    i5 = 0;
-                }
-            } else {
-                i3 = m;
-            }
-            if (i3 != 1953653099 && i3 != 1835297121 && i3 != 1835626086) {
-                if (i3 == 1836019558 || i3 == 1836475768) {
-                    z2 = true;
-                    break;
-                }
-                if (i3 == 1835295092) {
-                    z4 = true;
-                }
-                if (i3 == 1937007212 && j > 1000000) {
-                    break;
-                }
-                j2 = length;
-                if ((i7 + j) - j5 >= i4) {
-                    break;
-                }
-                int i8 = (int) (j - j5);
-                i6 = i7 + i8;
-                if (i3 == 1718909296) {
-                    if (i8 < 8) {
-                        return new xx(i3, i8, 8);
-                    }
-                    ey7Var.K(i8);
-                    int i9 = 0;
-                    f84Var.b(0, i8, ey7Var.a);
-                    int m2 = ey7Var.m();
-                    int i10 = m2 >>> 8;
-                    int[] iArr2 = a;
-                    if (i10 != 3368816) {
-                        for (int i11 = 0; i11 < 29; i11++) {
-                            if (iArr2[i11] != m2) {
+            case 1:
+                ahd ahdVar2 = nc9Var.c;
+                hhd o2 = o();
+                iv6 iv6Var = (iv6) obj;
+                ahdVar2.getClass();
+                MediaInfo mediaInfo = iv6Var.a;
+                bw6 bw6Var = iv6Var.b;
+                if (mediaInfo != null || bw6Var != null) {
+                    long[] jArr = iv6Var.f;
+                    JSONObject jSONObject2 = new JSONObject();
+                    try {
+                        MediaInfo mediaInfo2 = iv6Var.a;
+                        if (mediaInfo2 != null) {
+                            jSONObject2.put("media", mediaInfo2.b());
+                        }
+                        if (bw6Var != null) {
+                            jSONObject2.put("queueData", bw6Var.b());
+                        }
+                        jSONObject2.putOpt("autoplay", iv6Var.c);
+                        long j = iv6Var.d;
+                        if (j != -1) {
+                            Pattern pattern = re1.a;
+                            jSONObject2.put("currentTime", j / 1000.0d);
+                        }
+                        jSONObject2.put("playbackRate", iv6Var.e);
+                        jSONObject2.putOpt("credentials", iv6Var.r);
+                        jSONObject2.putOpt("credentialsType", iv6Var.s);
+                        jSONObject2.putOpt("atvCredentials", iv6Var.w);
+                        jSONObject2.putOpt("atvCredentialsType", iv6Var.x);
+                        if (jArr != null) {
+                            JSONArray jSONArray2 = new JSONArray();
+                            for (int i2 = 0; i2 < jArr.length; i2++) {
+                                jSONArray2.put(i2, jArr[i2]);
                             }
+                            jSONObject2.put("activeTrackIds", jSONArray2);
                         }
-                        ey7Var.O(4);
-                        int a2 = ey7Var.a() / 4;
-                        if (!z4 || a2 <= 0) {
-                            z3 = z4;
-                            iArr = unaVar;
-                        } else {
-                            int[] iArr3 = new int[a2];
-                            int i12 = 0;
-                            while (i12 < a2) {
-                                int m3 = ey7Var.m();
-                                iArr3[i12] = m3;
-                                if ((m3 >>> 8) != 3368816) {
-                                    for (int i13 = i9; i13 < 29; i13++) {
-                                        if (iArr2[i13] != m3) {
-                                        }
-                                    }
-                                    i12++;
-                                    i9 = 0;
-                                }
-                                iArr = iArr3;
-                                z3 = true;
-                                break;
-                            }
-                            iArr = iArr3;
-                            z3 = z4;
-                        }
-                        if (z3) {
-                            return new ed(iArr, m2);
-                        }
-                        z4 = z3;
+                        jSONObject2.putOpt("customData", iv6Var.n);
+                        jSONObject2.put("requestId", iv6Var.y);
+                    } catch (JSONException e) {
+                        hg6 hg6Var = iv6.E;
+                        Log.e(hg6Var.a, hg6Var.d("Error transforming MediaLoadRequestData into JSONObject", e));
+                        jSONObject2 = new JSONObject();
                     }
-                    z4 = true;
-                    ey7Var.O(4);
-                    int a22 = ey7Var.a() / 4;
-                    if (z4) {
+                    long l2 = ahdVar2.l();
+                    try {
+                        jSONObject2.put("requestId", l2);
+                        jSONObject2.put(TeXSymbolParser.TYPE_ATTR, "LOAD");
+                    } catch (JSONException unused2) {
                     }
-                    z3 = z4;
-                    iArr = unaVar;
-                    if (z3) {
-                    }
-                } else if (i8 != 0) {
-                    f84Var.g(i8);
+                    ahdVar2.n(l2, jSONObject2.toString());
+                    ahdVar2.j.a(l2, o2);
+                    break;
+                } else {
+                    no5.i("MediaInfo and MediaQueueData should not be both null");
+                    break;
                 }
-            } else {
-                j2 = length;
-                i6 = i7;
-            }
-            length = j2;
-            j3 = -1;
-            i5 = 0;
+            default:
+                ahd ahdVar3 = nc9Var.c;
+                hhd o3 = o();
+                ahdVar3.getClass();
+                JSONObject jSONObject3 = new JSONObject();
+                long l3 = ahdVar3.l();
+                long j2 = ((py6) obj).a;
+                try {
+                    jSONObject3.put("requestId", l3);
+                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "SEEK");
+                    jSONObject3.put("mediaSessionId", ahdVar3.p());
+                    Pattern pattern2 = re1.a;
+                    jSONObject3.put("currentTime", j2 / 1000.0d);
+                } catch (JSONException unused3) {
+                }
+                ahdVar3.n(l3, jSONObject3.toString());
+                ahdVar3.g = Long.valueOf(j2);
+                ahdVar3.m.a(l3, new nmb(ahdVar3, o3, (byte) 10));
+                break;
         }
-        unaVar = null;
-        z2 = false;
-        return !z4 ? faf.d : z != z2 ? z2 ? jp5.c : jp5.d : unaVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qhd(nc9 nc9Var, Object obj, byte b) {
+        super(nc9Var, false);
+        this.r = b;
+        this.s = nc9Var;
+        this.t = obj;
     }
 }

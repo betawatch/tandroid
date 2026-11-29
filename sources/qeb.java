@@ -1,26 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class qeb {
-    public static final qeb c = new qeb(-9223372036854775807L, false);
-    public long a;
-    public boolean b;
+import android.view.ScaleGestureDetector;
+import org.telegram.messenger.Utilities;
 
-    public qeb(long j, boolean z) {
-        this.a = j;
-        this.b = z;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class qeb extends ScaleGestureDetector.SimpleOnScaleGestureListener {
+    public final /* synthetic */ reb a;
+
+    public qeb(reb rebVar) {
+        this.a = rebVar;
     }
 
-    public final void a(long j) {
-        this.a = ls6.r(this.a, j);
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
+        xdb xdbVar;
+        reb rebVar = this.a;
+        seb sebVar = rebVar.u0;
+        if (!rebVar.q0 || (xdbVar = sebVar.C0) == null || sebVar.g0 != 0 || xdbVar.s || sebVar.B0.getFilledProgress() >= 1.0f) {
+            return false;
+        }
+        float scaleFactor = sebVar.U1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
+        sebVar.U1 = scaleFactor;
+        sebVar.U1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
+        sebVar.C0.setZoom(sebVar.U1);
+        a7d a7dVar = sebVar.W0;
+        if (a7dVar != null) {
+            a7dVar.b(false, sebVar.U1);
+        }
+        sebVar.j0(true);
+        return true;
     }
 
-    public final void b(boolean z) {
-        a(z ? 1L : 0L);
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
+        reb rebVar = this.a;
+        seb sebVar = rebVar.u0;
+        if (sebVar.C0 == null || sebVar.g0 != 0 || sebVar.L0) {
+            return false;
+        }
+        rebVar.q0 = true;
+        return super.onScaleBegin(scaleGestureDetector);
     }
 
-    public final void c(float f) {
-        a(Float.floatToIntBits(f));
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
+        reb rebVar = this.a;
+        rebVar.q0 = false;
+        seb sebVar = rebVar.u0;
+        sebVar.d(false);
+        sebVar.c();
+        super.onScaleEnd(scaleGestureDetector);
     }
 }

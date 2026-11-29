@@ -1,38 +1,48 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import org.json.JSONObject;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class o65 extends p79 {
-    public final /* synthetic */ j95 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class o65 {
+    public final TL_wallet.tonConnectSession a;
+    public final int b;
+    public final int c;
+    public final String d;
+    public final String e;
+    public final r65 f;
+    public final byte[] g;
+    public final String h;
+    public final String i;
+    public final String j;
+    public final String k;
+    public final int l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public Runnable r;
 
-    public o65(j95 j95Var) {
-        this.a = j95Var;
-    }
-
-    @Override // p79
-    public final void d(Rect rect, View view, RecyclerView recyclerView, c89 c89Var) {
-        int S = RecyclerView.S(view);
-        if (S >= 0) {
-            rect.setEmpty();
-            e95 e95Var = this.a.I1;
-            int i = e95Var.H;
-            if (S < i || S >= e95Var.I) {
-                return;
-            }
-            int i2 = S - i;
-            int i3 = j95.u5 ? 6 : 2;
-            int i4 = i2 % i3;
-            if (i4 == 0) {
-                rect.right = hl.L(2.0f);
-            } else if (i4 == i3 - 1) {
-                rect.left = hl.L(2.0f);
-            } else {
-                rect.left = hl.L(1.0f);
-            }
+    public o65(TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, JSONObject jSONObject, String str, byte[] bArr) {
+        this.a = tonconnectpending.session;
+        this.b = tonconnectrequest.msg_id;
+        this.c = tonconnectrequest.expires;
+        tonconnectrequest.body.clone();
+        this.i = tonconnectrequest.trace_id;
+        this.d = jSONObject.getString("id");
+        this.e = jSONObject.optString("method");
+        int optInt = jSONObject.optInt("errorCode", -1);
+        this.l = optInt;
+        String str2 = null;
+        this.j = jSONObject.optString("errorMessage", null);
+        this.f = (optInt >= 0 || !jSONObject.has("transaction")) ? null : new r65(jSONObject.getJSONObject("transaction"));
+        if (optInt < 0 && jSONObject.has("data")) {
+            str2 = jSONObject.getJSONObject("data").toString();
         }
+        this.k = str2;
+        this.h = str;
+        this.g = (byte[]) bArr.clone();
     }
 }

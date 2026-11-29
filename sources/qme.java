@@ -1,163 +1,81 @@
 // default package
 
-import java.util.NoSuchElementException;
-import org.telegram.tgnet.TLObject;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class qme {
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0061 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x006a  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0034  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0021  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final Object a(mm4 mm4Var, ax2 ax2Var) {
-        en4 en4Var;
-        int i;
-        ow5 ow5Var;
-        p89 p89Var;
-        j1 e;
-        dn4 dn4Var;
-        Object obj;
-        if (ax2Var instanceof en4) {
-            en4Var = (en4) ax2Var;
-            int i2 = en4Var.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                en4Var.d = i2 - TLObject.FLAG_31;
-                Object obj2 = en4Var.c;
-                i = en4Var.d;
-                ow5Var = sfd.a;
-                if (i != 0) {
-                    ixe.b(obj2);
-                    p89 p89Var2 = new p89();
-                    p89Var2.a = ow5Var;
-                    dn4 dn4Var2 = new dn4(p89Var2, (byte) 0);
-                    try {
-                        en4Var.a = p89Var2;
-                        en4Var.b = dn4Var2;
-                        en4Var.d = 1;
-                        Object k = mm4Var.k(dn4Var2, en4Var);
-                        Object obj3 = vx2.a;
-                        if (k == obj3) {
-                            return obj3;
-                        }
-                        p89Var = p89Var2;
-                    } catch (j1 e2) {
-                        p89Var = p89Var2;
-                        e = e2;
-                        dn4Var = dn4Var2;
-                        if (e.a != dn4Var) {
-                            throw e;
-                        }
-                        obj = p89Var.a;
-                        if (obj == ow5Var) {
-                        }
-                    }
-                } else {
-                    if (i != 1) {
-                        grb.i("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    dn4Var = en4Var.b;
-                    p89Var = en4Var.a;
-                    try {
-                        ixe.b(obj2);
-                    } catch (j1 e3) {
-                        e = e3;
-                        if (e.a != dn4Var) {
-                        }
-                        obj = p89Var.a;
-                        if (obj == ow5Var) {
-                        }
-                    }
-                }
-                obj = p89Var.a;
-                if (obj == ow5Var) {
-                    return obj;
-                }
-                throw new NoSuchElementException("Expected at least one element");
-            }
+    public static boolean a(double d) {
+        if (rme.b(d)) {
+            return d == 0.0d || 52 - Long.numberOfTrailingZeros(rme.a(d)) <= Math.getExponent(d);
         }
-        en4Var = new en4(ax2Var);
-        Object obj22 = en4Var.c;
-        i = en4Var.d;
-        ow5Var = sfd.a;
-        if (i != 0) {
-        }
-        obj = p89Var.a;
-        if (obj == ow5Var) {
-        }
+        return false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x005b  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
+    public static boolean b(double d) {
+        if (d > 0.0d && rme.b(d)) {
+            long a = rme.a(d);
+            if ((a & (a - 1)) == 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0070  */
+    /* JADX WARN: Removed duplicated region for block: B:28:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static final Object b(mm4 mm4Var, ax2 ax2Var) {
-        fn4 fn4Var;
-        int i;
-        p89 p89Var;
-        j1 e;
-        dn4 dn4Var;
-        if (ax2Var instanceof fn4) {
-            fn4Var = (fn4) ax2Var;
-            int i2 = fn4Var.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                fn4Var.d = i2 - TLObject.FLAG_31;
-                Object obj = fn4Var.c;
-                i = fn4Var.d;
-                if (i != 0) {
-                    ixe.b(obj);
-                    p89 p89Var2 = new p89();
-                    dn4 dn4Var2 = new dn4(p89Var2, (byte) 1);
-                    try {
-                        fn4Var.a = p89Var2;
-                        fn4Var.b = dn4Var2;
-                        fn4Var.d = 1;
-                        Object k = mm4Var.k(dn4Var2, fn4Var);
-                        Object obj2 = vx2.a;
-                        if (k == obj2) {
-                            return obj2;
-                        }
-                        p89Var = p89Var2;
-                    } catch (j1 e2) {
-                        p89Var = p89Var2;
-                        e = e2;
-                        dn4Var = dn4Var2;
-                        if (e.a != dn4Var) {
-                        }
-                        return p89Var.a;
-                    }
-                } else {
-                    if (i != 1) {
-                        grb.i("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    dn4Var = fn4Var.b;
-                    p89Var = fn4Var.a;
-                    try {
-                        ixe.b(obj);
-                    } catch (j1 e3) {
-                        e = e3;
-                        if (e.a != dn4Var) {
-                            throw e;
-                        }
-                        return p89Var.a;
-                    }
+    public static int c(double d) {
+        boolean b;
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        kze.e("x must be positive and finite", d > 0.0d && rme.b(d));
+        int exponent = Math.getExponent(d);
+        if (Math.getExponent(d) < -1022) {
+            return c(d * 4.503599627370496E15d) - 52;
+        }
+        switch (br3.a[roundingMode.ordinal()]) {
+            case 1:
+                mwe.b(b(d));
+                return !r2 ? exponent + 1 : exponent;
+            case 2:
+                if (!r2) {
                 }
-                return p89Var.a;
-            }
+                break;
+            case 3:
+                r2 = !b(d);
+                if (!r2) {
+                }
+                break;
+            case 4:
+                r2 = exponent < 0;
+                b = b(d);
+                r2 &= !b;
+                if (!r2) {
+                }
+                break;
+            case 5:
+                r2 = exponent >= 0;
+                b = b(d);
+                r2 &= !b;
+                if (!r2) {
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+                double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
+                if (longBitsToDouble * longBitsToDouble > 2.0d) {
+                    r2 = true;
+                }
+                if (!r2) {
+                }
+                break;
+            default:
+                no5.f();
+                return 0;
         }
-        fn4Var = new fn4(ax2Var);
-        Object obj3 = fn4Var.c;
-        i = fn4Var.d;
-        if (i != 0) {
-        }
-        return p89Var.a;
     }
 }

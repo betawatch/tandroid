@@ -1,61 +1,99 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.os.AsyncTask;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Semaphore;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class wbd extends c4 {
-    public static final Parcelable.Creator<wbd> CREATOR = new m9d((byte) 19);
-    public final gfe a;
-    public final gfe b;
-    public final gfe c;
-    public final int d;
+public final class wbd {
+    public rc6 a;
+    public boolean b = false;
+    public boolean c = false;
+    public boolean d = true;
+    public boolean e = false;
+    public Executor f;
+    public volatile oy g;
+    public volatile oy h;
+    public final Semaphore i;
+    public final Set j;
 
-    public wbd(gfe gfeVar, gfe gfeVar2, gfe gfeVar3, int i) {
-        this.a = gfeVar;
-        this.b = gfeVar2;
-        this.c = gfeVar3;
-        this.d = i;
+    public wbd(SignInHubActivity signInHubActivity, Set set) {
+        signInHubActivity.getApplicationContext();
+        this.i = new Semaphore(0);
+        this.j = set;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof wbd)) {
+    public final void a() {
+        if (this.h != null || this.g == null) {
+            return;
+        }
+        this.g.getClass();
+        if (this.f == null) {
+            this.f = AsyncTask.THREAD_POOL_EXECUTOR;
+        }
+        oy oyVar = this.g;
+        Executor executor = this.f;
+        if (oyVar.b == 1) {
+            oyVar.b = 2;
+            executor.execute(oyVar.a);
+            return;
+        }
+        int F = um8.F(oyVar.b);
+        if (F == 1) {
+            okb.g("Cannot execute task: the task is already running.");
+        } else if (F != 2) {
+            okb.g("We should never reach this state");
+        } else {
+            okb.g("Cannot execute task: the task has already been executed (a task can be executed only once)");
+        }
+    }
+
+    public final boolean b() {
+        if (this.g == null) {
             return false;
         }
-        wbd wbdVar = (wbd) obj;
-        return vue.a(this.a, wbdVar.a) && vue.a(this.b, wbdVar.b) && vue.a(this.c, wbdVar.c) && this.d == wbdVar.d;
+        boolean z = this.b;
+        if (!z) {
+            if (z) {
+                c();
+            } else {
+                this.e = true;
+            }
+        }
+        oy oyVar = this.h;
+        oy oyVar2 = this.g;
+        if (oyVar != null) {
+            oyVar2.getClass();
+            this.g = null;
+            return false;
+        }
+        oyVar2.getClass();
+        oy oyVar3 = this.g;
+        oyVar3.c.set(true);
+        boolean cancel = oyVar3.a.cancel(false);
+        if (cancel) {
+            this.h = this.g;
+        }
+        this.g = null;
+        return cancel;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
+    public final void c() {
+        b();
+        this.g = new oy(this);
+        a();
     }
 
     public final String toString() {
-        gfe gfeVar = this.a;
-        String b = lsd.b(gfeVar == null ? null : gfeVar.p());
-        gfe gfeVar2 = this.b;
-        String b2 = lsd.b(gfeVar2 == null ? null : gfeVar2.p());
-        gfe gfeVar3 = this.c;
-        String b3 = lsd.b(gfeVar3 != null ? gfeVar3.p() : null);
-        StringBuilder l = xnb.l("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
-        l.append(b3);
-        l.append(", getPinUvAuthProtocol=");
-        return uh9.l(l, this.d, "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        gfe gfeVar = this.a;
-        bye.c(parcel, 1, gfeVar == null ? null : gfeVar.p());
-        gfe gfeVar2 = this.b;
-        bye.c(parcel, 2, gfeVar2 == null ? null : gfeVar2.p());
-        gfe gfeVar3 = this.c;
-        bye.c(parcel, 3, gfeVar3 != null ? gfeVar3.p() : null);
-        bye.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        bye.s(parcel, r);
+        StringBuilder sb = new StringBuilder(64);
+        Class<?> cls = getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append(" id=0}");
+        return sb.toString();
     }
 }

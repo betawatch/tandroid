@@ -1,86 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class bp2 extends a8c {
-    static {
-        a8c.h(new bp2());
+public final class bp2 extends if8 {
+    public final /* synthetic */ dp2 a;
+
+    public bp2(dp2 dp2Var) {
+        this.a = dp2Var;
     }
 
-    public static b8c i(zb7 zb7Var, kf3 kf3Var) {
-        TLRPC.User user = zb7Var.c;
-        if (user != null) {
-            b8c K = b8c.K(bp2.class);
-            long j = user.id;
-            K.C = j;
-            K.d = (int) (j ^ (j >>> 32));
-            K.H = user;
-            K.I = kf3Var;
-            return K;
-        }
-        TLRPC.Chat chat = zb7Var.b;
-        b8c K2 = b8c.K(bp2.class);
-        long j2 = chat != null ? -chat.id : 0L;
-        K2.C = j2;
-        K2.d = (int) (j2 ^ (j2 >>> 32));
-        K2.H = chat;
-        K2.I = kf3Var;
-        return K2;
+    @Override // if8, of8
+    public final void F() {
+        this.a.x.getImageReceiver().v0(true, true);
     }
 
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        of3 of3Var = (of3) view;
-        of3Var.setDialogCellDelegate((kf3) b8cVar.I);
-        Object obj = b8cVar.H;
-        if (obj instanceof TLRPC.Chat) {
-            TLRPC.Chat chat = (TLRPC.Chat) obj;
-            of3Var.R0 = xc2.e0(yac.t0, chat);
-            TLRPC.Dialog S0 = uc7.s1(yac.t0).S0(-chat.id);
-            of3Var.Q0 = S0 == null;
-            if (S0 != null) {
-                of3Var.setCustomMessageWithoutRebuild(null);
-                of3Var.f0(S0, 0, 0);
-                return;
-            } else {
-                of3Var.setCustomMessageWithoutRebuild(ob6.G(chat.participants_count, "Members", new Object[0]));
-                of3Var.e0(-chat.id, null, 0, false, false);
-                return;
+    @Override // if8, of8
+    public final pf8 M(s67 s67Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        TLRPC.FileLocation fileLocation2;
+        TLRPC.ChatPhoto chatPhoto;
+        if (fileLocation != null) {
+            dp2 dp2Var = this.a;
+            TLRPC.Chat N0 = dp2Var.getMessagesController().N0(Long.valueOf(dp2Var.c));
+            if (N0 == null || (chatPhoto = N0.photo) == null || (fileLocation2 = chatPhoto.photo_big) == null) {
+                fileLocation2 = null;
+            }
+            if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
+                int[] iArr = new int[2];
+                dp2Var.x.getLocationInWindow(iArr);
+                pf8 pf8Var = new pf8();
+                pf8Var.b = iArr[0];
+                pf8Var.c = iArr[1];
+                df0 df0Var = dp2Var.x;
+                pf8Var.d = df0Var;
+                ImageReceiver imageReceiver = df0Var.getImageReceiver();
+                pf8Var.a = imageReceiver;
+                pf8Var.f = -dp2Var.c;
+                pf8Var.e = imageReceiver.p();
+                pf8Var.g = -1L;
+                pf8Var.h = dp2Var.x.getImageReceiver().z();
+                pf8Var.k = 1.0f;
+                pf8Var.p = true;
+                return pf8Var;
             }
         }
-        if (obj instanceof TLRPC.User) {
-            TLRPC.User user = (TLRPC.User) obj;
-            of3Var.R0 = xc2.f0(yac.t0, user);
-            TLRPC.Dialog S02 = uc7.s1(yac.t0).S0(user.id);
-            of3Var.Q0 = S02 == null;
-            if (S02 != null) {
-                of3Var.setCustomMessageWithoutRebuild(null);
-                of3Var.f0(S02, 0, 0);
-            } else {
-                of3Var.setCustomMessageWithoutRebuild(ob6.M0(2131753149, null));
-                of3Var.e0(user.id, null, 0, false, false);
-            }
-        }
+        return null;
     }
 
-    @Override // a8c
-    public final boolean c(b8c b8cVar, b8c b8cVar2) {
-        return b8cVar.d == b8cVar2.d;
+    @Override // if8, of8
+    public final void g(String str, String str2, boolean z) {
+        this.a.G.p(str, str2, z);
     }
 
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        of3 of3Var = new of3(null, context, false, i, vnbVar);
-        of3Var.P0 = true;
-        return of3Var;
+    @Override // if8, of8
+    public final boolean s() {
+        return false;
     }
 
-    @Override // a8c
-    public final boolean e(b8c b8cVar, b8c b8cVar2) {
-        return b8cVar.d == b8cVar2.d;
+    @Override // if8, of8
+    public final int x() {
+        return 1;
     }
 }

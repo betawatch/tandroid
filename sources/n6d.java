@@ -1,37 +1,29 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Set;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class n6d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class n6d implements fg0 {
-    public final d05 a;
-    public final ho b;
-    public wi5 c;
-    public Set d;
-    public boolean e;
-    public final /* synthetic */ n05 f;
-
-    public n6d(n05 n05Var, d05 d05Var, ho hoVar) {
-        Objects.requireNonNull(n05Var);
-        this.f = n05Var;
-        this.c = null;
-        this.d = null;
-        this.e = false;
-        this.a = d05Var;
-        this.b = hoVar;
+    public /* synthetic */ n6d(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // fg0
-    public final void a(ws2 ws2Var) {
-        this.f.y.post(new iqd((Object) this, (Object) ws2Var, false, (byte) 12));
-    }
-
-    public final void b(ws2 ws2Var) {
-        l6d l6dVar = (l6d) this.f.s.get(this.b);
-        if (l6dVar != null) {
-            l6dVar.k(ws2Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                nba nbaVar = (nba) obj;
+                ((wu9) nbaVar.d).f(new o6d(nbaVar));
+                break;
+            default:
+                tz tzVar = (tz) obj;
+                tzVar.c2.setTranslationX(tzVar.b2.getAnimatedWidth() + hm.L(28.0f));
+                break;
         }
     }
 }

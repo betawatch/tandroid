@@ -2,33 +2,33 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ng3 implements Runnable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ng3 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ og3 b;
+    public final /* synthetic */ xg3 b;
 
-    public /* synthetic */ ng3(og3 og3Var, byte b) {
+    public /* synthetic */ ng3(xg3 xg3Var, byte b) {
         this.a = b;
-        this.b = og3Var;
+        this.b = xg3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        og3 og3Var = this.b;
+        xg3 xg3Var = this.b;
         switch (b) {
             case 0:
-                ii3 ii3Var = og3Var.c0;
-                ValueAnimator valueAnimator = ii3Var.k0;
-                if (valueAnimator != null) {
-                    valueAnimator.start();
-                }
-                ii3Var.l0 = null;
+                xg3Var.W3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xg3Var.invalidate();
+                break;
+            case 1:
+                xg3Var.X3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xg3Var.invalidate();
                 break;
             default:
-                og3Var.x = false;
-                og3Var.invalidate();
+                xg3Var.z4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xg3Var.invalidate();
                 break;
         }
     }

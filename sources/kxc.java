@@ -1,91 +1,18 @@
 // default package
 
-import android.net.Uri;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class kxc extends c4 {
-    public static final Parcelable.Creator<kxc> CREATOR = new s5d((byte) 9);
-    public final int a;
-    public final Uri b;
-    public final int c;
-    public final int d;
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public kxc(JSONObject jSONObject) {
-        this(r0, jSONObject.optInt("width", 0), jSONObject.optInt("height", 0));
-        Uri uri = Uri.EMPTY;
-        if (jSONObject.has("url")) {
-            try {
-                uri = Uri.parse(jSONObject.getString("url"));
-            } catch (JSONException unused) {
-            }
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && (obj instanceof kxc)) {
-            kxc kxcVar = (kxc) obj;
-            if (vue.a(this.b, kxcVar.b) && this.c == kxcVar.c && this.d == kxcVar.d) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Integer.valueOf(this.c), Integer.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        String uri = this.b.toString();
-        StringBuilder p = bs2.p("Image ", this.c, "x", this.d, " ");
-        p.append(uri);
-        return p.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        bye.k(parcel, 2, this.b, i);
-        bye.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        bye.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        bye.s(parcel, r);
-    }
-
-    public kxc(Uri uri, int i, int i2) {
-        this(1, uri, i, i2);
-        if (uri == null) {
-            lq5.j("url cannot be null");
-            throw null;
-        }
-        if (i < 0 || i2 < 0) {
-            lq5.j("width and height must not be negative");
-            throw null;
-        }
-    }
-
-    public kxc(int i, Uri uri, int i2, int i3) {
-        this.a = i;
-        this.b = uri;
-        this.c = i2;
-        this.d = i3;
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class kxc {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public int k;
+    public float l;
 }

@@ -1,36 +1,28 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
 public final class qy8 {
-    public static final qy8[] f = new qy8[4];
     public final int a;
-    public TLRPC.TL_shareThemeBackdrops b;
-    public boolean c;
-    public boolean d;
-    public final ArrayList e = new ArrayList();
+    public final boolean b;
 
-    public qy8(int i) {
+    public qy8(int i, boolean z) {
         this.a = i;
-        String string = uc7.s1(i).Y3.getString("qrBackdrops", null);
-        if (TextUtils.isEmpty(string)) {
-            return;
+        this.b = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        try {
-            SerializedData serializedData = new SerializedData(Utilities.v(string));
-            TLRPC.ShareThemeBackdrops TLdeserialize = TLRPC.ShareThemeBackdrops.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-            if (TLdeserialize instanceof TLRPC.TL_shareThemeBackdrops) {
-                this.b = (TLRPC.TL_shareThemeBackdrops) TLdeserialize;
-            }
-            serializedData.cleanup();
-        } catch (Exception e) {
-            cc4.g(e, true);
+        if (obj == null || qy8.class != obj.getClass()) {
+            return false;
         }
+        qy8 qy8Var = (qy8) obj;
+        return this.a == qy8Var.a && this.b == qy8Var.b;
+    }
+
+    public final int hashCode() {
+        return (this.a * 31) + (this.b ? 1 : 0);
     }
 }

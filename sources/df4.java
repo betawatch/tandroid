@@ -1,20 +1,46 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class df4 extends mf5 {
-    public final si r;
+public final class df4 implements PopupWindow.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FrameLayout b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ ViewTreeObserver.OnPreDrawListener d;
+    public final /* synthetic */ ViewGroup e;
 
-    public df4(Context context, vnb vnbVar) {
-        super(context);
-        si siVar = new si(context, true, true, true, (byte) 1);
-        this.r = siVar;
-        siVar.setGravity(ob6.a0 ? 3 : 5);
-        yob.U(siVar, aob.L6, vnbVar);
-        siVar.setTextSize(hl.N(15.0f));
-        addView(siVar, tre.d(-1, 18.0f, (ob6.a0 ? 3 : 5) | 48, 22.0f, 17.0f, 22.0f, 0.0f));
-        iye.b(siVar, 0.04f, 1.2f);
+    public /* synthetic */ df4(ViewGroup viewGroup, View view, FrameLayout frameLayout, ViewTreeObserver.OnPreDrawListener onPreDrawListener, byte b) {
+        this.a = b;
+        this.e = viewGroup;
+        this.c = view;
+        this.b = frameLayout;
+        this.d = onPreDrawListener;
+    }
+
+    @Override // android.widget.PopupWindow.OnDismissListener
+    public final void onDismiss() {
+        byte b = this.a;
+        View view = this.c;
+        ViewGroup viewGroup = this.e;
+        switch (b) {
+            case 0:
+                ((lf4) viewGroup).y = null;
+                b91 b91Var = (b91) view;
+                b91Var.animate().cancel();
+                b91Var.animate().alpha(0.0f).setDuration(150L).setListener(new wh2(this, (byte) 22));
+                break;
+            default:
+                ((g76) viewGroup).s = null;
+                b91 b91Var2 = (b91) view;
+                b91Var2.animate().cancel();
+                b91Var2.animate().alpha(0.0f).setDuration(150L).setListener(new zb5(this, (byte) 12));
+                break;
+        }
     }
 }

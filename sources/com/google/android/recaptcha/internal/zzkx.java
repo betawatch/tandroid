@@ -5,7 +5,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Build;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class zzkx implements zzlb {
     private final Context zza;
@@ -26,7 +26,7 @@ public final class zzkx implements zzlb {
         Context context = this.zza;
         Intent registerReceiver = i >= 33 ? context.registerReceiver(null, intentFilter, 4) : context.registerReceiver(null, intentFilter);
         if (registerReceiver == null) {
-            p3d.d(7, 19, null);
+            w3d.e(7, 19, null);
             return null;
         }
         int intExtra = registerReceiver.getIntExtra("health", -1);

@@ -1,90 +1,34 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.os.SystemClock;
-import android.text.Spanned;
-import android.text.style.ReplacementSpan;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class fo3 extends ReplacementSpan {
-    public final long a;
-    public final int b;
-    public int c;
+public final /* synthetic */ class fo3 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ rfc c;
 
-    public fo3(long j, int i) {
-        this.a = j;
-        this.b = i;
+    public /* synthetic */ fo3(rfc rfcVar, String str) {
+        this.c = rfcVar;
+        this.b = str;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        float f3;
-        fo3 fo3Var = this;
-        CharSequence charSequence2 = charSequence;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        int color = paint.getColor();
-        float f4 = i4;
-        float textSize = f4 - (paint.getTextSize() * 0.35f);
-        int i6 = fo3Var.b;
-        paint.setColor(i6);
-        int i7 = i;
-        while (i7 < i2) {
-            int charCount = Character.charCount(Character.codePointAt(charSequence2, i7)) + i7;
-            while (charCount < i2 && Character.getType(charSequence2.charAt(charCount)) == 6) {
-                charCount++;
-            }
-            float f5 = f4;
-            float w = qu6.w((uptimeMillis - fo3Var.a) - ((i7 - i) * 22), 320.0f, 1.0f, 0.0f);
-            if (w > 0.0f) {
-                float measureText = paint.measureText(charSequence2, i, i7) + f;
-                float measureText2 = paint.measureText(charSequence2, i7, charCount);
-                float f6 = w - 1.0f;
-                float f7 = (((1.4f * f6 * f6) + (2.4f * f6 * f6 * f6) + 1.0f) * 0.39999998f) + 0.6f;
-                float alpha = Color.alpha(i6);
-                float min = 1.0f - Math.min(1.0f, w * 1.6f);
-                float f8 = (1.0f - ((min * min) * min)) * alpha;
-                if (charSequence2 instanceof Spanned) {
-                    f2 = f8;
-                    do3[] do3VarArr = (do3[]) ((Spanned) charSequence2).getSpans(i7, i7 + 1, do3.class);
-                    int length = do3VarArr.length;
-                    int i8 = 0;
-                    float f9 = 1.0f;
-                    while (i8 < length) {
-                        do3[] do3VarArr2 = do3VarArr;
-                        f9 *= do3VarArr2[i8].a(uptimeMillis);
-                        i8++;
-                        do3VarArr = do3VarArr2;
-                    }
-                    f3 = f9;
-                } else {
-                    f2 = f8;
-                    f3 = 1.0f;
-                }
-                paint.setAlpha((int) (f2 * f3));
-                canvas.save();
-                canvas.scale(f7, f7, (measureText2 / 2.0f) + measureText, textSize);
-                f4 = f5;
-                canvas.drawText(charSequence2, i7, charCount, measureText, f4, paint);
-                canvas.restore();
-            } else {
-                f4 = f5;
-            }
-            fo3Var = this;
-            charSequence2 = charSequence;
-            i7 = charCount;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rfc rfcVar = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                rfcVar.a(str);
+                break;
+            default:
+                hm.c3(new d29(rfcVar, h19.c(str, hm.L(240.0f), w54.c, 0.75f, null), (byte) 2));
+                break;
         }
-        paint.setColor(color);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
-        }
-        return Math.round(paint.measureText(charSequence, i, i2));
+    public /* synthetic */ fo3(String str, rfc rfcVar) {
+        this.b = str;
+        this.c = rfcVar;
     }
 }

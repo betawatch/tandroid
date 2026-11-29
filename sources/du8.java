@@ -1,38 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_stars;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_fragment;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class du8 extends nx0 {
-    public long l1;
+public final class du8 extends ClickableSpan {
+    public final /* synthetic */ TLRPC.TL_username a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ lu8 c;
 
-    public du8(Context context, long j, TL_stars.SavedStarGift savedStarGift, vnb vnbVar, hcc hccVar) {
-        super(1, vnbVar, context, false);
-        this.l1 = 0L;
-        J();
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        TextView b = zze.b(context, 20.0f, aob.G6, true, vnbVar);
-        b.setText(ob6.M0(2131749827, null));
-        linearLayout.addView(b, tre.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
-        TextView b2 = zze.b(context, 14.0f, aob.y6, false, vnbVar);
-        b2.setText(ob6.M0(2131749828, null));
-        linearLayout.addView(b2, tre.k(22.0f, 4.33f, 22.0f, 10.0f, -1, -2));
-        c51 c51Var = new c51(vnbVar, context, true);
-        axa D = jxa.v(this.a, false).D(j, true);
-        cu8 cu8Var = new cu8(context, this.a, 0, false, new ia7(this, D, (byte) 8), new m88((Object) this, (Object) c51Var, (byte) 16), null, vnbVar);
-        cu8Var.setSpanCount(3);
-        cu8Var.setOverScrollMode(2);
-        cu8Var.setScrollEnabled(false);
-        linearLayout.addView(cu8Var, tre.k(11.0f, 0.0f, 11.0f, 0.0f, -1, -2));
-        c51Var.i(ob6.M0(2131749829, null), false, true);
-        linearLayout.addView(c51Var, tre.k(22.0f, 9.0f, 22.0f, 9.0f, -1, 48));
-        c51Var.setEnabled(false);
-        c51Var.setOnClickListener(new cg((Object) this, (Object) D, (Object) savedStarGift, (Object) hccVar, (byte) 15));
-        this.O = linearLayout;
+    public du8(lu8 lu8Var, TLRPC.TL_username tL_username, String str) {
+        this.c = lu8Var;
+        this.a = tL_username;
+        this.b = str;
+    }
+
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        TLRPC.TL_username tL_username = this.a;
+        boolean z = tL_username.editable;
+        ProfileActivity profileActivity = this.c.e;
+        if (!z) {
+            if (profileActivity.t5 != this) {
+                profileActivity.z3(this);
+                TL_fragment.TL_getCollectibleInfo tL_getCollectibleInfo = new TL_fragment.TL_getCollectibleInfo();
+                TL_fragment.TL_inputCollectibleUsername tL_inputCollectibleUsername = new TL_fragment.TL_inputCollectibleUsername();
+                tL_inputCollectibleUsername.username = tL_username.username;
+                tL_getCollectibleInfo.collectible = tL_inputCollectibleUsername;
+                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(tL_getCollectibleInfo, new un7(this, tL_username, (byte) 15)), profileActivity.getClassGuid());
+                return;
+            }
+            return;
+        }
+        profileActivity.z3(null);
+        String str = profileActivity.getMessagesController().N2 + "/" + this.b;
+        TLRPC.Chat chat = profileActivity.F2;
+        if (chat == null || !chat.noforwards) {
+            hm.g(str);
+            profileActivity.M.j(56, 0L, null);
+        }
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
+        textPaint.setColor(textPaint.linkColor);
     }
 }

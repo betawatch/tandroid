@@ -1,53 +1,43 @@
 // default package
 
-import android.os.Build;
-import java.util.Locale;
+import java.util.Iterator;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoSource;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class c11 {
-    public static final /* synthetic */ int a = 0;
+public final /* synthetic */ class c11 implements VideoSink {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    static {
-        if (Build.VERSION.SDK_INT >= 30) {
-            mka.f(30);
-            mka.f(31);
-            mka.f(33);
-            mka.f(1000000);
-        }
+    public /* synthetic */ c11(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static final boolean a() {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 33) {
-            return true;
-        }
-        if (i >= 32) {
-            String str = Build.VERSION.CODENAME;
-            str.getClass();
-            if (!"REL".equals(str)) {
-                Locale locale = Locale.ROOT;
-                String upperCase = str.toUpperCase(locale);
-                upperCase.getClass();
-                Integer num = upperCase.equals("BAKLAVA") ? r1 : null;
-                String upperCase2 = "Tiramisu".toUpperCase(locale);
-                upperCase2.getClass();
-                r1 = upperCase2.equals("BAKLAVA") ? 0 : null;
-                if (num != null) {
-                    if (r1 == null || num.intValue() >= r1.intValue()) {
-                        return true;
-                    }
-                } else if (r1 == null) {
-                    String upperCase3 = str.toUpperCase(locale);
-                    upperCase3.getClass();
-                    String upperCase4 = "Tiramisu".toUpperCase(locale);
-                    upperCase4.getClass();
-                    if (upperCase3.compareTo(upperCase4) >= 0) {
-                        return true;
-                    }
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                d11 d11Var = (d11) obj;
+                VideoSink incomingVideoSink = d11Var.v.a.getIncomingVideoSink(d11Var.a);
+                if (incomingVideoSink != null) {
+                    incomingVideoSink.onFrame(videoFrame);
+                    break;
                 }
-            }
+                break;
+            case 1:
+                Iterator it = ((lu9) obj).a.iterator();
+                while (it.hasNext()) {
+                    ((VideoSink) it.next()).onFrame(videoFrame);
+                }
+                break;
+            default:
+                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
+                break;
         }
-        return false;
     }
 }

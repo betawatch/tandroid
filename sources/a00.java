@@ -1,68 +1,12 @@
 // default package
 
-import android.media.AudioManager;
-import org.telegram.messenger.MediaController;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class a00 implements AudioManager.OnAudioFocusChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-
-    public /* synthetic */ a00(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // android.media.AudioManager.OnAudioFocusChangeListener
-    public final void onAudioFocusChange(int i) {
-        oz ozVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                d00 d00Var = (d00) obj;
-                d00Var.getClass();
-                if (i != -3 && i != -2) {
-                    if (i == -1) {
-                        c74 c74Var = d00Var.c;
-                        if (c74Var != null) {
-                            c74Var.h.b(33, -1, 0).b();
-                        }
-                        d00Var.a();
-                        d00Var.b(1);
-                        break;
-                    } else if (i == 1) {
-                        d00Var.b(2);
-                        c74 c74Var2 = d00Var.c;
-                        if (c74Var2 != null) {
-                            c74Var2.h.b(33, 1, 0).b();
-                            break;
-                        }
-                    } else {
-                        c00.p(i, "Unknown focus change type: ", "AudioFocusManager");
-                        break;
-                    }
-                } else if (i != -2 && ((ozVar = d00Var.d) == null || ozVar.a != 1)) {
-                    d00Var.b(4);
-                    break;
-                } else {
-                    c74 c74Var3 = d00Var.c;
-                    if (c74Var3 != null) {
-                        c74Var3.h.b(33, 0, 0).b();
-                    }
-                    d00Var.b(3);
-                    break;
-                }
-                break;
-            default:
-                MediaController mediaController = (MediaController) obj;
-                String[] strArr = MediaController.W1;
-                if (i != 1) {
-                    mediaController.W = false;
-                    break;
-                }
-                break;
-        }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class a00 extends lz4 {
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 }

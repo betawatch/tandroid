@@ -1,107 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ps2 extends z01 {
-    public final x01 G;
+import android.graphics.Paint;
+import android.util.Pair;
+import java.util.Arrays;
+import java.util.List;
 
-    public ps2(int i, x01 x01Var) {
-        super(i);
-        this.G = x01Var;
-        if (x01Var != x01.a) {
-            if (i >= 1) {
-                return;
-            }
-            bya.a(qd4.n(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
-            throw null;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public abstract class ps2 {
+    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
+    public static final Paint b = new Paint(2);
+
+    public static ns2 a(String str, Integer num, Integer num2) {
+        Pair c;
+        if (str == null || (c = c(str)) == null) {
+            return null;
         }
-        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + s89.a(z01.class).b() + " instead").toString());
+        if (num == null) {
+            num = (Integer) c.first;
+        }
+        os2 os2Var = new os2(num.intValue(), 0);
+        if (num2 == null) {
+            num2 = (Integer) c.second;
+        }
+        os2 os2Var2 = new os2(num2.intValue(), 1);
+        ns2 ns2Var = new ns2();
+        ns2Var.c = os2Var;
+        ns2Var.d = os2Var2;
+        return ns2Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x00b2, code lost:
-    
-        return r8;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object G(Object obj, boolean z) {
-        x01 x01Var = this.G;
-        x01 x01Var2 = x01.c;
-        g9c g9cVar = g9c.a;
-        if (x01Var == x01Var2) {
-            Object d = super.d(obj);
-            return (!(d instanceof oj1) || (d instanceof nj1)) ? d : g9cVar;
+    public static int b(String str) {
+        if (str == null) {
+            return -1;
         }
-        Object obj2 = b11.d;
-        qj1 qj1Var = (qj1) fx.a.getObjectVolatile(this, z01.E);
-        while (true) {
-            long andIncrement = z01.b.getAndIncrement(this);
-            long j = 1152921504606846975L & andIncrement;
-            boolean r = r(andIncrement, false);
-            int i = b11.b;
-            long j2 = i;
-            long j3 = j / j2;
-            int i2 = (int) (j % j2);
-            if (qj1Var.d != j3) {
-                qj1 i3 = i(j3, qj1Var);
-                if (i3 != null) {
-                    qj1Var = i3;
-                } else if (r) {
-                    return new nj1(n());
-                }
-            }
-            int D = D(qj1Var, i2, obj, j, obj2, r);
-            if (D == 0) {
-                qj1Var.b();
-                return g9cVar;
-            }
-            if (D == 1) {
-                break;
-            }
-            if (D != 2) {
-                if (D == 3) {
-                    grb.i("unexpected");
+        return a.indexOf(str.substring(str.length() - 2));
+    }
+
+    public static Pair c(String str) {
+        int i;
+        String[] split;
+        if (str.startsWith("🤝")) {
+            if (str.length() != 2) {
+                if (str.length() == 4) {
+                    i = b(str);
+                    r3 = i >= 0 ? i : -1;
+                    split = str.split("\u200d");
+                    if (split.length == 2 || !split[0].startsWith("🫱") || !split[1].startsWith("🫲")) {
+                        return null;
+                    }
+                    if (split[0].length() != 2 && (split[0].length() != 4 || (i = b(split[0])) < 0)) {
+                        return null;
+                    }
+                    if (split[1].length() == 2 || (split[1].length() == 4 && (r3 = b(split[1])) >= 0)) {
+                        return new Pair(Integer.valueOf(i), Integer.valueOf(r3));
+                    }
                     return null;
                 }
-                if (D == 4) {
-                    if (j < m()) {
-                        qj1Var.b();
-                    }
-                    return new nj1(n());
-                }
-                if (D == 5) {
-                    qj1Var.b();
-                }
-            } else {
-                if (r) {
-                    qj1Var.i();
-                    return new nj1(n());
-                }
-                noc nocVar = obj2 instanceof noc ? (noc) obj2 : null;
-                if (nocVar != null) {
-                    nocVar.a(qj1Var, i2 + i);
-                }
-                f((qj1Var.d * j2) + i2);
             }
+            return new Pair(Integer.valueOf(r3), Integer.valueOf(r3));
         }
-    }
-
-    @Override // z01, o4a
-    public final Object a(zw2 zw2Var, Object obj) {
-        if (G(obj, true) instanceof nj1) {
-            throw n();
-        }
-        return g9c.a;
-    }
-
-    @Override // z01, o4a
-    public final Object d(Object obj) {
-        return G(obj, false);
-    }
-
-    @Override // z01
-    public final boolean u() {
-        return this.G == x01.b;
+        i = -1;
+        split = str.split("\u200d");
+        return split.length == 2 ? null : null;
     }
 }

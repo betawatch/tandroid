@@ -1,90 +1,76 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import java.lang.reflect.Field;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class tk8 extends fic {
-    public final /* synthetic */ xk8 A0;
-    public long x0;
-    public boolean y0;
-    public final sk8 z0;
+public final class tk8 extends bd2 {
+    private final Path Md;
+    public final Paint Nd;
+    public final /* synthetic */ byte[] Od;
+    public final /* synthetic */ int Pd;
+    public final /* synthetic */ int Qd;
+    public final /* synthetic */ vk8 Rd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tk8(xk8 xk8Var, Context context) {
-        super(context);
-        this.A0 = xk8Var;
-        try {
-            Field declaredField = fic.class.getDeclaredField("r");
-            declaredField.setAccessible(true);
-            sk8 sk8Var = new sk8(this, getContext());
-            this.z0 = sk8Var;
-            declaredField.set(this, sk8Var);
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
+    public tk8(vk8 vk8Var, Context context, int i, wqb wqbVar, byte[] bArr, int i2, int i3) {
+        super(context, i, false, null, wqbVar);
+        this.Rd = vk8Var;
+        this.Od = bArr;
+        this.Pd = i2;
+        this.Qd = i3;
+        this.Md = new Path();
+        this.Nd = new Paint(1);
     }
 
-    public final boolean A(MotionEvent motionEvent) {
-        sk8 sk8Var;
-        if (motionEvent.getAction() == 0) {
-            this.x0 = System.currentTimeMillis();
-            return true;
-        }
-        if (motionEvent.getAction() == 1) {
-            if (System.currentTimeMillis() - this.x0 <= ViewConfiguration.getTapTimeout() && (sk8Var = this.z0) != null && sk8Var.isFinished()) {
-                this.y0 = true;
-                float x = motionEvent.getX();
-                float width = getWidth() * 0.45f;
-                xk8 xk8Var = this.A0;
-                int i = xk8Var.A1;
-                if (x <= width) {
-                    int i2 = i - 1;
-                    if (i2 >= 0) {
-                        x(i2, true);
-                    }
-                } else if (i + 1 < xk8Var.n1.size()) {
-                    x(xk8Var.A1 + 1, true);
-                }
-                this.y0 = false;
-                return false;
-            }
-        } else if (motionEvent.getAction() == 3) {
-            this.x0 = -1L;
-        }
-        return false;
+    @Override // bd2
+    public final void j1(Canvas canvas) {
+        this.S4 = 0;
+        this.T4 = this.Q4.size() - 1;
+        this.U4 = (-hm.L(7.0f)) * this.Rd.E;
+        super.j1(canvas);
     }
 
-    @Override // fic, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        try {
-            A(motionEvent);
-            return super.onInterceptTouchEvent(motionEvent);
-        } catch (Exception unused) {
-            return false;
+    @Override // bd2, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        int Y1 = Y1(this.Od);
+        float X1 = X1(Y1);
+        float W1 = W1(Y1);
+        RectF rectF = hm.P;
+        rectF.set(getPollButtonsLeft(), X1, getPollButtonsRight(), W1);
+        float f = rectF.top;
+        float L = hm.L(3.0f);
+        vk8 vk8Var = this.Rd;
+        rectF.top = hm.R1(L, vk8Var.W ? -hm.L(3.0f) : 0.0f, vk8Var.E) + f;
+        float f2 = rectF.bottom;
+        boolean z = vk8Var.W;
+        float L2 = hm.L(3.0f);
+        if (!z) {
+            L2 = hm.R1(L2, 0.0f, vk8Var.E);
         }
+        rectF.bottom = f2 + L2;
+        this.Md.rewind();
+        this.Md.addRoundRect(rectF, hm.L(8.0f), hm.L(8.0f), Path.Direction.CW);
+        Paint paint = this.Nd;
+        paint.setColor(0);
+        paint.setShadowLayer(hm.L(2.0f), 0.0f, hm.L(0.66f), brb.p1(vk8Var.E * 0.2f, -16777216));
+        canvas.drawRoundRect(rectF, hm.L(8.0f), hm.L(8.0f), paint);
+        canvas.clipPath(this.Md);
+        d1(canvas);
+        canvas.restore();
     }
 
-    @Override // fic, android.view.View
+    @Override // bd2, android.view.View
     public final void onMeasure(int i, int i2) {
-        int L = hl.L(100.0f);
-        if (getChildCount() > 0) {
-            getChildAt(0).measure(i, 0);
-            L = getChildAt(0).getMeasuredHeight();
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(L + this.A0.F1, TLObject.FLAG_30));
+        setMeasuredDimension(this.Pd, this.Qd);
     }
 
-    @Override // fic, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.A0.v1) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent) || A(motionEvent);
+    @Override // bd2, android.view.View
+    public final void setPressed(boolean z) {
     }
 }

@@ -1,54 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import java.io.File;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class p1f {
-    public static go4 e(go4[] go4VarArr, int i) {
-        int i2 = (i & 1) == 0 ? 400 : 700;
-        boolean z = (i & 2) != 0;
-        go4 go4Var = null;
-        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        for (go4 go4Var2 : go4VarArr) {
-            int abs = (Math.abs(go4Var2.c - i2) << 1) + (go4Var2.d == z ? 0 : 1);
-            if (go4Var == null || i3 > abs) {
-                go4Var = go4Var2;
-                i3 = abs;
-            }
-        }
-        return go4Var;
-    }
+public final class p1f {
+    public final d9f a;
+    public final e1f b;
+    public final t0f c;
+    public final b5f d;
+    public final q4f e;
+    public final oxd f;
 
-    public abstract Typeface a(Context context, co4 co4Var, Resources resources, int i);
-
-    public abstract Typeface b(Context context, go4[] go4VarArr, int i);
-
-    public Typeface c(Context context, List list, int i) {
-        throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");
-    }
-
-    public Typeface d(Context context, Resources resources, int i, String str, int i2) {
-        File c = r1f.c(context);
-        Typeface typeface = null;
-        if (c == null) {
-            return null;
-        }
-        try {
-            if (r1f.a(c, resources, i)) {
-                typeface = Typeface.createFromFile(c.getPath());
-            }
-        } catch (RuntimeException unused) {
-        } catch (Throwable th) {
-            c.delete();
-            throw th;
-        }
-        c.delete();
-        return typeface;
+    public /* synthetic */ p1f(eq eqVar) {
+        this.a = (d9f) eqVar.a;
+        this.b = (e1f) eqVar.b;
+        this.c = (t0f) eqVar.c;
+        this.d = (b5f) eqVar.d;
+        this.e = (q4f) eqVar.e;
+        this.f = (oxd) eqVar.f;
     }
 }

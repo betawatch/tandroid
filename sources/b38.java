@@ -1,22 +1,29 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b38 implements fe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f38 b;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class b38 extends c4 {
-    public static final Parcelable.Creator<b38> CREATOR = new m9d(13);
-    public int a;
-    public String b;
+    public /* synthetic */ b38(f38 f38Var, byte b) {
+        this.a = b;
+        this.b = f38Var;
+    }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        int i2 = this.a;
-        bye.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        bye.l(parcel, 3, this.b);
-        bye.s(parcel, r);
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        byte b = this.a;
+        f38 f38Var = this.b;
+        switch (b) {
+            case 0:
+                f38Var.c(true);
+                f38Var.R.N1(null, 0, true);
+                break;
+            default:
+                f38Var.c(true);
+                f38Var.R.finishFragment();
+                break;
+        }
     }
 }

@@ -1,18 +1,44 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public interface wy4 {
-    int a();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wy4 implements rfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rz4 b;
 
-    void d(float f, float f2, int i, Canvas canvas, RectF rectF);
+    public /* synthetic */ wy4(rz4 rz4Var, byte b) {
+        this.a = b;
+        this.b = rz4Var;
+    }
 
-    int f();
-
-    int g();
-
-    boolean h();
+    @Override // rfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        rz4 rz4Var = this.b;
+        switch (b) {
+            case 0:
+                rz4Var.u2.setTitleMinSideInset(hm.L(6.0f) + ((Integer) obj).intValue());
+                break;
+            default:
+                List list = (List) obj;
+                if (rz4Var.getContext() != null && !rz4Var.J) {
+                    ArrayList c = oo0.c(1, list);
+                    rz4Var.U1 = c;
+                    List d = oo0.d(c);
+                    rz4Var.U1 = d;
+                    if (!((ArrayList) d).isEmpty()) {
+                        rz4Var.c1();
+                        ncc nccVar = rz4Var.T1;
+                        if (nccVar != null) {
+                            nccVar.O(true);
+                            break;
+                        }
+                    }
+                }
+                break;
+        }
+    }
 }

@@ -1,39 +1,28 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.List;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class qg5 extends wg0 {
-    public int h;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class qg5 extends TextView {
+    public boolean a;
 
-    @Override // e74
-    public final void b(long j, long j2, long j3, List list, gm6[] gm6VarArr) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (a(this.h, elapsedRealtime)) {
-            for (int i = this.b - 1; i >= 0; i--) {
-                if (!a(i, elapsedRealtime)) {
-                    this.h = i;
-                    return;
-                }
-            }
-            grb.g();
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.a) {
+            canvas.drawLine(0.0f, getHeight() - 1, getWidth(), getHeight() - 1, brb.j0);
         }
     }
 
-    @Override // e74
-    public final int d() {
-        return this.h;
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), hm.L(48.0f) + 1);
     }
 
-    @Override // e74
-    public final int o() {
-        return 0;
-    }
-
-    @Override // e74
-    public final Object r() {
-        return null;
+    public void setNeedDivider(boolean z) {
+        this.a = z;
     }
 }

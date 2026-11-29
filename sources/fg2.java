@@ -1,72 +1,59 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_account;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fg2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mg2 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class fg2 implements fo6 {
+    public long a;
+    public long b;
+    public boolean c;
+    public Object d;
+    public Object e;
 
-    public /* synthetic */ fg2(mg2 mg2Var, byte b) {
-        this.a = b;
-        this.b = mg2Var;
+    public final void a(long j) {
+        this.a = j;
+        if (this.c) {
+            ((vjb) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mg2 mg2Var = this.b;
-        switch (b) {
-            case 0:
-                mg2Var.K.manage_stories = !r1.manage_stories;
-                mg2Var.c.g3.O(true);
-                mg2Var.Z(true);
-                break;
-            case 1:
-                TL_account.TL_businessBotRights tL_businessBotRights = mg2Var.K;
-                tL_businessBotRights.transfer_stars = true;
-                tL_businessBotRights.transfer_and_upgrade_gifts = true;
-                tL_businessBotRights.change_gift_settings = true;
-                tL_businessBotRights.sell_gifts = true;
-                tL_businessBotRights.view_gifts = true;
-                mg2Var.c.g3.O(true);
-                mg2Var.Z(true);
-                break;
-            case 2:
-                TL_account.TL_businessBotRights tL_businessBotRights2 = mg2Var.K;
-                tL_businessBotRights2.edit_username = true;
-                tL_businessBotRights2.edit_profile_photo = true;
-                tL_businessBotRights2.edit_bio = true;
-                tL_businessBotRights2.edit_name = true;
-                mg2Var.c.g3.O(true);
-                mg2Var.Z(true);
-                break;
-            case 3:
-                mg2Var.c.g3.O(true);
-                mg2Var.Z(true);
-                break;
-            default:
-                String obj = mg2Var.f.getText().toString();
-                String str = mg2Var.E;
-                if (str == null || !TextUtils.equals(str, obj)) {
-                    mg2Var.y = false;
-                    if (!TextUtils.isEmpty(obj)) {
-                        sv9 sv9Var = mg2Var.d;
-                        mg2Var.E = obj;
-                        int i = mg2Var.F;
-                        mg2Var.F = i + 1;
-                        sv9Var.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
-                        break;
-                    } else {
-                        mg2Var.E = null;
-                        mg2Var.d.b();
-                        mg2Var.c.g3.O(true);
-                        break;
-                    }
-                }
-                break;
+    public final void b() {
+        if (this.c) {
+            return;
         }
+        ((vjb) this.d).getClass();
+        this.b = SystemClock.elapsedRealtime();
+        this.c = true;
+    }
+
+    @Override // fo6
+    public final void c(zh8 zh8Var) {
+        if (this.c) {
+            a(g());
+        }
+        this.e = zh8Var;
+    }
+
+    @Override // fo6
+    public final zh8 f() {
+        return (zh8) this.e;
+    }
+
+    @Override // fo6
+    public final long g() {
+        long j = this.a;
+        if (!this.c) {
+            return j;
+        }
+        ((vjb) this.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
+        return (((zh8) this.e).a == 1.0f ? ifc.T(elapsedRealtime) : elapsedRealtime * r6.c) + j;
+    }
+
+    @Override // fo6
+    public final boolean h() {
+        return false;
     }
 }

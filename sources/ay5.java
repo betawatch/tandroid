@@ -1,27 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ay5 implements pt2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hc8 b;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ ay5(hc8 hc8Var, byte b) {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ay5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fy5 b;
+    public final /* synthetic */ TLRPC.TL_chatInviteJoinResultWebView c;
+    public final /* synthetic */ long d;
+
+    public /* synthetic */ ay5(fy5 fy5Var, TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView, long j, byte b) {
         this.a = b;
-        this.b = hc8Var;
+        this.b = fy5Var;
+        this.c = tL_chatInviteJoinResultWebView;
+        this.d = j;
     }
 
-    @Override // pt2
-    public final void accept(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        hc8 hc8Var = this.b;
-        Integer num = (Integer) obj;
+        TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView = this.c;
+        fy5 fy5Var = this.b;
         switch (b) {
             case 0:
-                hc8Var.m0(num);
+                ye7.t1(fy5Var.a).k4(tL_chatInviteJoinResultWebView.users, false);
+                br0.b(fy5Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
                 break;
             default:
-                hc8Var.l0(num);
+                ye7.t1(fy5Var.a).k4(tL_chatInviteJoinResultWebView.users, false);
+                br0.b(fy5Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
                 break;
         }
     }

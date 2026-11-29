@@ -1,131 +1,85 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class vn5 implements l12 {
-    public final /* synthetic */ zn5 a;
+public final class vn5 extends Drawable {
+    public byte[] a;
+    public final Paint b = new Paint();
+    public final int[] c = {-1, -2758925, -13805707, -13657655};
 
-    public vn5(zn5 zn5Var) {
-        this.a = zn5Var;
-    }
-
-    @Override // l12
-    public final boolean E0() {
-        return false;
-    }
-
-    @Override // l12
-    public final void O0(vq0 vq0Var) {
-        vq0Var.run();
-    }
-
-    @Override // l12
-    public final void R() {
-        this.a.q();
-    }
-
-    @Override // l12
-    public final void V() {
-        hl.t1(this.a.a.getFragmentView().findFocus());
-    }
-
-    @Override // l12
-    public final boolean o() {
-        return false;
-    }
-
-    @Override // l12
-    public final void z0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        n12 n12Var;
-        zn5 zn5Var = this.a;
-        e eVar = zn5Var.a;
-        if (eVar == null || eVar.getParentActivity() == null || (n12Var = zn5Var.c) == null) {
-            return;
-        }
-        if (i != 8 && i != 7) {
-            n12Var.I(i);
-            if (i == 0) {
-                zn5Var.l();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte[] bArr = this.a;
+        if (bArr != null) {
+            int length = bArr.length;
+            int[] iArr = this.c;
+            Paint paint = this.b;
+            if (length == 16) {
+                float floor = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 8.0f);
+                float f = 8.0f * floor;
+                float f2 = bq1.f(getBounds().width(), f, 2.0f, 0.0f);
+                float f3 = bq1.f(getBounds().height(), f, 2.0f, 0.0f);
+                int i = 0;
+                for (int i2 = 0; i2 < 8; i2++) {
+                    int i3 = 0;
+                    while (i3 < 8) {
+                        int i4 = i + 2;
+                        paint.setColor(iArr[Math.abs((this.a[i / 8] >> (i % 8)) & 3) % 4]);
+                        float f4 = (i3 * floor) + f2;
+                        float f5 = i2 * floor;
+                        canvas.drawRect(f4, f5 + f3, f4 + floor, f5 + floor + f3, paint);
+                        i3++;
+                        i = i4;
+                    }
+                }
                 return;
             }
-            return;
-        }
-        HashMap<Object, Object> selectedPhotos = n12Var.d2.getSelectedPhotos();
-        ArrayList<Object> selectedPhotosOrder = zn5Var.c.d2.getSelectedPhotosOrder();
-        ArrayList arrayList = new ArrayList();
-        boolean z5 = false;
-        for (int i4 = 0; i4 < selectedPhotosOrder.size(); i4++) {
-            Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-            q7a q7aVar = new q7a();
-            arrayList.add(q7aVar);
-            if (obj instanceof no6) {
-                no6 no6Var = (no6) obj;
-                String str = no6Var.h;
-                if (str != null) {
-                    q7aVar.c = str;
-                } else {
-                    q7aVar.c = no6Var.I;
+            float floor2 = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 12.0f);
+            float f6 = 12.0f * floor2;
+            float f7 = bq1.f(getBounds().width(), f6, 2.0f, 0.0f);
+            float f8 = bq1.f(getBounds().height(), f6, 2.0f, 0.0f);
+            int i5 = 0;
+            int i6 = 0;
+            while (i6 < 12) {
+                int i7 = i5;
+                for (int i8 = 0; i8 < 12; i8++) {
+                    paint.setColor(iArr[Math.abs((this.a[i7 / 8] >> (i7 % 8)) & 3) % 4]);
+                    float f9 = (i8 * floor2) + f7;
+                    float f10 = i6 * floor2;
+                    canvas.drawRect(f9, f10 + f8, f9 + floor2, f10 + floor2 + f8, paint);
+                    i7 += 2;
                 }
-                q7aVar.e = no6Var.c;
-                q7aVar.f = no6Var.g;
-                q7aVar.k = no6Var.s;
-                q7aVar.p = no6Var.d();
-                q7aVar.o = no6Var.b;
-                q7aVar.z = no6Var.m;
-                q7aVar.q = true;
-                CharSequence charSequence = no6Var.a;
-                q7aVar.d = charSequence != null ? charSequence.toString() : null;
-                q7aVar.i = no6Var.n;
-                q7aVar.j = no6Var.r;
-                q7aVar.h = no6Var.x;
-                TLRPC.VideoSize videoSize = no6Var.S;
-                q7aVar.v = videoSize;
-                z5 = videoSize instanceof TLRPC.TL_videoSizeEmojiMarkup;
-            } else if (obj instanceof ro6) {
-                ro6 ro6Var = (ro6) obj;
-                String str2 = ro6Var.h;
-                if (str2 != null) {
-                    q7aVar.c = str2;
-                } else {
-                    q7aVar.l = ro6Var;
-                }
-                q7aVar.e = ro6Var.c;
-                q7aVar.f = ro6Var.g;
-                q7aVar.k = ro6Var.s;
-                CharSequence charSequence2 = ro6Var.I;
-                q7aVar.d = charSequence2 != null ? charSequence2.toString() : null;
-                q7aVar.i = ro6Var.n;
-                q7aVar.j = ro6Var.r;
-                q7aVar.h = ro6Var.x;
-                TLRPC.BotInlineResult botInlineResult = ro6Var.N;
-                if (botInlineResult != null && ro6Var.H) {
-                    q7aVar.m = botInlineResult;
-                    q7aVar.n = ro6Var.O;
-                }
-                System.currentTimeMillis();
+                i6++;
+                i5 = i7;
             }
         }
-        zn5Var.e(arrayList, z5);
-        if (i != 8) {
-            zn5Var.c.a(true);
-        }
     }
 
-    @Override // l12
-    public final void e0(Object obj) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return hm.L(32.0f);
     }
 
-    @Override // l12
-    public final void i0(TLRPC.User user) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return hm.L(32.0f);
     }
 
-    @Override // l12
-    public final void f0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,26 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class bs extends ka {
-    public final String c;
-    public final byte d;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.view.View;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public bs(int i, int i2, String str) {
-        super(i, false);
-        this.d = i2;
-        this.c = str;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class bs implements View.OnClickListener {
+    public final View a;
+    public final String b;
+    public Method c;
+    public Context d;
+
+    public bs(View view, String str) {
+        this.a = view;
+        this.b = str;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        String str;
+        Method method;
+        Method method2 = this.c;
+        if (method2 == null) {
+            View view2 = this.a;
+            Context context = view2.getContext();
+            while (true) {
+                String str2 = this.b;
+                if (context == null) {
+                    int id = view2.getId();
+                    if (id == -1) {
+                        str = "";
+                    } else {
+                        str = " with id '" + view2.getContext().getResources().getResourceEntryName(id) + "'";
+                    }
+                    StringBuilder p = um8.p("Could not find method ", str2, "(View) in a parent or ancestor Context for android:onClick attribute defined on view ");
+                    p.append(view2.getClass());
+                    p.append(str);
+                    throw new IllegalStateException(p.toString());
+                }
+                try {
+                    if (!context.isRestricted() && (method = context.getClass().getMethod(str2, View.class)) != null) {
+                        this.c = method;
+                        this.d = context;
+                        method2 = method;
+                        break;
+                    }
+                } catch (NoSuchMethodException unused) {
+                }
+                context = context instanceof ContextWrapper ? ((ContextWrapper) context).getBaseContext() : null;
+            }
         }
-        if (obj == null || bs.class != obj.getClass()) {
-            return false;
+        try {
+            method2.invoke(this.d, view);
+        } catch (IllegalAccessException e) {
+            et3.f("Could not execute non-public method for android:onClick", e);
+        } catch (InvocationTargetException e2) {
+            et3.f("Could not execute method for android:onClick", e2);
         }
-        bs bsVar = (bs) obj;
-        return this.d == bsVar.d && this.c.equals(bsVar.c);
     }
 }

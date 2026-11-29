@@ -1,38 +1,23 @@
 // default package
 
-import android.content.DialogInterface;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.LaunchActivity;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class z74 {
+    public final /* synthetic */ f84 a;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class z74 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int[] c;
-
-    public /* synthetic */ z74(byte b, int i, int[] iArr) {
-        this.a = b;
-        this.b = i;
-        this.c = iArr;
+    public z74(f84 f84Var) {
+        this.a = f84Var;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int[] iArr = this.c;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ExternalActionActivity.y;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                break;
-            default:
-                String str = LaunchActivity.C1;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                break;
+    public final void a() {
+        f84 f84Var = this.a;
+        if (!f84Var.M) {
+            if (f84Var.U) {
+                f84Var.T.getClass();
+            } else if (!f84Var.k0) {
+                return;
+            }
         }
+        f84Var.h.h(2);
     }
 }

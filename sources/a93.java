@@ -1,137 +1,205 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.io.Serializable;
 import java.util.Iterator;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class a93 extends e {
-    public static final int[][] r = {new int[]{-14899731, -15431455}, new int[]{-11154873, -14175180}, new int[]{-11565578, -13276952}, new int[]{-1007845, -1996271}, new int[]{-765355, -2148011}, new int[]{-3903756, -6335009}, new int[]{-13451058, -14836538}};
-    public static final int[] s = {aob.Yj, aob.Zj, aob.ck, aob.bk, aob.ak, aob.gk, aob.hk};
-    public static final int[] w = {R.drawable.msg_filled_data_videos, R.drawable.msg_filled_data_files, R.drawable.msg_filled_data_photos, R.drawable.msg_filled_data_messages, R.drawable.msg_filled_data_music, R.drawable.msg_filled_data_voice, R.drawable.msg_filled_data_calls};
-    public static final int[] x = {2131748513, 2131748522, 2131748517, 2131748203, 2131748519, 2131748529, 2131752576};
-    public static final int[] y = {2, 5, 4, 1, 7, 3, 0};
-    public vic a;
-    public uic b;
-    public FrameLayout c;
-    public View d;
-    public final r89 e;
-    public boolean f;
-    public int h;
-    public int n;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class a93 extends yib implements ws4 {
+    public Object a;
+    public Serializable b;
+    public Object c;
+    public Object d;
+    public Iterator e;
+    public int f;
+    public byte h;
+    public final /* synthetic */ w93 n;
+    public final /* synthetic */ nba r;
 
-    public a93() {
-        super(null);
-        this.e = new r89(0, false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a93(w93 w93Var, nba nbaVar, fy2 fy2Var) {
+        super(1, fy2Var);
+        this.n = w93Var;
+        this.r = nbaVar;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ob6.M0(2131748052, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new kg2(this, (byte) 11));
-        b6 b6Var = new b6(context, (byte) 10);
-        yob.h(aob.a7, null, b6Var);
-        vic vicVar = new vic(context, null);
-        this.a = vicVar;
-        vicVar.setAdapter(new mm2(this, (byte) 2));
-        this.c = new FrameLayout(context);
-        this.b = this.a.l(-2, true);
-        b6Var.addView(this.a, tre.e(-1, -1, jn7.D1));
-        View view = new View(context);
-        this.d = view;
-        b6Var.addView(view, tre.e(-1, 0, 48));
-        this.d.getLayoutParams().height = hl.L(44.0f) + a.getCurrentActionBarHeight() + this.h;
-        this.c.setTranslationY(eg0.f(this.h) - hl.L(9.66f));
-        this.c.addView(this.b, tre.c(48.0f, -1));
-        this.c.setPadding(hl.L(4.0f), hl.L(4.0f), hl.L(4.0f), hl.L(4.0f));
-        FrameLayout frameLayout = this.c;
-        jl0 c = getBaseSimpleGlass().c.c(this.c, null, false);
-        c.p(dtd.l(this.resourceProvider));
-        c.q(hl.L(9.66f));
-        c.r(hl.L(18.0f));
-        frameLayout.setBackground(c);
-        eg0 baseSimpleGlass = getBaseSimpleGlass();
-        vic vicVar2 = this.a;
-        jla jlaVar = this.simpleActionBar;
-        vnb vnbVar = this.resourceProvider;
-        baseSimpleGlass.m = b6Var;
-        baseSimpleGlass.n = vicVar2;
-        baseSimpleGlass.a.c(vicVar2);
-        baseSimpleGlass.j(b6Var, jlaVar, vnbVar);
-        getBaseSimpleGlass().o = new dg0(this, b6Var, (byte) 4);
-        getBaseSimpleGlass().n = null;
-        b6Var.addView(this.c, tre.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
-        this.d.setBackground(getBaseSimpleGlass().a(this.d));
-        this.simpleActionBar.setBackground(null);
-        this.fragmentView = b6Var;
-        return b6Var;
+    @Override // qg0
+    public final fy2 create(fy2 fy2Var) {
+        return new a93(this.n, this.r, fy2Var);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final vnb getResourceProvider() {
-        return null;
+    @Override // ws4
+    public final Object invoke(Object obj) {
+        return ((a93) create((fy2) obj)).invokeSuspend(icc.a);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return !this.f ? super.isLightStatusBar() : hl.B(aob.w0(null, aob.w8, false)) > 0.721f;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        if (motionEvent != null) {
-            if (motionEvent.getY() <= hl.L(48.0f) + a.getCurrentActionBarHeight()) {
-                return true;
+    /* JADX WARN: Removed duplicated region for block: B:18:0x00e5  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0100  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x00ea  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x00a5  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00d8  */
+    @Override // qg0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        am7 cm7Var;
+        eb9 eb9Var;
+        hb9 hb9Var;
+        hb9 hb9Var2;
+        Iterator it;
+        am7 am7Var;
+        eb9 eb9Var2;
+        hb9 hb9Var3;
+        z83 z83Var;
+        cm7 cm7Var2;
+        hb9 hb9Var4;
+        eb9 eb9Var3;
+        Object obj2;
+        int hashCode;
+        Object b;
+        Object obj3;
+        byte b2 = this.h;
+        nba nbaVar = this.r;
+        w93 w93Var = this.n;
+        bz2 bz2Var = bz2.a;
+        if (b2 == 0) {
+            w0f.b(obj);
+            cm7Var = new cm7();
+            eb9Var = new eb9();
+            hb9Var = new hb9();
+            this.a = cm7Var;
+            this.b = eb9Var;
+            this.c = hb9Var;
+            this.d = hb9Var;
+            this.h = (byte) 1;
+            obj = w93Var.h(true, this);
+            if (obj != bz2Var) {
+                hb9Var2 = hb9Var;
             }
+            return bz2Var;
         }
-        return this.a.getCurrentPosition() == 0;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        this.h = i2;
-        this.n = i4;
-        this.c.setTranslationY(eg0.f(i2) - hl.L(9.66f));
-        this.d.getLayoutParams().height = hl.L(44.0f) + a.getCurrentActionBarHeight() + this.h;
-        Iterator it = this.e.iterator();
-        while (it.hasNext()) {
-            x83 x83Var = (x83) it.next();
-            a93 a93Var = x83Var.w3;
-            eg0.g(x83Var, a93Var.h, a93Var.n, hl.L(42.0f) + a.getCurrentActionBarHeight(), 0);
+        if (b2 != 1) {
+            if (b2 != 2) {
+                if (b2 != 3) {
+                    if (b2 != 4) {
+                        okb.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    hashCode = this.f;
+                    obj3 = this.a;
+                    w0f.b(obj);
+                    return new s73(hashCode, ((Number) obj).intValue(), obj3);
+                }
+                Object obj4 = (am7) this.c;
+                hb9Var4 = (hb9) this.b;
+                eb9Var3 = (eb9) this.a;
+                w0f.b(obj);
+                obj2 = obj4;
+                try {
+                    eb9Var3.a = true;
+                    ((cm7) obj2).f(null);
+                    Object obj5 = hb9Var4.a;
+                    hashCode = obj5 == null ? obj5.hashCode() : 0;
+                    it5 c = w93Var.c();
+                    this.a = obj5;
+                    this.b = null;
+                    this.c = null;
+                    this.f = hashCode;
+                    this.h = (byte) 4;
+                    b = c.b(this);
+                    if (b != bz2Var) {
+                        obj = b;
+                        obj3 = obj5;
+                        return new s73(hashCode, ((Number) obj).intValue(), obj3);
+                    }
+                    return bz2Var;
+                } catch (Throwable th) {
+                    ((cm7) obj2).f(null);
+                    throw th;
+                }
+            }
+            it = this.e;
+            z83Var = (z83) this.d;
+            hb9Var3 = (hb9) this.c;
+            eb9Var2 = (eb9) this.b;
+            am7Var = (am7) this.a;
+            w0f.b(obj);
+            while (it.hasNext()) {
+                kt4 kt4Var = (kt4) it.next();
+                this.a = am7Var;
+                this.b = eb9Var2;
+                this.c = hb9Var3;
+                this.d = z83Var;
+                this.e = it;
+                this.h = (byte) 2;
+                if (kt4Var.invoke(z83Var, this) == bz2Var) {
+                    break;
+                }
+            }
+            hb9Var2 = hb9Var3;
+            eb9Var = eb9Var2;
+            cm7Var = am7Var;
+            nbaVar.c = null;
+            this.a = eb9Var;
+            this.b = hb9Var2;
+            this.c = cm7Var;
+            this.d = null;
+            this.e = null;
+            this.h = (byte) 3;
+            cm7Var2 = (cm7) cm7Var;
+            if (cm7Var2.d(this) != bz2Var) {
+                hb9Var4 = hb9Var2;
+                eb9Var3 = eb9Var;
+                obj2 = cm7Var2;
+                eb9Var3.a = true;
+                ((cm7) obj2).f(null);
+                Object obj52 = hb9Var4.a;
+                if (obj52 == null) {
+                }
+                it5 c2 = w93Var.c();
+                this.a = obj52;
+                this.b = null;
+                this.c = null;
+                this.f = hashCode;
+                this.h = (byte) 4;
+                b = c2.b(this);
+                if (b != bz2Var) {
+                }
+            }
+            return bz2Var;
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationProgress(boolean z, float f) {
-        if (f > 0.5f && !this.f) {
-            this.f = true;
-            jn7.e().k(jn7.u4, new Object[0]);
+        hb9Var = (hb9) this.d;
+        hb9Var2 = (hb9) this.c;
+        eb9Var = (eb9) this.b;
+        cm7Var = (am7) this.a;
+        w0f.b(obj);
+        hb9Var.a = ((s73) obj).b;
+        z83 z83Var2 = new z83(cm7Var, eb9Var, hb9Var2, w93Var);
+        List list = (List) nbaVar.c;
+        if (list != null) {
+            it = list.iterator();
+            am7Var = cm7Var;
+            eb9Var2 = eb9Var;
+            hb9Var3 = hb9Var2;
+            z83Var = z83Var2;
+            while (it.hasNext()) {
+            }
+            hb9Var2 = hb9Var3;
+            eb9Var = eb9Var2;
+            cm7Var = am7Var;
         }
-        super.onTransitionAnimationProgress(z, f);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
-    }
-
-    public final void x0() {
-        View currentView = this.a.getCurrentView();
-        if (currentView instanceof x83) {
-            x83 x83Var = (x83) currentView;
-            x83Var.g1(new t83(x83Var), 700, true);
+        nbaVar.c = null;
+        this.a = eb9Var;
+        this.b = hb9Var2;
+        this.c = cm7Var;
+        this.d = null;
+        this.e = null;
+        this.h = (byte) 3;
+        cm7Var2 = (cm7) cm7Var;
+        if (cm7Var2.d(this) != bz2Var) {
         }
+        return bz2Var;
     }
 }

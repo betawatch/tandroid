@@ -1,49 +1,80 @@
 // default package
 
-import android.os.Parcel;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ekd {
-    public byte a;
-    public Object b;
+public final class ekd extends xcc implements ListIterator {
+    public final int b;
+    public int c;
+    public final pkd d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ekd(int i, Object obj) {
-        this.a = i;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ekd(pkd pkdVar, int i) {
+        super((byte) 8);
+        int size = pkdVar.size();
+        if (i < 0 || i > size) {
+            et3.g(mcf.c(i, size, "index"));
+            throw null;
+        }
+        this.b = size;
+        this.c = i;
+        this.d = pkdVar;
     }
 
-    public final String a(ybf ybfVar) {
-        cnd cndVar = (cnd) this.b;
-        byte b = this.a;
-        try {
-            if (cndVar.E == null) {
-                throw null;
-            }
-            sed sedVar = cndVar.E;
-            String packageName = cndVar.C.getPackageName();
-            String str = b != 2 ? b != 3 ? b != 4 ? b != 5 ? b != 6 ? "QUERY_PRODUCT_DETAILS_ASYNC" : "START_CONNECTION" : "IS_FEATURE_SUPPORTED" : "CONSUME_ASYNC" : "ACKNOWLEDGE_PURCHASE" : "LAUNCH_BILLING_FLOW";
-            mmd mmdVar = new mmd(ybfVar);
-            wdd wddVar = (wdd) sedVar;
-            Parcel X = wddVar.X();
-            X.writeString(packageName);
-            X.writeString(str);
-            int i = udd.a;
-            X.writeStrongBinder(mmdVar);
-            try {
-                wddVar.b.transact(1, X, null, 1);
-                X.recycle();
-                return "billingOverrideService.getBillingOverride";
-            } catch (Throwable th) {
-                X.recycle();
-                throw th;
-            }
-        } catch (Exception e) {
-            cndVar.E(95, 28, hod.p);
-            old.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
-            ybfVar.a(0);
-            return "billingOverrideService.getBillingOverride";
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            no5.n();
+            return null;
         }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            no5.n();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

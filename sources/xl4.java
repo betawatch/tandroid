@@ -1,372 +1,1089 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.content.SharedPreferences;
-import android.graphics.Point;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.SurfaceTexture;
-import android.os.Build;
-import android.provider.Settings;
-import android.view.ScaleGestureDetector;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import android.text.TextPaint;
 import android.view.View;
-import android.view.WindowManager;
-import android.widget.ImageView;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import java.util.HashSet;
+import java.util.Random;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class xl4 {
-    public static final bma W = new bma(new xi4((byte) 6), new xi4((byte) 7));
-    public static final bma X = new bma(new xi4((byte) 8), new xi4((byte) 9));
-    public int A;
-    public int B;
-    public float E;
-    public float F;
-    public vpa G;
-    public vpa H;
-    public cz9 J;
-    public boolean K;
-    public float L;
-    public float M;
-    public boolean N;
-    public boolean O;
-    public boolean P;
-    public AnimatorSet Q;
-    public boolean R;
-    public final me8 a;
-    public final je8 b;
-    public final Activity c;
-    public final boolean d;
-    public WindowManager e;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public wl4 j;
-    public pl4 k;
-    public ne8 l;
-    public View m;
-    public ImageView n;
-    public pl4 o;
-    public ImageView p;
-    public vl4 q;
-    public ul4 r;
-    public ScaleGestureDetector s;
-    public xh4 t;
-    public boolean u;
-    public boolean v;
-    public View w;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public class xl4 extends View implements tqb {
+    public boolean E;
+    public int F;
+    public int G;
+    public int H;
+    public int I;
+    public int J;
+    public int K;
+    public int L;
+    public final wqb M;
+    public float[] N;
+    public Paint O;
+    public int P;
+    public int Q;
+    public float R;
+    public xl4 S;
+    public boolean T;
+    public float U;
+    public int a;
+    public LinearGradient b;
+    public final Paint c;
+    public final Paint d;
+    public long e;
+    public int f;
+    public final Matrix h;
+    public final RectF n;
+    public int r;
+    public int s;
+    public int w;
     public boolean x;
-    public ValueAnimator y;
-    public boolean z;
-    public final WindowManager.LayoutParams f = new WindowManager.LayoutParams();
-    public float C = 1.0f;
-    public float D = 1.4f;
-    public final rec I = new rec(false);
-    public final float[] S = new float[2];
-    public final nl4 T = new nl4(this, 2);
-    public final ql4 U = new ql4(this, 0 == true ? 1 : 0);
-    public final ql4 V = new ql4(this, 1);
+    public boolean y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xl4(me8 me8Var, Activity activity) {
-        this.a = me8Var;
-        je8 je8Var = me8Var.a;
-        this.b = je8Var;
-        this.c = activity;
-        this.d = je8Var.S() == 1;
+    public xl4(Context context, wqb wqbVar) {
+        super(context);
+        this.c = new Paint();
+        this.d = new Paint();
+        this.n = new RectF();
+        this.x = true;
+        this.I = brb.G8;
+        this.J = brb.i6;
+        this.K = -1;
+        this.L = 1;
+        this.M = wqbVar;
+        this.h = new Matrix();
     }
 
-    public static float e(float f, float f2) {
-        return ete.a(f, n(), (hl.q.y - f2) - n());
+    public final float a(float f) {
+        return nd6.a0 ? getMeasuredWidth() - f : f;
     }
 
-    public static int j(float f) {
-        Point point = hl.q;
-        return (int) (Math.min(point.x, point.y) * (f >= 1.0f ? 0.35f : 0.6f));
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(this.I));
+        hashSet.add(Integer.valueOf(this.J));
     }
 
-    public static void k(RectF rectF, int i, int i2) {
-        float f = (i <= 0 || i2 <= 0) ? 0.5625f : i2 / i;
-        SharedPreferences sharedPreferences = (SharedPreferences) kj4.Q(false).b;
-        float f2 = sharedPreferences.getFloat("scale_factor", 1.0f);
-        float j = j(f) * f2;
-        float j2 = ((int) (j(f) * f)) * f2;
-        float f3 = sharedPreferences.getFloat("x", -1.0f);
-        float f4 = sharedPreferences.getFloat("y", -1.0f);
-        float p = f3 != -1.0f ? p(f3, j) : (hl.q.x - j) - n();
-        float e = (f4 != -1.0f ? e(f4, j2) : n()) + hl.m;
-        rectF.set(p, e, j + p, j2 + e);
+    public final void b(RectF rectF) {
+        if (nd6.a0) {
+            rectF.left = getMeasuredWidth() - rectF.left;
+            rectF.right = getMeasuredWidth() - rectF.right;
+        }
     }
 
-    public static float n() {
-        return hl.L(16.0f);
+    public final int c(int i) {
+        switch (getViewType()) {
+            case 1:
+                return hm.L(78.0f) + 1;
+            case 2:
+                return hm.L(2.0f) + ((i - ((getColumnsCount() - 1) * hm.L(2.0f))) / getColumnsCount());
+            case 3:
+            case 4:
+                return hm.L(56.0f);
+            case 5:
+                return hm.L(80.0f);
+            case 6:
+            case 18:
+                return hm.L(64.0f);
+            case 7:
+                return hm.L((rha.l1 ? 78 : 72) + 1);
+            case 8:
+                return hm.L(61.0f);
+            case 9:
+                return hm.L(66.0f);
+            case 10:
+                return hm.L(58.0f);
+            case 11:
+                return hm.L(36.0f);
+            case 12:
+                return hm.L(103.0f);
+            case 13:
+            case 14:
+            case 17:
+            case 20:
+            case 27:
+            default:
+                return 0;
+            case 15:
+                return hm.L(107.0f);
+            case 16:
+            case 23:
+                return hm.L(50.0f);
+            case 19:
+                return hm.L(58.0f);
+            case 21:
+                return hm.L(58.0f);
+            case 22:
+                return hm.L(60.0f);
+            case 24:
+                return hm.L((rha.l1 ? 76 : 64) + 1);
+            case 25:
+                return hm.L(51.0f);
+            case 26:
+                return hm.L(50.0f) + 1;
+            case 28:
+                return hm.L(58.0f);
+            case 29:
+                return hm.L(60.0f) + 1;
+            case op7.S /* 30 */:
+                return hm.L(32.0f);
+            case 31:
+                return hm.L(48.0f) + 1;
+            case 32:
+                return hm.L(56.0f) + 1;
+            case 33:
+                return hm.L(58.0f);
+            case 34:
+                return hm.L(140.0f);
+            case 35:
+                return hm.L(112.0f);
+            case 36:
+                return hm.L(108.0f);
+            case 37:
+                return hm.L(73.0f);
+            case 38:
+                return hm.L(58.0f);
+            case 39:
+                return hm.L(99.0f);
+        }
     }
 
-    public static float p(float f, float f2) {
-        float f3 = (f2 / 2.0f) + f;
-        int i = hl.q.x;
-        return f3 >= ((float) i) / 2.0f ? (i - f2) - n() : n();
+    public final int d(int i) {
+        return brb.v0(i, this.M);
     }
 
-    public final void a() {
-        if (this.h) {
+    public final void e(int i, int i2, int i3) {
+        this.I = i;
+        this.J = i2;
+        this.K = i3;
+        invalidate();
+    }
+
+    public final void f() {
+        xl4 xl4Var = this.S;
+        if (xl4Var != null) {
+            xl4Var.f();
             return;
         }
-        boolean z = !this.d && this.b.E() && Settings.canDrawOverlays(this.c);
-        this.g = z;
-        this.e = (WindowManager) (z ? a.b : this.c).getSystemService("window");
-        WindowManager.LayoutParams layoutParams = this.f;
-        layoutParams.token = null;
-        layoutParams.gravity = 51;
-        layoutParams.format = -3;
-        if (this.g) {
-            layoutParams.type = Build.VERSION.SDK_INT >= 26 ? 2038 : 2002;
-        } else {
-            layoutParams.type = 2;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long abs = Math.abs(this.e - elapsedRealtime);
+        if (abs > 17) {
+            abs = 16;
         }
-        boolean v = this.b.v();
-        this.i = v;
-        WindowManager.LayoutParams layoutParams2 = this.f;
-        layoutParams2.flags = 520;
-        if (v) {
-            layoutParams2.flags = 8712;
+        if (abs < 4) {
+            abs = 0;
         }
-        layoutParams2.dimAmount = 0.0f;
-        layoutParams2.width = this.A;
-        layoutParams2.height = this.B;
-        layoutParams2.x = (int) this.E;
-        layoutParams2.y = (int) this.F;
-        try {
-            hl.s3(this.e, this.j, layoutParams2);
-            this.e.addView(this.j, this.f);
-            this.h = true;
-            fc3.e("floating window added, overlay=" + this.g);
-        } catch (Exception e) {
-            cc4.g(e, true);
+        int i = this.P;
+        if (i == 0) {
+            i = getMeasuredWidth();
         }
-    }
-
-    public final boolean b() {
-        return (this.N || this.K || this.u || this.s.isInProgress() || !this.R) ? false : true;
-    }
-
-    public final boolean c() {
-        je8 je8Var = this.b;
-        if (je8Var.E0()) {
-            return je8Var.k() != -9223372036854775807L && je8Var.getDuration() >= 15000;
+        int i2 = this.F;
+        if (i2 == 34 || i2 == 35 || i2 == 36) {
+            i = Math.max(i, hm.q.x);
         }
-        return false;
-    }
-
-    public final void d() {
-        ValueAnimator valueAnimator = this.y;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+        int i3 = this.Q;
+        if (i3 == 0) {
+            i3 = getMeasuredHeight();
         }
-        if (this.z) {
-            hl.r(this.V);
-            this.z = false;
-        }
-        hl.r(this.U);
-        hl.r(this.T);
-        ul4 ul4Var = this.r;
-        if (ul4Var != null) {
-            ul4Var.removeCallbacks(ul4Var.b);
-        }
-        this.R = false;
-        this.u = false;
-        this.w = null;
-        this.b.T();
-    }
-
-    public final void f(x38 x38Var) {
-        m();
-        ne8 ne8Var = this.l;
-        this.l = null;
-        if (ne8Var != null) {
-            hl.B2(ne8Var);
-        }
-        View view = this.m;
-        if (view != null) {
-            hl.B2(view);
-            this.m = null;
-        }
-        x38Var.run();
-        if (ne8Var != null) {
-            SurfaceTexture surfaceTexture = ne8Var.a;
-            ne8Var.a = null;
-            if (surfaceTexture != null) {
-                surfaceTexture.release();
+        this.e = elapsedRealtime;
+        boolean z = this.E;
+        Matrix matrix = this.h;
+        if (z || this.F == 13 || getViewType() == 14 || getViewType() == 17) {
+            int i4 = (int) (((abs * i) / 400.0f) + this.f);
+            this.f = i4;
+            if (i4 >= (i << 1)) {
+                i4 = (-this.a) << 1;
+                this.f = i4;
             }
-        }
-    }
-
-    public final void g(RectF rectF) {
-        wl4 wl4Var = this.j;
-        if (wl4Var == null || !wl4Var.isAttachedToWindow()) {
-            float f = this.E;
-            float f2 = this.F + hl.m;
-            rectF.set(f, f2, this.A + f, this.B + f2);
+            matrix.setTranslate(i4 + this.R, 0.0f);
         } else {
-            int[] iArr = new int[2];
-            this.j.getLocationOnScreen(iArr);
-            rectF.set(iArr[0], iArr[1], r1 + this.A, r0 + this.B);
-        }
-    }
-
-    public final float h() {
-        return Math.max(Math.max(0.0f, -this.E), (this.E + this.A) - hl.q.x);
-    }
-
-    public final int i() {
-        je8 je8Var = this.b;
-        int U = je8Var.U();
-        int q0 = je8Var.q0();
-        return j((U <= 0 || q0 <= 0) ? 0.5625f : q0 / U);
-    }
-
-    public final void l() {
-        if (this.b.i()) {
-            this.K = false;
-        }
-        u();
-        s();
-        t();
-        ul4 ul4Var = this.r;
-        if (ul4Var != null) {
-            ul4Var.invalidate();
-        }
-    }
-
-    public final void m() {
-        if (this.h) {
-            this.h = false;
-            try {
-                this.e.removeViewImmediate(this.j);
-            } catch (Exception e) {
-                cc4.g(e, true);
+            int i5 = (int) (((abs * i3) / 400.0f) + this.f);
+            this.f = i5;
+            if (i5 >= (i3 << 1)) {
+                i5 = (-this.a) << 1;
+                this.f = i5;
             }
+            matrix.setTranslate(this.R, i5);
+        }
+        LinearGradient linearGradient = this.b;
+        if (linearGradient != null) {
+            linearGradient.setLocalMatrix(matrix);
         }
     }
 
-    public final void o() {
-        this.O = true;
-        d();
-        this.G.d();
-        this.H.d();
-        float f = this.E;
-        int i = this.A;
-        float f2 = (i / 2.0f) + f;
-        float f3 = hl.q.x;
-        if (f2 < f3 / 2.0f) {
-            f3 = -i;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f, f3);
-        ofFloat.addUpdateListener(new qm1(this, this.j.getAlpha(), (byte) 5));
-        ofFloat.addListener(new rl4(this, (byte) 0));
-        ofFloat.setDuration(150L);
-        ofFloat.setInterpolator(k43.f);
-        ofFloat.start();
+    public int getAdditionalHeight() {
+        return 0;
     }
 
-    public final void q(boolean z) {
-        if (this.o == null) {
-            return;
-        }
-        float f = 1.0f;
-        float f2 = 0.0f;
-        if (!z) {
-            f2 = 1.0f;
-            f = 0.0f;
-        }
-        ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(200L);
-        this.y = duration;
-        duration.setInterpolator(k43.f);
-        this.y.addUpdateListener(new ch4(this, (byte) 3));
-        this.y.addListener(new rl4(this, (byte) 1));
-        this.y.start();
+    public int getColumnsCount() {
+        return 2;
     }
 
-    public final void r() {
-        je8 je8Var = this.b;
-        if (je8Var.i()) {
-            je8Var.b();
-        } else {
-            if (this.K) {
-                je8Var.g(0L);
-                this.K = false;
+    public Paint getPaint() {
+        return this.c;
+    }
+
+    public int getViewType() {
+        return this.F;
+    }
+
+    @Override // android.view.View
+    public void onDraw(Canvas canvas) {
+        Paint paint;
+        Canvas canvas2;
+        Paint paint2;
+        float f;
+        if (this.S != null) {
+            if (getParent() != null) {
+                View view = (View) getParent();
+                xl4 xl4Var = this.S;
+                int measuredWidth = view.getMeasuredWidth();
+                int measuredHeight = view.getMeasuredHeight();
+                float f2 = -getX();
+                xl4Var.P = measuredWidth;
+                xl4Var.Q = measuredHeight;
+                xl4Var.R = f2;
             }
-            je8Var.j();
-        }
-        l();
-        this.a.b.d();
-    }
-
-    public final void s() {
-        if (this.p == null) {
-            return;
-        }
-        ql4 ql4Var = this.U;
-        hl.r(ql4Var);
-        if (this.b.i()) {
-            this.p.setImageResource(R.drawable.pip_pause_large);
-            hl.d3(ql4Var, 500L);
-            return;
-        }
-        boolean z = this.K;
-        ImageView imageView = this.p;
-        if (z) {
-            imageView.setImageResource(R.drawable.pip_replay_large);
+            paint = this.S.c;
         } else {
-            imageView.setImageResource(R.drawable.pip_play_large);
+            paint = this.c;
         }
-    }
-
-    public final void t() {
-        if (this.q == null || this.K) {
-            return;
+        Paint paint3 = paint;
+        if (getViewType() == 34 || getViewType() == 35 || getViewType() == 36) {
+            this.R = -getX();
         }
-        je8 je8Var = this.b;
-        long duration = je8Var.getDuration();
-        if (duration > 0) {
-            this.L = je8Var.k() / duration;
+        updateColors();
+        f();
+        int i = this.G;
+        if (this.y) {
+            int L = hm.L(32.0f) + i;
+            int i2 = this.K;
+            Paint paint4 = this.d;
+            if (i2 >= 0) {
+                paint4.setColor(d(i2));
+            }
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), hm.L(32.0f), this.K >= 0 ? paint4 : paint3);
+            canvas2 = canvas;
+            i = L;
+        } else {
+            canvas2 = canvas;
         }
-        this.M = Math.max(this.M, je8Var.r0());
-        this.q.invalidate();
-    }
-
-    public final void u() {
-        if (this.h) {
-            boolean v = this.b.v();
-            boolean z = this.i;
-            if (v != z) {
-                this.i = !z;
-                WindowManager.LayoutParams layoutParams = this.f;
-                if (z) {
-                    layoutParams.flags &= -8193;
+        int viewType = getViewType();
+        float f3 = 8.0f;
+        float f4 = 2.0f;
+        int i3 = 0;
+        RectF rectF = this.n;
+        if (viewType == 39) {
+            canvas2.save();
+            if (nd6.a0) {
+                canvas2.scale(-1.0f, 1.0f, getMeasuredWidth() / 2.0f, 0.0f);
+            }
+            int i4 = 0;
+            while (i < getMeasuredHeight()) {
+                canvas2.drawCircle(hm.L(22.0f), hm.L(18.0f) + i, hm.L(f3), paint3);
+                rectF.set(hm.L(36.0f), hm.L(12.0f) + i, hm.L(128.0f), hm.L(24.0f) + i);
+                canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint3);
+                rectF.set(getMeasuredWidth() - hm.L(83.0f), hm.L(10.0f) + i, getMeasuredWidth() - hm.L(11.0f), hm.L(82.0f) + i);
+                canvas2.drawRoundRect(rectF, hm.L(f3), hm.L(f3), paint3);
+                int i5 = 0;
+                while (i5 < 3) {
+                    int i6 = i5 * 18;
+                    rectF.set(hm.L(14.0f), hm.L(i6 + 33) + i, getMeasuredWidth() - hm.L(i5 == 2 ? 136.0f : 100.0f), hm.L(i6 + 45) + i);
+                    canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint3);
+                    i5++;
+                    f3 = f3;
+                }
+                float f5 = f3;
+                i = te4.h(this, i);
+                if (this.E && (i4 = i4 + 1) >= this.L) {
+                    break;
                 } else {
-                    layoutParams.flags |= TLObject.FLAG_13;
+                    f3 = f5;
                 }
-                v();
             }
+            canvas2.restore();
+        } else {
+            float f6 = 8.0f;
+            int i7 = 1;
+            if (getViewType() == 7) {
+                while (i <= getMeasuredHeight()) {
+                    int c = c(getMeasuredWidth());
+                    canvas2.drawCircle(a(hm.L(10.0f) + r4), (c >> 1) + i, hm.L(28.0f), paint3);
+                    rectF.set(hm.L(76.0f), hm.L(16.0f) + i, hm.L(148.0f), hm.L(24.0f) + i);
+                    b(rectF);
+                    canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint3);
+                    rectF.set(hm.L(76.0f), hm.L(38.0f) + i, hm.L(268.0f), hm.L(46.0f) + i);
+                    b(rectF);
+                    canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint3);
+                    if (rha.l1) {
+                        rectF.set(hm.L(76.0f), hm.L(54.0f) + i, hm.L(220.0f), hm.L(62.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint3);
+                    }
+                    if (this.x) {
+                        rectF.set(getMeasuredWidth() - hm.L(50.0f), hm.L(16.0f) + i, getMeasuredWidth() - hm.L(12.0f), hm.L(24.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint3);
+                    }
+                    i = te4.h(this, i);
+                    int i8 = i3 + 1;
+                    if (this.E && i8 >= this.L) {
+                        break;
+                    } else {
+                        i3 = i8;
+                    }
+                }
+            } else if (getViewType() == 24) {
+                while (i <= getMeasuredHeight()) {
+                    canvas2.drawCircle(a(hm.L(10.0f) + r3), mk9.w(10.0f, i, r3), hm.L(14.0f), paint3);
+                    canvas2.save();
+                    canvas2.translate(0.0f, -hm.L(4.0f));
+                    rectF.set(hm.L(50.0f), hm.L(16.0f) + i, hm.L(148.0f), hm.L(24.0f) + i);
+                    b(rectF);
+                    canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint3);
+                    rectF.set(hm.L(50.0f), hm.L(38.0f) + i, hm.L(268.0f), hm.L(46.0f) + i);
+                    b(rectF);
+                    canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint3);
+                    if (rha.l1) {
+                        rectF.set(hm.L(50.0f), hm.L(54.0f) + i, hm.L(220.0f), hm.L(62.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint3);
+                    }
+                    if (this.x) {
+                        rectF.set(getMeasuredWidth() - hm.L(50.0f), hm.L(16.0f) + i, getMeasuredWidth() - hm.L(12.0f), hm.L(24.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint3);
+                    }
+                    canvas2.restore();
+                    i += c(getMeasuredWidth());
+                    int i9 = i3 + 1;
+                    if (this.E && i9 >= this.L) {
+                        break;
+                    } else {
+                        i3 = i9;
+                    }
+                }
+            } else if (getViewType() == 18) {
+                int i10 = i;
+                while (i10 <= getMeasuredHeight()) {
+                    canvas2.drawCircle(a(mk9.w(9.0f, this.H, r1)), hm.L(32.0f) + i10, hm.L(25.0f), paint3);
+                    int i11 = i3 % 2 == 0 ? 52 : 72;
+                    rectF.set(hm.L(76.0f), hm.L(20.0f) + i10, hm.L(i11 + 76), hm.L(28.0f) + i10);
+                    b(rectF);
+                    canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint3);
+                    rectF.set(hm.L(i11 + 84), hm.L(20.0f) + i10, hm.L(i11 + op7.x2), hm.L(28.0f) + i10);
+                    b(rectF);
+                    canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint3);
+                    rectF.set(hm.L(76.0f), hm.L(42.0f) + i10, hm.L(140.0f), hm.L(50.0f) + i10);
+                    b(rectF);
+                    canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint3);
+                    Canvas canvas3 = canvas2;
+                    Paint paint5 = paint3;
+                    canvas3.drawLine(hm.L(76.0f), te4.h(this, i10), getMeasuredWidth(), te4.h(this, i10), paint5);
+                    canvas2 = canvas3;
+                    i10 = te4.h(this, i10);
+                    int i12 = i3 + 1;
+                    if (this.E && i12 >= this.L) {
+                        break;
+                    }
+                    i3 = i12;
+                    paint3 = paint5;
+                }
+            } else {
+                Paint paint6 = paint3;
+                float f7 = 10.0f;
+                float f8 = 6.0f;
+                if (getViewType() == 37 || getViewType() == 38) {
+                    boolean z = getViewType() == 37;
+                    int c2 = c(getMeasuredWidth());
+                    while (i <= getMeasuredHeight()) {
+                        int i13 = this.H;
+                        if (z) {
+                            canvas2.drawCircle(hm.L(36.0f) + i13, hm.L(35.0f) + i, hm.L(23.0f), paint6);
+                        } else {
+                            rectF.set(hm.L(15.0f) + i13, hm.L(6.0f) + i, hm.L(61.0f) + this.H, hm.L(52.0f) + i);
+                            canvas2.drawRoundRect(rectF, hm.L(8.0f), hm.L(8.0f), paint6);
+                        }
+                        float L2 = hm.L(71.0f) + this.H;
+                        float max = Math.max(L2, getMeasuredWidth() - hm.L(z ? 76.0f : 20.0f));
+                        rectF.set(L2, hm.L(14.0f) + i, Math.min(hm.L(100.0f) + L2, max), hm.L(22.0f) + i);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        rectF.set(L2, hm.L(z ? 33.0f : 36.0f) + i, Math.min(hm.L(140.0f) + L2, max), hm.L(z ? 41.0f : 44.0f) + i);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        if (z) {
+                            rectF.set(L2, hm.L(51.0f) + i, Math.min(hm.L(80.0f) + L2, max), hm.L(59.0f) + i);
+                            canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                            if (getMeasuredWidth() - hm.L(68.0f) >= L2) {
+                                rectF.set(getMeasuredWidth() - hm.L(68.0f), hm.L(15.0f) + i, getMeasuredWidth() - hm.L(20.0f), hm.L(23.0f) + i);
+                                canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                            }
+                        }
+                        i += c2;
+                        int i14 = i3 + 1;
+                        if (this.E && i14 >= this.L) {
+                            break;
+                        } else {
+                            i3 = i14;
+                        }
+                    }
+                } else if (getViewType() == 19) {
+                    int i15 = i;
+                    while (i15 <= getMeasuredHeight()) {
+                        canvas2.drawCircle(a(mk9.w(9.0f, this.H, r1)), hm.L(29.0f) + i15, hm.L(20.0f), paint6);
+                        rectF.set(hm.L(76.0f), hm.L(16.0f) + i15, hm.L((i3 % 2 == 0 ? 92 : 128) + 76), hm.L(24.0f) + i15);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        rectF.set(hm.L(76.0f), hm.L(38.0f) + i15, hm.L(240.0f), hm.L(46.0f) + i15);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        Canvas canvas4 = canvas2;
+                        Paint paint7 = paint6;
+                        canvas4.drawLine(hm.L(76.0f), te4.h(this, i15), getMeasuredWidth(), te4.h(this, i15), paint7);
+                        canvas2 = canvas4;
+                        paint6 = paint7;
+                        i15 = te4.h(this, i15);
+                        int i16 = i3 + 1;
+                        if (this.E && i16 >= this.L) {
+                            break;
+                        } else {
+                            i3 = i16;
+                        }
+                    }
+                } else if (getViewType() == 1) {
+                    while (i <= getMeasuredHeight()) {
+                        canvas2.drawCircle(a(hm.L(9.0f) + r4), (hm.L(78.0f) >> 1) + i, hm.L(25.0f), paint6);
+                        rectF.set(hm.L(68.0f), hm.L(20.0f) + i, hm.L(140.0f), hm.L(28.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        rectF.set(hm.L(68.0f), hm.L(42.0f) + i, hm.L(260.0f), hm.L(50.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        if (this.x) {
+                            rectF.set(getMeasuredWidth() - hm.L(50.0f), hm.L(20.0f) + i, getMeasuredWidth() - hm.L(12.0f), hm.L(28.0f) + i);
+                            b(rectF);
+                            canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        }
+                        i = te4.h(this, i);
+                        int i17 = i3 + 1;
+                        if (this.E && i17 >= this.L) {
+                            break;
+                        } else {
+                            i3 = i17;
+                        }
+                    }
+                } else if (getViewType() == 2 || getViewType() == 27) {
+                    int i18 = 2;
+                    int measuredWidth2 = (getMeasuredWidth() - ((getColumnsCount() - 1) * hm.L(2.0f))) / getColumnsCount();
+                    int i19 = getViewType() == 27 ? (int) (measuredWidth2 * 1.25f) : measuredWidth2;
+                    int i20 = i;
+                    int i21 = 0;
+                    while (true) {
+                        if (i20 >= getMeasuredHeight() && !this.E) {
+                            break;
+                        }
+                        int i22 = 0;
+                        while (i22 < getColumnsCount()) {
+                            if (i21 != 0 || i22 >= this.w) {
+                                paint2 = paint6;
+                                canvas.drawRect((hm.L(2.0f) + measuredWidth2) * i22, i20, r1 + measuredWidth2, i20 + i19, paint2);
+                            } else {
+                                paint2 = paint6;
+                            }
+                            i22++;
+                            paint6 = paint2;
+                        }
+                        Paint paint8 = paint6;
+                        i20 = mk9.w(2.0f, i19, i20);
+                        i21++;
+                        int i23 = i18;
+                        if (this.E && i21 >= i23) {
+                            break;
+                        }
+                        i18 = i23;
+                        paint6 = paint8;
+                    }
+                } else if (getViewType() == 3) {
+                    while (i <= getMeasuredHeight()) {
+                        rectF.set(hm.L(12.0f), hm.L(8.0f) + i, hm.L(52.0f), hm.L(48.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        rectF.set(hm.L(68.0f), hm.L(12.0f) + i, hm.L(140.0f), hm.L(20.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        rectF.set(hm.L(68.0f), hm.L(34.0f) + i, hm.L(260.0f), hm.L(42.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        if (this.x) {
+                            rectF.set(getMeasuredWidth() - hm.L(50.0f), hm.L(12.0f) + i, getMeasuredWidth() - hm.L(12.0f), hm.L(20.0f) + i);
+                            b(rectF);
+                            canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        }
+                        i = te4.h(this, i);
+                        int i24 = i3 + 1;
+                        if (this.E && i24 >= this.L) {
+                            break;
+                        } else {
+                            i3 = i24;
+                        }
+                    }
+                } else if (getViewType() == 4) {
+                    while (i <= getMeasuredHeight()) {
+                        canvas2.drawCircle(a(hm.L(12.0f) + r4), mk9.w(6.0f, i, r4), hm.L(44.0f) >> 1, paint6);
+                        rectF.set(hm.L(68.0f), hm.L(12.0f) + i, hm.L(140.0f), hm.L(20.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        rectF.set(hm.L(68.0f), hm.L(34.0f) + i, hm.L(260.0f), hm.L(42.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        if (this.x) {
+                            rectF.set(getMeasuredWidth() - hm.L(50.0f), hm.L(12.0f) + i, getMeasuredWidth() - hm.L(12.0f), hm.L(20.0f) + i);
+                            b(rectF);
+                            canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        }
+                        i = te4.h(this, i);
+                        int i25 = i3 + 1;
+                        if (this.E && i25 >= this.L) {
+                            break;
+                        } else {
+                            i3 = i25;
+                        }
+                    }
+                } else if (getViewType() == 5) {
+                    while (i <= getMeasuredHeight()) {
+                        rectF.set(hm.L(10.0f), hm.L(11.0f) + i, hm.L(62.0f), hm.L(63.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        rectF.set(hm.L(68.0f), hm.L(12.0f) + i, hm.L(140.0f), hm.L(20.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        rectF.set(hm.L(68.0f), hm.L(34.0f) + i, hm.L(268.0f), hm.L(42.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        rectF.set(hm.L(68.0f), hm.L(54.0f) + i, hm.L(188.0f), hm.L(62.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        if (this.x) {
+                            rectF.set(getMeasuredWidth() - hm.L(50.0f), hm.L(12.0f) + i, getMeasuredWidth() - hm.L(12.0f), hm.L(20.0f) + i);
+                            b(rectF);
+                            canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        }
+                        i = te4.h(this, i);
+                        int i26 = i3 + 1;
+                        if (this.E && i26 >= this.L) {
+                            break;
+                        } else {
+                            i3 = i26;
+                        }
+                    }
+                } else if (getViewType() == 6 || getViewType() == 10) {
+                    while (i <= getMeasuredHeight()) {
+                        canvas2.drawCircle(a(mk9.w(9.0f, this.H, r4)), (hm.L(64.0f) >> 1) + i, hm.L(23.0f), paint6);
+                        rectF.set(hm.L(68.0f) + this.H, hm.L(17.0f) + i, hm.L(260.0f) + this.H, hm.L(25.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        rectF.set(hm.L(68.0f) + this.H, hm.L(39.0f) + i, hm.L(140.0f) + this.H, hm.L(47.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        if (this.x) {
+                            rectF.set(getMeasuredWidth() - hm.L(50.0f), hm.L(20.0f) + i, getMeasuredWidth() - hm.L(12.0f), hm.L(28.0f) + i);
+                            b(rectF);
+                            canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        }
+                        i = te4.h(this, i);
+                        int i27 = i3 + 1;
+                        if (this.E && i27 >= this.L) {
+                            break;
+                        } else {
+                            i3 = i27;
+                        }
+                    }
+                } else if (getViewType() == 29) {
+                    while (i <= getMeasuredHeight()) {
+                        canvas2.drawCircle(a(mk9.w(9.0f, this.H, r4)), (hm.L(64.0f) >> 1) + i, hm.L(23.0f), paint6);
+                        rectF.set(hm.L(68.0f) + this.H, hm.L(17.0f) + i, hm.L(260.0f) + this.H, hm.L(25.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        rectF.set(hm.L(68.0f) + this.H, hm.L(39.0f) + i, hm.L(140.0f) + this.H, hm.L(47.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        i = te4.h(this, i);
+                        int i28 = i3 + 1;
+                        if (this.E && i28 >= this.L) {
+                            break;
+                        } else {
+                            i3 = i28;
+                        }
+                    }
+                } else if (getViewType() == 33) {
+                    while (i <= getMeasuredHeight()) {
+                        canvas2.drawCircle(a(mk9.w(13.0f, this.H, r4)), (hm.L(58.0f) >> 1) + i, hm.L(23.0f), paint6);
+                        rectF.set(hm.L(72.0f) + this.H, hm.L(17.0f) + i, hm.L(260.0f) + this.H, hm.L(25.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        rectF.set(hm.L(72.0f) + this.H, hm.L(39.0f) + i, hm.L(140.0f) + this.H, hm.L(47.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        i = te4.h(this, i);
+                        int i29 = i3 + 1;
+                        if (this.E && i29 >= this.L) {
+                            break;
+                        } else {
+                            i3 = i29;
+                        }
+                    }
+                } else if (getViewType() == 30) {
+                    while (i <= getMeasuredHeight()) {
+                        i += c(getMeasuredWidth());
+                        rectF.set(0.0f, i, getMeasuredWidth(), i);
+                        b(rectF);
+                        canvas2.drawRect(rectF, paint6);
+                        int i30 = i3 + 1;
+                        if (this.E && i30 >= this.L) {
+                            break;
+                        } else {
+                            i3 = i30;
+                        }
+                    }
+                } else if (getViewType() == 8) {
+                    while (i <= getMeasuredHeight()) {
+                        canvas2.drawCircle(a(mk9.w(11.0f, this.H, r4)), (hm.L(64.0f) >> 1) + i, hm.L(23.0f), paint6);
+                        rectF.set(hm.L(68.0f) + this.H, hm.L(17.0f) + i, hm.L(140.0f) + this.H, hm.L(25.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        rectF.set(hm.L(68.0f) + this.H, hm.L(39.0f) + i, hm.L(260.0f) + this.H, hm.L(47.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        if (this.x) {
+                            rectF.set(getMeasuredWidth() - hm.L(50.0f), hm.L(20.0f) + i, getMeasuredWidth() - hm.L(12.0f), hm.L(28.0f) + i);
+                            b(rectF);
+                            canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        }
+                        i = te4.h(this, i);
+                        int i31 = i3 + 1;
+                        if (this.E && i31 >= this.L) {
+                            break;
+                        } else {
+                            i3 = i31;
+                        }
+                    }
+                } else if (getViewType() == 9) {
+                    while (i <= getMeasuredHeight()) {
+                        canvas2.drawCircle(a(hm.L(35.0f)), (c(getMeasuredWidth()) >> 1) + i, hm.L(32.0f) / 2, paint6);
+                        rectF.set(hm.L(72.0f), hm.L(16.0f) + i, hm.L(268.0f), hm.L(24.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        rectF.set(hm.L(72.0f), hm.L(38.0f) + i, hm.L(140.0f), hm.L(46.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        if (this.x) {
+                            rectF.set(getMeasuredWidth() - hm.L(50.0f), hm.L(16.0f) + i, getMeasuredWidth() - hm.L(12.0f), hm.L(24.0f) + i);
+                            b(rectF);
+                            canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        }
+                        i = te4.h(this, i);
+                        int i32 = i3 + 1;
+                        if (this.E && i32 >= this.L) {
+                            break;
+                        } else {
+                            i3 = i32;
+                        }
+                    }
+                } else if (getViewType() == 11) {
+                    int i33 = 0;
+                    while (i <= getMeasuredHeight()) {
+                        rectF.set(hm.L(18.0f), hm.L(14.0f), (getMeasuredWidth() * 0.5f) + hm.L(this.N[0] * 40.0f), hm.L(8.0f) + hm.L(14.0f));
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        rectF.set(getMeasuredWidth() - hm.L(18.0f), hm.L(14.0f), (getMeasuredWidth() - (getMeasuredWidth() * 0.2f)) - hm.L(this.N[0] * 20.0f), hm.L(8.0f) + hm.L(14.0f));
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                        i = te4.h(this, i);
+                        i33++;
+                        if (this.E && i33 >= this.L) {
+                            break;
+                        }
+                    }
+                } else if (getViewType() == 12) {
+                    int L3 = hm.L(14.0f) + i;
+                    while (L3 <= getMeasuredHeight()) {
+                        int measuredWidth3 = getMeasuredWidth() / 4;
+                        for (int i34 = 0; i34 < 4; i34++) {
+                            float f9 = (measuredWidth3 / 2.0f) + (measuredWidth3 * i34);
+                            canvas2.drawCircle(f9, (hm.L(56.0f) / 2.0f) + hm.L(7.0f) + L3, hm.L(28.0f), paint6);
+                            float L4 = hm.L(16.0f) + hm.L(56.0f) + hm.L(7.0f) + L3;
+                            RectF rectF2 = hm.P;
+                            rectF2.set(f9 - hm.L(24.0f), L4 - hm.L(4.0f), f9 + hm.L(24.0f), L4 + hm.L(4.0f));
+                            canvas2.drawRoundRect(rectF2, hm.L(4.0f), hm.L(4.0f), paint6);
+                        }
+                        L3 = te4.h(this, L3);
+                        if (this.E) {
+                            break;
+                        }
+                    }
+                } else if (getViewType() == 13) {
+                    float measuredHeight2 = getMeasuredHeight() / 2.0f;
+                    RectF rectF3 = hm.P;
+                    rectF3.set(hm.L(40.0f), measuredHeight2 - hm.L(4.0f), getMeasuredWidth() - hm.L(120.0f), hm.L(4.0f) + measuredHeight2);
+                    canvas2.drawRoundRect(rectF3, hm.L(4.0f), hm.L(4.0f), paint6);
+                    if (this.O == null) {
+                        Paint paint9 = new Paint(1);
+                        this.O = paint9;
+                        paint9.setColor(brb.u0(brb.G8));
+                    }
+                    for (int i35 = 0; i35 < 3; i35++) {
+                        canvas2.drawCircle(mk9.y(12.0f, i35, hm.L(13.0f) + (getMeasuredWidth() - hm.L(56.0f))), measuredHeight2, hm.L(13.0f), this.O);
+                        canvas2.drawCircle(mk9.y(12.0f, i35, hm.L(13.0f) + (getMeasuredWidth() - hm.L(56.0f))), measuredHeight2, hm.L(12.0f), paint6);
+                    }
+                } else {
+                    float f10 = 21.0f;
+                    if (getViewType() == 14 || getViewType() == 17) {
+                        int L5 = hm.L(12.0f);
+                        int L6 = hm.L(77.0f);
+                        int L7 = hm.L(4.0f);
+                        float L8 = hm.L(21.0f);
+                        float L9 = hm.L(41.0f);
+                        while (L5 < getMeasuredWidth()) {
+                            Paint paint10 = this.O;
+                            if (paint10 == null) {
+                                paint10 = new Paint(i7);
+                                this.O = paint10;
+                            }
+                            paint10.setColor(brb.v0(brb.h5, this.M));
+                            RectF rectF4 = hm.P;
+                            int i36 = L5 + L6;
+                            int i37 = i7;
+                            float f11 = f10;
+                            rectF4.set(hm.L(4.0f) + L5, hm.L(4.0f), i36 - hm.L(4.0f), getMeasuredHeight() - hm.L(4.0f));
+                            canvas2.drawRoundRect(rectF4, hm.L(f8), hm.L(f8), paint6);
+                            if (getViewType() == 14) {
+                                float L10 = hm.L(8.0f) + L7;
+                                float f12 = L5;
+                                float L11 = hm.L(22.0f) + L7 + f12;
+                                rectF.set(L11, L10, L11 + L9, L10 + L8);
+                                canvas2.drawRoundRect(rectF, rectF.height() * 0.5f, rectF.height() * 0.5f, this.O);
+                                float L12 = hm.L(4.0f) + L8 + L10;
+                                float L13 = f12 + hm.L(5.0f) + L7;
+                                rectF.set(L13, L12, L13 + L9, L12 + L8);
+                                canvas2.drawRoundRect(rectF, rectF.height() * 0.5f, rectF.height() * 0.5f, this.O);
+                            } else if (getViewType() == 17) {
+                                float L14 = hm.L(5.0f);
+                                float L15 = hm.L(32.0f);
+                                f = f8;
+                                float z2 = bq1.z(L6, L15, f4, L5);
+                                rectF4.set(z2, hm.L(f11), L15 + z2, hm.L(32.0f) + r13);
+                                canvas2.drawRoundRect(rectF4, L14, L14, this.O);
+                                canvas2.drawCircle((L6 / 2) + L5, getMeasuredHeight() - hm.L(20.0f), hm.L(8.0f), this.O);
+                                L5 = i36;
+                                i7 = i37;
+                                f10 = f11;
+                                f8 = f;
+                                f4 = 2.0f;
+                            }
+                            f = f8;
+                            canvas2.drawCircle((L6 / 2) + L5, getMeasuredHeight() - hm.L(20.0f), hm.L(8.0f), this.O);
+                            L5 = i36;
+                            i7 = i37;
+                            f10 = f11;
+                            f8 = f;
+                            f4 = 2.0f;
+                        }
+                    } else if (getViewType() == 15) {
+                        int L16 = hm.L(23.0f);
+                        int L17 = hm.L(4.0f);
+                        while (i <= getMeasuredHeight()) {
+                            canvas2.drawCircle(a(mk9.w(12.0f, this.H, L16)), mk9.w(f6, i, L16), L16, paint6);
+                            rectF.set(hm.L(74.0f) + this.H, hm.L(12.0f) + i, hm.L(260.0f) + this.H, hm.L(20.0f) + i);
+                            b(rectF);
+                            float f13 = L17;
+                            canvas2.drawRoundRect(rectF, f13, f13, paint6);
+                            rectF.set(hm.L(74.0f) + this.H, hm.L(36.0f) + i, hm.L(140.0f) + this.H, hm.L(42.0f) + i);
+                            b(rectF);
+                            canvas2.drawRoundRect(rectF, f13, f13, paint6);
+                            if (this.U > 0.0f) {
+                                rectF.set(hm.L(73.0f) + this.H, hm.L(62.0f) + i, hm.L(73.0f) + this.H + this.U, hm.L(94.0f) + i);
+                                b(rectF);
+                                canvas2.drawRoundRect(rectF, f13, f13, paint6);
+                            }
+                            i = te4.h(this, i);
+                            int i38 = i3 + 1;
+                            if (this.E && i38 >= this.L) {
+                                break;
+                            }
+                            i3 = i38;
+                            f6 = 8.0f;
+                        }
+                    } else if (getViewType() == 16 || getViewType() == 23) {
+                        int i39 = 0;
+                        while (i <= getMeasuredHeight()) {
+                            canvas2.drawCircle(a(mk9.w(8.0f, this.H, r5)), hm.L(24.0f) + i, hm.L(18.0f), paint6);
+                            rectF.set(hm.L(58.0f) + this.H, hm.L(20.0f) + i, getWidth() - hm.L(53.0f), hm.L(28.0f) + i);
+                            b(rectF);
+                            canvas2.drawRoundRect(rectF, hm.L(8.0f), hm.L(8.0f), paint6);
+                            if (i39 < 4) {
+                                canvas2.drawCircle(a(ow6.x(12.0f, getWidth(), r5)), hm.L(24.0f) + i, hm.L(12.0f), paint6);
+                            }
+                            i = te4.h(this, i);
+                            i39++;
+                            if (this.E && i39 >= this.L) {
+                                break;
+                            }
+                        }
+                        rectF.set(hm.L(8.0f) + this.H, hm.L(20.0f) + i, getWidth() - hm.L(8.0f), hm.L(28.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(8.0f), hm.L(8.0f), paint6);
+                        rectF.set(hm.L(8.0f) + this.H, hm.L(36.0f) + i, getWidth() - hm.L(53.0f), hm.L(44.0f) + i);
+                        b(rectF);
+                        canvas2.drawRoundRect(rectF, hm.L(8.0f), hm.L(8.0f), paint6);
+                    } else {
+                        int i40 = this.F;
+                        if (i40 == 21) {
+                            while (i <= getMeasuredHeight()) {
+                                canvas2.drawCircle(a(hm.L(20.0f) + r4), (hm.L(58.0f) >> 1) + i, hm.L(46.0f) >> 1, paint6);
+                                rectF.set(hm.L(74.0f), hm.L(16.0f) + i, hm.L(140.0f), hm.L(24.0f) + i);
+                                b(rectF);
+                                canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                                rectF.set(hm.L(74.0f), hm.L(38.0f) + i, hm.L(260.0f), hm.L(46.0f) + i);
+                                b(rectF);
+                                canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                                i = te4.h(this, i);
+                                int i41 = i3 + 1;
+                                if (this.E && i41 >= this.L) {
+                                    break;
+                                } else {
+                                    i3 = i41;
+                                }
+                            }
+                        } else if (i40 == 22) {
+                            while (i <= getMeasuredHeight()) {
+                                canvas2.drawCircle(a(hm.L(20.0f) + r4), mk9.w(6.0f, i, r4), hm.L(48.0f) >> 1, paint6);
+                                rectF.set(hm.L(76.0f), hm.L(16.0f) + i, hm.L(140.0f), hm.L(24.0f) + i);
+                                b(rectF);
+                                canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                                rectF.set(hm.L(76.0f), hm.L(38.0f) + i, hm.L(260.0f), hm.L(46.0f) + i);
+                                b(rectF);
+                                canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                                i = te4.h(this, i);
+                                int i42 = i3 + 1;
+                                if (this.E && i42 >= this.L) {
+                                    break;
+                                } else {
+                                    i3 = i42;
+                                }
+                            }
+                        } else if (i40 == 25) {
+                            while (i <= getMeasuredHeight()) {
+                                canvas2.drawCircle(hm.L(17.0f) + r4, mk9.w(6.0f, i, r4), hm.L(38.0f) >> 1, paint6);
+                                rectF.set(hm.L(76.0f), hm.L(21.0f) + i, hm.L(220.0f), hm.L(29.0f) + i);
+                                canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                                i = te4.h(this, i);
+                                int i43 = i3 + 1;
+                                if (this.E && i43 >= this.L) {
+                                    break;
+                                } else {
+                                    i3 = i43;
+                                }
+                            }
+                        } else if (i40 == 26) {
+                            while (i <= getMeasuredHeight()) {
+                                canvas2.drawCircle(nd6.a0 ? ow6.x(21.0f, getMeasuredWidth(), r4) : hm.L(21.0f) + r4, mk9.w(16.0f, i, r4), hm.L(21.0f) >> 1, paint6);
+                                rectF.set(hm.L(60.0f), hm.L(21.0f) + i, hm.L(190.0f), hm.L(29.0f) + i);
+                                b(rectF);
+                                canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                                rectF.set(getMeasuredWidth() - hm.L(16.0f), hm.L(21.0f) + i, getMeasuredWidth() - hm.L(62.0f), hm.L(29.0f) + i);
+                                b(rectF);
+                                canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                                i = te4.h(this, i);
+                                int i44 = i3 + 1;
+                                if (this.E && i44 >= this.L) {
+                                    break;
+                                } else {
+                                    i3 = i44;
+                                }
+                            }
+                        } else if (getViewType() == 28) {
+                            while (i <= getMeasuredHeight()) {
+                                canvas2.drawCircle(a(mk9.w(f7, this.H, r4)), (hm.L(58.0f) >> 1) + i, hm.L(24.0f), paint6);
+                                rectF.set(hm.L(68.0f) + this.H, hm.L(17.0f) + i, hm.L(260.0f) + this.H, hm.L(25.0f) + i);
+                                b(rectF);
+                                canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                                rectF.set(hm.L(68.0f) + this.H, hm.L(39.0f) + i, hm.L(140.0f) + this.H, hm.L(47.0f) + i);
+                                b(rectF);
+                                canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                                if (this.x) {
+                                    rectF.set(getMeasuredWidth() - hm.L(50.0f), hm.L(20.0f) + i, getMeasuredWidth() - hm.L(12.0f), hm.L(28.0f) + i);
+                                    b(rectF);
+                                    canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                                }
+                                i = te4.h(this, i);
+                                int i45 = i3 + 1;
+                                if (this.E && i45 >= this.L) {
+                                    break;
+                                }
+                                i3 = i45;
+                                f7 = 10.0f;
+                            }
+                        } else if (getViewType() == 31) {
+                            while (i <= getMeasuredHeight()) {
+                                int c3 = c(getMeasuredWidth());
+                                float f14 = i;
+                                rectF.set(hm.L(18.0f) + this.H, ((c3 - hm.L(22.0f)) / 2.0f) + f14, hm.L(40.0f) + this.H, ((hm.L(22.0f) + c3) / 2.0f) + f14);
+                                b(rectF);
+                                canvas2.drawRoundRect(rectF, hm.L(11.0f), hm.L(11.0f), paint6);
+                                rectF.set(hm.L(58.0f) + this.H, ((c3 - hm.L(8.0f)) / 2.0f) + f14, b10.y(19.0f, getMeasuredWidth(), hm.L(132.0f) + this.H), ((hm.L(8.0f) + c3) / 2.0f) + f14);
+                                b(rectF);
+                                canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                                i += c3;
+                                int i46 = i3 + 1;
+                                if (this.E && i46 >= this.L) {
+                                    break;
+                                } else {
+                                    i3 = i46;
+                                }
+                            }
+                        } else if (getViewType() == 32) {
+                            while (i <= getMeasuredHeight()) {
+                                int c4 = c(getMeasuredWidth());
+                                float f15 = i;
+                                rectF.set(hm.L(10.0f) + this.H, ((c4 - hm.L(32.0f)) / 2.0f) + f15, hm.L(42.0f) + this.H, ((hm.L(32.0f) + c4) / 2.0f) + f15);
+                                b(rectF);
+                                canvas2.drawRoundRect(rectF, hm.L(6.0f), hm.L(6.0f), paint6);
+                                rectF.set(hm.L(64.0f) + this.H, (((c4 - hm.L(14.0f)) - hm.L(10.0f)) / 2.0f) + f15, b10.y(19.0f, getMeasuredWidth(), hm.L(118.0f) + this.H), ((hm.L(10.0f) + (c4 - hm.L(14.0f))) / 2.0f) + f15);
+                                b(rectF);
+                                canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                                rectF.set(hm.L(64.0f) + this.H, (((hm.L(14.0f) + c4) - hm.L(8.0f)) / 2.0f) + f15, b10.y(19.0f, getMeasuredWidth(), hm.L(144.0f) + this.H), ((hm.L(8.0f) + (hm.L(14.0f) + c4)) / 2.0f) + f15);
+                                b(rectF);
+                                canvas2.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint6);
+                                i += c4;
+                                int i47 = i3 + 1;
+                                if (this.E && i47 >= this.L) {
+                                    break;
+                                } else {
+                                    i3 = i47;
+                                }
+                            }
+                        } else if (getViewType() == 34 || getViewType() == 35 || getViewType() == 36) {
+                            rectF.set(this.H, this.G, getMeasuredWidth() - this.H, getMeasuredHeight() - this.G);
+                            rectF.inset(hm.L(3.33f), hm.L(4.0f));
+                            canvas2.drawRoundRect(rectF, hm.L(11.0f), hm.L(11.0f), paint6);
+                        }
+                    }
+                }
+            }
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public void onMeasure(int i, int i2) {
+        if (!this.E) {
+            super.onMeasure(i, i2);
+            return;
+        }
+        int i3 = this.L;
+        if (i3 > 1 && this.T) {
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getAdditionalHeight() + (c(View.MeasureSpec.getSize(i)) * this.L), TLObject.FLAG_30));
+        } else if (i3 <= 1 || View.MeasureSpec.getSize(i2) <= 0) {
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getAdditionalHeight() + c(View.MeasureSpec.getSize(i)), TLObject.FLAG_30));
+        } else {
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getAdditionalHeight() + Math.min(View.MeasureSpec.getSize(i2), c(View.MeasureSpec.getSize(i)) * this.L), TLObject.FLAG_30));
         }
     }
 
-    public final void v() {
-        if (this.h) {
-            try {
-                this.e.updateViewLayout(this.j, this.f);
-            } catch (IllegalArgumentException unused) {
-                vpa vpaVar = this.G;
-                if (vpaVar != null) {
-                    vpaVar.d();
-                    this.H.d();
-                }
+    public void setGlobalGradientView(xl4 xl4Var) {
+        this.S = xl4Var;
+    }
+
+    public void setIgnoreHeightCheck(boolean z) {
+        this.T = z;
+    }
+
+    public void setIsSingleCell(boolean z) {
+        this.E = z;
+    }
+
+    public void setItemsCount(int i) {
+        this.L = i;
+    }
+
+    public void setMemberRequestButton(boolean z) {
+        TextPaint textPaint = new TextPaint(1);
+        textPaint.setTypeface(hm.o());
+        textPaint.setTextSize(hm.L(14.0f));
+        this.U = textPaint.measureText(nd6.M0(z ? 2131754371 : 2131754366, null)) + hm.L(34.0f);
+    }
+
+    public void setPaddingLeft(int i) {
+        this.H = i;
+        invalidate();
+    }
+
+    public void setPaddingTop(int i) {
+        this.G = i;
+        invalidate();
+    }
+
+    public void setUseHeaderOffset(boolean z) {
+        this.y = z;
+    }
+
+    public void setViewType(int i) {
+        this.F = i;
+        if (i == 11) {
+            Random random = new Random();
+            this.N = new float[2];
+            for (int i2 = 0; i2 < 2; i2++) {
+                this.N[i2] = Math.abs(random.nextInt() % 1000) / 1000.0f;
             }
         }
+        invalidate();
+    }
+
+    @Override // tqb
+    public final void updateColors() {
+        LinearGradient linearGradient;
+        int i;
+        xl4 xl4Var = this.S;
+        if (xl4Var != null) {
+            xl4Var.updateColors();
+            return;
+        }
+        int i2 = this.I;
+        wqb wqbVar = this.M;
+        int v0 = brb.v0(i2, wqbVar);
+        int v02 = brb.v0(this.J, wqbVar);
+        if (this.s == v02 && this.r == v0) {
+            return;
+        }
+        this.r = v0;
+        this.s = v02;
+        int i3 = this.F;
+        if (i3 == 34 || i3 == 35 || i3 == 36) {
+            this.a = hm.q.x;
+        } else if (this.E || i3 == 13 || i3 == 14 || i3 == 17) {
+            this.a = hm.L(200.0f);
+        } else {
+            this.a = hm.L(600.0f);
+        }
+        if (this.E || (i = this.F) == 13 || i == 14 || i == 17) {
+            LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, this.a, 0.0f, new int[]{v02, v0, v0, v02}, new float[]{0.0f, 0.4f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
+            this.b = linearGradient2;
+            linearGradient = linearGradient2;
+        } else {
+            linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, this.a, new int[]{v02, v0, v0, v02}, new float[]{0.0f, 0.4f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
+            this.b = linearGradient;
+        }
+        this.c.setShader(linearGradient);
+    }
+
+    public xl4(Context context) {
+        this(context, null);
     }
 }

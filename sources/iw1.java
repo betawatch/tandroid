@@ -1,35 +1,34 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iw1 implements View.OnLongClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
+public final class iw1 {
+    public wr1 a;
+    public int b;
+    public long c;
+    public int d;
+    public boolean e;
 
-    public /* synthetic */ iw1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
+    public final boolean a(s67 s67Var) {
+        if (s67Var == null) {
+            return false;
+        }
+        if (s67Var.e1() != this.b) {
+            return this.c != 0 && s67Var.c1() == this.c;
+        }
+        return true;
     }
 
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                int i = ChatActivityEnterView.X7;
-                break;
-            default:
-                int i2 = ChatActivityEnterView.X7;
-                tx1 tx1Var = chatActivityEnterView.F0;
-                if (tx1Var != null && tx1Var.length() > 0) {
-                    break;
-                }
-                break;
+    public final boolean b(int i, long j) {
+        if (this.b == i && this.c == j) {
+            return false;
         }
-        return chatActivityEnterView.k1(view);
+        this.b = i;
+        this.c = j;
+        if (i != 0) {
+            return true;
+        }
+        this.e = false;
+        return true;
     }
 }

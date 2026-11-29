@@ -1,68 +1,62 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class y58 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lcb b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class y58 extends u99 {
+    public final /* synthetic */ boolean f3;
+    public final /* synthetic */ i68 g3;
 
-    public /* synthetic */ y58(lcb lcbVar, byte b) {
-        this.a = b;
-        this.b = lcbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public y58(i68 i68Var, Context context, wqb wqbVar, int i) {
+        super(context, wqbVar);
+        this.g3 = i68Var;
+        this.f3 = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        lcb lcbVar = this.b;
-        switch (b) {
-            case 0:
-                lcbVar.U();
-                break;
-            case 1:
-                lcbVar.d0 = true;
-                lcbVar.k(true);
-                break;
-            case 2:
-                if (lcbVar.G != null) {
-                    acb acbVar = lcbVar.w;
-                    if (acbVar != null) {
-                        si5.c = true;
-                        acbVar.setLayerType(2, null);
-                    }
-                    lcbVar.G.addListener(new ubb(lcbVar, b2));
-                    lcbVar.G.setDuration(320L);
-                    lcbVar.G.setInterpolator(k43.h);
-                    lcbVar.G.start();
-                    break;
-                }
-                break;
-            case 3:
-                lcbVar.w0 = null;
-                lcbVar.U();
-                break;
-            case 4:
-                lcbVar.P(true);
-                break;
-            case 5:
-                lcbVar.W();
-                icb icbVar = lcbVar.t0;
-                ImageReceiver imageReceiver = icbVar.b;
-                if (imageReceiver != null) {
-                    imageReceiver.v0(false, true);
-                }
-                ImageReceiver imageReceiver2 = icbVar.c;
-                if (imageReceiver2 != null) {
-                    imageReceiver2.v0(false, true);
-                    break;
-                }
-                break;
-            default:
-                lcbVar.i();
-                break;
+    @Override // u99
+    public final Integer Y0(int i) {
+        i68 i68Var = this.g3;
+        if ((i < i68Var.c0 || i >= i68Var.d0) && (i < i68Var.e0 || i >= i68Var.f0)) {
+            return super.Y0(i);
         }
+        return 0;
+    }
+
+    @Override // u99, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        i68 i68Var = this.g3;
+        o68 o68Var = i68Var.F;
+        if (!i68Var.H || o68Var == null || i68Var.G == null) {
+            return;
+        }
+        int save = canvas.save();
+        canvas.translate(o68Var.getLeft() + i68Var.G.getLeft(), i68Var.G.getTop());
+        o68Var.draw(canvas);
+        canvas.restoreToCount(save);
+    }
+
+    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        i68 i68Var = this.g3;
+        i68Var.h();
+        if (i68Var.L != null) {
+            if (i68Var.K == null || !i68Var.b()) {
+                return;
+            }
+            i68Var.K.o(false);
+            return;
+        }
+        p68 p68Var = i68Var.q0;
+        vza vzaVar = this.f3 ? p68Var.c : p68Var.b;
+        if (vzaVar == null || !i68Var.b()) {
+            return;
+        }
+        vzaVar.a();
     }
 }

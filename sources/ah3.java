@@ -1,43 +1,41 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ah3 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ uj3 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ HashSet f;
+public final class ah3 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ ah3(uj3 uj3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
-        this.b = uj3Var;
-        this.d = i;
-        this.c = arrayList;
-        this.e = z;
-        this.f = hashSet;
+    public /* synthetic */ ah3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                this.b.Y3(this.d, this.c, this.e, this.f);
+                ch3 ch3Var = (ch3) obj;
+                Dialog dialog = ch3Var.w0;
+                if (dialog != null) {
+                    ch3Var.onDismiss(dialog);
+                    break;
+                }
                 break;
             default:
-                this.b.K4(this.c, this.d, false, this.e, this.f);
+                ImageView imageView = ((PhotoViewer) obj).E3;
+                if (imageView != null) {
+                    imageView.animate().alpha(0.0f).withEndAction(new z48(this, (byte) 14)).setDuration(150L).start();
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ ah3(uj3 uj3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
-        this.b = uj3Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = z;
-        this.f = hashSet;
     }
 }

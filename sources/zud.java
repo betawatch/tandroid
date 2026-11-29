@@ -1,19 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class zud implements zq7 {
-    public static final zud a = new zud();
+import java.util.Iterator;
 
-    static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class zud extends mqd {
+    public final transient Object s;
+
+    public zud(Object obj) {
+        super((byte) 4);
+        this.s = obj;
     }
 
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // mqd
+    public final xpd A() {
+        Object[] objArr = {this.s};
+        for (int i = 0; i < 1; i++) {
+            dod dodVar = xpd.n;
+            if (objArr[i] == null) {
+                w3d.j(mk9.k(i, "at index "));
+                return null;
+            }
         }
-        throw null;
+        return xpd.A(1, objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.s.equals(obj);
+    }
+
+    @Override // mqd, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.s.hashCode();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return new gsd(this.s);
+    }
+
+    @Override // k7d
+    public final int p(Object[] objArr) {
+        objArr[0] = this.s;
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return te4.y("[", this.s.toString(), "]");
+    }
+
+    @Override // k7d
+    public final xcc u() {
+        return new gsd(this.s);
     }
 }

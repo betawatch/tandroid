@@ -1,26 +1,645 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class bx9 extends nk3 {
-    public final /* synthetic */ bj3 l0;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class bx9 {
+    public static final Class a;
+    public static final vcc b;
+    public static final vcc c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bx9(bj3 bj3Var, d79 d79Var, Activity activity, int i, int i2) {
-        super(d79Var, activity, i, i2, false, null);
-        this.l0 = bj3Var;
+    static {
+        Class<?> cls;
+        Class<?> cls2;
+        dz8 dz8Var = dz8.c;
+        vcc vccVar = null;
+        try {
+            cls = Class.forName("androidx.datastore.preferences.protobuf.GeneratedMessage");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        try {
+            dz8 dz8Var2 = dz8.c;
+            try {
+                cls2 = Class.forName("androidx.datastore.preferences.protobuf.UnknownFieldSetSchema");
+            } catch (Throwable unused2) {
+                cls2 = null;
+            }
+            if (cls2 != null) {
+                vccVar = (vcc) cls2.getConstructor(null).newInstance(null);
+            }
+        } catch (Throwable unused3) {
+        }
+        b = vccVar;
+        c = new vcc();
     }
 
-    @Override // l9c
-    public final void O(boolean z) {
-        ArrayList arrayList;
-        super.O(z);
-        ax9 ax9Var = this.l0.o0;
-        ax9Var.e(this.c0 || this.d0 || (arrayList = this.W) == null || !arrayList.isEmpty(), z);
-        ax9Var.d.setText(ob6.M0(2131747898, null));
-        ax9Var.e.setVisibility(8);
+    public static int a(List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        if (list instanceof at5) {
+            if (size <= 0) {
+                return 0;
+            }
+            throw null;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += em2.i(((Integer) list.get(i2)).intValue());
+        }
+        return i;
+    }
+
+    public static int b(int i, List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        return (em2.g(i) + 4) * size;
+    }
+
+    public static int c(int i, List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        return (em2.g(i) + 8) * size;
+    }
+
+    public static int d(List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        if (list instanceof at5) {
+            if (size <= 0) {
+                return 0;
+            }
+            throw null;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += em2.i(((Integer) list.get(i2)).intValue());
+        }
+        return i;
+    }
+
+    public static int e(List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        if (list instanceof vj6) {
+            if (size <= 0) {
+                return 0;
+            }
+            throw null;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += em2.i(((Long) list.get(i2)).longValue());
+        }
+        return i;
+    }
+
+    public static int f(List list) {
+        int size = list.size();
+        if (size != 0) {
+            if (!(list instanceof at5)) {
+                int i = 0;
+                for (int i2 = 0; i2 < size; i2++) {
+                    int intValue = ((Integer) list.get(i2)).intValue();
+                    i += em2.h((intValue << 1) ^ (intValue >> 31));
+                }
+                return i;
+            }
+            ht2.u(list);
+            if (size > 0) {
+                throw null;
+            }
+        }
+        return 0;
+    }
+
+    public static int g(List list) {
+        int size = list.size();
+        if (size != 0) {
+            if (!(list instanceof vj6)) {
+                int i = 0;
+                for (int i2 = 0; i2 < size; i2++) {
+                    long longValue = ((Long) list.get(i2)).longValue();
+                    i += em2.i((longValue << 1) ^ (longValue >> 63));
+                }
+                return i;
+            }
+            ht2.u(list);
+            if (size > 0) {
+                throw null;
+            }
+        }
+        return 0;
+    }
+
+    public static int h(List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        if (list instanceof at5) {
+            if (size <= 0) {
+                return 0;
+            }
+            throw null;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += em2.h(((Integer) list.get(i2)).intValue());
+        }
+        return i;
+    }
+
+    public static int i(List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        if (list instanceof vj6) {
+            if (size <= 0) {
+                return 0;
+            }
+            throw null;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += em2.i(((Long) list.get(i2)).longValue());
+        }
+        return i;
+    }
+
+    public static void k(vcc vccVar, Object obj, Object obj2) {
+        vccVar.getClass();
+        bw4 bw4Var = (bw4) obj;
+        ucc uccVar = bw4Var.unknownFields;
+        ucc uccVar2 = ((bw4) obj2).unknownFields;
+        ucc uccVar3 = ucc.f;
+        if (!uccVar3.equals(uccVar2)) {
+            if (uccVar3.equals(uccVar)) {
+                int i = uccVar.a + uccVar2.a;
+                int[] copyOf = Arrays.copyOf(uccVar.b, i);
+                System.arraycopy(uccVar2.b, 0, copyOf, uccVar.a, uccVar2.a);
+                Object[] copyOf2 = Arrays.copyOf(uccVar.c, i);
+                System.arraycopy(uccVar2.c, 0, copyOf2, uccVar.a, uccVar2.a);
+                uccVar = new ucc(i, copyOf, copyOf2, true);
+            } else {
+                uccVar.getClass();
+                if (!uccVar2.equals(uccVar3)) {
+                    if (!uccVar.e) {
+                        w3d.b();
+                        return;
+                    }
+                    int i2 = uccVar.a + uccVar2.a;
+                    uccVar.a(i2);
+                    System.arraycopy(uccVar2.b, 0, uccVar.b, uccVar.a, uccVar2.a);
+                    System.arraycopy(uccVar2.c, 0, uccVar.c, uccVar.a, uccVar2.a);
+                    uccVar.a = i2;
+                }
+            }
+        }
+        bw4Var.unknownFields = uccVar;
+    }
+
+    public static boolean l(Object obj, Object obj2) {
+        if (obj != obj2) {
+            return obj != null && obj.equals(obj2);
+        }
+        return true;
+    }
+
+    public static void m(int i, List list, jcd jcdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        em2 em2Var = (em2) jcdVar.b;
+        if (list instanceof gn0) {
+            xjc.d();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                em2Var.n(i, ((Boolean) list.get(i2)).booleanValue());
+                i2++;
+            }
+            return;
+        }
+        em2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Boolean) list.get(i4)).getClass();
+            i3++;
+        }
+        em2Var.C(i3);
+        while (i2 < list.size()) {
+            em2Var.l(((Boolean) list.get(i2)).booleanValue() ? (byte) 1 : (byte) 0);
+            i2++;
+        }
+    }
+
+    public static void n(int i, List list, jcd jcdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        em2 em2Var = (em2) jcdVar.b;
+        if (list instanceof vq3) {
+            xjc.d();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                em2Var.s(i, Double.doubleToRawLongBits(((Double) list.get(i2)).doubleValue()));
+                i2++;
+            }
+            return;
+        }
+        em2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Double) list.get(i4)).getClass();
+            i3 += 8;
+        }
+        em2Var.C(i3);
+        while (i2 < list.size()) {
+            em2Var.t(Double.doubleToRawLongBits(((Double) list.get(i2)).doubleValue()));
+            i2++;
+        }
+    }
+
+    public static void o(int i, List list, jcd jcdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        em2 em2Var = (em2) jcdVar.b;
+        if (list instanceof at5) {
+            xjc.d();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                em2Var.u(i, ((Integer) list.get(i2)).intValue());
+                i2++;
+            }
+            return;
+        }
+        em2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            i3 += em2.i(((Integer) list.get(i4)).intValue());
+        }
+        em2Var.C(i3);
+        while (i2 < list.size()) {
+            em2Var.v(((Integer) list.get(i2)).intValue());
+            i2++;
+        }
+    }
+
+    public static void p(int i, List list, jcd jcdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        em2 em2Var = (em2) jcdVar.b;
+        if (list instanceof at5) {
+            xjc.d();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                em2Var.q(i, ((Integer) list.get(i2)).intValue());
+                i2++;
+            }
+            return;
+        }
+        em2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Integer) list.get(i4)).getClass();
+            i3 += 4;
+        }
+        em2Var.C(i3);
+        while (i2 < list.size()) {
+            em2Var.r(((Integer) list.get(i2)).intValue());
+            i2++;
+        }
+    }
+
+    public static void q(int i, List list, jcd jcdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        em2 em2Var = (em2) jcdVar.b;
+        if (list instanceof vj6) {
+            xjc.d();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                em2Var.s(i, ((Long) list.get(i2)).longValue());
+                i2++;
+            }
+            return;
+        }
+        em2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Long) list.get(i4)).getClass();
+            i3 += 8;
+        }
+        em2Var.C(i3);
+        while (i2 < list.size()) {
+            em2Var.t(((Long) list.get(i2)).longValue());
+            i2++;
+        }
+    }
+
+    public static void r(int i, List list, jcd jcdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        em2 em2Var = (em2) jcdVar.b;
+        if (list instanceof yl4) {
+            xjc.d();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                em2Var.q(i, Float.floatToRawIntBits(((Float) list.get(i2)).floatValue()));
+                i2++;
+            }
+            return;
+        }
+        em2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Float) list.get(i4)).getClass();
+            i3 += 4;
+        }
+        em2Var.C(i3);
+        while (i2 < list.size()) {
+            em2Var.r(Float.floatToRawIntBits(((Float) list.get(i2)).floatValue()));
+            i2++;
+        }
+    }
+
+    public static void s(int i, List list, jcd jcdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        em2 em2Var = (em2) jcdVar.b;
+        if (list instanceof at5) {
+            xjc.d();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                em2Var.u(i, ((Integer) list.get(i2)).intValue());
+                i2++;
+            }
+            return;
+        }
+        em2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            i3 += em2.i(((Integer) list.get(i4)).intValue());
+        }
+        em2Var.C(i3);
+        while (i2 < list.size()) {
+            em2Var.v(((Integer) list.get(i2)).intValue());
+            i2++;
+        }
+    }
+
+    public static void t(int i, List list, jcd jcdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        em2 em2Var = (em2) jcdVar.b;
+        if (list instanceof vj6) {
+            xjc.d();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                em2Var.D(i, ((Long) list.get(i2)).longValue());
+                i2++;
+            }
+            return;
+        }
+        em2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            i3 += em2.i(((Long) list.get(i4)).longValue());
+        }
+        em2Var.C(i3);
+        while (i2 < list.size()) {
+            em2Var.E(((Long) list.get(i2)).longValue());
+            i2++;
+        }
+    }
+
+    public static void u(int i, List list, jcd jcdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        em2 em2Var = (em2) jcdVar.b;
+        if (list instanceof at5) {
+            xjc.d();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                em2Var.q(i, ((Integer) list.get(i2)).intValue());
+                i2++;
+            }
+            return;
+        }
+        em2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Integer) list.get(i4)).getClass();
+            i3 += 4;
+        }
+        em2Var.C(i3);
+        while (i2 < list.size()) {
+            em2Var.r(((Integer) list.get(i2)).intValue());
+            i2++;
+        }
+    }
+
+    public static void v(int i, List list, jcd jcdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        em2 em2Var = (em2) jcdVar.b;
+        if (list instanceof vj6) {
+            xjc.d();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                em2Var.s(i, ((Long) list.get(i2)).longValue());
+                i2++;
+            }
+            return;
+        }
+        em2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Long) list.get(i4)).getClass();
+            i3 += 8;
+        }
+        em2Var.C(i3);
+        while (i2 < list.size()) {
+            em2Var.t(((Long) list.get(i2)).longValue());
+            i2++;
+        }
+    }
+
+    public static void w(int i, List list, jcd jcdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        em2 em2Var = (em2) jcdVar.b;
+        if (list instanceof at5) {
+            xjc.d();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                int intValue = ((Integer) list.get(i2)).intValue();
+                em2Var.B(i, (intValue << 1) ^ (intValue >> 31));
+                i2++;
+            }
+            return;
+        }
+        em2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            int intValue2 = ((Integer) list.get(i4)).intValue();
+            i3 += em2.h((intValue2 << 1) ^ (intValue2 >> 31));
+        }
+        em2Var.C(i3);
+        while (i2 < list.size()) {
+            int intValue3 = ((Integer) list.get(i2)).intValue();
+            em2Var.C((intValue3 << 1) ^ (intValue3 >> 31));
+            i2++;
+        }
+    }
+
+    public static void x(int i, List list, jcd jcdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        em2 em2Var = (em2) jcdVar.b;
+        if (list instanceof vj6) {
+            xjc.d();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                long longValue = ((Long) list.get(i2)).longValue();
+                em2Var.D(i, (longValue << 1) ^ (longValue >> 63));
+                i2++;
+            }
+            return;
+        }
+        em2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            long longValue2 = ((Long) list.get(i4)).longValue();
+            i3 += em2.i((longValue2 << 1) ^ (longValue2 >> 63));
+        }
+        em2Var.C(i3);
+        while (i2 < list.size()) {
+            long longValue3 = ((Long) list.get(i2)).longValue();
+            em2Var.E((longValue3 << 1) ^ (longValue3 >> 63));
+            i2++;
+        }
+    }
+
+    public static void y(int i, List list, jcd jcdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        em2 em2Var = (em2) jcdVar.b;
+        if (list instanceof at5) {
+            xjc.d();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                em2Var.B(i, ((Integer) list.get(i2)).intValue());
+                i2++;
+            }
+            return;
+        }
+        em2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            i3 += em2.h(((Integer) list.get(i4)).intValue());
+        }
+        em2Var.C(i3);
+        while (i2 < list.size()) {
+            em2Var.C(((Integer) list.get(i2)).intValue());
+            i2++;
+        }
+    }
+
+    public static void z(int i, List list, jcd jcdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        em2 em2Var = (em2) jcdVar.b;
+        if (list instanceof vj6) {
+            xjc.d();
+            return;
+        }
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                em2Var.D(i, ((Long) list.get(i2)).longValue());
+                i2++;
+            }
+            return;
+        }
+        em2Var.A(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            i3 += em2.i(((Long) list.get(i4)).longValue());
+        }
+        em2Var.C(i3);
+        while (i2 < list.size()) {
+            em2Var.E(((Long) list.get(i2)).longValue());
+            i2++;
+        }
+    }
+
+    public static Object j(Object obj, int i, jt5 jt5Var, Object obj2, vcc vccVar) {
+        return obj2;
     }
 }

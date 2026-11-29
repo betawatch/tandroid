@@ -1,60 +1,53 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import java.util.TreeSet;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class fo extends c4 {
-    public static final Parcelable.Creator<fo> CREATOR = new s5d((byte) 6);
-    public final ArrayList a;
-    public final boolean b;
-    public final String c;
-    public final String d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class fo {
+    public final dn a;
+    public final StaticLayout b;
+    public final float c;
+    public final int d;
+    public final float e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final /* synthetic */ io i;
 
-    public fo(ArrayList arrayList, boolean z, String str, String str2) {
-        xve.h(arrayList);
-        this.a = arrayList;
-        this.b = z;
-        this.c = str;
-        this.d = str2;
-    }
-
-    public static fo b(List list, boolean z) {
-        TreeSet treeSet = new TreeSet(nu6.h);
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            Collections.addAll(treeSet, ((yt7) it.next()).a());
+    public fo(io ioVar, StaticLayout staticLayout, float f, int i) {
+        this.i = ioVar;
+        this.b = staticLayout;
+        this.d = i;
+        this.c = f;
+        this.e = (staticLayout == null || staticLayout.getLineCount() <= 0) ? 0.0f : staticLayout.getLineLeft(0);
+        this.f = (staticLayout == null || staticLayout.getLineCount() <= 0) ? 0.0f : staticLayout.getLineWidth(0);
+        this.g = (staticLayout == null || staticLayout.getLineCount() <= 0) ? 0.0f : staticLayout.getLineBaseline(0);
+        this.h = staticLayout != null ? staticLayout.getHeight() - this.g : 0.0f;
+        if (ioVar.getCallback() instanceof View) {
+            this.a = hn.update(ioVar.p, (View) ioVar.getCallback(), this.a, staticLayout);
         }
-        return new fo(new ArrayList(treeSet), z, null, null);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == null || !(obj instanceof fo)) {
-            return false;
+    public final void a(Canvas canvas, float f) {
+        io ioVar = this.i;
+        int i = ioVar.C;
+        TextPaint textPaint = ioVar.a;
+        int max = Math.max(0, Math.min(op7.d4, (int) (i * f)));
+        if (max != 0) {
+            textPaint.setAlpha(op7.d4);
+            if (ioVar.V) {
+                textPaint.setShadowLayer(ioVar.W, 0.0f, ioVar.X, ioVar.Y);
+            }
+            int saveLayerAlpha = max < 255 ? canvas.saveLayerAlpha(null, max, 31) : -1;
+            this.b.draw(canvas);
+            hn.drawAnimatedEmojis(canvas, this.b, this.a, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, ioVar.b0);
+            if (saveLayerAlpha != -1) {
+                canvas.restoreToCount(saveLayerAlpha);
+            }
         }
-        fo foVar = (fo) obj;
-        return this.b == foVar.b && vue.a(this.a, foVar.a) && vue.a(this.c, foVar.c) && vue.a(this.d, foVar.d);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.b), this.a, this.c, this.d});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.p(parcel, 1, this.a);
-        bye.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        bye.l(parcel, 3, this.c);
-        bye.l(parcel, 4, this.d);
-        bye.s(parcel, r);
     }
 }

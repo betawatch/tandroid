@@ -1,43 +1,26 @@
 // default package
 
-import android.content.pm.PackageInfo;
-import android.os.Build;
-import java.lang.reflect.InvocationTargetException;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.graphics.Bitmap;
+import java.io.File;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class azc extends eo {
-    public final Pattern d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class azc implements vyc {
+    public final /* synthetic */ WallpapersListActivity a;
 
-    public azc() {
-        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
-        this.d = Pattern.compile("\\A\\d+");
+    public azc(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
-    @Override // eo
-    public final boolean b() {
-        int i;
-        PackageInfo packageInfo;
-        boolean b = super.b();
-        if (!b || (i = Build.VERSION.SDK_INT) >= 29) {
-            return b;
-        }
-        boolean z = zyc.a;
-        if (i >= 26) {
-            packageInfo = qq5.c();
-        } else {
-            try {
-                packageInfo = zyc.b();
-            } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
-                packageInfo = null;
-            }
-        }
-        if (packageInfo == null) {
-            return false;
-        }
-        Matcher matcher = this.d.matcher(packageInfo.versionName);
-        return matcher.find() && Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) >= 105;
+    @Override // vyc
+    public final void b(File file, Bitmap bitmap, boolean z) {
+        stb stbVar = new stb(new fzc(file, file, ""), bitmap, false);
+        stbVar.h1(0L);
+        this.a.presentFragment(stbVar, z);
+    }
+
+    @Override // vyc
+    public final void a() {
     }
 }

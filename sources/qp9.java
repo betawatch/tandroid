@@ -1,150 +1,182 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Outline;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.Gravity;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class qp9 extends Drawable {
-    public final Bitmap a;
-    public final BitmapShader d;
-    public float f;
-    public final int j;
-    public final int k;
-    public final byte b = 119;
-    public final Paint c = new Paint(3);
-    public final Matrix e = new Matrix();
-    public final Rect g = new Rect();
-    public final RectF h = new RectF();
-    public boolean i = true;
+public final class qp9 {
+    public static volatile long g;
+    public static volatile long h;
+    public static final HashSet i = new HashSet(Arrays.asList("audio/mpeg3", "audio/mpeg", "audio/ogg", "audio/m4a"));
+    public final long a;
+    public final int c;
+    public int d;
+    public boolean f;
+    public String b = null;
+    public final ArrayList e = new ArrayList();
 
-    public qp9(Resources resources, Bitmap bitmap) {
-        int i = resources != null ? resources.getDisplayMetrics().densityDpi : jn7.p2;
-        this.a = bitmap;
-        if (bitmap == null) {
-            this.k = -1;
-            this.j = -1;
-            this.d = null;
-        } else {
-            this.j = bitmap.getScaledWidth(i);
-            this.k = bitmap.getScaledHeight(i);
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            this.d = new BitmapShader(bitmap, tileMode, tileMode);
+    public qp9(int i2) {
+        this.c = i2;
+        this.a = aec.h(i2).n;
+        SharedPreferences d = d();
+        try {
+            g = d.getLong("hash", 0L);
+            h = d.getLong("lastReload", 0L);
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
+        hm.c3(new np9(this, (byte) 0));
     }
 
-    public final void a() {
-        if (this.i) {
-            Gravity.apply(this.b, this.j, this.k, getBounds(), this.g, 0);
-            Rect rect = this.g;
-            RectF rectF = this.h;
-            rectF.set(rect);
-            BitmapShader bitmapShader = this.d;
-            if (bitmapShader != null) {
-                float f = rectF.left;
-                float f2 = rectF.top;
-                Matrix matrix = this.e;
-                matrix.setTranslate(f, f2);
-                float width = rectF.width();
-                Bitmap bitmap = this.a;
-                matrix.preScale(width / bitmap.getWidth(), rectF.height() / bitmap.getHeight());
-                bitmapShader.setLocalMatrix(matrix);
-                this.c.setShader(bitmapShader);
+    public final void a(TLRPC.Document document) {
+        if (document == null || c(document.id) != null) {
+            return;
+        }
+        pp9 pp9Var = new pp9();
+        pp9Var.a = document;
+        int i2 = this.d;
+        this.d = i2 + 1;
+        pp9Var.c = i2;
+        pp9Var.d = false;
+        this.e.add(pp9Var);
+        h();
+    }
+
+    public final void b() {
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        Utilities.e.c(new d29(this, new ArrayList(this.e), (byte) 29));
+    }
+
+    public final TLRPC.Document c(long j) {
+        ArrayList arrayList = this.e;
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            try {
+                if (arrayList.get(i2) != null && ((pp9) arrayList.get(i2)).a != null && ((pp9) arrayList.get(i2)).a.id == j) {
+                    return ((pp9) arrayList.get(i2)).a;
+                }
+            } catch (Exception e) {
+                fd4.g(e, true);
+                return null;
             }
-            this.i = false;
+        }
+        return null;
+    }
+
+    public final SharedPreferences d() {
+        if (this.b == null) {
+            this.b = "ringtones_pref_" + this.a;
+        }
+        return a.b.getSharedPreferences(this.b, 0);
+    }
+
+    public final String e(long j) {
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i2 >= arrayList.size()) {
+                return "NoSound";
+            }
+            if (((pp9) arrayList.get(i2)).a != null && ((pp9) arrayList.get(i2)).a.id == j) {
+                if (!TextUtils.isEmpty(((pp9) arrayList.get(i2)).b)) {
+                    return ((pp9) arrayList.get(i2)).b;
+                }
+                ad4.G(this.c);
+                return ad4.I(((pp9) arrayList.get(i2)).a).toString();
+            }
+            i2++;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Bitmap bitmap = this.a;
-        if (bitmap == null) {
+    public final void f(boolean z) {
+        SharedPreferences d = d();
+        int i2 = d.getInt("count", 0);
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        for (int i3 = 0; i3 < i2; i3++) {
+            String string = d.getString("tone_document" + i3, "");
+            String string2 = d.getString("tone_local_path" + i3, "");
+            SerializedData serializedData = new SerializedData(Utilities.v(string));
+            try {
+                TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+                pp9 pp9Var = new pp9();
+                pp9Var.a = TLdeserialize;
+                pp9Var.b = string2;
+                int i4 = this.d;
+                this.d = i4 + 1;
+                pp9Var.c = i4;
+                arrayList.add(pp9Var);
+            } catch (Throwable th) {
+                boolean z2 = f21.a;
+                fd4.g(th, true);
+            }
+        }
+        if (z) {
+            hm.c3(new np9(this, (byte) 1));
+        }
+    }
+
+    public final void g(boolean z) {
+        boolean z2 = z || System.currentTimeMillis() - h > 86400000;
+        TL_account.getSavedRingtones getsavedringtones = new TL_account.getSavedRingtones();
+        getsavedringtones.hash = g;
+        if (z2) {
+            ConnectionsManager.getInstance(this.c).sendRequest(getsavedringtones, new o35(this, (byte) 28));
             return;
         }
-        a();
-        Paint paint = this.c;
-        if (paint.getShader() == null) {
-            canvas.drawBitmap(bitmap, (Rect) null, this.g, paint);
-            return;
+        if (!this.f) {
+            f(true);
+            this.f = true;
         }
-        RectF rectF = this.h;
-        float f = this.f;
-        canvas.drawRoundRect(rectF, f, f, paint);
+        b();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.c.getAlpha();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final ColorFilter getColorFilter() {
-        return this.c.getColorFilter();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.k;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.j;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        Bitmap bitmap;
-        return (this.b != 119 || (bitmap = this.a) == null || bitmap.hasAlpha() || this.c.getAlpha() < 255 || this.f > 0.05f) ? -3 : -1;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void getOutline(Outline outline) {
-        a();
-        outline.setRoundRect(this.g, this.f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.i = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        Paint paint = this.c;
-        if (i != paint.getAlpha()) {
-            paint.setAlpha(i);
-            invalidateSelf();
+    public final void h() {
+        SharedPreferences d = d();
+        d.edit().clear().apply();
+        SharedPreferences.Editor edit = d.edit();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i2 >= arrayList.size()) {
+                edit.putInt("count", i3);
+                edit.apply();
+                op7.f(this.c).k(op7.h5, new Object[0]);
+                return;
+            }
+            if (!((pp9) arrayList.get(i2)).d) {
+                i3++;
+                TLRPC.Document document = ((pp9) arrayList.get(i2)).a;
+                String str = ((pp9) arrayList.get(i2)).b;
+                SerializedData serializedData = new SerializedData(document.getObjectSize());
+                document.serializeToStream(serializedData);
+                edit.putString("tone_document" + i2, Utilities.f(serializedData.toByteArray()));
+                if (str != null) {
+                    edit.putString("tone_local_path" + i2, str);
+                }
+            }
+            i2++;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setDither(boolean z) {
-        this.c.setDither(z);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setFilterBitmap(boolean z) {
-        this.c.setFilterBitmap(z);
-        invalidateSelf();
     }
 }

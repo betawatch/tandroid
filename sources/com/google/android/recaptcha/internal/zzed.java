@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-final class zzed extends yfb implements is4 {
+final class zzed extends yib implements kt4 {
     int zza;
     final /* synthetic */ zzeh zzb;
     final /* synthetic */ String zzc;
@@ -12,8 +12,8 @@ final class zzed extends yfb implements is4 {
     private /* synthetic */ Object zzg;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzed(zzeh zzehVar, String str, zzdw zzdwVar, zzdq zzdqVar, long j, zw2 zw2Var) {
-        super(2, zw2Var);
+    public zzed(zzeh zzehVar, String str, zzdw zzdwVar, zzdq zzdqVar, long j, fy2 fy2Var) {
+        super(2, fy2Var);
         this.zzb = zzehVar;
         this.zzc = str;
         this.zzd = zzdwVar;
@@ -21,22 +21,22 @@ final class zzed extends yfb implements is4 {
         this.zzf = j;
     }
 
-    @Override // qf0
-    public final zw2 create(Object obj, zw2 zw2Var) {
-        zzed zzedVar = new zzed(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, zw2Var);
+    @Override // qg0
+    public final fy2 create(Object obj, fy2 fy2Var) {
+        zzed zzedVar = new zzed(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, fy2Var);
         zzedVar.zzg = obj;
         return zzedVar;
     }
 
-    @Override // is4
+    @Override // kt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzed) create((zzhh) obj, (zw2) obj2)).invokeSuspend(g9c.a);
+        return ((zzed) create((zzhh) obj, (fy2) obj2)).invokeSuspend(icc.a);
     }
 
-    @Override // qf0
+    @Override // qg0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        ixe.b(obj);
+        w0f.b(obj);
         if (i != 0) {
             return obj;
         }
@@ -44,7 +44,7 @@ final class zzed extends yfb implements is4 {
         zzec zzecVar = new zzec(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, zzhhVar, null);
         this.zza = 1;
         Object zza = zzhj.zza(zzhhVar, zzecVar, this);
-        vx2 vx2Var = vx2.a;
-        return zza == vx2Var ? vx2Var : zza;
+        bz2 bz2Var = bz2.a;
+        return zza == bz2Var ? bz2Var : zza;
     }
 }

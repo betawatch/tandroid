@@ -1,29 +1,15 @@
 // default package
 
-import java.nio.ByteBuffer;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public enum zr9 {
+    b(480),
+    c(360);
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class zr9 extends tf0 {
-    public int d;
+    public final short a;
 
-    @Override // tf0
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = zpe.a(byteBuffer.get());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && zr9.class == obj.getClass() && this.d == ((zr9) obj).d;
-    }
-
-    public final int hashCode() {
-        return this.d;
-    }
-
-    public final String toString() {
-        return "SLConfigDescriptor{predefined=" + this.d + '}';
+    /* JADX WARN: Multi-variable type inference failed */
+    zr9(int i) {
+        this.a = i;
     }
 }

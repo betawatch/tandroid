@@ -1,137 +1,150 @@
 // default package
 
-import android.os.Handler;
-import android.os.HandlerThread;
 import java.util.ArrayList;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.TLRPC;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class g01 implements mz0 {
-    public final HandlerThread a;
-    public final Handler b;
-    public final i01 c;
-    public final xz0 d;
-    public final NativeInstance e;
-    public final f01 f;
-    public final Object g = new Object();
-    public boolean h;
-    public final e01 i;
+public final /* synthetic */ class g01 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x01 b;
 
-    public g01(int i, TLRPC.InputGroupCall inputGroupCall, int i2, NativeInstance nativeInstance, f01 f01Var) {
-        this.e = nativeInstance;
-        this.f = f01Var;
-        HandlerThread handlerThread = new HandlerThread("BroadcastListener");
-        this.a = handlerThread;
-        handlerThread.start();
-        Handler handler = new Handler(handlerThread.getLooper());
-        this.b = handler;
-        this.c = new i01(i, inputGroupCall, i2, false, new i40(handler, (byte) 0), null);
-        this.d = new xz0(this, true);
-        this.i = new e01(nativeInstance);
+    public /* synthetic */ g01(x01 x01Var, byte b) {
+        this.a = b;
+        this.b = x01Var;
     }
 
-    @Override // mz0
-    public final void b(tz0 tz0Var) {
-        synchronized (this.g) {
-            if (this.h) {
-                return;
-            }
-            int i = tz0Var.d;
-            if (i > 0 && !this.e.deliverListenerAudio(tz0Var.a, tz0Var.c, i)) {
-                c("segment " + tz0Var.a + " was not queued");
-            }
-            ArrayList arrayList = tz0Var.f;
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                wz0 wz0Var = (wz0) obj;
-                if (!this.i.a(tz0Var.a, wz0Var)) {
-                    this.e.deliverListenerVideo(tz0Var.a, wz0Var.d, wz0Var.e);
-                }
-            }
-        }
-    }
-
-    @Override // mz0
-    public final void c(String str) {
-        if (f11.a) {
-            cc4.b("[BroadcastListener] ".concat(str));
-        }
-    }
-
-    @Override // mz0
-    public final void e(dz0 dz0Var) {
-        this.c.b(dz0Var);
-    }
-
-    @Override // mz0
-    public final void f() {
-        boolean z;
-        f01 f01Var = this.f;
-        synchronized (this.g) {
-            z = this.h;
-        }
-        if (z) {
-            return;
-        }
-        f01Var.onRejoinRequested();
-    }
-
-    @Override // mz0
-    public final void g(long j, int i, long j2) {
-        synchronized (this.g) {
-            if (this.h) {
-                return;
-            }
-            this.e.playListenerAudio(j, j2 * 1000, i);
-            this.i.d(j, i, j2);
-        }
-    }
-
-    @Override // mz0
-    public final long h() {
-        return System.nanoTime() / 1000000;
-    }
-
-    @Override // mz0
-    public final wg i(qz0 qz0Var, pz0 pz0Var) {
-        return this.c.a(qz0Var, new o(qz0Var, pz0Var, (byte) 28));
-    }
-
-    @Override // mz0
-    public final lz0 j(Runnable runnable, long j) {
-        a30 a30Var = new a30(this, runnable, (byte) 26);
-        this.b.postDelayed(a30Var, Math.max(0L, j));
-        return new o(this, a30Var, (byte) 27);
-    }
-
-    public final void k() {
-        synchronized (this.g) {
-            this.h = true;
-        }
-        e01 e01Var = this.i;
-        e01Var.f = true;
-        ArrayList arrayList = new ArrayList(e01Var.b.keySet());
-        int size = arrayList.size();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
         int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            e01Var.e((String) obj);
+        x01 x01Var = this.b;
+        switch (b) {
+            case 0:
+                x01Var.m = null;
+                if (x01Var.c == 1) {
+                    x01Var.y();
+                    break;
+                }
+                break;
+            case 1:
+                x01Var.O = null;
+                x01Var.u();
+                break;
+            case 2:
+                x01Var.O = null;
+                x01Var.u();
+                break;
+            case 3:
+                x01Var.O = null;
+                x01Var.u();
+                break;
+            case 4:
+                x01 x01Var2 = this.b;
+                p64[] p64VarArr = x01Var2.z;
+                x01Var2.n = null;
+                byte b2 = x01Var2.c;
+                if (b2 != 4) {
+                    TreeMap treeMap = x01Var2.d;
+                    if (b2 == 2 && x01Var2.t) {
+                        p64 p64Var = p64VarArr[x01Var2.y ? 1 : 0];
+                        if (x01Var2.o(p64Var)) {
+                            long h = x01Var2.a.h();
+                            if (x01Var2.F) {
+                                ArrayList arrayList = new ArrayList(treeMap.values());
+                                int size = arrayList.size();
+                                int i2 = 0;
+                                while (i2 < size) {
+                                    Object obj = arrayList.get(i2);
+                                    i2++;
+                                    n01 n01Var = (n01) obj;
+                                    ArrayList arrayList2 = new ArrayList();
+                                    for (v01 v01Var : n01Var.k.values()) {
+                                        u01 l = x01Var2.l(v01Var.a);
+                                        if (v01Var.d != null && l != null && v01Var.c > 0) {
+                                            arrayList2.add(v01Var);
+                                        }
+                                    }
+                                    int size2 = arrayList2.size();
+                                    int i3 = i;
+                                    while (i3 < size2) {
+                                        int i4 = i3 + 1;
+                                        v01 v01Var2 = (v01) arrayList2.get(i3);
+                                        u01 l2 = x01Var2.l(v01Var2.a);
+                                        p64 p64Var2 = p64VarArr[x01Var2.y ? 1 : 0];
+                                        long j = v01Var2.g;
+                                        int i5 = size2;
+                                        int i6 = v01Var2.c;
+                                        l2.getClass();
+                                        int a = x01Var2.a(p64Var2, h, j, i6, 0, n01Var.a);
+                                        if (a >= 0) {
+                                            x01Var2.g(v01Var2);
+                                            v01Var2.c = a;
+                                            x01Var2.r(n01Var, v01Var2);
+                                        }
+                                        i3 = i4;
+                                        size2 = i5;
+                                        i = 0;
+                                    }
+                                }
+                            } else {
+                                ArrayList arrayList3 = new ArrayList();
+                                for (n01 n01Var2 : treeMap.values()) {
+                                    if (n01Var2.c != null && n01Var2.b > 1) {
+                                        arrayList3.add(n01Var2);
+                                    }
+                                }
+                                int size3 = arrayList3.size();
+                                while (i < size3) {
+                                    Object obj2 = arrayList3.get(i);
+                                    i++;
+                                    n01 n01Var3 = (n01) obj2;
+                                    int a2 = x01Var2.a(p64Var, h, n01Var3.f, n01Var3.b, 1, n01Var3.a);
+                                    if (a2 >= 0) {
+                                        n01Var3.c.cancel();
+                                        n01Var3.c = null;
+                                        x01Var2.v--;
+                                        n01Var3.b = a2;
+                                        x01Var2.p(n01Var3);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    x01Var2.B();
+                    break;
+                }
+                break;
+            case 5:
+                x01Var.l = null;
+                x01Var.w();
+                break;
+            case 6:
+                if (x01Var.c == 0) {
+                    x01Var.a.c("start");
+                    x01Var.y();
+                    break;
+                }
+                break;
+            default:
+                m01 m01Var = x01Var.a;
+                if (x01Var.c == 3) {
+                    long h2 = m01Var.h() - x01Var.o;
+                    m01Var.c("rejoined after " + h2 + " ms");
+                    if (h2 > 30000) {
+                        x01Var.e(false);
+                        x01.d(x01Var.l);
+                        x01Var.l = null;
+                        x01Var.y();
+                        break;
+                    } else {
+                        x01Var.c = (byte) 2;
+                        x01Var.e = x01Var.b();
+                        x01Var.w();
+                        break;
+                    }
+                }
+                break;
         }
-        e01Var.e.clear();
-        this.b.post(new fv0(this, (byte) 8));
-    }
-
-    @Override // mz0
-    public final void a(float f) {
-    }
-
-    @Override // mz0
-    public final void d(long j) {
     }
 }

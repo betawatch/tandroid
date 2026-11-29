@@ -1,22 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class lg7 extends Exception {
-    public final byte a;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lg7(String str, Throwable th) {
-        super(str, th);
-        xve.g(str, "Provided message must not be empty.");
-        this.a = (byte) 13;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lg7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nh7 b;
+    public final /* synthetic */ TLRPC.TL_chatFull c;
+
+    public /* synthetic */ lg7(nh7 nh7Var, TLRPC.TL_chatFull tL_chatFull, byte b) {
+        this.a = b;
+        this.b = nh7Var;
+        this.c = tL_chatFull;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public lg7(String str, int i) {
-        super(str);
-        xve.g(str, "Provided message must not be empty.");
-        this.a = i;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_chatFull tL_chatFull = this.c;
+        nh7 nh7Var = this.b;
+        switch (b) {
+            case 0:
+                op7 notificationCenter = nh7Var.getNotificationCenter();
+                Boolean bool = Boolean.FALSE;
+                notificationCenter.k(31, tL_chatFull, 0, bool, bool);
+                break;
+            default:
+                op7 notificationCenter2 = nh7Var.getNotificationCenter();
+                Boolean bool2 = Boolean.FALSE;
+                notificationCenter2.k(31, tL_chatFull, 0, bool2, bool2);
+                break;
+        }
     }
 }

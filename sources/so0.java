@@ -1,70 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.view.View;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class so0 extends rsd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final /* synthetic */ class so0 implements hk, tpa, l92, c54 {
+    public final /* synthetic */ ap0 a;
 
-    public /* synthetic */ so0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ so0(ap0 ap0Var) {
+        this.a = ap0Var;
     }
 
-    @Override // rsd
-    public final void a(int i, CharSequence charSequence) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                cc4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
-                uo0 uo0Var = (uo0) obj;
-                qe2 qe2Var = uo0Var.j;
-                if (qe2Var != null) {
-                    uo0Var.j = null;
-                    qe2Var.a(Boolean.FALSE, null);
-                    break;
+    @Override // tpa
+    public final void l(int i) {
+        ap0 ap0Var = this.a;
+        int i2 = ap0Var.c2;
+        int i3 = po0.w;
+        if (i2 == 2) {
+            ap0Var.i2 = i;
+        } else {
+            ap0Var.j2 = i;
+        }
+        ap0Var.l2.a.c(ap0Var.b1(), true);
+        if (ap0Var.c2 == 3) {
+            ap0Var.g1(true, true);
+        } else {
+            ap0Var.g1(false, false);
+        }
+        kn0 kn0Var = ap0Var.b2;
+        int b1 = ap0Var.b1();
+        for (int i4 = 0; i4 < kn0Var.f.getChildCount(); i4++) {
+            View childAt = kn0Var.f.getChildAt(i4);
+            if (childAt instanceof uhb) {
+                jo joVar = ((uhb) childAt).r;
+                String G = b1 <= 0 ? "" : nd6.G(b1, "BoostingBoostsCountTitle", Integer.valueOf(b1));
+                joVar.a();
+                joVar.c(G, true, true);
+            }
+            if (childAt instanceof m92) {
+                m92 m92Var = (m92) childAt;
+                int F = kn0Var.F(m92Var.getChat());
+                boolean V = de2.V(m92Var.x);
+                if (m92Var.y) {
+                    m92Var.setSubtitle(F >= 1 ? nd6.G(F, V ? "Subscribers" : "Members", new Object[0]) : nd6.M0(V ? 2131751323 : 2131754872, null));
+                } else {
+                    m92Var.setSubtitle(nd6.G(b1, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
                 }
-                break;
-            default:
-                cc4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
-                ((fz7) obj).o(true);
-                break;
+            }
         }
+        kn0Var.g(8);
+        kn0Var.l(kn0Var.e.size() - 12, 12);
     }
 
-    @Override // rsd
-    public final void b() {
-        switch (this.a) {
-            case 0:
-                cc4.b("BotBiometry onAuthenticationFailed");
-                break;
-            default:
-                cc4.b("PasscodeView onAuthenticationFailed");
-                ((fz7) this.b).o(true);
-                break;
-        }
+    @Override // hk
+    public final void y(int i, int i2, boolean z) {
+        ap0 ap0Var = this.a;
+        ap0Var.h2 = i * 1000;
+        ap0Var.g1(false, true);
     }
 
-    @Override // rsd
-    public final void c(gj0 gj0Var) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                cc4.b("BotBiometry onAuthenticationSucceeded");
-                uo0 uo0Var = (uo0) obj;
-                qe2 qe2Var = uo0Var.j;
-                if (qe2Var != null) {
-                    uo0Var.j = null;
-                    qe2Var.a(Boolean.TRUE, gj0Var);
-                    break;
-                }
-                break;
-            default:
-                cc4.b("PasscodeView onAuthenticationSucceeded");
-                ((fz7) obj).n(true);
-                break;
-        }
+    @Override // tpa
+    public final void n() {
     }
 }

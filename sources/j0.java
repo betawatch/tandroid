@@ -6,11 +6,11 @@ import android.graphics.Path;
 import android.graphics.Rect;
 import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final class j0 extends ReplacementSpan {
     public final Paint a;
-    public final Path b;
+    private final Path b;
     public final Rect c;
     public float d;
     public float e;
@@ -43,13 +43,12 @@ public final class j0 extends ReplacementSpan {
         float f = this.e;
         float f2 = 0.475f * f;
         float f3 = f * 0.46f;
-        Path path = this.b;
-        path.rewind();
-        path.moveTo(0.0f, 0.0f);
-        path.lineTo(this.e, 0.0f);
-        path.moveTo(this.e - f2, -f3);
-        path.lineTo(this.e, 0.0f);
-        path.lineTo(this.e - f2, f3);
+        this.b.rewind();
+        this.b.moveTo(0.0f, 0.0f);
+        this.b.lineTo(this.e, 0.0f);
+        this.b.moveTo(this.e - f2, -f3);
+        this.b.lineTo(this.e, 0.0f);
+        this.b.lineTo(this.e - f2, f3);
         this.a.setStrokeWidth(this.f);
     }
 
@@ -60,7 +59,7 @@ public final class j0 extends ReplacementSpan {
         Paint paint2 = this.a;
         paint2.setColor(color);
         canvas.save();
-        uh9.n(this.n, 2.0f, i4, (this.f / 2.0f) + f, canvas);
+        mk9.n(this.n, 2.0f, i4, (this.f / 2.0f) + f, canvas);
         canvas.drawPath(this.b, paint2);
         canvas.restore();
     }

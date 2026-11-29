@@ -1,13 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class bh9 {
-    public final ah9[] a;
-    public final zg9 b;
+import java.io.Serializable;
 
-    public bh9(ah9[] ah9VarArr, zg9 zg9Var) {
-        this.a = ah9VarArr;
-        this.b = zg9Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class bh9 implements Serializable {
+    public final Object a;
+
+    public static final Throwable a(Object obj) {
+        if (obj instanceof ah9) {
+            return ((ah9) obj).a;
+        }
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof bh9) {
+            return pt5.a(this.a, ((bh9) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        Object obj = this.a;
+        if (obj == null) {
+            return 0;
+        }
+        return obj.hashCode();
+    }
+
+    public final String toString() {
+        Object obj = this.a;
+        if (obj instanceof ah9) {
+            return ((ah9) obj).toString();
+        }
+        return "Success(" + obj + ')';
     }
 }

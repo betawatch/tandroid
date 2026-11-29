@@ -1,92 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.os.Process;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import android.graphics.Canvas;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ko8 {
-    public final Context a;
-    public final tgb b;
-    public final int c;
-    public final tgb d;
-    public final tgb e;
-    public boolean f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ko8 extends View implements tqb {
+    public TextPaint a;
+    public int b;
 
-    public ko8(Context context, vcc vccVar) {
-        context.getClass();
-        vccVar.getClass();
-        this.a = context;
-        final byte b = 0;
-        this.b = new tgb(new sr4(this) { // from class: jo8
-            public final /* synthetic */ ko8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // sr4
-            public final Object invoke() {
-                byte b2 = b;
-                ko8 ko8Var = this.b;
-                switch (b2) {
-                    case 0:
-                        return ((mo8) ko8Var.e.getValue()).a;
-                    default:
-                        return t4.f(ko8Var.a);
-                }
-            }
-        });
-        this.c = Process.myPid();
-        this.d = new tgb(new gq2(vccVar, (byte) 2));
-        final byte b2 = 1;
-        this.e = new tgb(new sr4(this) { // from class: jo8
-            public final /* synthetic */ ko8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // sr4
-            public final Object invoke() {
-                byte b22 = b2;
-                ko8 ko8Var = this.b;
-                switch (b22) {
-                    case 0:
-                        return ((mo8) ko8Var.e.getValue()).a;
-                    default:
-                        return t4.f(ko8Var.a);
-                }
-            }
-        });
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        TextPaint textPaint = this.a;
+        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
+        nn8.d().f(-hm.L(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - hm.L(1.5f), nn8.d().e());
+        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + textPaint.descent()) / 2.0f)), textPaint);
     }
 
-    public final String a() {
-        return (String) this.b.getValue();
+    @Override // tqb
+    public final void updateColors() {
+        try {
+            this.a.setColor(brb.w0(null, brb.a7, false));
+            invalidate();
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
     }
 
-    public final Map b(Map map) {
-        tgb tgbVar = this.d;
-        if (map == null) {
-            Map singletonMap = Collections.singletonMap(a(), new io8(Process.myPid(), (String) tgbVar.getValue()));
-            singletonMap.getClass();
-            return singletonMap;
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap(map);
-        linkedHashMap.put(a(), new io8(Process.myPid(), (String) tgbVar.getValue()));
-        int size = linkedHashMap.size();
-        if (size == 0) {
-            return y24.a;
-        }
-        if (size != 1) {
-            return new LinkedHashMap(linkedHashMap);
-        }
-        Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-        Map singletonMap2 = Collections.singletonMap(entry.getKey(), entry.getValue());
-        singletonMap2.getClass();
-        return singletonMap2;
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

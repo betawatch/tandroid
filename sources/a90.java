@@ -1,38 +1,34 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class a90 extends pz2 {
-    public final String a;
-    public final int b;
-    public final List c;
+public final class a90 extends hr2 {
+    public final va0 a;
 
-    public a90(String str, int i, List list) {
-        this.a = str;
-        this.b = i;
-        this.c = list;
+    public a90(va0 va0Var) {
+        gr2 gr2Var = gr2.a;
+        this.a = va0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof pz2) {
-            a90 a90Var = (a90) ((pz2) obj);
-            if (this.a.equals(a90Var.a) && this.b == a90Var.b && this.c.equals(a90Var.c)) {
-                return true;
-            }
+        if (!(obj instanceof hr2)) {
+            return false;
         }
-        return false;
+        if (!this.a.equals(((a90) ((hr2) obj)).a)) {
+            return false;
+        }
+        Object obj2 = gr2.a;
+        return obj2.equals(obj2);
     }
 
     public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ gr2.a.hashCode();
     }
 
     public final String toString() {
-        return "Thread{name=" + this.a + ", importance=" + this.b + ", frames=" + this.c + "}";
+        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + gr2.a + "}";
     }
 }

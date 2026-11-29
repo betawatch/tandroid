@@ -1,31 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public abstract class l69 extends c79 {
-    public boolean E(d79 d79Var) {
-        return true;
+public final class l69 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ x69 b;
+
+    public l69(x69 x69Var, float f) {
+        this.b = x69Var;
+        this.a = f;
     }
 
-    public String F(int i) {
-        return null;
-    }
-
-    public void G(d79 d79Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    public float H(d79 d79Var) {
-        return d79Var.computeVerticalScrollOffset() / ((e() * d79Var.getChildAt(0).getMeasuredHeight()) - d79Var.getMeasuredHeight());
-    }
-
-    public void I() {
-    }
-
-    public void K() {
-    }
-
-    public void J(d79 d79Var) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        x69 x69Var = this.b;
+        x69Var.p0 = floatValue;
+        x69Var.o0 = (1.0f - floatValue) * this.a;
+        x69Var.invalidate();
     }
 }

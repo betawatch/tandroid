@@ -1,66 +1,50 @@
 // default package
 
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class oac implements sgb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ds9 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class oac extends d6 {
+    public final /* synthetic */ rac a;
 
-    public /* synthetic */ oac(ds9 ds9Var, byte b) {
-        this.a = b;
-        this.b = ds9Var;
+    public oac(rac racVar) {
+        this.a = racVar;
     }
 
-    @Override // sgb
-    public final Object g() {
-        SQLiteDatabase a;
-        byte b = this.a;
-        ds9 ds9Var = this.b;
-        switch (b) {
-            case 0:
-                ds9Var.getClass();
-                int i = ij2.e;
-                lyc lycVar = new lyc((byte) 3, false);
-                lycVar.b = null;
-                lycVar.c = new ArrayList();
-                lycVar.d = null;
-                lycVar.e = "";
-                HashMap hashMap = new HashMap();
-                a = ds9Var.a();
-                a.beginTransaction();
-                try {
-                    ij2 ij2Var = (ij2) ds9.h(a.rawQuery("SELECT log_source, reason, events_dropped_count FROM log_event_dropped", new String[0]), new o48(ds9Var, hashMap, lycVar, (byte) 10));
-                    a.setTransactionSuccessful();
-                    return ij2Var;
-                } finally {
+    @Override // d6
+    public final void b(int i) {
+        qm5 qm5Var;
+        rac racVar = this.a;
+        if (i == -1) {
+            if (racVar.H >= 0) {
+                qm5Var = ((e) racVar).parentLayout;
+                if (qm5Var.getFragmentStack().size() == 1) {
+                    racVar.N0();
+                    return;
                 }
-            default:
-                long e = ds9Var.b.e() - ds9Var.d.d;
-                a = ds9Var.a();
-                a.beginTransaction();
-                try {
-                    String[] strArr = {String.valueOf(e)};
-                    Cursor rawQuery = a.rawQuery("SELECT COUNT(*), transport_name FROM events WHERE timestamp_ms < ? GROUP BY transport_name", strArr);
-                    while (rawQuery.moveToNext()) {
-                        try {
-                            ds9Var.e(rawQuery.getInt(0), be6.c, rawQuery.getString(1));
-                        } catch (Throwable th) {
-                            rawQuery.close();
-                            throw th;
-                        }
-                    }
-                    rawQuery.close();
-                    int delete = a.delete("events", "timestamp_ms < ?", strArr);
-                    a.setTransactionSuccessful();
-                    a.endTransaction();
-                    return Integer.valueOf(delete);
-                } finally {
-                }
+            }
+            racVar.finishFragment();
+            return;
+        }
+        if (i == 1) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(racVar.getParentActivity());
+            TL_account.Password password = racVar.V;
+            String M0 = (password == null || !password.has_password) ? nd6.M0(2131752527, null) : nd6.M0(2131752535, null);
+            String M02 = nd6.M0(2131752534, null);
+            String M03 = nd6.M0(2131754946, null);
+            ie ieVar = alertDialog$Builder.a;
+            ieVar.U = M0;
+            ieVar.S = M02;
+            alertDialog$Builder.j(M03, new lrb(this, (byte) 6));
+            alertDialog$Builder.g(nd6.M0(2131752538, null), null);
+            racVar.showDialog(ieVar);
+            TextView textView = (TextView) ieVar.c(-1);
+            if (textView != null) {
+                asb.X(textView, brb.q7, null);
+            }
         }
     }
 }

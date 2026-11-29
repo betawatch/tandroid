@@ -1,25 +1,47 @@
 // default package
 
-import java.util.Arrays;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class roc implements wn {
-    public final byte a;
+public final /* synthetic */ class roc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TLObject d;
 
-    public roc(e00 e00Var) {
-        this.a = e00Var.a;
+    public /* synthetic */ roc(VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.a = (byte) 2;
+        this.b = voIPService;
+        this.d = tLObject;
+        this.c = tL_error;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof roc) || !vue.a(Integer.valueOf(this.a), Integer.valueOf(((roc) obj).a)) || !vue.a(1, 1) || !vue.a(null, null)) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        TLObject tLObject = this.d;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$acceptIncomingCall$98(tL_error, tLObject);
+                break;
+            case 1:
+                voIPService.lambda$processAcceptedCall$22(tL_error, tLObject);
+                break;
+            default:
+                voIPService.lambda$startGroupCheckShortpoll$64(tLObject, tL_error);
+                break;
         }
-        Boolean bool = Boolean.TRUE;
-        return vue.a(bool, bool);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
+    public /* synthetic */ roc(VoIPService voIPService, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 }

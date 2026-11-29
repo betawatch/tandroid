@@ -1,69 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class u1c {
-    public static final u1c d = new u1c(new t1c[0]);
-    public static final String e;
-    public final int a;
-    public final j99 b;
-    public int c;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-    static {
-        String str = gcc.a;
-        e = "0";
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u1c implements n02, ke7, st7, l99 {
+    public final /* synthetic */ u2c a;
+
+    public /* synthetic */ u1c(u2c u2cVar) {
+        this.a = u2cVar;
     }
 
-    public u1c(t1c... t1cVarArr) {
-        j99 r = po5.r(t1cVarArr);
-        this.b = r;
-        this.a = t1cVarArr.length;
-        int i = 0;
-        while (i < r.d) {
-            int i2 = i + 1;
-            for (int i3 = i2; i3 < r.d; i3++) {
-                if (((t1c) r.get(i)).equals(r.get(i3))) {
-                    efd.d("TrackGroupArray", "", new IllegalArgumentException("Multiple identical TrackGroups added to one TrackGroupArray."));
-                }
-            }
-            i = i2;
+    @Override // st7
+    public final t5d R(View view, t5d t5dVar) {
+        int i = t5dVar.a.f(519).d;
+        u2c u2cVar = this.a;
+        u2cVar.h1 = i;
+        q2c q2cVar = u2cVar.s0;
+        if (q2cVar != null) {
+            q2cVar.setPadding(0, 0, 0, i);
         }
-    }
-
-    public final t1c a(int i) {
-        return (t1c) this.b.get(i);
-    }
-
-    public final int b(t1c t1cVar) {
-        int indexOf = this.b.indexOf(t1cVar);
-        if (indexOf >= 0) {
-            return indexOf;
+        w0c w0cVar = u2cVar.n;
+        if (w0cVar != null) {
+            ((TextView) w0cVar.d).setTranslationY((-u2cVar.h1) - u2cVar.g1);
         }
-        return -1;
+        u2cVar.h.setTranslationY(((-u2cVar.Y0) - u2cVar.h1) - u2cVar.g1);
+        u2cVar.C0();
+        return t5d.b;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || u1c.class != obj.getClass()) {
-            return false;
-        }
-        u1c u1cVar = (u1c) obj;
-        return this.a == u1cVar.a && this.b.equals(u1cVar.b);
+    @Override // ke7
+    public final boolean b(TLRPC.TL_error tL_error) {
+        return this.a.K0(tL_error);
     }
 
-    public final int hashCode() {
-        int i = this.c;
-        if (i != 0) {
-            return i;
-        }
-        int hashCode = this.b.hashCode();
-        this.c = hashCode;
-        return hashCode;
+    @Override // n02
+    public final void e(boolean z, boolean z2) {
+        u2c u2cVar = this.a;
+        u2cVar.V0.j(u2cVar.S0.b(), z, z2);
     }
 
-    public final String toString() {
-        return this.b.toString();
+    @Override // l99
+    public final boolean h(float f, float f2, int i, View view) {
+        return this.a.J0(view, f);
+    }
+
+    @Override // l99
+    public final void g() {
+    }
+
+    @Override // l99
+    public final void i(float f) {
     }
 }

@@ -1,155 +1,62 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.Paint;
-import android.util.Property;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class kja extends FrameLayout implements snb {
-    public fja[] a;
-    public r47[] b;
-    public int[] c;
-    public gja d;
-    public int e;
-    public boolean f;
-    public boolean h;
-    public Paint n;
-    public boolean r;
-    public int s;
+public final class kja extends zv1 {
+    public boolean Md;
+    public final /* synthetic */ int Nd;
+    public final /* synthetic */ zla Od;
 
-    public static int a(int i) {
-        if (hl.O1()) {
-            return (hl.L(490.0f) - (hl.L(2.0f) * (i - 1))) / i;
-        }
-        return (hl.q.x - (hl.L(2.0f) * (i - 1))) / i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kja(zla zlaVar, Bundle bundle, int i) {
+        super(bundle);
+        this.Od = zlaVar;
+        this.Nd = i;
+        this.Md = true;
     }
 
-    public final void b(int i, boolean z, boolean z2) {
-        fja fjaVar = this.a[i];
-        FrameLayout frameLayout = fjaVar.f;
-        og2 og2Var = fjaVar.e;
-        if (og2Var.getVisibility() != 0) {
-            og2Var.setVisibility(0);
-        }
-        og2Var.a(z, true);
-        AnimatorSet animatorSet = fjaVar.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            fjaVar.h = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        fjaVar.h = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) View.SCALE_X, z ? 0.81f : 1.0f), ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) View.SCALE_Y, z ? 0.81f : 1.0f));
-        fjaVar.h.setDuration(200L);
-        fjaVar.h.addListener(new po9(fjaVar, (byte) 14));
-        fjaVar.h.start();
-    }
-
-    public final void c(int i, int i2, r47 r47Var) {
-        r47[] r47VarArr = this.b;
-        r47VarArr[i] = r47Var;
-        this.c[i] = i2;
-        fja[] fjaVarArr = this.a;
-        if (r47Var != null) {
-            fjaVarArr[i].setVisibility(0);
-            fjaVarArr[i].setMessageObject(r47Var);
-        } else {
-            fjaVarArr[i].clearAnimation();
-            fjaVarArr[i].setVisibility(4);
-            r47VarArr[i] = null;
-        }
-    }
-
-    public gja getDelegate() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        for (int i = 0; i < 6; i++) {
-            this.a[i].invalidate();
-        }
-        super.invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View[] viewArr = this.a;
-        int size = this.r ? (View.MeasureSpec.getSize(i) - (hl.L(2.0f) * (this.e - 1))) / this.e : a(this.e);
-        this.h = true;
-        for (int i3 = 0; i3 < this.e; i3++) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i3].getLayoutParams();
-            layoutParams.topMargin = this.f ? 0 : hl.L(2.0f);
-            layoutParams.leftMargin = (hl.L(2.0f) + size) * i3;
-            if (i3 != this.e - 1) {
-                layoutParams.width = size;
-            } else if (hl.O1()) {
-                layoutParams.width = hl.L(490.0f) - ((hl.L(2.0f) + size) * (this.e - 1));
-            } else {
-                layoutParams.width = hl.q.x - ((hl.L(2.0f) + size) * (this.e - 1));
+    @Override // zv1, org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationStart(boolean z, boolean z2) {
+        zla zlaVar = this.Od;
+        lla llaVar = zlaVar.V;
+        if (this.Md) {
+            if (this.k0 != null) {
+                Ca("");
+                this.k0.P(llaVar.x, false);
             }
-            layoutParams.height = size;
-            layoutParams.gravity = 51;
-            viewArr[i3].setLayoutParams(layoutParams);
+            zs1 zs1Var = this.D1;
+            if (zs1Var != null) {
+                zs1Var.e(llaVar.y, false);
+            }
+            iu6 mediaDataController = zlaVar.y1.getMediaDataController();
+            int classGuid = getClassGuid();
+            l79 l79Var = llaVar.y;
+            String str = llaVar.x;
+            ArrayList arrayList = llaVar.n;
+            ArrayList arrayList2 = llaVar.h;
+            int i = llaVar.w;
+            boolean z3 = llaVar.s;
+            mediaDataController.R0 = l79Var;
+            mediaDataController.e1 = str;
+            boolean[] zArr = mediaDataController.Y0;
+            zArr[0] = z3;
+            zArr[1] = true;
+            ArrayList arrayList3 = mediaDataController.a1;
+            arrayList3.clear();
+            arrayList3.addAll(arrayList2);
+            mediaDataController.b1.clear();
+            mediaDataController.b1.addAll(arrayList);
+            mediaDataController.n2();
+            int[] iArr = mediaDataController.X0;
+            iArr[0] = i;
+            iArr[1] = 0;
+            mediaDataController.f1 = this.Nd;
+            mediaDataController.getNotificationCenter().k(op7.H0, Integer.valueOf(classGuid), 0, Integer.valueOf(mediaDataController.e0()), Long.valueOf(mediaDataController.getUserConfig().e()), Integer.valueOf(mediaDataController.f1), Integer.valueOf(mediaDataController.k0()), Boolean.TRUE);
+            this.Md = false;
         }
-        this.h = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((this.f ? 0 : hl.L(2.0f)) + size, TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setDelegate(gja gjaVar) {
-        this.d = gjaVar;
-    }
-
-    public void setIsFirst(boolean z) {
-        this.f = z;
-    }
-
-    public void setItemsCount(int i) {
-        fja[] fjaVarArr = this.a;
-        int i2 = 0;
-        while (i2 < fjaVarArr.length) {
-            fjaVarArr[i2].clearAnimation();
-            fjaVarArr[i2].setVisibility(i2 < i ? 0 : 4);
-            i2++;
-        }
-        this.e = i;
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        try {
-            this.n.setColor(aob.w0(null, aob.Ci, false));
-            invalidate();
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
-    }
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
+        super.onTransitionAnimationStart(z, z2);
     }
 }

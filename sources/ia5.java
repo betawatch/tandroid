@@ -1,52 +1,105 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ia5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ka5 b;
+public final class ia5 implements w69 {
+    private final Path a = new Path();
+    public final Paint b;
+    public final /* synthetic */ db5 c;
 
-    public /* synthetic */ ia5(ka5 ka5Var, byte b) {
-        this.a = b;
-        this.b = ka5Var;
+    public ia5(db5 db5Var) {
+        this.c = db5Var;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-14603467);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ka5 ka5Var = this.b;
-        switch (b) {
-            case 0:
-                ka5Var.F = false;
-                ka5Var.invalidate();
-                break;
-            case 1:
-                ja5 ja5Var = ka5Var.b0;
-                float f = ka5Var.W ? 0.0f : 1.0f;
-                ka5Var.a0 = f;
-                ja5Var.setAlpha(f);
-                ja5Var.setVisibility(ka5Var.W ? 8 : 0);
-                ka5Var.a.invalidate();
-                break;
-            case 2:
-                super.onAnimationEnd(animator);
-                ka5Var.H0 = null;
-                ga5 ga5Var = ka5Var.a;
-                ga5Var.setRotationY(0.0f);
-                if (!ka5Var.I0) {
-                    ga5Var.d.a();
-                    break;
-                }
-                break;
-            case 3:
-                ka5Var.F = false;
-                break;
-            default:
-                ka5Var.F = false;
-                break;
+    @Override // w69
+    public final void a(View view, l79 l79Var, boolean z, boolean z2) {
+        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
+        String str = l79Var.f;
+        if (str == null) {
+            str = "👍";
         }
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        tL_textWithEntities.text = str;
+        long j = l79Var.g;
+        if (j != 0) {
+            tL_messageEntityCustomEmoji.document_id = j;
+            tL_messageEntityCustomEmoji.offset = 0;
+            tL_messageEntityCustomEmoji.length = str.length();
+            tL_textWithEntities.entities.add(tL_messageEntityCustomEmoji);
+        }
+        db5 db5Var = this.c;
+        db5Var.u1(tL_textWithEntities);
+        i95 i95Var = db5Var.A1;
+        if (i95Var.m()) {
+            i95Var.j();
+        } else {
+            i95Var.d();
+        }
+        l63 reactionsWindow = db5Var.D1.getReactionsWindow();
+        if (reactionsWindow == null || reactionsWindow.r) {
+            return;
+        }
+        db5Var.D1.getReactionsWindow().e();
+        db5Var.D1.k();
+    }
+
+    @Override // w69
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // w69
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // w69
+    public final void j(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        Paint paint = this.b;
+        if (f > 0.0f) {
+            canvas.drawRoundRect(rectF, f, f, paint);
+        } else {
+            canvas.drawRect(rectF, paint);
+        }
+        if (Build.VERSION.SDK_INT < 29 || !canvas.isHardwareAccelerated()) {
+            return;
+        }
+        db5 db5Var = this.c;
+        if (db5Var.G4 != null) {
+            canvas.save();
+            if (f > 0.0f) {
+                this.a.rewind();
+                this.a.addRoundRect(rectF, f, f, Path.Direction.CW);
+                this.a.close();
+                canvas.clipPath(this.a);
+            } else {
+                canvas.clipRect(rectF);
+            }
+            canvas.translate(-db5Var.D1.getX(), -db5Var.D1.getY());
+            float f4 = db5Var.H4;
+            canvas.scale(f4, f4);
+            canvas.drawRenderNode(db5Var.G4);
+            canvas.restore();
+        }
+    }
+
+    @Override // w69
+    public final boolean n() {
+        return true;
+    }
+
+    @Override // w69
+    public final void m() {
     }
 }

@@ -1,80 +1,53 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class dgd extends c4 {
-    public static final Parcelable.Creator<dgd> CREATOR = new nkf(13);
-    public int a;
-    public final boolean b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
-    public final boolean f;
+public final class dgd extends ted {
+    public static final dgd w = new dgd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public dgd() {
-        this.a = 0;
-        this.b = true;
-        this.c = null;
-        this.d = null;
-        this.e = null;
-        this.f = false;
+    public dgd(int i, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
-        sb.append(this.a);
-        sb.append("' } { uploadable: '");
-        sb.append(this.b);
-        sb.append("' } ");
-        String str = this.c;
-        if (str != null) {
-            ik8.z("{ completionToken: '", str, "' } ", sb);
-        }
-        String str2 = this.d;
-        if (str2 != null) {
-            ik8.z("{ accountName: '", str2, "' } ", sb);
-        }
-        byte[] bArr = this.e;
-        if (bArr != null) {
-            sb.append("{ ssbContext: [ ");
-            for (byte b : bArr) {
-                sb.append("0x");
-                sb.append(Integer.toHexString(b));
-                sb.append(" ");
-            }
-            sb.append("] } ");
-        }
-        sb.append("{ contextOnly: '");
-        sb.append(this.f);
-        sb.append("' } }");
-        return sb.toString();
+    @Override // java.util.List
+    public final Object get(int i) {
+        ocf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        int i2 = this.a;
-        bye.q(parcel, 1, 4);
-        parcel.writeInt(i2);
-        bye.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        bye.l(parcel, 3, this.c);
-        bye.l(parcel, 4, this.d);
-        bye.c(parcel, 5, this.e);
-        bye.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        bye.s(parcel, r);
+    @Override // ted, k7d
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
-    public dgd(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = str;
-        this.d = str2;
-        this.e = bArr;
-        this.f = z2;
+    @Override // k7d
+    public final int q() {
+        return this.s;
+    }
+
+    @Override // k7d
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // k7d
+    public final Object[] v() {
+        return this.r;
     }
 }

@@ -1,27 +1,86 @@
 // default package
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public abstract class tw3 {
-    public byte a;
-    public float b;
-    public float c;
-    public float d = 0.0f;
-    public int e = 0;
-    public final RectF f = new RectF();
-    public final v41 g;
-    public final mm h;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class tw3 extends qw3 {
+    public static final Paint e = new Paint(2);
+    public static final Rect f = new Rect();
+    public pw3 c;
+    public boolean d;
 
-    public tw3(xw3 xw3Var) {
-        this.g = new v41(xw3Var);
-        this.h = new mm(350L, xw3Var, k43.h);
+    @Override // qw3
+    public final boolean a() {
+        Bitmap[][] bitmapArr = uw3.f;
+        pw3 pw3Var = this.c;
+        return bitmapArr[pw3Var.a][pw3Var.b] != null;
     }
 
-    public abstract void a(Canvas canvas, float f, float f2);
+    @Override // qw3
+    public final void b() {
+        if (a()) {
+            return;
+        }
+        pw3 pw3Var = this.c;
+        uw3.i(pw3Var.a, pw3Var.b);
+    }
 
-    public void b(boolean z) {
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds;
+        boolean z = this.d;
+        pw3 pw3Var = this.c;
+        if (!a()) {
+            uw3.i(pw3Var.a, pw3Var.b);
+            Paint paint = uw3.d;
+            paint.setColor(this.b);
+            Rect bounds2 = getBounds();
+            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
+            return;
+        }
+        if (this.a) {
+            Rect bounds3 = getBounds();
+            int centerX = bounds3.centerX();
+            int centerY = bounds3.centerY();
+            boolean z2 = this.a;
+            int i = z2 ? uw3.c : uw3.b;
+            bounds = f;
+            bounds.left = centerX - (i / 2);
+            bounds.right = ((z2 ? uw3.c : uw3.b) / 2) + centerX;
+            bounds.top = centerY - ((z2 ? uw3.c : uw3.b) / 2);
+            bounds.bottom = ((z2 ? uw3.c : uw3.b) / 2) + centerY;
+        } else {
+            bounds = getBounds();
+        }
+        if (canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
+            return;
+        }
+        if (z) {
+            canvas.save();
+            canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
+        }
+        canvas.drawBitmap(uw3.f[pw3Var.a][pw3Var.b], (Rect) null, bounds, e);
+        if (z) {
+            canvas.restore();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        e.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

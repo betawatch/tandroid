@@ -1,106 +1,87 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
+import android.content.Context;
+import android.graphics.RadialGradient;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.media.session.MediaSession;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.style.LineHeightSpan;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.regex.Pattern;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vl1 implements View.OnClickListener {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ e d;
-    public final /* synthetic */ Serializable e;
-
-    public /* synthetic */ vl1(zu1 zu1Var, TLRPC.User user, String str, boolean z, int i) {
-        this.d = zu1Var;
-        this.e = str;
-        this.b = z;
-        this.c = i;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Serializable serializable = this.e;
-        int i = this.c;
-        boolean z = this.b;
-        e eVar = this.d;
-        byte b2 = 0;
-        switch (b) {
-            case 0:
-                zu1 zu1Var = (zu1) eVar;
-                String str = (String) serializable;
-                Pattern pattern = jj.a;
-                if (zu1Var.getParentActivity() != null) {
-                    nx0 i2 = ik8.i(zu1Var.getParentActivity(), false, 1, null);
-                    i2.P = ob6.M0(z ? 2131752159 : 2131752158, null);
-                    i2.Q = true;
-                    LinearLayout linearLayout = new LinearLayout(zu1Var.getParentActivity());
-                    linearLayout.setOrientation(1);
-                    TextView textView = new TextView(zu1Var.getParentActivity());
-                    linearLayout.addView(textView, tre.t(-1, -1, 0, 21, 0, 21, 8));
-                    yob.X(textView, aob.G6, null);
-                    textView.setTextSize(1, 16.0f);
-                    textView.setText(hl.S2(ob6.a0("ChatWithAdminMessage", null, 2131752157, str, ob6.s(i, false))));
-                    TextView textView2 = new TextView(zu1Var.getParentActivity());
-                    textView2.setPadding(hl.L(34.0f), 0, hl.L(34.0f), 0);
-                    textView2.setGravity(17);
-                    textView2.setTextSize(1, 14.0f);
-                    textView2.setTypeface(hl.o());
-                    textView2.setText(ob6.M0(2131749028, null));
-                    yob.X(textView2, aob.Ji, null);
-                    int L = hl.L(8.0f);
-                    int i3 = aob.Fi;
-                    int w0 = aob.w0(null, i3, false);
-                    int i4 = aob.Hi;
-                    int w02 = aob.w0(null, i4, false);
-                    hf0 i0 = aob.i0(L, L, L, L, w0, w02, w02);
-                    uob M = yob.M(i3);
-                    uob M2 = yob.M(i4);
-                    textView2.setBackground(i0);
-                    yob.j(textView2, i0, M, M2, null);
-                    linearLayout.addView(textView2, tre.t(-1, 48, 0, 16, 12, 16, 8));
-                    i2.O = linearLayout;
-                    i2.show();
-                    textView2.setOnClickListener(new rg(i2, b2));
-                    break;
-                }
-                break;
-            default:
-                uj3 uj3Var = (uj3) eVar;
-                ArrayList arrayList = (ArrayList) serializable;
-                String M0 = ob6.M0(2131743562, null);
-                int i5 = aob.xj;
-                SpannableStringBuilder N2 = hl.N2(M0, i5, 0, new ch3(uj3Var, (byte) 19), null);
-                SpannableString spannableString = new SpannableString(">");
-                wm2 wm2Var = new wm2(R.drawable.attach_arrow_right, 0);
-                wm2Var.y = aob.w0(null, i5, false);
-                wm2Var.I = 0.7f;
-                wm2Var.J = 0.7f;
-                wm2Var.F = hl.L(12.0f);
-                spannableString.setSpan(wm2Var, 0, spannableString.length(), 33);
-                hl.G2(N2, spannableString, ">");
-                d31.b0(uj3Var).I(R.raw.contact_check, ob6.M0(z ? 2131743563 : 2131743564, null), N2).j();
-                uc7.s1(i).R1().f(true, arrayList, new b0c((byte) 1));
-                uc7.s1(i).R1().a();
-                break;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class vl1 {
+    public static void a(rhb rhbVar, View view) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            rhbVar.a(view.getUniqueDrawingId());
+        } else {
+            rhbVar.b = true;
         }
     }
 
-    public /* synthetic */ vl1(uj3 uj3Var, boolean z, int i, ArrayList arrayList) {
-        this.d = uj3Var;
-        this.b = z;
-        this.c = i;
-        this.e = arrayList;
+    public static /* synthetic */ RadialGradient b(float f, float f2, float f3, long[] jArr, float[] fArr) {
+        return new RadialGradient(f, f2, f3, jArr, fArr, Shader.TileMode.CLAMP);
+    }
+
+    public static /* synthetic */ RenderNode c() {
+        return new RenderNode("WebViewSwipeContainer");
+    }
+
+    public static /* synthetic */ RenderNode d(String str) {
+        return new RenderNode(str);
+    }
+
+    public static /* synthetic */ MediaSession e(Context context, String str) {
+        return new MediaSession(context, str, null);
+    }
+
+    public static /* synthetic */ MediaSession f(Context context, String str, Bundle bundle) {
+        return new MediaSession(context, str, bundle);
+    }
+
+    public static /* synthetic */ LineHeightSpan.Standard g(int i) {
+        return new LineHeightSpan.Standard(i);
+    }
+
+    public static /* synthetic */ WindowInsets.Builder h() {
+        return new WindowInsets.Builder();
+    }
+
+    public static /* synthetic */ WindowInsets.Builder i(WindowInsets windowInsets) {
+        return new WindowInsets.Builder(windowInsets);
+    }
+
+    public static /* synthetic */ void j() {
+    }
+
+    public static /* synthetic */ RenderNode k() {
+        return new RenderNode(null);
+    }
+
+    public static /* synthetic */ void l() {
+    }
+
+    public static /* synthetic */ RenderNode m() {
+        return new RenderNode("debug");
+    }
+
+    public static /* synthetic */ void n() {
+    }
+
+    public static /* synthetic */ RenderNode o() {
+        return new RenderNode("glass-fade-overlay-only");
+    }
+
+    public static /* synthetic */ void p() {
+    }
+
+    public static /* synthetic */ RenderNode q() {
+        return new RenderNode("glass-fade-content");
+    }
+
+    public static /* synthetic */ void r() {
     }
 }

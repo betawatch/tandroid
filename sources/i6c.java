@@ -1,58 +1,22 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.locks.LockSupport;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class i6c extends gn4 implements RunnableFuture {
-    public volatile h6c n;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class i6c extends s6c {
+    public final /* synthetic */ Runnable T1;
 
-    public i6c(Callable callable) {
-        this.n = new h6c(this, callable);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i6c(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
+        super(activity, str, str2, charSequence, inputPeer, i, z, null);
+        this.T1 = runnable;
     }
 
-    @Override // u2
-    public final void d() {
-        h6c h6cVar;
-        Object obj = this.a;
-        if ((obj instanceof i2) && ((i2) obj).a && (h6cVar = this.n) != null) {
-            tv tvVar = h6c.e;
-            tv tvVar2 = h6c.d;
-            Runnable runnable = (Runnable) h6cVar.get();
-            if (runnable instanceof Thread) {
-                tr5 tr5Var = new tr5(h6cVar);
-                tr5Var.a(Thread.currentThread());
-                if (h6cVar.compareAndSet(runnable, tr5Var)) {
-                    try {
-                        ((Thread) runnable).interrupt();
-                    } finally {
-                        if (((Runnable) h6cVar.getAndSet(tvVar2)) == tvVar) {
-                            LockSupport.unpark((Thread) runnable);
-                        }
-                    }
-                }
-            }
-        }
-        this.n = null;
-    }
-
-    @Override // u2
-    public final String j() {
-        h6c h6cVar = this.n;
-        if (h6cVar == null) {
-            return super.j();
-        }
-        return "task=[" + h6cVar + "]";
-    }
-
-    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
-    public final void run() {
-        h6c h6cVar = this.n;
-        if (h6cVar != null) {
-            h6cVar.run();
-        }
-        this.n = null;
+    @Override // s6c, my0, android.app.Dialog, android.content.DialogInterface, bh0
+    public final void dismiss() {
+        super.dismiss();
+        this.T1.run();
     }
 }

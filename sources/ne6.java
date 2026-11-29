@@ -1,46 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ne6 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ qh6 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
+public final class ne6 extends m8 {
+    public final /* synthetic */ te6 o;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ne6(qh6 qh6Var, int i, boolean z, boolean z2) {
-        this.b = qh6Var;
-        this.c = i;
-        this.d = z;
-        this.e = z2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ne6(te6 te6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.o = te6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.e;
-        boolean z2 = this.d;
-        boolean z3 = this.c;
-        qh6 qh6Var = this.b;
-        switch (b) {
-            case 0:
-                qh6Var.L1(z3, z2, z);
-                break;
-            default:
-                boolean z4 = qh6Var.K;
-                qh6Var.K = z3;
-                qh6Var.L1(z2, z, true);
-                qh6Var.K = z4;
-                break;
-        }
-    }
-
-    public /* synthetic */ ne6(qh6 qh6Var, boolean z, boolean z2, boolean z3) {
-        this.b = qh6Var;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        this.o.P0 = null;
     }
 }

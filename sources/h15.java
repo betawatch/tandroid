@@ -1,32 +1,23 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class h15 extends c4 {
-    public static final Parcelable.Creator<h15> CREATOR = new m9d((byte) 16);
-    public final boolean a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class h15 implements f15 {
+    public final Paint a = new Paint(1);
+    public int b;
 
-    public h15(boolean z) {
-        this.a = z;
+    public final void a(int i) {
+        if (this.b != i) {
+            this.b = i;
+            this.a.setColor(i);
+        }
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof h15) && this.a == ((h15) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        bye.s(parcel, r);
+    @Override // f15
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.drawRect(f, f2, f3, f4, this.a);
     }
 }

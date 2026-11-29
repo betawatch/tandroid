@@ -1,79 +1,51 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import java.util.HashMap;
+import android.app.Activity;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class fk2 extends CharacterStyle {
-    public final int a;
+public final class fk2 extends FrameLayout {
+    public final View a;
+    public final TextView b;
 
-    public fk2(int i) {
-        this.a = i;
+    public fk2(Activity activity) {
+        super(activity);
+        View view = new View(activity);
+        this.a = view;
+        int L = hm.L(4.0f);
+        int i = brb.Fi;
+        int w0 = brb.w0(null, i, false);
+        int i2 = brb.Hi;
+        int w02 = brb.w0(null, i2, false);
+        Drawable i0 = brb.i0(L, L, L, L, w0, w02, w02);
+        wrb M = asb.M(i);
+        wrb M2 = asb.M(i2);
+        view.setBackground(i0);
+        asb.j(view, i0, M, M2, null);
+        addView(view, dve.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        TextView textView = new TextView(activity);
+        this.b = textView;
+        textView.setLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(17);
+        te4.w(textView, brb.Ji, null, 1, 14.0f);
+        addView(textView, dve.e(-2, -2, 17));
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int i;
-        HashMap hashMap = xm8.b;
-        int i2 = this.a & jn7.d4;
-        switch (i2) {
-            case 8:
-            case 18:
-                i2 = 1;
-                break;
-            case 9:
-            case 10:
-            case 14:
-            case 15:
-                i2 = 3;
-                break;
-            case 11:
-            case 13:
-                i2 = 7;
-                break;
-            case 12:
-            case 16:
-            case 17:
-            case 19:
-                i2 = 4;
-                break;
-            case 20:
-                i2 = 6;
-                break;
-            case 21:
-                i2 = 2;
-                break;
-        }
-        switch (i2) {
-            case 1:
-                i = aob.zl;
-                break;
-            case 2:
-                i = aob.Al;
-                break;
-            case 3:
-                i = aob.Bl;
-                break;
-            case 4:
-                i = aob.Cl;
-                break;
-            case 5:
-                i = aob.Dl;
-                break;
-            case 6:
-                i = aob.El;
-                break;
-            case 7:
-                i = aob.Fl;
-                break;
-            default:
-                i = -1;
-                break;
-        }
-        if (i >= 0) {
-            textPaint.setColor(aob.w0(null, i, false));
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(80.0f), TLObject.FLAG_30));
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

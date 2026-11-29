@@ -1,67 +1,224 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class gs1 extends i49 {
-    public final int[] n1;
-    public ValueAnimator o1;
-    public boolean p1;
-    public final /* synthetic */ zu1 q1;
+public final class gs1 implements vx2 {
+    public final /* synthetic */ zv1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gs1(zu1 zu1Var, zu1 zu1Var2, Activity activity, int i, vnb vnbVar) {
-        super(3, i, vnbVar, activity, zu1Var2);
-        this.q1 = zu1Var;
-        this.n1 = new int[2];
-        this.p1 = true;
+    public gs1(zv1 zv1Var) {
+        this.a = zv1Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        a aVar;
-        super.onLayout(z, i, i2, i3, i4);
-        aVar = ((e) this.q1).actionBar;
-        s7 j = aVar.q(null).j(28);
-        if (j != null) {
-            int[] iArr = this.n1;
-            getLocationInWindow(iArr);
-            float x = getX();
-            float width = getWidth() + x;
-            j.getLocationInWindow(iArr);
-            float width2 = (j.getWidth() / 2.0f) + iArr[0];
-            int L = hl.L(20.0f);
-            boolean z2 = ob6.a0;
-            float f = width2 + (L * (z2 ? -1 : 1));
-            boolean z3 = this.p1;
-            if (z2) {
-                q(!z3, f - x);
-            } else {
-                q(!z3, f - width);
+    @Override // vx2
+    public final boolean B() {
+        return false;
+    }
+
+    @Override // vx2
+    public final boolean D(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // vx2
+    public final String F(boolean z) {
+        return null;
+    }
+
+    @Override // vx2
+    public final boolean I() {
+        return false;
+    }
+
+    @Override // vx2
+    public final bw5 J(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override // vx2
+    public final boolean M() {
+        return false;
+    }
+
+    @Override // vx2
+    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+        if (inputStickerSet != null) {
+            zv1 zv1Var = this.a;
+            if (zv1Var.getParentActivity() != null) {
+                TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
+                tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
+                tL_inputStickerSetID.id = inputStickerSet.id;
+                p7b p7bVar = new p7b(zv1Var.getParentActivity(), zv1Var, tL_inputStickerSetID, null, zv1Var.a0, zv1Var.Ca);
+                boolean Y7 = zv1Var.Y7();
+                p7bVar.i0 = Y7;
+                p7bVar.n = Y7;
+                p7bVar.c2 = z;
+                zv1Var.showDialog(p7bVar);
             }
-            this.p1 = false;
         }
     }
 
-    public final void q(boolean z, float f) {
-        ValueAnimator valueAnimator = this.o1;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.o1 = null;
-        }
-        if (!z) {
-            setBubbleOffset(f);
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.V0, f);
-        this.o1 = ofFloat;
-        ofFloat.addUpdateListener(new g0(this, (byte) 29));
-        this.o1.setInterpolator(k43.h);
-        this.o1.setDuration(420L);
-        this.o1.start();
+    @Override // vx2
+    public final boolean R(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // vx2
+    public final Boolean T(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override // vx2
+    public final boolean U() {
+        return true;
+    }
+
+    @Override // vx2
+    public final long a() {
+        return this.a.l6;
+    }
+
+    @Override // vx2
+    public final boolean b() {
+        return this.a.M4();
+    }
+
+    @Override // vx2
+    public final boolean c() {
+        return this.a.g4 == 1;
+    }
+
+    @Override // vx2
+    public final TLRPC.TL_messageMediaPoll d() {
+        return null;
+    }
+
+    @Override // vx2
+    public final boolean e(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // vx2
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // vx2
+    public final TLRPC.PollAnswer g() {
+        return null;
+    }
+
+    @Override // vx2
+    public final boolean h() {
+        return true;
+    }
+
+    @Override // vx2
+    public final boolean i() {
+        return false;
+    }
+
+    @Override // vx2
+    public final boolean j(int i) {
+        return true;
+    }
+
+    @Override // vx2
+    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+        this.a.a0.e(document, str, obj, null, true, z, i, i2);
+    }
+
+    @Override // vx2
+    public final boolean o() {
+        return false;
+    }
+
+    @Override // vx2
+    public final boolean v() {
+        return true;
+    }
+
+    @Override // vx2
+    public final s67 y() {
+        return null;
+    }
+
+    @Override // vx2
+    public final boolean z() {
+        return false;
+    }
+
+    @Override // vx2
+    public final void N() {
+    }
+
+    @Override // vx2
+    public final void P() {
+    }
+
+    @Override // vx2
+    public final void q() {
+    }
+
+    @Override // vx2
+    public final void r() {
+    }
+
+    @Override // vx2
+    public final void A(TLRPC.Document document) {
+    }
+
+    @Override // vx2
+    public final void E(TLRPC.Document document) {
+    }
+
+    @Override // vx2
+    public final void H(TLRPC.Document document) {
+    }
+
+    @Override // vx2
+    public final void K(caa caaVar) {
+    }
+
+    @Override // vx2
+    public final void S(String str) {
+    }
+
+    @Override // vx2
+    public final void l(String str) {
+    }
+
+    @Override // vx2
+    public final void n(TLRPC.Document document) {
+    }
+
+    @Override // vx2
+    public final void p(TLRPC.Document document) {
+    }
+
+    @Override // vx2
+    public final void t(TLRPC.Document document) {
+    }
+
+    @Override // vx2
+    public final void x(String str) {
+    }
+
+    @Override // vx2
+    public final void L(Object obj, Object obj2) {
+    }
+
+    @Override // vx2
+    public final void u(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override // vx2
+    public final void m(CharSequence charSequence, String str, ox1 ox1Var) {
+    }
+
+    @Override // vx2
+    public final void w(Object obj, Object obj2, boolean z, int i, int i2) {
     }
 }

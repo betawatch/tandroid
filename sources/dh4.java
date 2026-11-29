@@ -1,69 +1,42 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.accessibility.AccessibilityEvent;
-import android.widget.ImageView;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class dh4 extends ImageView {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+public final class dh4 extends w66 {
+    public final /* synthetic */ ug2 r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dh4(Object obj, Context context, int i, byte b) {
+    public dh4(ug2 ug2Var, Context context) {
         super(context);
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+        this.r = ug2Var;
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                super.onDraw(canvas);
-                eh4 eh4Var = (eh4) this.c;
-                va6 va6Var = eh4Var.s;
-                if (eh4Var.r) {
-                    int i = this.b / 2;
-                    va6Var.setBounds(i, i, getWidth() - i, getHeight() - i);
-                    va6Var.draw(canvas);
-                    break;
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((hm.L(21.0f) + r6.getRight()) > ((kh4) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // w66, ta9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, sa9 sa9Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - hm.L(21.0f) < 0)) {
+            j += hm.L(60.0f);
+        } else {
+            if (j >= 0) {
+                if (j == 0) {
                 }
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+            }
+            j -= hm.L(60.0f);
         }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        switch (this.a) {
-            case 1:
-                super.onInitializeAccessibilityEvent(accessibilityEvent);
-                if (accessibilityEvent.getEventType() == 32768) {
-                    ((h85) ((gb5) this.c).d).l1.x(this.b, true);
-                    break;
-                }
-                break;
-            default:
-                super.onInitializeAccessibilityEvent(accessibilityEvent);
-                break;
-        }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.a) {
-            case 0:
-                return drawable == ((eh4) this.c).s || super.verifyDrawable(drawable);
-            default:
-                return super.verifyDrawable(drawable);
+        int k = k(p(), view);
+        int max = Math.max(op7.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            sa9Var.b(-j, -k, max, this.j);
         }
     }
 }

@@ -1,41 +1,34 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import org.telegram.ui.o;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xs implements ce8, t69, l8 {
-    public final /* synthetic */ o a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class xs extends e3f {
+    public static volatile xs b;
+    public final fe3 a = new fe3();
 
-    public /* synthetic */ xs(o oVar) {
-        this.a = oVar;
-    }
-
-    @Override // ce8
-    public final void a(float[] fArr) {
-        o oVar = this.a;
-        fArr[0] = oVar.K0;
-        fArr[1] = oVar.v0[0].b.getMeasuredHeight();
-    }
-
-    @Override // t69
-    public final boolean e(int i, View view) {
-        if (!(view instanceof jv)) {
-            return false;
+    public static xs a() {
+        if (b != null) {
+            return b;
         }
-        ax axVar = ((jv) view).n;
-        this.a.X(axVar.a.articles.get(axVar.b).url);
-        return true;
+        synchronized (xs.class) {
+            if (b == null) {
+                b = new xs();
+            }
+        }
+        return b;
     }
 
-    @Override // l8
-    public final void o(KeyEvent keyEvent) {
-        o oVar;
-        n8 n8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (n8Var = (oVar = this.a).I) != null && n8Var.isShowing()) {
-            oVar.I.d(true);
+    public final void b(Runnable runnable) {
+        fe3 fe3Var = this.a;
+        if (fe3Var.c == null) {
+            synchronized (fe3Var.a) {
+                if (fe3Var.c == null) {
+                    fe3Var.c = fe3.a(Looper.getMainLooper());
+                }
+            }
         }
+        fe3Var.c.post(runnable);
     }
 }

@@ -1,34 +1,27 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
 public final class lm5 {
+    public static final lm5 a;
     public static final lm5 b;
-    public final float a;
+    public static final /* synthetic */ lm5[] c;
 
     static {
-        xk4 xk4Var = new xk4();
-        xk4Var.a = 0.5f;
-        b = new lm5(xk4Var);
+        lm5 lm5Var = new lm5("BACK", 0);
+        a = lm5Var;
+        lm5 lm5Var2 = new lm5("MENU", 1);
+        b = lm5Var2;
+        c = new lm5[]{lm5Var, lm5Var2};
     }
 
-    public lm5(xk4 xk4Var) {
-        this.a = xk4Var.a;
+    public static lm5 valueOf(String str) {
+        return (lm5) Enum.valueOf(lm5.class, str);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof lm5) {
-            return lm5.class.equals(lm5.class) && Float.compare(this.a, ((lm5) obj).a) == 0 && vue.a(null, null);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{lm5.class, Float.valueOf(this.a), null});
+    public static lm5[] values() {
+        return (lm5[]) c.clone();
     }
 }

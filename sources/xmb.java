@@ -1,56 +1,15 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.TextView;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class xmb {
+    public kc9 a;
+    public boolean b;
+    public da4[] c;
+    public char d;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public abstract class xmb extends TextView {
-    public boolean a;
-    public final mm b;
-    public final di2 c;
-
-    public xmb(Context context) {
-        super(context);
-        this.a = false;
-        this.b = new mm(320L, this, k43.h);
-        this.c = new di2(-1);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(this.a);
-        if (d < 1.0f) {
-            if (d <= 0.0f) {
-                canvas.save();
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-            }
-            canvas2.translate(0.0f, hl.L(6.0f) * d);
-            super.onDraw(canvas2);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-        }
-        if (d > 0.0f) {
-            int width = getWidth() / 2;
-            int height = getHeight() / 2;
-            int L = width - ((int) ((1.0f - d) * hl.L(6.0f)));
-            di2 di2Var = this.c;
-            di2Var.setAlpha((int) (d * 255.0f));
-            di2Var.setBounds(L - (di2Var.getIntrinsicWidth() / 2), height - (di2Var.getIntrinsicWidth() / 2), (di2Var.getIntrinsicWidth() / 2) + L, (di2Var.getIntrinsicHeight() / 2) + height);
-            di2Var.draw(canvas2);
-            invalidate();
-        }
-    }
-
-    @Override // android.widget.TextView
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        this.c.b(i);
+    public final jad a() {
+        hze.a("execute parameter required", this.a != null);
+        return new jad(this, this.c, this.b, this.d);
     }
 }

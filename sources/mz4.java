@@ -1,9 +1,69 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public interface mz4 {
-    void e(float f, float f2, float f3, float f4, Canvas canvas);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class mz4 extends View {
+    public final oz4 a;
+    public String b;
+
+    public mz4(Context context) {
+        super(context);
+        oz4 oz4Var = new oz4(this, 1.0f);
+        this.a = oz4Var;
+        oz4Var.setCallback(this);
+    }
+
+    public final void a(int i, int i2) {
+        ((Paint) this.a.b).setShader(new LinearGradient(0.0f, 0.0f, hm.L(48.0f), hm.L(48.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+    }
+
+    public final void b(String str, boolean z) {
+        this.b = str;
+        this.a.h(z ? 10 : 11, str, z);
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int width = getWidth();
+        int height = getHeight();
+        oz4 oz4Var = this.a;
+        oz4Var.setBounds(0, 0, width, height);
+        oz4Var.draw(canvas);
+    }
+
+    public CharSequence getText() {
+        return this.b;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(hm.L(50.0f), hm.L(50.0f));
+    }
+
+    public void setBackdrop(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
+        this.a.e(stargiftattributebackdrop, false, false);
+        invalidate();
+    }
+
+    public void setColor(int i) {
+        this.a.f(i);
+    }
+
+    public void setStrokeColor(int i) {
+        this.a.r.setColor(i);
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.a == drawable || super.verifyDrawable(drawable);
+    }
 }

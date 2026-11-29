@@ -1,38 +1,38 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gva implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jva b;
+    public final /* synthetic */ sxa b;
+    public final /* synthetic */ zv1 c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ gva(jva jvaVar, byte b) {
+    public /* synthetic */ gva(sxa sxaVar, zv1 zv1Var, long j, byte b) {
         this.a = b;
-        this.b = jvaVar;
+        this.b = sxaVar;
+        this.c = zv1Var;
+        this.d = j;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        jva jvaVar = this.b;
+        long j = this.d;
+        zv1 zv1Var = this.c;
+        sxa sxaVar = this.b;
         switch (b) {
             case 0:
-                jvaVar.invalidate();
-                hl.c3(new gva(jvaVar, (byte) 1));
+                v31 I = d41.b0(zv1Var).I(R.raw.forward, nd6.M0(2131749811, null), hm.S2(nd6.a0(null, null, 2131749812, sxaVar.t1(), fh3.s(j))));
+                I.u = true;
+                I.j();
                 break;
             default:
-                iva ivaVar = jvaVar.e;
-                if (ivaVar != null) {
-                    jvaVar.getVisibilityFactor();
-                    ProfileActivity profileActivity = ((bp8) ivaVar).b;
-                    RectF rectF = ProfileActivity.Z6;
-                    profileActivity.r.setTranslationX(profileActivity.g2(profileActivity.B6, profileActivity.D6));
-                    profileActivity.r.setTranslationY(profileActivity.h2(profileActivity.E6));
-                    break;
-                }
+                v31 I2 = d41.b0(zv1Var).I(R.raw.forward, nd6.M0(2131749811, null), hm.S2(nd6.a0(null, null, 2131749812, sxaVar.t1(), fh3.s(j))));
+                I2.u = true;
+                I2.j();
                 break;
         }
     }

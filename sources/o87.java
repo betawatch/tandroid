@@ -1,39 +1,32 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class o87 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uc7 b;
-    public final /* synthetic */ TL_account.TL_webBrowserSettings c;
+    public final /* synthetic */ p87 b;
 
-    public /* synthetic */ o87(uc7 uc7Var, TL_account.TL_webBrowserSettings tL_webBrowserSettings, byte b) {
+    public /* synthetic */ o87(p87 p87Var, byte b) {
         this.a = b;
-        this.b = uc7Var;
-        this.c = tL_webBrowserSettings;
+        this.b = p87Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TL_account.TL_webBrowserSettings tL_webBrowserSettings = this.c;
-        uc7 uc7Var = this.b;
+        p87 p87Var = this.b;
         switch (b) {
             case 0:
-                l87 l87Var = uc7Var.n5;
-                if (tL_webBrowserSettings != null) {
-                    uc7Var.o5 = tL_webBrowserSettings;
-                    uc7Var.getNotificationCenter().k(jn7.U5, new Object[0]);
+                p87Var.W = null;
+                if (f21.a) {
+                    fd4.b("chatItemAnimator enable notifications");
+                    break;
                 }
-                hl.r(l87Var);
-                hl.d3(l87Var, 3600010L);
                 break;
             default:
-                if (tL_webBrowserSettings != null) {
-                    uc7Var.o5 = tL_webBrowserSettings;
-                    uc7Var.getNotificationCenter().k(jn7.U5, new Object[0]);
+                p87Var.W = null;
+                if (f21.a) {
+                    fd4.b("chatItemAnimator enable notifications");
                     break;
                 }
                 break;

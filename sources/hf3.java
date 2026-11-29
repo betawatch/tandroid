@@ -1,46 +1,37 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class hf3 extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hf3 implements lf3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ of3 b;
+    public final /* synthetic */ kf3 b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ TimeUnit f;
 
-    public /* synthetic */ hf3(of3 of3Var, byte b) {
+    public /* synthetic */ hf3(kf3 kf3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
         this.a = b;
-        this.b = of3Var;
+        this.b = kf3Var;
+        this.c = runnable;
+        this.d = j;
+        this.e = j2;
+        this.f = timeUnit;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // lf3
+    public final ScheduledFuture a(jcd jcdVar) {
         byte b = this.a;
-        of3 of3Var = this.b;
+        Runnable runnable = this.c;
+        kf3 kf3Var = this.b;
         switch (b) {
             case 0:
-                of3Var.W3 = 1.0f;
-                of3Var.Z3 = null;
-                of3Var.a4 = null;
-                of3Var.b4 = null;
-                of3Var.invalidate();
-                break;
-            case 1:
-                of3Var.X3 = 1.0f;
-                of3Var.invalidate();
-                break;
+                return kf3Var.b.scheduleAtFixedRate(new if3(kf3Var, runnable, jcdVar, (byte) 0), this.d, this.e, this.f);
             default:
-                int i = (of3Var.T2 ? 1 : 0) + (of3Var.R2 ? 2 : 0) + (of3Var.S2 ? 4 : 0);
-                int i2 = of3Var.w4;
-                if (i2 != i) {
-                    of3Var.I(i2, i);
-                } else {
-                    of3Var.A4 = false;
-                    of3Var.y4 = i2;
-                }
-                of3Var.invalidate();
-                break;
+                return kf3Var.b.scheduleWithFixedDelay(new if3(kf3Var, runnable, jcdVar, (byte) 2), this.d, this.e, this.f);
         }
     }
 }

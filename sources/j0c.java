@@ -1,28 +1,33 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class j0c extends fmc {
+    public boolean a = false;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ k0c c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class j0c {
-    public TLRPC.TL_forumTopic a;
-    public mt9 b;
-    public final /* synthetic */ n0c c;
-
-    public j0c(n0c n0cVar) {
-        this.c = n0cVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public j0c(k0c k0cVar, int i) {
+        this.c = k0cVar;
+        this.b = i;
     }
 
-    public final long a() {
-        mt9 mt9Var = this.b;
-        if (mt9Var != null) {
-            return mt9Var.a;
+    @Override // fmc, emc
+    public final void a() {
+        this.a = true;
+    }
+
+    @Override // fmc, emc
+    public final void b() {
+        this.c.a.setVisibility(0);
+    }
+
+    @Override // emc
+    public final void c() {
+        if (this.a) {
+            return;
         }
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        if (tL_forumTopic == null) {
-            return 0L;
-        }
-        int i = n0c.r0;
-        return this.c.c ? wf3.n(tL_forumTopic.from_id) : tL_forumTopic.id;
+        this.c.a.setVisibility(this.b);
     }
 }

@@ -1,23 +1,11 @@
 // default package
 
-import android.media.MediaRouter;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class qw6 extends MediaRouter.VolumeCallback {
-    public final pw6 a;
-
-    public qw6(pw6 pw6Var) {
-        this.a = pw6Var;
-    }
-
-    @Override // android.media.MediaRouter.VolumeCallback
-    public final void onVolumeSetRequest(MediaRouter.RouteInfo routeInfo, int i) {
-        this.a.a(routeInfo, i);
-    }
-
-    @Override // android.media.MediaRouter.VolumeCallback
-    public final void onVolumeUpdateRequest(MediaRouter.RouteInfo routeInfo, int i) {
-        this.a.b(routeInfo, i);
+public final class qw6 implements View.OnClickListener {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
     }
 }

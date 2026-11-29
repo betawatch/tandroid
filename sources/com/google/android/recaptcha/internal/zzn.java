@@ -6,9 +6,9 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-final class zzn extends yfb implements is4 {
+final class zzn extends yib implements kt4 {
     int zza;
     final /* synthetic */ zzq zzb;
     final /* synthetic */ zzgr zzc;
@@ -17,52 +17,52 @@ final class zzn extends yfb implements is4 {
     private /* synthetic */ Object zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzn(zzq zzqVar, zzgr zzgrVar, long j, zzxn zzxnVar, zw2 zw2Var) {
-        super(2, zw2Var);
+    public zzn(zzq zzqVar, zzgr zzgrVar, long j, zzxn zzxnVar, fy2 fy2Var) {
+        super(2, fy2Var);
         this.zzb = zzqVar;
         this.zzc = zzgrVar;
         this.zzd = j;
         this.zze = zzxnVar;
     }
 
-    @Override // qf0
-    public final zw2 create(Object obj, zw2 zw2Var) {
-        zzn zznVar = new zzn(this.zzb, this.zzc, this.zzd, this.zze, zw2Var);
+    @Override // qg0
+    public final fy2 create(Object obj, fy2 fy2Var) {
+        zzn zznVar = new zzn(this.zzb, this.zzc, this.zzd, this.zze, fy2Var);
         zznVar.zzf = obj;
         return zznVar;
     }
 
-    @Override // is4
+    @Override // kt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzn) create((ux2) obj, (zw2) obj2)).invokeSuspend(g9c.a);
+        return ((zzn) create((az2) obj, (fy2) obj2)).invokeSuspend(icc.a);
     }
 
-    @Override // qf0
+    @Override // qg0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        ixe.b(obj);
+        w0f.b(obj);
         if (i == 0) {
-            ux2 ux2Var = (ux2) this.zzf;
+            az2 az2Var = (az2) this.zzf;
             ArrayList arrayList = new ArrayList();
             Iterator it = this.zzb.zzd().iterator();
             while (it.hasNext()) {
-                arrayList.add(fud.a(ux2Var, new zzm(this.zzc, (zzg) it.next(), this.zzd, this.zze, null)));
+                arrayList.add(vxd.a(az2Var, new zzm(this.zzc, (zzg) it.next(), this.zzd, this.zze, null)));
             }
-            rd3[] rd3VarArr = (rd3[]) arrayList.toArray(new rd3[0]);
-            rd3[] rd3VarArr2 = (rd3[]) Arrays.copyOf(rd3VarArr, rd3VarArr.length);
+            bf3[] bf3VarArr = (bf3[]) arrayList.toArray(new bf3[0]);
+            bf3[] bf3VarArr2 = (bf3[]) Arrays.copyOf(bf3VarArr, bf3VarArr.length);
             this.zza = 1;
-            obj = ord.a(rd3VarArr2, this);
-            vx2 vx2Var = vx2.a;
-            if (obj == vx2Var) {
-                return vx2Var;
+            obj = uvd.a(bf3VarArr2, this);
+            bz2 bz2Var = bz2.a;
+            if (obj == bz2Var) {
+                return bz2Var;
             }
         }
         List list = (List) obj;
         if (!(list instanceof Collection) || !list.isEmpty()) {
             Iterator it2 = list.iterator();
             while (it2.hasNext()) {
-                if (!(((he9) it2.next()).a instanceof ge9)) {
-                    return g9c.a;
+                if (!(((bh9) it2.next()).a instanceof ah9)) {
+                    return icc.a;
                 }
             }
         }

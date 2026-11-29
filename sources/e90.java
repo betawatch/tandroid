@@ -1,37 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.List;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class e90 {
-    public Double a;
-    public int b;
-    public boolean c;
+    public int a;
+    public String b;
+    public int c;
     public int d;
     public long e;
     public long f;
-    public byte g;
+    public long g;
+    public String h;
+    public List i;
+    public byte j;
 
     public final f90 a() {
-        if (this.g == 31) {
-            return new f90(this.a, this.b, this.c, this.d, this.e, this.f);
+        String str;
+        if (this.j == 63 && (str = this.b) != null) {
+            return new f90(this.a, str, this.c, this.d, this.e, this.f, this.g, this.h, this.i);
         }
         StringBuilder sb = new StringBuilder();
-        if ((this.g & 1) == 0) {
-            sb.append(" batteryVelocity");
+        if ((this.j & 1) == 0) {
+            sb.append(" pid");
         }
-        if ((this.g & 2) == 0) {
-            sb.append(" proximityOn");
+        if (this.b == null) {
+            sb.append(" processName");
         }
-        if ((this.g & 4) == 0) {
-            sb.append(" orientation");
+        if ((this.j & 2) == 0) {
+            sb.append(" reasonCode");
         }
-        if ((this.g & 8) == 0) {
-            sb.append(" ramUsed");
+        if ((this.j & 4) == 0) {
+            sb.append(" importance");
         }
-        if ((this.g & 16) == 0) {
-            sb.append(" diskUsed");
+        if ((this.j & 8) == 0) {
+            sb.append(" pss");
         }
-        grb.i(bs2.o("Missing required properties:", sb));
+        if ((this.j & 16) == 0) {
+            sb.append(" rss");
+        }
+        if ((this.j & 32) == 0) {
+            sb.append(" timestamp");
+        }
+        okb.g(ht2.o("Missing required properties:", sb));
         return null;
     }
 }

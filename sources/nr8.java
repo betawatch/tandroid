@@ -1,29 +1,38 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class nr8 extends URLSpan {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ wr8 b;
+public enum nr8 {
+    d(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "MESSAGE"),
+    e(R.drawable.filled_profile_mute_24, R.drawable.outline_profile_mute_24, "NOTIFICATION_MUTE"),
+    f(R.drawable.filled_profile_unmute_24, R.drawable.outline_profile_unmute_24, "NOTIFICATION_UNMUTE"),
+    h(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "DISCUSS"),
+    n(R.drawable.gift, R.drawable.input_gift_s, "GIFT"),
+    r(R.drawable.action_share, R.drawable.msg_share, "SHARE"),
+    s(R.drawable.filled_profile_call_24, R.drawable.outline_profile_call_24, "CALL"),
+    w(R.drawable.filled_profile_video_24, R.drawable.outline_profile_video_24, "VIDEO"),
+    x(R.drawable.filled_profile_member_24, R.drawable.outline_profile_member_24, "JOIN"),
+    y(R.drawable.report, R.drawable.msg_report, "REPORT"),
+    E(R.drawable.leave, R.drawable.leave, "LEAVE"),
+    F(R.drawable.live_stream, R.drawable.live_stream, "VOICE_CHAT"),
+    G(R.drawable.live_stream, R.drawable.live_stream, "STREAM"),
+    H(R.drawable.filled_profile_story, R.drawable.outline_profile_story, "STORY"),
+    I(R.drawable.filled_profile_stop_24, R.drawable.outline_profile_stop_24, "STOP"),
+    J(R.drawable.filled_profile_photo, R.drawable.outline_profile_photo, "SET_PHOTO"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF16(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_USERNAME"),
+    K(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_INFO"),
+    L(R.drawable.filled_profile_settings, R.drawable.outline_profile_settings, "SETTINGS");
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nr8(wr8 wr8Var, String str, String str2) {
-        super(str);
-        this.b = wr8Var;
-        this.a = str2;
-    }
+    public final int a;
+    public final int b;
+    public final int c;
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        m01.u(this.b.e.getParentActivity(), this.a);
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(true);
+    nr8(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
     }
 }

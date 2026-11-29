@@ -1,215 +1,36 @@
 // default package
 
+import java.util.AbstractList;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class bq6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ls6 b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class bq6 {
+    public final int a;
+    public final boolean b;
+    public final String c;
+    public final lq6 d;
+    public final AbstractList e;
+    public final lu4 f;
+    public final ci4 g;
 
-    public /* synthetic */ bq6(ls6 ls6Var, String str, byte b) {
-        this.a = b;
-        this.b = ls6Var;
-        this.c = str;
+    public bq6(lu4 lu4Var, ci4 ci4Var) {
+        this.a = lu4Var.b;
+        this.c = lu4Var.c;
+        this.b = lu4Var.a == 2;
+        ou4 ou4Var = lu4Var.d;
+        this.d = ou4Var != null ? ci4Var.M(ou4Var) : null;
+        this.e = new ev4(lu4Var.e, ci4Var);
+        this.f = lu4Var;
+        this.g = ci4Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final String str = this.c;
-        final ls6 ls6Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 0;
-                hl.c3(new Runnable() { // from class: cr6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        char c;
-                        ArrayList arrayList;
-                        switch (b2) {
-                            case 0:
-                                ls6 ls6Var2 = ls6Var;
-                                String str2 = str;
-                                TLObject tLObject2 = tLObject;
-                                ArrayList arrayList2 = (ArrayList) ls6Var2.b0.get(str2);
-                                if (tLObject2 != null) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-                                    if (stickerSet != null) {
-                                        ls6Var2.J.k(stickerSet.id, tL_messages_stickerSet);
-                                        String str3 = tL_messages_stickerSet.set.short_name;
-                                        if (str3 != null) {
-                                            ls6Var2.O.put(str3.toLowerCase(), tL_messages_stickerSet);
-                                        }
-                                    }
-                                    int size = arrayList2.size();
-                                    int i = 0;
-                                    while (i < size) {
-                                        TLRPC.Message message = (TLRPC.Message) arrayList2.get(i);
-                                        TLRPC.Document G0 = r47.G0(message);
-                                        int size2 = tL_messages_stickerSet.documents.size();
-                                        int i2 = 0;
-                                        while (true) {
-                                            if (i2 < size2) {
-                                                TLRPC.Document document = tL_messages_stickerSet.documents.get(i2);
-                                                arrayList = arrayList2;
-                                                if (document.id == G0.id && document.dc_id == G0.dc_id) {
-                                                    message.stickerVerified = 1;
-                                                } else {
-                                                    i2++;
-                                                    arrayList2 = arrayList;
-                                                }
-                                            } else {
-                                                arrayList = arrayList2;
-                                            }
-                                        }
-                                        if (message.stickerVerified == 0) {
-                                            message.stickerVerified = 2;
-                                        }
-                                        i++;
-                                        arrayList2 = arrayList;
-                                    }
-                                    c = 0;
-                                } else {
-                                    c = 0;
-                                    int size3 = arrayList2.size();
-                                    int i3 = 0;
-                                    while (true) {
-                                        arrayList2 = arrayList2;
-                                        if (i3 < size3) {
-                                            ((TLRPC.Message) arrayList2.get(i3)).stickerVerified = 2;
-                                            i3++;
-                                        }
-                                    }
-                                }
-                                jn7 notificationCenter = ls6Var2.getNotificationCenter();
-                                Object[] objArr = new Object[1];
-                                objArr[c] = arrayList2;
-                                notificationCenter.k(jn7.q1, objArr);
-                                kf7 messagesStorage = ls6Var2.getMessagesStorage();
-                                messagesStorage.getClass();
-                                Utilities.d.c(new q41(messagesStorage, arrayList2, (byte) 16));
-                                break;
-                            default:
-                                ls6 ls6Var3 = ls6Var;
-                                String str4 = str;
-                                TLObject tLObject3 = tLObject;
-                                HashMap hashMap = ls6Var3.L0;
-                                ArrayList arrayList3 = (ArrayList) hashMap.get(str4);
-                                if (arrayList3 != null) {
-                                    for (int i4 = 0; i4 < arrayList3.size(); i4++) {
-                                        if (tLObject3 != null) {
-                                            ((icc) arrayList3.get(i4)).a(Boolean.TRUE, (TLRPC.TL_messages_stickerSet) tLObject3);
-                                        } else {
-                                            ((icc) arrayList3.get(i4)).a(Boolean.FALSE, null);
-                                        }
-                                    }
-                                }
-                                hashMap.remove(str4);
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 1;
-                hl.c3(new Runnable() { // from class: cr6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        char c;
-                        ArrayList arrayList;
-                        switch (b3) {
-                            case 0:
-                                ls6 ls6Var2 = ls6Var;
-                                String str2 = str;
-                                TLObject tLObject2 = tLObject;
-                                ArrayList arrayList2 = (ArrayList) ls6Var2.b0.get(str2);
-                                if (tLObject2 != null) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-                                    if (stickerSet != null) {
-                                        ls6Var2.J.k(stickerSet.id, tL_messages_stickerSet);
-                                        String str3 = tL_messages_stickerSet.set.short_name;
-                                        if (str3 != null) {
-                                            ls6Var2.O.put(str3.toLowerCase(), tL_messages_stickerSet);
-                                        }
-                                    }
-                                    int size = arrayList2.size();
-                                    int i = 0;
-                                    while (i < size) {
-                                        TLRPC.Message message = (TLRPC.Message) arrayList2.get(i);
-                                        TLRPC.Document G0 = r47.G0(message);
-                                        int size2 = tL_messages_stickerSet.documents.size();
-                                        int i2 = 0;
-                                        while (true) {
-                                            if (i2 < size2) {
-                                                TLRPC.Document document = tL_messages_stickerSet.documents.get(i2);
-                                                arrayList = arrayList2;
-                                                if (document.id == G0.id && document.dc_id == G0.dc_id) {
-                                                    message.stickerVerified = 1;
-                                                } else {
-                                                    i2++;
-                                                    arrayList2 = arrayList;
-                                                }
-                                            } else {
-                                                arrayList = arrayList2;
-                                            }
-                                        }
-                                        if (message.stickerVerified == 0) {
-                                            message.stickerVerified = 2;
-                                        }
-                                        i++;
-                                        arrayList2 = arrayList;
-                                    }
-                                    c = 0;
-                                } else {
-                                    c = 0;
-                                    int size3 = arrayList2.size();
-                                    int i3 = 0;
-                                    while (true) {
-                                        arrayList2 = arrayList2;
-                                        if (i3 < size3) {
-                                            ((TLRPC.Message) arrayList2.get(i3)).stickerVerified = 2;
-                                            i3++;
-                                        }
-                                    }
-                                }
-                                jn7 notificationCenter = ls6Var2.getNotificationCenter();
-                                Object[] objArr = new Object[1];
-                                objArr[c] = arrayList2;
-                                notificationCenter.k(jn7.q1, objArr);
-                                kf7 messagesStorage = ls6Var2.getMessagesStorage();
-                                messagesStorage.getClass();
-                                Utilities.d.c(new q41(messagesStorage, arrayList2, (byte) 16));
-                                break;
-                            default:
-                                ls6 ls6Var3 = ls6Var;
-                                String str4 = str;
-                                TLObject tLObject3 = tLObject;
-                                HashMap hashMap = ls6Var3.L0;
-                                ArrayList arrayList3 = (ArrayList) hashMap.get(str4);
-                                if (arrayList3 != null) {
-                                    for (int i4 = 0; i4 < arrayList3.size(); i4++) {
-                                        if (tLObject3 != null) {
-                                            ((icc) arrayList3.get(i4)).a(Boolean.TRUE, (TLRPC.TL_messages_stickerSet) tLObject3);
-                                        } else {
-                                            ((icc) arrayList3.get(i4)).a(Boolean.FALSE, null);
-                                        }
-                                    }
-                                }
-                                hashMap.remove(str4);
-                                break;
-                        }
-                    }
-                });
-                break;
-        }
+    public bq6() {
+        this.a = -1;
+        this.c = null;
+        this.d = null;
+        this.e = new ArrayList();
+        this.f = null;
+        this.g = null;
     }
 }

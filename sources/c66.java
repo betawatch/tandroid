@@ -1,11 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class c66 extends rz8 {
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        hl.c3(new ea5(this, (byte) 26));
+public final class c66 extends d66 {
+    public final int g;
+    public final boolean h;
+
+    public c66(int i, boolean z) {
+        super(-1, -1, -1, null, null);
+        this.g = i;
+        this.h = z;
     }
 }

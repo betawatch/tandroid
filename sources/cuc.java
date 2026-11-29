@@ -1,108 +1,88 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.os.SystemClock;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class cuc {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final boolean f;
-    public final long g;
-    public final /* synthetic */ duc h;
+public final class cuc extends View {
+    public boolean a;
+    public final /* synthetic */ euc b;
 
-    public cuc(duc ducVar, cuc cucVar, float f, boolean z) {
-        float A;
-        this.h = ducVar;
-        this.f = z;
-        this.b = f;
-        this.a = cucVar != null ? cucVar.a : f;
-        this.g = (cucVar == null || z) ? SystemClock.uptimeMillis() : cucVar.g;
-        float f2 = 0.0f;
-        float a = (cucVar == null || !z) ? 0.0f : cucVar.a();
-        if (cucVar != null) {
-            float f3 = cucVar.c;
-            f2 = qd4.A(1.0f, f3, a, f3);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cuc(euc eucVar, Context context) {
+        super(context);
+        this.b = eucVar;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int save = canvas.save();
+        float f = 336.0f;
+        float f2 = 205.0f;
+        canvas.scale(getWidth() / 336.0f, getHeight() / 205.0f);
+        euc eucVar = this.b;
+        auc aucVar = eucVar.b;
+        int i = 0;
+        if (aucVar != null) {
+            aucVar.g(canvas, !eucVar.a && this.a);
         }
-        this.c = f2;
-        if (cucVar == null) {
-            A = ducVar.P;
-        } else {
-            float f4 = cucVar.d;
-            A = qd4.A(1.0f, f4, a, f4);
+        auc aucVar2 = eucVar.b;
+        if (aucVar2 != null && !eucVar.a) {
+            aucVar2.f(canvas);
         }
-        this.d = A;
-        this.e = cucVar == null ? (-hl.N(44.0f)) * 0.1f : cucVar.e * (1.0f - a);
-    }
-
-    public final float a() {
-        if (this.h.J >= 1.0f) {
-            return 1.0f;
+        auc aucVar3 = eucVar.b;
+        if (aucVar3 != null) {
+            RectF rectF = aucVar3.g;
+            Paint paint = aucVar3.d;
+            double radians = Math.toRadians((aucVar3.T * 3.6d) - (aucVar3.S * 3.2d)) - 2.0420352248333655d;
+            float cos = (float) Math.cos(radians);
+            float sin = (float) Math.sin(radians);
+            float abs = ((Math.abs(sin) * 205.0f) + (Math.abs(cos) * 336.0f)) * 0.5f;
+            while (true) {
+                float f3 = 0.8f;
+                if (i >= 3) {
+                    break;
+                }
+                if (i == 0) {
+                    f3 = 0.66f;
+                } else if (i != 1) {
+                    f3 = 0.92f;
+                }
+                float f4 = i == 0 ? 0.4f : i == 1 ? 0.24f : 0.1f;
+                float f5 = f;
+                float f6 = f2;
+                int rgb = Color.rgb(Math.round(Color.red(aucVar3.g0) * f3), Math.round(Color.green(aucVar3.g0) * f3), Math.round(Color.blue(aucVar3.g0) * f3));
+                int f7 = co2.f(0.45f, aucVar3.g0, aucVar3.h0);
+                int f8 = co2.f(f4, aucVar3.h0, -1);
+                float f9 = cos * abs;
+                float f10 = sin * abs;
+                paint.setShader(new LinearGradient(168.0f - f9, 102.5f - f10, f9 + 168.0f, f10 + 102.5f, new int[]{rgb, rgb, f7, f8, f8}, new float[]{0.0f, 0.32f, 0.53f, 0.76f, 1.0f}, Shader.TileMode.CLAMP));
+                float f11 = i == 0 ? 0.3f : i == 1 ? 0.88f : 1.47f;
+                paint.setStrokeWidth(i == 0 ? 0.6f : i == 1 ? 1.0f : 0.43f);
+                rectF.set(f11, f11, f5 - f11, f6 - f11);
+                float f12 = 25.2f - f11;
+                canvas.drawRoundRect(rectF, f12, f12, paint);
+                i++;
+                f = f5;
+                f2 = f6;
+            }
+            float c = auc.c(((float) Math.sin(Math.toRadians(aucVar3.T))) * 1.7f);
+            float c2 = auc.c((-((float) Math.sin(Math.toRadians(aucVar3.T)))) * 1.7f);
+            int f13 = co2.f(0.38f, aucVar3.h0, -1);
+            paint.setShader(new LinearGradient(0.0f, 102.5f, 336.0f, 102.5f, new int[]{auc.a(c2 * 0.8f, f13), auc.a(c2 * 0.38f, f13), auc.a(0.0f, f13), auc.a(0.0f, f13), auc.a(0.38f * c, f13), auc.a(c * 0.8f, f13)}, new float[]{0.0f, 0.15f, 0.34f, 0.66f, 0.85f, 1.0f}, Shader.TileMode.CLAMP));
+            paint.setStrokeWidth(1.05f);
+            rectF.set(0.95f, 0.95f, 335.05f, 204.05f);
+            canvas.drawRoundRect(rectF, 24.25f, 24.25f, paint);
+            paint.setShader(null);
         }
-        return duc.T.getInterpolation(Math.min(1.0f, (SystemClock.uptimeMillis() - this.g) / 320.0f));
-    }
-
-    public final void b(Canvas canvas, Paint paint, String str, float f, int i) {
-        float a = a();
-        boolean z = this.f;
-        float f2 = z ? 0.0f : 1.0f;
-        float f3 = this.c;
-        float A = qd4.A(f2, f3, a, f3);
-        if (A <= 0.0f) {
-            return;
-        }
-        int alpha = paint.getAlpha();
-        float measureText = paint.measureText(str);
-        canvas.save();
-        float d = d() + f;
-        float f4 = i;
-        float f5 = this.e;
-        canvas.translate(d, qd4.A(z ? hl.N(44.0f) * 0.1f : 0.0f, f5, a, f4 + f5));
-        float f6 = z ? this.h.P : 1.0f;
-        float f7 = this.d;
-        float A2 = qd4.A(f6, f7, a, f7);
-        canvas.scale(A2, A2, measureText / 2.0f, (paint.descent() + paint.ascent()) / 2.0f);
-        paint.setAlpha(Math.round(alpha * A));
-        canvas.drawText(str, 0.0f, 0.0f, paint);
-        paint.setAlpha(alpha);
-        canvas.restore();
-    }
-
-    public final cuc c() {
-        duc ducVar = this.h;
-        return ducVar.J >= 1.0f ? new cuc(ducVar, d()) : new cuc(ducVar, d(), this);
-    }
-
-    public final float d() {
-        float f = this.b;
-        float f2 = this.a;
-        return (duc.T.getInterpolation(this.h.J) * (f - f2)) + f2;
-    }
-
-    public cuc(duc ducVar, float f) {
-        this.h = ducVar;
-        this.f = false;
-        this.b = f;
-        this.a = f;
-        this.c = 1.0f;
-        this.d = 1.0f;
-        this.e = 0.0f;
-        this.g = SystemClock.uptimeMillis();
-    }
-
-    public cuc(duc ducVar, float f, cuc cucVar) {
-        this.h = ducVar;
-        this.f = cucVar.f;
-        this.b = f;
-        this.a = f;
-        this.c = cucVar.c;
-        this.d = cucVar.d;
-        this.e = cucVar.e;
-        this.g = cucVar.g;
+        canvas.restoreToCount(save);
     }
 }

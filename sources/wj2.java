@@ -1,23 +1,13 @@
 // default package
 
-import android.content.Intent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import j$.util.DesugarCollections;
+import java.lang.ref.ReferenceQueue;
+import java.util.HashSet;
+import java.util.Set;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class wj2 extends c4 {
-    public static final Parcelable.Creator<wj2> CREATOR = new m9d((byte) 1);
-    public final Intent a;
-
-    public wj2(Intent intent) {
-        this.a = intent;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.k(parcel, 1, this.a, i);
-        bye.s(parcel, r);
-    }
+public final class wj2 {
+    public final ReferenceQueue a = new ReferenceQueue();
+    public final Set b = DesugarCollections.synchronizedSet(new HashSet());
 }

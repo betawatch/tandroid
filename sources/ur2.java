@@ -1,63 +1,56 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class ur2 extends yr2 {
-    public final boolean d;
-    public final int e;
-    public volatile boolean f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class ur2 extends Activity implements f56, lz5 {
+    public final h56 a = new h56(this);
 
-    public ur2(int i, String str, boolean z) {
-        super(str);
-        this.d = z;
-        this.e = i;
-        this.f = z;
-    }
-
-    @Override // yr2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        boolean z;
-        if (!(jSONValue instanceof TLRPC.TL_jsonBool) || (z = ((TLRPC.TL_jsonBool) jSONValue).value) == this.f) {
-            return false;
+    @Override // android.app.Activity, android.view.Window.Callback
+    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (lkc.d(decorView, keyEvent)) {
+            return true;
         }
-        this.f = z;
-        editor.putBoolean(e(), z);
-        return true;
+        return cue.a(this, decorView, this, keyEvent);
     }
 
-    @Override // yr2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e != 2) {
-            return false;
+    @Override // android.app.Activity, android.view.Window.Callback
+    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (lkc.d(decorView, keyEvent)) {
+            return true;
         }
-        boolean z = this.f;
-        boolean z2 = this.d;
-        if (z == z2) {
-            return false;
-        }
-        this.f = z2;
-        editor.remove(e());
-        return true;
+        return super.dispatchKeyShortcutEvent(keyEvent);
     }
 
-    @Override // yr2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = sharedPreferences.getBoolean(e(), this.d);
-        } catch (ClassCastException e) {
-            cc4.g(e, true);
-            this.f = this.d;
-        }
+    @Override // lz5
+    public final boolean i(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        return super.dispatchKeyEvent(keyEvent);
     }
 
-    public final boolean f() {
-        return this.f;
+    @Override // android.app.Activity
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        int i = ke9.b;
+        ie9.b(this);
     }
 
-    public final String toString() {
-        return this.a + "=" + this.f;
+    @Override // android.app.Activity
+    public void onSaveInstanceState(Bundle bundle) {
+        bundle.getClass();
+        h56 h56Var = this.a;
+        h56Var.d("setCurrentState");
+        h56Var.f(w46.c);
+        super.onSaveInstanceState(bundle);
     }
 }

@@ -1,130 +1,98 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.LaunchActivity;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public abstract class jve {
-    public static int a = 1500;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class jve implements Cloneable {
+    public final nve a;
+    public nve b;
+    public boolean c = false;
 
-    public static boolean a() {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = hl.W(a.b);
-        }
-        if (activity == null) {
-            return false;
-        }
-        return activity.shouldShowRequestPermissionRationale("android.permission.POST_NOTIFICATIONS");
+    public jve(nve nveVar) {
+        this.a = nveVar;
+        this.b = (nve) nveVar.d(4);
     }
 
-    public static void b(String[] strArr, String[] strArr2, pcc pccVar) {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = hl.W(a.b);
-        }
-        if (activity == null) {
-            return;
-        }
-        for (String str : strArr) {
-            if (activity.checkSelfPermission(str) != 0) {
-                for (String str2 : strArr) {
-                    if (activity.shouldShowRequestPermissionRationale(str2)) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
-                        int i = aob.L5;
-                        alertDialog$Builder.l(R.raw.permission_request_camera, 72, aob.w0(null, i, false), null);
-                        alertDialog$Builder.m(i, null);
-                        alertDialog$Builder.a.U = hl.S2(ob6.M0(2131747036, null));
-                        alertDialog$Builder.j(ob6.M0(2131747027, null), new oe(activity, (byte) 3));
-                        alertDialog$Builder.g(ob6.M0(2131751737, null), null);
-                        alertDialog$Builder.a.show();
-                        pccVar.a(Boolean.FALSE);
-                        return;
-                    }
-                }
-                e(strArr2, new y68(strArr2, activity, pccVar, (byte) 1));
-                return;
-            }
-        }
-        pccVar.a(Boolean.TRUE);
+    public static void b(nve nveVar, nve nveVar2) {
+        f4f f4fVar = f4f.c;
+        f4fVar.getClass();
+        f4fVar.a(nveVar.getClass()).e(nveVar, nveVar2);
     }
 
-    public static void c(int i, int i2, String[] strArr, String[] strArr2, pcc pccVar) {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = hl.W(a.b);
+    public final void a(nve nveVar) {
+        if (this.c) {
+            d();
+            this.c = false;
         }
-        if (activity == null) {
-            return;
-        }
-        for (String str : strArr) {
-            if (activity.checkSelfPermission(str) == 0) {
-                pccVar.a(Boolean.TRUE);
-                return;
-            }
-        }
-        for (String str2 : strArr) {
-            if (!activity.shouldShowRequestPermissionRationale(str2)) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
-                int i3 = aob.L5;
-                alertDialog$Builder.l(i, 72, aob.w0(null, i3, false), null);
-                alertDialog$Builder.m(i3, null);
-                alertDialog$Builder.a.U = hl.S2(ob6.M0(i2, null));
-                alertDialog$Builder.j(ob6.M0(2131747027, null), new oe(activity, (byte) 2));
-                alertDialog$Builder.g(ob6.M0(2131751737, null), null);
-                alertDialog$Builder.a.show();
-                pccVar.a(Boolean.FALSE);
-                return;
-            }
-        }
-        e(strArr2, new y68(strArr2, activity, pccVar, (byte) 0));
+        b(this.b, nveVar);
     }
 
-    public static boolean d(String str) {
-        Context context = LaunchActivity.H1;
-        if (context == null) {
-            context = hl.W(a.b);
+    public final void c(byte[] bArr, int i, rse rseVar) {
+        if (this.c) {
+            d();
+            this.c = false;
         }
-        return context != null && context.checkSelfPermission(str) == 0;
-    }
-
-    public static void e(String[] strArr, pcc pccVar) {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = hl.W(a.b);
-        }
-        if (activity == null) {
-            return;
-        }
-        int i = a;
-        a = i + 1;
-        fn7[] fn7VarArr = new fn7[1];
-        fn7VarArr[0] = new z68(i, pccVar, fn7VarArr);
-        jn7.e().a(fn7VarArr[0], jn7.s5);
-        activity.requestPermissions(strArr, i);
-    }
-
-    public static void f() {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = hl.W(a.b);
-        }
-        if (activity == null) {
-            return;
-        }
-        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
         try {
-            activity.startActivity(intent);
-        } catch (Exception e) {
-            cc4.g(e, true);
+            f4f f4fVar = f4f.c;
+            nve nveVar = this.b;
+            f4fVar.getClass();
+            x4f a = f4fVar.a(nveVar.getClass());
+            nve nveVar2 = this.b;
+            uid uidVar = new uid();
+            rseVar.getClass();
+            a.c(nveVar2, bArr, 0, i, uidVar);
+        } catch (fxe e) {
+            throw e;
+        } catch (IOException e2) {
+            okb.h("Reading from byte array should not throw IOException.", e2);
+        } catch (IndexOutOfBoundsException unused) {
+            throw fxe.a();
         }
+    }
+
+    public final /* synthetic */ Object clone() {
+        jve jveVar = (jve) this.a.d(5);
+        jveVar.a(e());
+        return jveVar;
+    }
+
+    public final void d() {
+        nve nveVar = (nve) this.b.d(4);
+        b(nveVar, this.b);
+        this.b = nveVar;
+    }
+
+    public final nve e() {
+        boolean z = this.c;
+        nve nveVar = this.b;
+        if (z) {
+            return nveVar;
+        }
+        f4f f4fVar = f4f.c;
+        f4fVar.getClass();
+        f4fVar.a(nveVar.getClass()).b(nveVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final nve f() {
+        nve e = e();
+        boolean z = true;
+        byte byteValue = ((Byte) e.d(1)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue == 0) {
+                z = false;
+            } else {
+                f4f f4fVar = f4f.c;
+                f4fVar.getClass();
+                z = f4fVar.a(e.getClass()).a(e);
+                e.d(2);
+            }
+        }
+        if (z) {
+            return e;
+        }
+        throw new fr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

@@ -1,154 +1,140 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.text.TextUtils;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
 import android.util.Log;
-import com.google.android.gms.cast.CastDevice;
-import java.util.ArrayList;
+import j$.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
 /* loaded from: classes.dex */
-public final class ied extends ew6 {
-    public static final he6 b = new he6("MediaRouterCallback", null);
-    public final ddd a;
+public abstract class ied {
+    public static final Object f = new Object();
+    public static Context g;
+    public static volatile Boolean h;
+    public final gq9 a;
+    public final String b;
+    public final String c;
+    public final Object d;
+    public volatile rdd e = null;
 
-    public ied(ddd dddVar) {
-        xve.h(dddVar);
-        this.a = dddVar;
+    public ied(gq9 gq9Var, String str, Object obj) {
+        if (((Uri) gq9Var.b) == null) {
+            no5.i("Must pass a valid SharedPreferences file name or ContentProvider URI");
+            throw null;
+        }
+        this.a = gq9Var;
+        String valueOf = String.valueOf((String) gq9Var.c);
+        this.c = str.length() != 0 ? valueOf.concat(str) : new String(valueOf);
+        String valueOf2 = String.valueOf((String) gq9Var.d);
+        this.b = str.length() != 0 ? valueOf2.concat(str) : new String(valueOf2);
+        this.d = obj;
     }
 
-    @Override // ew6
-    public final void d(jw6 jw6Var) {
-        try {
-            ddd dddVar = this.a;
-            String str = jw6Var.c;
-            Bundle bundle = jw6Var.s;
-            Parcel R = dddVar.R();
-            R.writeString(str);
-            ald.c(R, bundle);
-            dddVar.V(R, 1);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "onRouteAdded", ddd.class.getSimpleName());
-        }
-    }
-
-    @Override // ew6
-    public final void e(jw6 jw6Var) {
-        try {
-            ddd dddVar = this.a;
-            String str = jw6Var.c;
-            Bundle bundle = jw6Var.s;
-            Parcel R = dddVar.R();
-            R.writeString(str);
-            ald.c(R, bundle);
-            dddVar.V(R, 2);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "onRouteChanged", ddd.class.getSimpleName());
-        }
-    }
-
-    @Override // ew6
-    public final void f(jw6 jw6Var) {
-        try {
-            ddd dddVar = this.a;
-            String str = jw6Var.c;
-            Bundle bundle = jw6Var.s;
-            Parcel R = dddVar.R();
-            R.writeString(str);
-            ald.c(R, bundle);
-            dddVar.V(R, 3);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "onRouteRemoved", ddd.class.getSimpleName());
-        }
-    }
-
-    @Override // ew6
-    public final void h(lw6 lw6Var, jw6 jw6Var, int i) {
-        CastDevice b2;
-        String str;
-        CastDevice b3;
-        ddd dddVar = this.a;
-        Integer valueOf = Integer.valueOf(i);
-        String str2 = jw6Var.c;
-        he6 he6Var = b;
-        Log.i(he6Var.a, he6Var.d("onRouteSelected with reason = %d, routeId = %s", valueOf, str2));
-        if (jw6Var.l != 1) {
-            return;
-        }
-        if (str2 != null) {
-            try {
-                if (str2.endsWith("-groupRoute") && (b2 = CastDevice.b(jw6Var.s)) != null) {
-                    String str3 = b2.a;
-                    if (str3.startsWith("__cast_nearby__")) {
-                        str3 = str3.substring(16);
-                    }
-                    lw6.b();
-                    ArrayList arrayList = lw6.c().j;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        jw6 jw6Var2 = (jw6) obj;
-                        str = jw6Var2.c;
-                        if (str != null && !str.endsWith("-groupRoute") && (b3 = CastDevice.b(jw6Var2.s)) != null) {
-                            String str4 = b3.a;
-                            if (str4.startsWith("__cast_nearby__")) {
-                                str4 = str4.substring(16);
-                            }
-                            if (TextUtils.equals(str4, str3)) {
-                                he6Var.b("routeId is changed from %s to %s", str2, str);
-                                break;
-                            }
-                        }
-                    }
+    public static void b(Context context) {
+        Context applicationContext;
+        if (g == null) {
+            synchronized (f) {
+                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
+                    context = applicationContext;
                 }
-            } catch (RemoteException e) {
-                he6Var.a(e, "Unable to call %s on %s.", "onRouteSelected", ddd.class.getSimpleName());
-                return;
+                if (g != context) {
+                    h = null;
+                }
+                g = context;
             }
         }
-        str = str2;
-        Parcel T = dddVar.T(dddVar.R(), 7);
-        int readInt = T.readInt();
-        T.recycle();
-        Bundle bundle = jw6Var.s;
-        if (readInt < 220400000) {
-            Parcel R = dddVar.R();
-            R.writeString(str);
-            ald.c(R, bundle);
-            dddVar.V(R, 4);
-            return;
-        }
-        Parcel R2 = dddVar.R();
-        R2.writeString(str);
-        R2.writeString(str2);
-        ald.c(R2, bundle);
-        dddVar.V(R2, 8);
     }
 
-    @Override // ew6
-    public final void j(lw6 lw6Var, jw6 jw6Var, int i) {
-        Integer valueOf = Integer.valueOf(i);
-        String str = jw6Var.c;
-        he6 he6Var = b;
-        Log.i(he6Var.a, he6Var.d("onRouteUnselected with reason = %d, routeId = %s", valueOf, str));
-        if (jw6Var.l != 1) {
-            he6Var.b("skip route unselection for non-cast route", new Object[0]);
-            return;
-        }
+    public static Object c(igd igdVar) {
         try {
-            ddd dddVar = this.a;
-            Bundle bundle = jw6Var.s;
-            Parcel R = dddVar.R();
-            R.writeString(str);
-            ald.c(R, bundle);
-            R.writeInt(i);
-            dddVar.V(R, 6);
-        } catch (RemoteException e) {
-            he6Var.a(e, "Unable to call %s on %s.", "onRouteUnselected", ddd.class.getSimpleName());
+            return igdVar.zzp();
+        } catch (SecurityException unused) {
+            long clearCallingIdentity = Binder.clearCallingIdentity();
+            try {
+                return igdVar.zzp();
+            } finally {
+                Binder.restoreCallingIdentity(clearCallingIdentity);
+            }
         }
     }
+
+    public static boolean e() {
+        if (h == null) {
+            Context context = g;
+            if (context == null) {
+                return false;
+            }
+            h = Boolean.valueOf(sye.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), Binder.getCallingPid() == Process.myPid() ? context.getPackageName() : null) == 0);
+        }
+        return h.booleanValue();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0091 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0092  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object a() {
+        Object obj;
+        String b;
+        Object obj2 = null;
+        if (g == null) {
+            okb.g("Must call PhenotypeFlag.init() first");
+            return null;
+        }
+        boolean z = false;
+        if (e() ? ((Boolean) c(new tw7("gms:phenotype:phenotype_flag:debug_bypass_phenotype"))).booleanValue() : false) {
+            String str = this.b;
+            Log.w("PhenotypeFlag", str.length() != 0 ? "Bypass reading Phenotype values for flag: ".concat(str) : new String("Bypass reading Phenotype values for flag: "));
+        } else if (((Uri) this.a.b) != null) {
+            if (this.e == null) {
+                ContentResolver contentResolver = g.getContentResolver();
+                Uri uri = (Uri) this.a.b;
+                ConcurrentHashMap concurrentHashMap = rdd.h;
+                rdd rddVar = (rdd) concurrentHashMap.get(uri);
+                if (rddVar == null) {
+                    rddVar = new rdd(contentResolver, uri);
+                    rdd rddVar2 = (rdd) concurrentHashMap.putIfAbsent(uri, rddVar);
+                    if (rddVar2 == null) {
+                        rddVar.a.registerContentObserver(rddVar.b, false, rddVar.c);
+                    } else {
+                        rddVar = rddVar2;
+                    }
+                }
+                this.e = rddVar;
+            }
+            String str2 = (String) c(new ufb(this, this.e, z, (byte) 12));
+            if (str2 != null) {
+                obj = d(str2);
+                if (obj == null) {
+                    return obj;
+                }
+                String str3 = this.c;
+                if (e()) {
+                    try {
+                        b = ppf.b(g.getContentResolver(), str3);
+                    } catch (SecurityException unused) {
+                        long clearCallingIdentity = Binder.clearCallingIdentity();
+                        try {
+                            b = ppf.b(g.getContentResolver(), str3);
+                        } finally {
+                            Binder.restoreCallingIdentity(clearCallingIdentity);
+                        }
+                    }
+                    if (b != null) {
+                        obj2 = d(b);
+                    }
+                }
+                return obj2 != null ? obj2 : this.d;
+            }
+        }
+        obj = null;
+        if (obj == null) {
+        }
+    }
+
+    public abstract Object d(String str);
 }

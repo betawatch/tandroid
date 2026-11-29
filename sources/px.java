@@ -1,44 +1,43 @@
 // default package
 
-import android.media.MediaCodec;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Message;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class px implements MediaCodec.OnFrameRenderedListener {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class px implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ an6 b;
+    public final /* synthetic */ sx b;
 
-    public /* synthetic */ px(jm6 jm6Var, an6 an6Var, byte b) {
+    public /* synthetic */ px(sx sxVar, byte b) {
         this.a = b;
-        this.b = an6Var;
+        this.b = sxVar;
     }
 
-    @Override // android.media.MediaCodec.OnFrameRenderedListener
-    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        an6 an6Var = this.b;
+        sx sxVar = this.b;
         switch (b) {
             case 0:
-                Handler handler = an6Var.a;
-                if (Build.VERSION.SDK_INT >= 30) {
-                    an6Var.a(j);
-                    break;
-                } else {
-                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
-                    break;
-                }
+                sxVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sxVar.c.invalidate();
+                sxVar.u();
+                sxVar.r();
+                break;
+            case 1:
+                sxVar.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sxVar.A();
+                sxVar.u();
+                sxVar.r();
+                break;
             default:
-                Handler handler2 = an6Var.a;
-                if (Build.VERSION.SDK_INT >= 30) {
-                    an6Var.a(j);
-                    break;
-                } else {
-                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
-                    break;
+                sxVar.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (!sxVar.n) {
+                    sxVar.A();
                 }
+                sxVar.u();
+                sxVar.r();
+                break;
         }
     }
 }

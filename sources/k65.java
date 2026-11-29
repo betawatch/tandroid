@@ -1,79 +1,82 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
+import java.util.Arrays;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class k65 implements RequestDelegate {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class k65 implements rfc {
     public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ fn7 d;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
-    public final /* synthetic */ TLObject g;
 
-    public /* synthetic */ k65(j95 j95Var, long j, id[] idVarArr, TLRPC.User user, boolean z, TL_phone.inviteToGroupCall invitetogroupcall) {
-        this.d = j95Var;
-        this.b = j;
-        this.e = idVarArr;
-        this.f = user;
-        this.c = z;
-        this.g = invitetogroupcall;
+    public /* synthetic */ k65(s65 s65Var, o65 o65Var, i45 i45Var, boolean z, v45 v45Var) {
+        this.c = s65Var;
+        this.d = o65Var;
+        this.e = i45Var;
+        this.b = z;
+        this.f = v45Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // rfc
+    public final void a(Object obj) {
         byte b = this.a;
-        TLObject tLObject2 = this.g;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        fn7 fn7Var = this.d;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
         switch (b) {
             case 0:
-                j95 j95Var = (j95) fn7Var;
-                id[] idVarArr = (id[]) obj2;
-                TLRPC.User user = (TLRPC.User) obj;
-                TL_phone.inviteToGroupCall invitetogroupcall = (TL_phone.inviteToGroupCall) tLObject2;
-                long j = this.b;
-                if (tLObject == null) {
-                    hl.c3(new us0(j95Var, idVarArr, this.c, tL_error, j, invitetogroupcall));
+                s65 s65Var = (s65) obj5;
+                o65 o65Var = (o65) obj4;
+                i45 i45Var = (i45) obj3;
+                v45 v45Var = (v45) obj2;
+                byte[] bArr = (byte[]) obj;
+                if (!s65Var.i(o65Var) && s65Var.A(o65Var)) {
+                    TL_wallet.tonConnectClaimRequest tonconnectclaimrequest = new TL_wallet.tonConnectClaimRequest();
+                    tonconnectclaimrequest.session_id = o65Var.a.id;
+                    tonconnectclaimrequest.msg_id = o65Var.b;
+                    tonconnectclaimrequest.app_request_id = o65Var.d;
+                    boolean z = this.b;
+                    tonconnectclaimrequest.declined = z;
+                    tonconnectclaimrequest.challenge_answer = bArr;
+                    s65Var.f.sendRequestTyped(tonconnectclaimrequest, new lc((byte) 0), new j65(s65Var, bArr, o65Var, i45Var, z, v45Var));
                     break;
                 } else {
-                    uc7.s1(j95Var.n1.a).Y3((TLRPC.Updates) tLObject, false);
-                    hl.c3(new ba7((Object) j95Var, j, (Object) idVarArr, (Object) user, (byte) 11));
+                    if (bArr != null) {
+                        Arrays.fill(bArr, (byte) 0);
+                    }
+                    i45Var.a("Request expired or wallet changed");
                     break;
                 }
             default:
-                uc7 uc7Var = (uc7) fn7Var;
-                z21 z21Var = (z21) obj2;
-                e eVar = (e) obj;
-                TLRPC.TL_channels_editBanned tL_channels_editBanned = (TLRPC.TL_channels_editBanned) tLObject2;
-                if (tL_error != null) {
-                    hl.c3(new va7((Object) uc7Var, (Object) tL_error, (Object) eVar, (Object) tL_channels_editBanned, this.c, (byte) 0));
+                sxa sxaVar = (sxa) obj5;
+                l11 l11Var = (l11) obj4;
+                Runnable runnable = (Runnable) obj3;
+                ie ieVar = (ie) obj2;
+                if (!((Boolean) obj).booleanValue()) {
+                    l11Var.c(false);
+                    ieVar.dismiss();
+                    runnable.run();
                     break;
                 } else {
-                    uc7Var.Y3((TLRPC.Updates) tLObject, false);
-                    hl.d3(new t77(uc7Var, this.b, (byte) 17), 1000L);
-                    if (z21Var != null) {
-                        hl.c3(z21Var);
-                        break;
-                    }
+                    aec h = aec.h(sxaVar.a);
+                    h.y = null;
+                    h.u(false);
+                    sxaVar.a2(this.b, l11Var, runnable);
+                    break;
                 }
-                break;
         }
     }
 
-    public /* synthetic */ k65(uc7 uc7Var, long j, z21 z21Var, e eVar, TLRPC.TL_channels_editBanned tL_channels_editBanned, boolean z) {
-        this.d = uc7Var;
-        this.b = j;
-        this.e = z21Var;
-        this.f = eVar;
-        this.g = tL_channels_editBanned;
-        this.c = z;
+    public /* synthetic */ k65(sxa sxaVar, boolean z, l11 l11Var, Runnable runnable, ie ieVar) {
+        this.c = sxaVar;
+        this.b = z;
+        this.d = l11Var;
+        this.e = runnable;
+        this.f = ieVar;
     }
 }

@@ -1,83 +1,35 @@
 // default package
 
-import android.graphics.Rect;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
+import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class xib extends m74 {
-    public final Rect o;
-    public final /* synthetic */ zib p;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xib implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SurfaceTextureHelper b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xib(zib zibVar, zib zibVar2) {
-        super(zibVar2);
-        this.p = zibVar;
-        this.o = new Rect();
+    public /* synthetic */ xib(SurfaceTextureHelper surfaceTextureHelper, byte b) {
+        this.a = b;
+        this.b = surfaceTextureHelper;
     }
 
-    @Override // m74
-    public final int g(float f, float f2) {
-        int i;
-        zib zibVar = this.p;
-        int childCount = zibVar.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            sib d = zibVar.d(i2);
-            if (d.k > 0 && (i = d.l) > 0) {
-                if (f >= d.p && f < r5 + r3) {
-                    if (f2 >= d.q && f2 < r2 + i) {
-                        return i2;
-                    }
-                }
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        switch (b) {
+            case 0:
+                surfaceTextureHelper.lambda$stopListening$1();
+                break;
+            case 1:
+                surfaceTextureHelper.lambda$dispose$6();
+                break;
+            case 2:
+                surfaceTextureHelper.lambda$returnTextureFrame$5();
+                break;
+            default:
+                surfaceTextureHelper.lambda$forceFrame$3();
+                break;
         }
-        return TLObject.FLAG_31;
-    }
-
-    @Override // m74
-    public final void h(ArrayList arrayList) {
-        zib zibVar = this.p;
-        int childCount = zibVar.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            sib d = zibVar.d(i);
-            if (d.k > 0 && d.l > 0) {
-                arrayList.add(Integer.valueOf(i));
-            }
-        }
-    }
-
-    @Override // m74
-    public final void l(int i, v4 v4Var) {
-        Rect rect = this.o;
-        if (i >= 0) {
-            zib zibVar = this.p;
-            if (i < zibVar.getChildCount()) {
-                sib d = zibVar.d(i);
-                int i2 = d.p;
-                int i3 = d.q;
-                rect.set(i2, i3, d.k + i2, d.l + i3);
-                v4Var.h(rect);
-                v4Var.i("android.widget.TextView");
-                v4Var.a.setEnabled(true);
-                rib ribVar = d.b;
-                CharSequence text = ribVar != null ? ribVar.getText() : null;
-                if (text == null || text.length() == 0) {
-                    text = " ";
-                }
-                v4Var.o(text);
-                TL_iv.pageTableCell pagetablecell = d.c;
-                if (pagetablecell == null || !pagetablecell.header) {
-                    return;
-                }
-                v4Var.k(true);
-                return;
-            }
-        }
-        rect.set(0, 0, 1, 1);
-        v4Var.h(rect);
-        v4Var.p(false);
-        v4Var.j("");
     }
 }

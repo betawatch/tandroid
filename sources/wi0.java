@@ -1,40 +1,9 @@
 // default package
 
-import android.content.Context;
-import android.content.DialogInterface;
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
-import android.os.CancellationSignal;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class wi0 {
-    public static void a(BiometricPrompt biometricPrompt, BiometricPrompt.CryptoObject cryptoObject, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
-        biometricPrompt.authenticate(cryptoObject, cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
-    }
+public interface wi0 {
+    void a(gj0 gj0Var);
 
-    public static void b(BiometricPrompt biometricPrompt, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
-        biometricPrompt.authenticate(cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
-    }
-
-    public static BiometricPrompt c(BiometricPrompt.Builder builder) {
-        return builder.build();
-    }
-
-    public static BiometricPrompt.Builder d(Context context) {
-        return new BiometricPrompt.Builder(context);
-    }
-
-    public static void e(BiometricPrompt.Builder builder, CharSequence charSequence) {
-        builder.setDescription(charSequence);
-    }
-
-    public static void f(BiometricPrompt.Builder builder, CharSequence charSequence, Executor executor, DialogInterface.OnClickListener onClickListener) {
-        builder.setNegativeButton(charSequence, executor, onClickListener);
-    }
-
-    public static void g(BiometricPrompt.Builder builder, CharSequence charSequence) {
-        builder.setTitle(charSequence);
-    }
+    void b();
 }

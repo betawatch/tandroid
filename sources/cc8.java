@@ -1,24 +1,68 @@
 // default package
 
-import android.media.MediaFormat;
-import org.telegram.ui.PhotoViewer;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class cc8 implements sec {
-    public final /* synthetic */ PhotoViewer a;
-
-    public cc8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+public abstract class cc8 {
+    public static void a(TLRPC.Photo photo, TLRPC.User user, boolean z) {
+        ArrayList<TLRPC.PhotoSize> arrayList = photo.sizes;
+        boolean z2 = false;
+        TLRPC.PhotoSize w = ad4.w(arrayList, 100, false, null, false);
+        TLRPC.PhotoSize w2 = ad4.w(arrayList, 1000, false, null, false);
+        user.flags |= 32;
+        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
+        user.photo = tL_userProfilePhoto;
+        tL_userProfilePhoto.personal = z;
+        tL_userProfilePhoto.photo_id = photo.id;
+        ArrayList<TLRPC.VideoSize> arrayList2 = photo.video_sizes;
+        if (arrayList2 != null && arrayList2.size() > 0) {
+            z2 = true;
+        }
+        tL_userProfilePhoto.has_video = z2;
+        if (w != null) {
+            user.photo.photo_small = w.location;
+        }
+        if (w2 != null) {
+            user.photo.photo_big = w2.location;
+        }
     }
 
-    @Override // sec
-    public final void b(long j, long j2, ko4 ko4Var, MediaFormat mediaFormat) {
-        kfc kfcVar;
-        PhotoViewer photoViewer = this.a;
-        if (!photoViewer.I4 || (kfcVar = photoViewer.G2) == null) {
+    public static void b(int i, TLRPC.Photo photo, TLRPC.Photo photo2) {
+        TLRPC.PhotoSize w = ad4.w(photo.sizes, 100, false, null, false);
+        TLRPC.PhotoSize w2 = ad4.w(photo.sizes, 1000, false, null, false);
+        TLRPC.PhotoSize w3 = ad4.w(photo2.sizes, 100, false, null, false);
+        TLRPC.PhotoSize w4 = ad4.w(photo2.sizes, 1000, false, null, false);
+        if (w3 != null && w != null) {
+            ad4.G(i);
+            File J = ad4.J(w3, null, true, true);
+            ad4.G(i);
+            ad4.J(w, null, true, true).renameTo(J);
+            StringBuilder sb = new StringBuilder();
+            sb.append(w.location.volume_id);
+            sb.append("_");
+            String l = mk9.l(sb, w.location.local_id, "@50_50");
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(w3.location.volume_id);
+            sb2.append("_");
+            dp5.z().O(l, mk9.l(sb2, w3.location.local_id, "@50_50"), ep5.i(w, photo));
+        }
+        if (w4 == null || w2 == null) {
             return;
         }
-        hl.c3(new a58(this, kfcVar, (byte) 9));
+        ad4.G(i);
+        File J2 = ad4.J(w4, null, true, true);
+        ad4.G(i);
+        ad4.J(w2, null, true, true).renameTo(J2);
+        StringBuilder sb3 = new StringBuilder();
+        sb3.append(w2.location.volume_id);
+        sb3.append("_");
+        String l2 = mk9.l(sb3, w2.location.local_id, "@150_150");
+        StringBuilder sb4 = new StringBuilder();
+        sb4.append(w4.location.volume_id);
+        sb4.append("_");
+        dp5.z().O(l2, mk9.l(sb4, w4.location.local_id, "@150_150"), ep5.i(w2, photo));
     }
 }

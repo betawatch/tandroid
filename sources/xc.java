@@ -1,302 +1,276 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_agent;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class xc implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ byte a;
-    public Object b;
+public final class xc extends LinearLayout {
+    public final wc a;
+    public final u99 b;
+    public final vc c;
+    public final View d;
+    public final View e;
+    public final LinearLayout f;
+    public final jo h;
+    public final sc n;
+    public int r;
+    public final /* synthetic */ bd s;
 
-    public /* synthetic */ xc(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xc(bd bdVar, Context context) {
+        super(context);
+        this.s = bdVar;
+        this.r = -1;
+        byte b = 1;
+        setOrientation(1);
+        int i = brb.E8;
+        wqb wqbVar = bdVar.d;
+        int v0 = brb.v0(i, wqbVar);
+        int p1 = brb.p1(0.5f, v0);
+        FrameLayout frameLayout = new FrameLayout(context);
+        ImageView k = te4.k(context, R.drawable.smiles_inputsearch);
+        k.setScaleType(ImageView.ScaleType.CENTER);
+        k.setColorFilter(new PorterDuffColorFilter(p1, PorterDuff.Mode.SRC_IN));
+        frameLayout.addView(k, dve.d(24, 24.0f, (nd6.a0 ? 5 : 3) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
+        wc wcVar = new wc(context, (byte) 0);
+        this.a = wcVar;
+        wcVar.setTextSize(1, 16.0f);
+        wcVar.setTextColor(v0);
+        wcVar.setHintTextColor(p1);
+        wcVar.setCursorColor(brb.v0(brb.Fi, wqbVar));
+        wcVar.setCursorSize(hm.L(18.0f));
+        wcVar.setCursorWidth(1.5f);
+        wcVar.setBackground(null);
+        wcVar.setPadding(0, 0, 0, 0);
+        wcVar.setSingleLine();
+        wcVar.setInputType(524289);
+        wcVar.setImeOptions(268435459);
+        wcVar.setHint(nd6.M0(2131754280, null));
+        wcVar.setGravity((nd6.a0 ? 5 : 3) | 16);
+        byte b2 = 2;
+        wcVar.setOnEditorActionListener(new j(this, b2));
+        wcVar.addTextChangedListener(new b7(this, b));
+        frameLayout.addView(wcVar, dve.d(-1, -1.0f, op7.D1, 52.0f, 0.0f, 16.0f, 0.0f));
+        addView(frameLayout, dve.o(-1, 48));
+        View view = new View(context);
+        this.d = view;
+        view.setBackgroundColor(brb.p1(0.1f, v0));
+        addView(view, new LinearLayout.LayoutParams(-1, Math.max(1, hm.L(0.5f))));
+        u99 u99Var = new u99(context, wqbVar);
+        this.b = u99Var;
+        u99Var.setLayoutManager(new v66());
+        vc vcVar = new vc(bdVar);
+        this.c = vcVar;
+        u99Var.setAdapter(vcVar);
+        u99Var.setVerticalScrollBarEnabled(false);
+        u99Var.setOverScrollMode(2);
+        u99Var.setItemAnimator(null);
+        u99Var.setClipToPadding(false);
+        u99Var.setPadding(0, hm.L(2.0f), 0, hm.L(2.0f));
+        u99Var.setSelectorDrawableColor(brb.p1(0.06f, v0));
+        u99Var.setOnItemClickListener(new u(this, r12));
+        u99Var.j(new y(this, b2));
+        addView(u99Var, dve.o(-1, 0));
+        View view2 = new View(context);
+        this.e = view2;
+        view2.setBackgroundColor(wqbVar != null ? wqbVar.a() : brb.I.o() ? 1023410176 : 251658240);
+        addView(view2, dve.k(0.0f, 4.0f, 0.0f, 0.0f, -1, 8));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.f = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(hm.L(16.0f), hm.L(12.0f), hm.L(16.0f), hm.L(14.0f));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 15.0f);
+        textView.setTextColor(v0);
+        textView.setText(nd6.M0(2131754288, null));
+        frameLayout2.addView(textView, dve.e(-2, -2, (nd6.a0 ? 5 : 3) | 16));
+        jo joVar = new jo(context, false, true, true);
+        this.h = joVar;
+        joVar.setTextSize(hm.L(15.0f));
+        joVar.setTextColor(v0);
+        joVar.setGravity(nd6.a0 ? 3 : 5);
+        joVar.b(0.6f, 240L, r53.h);
+        frameLayout2.addView(joVar, dve.e(op7.E1, 20, (nd6.a0 ? (byte) 3 : (byte) 5) | 16));
+        linearLayout.addView(frameLayout2, dve.o(-1, 20));
+        sc scVar = new sc(context, wqbVar);
+        this.n = scVar;
+        scVar.setListener(new m0(this, (byte) 9));
+        linearLayout.addView(scVar, dve.k(-14.0f, -4.0f, -14.0f, -14.0f, -1, 56));
+        linearLayout.setClipChildren(false);
+        linearLayout.setClipToPadding(false);
+        addView(linearLayout, dve.o(-1, 84));
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                ((zx) this.b).c(null);
+    public final void a() {
+        v66 v66Var;
+        bd bdVar = this.s;
+        if (bdVar.K || bdVar.J || (v66Var = (v66) this.b.getLayoutManager()) == null || v66Var.M0() < this.c.b() - 4) {
+            return;
+        }
+        bdVar.k(false);
+    }
+
+    public final void b(int i, boolean z) {
+        String M0;
+        int i2 = this.r;
+        if (i2 == i) {
+            return;
+        }
+        boolean z2 = false;
+        boolean z3 = i > i2;
+        this.r = i;
+        String str = nc.i[i];
+        str.getClass();
+        switch (str) {
+            case "expert":
+                M0 = nd6.M0(2131754287, null);
                 break;
-            case 1:
-                ((yt8) this.b).b(view);
+            case "fast":
+                M0 = nd6.M0(2131754286, null);
                 break;
-            case 2:
-                ((gc0) this.b).b.I();
-                break;
-            case 3:
-                tl0 tl0Var = (tl0) this.b;
-                ArrayList arrayList = tl0Var.c;
-                arrayList.clear();
-                for (View view2 = tl0Var.b; view2 != null; view2 = (View) view2.getParent()) {
-                    arrayList.add(0, view2);
-                    if (!(view2.getParent() instanceof View)) {
-                        break;
-                    }
-                }
-                break;
-            case 4:
-            case 5:
-                break;
-            case 6:
-                ((rp2) this.b).a();
-                break;
-            case 7:
-                jn7.e().b((nv2) this.b, jn7.l4);
-                break;
-            case 8:
-                ((da7) this.b).run();
-                break;
-            case 9:
-                ((px4) this.b).l.a();
-                break;
-            case 10:
-                ((rn5) this.b).b.I();
-                break;
-            case 11:
-                ((av7) this.b).f.I();
-                break;
-            case 12:
-                ul ulVar = ((b48) this.b).i;
-                if (ulVar != null) {
-                    ulVar.a();
-                    break;
-                }
-                break;
-            case 13:
-                ab9 ab9Var = (ab9) this.b;
-                ul ulVar2 = ab9Var.t;
-                if (ulVar2 != null) {
-                    ulVar2.a();
-                }
-                ul ulVar3 = ab9Var.u;
-                if (ulVar3 != null) {
-                    ulVar3.a();
-                    break;
-                }
-                break;
-            case 14:
-                tc9 tc9Var = (tc9) this.b;
-                rc9 rc9Var = tc9Var.b0;
-                if (rc9Var != null) {
-                    rc9Var.b(tc9Var.c);
-                    break;
-                }
-                break;
-            case 15:
-                zc9 zc9Var = (zc9) this.b;
-                xc9 xc9Var = zc9Var.b0;
-                if (xc9Var != null) {
-                    xc9Var.b(zc9Var.c);
-                    break;
-                }
-                break;
-            case 16:
-                cd9 cd9Var = (cd9) this.b;
-                ad9 ad9Var = cd9Var.b0;
-                if (ad9Var != null) {
-                    ad9Var.b(cd9Var.c);
-                    break;
-                }
-                break;
-            case 17:
-                break;
-            case 18:
-                pba pbaVar = (pba) this.b;
-                pbaVar.h.a();
-                pbaVar.n.a();
-                break;
-            case 19:
-                break;
-            case 20:
-                ArrayList arrayList2 = ((iua) this.b).e;
-                int size = arrayList2.size();
-                while (i < size) {
-                    Object obj = arrayList2.get(i);
-                    i++;
-                    gua guaVar = (gua) obj;
-                    if (guaVar.c) {
-                        guaVar.d.I();
-                    }
-                }
+            case "ultra":
+                M0 = nd6.M0(2131754283, null);
                 break;
             default:
-                ko9 ko9Var = (ko9) this.b;
-                yic yicVar = (yic) ko9Var.c;
-                ViewTreeObserver viewTreeObserver = ((View) ko9Var.b).getViewTreeObserver();
-                ViewTreeObserver viewTreeObserver2 = (ViewTreeObserver) ko9Var.d;
-                if (viewTreeObserver2 != viewTreeObserver) {
-                    if (viewTreeObserver2 != null) {
-                        if (viewTreeObserver2.isAlive()) {
-                            ((ViewTreeObserver) ko9Var.d).removeOnPreDrawListener(yicVar);
-                        }
-                        ko9Var.d = null;
-                    }
-                    ko9Var.d = viewTreeObserver;
-                    if (viewTreeObserver.isAlive()) {
-                        viewTreeObserver.addOnPreDrawListener(yicVar);
-                        break;
-                    }
-                }
+                M0 = nd6.M0(2131754285, null);
                 break;
+        }
+        if (z && isAttachedToWindow()) {
+            z2 = true;
+        }
+        this.h.c(M0, z2, !z3);
+    }
+
+    public final void c() {
+        bd bdVar = this.s;
+        ArrayList arrayList = bdVar.Q;
+        ArrayList arrayList2 = bdVar.S;
+        arrayList2.clear();
+        boolean z = TextUtils.isEmpty(bdVar.H) && !arrayList.isEmpty();
+        if (z) {
+            arrayList2.add(new yc(3, null, nd6.M0(2131754277, null)));
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                TL_agent.agentModel agentmodel = (TL_agent.agentModel) obj;
+                TL_agent.agentModel f = bd.f(agentmodel.id, bdVar.N);
+                if (f != null) {
+                    agentmodel = f;
+                }
+                arrayList2.add(new yc(0, agentmodel, null));
+            }
+            arrayList2.add(new yc(3, null, nd6.M0(2131754279, null)));
+        }
+        ArrayList arrayList3 = bdVar.G;
+        int size2 = arrayList3.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList3.get(i3);
+            i3++;
+            TL_agent.agentModel agentmodel2 = (TL_agent.agentModel) obj2;
+            if (!z || bd.f(agentmodel2.id, arrayList) == null) {
+                arrayList2.add(new yc(0, agentmodel2, null));
+                i2++;
+            }
+        }
+        if (bdVar.K || !bdVar.J) {
+            arrayList2.add(new yc(1, null, null));
+        } else if (i2 == 0 && !z) {
+            arrayList2.add(new yc(2, null, null));
+        }
+        this.c.f();
+        requestLayout();
+    }
+
+    public final void d(boolean z) {
+        bd bdVar = this.s;
+        TL_agent.settings settingsVar = bdVar.y.d;
+        int i = (settingsVar == null || !settingsVar.effort_supported) ? 8 : 0;
+        LinearLayout linearLayout = this.f;
+        if (linearLayout.getVisibility() != i) {
+            this.e.setVisibility(i);
+            linearLayout.setVisibility(i);
+            requestLayout();
+        }
+        String b = bdVar.y.b();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= 4) {
+                i2 = 1;
+                break;
+            } else if (TextUtils.equals(nc.i[i2], b)) {
+                break;
+            } else {
+                i2++;
+            }
+        }
+        b(i2, z);
+        sc scVar = this.n;
+        if (scVar.E || scVar.F) {
+            return;
+        }
+        ValueAnimator valueAnimator = scVar.s;
+        if (valueAnimator == null || !valueAnimator.isRunning()) {
+            float f = i2;
+            if (Math.abs(scVar.e - f) >= 0.001f) {
+                if (z) {
+                    scVar.a(i2);
+                    return;
+                }
+                scVar.e = f;
+                boolean z2 = f > ((float) scVar.b) - 1.5f;
+                scVar.r = z2;
+                scVar.n = z2 ? 1.0f : 0.0f;
+                scVar.invalidate();
+            }
         }
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                ((zx) this.b).b(null);
-                break;
-            case 1:
-                ((yt8) this.b).o(view);
-                break;
-            case 2:
-                ((gc0) this.b).b.K();
-                break;
-            case 3:
-                ((tl0) this.b).c.clear();
-                break;
-            case 4:
-                v21 v21Var = (v21) this.b;
-                v21Var.e.removeOnAttachStateChangeListener(this);
-                v21Var.c(0L, false);
-                break;
-            case 5:
-                fd1 fd1Var = (fd1) this.b;
-                ViewTreeObserver viewTreeObserver = fd1Var.O;
-                if (viewTreeObserver != null) {
-                    if (!viewTreeObserver.isAlive()) {
-                        fd1Var.O = view.getViewTreeObserver();
-                    }
-                    fd1Var.O.removeGlobalOnLayoutListener(fd1Var.r);
-                }
-                view.removeOnAttachStateChangeListener(this);
-                break;
-            case 6:
-                ((rp2) this.b).b();
-                break;
-            case 7:
-                jn7.e().n((nv2) this.b, jn7.l4);
-                break;
-            case 8:
-                break;
-            case 9:
-                ((px4) this.b).l.b();
-                break;
-            case 10:
-                ((rn5) this.b).b.K();
-                break;
-            case 11:
-                ((av7) this.b).f.K();
-                break;
-            case 12:
-                ul ulVar = ((b48) this.b).i;
-                if (ulVar != null) {
-                    ulVar.b();
-                    break;
-                }
-                break;
-            case 13:
-                ab9 ab9Var = (ab9) this.b;
-                ul ulVar2 = ab9Var.t;
-                if (ulVar2 != null) {
-                    ulVar2.b();
-                }
-                ul ulVar3 = ab9Var.u;
-                if (ulVar3 != null) {
-                    ulVar3.a();
-                    break;
-                }
-                break;
-            case 14:
-                tc9 tc9Var = (tc9) this.b;
-                rc9 rc9Var = tc9Var.b0;
-                if (rc9Var != null) {
-                    rc9Var.o(tc9Var.c);
-                    break;
-                }
-                break;
-            case 15:
-                zc9 zc9Var = (zc9) this.b;
-                xc9 xc9Var = zc9Var.b0;
-                if (xc9Var != null) {
-                    xc9Var.o(zc9Var.c);
-                    break;
-                }
-                break;
-            case 16:
-                cd9 cd9Var = (cd9) this.b;
-                ad9 ad9Var = cd9Var.b0;
-                if (ad9Var != null) {
-                    ad9Var.o(cd9Var.c);
-                    break;
-                }
-                break;
-            case 17:
-                view.removeCallbacks((Runnable) ((sy9) this.b).a.remove(view));
-                view.removeOnAttachStateChangeListener(this);
-                break;
-            case 18:
-                pba pbaVar = (pba) this.b;
-                pbaVar.h.b();
-                pbaVar.n.b();
-                break;
-            case 19:
-                vqa vqaVar = (vqa) this.b;
-                ViewTreeObserver viewTreeObserver2 = vqaVar.F;
-                if (viewTreeObserver2 != null) {
-                    if (!viewTreeObserver2.isAlive()) {
-                        vqaVar.F = view.getViewTreeObserver();
-                    }
-                    vqaVar.F.removeGlobalOnLayoutListener(vqaVar.r);
-                }
-                view.removeOnAttachStateChangeListener(this);
-                break;
-            case 20:
-                ArrayList arrayList = ((iua) this.b).e;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((gua) obj).a();
-                }
-                break;
-            default:
-                ko9 ko9Var = (ko9) this.b;
-                ViewTreeObserver viewTreeObserver3 = (ViewTreeObserver) ko9Var.d;
-                if (viewTreeObserver3 != null) {
-                    if (viewTreeObserver3.isAlive()) {
-                        ((ViewTreeObserver) ko9Var.d).removeOnPreDrawListener((yic) ko9Var.c);
-                    }
-                    ko9Var.d = null;
-                    break;
-                }
-                break;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int max = Math.max(1, hm.L(0.5f)) + hm.L(48.0f);
+        bd bdVar = this.s;
+        TL_agent.settings settingsVar = bdVar.y.d;
+        if (settingsVar != null && settingsVar.effort_supported) {
+            max += hm.L(96.0f);
         }
-    }
-
-    public /* synthetic */ xc() {
-        this.a = (byte) 7;
-    }
-
-    private final void a(View view) {
-    }
-
-    private final void b(View view) {
-    }
-
-    private final void c(View view) {
-    }
-
-    private final void d(View view) {
-    }
-
-    private final void e(View view) {
+        int size = View.MeasureSpec.getMode(i2) == 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : View.MeasureSpec.getSize(i2);
+        int L = hm.L(4.0f);
+        ArrayList arrayList = bdVar.S;
+        int size2 = arrayList.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            byte b = ((yc) obj).a;
+            L += b != 2 ? b != 3 ? hm.L(55.0f) : hm.L(26.0f) : hm.L(48.0f);
+            if (L > hm.L(305.0f)) {
+                break;
+            }
+        }
+        if (!bdVar.J || bdVar.K) {
+            L = hm.L(305.0f);
+        }
+        int max2 = Math.max(hm.L(55.0f), Math.min(Math.min(L, hm.L(305.0f)), size - max));
+        this.b.getLayoutParams().height = max2;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(max + max2, TLObject.FLAG_30));
     }
 }

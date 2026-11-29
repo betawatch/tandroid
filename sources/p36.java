@@ -1,35 +1,25 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class p36 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s36 b;
-    public final /* synthetic */ r36 c;
+public final class p36 implements te2 {
+    public final /* synthetic */ bl3 a;
+    public final /* synthetic */ int b;
 
-    public /* synthetic */ p36(s36 s36Var, r36 r36Var, byte b) {
-        this.a = b;
-        this.b = s36Var;
-        this.c = r36Var;
+    public p36(bl3 bl3Var, int i) {
+        this.a = bl3Var;
+        this.b = i;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        r36 r36Var = this.c;
-        s36 s36Var = this.b;
-        switch (b) {
-            case 0:
-                r36Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s36Var.invalidate();
-                break;
-            default:
-                s36Var.getClass();
-                r36Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s36Var.invalidate();
-                break;
-        }
+    @Override // te2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        this.a.removeSelfFromStack();
+        op7.f(this.b).k(op7.s, new Object[0]);
+    }
+
+    @Override // te2
+    public final void a(TLRPC.User user) {
     }
 }

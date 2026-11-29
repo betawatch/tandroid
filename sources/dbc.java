@@ -1,50 +1,61 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.util.LongSparseArray;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class dbc extends a8c {
-    public static final /* synthetic */ int b = 0;
+public abstract class dbc {
+    public final int a;
 
-    static {
-        a8c.h(new dbc());
+    public dbc() {
+        int i = ebc.K;
+        ebc.K = i + 1;
+        this.a = i;
     }
 
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        ebc ebcVar = (ebc) view;
-        int i = b8cVar.k;
-        CharSequence charSequence = b8cVar.m;
-        CharSequence charSequence2 = b8cVar.n;
-        boolean z2 = b8cVar.r;
-        boolean z3 = b8cVar.s;
-        int i2 = b8cVar.A;
-        TextView textView = ebcVar.e;
-        ebcVar.h = z2;
-        ebcVar.n = z3;
-        ebcVar.b.setImageResource(i);
-        ImageView imageView = ebcVar.f;
-        if (i2 != 0) {
-            imageView.setVisibility(0);
-            imageView.setImageResource(i2);
-        } else {
-            imageView.setVisibility(8);
+    public static void h(dbc dbcVar) {
+        if (ebc.M == null) {
+            ebc.M = new HashMap();
         }
-        ebcVar.d.setText(charSequence);
-        textView.setText(charSequence2);
-        textView.setVisibility(TextUtils.isEmpty(charSequence2) ? 8 : 0);
-        int L = hl.L(TextUtils.isEmpty(charSequence2) ? 15.0f : 10.0f);
-        ebcVar.c.setPadding(0, L, 0, L);
-        ebcVar.updateColors();
+        if (ebc.L == null) {
+            ebc.L = new LongSparseArray();
+        }
+        Class<?> cls = dbcVar.getClass();
+        if (ebc.M.containsKey(cls)) {
+            return;
+        }
+        ebc.M.put(cls, dbcVar);
+        ebc.L.put(dbcVar.a, dbcVar);
     }
 
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new ebc(context, vnbVar);
+    public boolean c(ebc ebcVar, ebc ebcVar2) {
+        return ebcVar.I(ebcVar2);
+    }
+
+    public View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        o5 o5Var = new o5(i, wqbVar, context);
+        o5Var.setLayoutParams(dve.c(-2.0f, -1));
+        return o5Var;
+    }
+
+    public boolean e(ebc ebcVar, ebc ebcVar2) {
+        return ebcVar.J(ebcVar2);
+    }
+
+    public boolean f() {
+        return !(this instanceof qm9);
+    }
+
+    public boolean g() {
+        return this instanceof w22;
+    }
+
+    public void a(u99 u99Var, View view, ebc ebcVar) {
+    }
+
+    public void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
     }
 }

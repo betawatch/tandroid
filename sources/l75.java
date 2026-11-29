@@ -1,31 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class l75 implements dic {
-    public final /* synthetic */ j95 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class l75 extends ja9 {
+    public int e;
+    public int f;
 
-    public l75(j95 j95Var) {
-        this.a = j95Var;
-    }
-
-    @Override // dic
-    public final void a(int i) {
-        j95 j95Var = this.a;
-        j95Var.l1.E0.k(i);
-        h75 h75Var = j95Var.t4;
-        h75Var.K = h75Var.M;
-        h75Var.L = h75Var.N;
-        h75Var.O = 0.0f;
-        h75Var.P = 1;
-        h75Var.invalidate();
-    }
-
-    @Override // dic
-    public final void c(int i) {
-    }
-
-    @Override // dic
-    public final void b(float f, int i, int i2) {
+    public l75(int i, int i2) {
+        super(i, i2);
+        this.e = -1;
+        this.f = 0;
     }
 }

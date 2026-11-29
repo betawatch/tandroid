@@ -1,71 +1,160 @@
 // default package
 
+import android.R;
 import android.app.Activity;
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oe implements fd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
+public final class oe extends ie {
+    public static final int[] v1 = {R.attr.windowEnterAnimation, R.attr.windowExitAnimation};
+    public int l1;
+    public int m1;
+    public FrameLayout n1;
+    public ViewGroup o1;
+    public View p1;
+    public DialogInterface.OnShowListener q1;
+    public DialogInterface.OnDismissListener r1;
+    public boolean s1;
+    public short t1;
+    public final c1 u1;
 
-    public /* synthetic */ oe(Activity activity, byte b) {
-        this.a = b;
-        this.b = activity;
+    public oe(int i, wqb wqbVar, Context context) {
+        super(i, wqbVar, context);
+        this.s1 = false;
+        this.t1 = (short) 0;
+        this.u1 = new c1(this, (byte) 11);
     }
 
-    @Override // fd
-    public final void w(id idVar, int i) {
-        byte b = this.a;
-        Activity activity = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    activity.startActivity(intent);
-                    break;
-                } catch (Exception e) {
-                    cc4.g(e, true);
-                    return;
-                }
-            case 1:
-                try {
-                    Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    activity.startActivity(intent2);
-                    break;
-                } catch (Exception e2) {
-                    cc4.g(e2, true);
-                    return;
-                }
-            case 2:
-                try {
-                    Intent intent3 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    activity.startActivity(intent3);
-                    break;
-                } catch (Exception e3) {
-                    cc4.g(e3, true);
-                    return;
-                }
-            case 3:
-                try {
-                    Intent intent4 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent4.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    activity.startActivity(intent4);
-                    break;
-                } catch (Exception e4) {
-                    cc4.g(e4, true);
-                    return;
-                }
-            default:
-                Intent intent5 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                intent5.setData(Uri.fromParts("package", activity.getPackageName(), null));
-                activity.startActivity(intent5);
-                break;
+    public static Activity s(Context context) {
+        if (context instanceof Activity) {
+            return (Activity) context;
         }
+        if (context instanceof ContextThemeWrapper) {
+            return s(((ContextThemeWrapper) context).getBaseContext());
+        }
+        return null;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0045  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0054  */
+    @Override // ie, android.app.Dialog, android.content.DialogInterface
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void dismiss() {
+        Animation animation;
+        if (!isShowing() || this.s1) {
+            return;
+        }
+        this.s1 = true;
+        hm.r(this.u1);
+        if (this.n1.getVisibility() != 0) {
+            t().removeView(this.n1);
+            return;
+        }
+        int i = this.m1;
+        if (i != 0 && i != -1) {
+            try {
+                animation = AnimationUtils.loadAnimation(getContext(), i);
+            } catch (Resources.NotFoundException e) {
+                fd4.g(e, true);
+            }
+            this.o1.clearAnimation();
+            if (animation == null) {
+                animation.setAnimationListener(new me(this, (byte) 0));
+                this.o1.startAnimation(animation);
+            } else {
+                this.o1.animate().cancel();
+                this.o1.animate().setDuration(300L).alpha(0.0f).start();
+            }
+            this.p1.animate().setListener(null).cancel();
+            this.p1.animate().setDuration(300L).alpha(0.0f).setListener(new le(this, (byte) 1)).start();
+        }
+        animation = null;
+        this.o1.clearAnimation();
+        if (animation == null) {
+        }
+        this.p1.animate().setListener(null).cancel();
+        this.p1.animate().setDuration(300L).alpha(0.0f).setListener(new le(this, (byte) 1)).start();
+    }
+
+    @Override // android.app.Dialog
+    public final boolean isShowing() {
+        return (t().indexOfChild(this.n1) == -1 || this.s1) ? false : true;
+    }
+
+    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
+    @Override // ie
+    public final void q(long j) {
+        if (isShowing()) {
+            return;
+        }
+        this.t1 = (int) j;
+        show();
+    }
+
+    @Override // android.app.Dialog
+    public final void setOnDismissListener(DialogInterface.OnDismissListener onDismissListener) {
+        this.r1 = onDismissListener;
+    }
+
+    @Override // android.app.Dialog
+    public final void setOnShowListener(DialogInterface.OnShowListener onShowListener) {
+        this.q1 = onShowListener;
+    }
+
+    @Override // ie, android.app.Dialog
+    public final void show() {
+        TypedValue typedValue = new TypedValue();
+        getContext().getTheme().resolveAttribute(R.attr.windowAnimationStyle, typedValue, true);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(typedValue.resourceId, v1);
+        this.l1 = obtainStyledAttributes.getResourceId(0, -1);
+        this.m1 = obtainStyledAttributes.getResourceId(1, -1);
+        obtainStyledAttributes.recycle();
+        this.k0 = true;
+        ViewGroup f = f(false);
+        this.o1 = f;
+        f.setClickable(true);
+        WindowManager.LayoutParams attributes = getWindow().getAttributes();
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        frameLayout.setOnClickListener(new k1(this, (byte) 8));
+        View view = new View(getContext());
+        this.p1 = view;
+        view.setBackgroundColor(brb.p1(attributes.dimAmount, -16777216));
+        frameLayout.addView(this.p1, new FrameLayout.LayoutParams(-1, -1));
+        FrameLayout frameLayout2 = new FrameLayout(getContext());
+        frameLayout2.addView(this.o1, new FrameLayout.LayoutParams(-1, -2, 17));
+        frameLayout.addView(frameLayout2, new FrameLayout.LayoutParams(attributes.width, -2, 17));
+        this.n1 = frameLayout;
+        t().addView(this.n1);
+        FrameLayout frameLayout3 = this.n1;
+        WeakHashMap weakHashMap = lkc.a;
+        bkc.c(frameLayout3);
+        dkc.i(this.n1, new ke(frameLayout2, (byte) 0));
+        this.n1.setVisibility(4);
+        long j = this.t1;
+        c1 c1Var = this.u1;
+        if (j == 0) {
+            c1Var.run();
+        } else {
+            hm.d3(c1Var, j);
+        }
+    }
+
+    public final ViewGroup t() {
+        return (ViewGroup) s(getContext()).getWindow().getDecorView();
     }
 }

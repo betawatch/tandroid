@@ -1,49 +1,24 @@
 // default package
 
-import android.graphics.Canvas;
+import android.content.Context;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.LaunchActivity;
+import android.widget.ScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class c75 extends d79 {
-    public final /* synthetic */ j95 f3;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class c75 extends ScrollView {
+    public final /* synthetic */ short a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c75(j95 j95Var, LaunchActivity launchActivity) {
-        super(launchActivity, null);
-        this.f3 = j95Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public c75(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
-    @Override // d79, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        o95 o95Var = (o95) view;
-        j95 j95Var = this.f3;
-        t85 t85Var = j95Var.J1;
-        g75 g75Var = j95Var.T3;
-        if (g75Var.r == null && !j95Var.D4.k()) {
-            o95Var.setAlpha(1.0f);
-            o95Var.setTranslationX(0.0f);
-            o95Var.setTranslationY(0.0f);
-        }
-        c75 c75Var = j95Var.e4;
-        o95Var.getClass();
-        c75Var.getClass();
-        if (RecyclerView.S(o95Var) == -1 && o95Var.getRenderer() != null) {
-            return true;
-        }
-        if (o95Var.getTranslationY() == 0.0f || o95Var.getRenderer() == null || o95Var.getRenderer().c == null) {
-            return super.drawChild(canvas, view, j);
-        }
-        float top = t85Var.getTop() - getTop();
-        float measuredHeight = t85Var.getMeasuredHeight() + top;
-        float f = g75Var.c;
-        canvas.save();
-        float f2 = 1.0f - f;
-        canvas.clipRect(0.0f, top * f2, getMeasuredWidth(), (getMeasuredHeight() * f) + (measuredHeight * f2));
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), hm.L(this.a)), TLObject.FLAG_31));
     }
 }

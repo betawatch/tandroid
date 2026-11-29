@@ -1,49 +1,15 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class kc6 extends vc6 {
-    public boolean e0;
-    public final /* synthetic */ uc6 f0;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public interface kc6 {
+    void R0(nc6 nc6Var, long j, long j2, int i);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kc6(uc6 uc6Var, Context context, int i, long j, vnb vnbVar, boolean z, boolean z2) {
-        super(context, i, j, false, vnbVar, false, z, z2);
-        this.f0 = uc6Var;
-        this.e0 = true;
-    }
+    lc6 c2(nc6 nc6Var, long j, long j2, IOException iOException, int i);
 
-    @Override // vc6
-    public final void J() {
-        this.f0.B0(null);
-    }
+    void f0(nc6 nc6Var, long j, long j2);
 
-    @Override // vc6
-    public final void N(ArrayList arrayList) {
-        int i;
-        uc6 uc6Var = this.f0;
-        r47 r47Var = uc6Var.J0;
-        if (r47Var != null && r47Var.C3()) {
-            if (arrayList != null) {
-                i = 0;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    pc6 pc6Var = (pc6) arrayList.get(i2);
-                    if (pc6Var != null && !lbc.D(pc6Var.c)) {
-                        i++;
-                    }
-                }
-            } else {
-                i = 0;
-            }
-            if (this.e0 && i == 1) {
-                uc6Var.q0 = ((pc6) arrayList.get(0)).a;
-            }
-            this.e0 = false;
-            uc6Var.W.setVisibility(i != 1 ? 8 : 0);
-        }
-        super.N(arrayList);
-    }
+    void w(nc6 nc6Var, long j, long j2, boolean z);
 }

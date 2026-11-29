@@ -1,48 +1,37 @@
 // default package
 
-import android.util.JsonReader;
-import android.util.JsonToken;
-import java.io.BufferedReader;
-import java.io.IOException;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class ea0 {
-    public final long a;
+    public Double a;
+    public int b;
+    public boolean c;
+    public int d;
+    public long e;
+    public long f;
+    public byte g;
 
-    public ea0(long j) {
-        this.a = j;
-    }
-
-    public static ea0 a(BufferedReader bufferedReader) {
-        JsonReader jsonReader = new JsonReader(bufferedReader);
-        try {
-            jsonReader.beginObject();
-            while (jsonReader.hasNext()) {
-                if (jsonReader.nextName().equals("nextRequestWaitMillis")) {
-                    return jsonReader.peek() == JsonToken.STRING ? new ea0(Long.parseLong(jsonReader.nextString())) : new ea0(jsonReader.nextLong());
-                }
-                jsonReader.skipValue();
-            }
-            throw new IOException("Response is missing nextRequestWaitMillis field.");
-        } finally {
-            jsonReader.close();
+    public final fa0 a() {
+        if (this.g == 31) {
+            return new fa0(this.a, this.b, this.c, this.d, this.e, this.f);
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        StringBuilder sb = new StringBuilder();
+        if ((this.g & 1) == 0) {
+            sb.append(" batteryVelocity");
         }
-        return (obj instanceof ea0) && this.a == ((ea0) obj).a;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        return 1000003 ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        return qu6.p(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
+        if ((this.g & 2) == 0) {
+            sb.append(" proximityOn");
+        }
+        if ((this.g & 4) == 0) {
+            sb.append(" orientation");
+        }
+        if ((this.g & 8) == 0) {
+            sb.append(" ramUsed");
+        }
+        if ((this.g & 16) == 0) {
+            sb.append(" diskUsed");
+        }
+        okb.g(ht2.o("Missing required properties:", sb));
+        return null;
     }
 }

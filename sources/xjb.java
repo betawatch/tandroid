@@ -1,31 +1,59 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.Handler;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class xjb {
-    public final a94[] a;
-    public final boolean b;
-    public final char c;
+public final class xjb {
+    public static final ArrayList b = new ArrayList(50);
+    public final Handler a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xjb(a94[] a94VarArr, boolean z, int i) {
-        this.a = a94VarArr;
-        boolean z2 = false;
-        if (a94VarArr != null && z) {
-            z2 = true;
-        }
-        this.b = z2;
-        this.c = i;
+    public xjb(Handler handler) {
+        this.a = handler;
     }
 
-    public static wjb b() {
-        wjb wjbVar = new wjb();
-        wjbVar.b = true;
-        wjbVar.d = (char) 0;
+    public static wjb d() {
+        wjb wjbVar;
+        ArrayList arrayList = b;
+        synchronized (arrayList) {
+            wjbVar = arrayList.isEmpty() ? new wjb() : (wjb) arrayList.remove(arrayList.size() - 1);
+        }
         return wjbVar;
     }
 
-    public abstract void c(d05 d05Var, TaskCompletionSource taskCompletionSource);
+    public final wjb a(int i) {
+        wjb d = d();
+        d.a = this.a.obtainMessage(i);
+        return d;
+    }
+
+    public final wjb b(int i, int i2, int i3) {
+        wjb d = d();
+        d.a = this.a.obtainMessage(i, i2, i3);
+        return d;
+    }
+
+    public final wjb c(int i, Object obj) {
+        wjb d = d();
+        d.a = this.a.obtainMessage(i, obj);
+        return d;
+    }
+
+    public final void e(Runnable runnable) {
+        this.a.post(runnable);
+    }
+
+    public final void f() {
+        this.a.removeCallbacksAndMessages(null);
+    }
+
+    public final void g(int i) {
+        kze.f(i != 0);
+        this.a.removeMessages(i);
+    }
+
+    public final void h(int i) {
+        this.a.sendEmptyMessage(i);
+    }
 }

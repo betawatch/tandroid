@@ -1,51 +1,19 @@
 // default package
 
-import org.telegram.messenger.a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ec6 {
+    public final ti8 a;
+    public final cvb b;
+    public final s17 c;
+    public final long d;
+    public final float e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ec6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uc6 b;
-    public final /* synthetic */ xj5 c;
-
-    public /* synthetic */ ec6(uc6 uc6Var, xj5 xj5Var, byte b) {
-        this.a = b;
-        this.b = uc6Var;
-        this.c = xj5Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                uc6 uc6Var = this.b;
-                xj5 xj5Var = this.c;
-                if (uc6Var.H != null && uc6Var.getParentActivity() != null) {
-                    try {
-                        ((am2) xj5Var).F();
-                        ((z3f) a.j()).initializeMaps(a.b);
-                        ((am2) uc6Var.H).y(new hw(uc6Var, (byte) 9));
-                        uc6Var.x0 = true;
-                        if (uc6Var.y0) {
-                            ((am2) uc6Var.H).I();
-                            break;
-                        }
-                    } catch (Exception e) {
-                        cc4.g(e, true);
-                        return;
-                    }
-                }
-                break;
-            default:
-                uc6 uc6Var2 = this.b;
-                xj5 xj5Var2 = this.c;
-                try {
-                    ((am2) xj5Var2).F();
-                } catch (Exception unused) {
-                }
-                hl.c3(new ec6(uc6Var2, xj5Var2, (byte) 0));
-                break;
-        }
+    public ec6(ti8 ti8Var, cvb cvbVar, s17 s17Var, long j, float f, boolean z, long j2) {
+        this.a = ti8Var;
+        this.b = cvbVar;
+        this.c = s17Var;
+        this.d = j;
+        this.e = f;
     }
 }

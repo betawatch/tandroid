@@ -1,38 +1,39 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class p5a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r7a b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ ArrayList d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class p5a extends FrameLayout {
+    public final wqb a;
+    public final TextView b;
 
-    public /* synthetic */ p5a(r7a r7aVar, long j, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = r7aVar;
-        this.c = j;
-        this.d = arrayList;
+    public p5a(Context context, wqb wqbVar) {
+        super(context);
+        this.a = wqbVar;
+        asb.h(brb.e7, wqbVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        ht2.t(textView, 1, 14.0f);
+        asb.X(textView, brb.f7, wqbVar);
+        textView.setGravity((nd6.a0 ? 5 : 3) | 16);
+        addView(textView, dve.d(-1, -1.0f, (nd6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        long j = this.c;
-        r7a r7aVar = this.b;
-        switch (b) {
-            case 0:
-                r7aVar.getMessagesController().t3(arrayList, j);
-                break;
-            case 1:
-                r7aVar.getMessagesController().t3(arrayList, j);
-                break;
-            default:
-                r7aVar.getMessagesController().t3(arrayList, j);
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(32.0f), TLObject.FLAG_30));
+    }
+
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        asb.X(this.b, i, this.a);
     }
 }

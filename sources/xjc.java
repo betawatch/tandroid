@@ -1,136 +1,83 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.SharedPreferences;
-import android.view.animation.LinearInterpolator;
+import android.graphics.Bitmap;
+import android.media.AudioRecordingConfiguration;
+import java.io.InputStream;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xjc implements Runnable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xjc implements fe, yk0, ryc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mkc b;
 
-    public /* synthetic */ xjc(mkc mkcVar, byte b) {
+    public /* synthetic */ xjc(byte b) {
         this.a = b;
-        this.b = mkcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mkc mkcVar = this.b;
-        switch (b) {
-            case 0:
-                mkcVar.u0.b();
-                break;
-            case 1:
-                mkcVar.u0.b();
-                break;
-            case 2:
-                mkcVar.u0.b();
-                break;
-            case 3:
-                ujc ujcVar = mkcVar.a0;
-                ujcVar.d0 = false;
-                ujcVar.invalidate();
-                break;
+    public static /* bridge */ /* synthetic */ AudioRecordingConfiguration c(Object obj) {
+        return (AudioRecordingConfiguration) obj;
+    }
+
+    public static /* synthetic */ void d() {
+        throw new ClassCastException();
+    }
+
+    public static /* synthetic */ void e(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    public static /* synthetic */ void f(String str) {
+        throw new UnsupportedOperationException(str);
+    }
+
+    public static /* synthetic */ void g(StringBuilder sb, Object obj) {
+        sb.append(obj);
+        throw new IllegalStateException(sb.toString());
+    }
+
+    @Override // yk0
+    public final Object a(Bitmap bitmap) {
+        int i = 0;
+        switch (this.a) {
             case 4:
-                mkcVar.u0.b();
-                break;
+                if (bitmap == null || bitmap.isRecycled()) {
+                    return null;
+                }
+                Bitmap E = Utilities.E(Math.max(bitmap.getWidth() / 90.0f, bitmap.getHeight() / 120.0f), bitmap);
+                E.setHasAlpha(false);
+                return E;
             case 5:
-                mkcVar.q0 = mkcVar.p0;
-                mkcVar.y();
-                break;
-            case 6:
-                mkcVar.s();
-                break;
-            case 7:
-                int[] iArr = new int[2];
-                mkcVar.f0.getLocationOnScreen(iArr);
-                int i = iArr[0];
-                int i2 = iArr[1];
-                mkcVar.e.getLocationOnScreen(iArr);
-                mkcVar.e.setTranslationX(hl.L(42.0f) + (i - iArr[0]));
-                mkcVar.e.setTranslationY(hl.L(44.0f) + (i2 - iArr[1]));
-                mkcVar.h.getLocationOnScreen(iArr);
-                mkcVar.h.setTranslationX(hl.L(42.0f) + (i - iArr[0]));
-                mkcVar.h.setTranslationY(hl.L(44.0f) + (i2 - iArr[1]));
-                mkcVar.f.getLocationOnScreen(iArr);
-                mkcVar.f.setTranslationX(hl.L(42.0f) + (i - iArr[0]));
-                mkcVar.f.setTranslationY(hl.L(44.0f) + (i2 - iArr[1]));
-                mkcVar.n.getLocationOnScreen(iArr);
-                mkcVar.n.setTranslationX((((mkcVar.f0.getWidth() + i) - iArr[0]) - hl.L(49.0f)) - hl.L(60.0f));
-                mkcVar.n.setTranslationY(hl.L(44.0f) + (i2 - iArr[1]));
-                mkcVar.n.setAlpha(1.0f);
-                mkcVar.e.setAlpha(1.0f);
-                mkcVar.h.setAlpha(1.0f);
-                mkcVar.f.setAlpha(1.0f);
-                mkcVar.n.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                mkcVar.e.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                mkcVar.h.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                mkcVar.f.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                break;
-            case 8:
-                mkcVar.u0.b();
-                break;
-            case 9:
-                int i3 = xea.b1;
-                if (i3 < 2) {
-                    xea.b1 = i3 + 1;
-                    SharedPreferences.Editor edit = uc7.e1().edit();
-                    edit.putInt("callEncryptionHintDisplayedCount", xea.b1);
-                    edit.apply();
-                    mkcVar.O0.setTranslationY(mkcVar.O.getY() + hl.L(36.0f));
-                    mkcVar.O0.v();
+                if (bitmap != null && !bitmap.isRecycled()) {
+                    int height = bitmap.getHeight();
+                    i = Utilities.averageBitmapColor(bitmap, 0, (height * 9) / 10, bitmap.getWidth(), height);
                     break;
-                }
-                break;
-            case 10:
-                mkcVar.u0.b();
-                break;
-            case 11:
-                mkcVar.u0.setAlpha(1.0f);
-                mkcVar.u0.invalidate();
-                ValueAnimator a = mkcVar.a(true);
-                mkcVar.I.setAlpha(0.0f);
-                mkcVar.J.setAlpha(0.0f);
-                mkcVar.O.setAlpha(0.0f);
-                mkcVar.Y.setAlpha(0.0f);
-                mkcVar.j0.setAlpha(0.0f);
-                mkcVar.h0.setAlpha(0.0f);
-                mkcVar.i0.setAlpha(0.0f);
-                mkcVar.L.setAlpha(0.0f);
-                mkcVar.M0.setAlpha(0.0f);
-                mkcVar.Z.c0 = true;
-                hl.d3(new c9c(mkcVar, a, (byte) 29), 32L);
-                break;
-            case 12:
-                mkcVar.R0 = false;
-                ug2 ug2Var = mkcVar.N0;
-                boolean z = ug2Var != null && ug2Var.W;
-                if (mkcVar.z0 && mkcVar.x0 && !mkcVar.C0 && !z) {
-                    mkcVar.K0 = System.currentTimeMillis();
-                    mkcVar.r(false);
-                    mkcVar.q0 = mkcVar.p0;
-                    mkcVar.y();
-                    break;
-                }
-                break;
-            case 13:
-                if (mkcVar.p0 == 3) {
-                    mkcVar.E.b(true, false);
-                    wmc wmcVar = mkcVar.w;
-                    if (!wmcVar.S) {
-                        wmcVar.S = true;
-                        break;
-                    }
                 }
                 break;
             default:
-                if (!mkcVar.G0 && !mkcVar.E0) {
-                    mkcVar.g();
+                if (bitmap != null && !bitmap.isRecycled()) {
+                    i = Utilities.averageBitmapColor(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight() / 10);
                     break;
                 }
+                break;
+        }
+        return Integer.valueOf(i);
+    }
+
+    @Override // ryc
+    public final InputStream b() {
+        return a.b.getResources().openRawResource(R.raw.default_pattern);
+    }
+
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        switch (this.a) {
+            case 3:
+                ieVar.dismiss();
+                break;
+            default:
+                ieVar.dismiss();
                 break;
         }
     }

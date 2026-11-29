@@ -1,57 +1,22 @@
 // default package
 
-import android.app.Activity;
-import android.app.FragmentTransaction;
-import android.app.PendingIntent;
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class n70 {
-    public static final long a = SystemClock.elapsedRealtime();
-    public static final /* synthetic */ int b = 0;
+public final class n70 implements et7 {
+    public static final n70 a = new n70();
+    public static final vb4 b = vb4.c("rolloutVariant");
+    public static final vb4 c = vb4.c("parameterKey");
+    public static final vb4 d = vb4.c("parameterValue");
+    public static final vb4 e = vb4.c("templateVersion");
 
-    public static void a(Task task, Activity activity) {
-        vld vldVar = new vld();
-        int incrementAndGet = vld.f.incrementAndGet();
-        vldVar.a = incrementAndGet;
-        vld.e.put(incrementAndGet, vldVar);
-        vld.d.postDelayed(vldVar, 600000L);
-        task.addOnCompleteListener(vldVar);
-        FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
-        int i = vldVar.a;
-        Bundle bundle = new Bundle();
-        bundle.putInt("resolveCallId", i);
-        bundle.putInt("requestCode", 991);
-        bundle.putLong("initializationElapsedRealtime", a);
-        xrd xrdVar = new xrd();
-        xrdVar.setArguments(bundle);
-        int i2 = vldVar.a;
-        StringBuilder sb = new StringBuilder(58);
-        sb.append("com.google.android.gms.wallet.AutoResolveHelper");
-        sb.append(i2);
-        beginTransaction.add(xrdVar, sb.toString()).commit();
-    }
-
-    public static void b(Activity activity, int i, int i2, Intent intent) {
-        PendingIntent createPendingResult = activity.createPendingResult(i, intent, TLObject.FLAG_30);
-        if (createPendingResult == null) {
-            if (Log.isLoggable("AutoResolveHelper", 5)) {
-                Log.w("AutoResolveHelper", "Null pending result returned when trying to deliver task result!");
-            }
-        } else {
-            try {
-                createPendingResult.send(i2);
-            } catch (PendingIntent.CanceledException e) {
-                if (Log.isLoggable("AutoResolveHelper", 6)) {
-                    Log.e("AutoResolveHelper", "Exception sending pending result", e);
-                }
-            }
-        }
+    @Override // q44
+    public final void a(Object obj, Object obj2) {
+        b13 b13Var = (b13) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, ((ia0) b13Var).a);
+        ia0 ia0Var = (ia0) b13Var;
+        ft7Var.a(c, ia0Var.b);
+        ft7Var.a(d, ia0Var.c);
+        ft7Var.g(e, ia0Var.d);
     }
 }

@@ -1,127 +1,48 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.Space;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class w8c extends FrameLayout implements snb {
-    public final LinearLayout a;
-    public final TextView b;
-    public final TextView c;
-    public final v8c d;
-    public final v8c e;
-    public int f;
-    public int h;
+public final class w8c extends na9 {
+    public final /* synthetic */ e9c a;
 
-    public w8c(Activity activity) {
-        super(activity);
-        setClickable(true);
-        LinearLayout linearLayout = new LinearLayout(activity);
-        this.a = linearLayout;
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(activity);
-        this.b = textView;
-        textView.setGravity(17);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(hl.o());
-        textView.setText(ob6.M0(2131743546, null));
-        linearLayout.addView(textView, tre.q(-1, -2, 0.0f, 55, 28, 8, 28, 0));
-        TextView textView2 = new TextView(activity);
-        this.c = textView2;
-        textView2.setGravity(17);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setLineSpacing(hl.N(2.0f), 1.0f);
-        linearLayout.addView(textView2, tre.q(-1, -2, 0.0f, 55, 28, 2, 28, 0));
-        LinearLayout linearLayout2 = new LinearLayout(activity);
-        linearLayout2.setOrientation(0);
-        linearLayout2.setGravity(17);
-        linearLayout2.addView(new Space(activity), tre.p(-2, 1, 17.0f, 1));
-        v8c v8cVar = new v8c(activity);
-        this.d = v8cVar;
-        v8cVar.setPadding(hl.L(10.0f), hl.L(5.0f), hl.L(10.0f), hl.L(7.0f));
-        v8cVar.setTypeface(hl.o());
-        v8cVar.setTextSize(1, 14.22f);
-        v8cVar.setText(ob6.M0(2131743565, null));
-        linearLayout2.addView(v8cVar, tre.o(-2, 30));
-        linearLayout2.addView(new Space(activity), tre.p(-2, 1, 17.0f, 1));
-        v8c v8cVar2 = new v8c(activity);
-        this.e = v8cVar2;
-        v8cVar2.setPadding(hl.L(10.0f), hl.L(5.0f), hl.L(10.0f), hl.L(7.0f));
-        v8cVar2.setTypeface(hl.o());
-        v8cVar2.setTextSize(1, 14.22f);
-        v8cVar2.setText(ob6.M0(2131743555, null));
-        linearLayout2.addView(v8cVar2, tre.o(-2, 30));
-        linearLayout2.addView(new Space(activity), tre.p(-2, 1, 17.0f, 1));
-        linearLayout.addView(linearLayout2, tre.k(28.0f, 4.0f, 28.0f, 8.0f, -1, -2));
-        addView(linearLayout, tre.e(-1, -1, jn7.D1));
-        updateColors();
+    public w8c(e9c e9cVar) {
+        this.a = e9cVar;
     }
 
-    public static String a(t8c t8cVar) {
-        if (t8cVar == null) {
-            return "";
+    @Override // na9
+    public final void a(RecyclerView recyclerView, int i) {
+        na9 na9Var = this.a.E;
+        if (na9Var != null) {
+            na9Var.a(recyclerView, i);
         }
-        String str = t8cVar.f;
-        String valueOf = String.valueOf(t8cVar.e);
-        if (!TextUtils.isEmpty(str) && !valueOf.isEmpty()) {
-            valueOf = valueOf.concat(", ");
-        }
-        return c00.i(valueOf, str);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (size <= 0) {
-            size = hl.q.x;
+    @Override // na9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        e9c e9cVar = this.a;
+        d9c d9cVar = e9cVar.s;
+        t8c t8cVar = e9cVar.n;
+        na9 na9Var = e9cVar.E;
+        if (na9Var != null) {
+            na9Var.b(t8cVar, i, i2);
         }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size - getPaddingLeft()) - getPaddingRight(), TLObject.FLAG_30);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(hl.q.y, TLObject.FLAG_31);
-        LinearLayout linearLayout = this.a;
-        linearLayout.measure(makeMeasureSpec, makeMeasureSpec2);
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + linearLayout.getMeasuredHeight() + 1, TLObject.FLAG_30));
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        TextView textView;
-        v8c v8cVar;
-        v8c v8cVar2;
-        TextView textView2 = this.b;
-        if (textView2 == null || (textView = this.c) == null || (v8cVar = this.d) == null || (v8cVar2 = this.e) == null) {
+        if (i2 <= 0 || t8cVar.getAdapter() != d9cVar || !e9cVar.K || d9cVar.r || d9cVar.s) {
             return;
         }
-        textView2.setTextColor(aob.w0(null, aob.G6, false));
-        textView.setTextColor(aob.w0(null, aob.y6, false));
-        int i = aob.I6;
-        v8cVar.setTextColor(aob.w0(null, i, false));
-        int p1 = aob.p1(aob.I.o() ? 0.3f : 0.15f, aob.w0(null, i, false));
-        if (v8cVar.getBackground() == null) {
-            v8cVar.setBackground(aob.f0(p1, 7, hl.L(8.0f)));
-        } else if (p1 != this.f) {
-            aob.F1(v8cVar.getBackground(), p1, true);
+        if (e9cVar.r.M0() >= ((d9cVar.x + 1) - ((d9cVar.w + 1) * 10)) - 1) {
+            e9c e9cVar2 = d9cVar.y;
+            if (!e9cVar2.K || d9cVar.r || d9cVar.s) {
+                return;
+            }
+            d9cVar.r = true;
+            TLRPC.TL_messages_getOldFeaturedStickers tL_messages_getOldFeaturedStickers = new TLRPC.TL_messages_getOldFeaturedStickers();
+            tL_messages_getOldFeaturedStickers.offset = d9cVar.n.size();
+            tL_messages_getOldFeaturedStickers.limit = 40;
+            ConnectionsManager.getInstance(e9cVar2.a).sendRequest(tL_messages_getOldFeaturedStickers, new qs9(d9cVar, (byte) 18));
         }
-        int i2 = aob.q7;
-        v8cVar2.setTextColor(aob.w0(null, i2, false));
-        int p12 = aob.p1(aob.I.o() ? 0.3f : 0.15f, aob.w0(null, i2, false));
-        if (v8cVar2.getBackground() == null) {
-            v8cVar2.setBackground(aob.f0(p12, 7, hl.L(8.0f)));
-        } else if (p12 != this.h) {
-            aob.F1(v8cVar2.getBackground(), p12, true);
-        }
-        this.f = p1;
-        this.h = p12;
-    }
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,237 +1,212 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.graphics.Bitmap;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ac2 {
-    public final wb2 a;
-    public int b;
-    public jj2 c;
-    public String d;
-    public jxc e;
-    public Drawable f;
-    public int g = -1;
+public final class ac2 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public ac2(wb2 wb2Var) {
-        this.a = wb2Var;
+    public ac2(ri4 ri4Var, xa9 xa9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
+        this.a = (byte) 2;
+        this.e = ri4Var;
+        this.b = xa9Var;
+        this.d = viewPropertyAnimator;
+        this.c = view;
     }
 
-    public final void a(Canvas canvas) {
-        wb2 wb2Var = this.a;
-        nl nlVar = wb2Var.U0;
-        rx6 rx6Var = wb2Var.ec;
-        Drawable drawable = (Drawable) rx6Var.d;
-        if (drawable == null) {
-            drawable = c00.e((Context) rx6Var.b, R.drawable.map_pin);
-            rx6Var.d = drawable;
-        }
-        int intrinsicWidth = (int) (drawable.getIntrinsicWidth() * 0.8f);
-        int intrinsicHeight = (int) (drawable.getIntrinsicHeight() * 0.8f);
-        int z = (int) bp1.z(nlVar.N0, intrinsicWidth, 2.0f, nlVar.L0);
-        int interpolation = (int) ((((nlVar.O0 / 2.0f) - intrinsicHeight) + nlVar.M0) - ((1.0f - k43.k.getInterpolation(nlVar.i1)) * hl.L(16.0f)));
-        drawable.setAlpha((int) (Math.min(1.0f, nlVar.i1 * 5.0f) * 255.0f));
-        drawable.setBounds(z, interpolation, intrinsicWidth + z, intrinsicHeight + interpolation);
-        drawable.draw(canvas);
-        if (nlVar.i1 < 1.0f) {
-            wb2Var.invalidate();
-        }
-    }
-
-    public final void b(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        String C;
-        float abs;
-        float f4;
-        RectF rectF;
-        float f5;
-        wb2 wb2Var;
-        ImageReceiver imageReceiver;
-        dc2 dc2Var;
-        float f6;
-        wb2 wb2Var2 = this.a;
-        int i = wb2Var2.a6;
-        ImageReceiver imageReceiver2 = wb2Var2.F7;
-        dc2 dc2Var2 = wb2Var2.ub;
-        RectF rectF2 = wb2Var2.c4;
-        nl nlVar = wb2Var2.U0;
-        if (wb2Var2.e3 != null) {
-            if (wb2Var2.Q5.O3()) {
-                aob.H2.setColor(aob.v0(aob.Wc, wb2Var2.cc));
-                aob.I2.setColor(aob.v0(wb2Var2.A2() ? aob.Cc : aob.Bc, wb2Var2.cc));
-            } else {
-                aob.H2.setColor(aob.v0(aob.Vc, wb2Var2.cc));
-                aob.I2.setColor(aob.v0(wb2Var2.A2() ? aob.Ae : aob.ze, wb2Var2.cc));
-            }
-            if (!(r47.n1(wb2Var2.Q5.k) instanceof TLRPC.TL_messageMediaGeoLive)) {
-                canvas.save();
-                canvas.translate(nlVar.L0 + hl.L(6.0f), nlVar.x() + hl.L(8.0f));
-                wb2Var2.e3.draw(canvas);
-                if (wb2Var2.x3 != null) {
-                    canvas.translate(0.0f, hl.L(21.0f));
-                    wb2Var2.x3.draw(canvas);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                View view = (View) this.c;
+                view.setTranslationY(0.0f);
+                if (view instanceof bd2) {
+                    ((bd2) view).getTransitionParams().i = false;
+                    break;
                 }
-                canvas.restore();
-                return;
-            }
-            int x = (int) (nlVar.x() + hl.L(30.0f));
-            if (!wb2Var2.h3 || dc2Var2.j) {
-                wb2Var2.S9 = true;
-                StaticLayout staticLayout = wb2Var2.e3;
-                StaticLayout staticLayout2 = wb2Var2.x3;
-                f = 1.0f;
-                boolean z = false;
-                if (dc2Var2.j) {
-                    float f7 = dc2Var2.m;
-                    String str = dc2Var2.l;
-                    staticLayout = dc2Var2.n;
-                    StaticLayout staticLayout3 = dc2Var2.o;
-                    f2 = 255.0f;
-                    abs = f7;
-                    f4 = 1.0f - dc2Var2.L1;
-                    C = str;
-                    staticLayout2 = staticLayout3;
-                    f3 = 2.0f;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.b;
+        Object obj3 = this.c;
+        Object obj4 = this.e;
+        switch (b) {
+            case 0:
+                xa9 xa9Var = (xa9) obj2;
+                fc2 fc2Var = (fc2) obj4;
+                View view = (View) obj3;
+                if (view instanceof bd2) {
+                    ((bd2) view).getTransitionParams().i = false;
+                }
+                ((ViewPropertyAnimator) obj).setListener(null);
+                if (fc2Var.y.remove(xa9Var)) {
+                    fc2Var.u(xa9Var);
+                    fc2Var.G();
+                    break;
+                }
+                break;
+            case 1:
+                ((xa9) obj2).a.setAlpha(1.0f);
+                ((AnimatorSet) obj).removeAllListeners();
+                zi3 zi3Var = (zi3) obj4;
+                fm3 fm3Var = (fm3) obj3;
+                zi3Var.d(fm3Var.a);
+                ArrayList arrayList = zi3Var.y;
+                arrayList.remove(fm3Var.a);
+                zi3Var.A();
+                zi3Var.d(fm3Var.b);
+                arrayList.remove(fm3Var.b);
+                zi3Var.A();
+                break;
+            case 2:
+                ((ViewPropertyAnimator) obj).setListener(null);
+                View view2 = (View) obj3;
+                view2.setAlpha(1.0f);
+                view2.setTranslationX(0.0f);
+                view2.setTranslationY(0.0f);
+                view2.setScaleX(1.0f);
+                view2.setScaleY(1.0f);
+                ri4 ri4Var = (ri4) obj4;
+                xa9 xa9Var2 = (xa9) obj2;
+                ri4Var.d(xa9Var2);
+                ri4Var.A.remove(xa9Var2);
+                ri4Var.G();
+                break;
+            case 3:
+                Runnable runnable = (Runnable) obj;
+                ProfileActivity profileActivity = (ProfileActivity) obj4;
+                a aVar = (a) obj2;
+                if (aVar != null) {
+                    aVar.setSkipDrawChild(false);
+                }
+                r7 r7Var = (r7) obj3;
+                if (r7Var != null) {
+                    r7Var.setAlpha(1.0f);
+                }
+                if (profileActivity.fragmentView != null) {
+                    profileActivity.f0.setProgressToExpand(0.0f);
+                    profileActivity.a.setLayerType(0, null);
+                    runnable.run();
+                    if (profileActivity.J1 == 2) {
+                        profileActivity.J1 = (byte) 1;
+                        profileActivity.f0.setForegroundAlpha(1.0f);
+                        profileActivity.Y.setVisibility(8);
+                        profileActivity.o0.setAlpha(1.0f);
+                        profileActivity.o0.L();
+                        profileActivity.o0.setVisibility(0);
+                    }
+                    profileActivity.f5 = null;
+                    profileActivity.g5 = 0.0f;
+                    profileActivity.Z.invalidate();
+                    profileActivity.r5 = null;
+                    profileActivity.q5 = null;
+                    profileActivity.fragmentView.invalidate();
+                    break;
                 } else {
-                    f2 = 255.0f;
-                    if (r47.n1(wb2Var2.Q5.k).period == Integer.MAX_VALUE) {
-                        C = "";
-                        f4 = 1.0f;
-                        abs = 1.0f;
-                        f3 = 2.0f;
-                        z = true;
+                    runnable.run();
+                    break;
+                }
+            case 4:
+                ((zla) obj4).L1 = false;
+                View view3 = (View) obj3;
+                if (view3.getParent() != null) {
+                    ((uka) obj2).removeView(view3);
+                    ((Bitmap) obj).recycle();
+                    break;
+                }
+                break;
+            default:
+                hpc hpcVar = (hpc) obj4;
+                TextView[] textViewArr = hpcVar.a;
+                View view4 = (View) obj3;
+                view4.setVisibility(8);
+                view4.setAlpha(1.0f);
+                view4.setTranslationY(0.0f);
+                view4.setScaleY(1.0f);
+                view4.setScaleX(1.0f);
+                View view5 = (View) obj2;
+                view5.setAlpha(1.0f);
+                view5.setTranslationY(0.0f);
+                view5.setVisibility(0);
+                view5.setScaleY(1.0f);
+                view5.setScaleX(1.0f);
+                Runnable runnable2 = (Runnable) obj;
+                if (runnable2 != null) {
+                    runnable2.run();
+                }
+                hpcVar.f = false;
+                CharSequence charSequence = hpcVar.e;
+                if (charSequence != null) {
+                    if (charSequence.equals("timer")) {
+                        hpcVar.e(true);
                     } else {
-                        f3 = 2.0f;
-                        C = ob6.C(Math.abs(r47.n1(wb2Var2.Q5.k).period - (ConnectionsManager.getInstance(i).getCurrentTime() - wb2Var2.Q5.k.date)));
-                        abs = 1.0f - (Math.abs(ConnectionsManager.getInstance(i).getCurrentTime() - wb2Var2.Q5.k.date) / r47.n1(wb2Var2.Q5.k).period);
-                        f4 = 1.0f;
+                        textViewArr[1].setText(hpcVar.e);
+                        hpcVar.a(textViewArr[0], textViewArr[1], new boc(this, (byte) 6));
                     }
+                    hpcVar.e = null;
+                    break;
                 }
-                float f8 = f4;
-                rectF2.set(nlVar.w() - hl.L(43.0f), x - hl.L(15.0f), nlVar.w() - hl.L(13.0f), hl.L(15.0f) + x);
-                if (wb2Var2.Q5.O3()) {
-                    Paint paint = aob.l2;
-                    int i2 = aob.Mb;
-                    paint.setColor(aob.v0(i2, wb2Var2.cc));
-                    aob.F2.setColor(aob.v0(i2, wb2Var2.cc));
-                } else {
-                    Paint paint2 = aob.l2;
-                    int i3 = aob.ud;
-                    paint2.setColor(aob.v0(i3, wb2Var2.cc));
-                    aob.F2.setColor(aob.v0(i3, wb2Var2.cc));
-                }
-                int alpha = aob.H2.getAlpha();
-                int alpha2 = aob.I2.getAlpha();
-                int alpha3 = aob.F2.getAlpha();
-                if (f8 != 1.0f) {
-                    f5 = 50.0f;
-                    rectF = rectF2;
-                    aob.H2.setAlpha((int) (alpha * f8));
-                    aob.I2.setAlpha((int) (alpha2 * f8));
-                    aob.F2.setAlpha((int) (alpha3 * f8));
-                    canvas.save();
-                    canvas.translate(0.0f, (-hl.L(50.0f)) * dc2Var2.L1);
-                } else {
-                    rectF = rectF2;
-                    f5 = 50.0f;
-                }
-                aob.l2.setAlpha((int) (f8 * f5));
-                StaticLayout staticLayout4 = staticLayout2;
-                canvas.drawCircle(rectF.centerX(), rectF.centerY(), hl.L(15.0f), aob.l2);
-                aob.l2.setAlpha((int) (f8 * f2));
-                StaticLayout staticLayout5 = staticLayout;
-                wb2Var = wb2Var2;
-                imageReceiver = imageReceiver2;
-                RectF rectF3 = rectF;
-                canvas.drawArc(rectF3, -90.0f, abs * (-360.0f), false, aob.l2);
-                if (z) {
-                    if (this.f == null) {
-                        this.f = wb2Var.getContext().getResources().getDrawable(R.drawable.filled_location_forever).mutate();
-                    }
-                    if (aob.F2.getColor() != this.g) {
-                        Drawable drawable = this.f;
-                        int color = aob.F2.getColor();
-                        this.g = color;
-                        drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
-                    }
-                    dc2Var = dc2Var2;
-                    f6 = abs;
-                    this.f.setBounds(bp1.A(2, (int) rectF3.centerX(), this.f), bp1.y(2, (int) rectF3.centerY(), this.f), bp1.w(2, (int) rectF3.centerX(), this.f), bp1.i(2, (int) rectF3.centerY(), this.f));
-                    this.f.draw(canvas);
-                } else {
-                    dc2Var = dc2Var2;
-                    f6 = abs;
-                    float measureText = aob.F2.measureText(C);
-                    int length = C.length();
-                    float f9 = length > 4 ? 0.75f : length > 3 ? 0.85f : 1.0f;
-                    canvas.save();
-                    canvas.scale(f9, f9, rectF3.centerX(), rectF3.centerY());
-                    canvas.drawText(C, rectF3.centerX() - (measureText / f3), hl.L(4.0f) + x, aob.F2);
-                    canvas.restore();
-                }
-                if (staticLayout5 != null && staticLayout4 != null) {
-                    canvas.save();
-                    canvas.translate(nlVar.L0 + hl.L(10.0f), nlVar.x() + hl.L(10.0f));
-                    staticLayout5.draw(canvas);
-                    canvas.translate(0.0f, hl.L(23.0f));
-                    staticLayout4.draw(canvas);
-                    canvas.restore();
-                }
-                if (f8 != 1.0f) {
-                    aob.H2.setAlpha(alpha);
-                    aob.I2.setAlpha(alpha2);
-                    aob.F2.setAlpha(alpha3);
-                    canvas.restore();
-                }
-                dc2 dc2Var3 = dc2Var;
-                dc2Var3.m = f6;
-                dc2Var3.l = C;
-                dc2Var3.n = staticLayout5;
-                dc2Var3.o = staticLayout4;
-            } else {
-                dc2Var2.l = null;
-                dc2Var2.n = null;
-                dc2Var2.o = null;
-                wb2Var = wb2Var2;
-                imageReceiver = imageReceiver2;
-                f3 = 2.0f;
-                f = 1.0f;
-                f2 = 255.0f;
-            }
-            float f10 = nlVar.G() ? f : nlVar.i1;
-            if (f10 > 0.0f) {
-                if (nlVar.E() || nlVar.G()) {
-                    int L = (int) (((nlVar.N0 / f3) + nlVar.L0) - hl.L(31.0f));
-                    int L2 = (int) ((((nlVar.O0 / f3) + nlVar.M0) - hl.L(38.0f)) - ((f - k43.k.getInterpolation(f10)) * hl.L(16.0f)));
-                    rx6 rx6Var = wb2Var.ec;
-                    Drawable drawable2 = (Drawable) rx6Var.c;
-                    if (drawable2 == null) {
-                        drawable2 = c00.e((Context) rx6Var.b, R.drawable.livepin);
-                        rx6Var.c = drawable2;
-                    }
-                    jf0.u(L, L2, drawable2);
-                    float f11 = f10 * 5.0f;
-                    drawable2.setAlpha((int) (Math.min(f, f11) * f2));
-                    drawable2.draw(canvas);
-                    ImageReceiver imageReceiver3 = imageReceiver;
-                    imageReceiver3.i0(hl.L(5.0f) + L, hl.L(5.0f) + L2, hl.L(52.0f), hl.L(52.0f));
-                    imageReceiver3.setAlpha(Math.min(1.0f, f11));
-                    imageReceiver3.h(canvas, null);
-                }
-            }
+                break;
         }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
+    }
+
+    public /* synthetic */ ac2(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.c = obj2;
+        this.b = obj3;
+        this.d = obj4;
+    }
+
+    public /* synthetic */ ac2(Object obj, Object obj2, View view, Object obj3, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = obj2;
+        this.c = view;
+        this.d = obj3;
+    }
+
+    private final void a(Animator animator) {
+    }
+
+    private final void b(Animator animator) {
+    }
+
+    private final void c(Animator animator) {
     }
 }

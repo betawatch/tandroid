@@ -1,45 +1,30 @@
 // default package
 
-import android.content.DialogInterface;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wf implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ Runnable c;
+public final /* synthetic */ class wf implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rfc b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ wf(Runnable runnable, boolean[] zArr) {
-        this.c = runnable;
-        this.b = zArr;
+    public /* synthetic */ wf(rfc rfcVar, long j, byte b) {
+        this.a = b;
+        this.b = rfcVar;
+        this.c = j;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        boolean[] zArr = this.b;
+        long j = this.c;
+        rfc rfcVar = this.b;
         switch (b) {
             case 0:
-                if (runnable != null && zArr[0]) {
-                    runnable.run();
-                    break;
-                }
+                rfcVar.a(Long.valueOf(j));
                 break;
             default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    if (runnable != null) {
-                        runnable.run();
-                        break;
-                    }
-                }
+                rfcVar.a(Long.valueOf(j));
                 break;
         }
-    }
-
-    public /* synthetic */ wf(boolean[] zArr, Runnable runnable) {
-        this.b = zArr;
-        this.c = runnable;
     }
 }

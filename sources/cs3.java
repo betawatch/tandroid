@@ -1,36 +1,98 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class cs3 extends if0 {
-    public final ema s;
-    public TLObject w;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class cs3 extends View {
+    public final Paint a;
+    public final TextPaint b;
+    public final StaticLayout c;
+    public final float d;
+    public final float e;
+    private final Path f;
+    public ke3 h;
+    public boolean n;
+    public final mn r;
 
-    public cs3(Context context, vnb vnbVar) {
-        super(context, vnbVar);
-        this.c.setVisibility(8);
-        ema emaVar = this.e;
-        int i = aob.B6;
-        yob.W(emaVar, i, vnbVar);
-        ema emaVar2 = new ema(context);
-        this.s = emaVar2;
-        emaVar2.setTextSize(16);
-        yob.W(emaVar2, i, vnbVar);
-        emaVar2.setGravity(ob6.a0 ? 3 : 5);
-        addView(emaVar2);
-        boolean z = ob6.a0;
-        emaVar2.setLayoutParams(tre.d(-1, -2.0f, (z ? 3 : 5) | 16, z ? 20.0f : 0.0f, 0.0f, z ? 0.0f : 20.0f, 0.0f));
+    public cs3(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        this.f = new Path();
+        mn mnVar = new mn(this);
+        this.r = mnVar;
+        paint.setColor(-869783512);
+        paint.setPathEffect(new CornerPathEffect(hm.L(6.0f)));
+        textPaint.setTextSize(hm.L(14.0f));
+        textPaint.setColor(-1);
+        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(nd6.N0("StoryDraftSaved"), textPaint, r1.x, TextUtils.TruncateAt.END), textPaint, hm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.c = staticLayout;
+        this.d = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+        this.e = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
+        mnVar.e(true, 0.0f);
     }
 
-    @Override // if0
-    public final boolean b() {
-        return true;
+    public final void a(boolean z) {
+        ke3 ke3Var;
+        if (!z && (ke3Var = this.h) != null) {
+            hm.r(ke3Var);
+            this.h = null;
+        }
+        this.n = z;
+        invalidate();
     }
 
-    public Object getGifCode() {
-        return this.w;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float d = this.r.d(this.n);
+        if (d <= 0.0f) {
+            return;
+        }
+        canvas.save();
+        canvas.translate(0.0f, (this.n ? r53.k.getInterpolation(d) : 1.0f) * hm.L(12.0f));
+        float interpolation = r53.h.getInterpolation(d);
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        float L = hm.L(22.0f) + this.d;
+        float min = (measuredWidth / 2.0f) - Math.min(hm.L(135.0f), 0.35f * measuredWidth);
+        float x = bq1.x(L, 2.0f, min, hm.L(8.0f));
+        this.f.rewind();
+        this.f.moveTo(x, 0.0f);
+        float f = L + x;
+        this.f.lineTo(f, 0.0f);
+        this.f.lineTo(f, measuredHeight - hm.L(18.0f));
+        this.f.lineTo(hm.L(7.0f) + min, measuredHeight - hm.L(18.0f));
+        this.f.lineTo(hm.L(1.0f) + min, measuredHeight - hm.L(12.0f));
+        this.f.lineTo(min - hm.L(1.0f), measuredHeight - hm.L(12.0f));
+        this.f.lineTo(min - hm.L(7.0f), measuredHeight - hm.L(18.0f));
+        this.f.lineTo(x, measuredHeight - hm.L(18.0f));
+        this.f.close();
+        Paint paint = this.a;
+        paint.setAlpha((int) (204.0f * interpolation));
+        canvas.drawPath(this.f, paint);
+        canvas.save();
+        StaticLayout staticLayout = this.c;
+        canvas.translate((x + hm.L(11.0f)) - this.e, ((measuredHeight - hm.L(18.0f)) - staticLayout.getHeight()) / 2.0f);
+        this.b.setAlpha((int) (interpolation * 255.0f));
+        staticLayout.draw(canvas);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), hm.L(50.0f));
     }
 }

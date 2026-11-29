@@ -1,80 +1,48 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.Objects;
-import java.util.Arrays;
-import java.util.UUID;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class gr3 implements Parcelable {
-    public static final Parcelable.Creator<gr3> CREATOR = new g31((byte) 16);
-    public int a;
-    public final UUID b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class gr3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mr3 b;
 
-    public gr3(Parcel parcel) {
-        this.b = new UUID(parcel.readLong(), parcel.readLong());
-        this.c = parcel.readString();
-        String readString = parcel.readString();
-        String str = gcc.a;
-        this.d = readString;
-        this.e = parcel.createByteArray();
+    public /* synthetic */ gr3(mr3 mr3Var, byte b) {
+        this.a = b;
+        this.b = mr3Var;
     }
 
-    public final boolean a(UUID uuid) {
-        UUID uuid2 = o51.b;
-        UUID uuid3 = this.b;
-        return uuid2.equals(uuid3) || uuid.equals(uuid3);
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof gr3)) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        mr3 mr3Var = this.b;
+        switch (b) {
+            case 0:
+                mr3Var.b();
+                break;
+            case 1:
+                mr3Var.e = false;
+                jr3 jr3Var = mr3Var.s;
+                if (jr3Var != null) {
+                    jr3Var.a(true);
+                    mr3Var.s = null;
+                }
+                lr3 lr3Var = mr3Var.n;
+                if (lr3Var != null) {
+                    lr3Var.a();
+                }
+                mr3Var.c = false;
+                mr3Var.d();
+                break;
+            default:
+                if (mr3Var.c && mr3Var.r != null) {
+                    mr3Var.n.b(R.raw.error, 3500, nd6.N0("VideoConvertFail"));
+                    mr3Var.c = false;
+                    mr3Var.d();
+                    break;
+                }
+                break;
         }
-        if (obj == this) {
-            return true;
-        }
-        gr3 gr3Var = (gr3) obj;
-        return Objects.equals(this.c, gr3Var.c) && Objects.equals(this.d, gr3Var.d) && Objects.equals(this.b, gr3Var.b) && Arrays.equals(this.e, gr3Var.e);
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
-            return i;
-        }
-        int hashCode = this.b.hashCode() * 31;
-        String str = this.c;
-        int hashCode2 = Arrays.hashCode(this.e) + bs2.j((hashCode + (str == null ? 0 : str.hashCode())) * 31, 31, this.d);
-        this.a = hashCode2;
-        return hashCode2;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        UUID uuid = this.b;
-        parcel.writeLong(uuid.getMostSignificantBits());
-        parcel.writeLong(uuid.getLeastSignificantBits());
-        parcel.writeString(this.c);
-        parcel.writeString(this.d);
-        parcel.writeByteArray(this.e);
-    }
-
-    public gr3(UUID uuid, String str, String str2, byte[] bArr) {
-        uuid.getClass();
-        this.b = uuid;
-        this.c = str;
-        str2.getClass();
-        this.d = eg7.n(str2);
-        this.e = bArr;
     }
 }

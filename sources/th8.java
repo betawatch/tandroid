@@ -1,131 +1,16 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.media.MediaRouter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class th8 extends zh8 {
-    public final /* synthetic */ uh8 G;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class th8 {
+    public final MediaRouter.RouteInfo a;
+    public final String b;
+    public cx6 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public th8(uh8 uh8Var, Context context, int i, am7 am7Var) {
-        super(context, i, am7Var, null);
-        this.G = uh8Var;
-    }
-
-    @Override // zh8
-    public final boolean f() {
-        wh8 wh8Var = this.G.d;
-        qob qobVar = wh8Var.c;
-        View G = qobVar.G(this);
-        f89 U = G == null ? null : qobVar.U(G);
-        if (U != null) {
-            int b = U.b();
-            int i = wh8Var.E;
-            if (i == wh8Var.n && b == (wh8Var.o0 + i) - 1) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // zh8
-    public final boolean g(zh8 zh8Var) {
-        int b;
-        wh8 wh8Var = this.G.d;
-        qob qobVar = wh8Var.c;
-        View G = qobVar.G(zh8Var);
-        f89 U = G == null ? null : qobVar.U(G);
-        if (U == null || (b = U.b()) == -1) {
-            return false;
-        }
-        return wh8Var.x[b - wh8Var.o0];
-    }
-
-    @Override // zh8
-    public final void h(qy qyVar, ActionMode actionMode) {
-        if (qyVar.isFocused() && qyVar.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(R.id.copy) != null) {
-                zu1.E6(menu, this.G.d.f.h, false, true, true, true);
-            }
-        }
-    }
-
-    @Override // zh8
-    public final void i(zh8 zh8Var, boolean z) {
-        int b;
-        wh8 wh8Var = this.G.d;
-        wh8Var.c.getChildCount();
-        if (z && wh8Var.M) {
-            Arrays.fill(wh8Var.x, false);
-            for (int i = wh8Var.o0; i < wh8Var.o0 + wh8Var.E; i++) {
-                f89 L = wh8Var.c.L(i);
-                if (L != null) {
-                    View view = L.a;
-                    if (view instanceof zh8) {
-                        ((zh8) view).r.a(false, true);
-                    }
-                }
-            }
-        }
-        super.i(zh8Var, z);
-        qob qobVar = wh8Var.c;
-        View G = qobVar.G(zh8Var);
-        f89 U = G == null ? null : qobVar.U(G);
-        if (U != null && (b = U.b()) != -1) {
-            wh8Var.x[b - wh8Var.o0] = z;
-        }
-        wh8Var.j0();
-    }
-
-    @Override // zh8
-    public final void j(boolean z) {
-        this.G.d.n0(this, z);
-    }
-
-    @Override // zh8
-    public final void k(zh8 zh8Var) {
-        this.G.d.o0(zh8Var);
-    }
-
-    @Override // zh8
-    public final boolean m(ArrayList arrayList) {
-        wh8 wh8Var = this.G.d;
-        if (!arrayList.isEmpty()) {
-            wh8Var.c.getClass();
-            int S = RecyclerView.S(this) - wh8Var.o0;
-            if (S >= 0) {
-                qy qyVar = this.d;
-                qyVar.getText().replace(qyVar.getSelectionStart(), qyVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-                int i = S + 1;
-                while (!arrayList.isEmpty() && i < wh8Var.n) {
-                    for (int length = wh8Var.w.length - 1; length > i; length--) {
-                        CharSequence[] charSequenceArr = wh8Var.w;
-                        charSequenceArr[length] = charSequenceArr[length - 1];
-                    }
-                    wh8Var.w[i] = (CharSequence) arrayList.remove(0);
-                    wh8Var.E++;
-                    i++;
-                }
-                wh8Var.u0();
-                wh8Var.h0 = (wh8Var.o0 + i) - 1;
-                wh8Var.b.f();
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // zh8
-    public final boolean p() {
-        return this.G.d.M;
+    public th8(MediaRouter.RouteInfo routeInfo, String str) {
+        this.a = routeInfo;
+        this.b = str;
     }
 }

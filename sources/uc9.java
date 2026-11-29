@@ -1,28 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.net.Uri;
+import java.net.URL;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class uc9 extends a8c {
-    static {
-        a8c.h(new uc9());
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class uc9 {
+    public final ss a;
+    public final sy2 b;
+
+    public uc9(ss ssVar, sy2 sy2Var) {
+        ssVar.getClass();
+        sy2Var.getClass();
+        this.a = ssVar;
+        this.b = sy2Var;
     }
 
-    public static b8c i(String str) {
-        b8c K = b8c.K(uc9.class);
-        K.m = str;
-        return K;
-    }
-
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        ((vc9) view).set(b8cVar.m);
-    }
-
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new vc9(context, vnbVar);
+    public final URL a() {
+        Uri.Builder appendPath = new Uri.Builder().scheme("https").authority("firebase-settings.crashlytics.com").appendPath("spi").appendPath("v2").appendPath("platforms").appendPath("android").appendPath("gmp");
+        ss ssVar = this.a;
+        Uri.Builder appendPath2 = appendPath.appendPath(ssVar.a).appendPath("settings");
+        yk ykVar = ssVar.b;
+        return new URL(appendPath2.appendQueryParameter("build_version", ykVar.c).appendQueryParameter("display_version", ykVar.b).build().toString());
     }
 }

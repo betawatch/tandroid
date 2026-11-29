@@ -1,40 +1,53 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class nw extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public boolean c;
-    public final boolean d;
+public final class nw extends bx7 {
+    public final /* synthetic */ pw c;
 
-    public nw(o oVar, Activity activity, boolean z) {
-        super(activity);
-        this.d = z;
-        setTag(90);
-        TextView textView = new TextView(activity);
-        this.a = textView;
-        qd4.u(12.0f, z ? 2131746645 : 2131746646, 1, textView, null);
-        textView.setGravity(17);
-        textView.setPadding(hl.L(18.0f), 0, hl.L(18.0f), 0);
-        addView(textView, tre.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(activity);
-        this.b = textView2;
-        textView2.setTextSize(1, 12.0f);
-        textView2.setGravity(19);
-        textView2.setPadding(hl.L(18.0f), 0, hl.L(18.0f), 0);
-        addView(textView2, tre.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+    public nw(pw pwVar) {
+        this.c = pwVar;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(44.0f), TLObject.FLAG_30));
+    @Override // bx7
+    public final int b() {
+        TL_iv.pageBlockSlideshow pageblockslideshow = this.c.e;
+        if (pageblockslideshow == null) {
+            return 0;
+        }
+        return pageblockslideshow.items.size();
+    }
+
+    @Override // bx7
+    public final int c(Object obj) {
+        return this.c.e.items.contains(((mw) obj).a) ? -1 : -2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // bx7
+    public final Object e(hlc hlcVar, int i) {
+        xw xwVar;
+        pw pwVar = this.c;
+        ey eyVar = pwVar.y;
+        o oVar = pwVar.E;
+        TL_iv.PageBlock pageBlock = pwVar.e.items.get(i);
+        if (pageBlock instanceof TL_iv.pageBlockPhoto) {
+            cw cwVar = new cw(pwVar.getContext(), oVar, eyVar, 1);
+            cwVar.a((TL_iv.pageBlockPhoto) pageBlock, eyVar.F.cached_page, false, true);
+            xwVar = cwVar;
+        } else {
+            xw xwVar2 = new xw(pwVar.getContext(), oVar, eyVar, 1);
+            TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
+            xwVar2.b(pageblockvideo, (yw) oVar.E.f(pageblockvideo.video_id), false, true);
+            xwVar = xwVar2;
+        }
+        hlcVar.addView(xwVar);
+        mw mwVar = new mw();
+        mwVar.b = xwVar;
+        mwVar.a = pageBlock;
+        return mwVar;
     }
 }

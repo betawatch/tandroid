@@ -1,9 +1,58 @@
 // default package
 
-import android.content.Context;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public interface us3 {
-    rc0 a(Context context, String str, ts3 ts3Var);
+public final class us3 {
+    public final int a;
+    public final s17 b;
+    public final CopyOnWriteArrayList c;
+
+    public us3(CopyOnWriteArrayList copyOnWriteArrayList, int i, s17 s17Var) {
+        this.c = copyOnWriteArrayList;
+        this.a = i;
+        this.b = s17Var;
+    }
+
+    public final void a(yk2 yk2Var) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            ts3 ts3Var = (ts3) it.next();
+            ifc.X(ts3Var.a, new iw2(this, ts3Var.b, yk2Var, (byte) 16));
+        }
+    }
+
+    public final void b() {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            ts3 ts3Var = (ts3) it.next();
+            ifc.X(ts3Var.a, new ss3(this, ts3Var.b, (byte) 1));
+        }
+    }
+
+    public final void c(int i) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            ts3 ts3Var = (ts3) it.next();
+            ifc.X(ts3Var.a, new vc4((Object) this, (Object) ts3Var.b, i, (byte) 2));
+        }
+    }
+
+    public final void d(Exception exc) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            ts3 ts3Var = (ts3) it.next();
+            ifc.X(ts3Var.a, new iw2(this, ts3Var.b, exc, (byte) 15));
+        }
+    }
+
+    public final void e() {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            ts3 ts3Var = (ts3) it.next();
+            ifc.X(ts3Var.a, new ss3(this, ts3Var.b, (byte) 0));
+        }
+    }
 }

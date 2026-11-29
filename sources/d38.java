@@ -1,39 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d38 implements pcc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h48 b;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-    public /* synthetic */ d38(h48 h48Var, byte b) {
-        this.a = b;
-        this.b = h48Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class d38 implements TextWatcher {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ f38 b;
+
+    public d38(f38 f38Var, int i) {
+        this.b = f38Var;
+        this.a = i;
     }
 
-    @Override // pcc
-    public final void a(Object obj) {
-        byte b = this.a;
-        h48 h48Var = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                ir1 ir1Var = h48Var.J;
-                if (ir1Var != null) {
-                    ir1Var.F(num.intValue());
-                    break;
-                }
-                break;
-            default:
-                h48Var.r = false;
-                h48Var.R.setLoading(false);
-                if (((Boolean) obj).booleanValue()) {
-                    h48Var.A0();
-                    h48Var.finishFragment();
-                    h48Var.I0();
-                    break;
-                }
-                break;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        int length;
+        String code;
+        f38 f38Var = this.b;
+        if (f38Var.I || (length = editable.length()) < 1) {
+            return;
         }
+        int i = this.a;
+        if (length > 1) {
+            String obj = editable.toString();
+            f38Var.I = true;
+            for (int i2 = 0; i2 < Math.min(f38Var.P - i, length); i2++) {
+                if (i2 == 0) {
+                    editable.replace(0, length, obj.substring(i2, i2 + 1));
+                } else {
+                    f38Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
+                }
+            }
+            f38Var.I = false;
+        }
+        if (i != f38Var.P - 1) {
+            int i3 = i + 1;
+            EditTextBoldCursor editTextBoldCursor = f38Var.d[i3];
+            editTextBoldCursor.setSelection(editTextBoldCursor.length());
+            f38Var.d[i3].requestFocus();
+        }
+        int i4 = f38Var.P;
+        if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
+            code = f38Var.getCode();
+            if (code.length() == f38Var.P) {
+                f38Var.h(null);
+            }
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

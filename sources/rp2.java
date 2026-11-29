@@ -1,299 +1,177 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.Region;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class rp2 extends Drawable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class rp2 implements kfc {
     public final /* synthetic */ byte a;
-    public Object b;
+    public final /* synthetic */ dq2 b;
 
-    public rp2(View view) {
-        this.a = (byte) 0;
-        this.b = new Paint(1);
-        if (view != null) {
-            view.addOnAttachStateChangeListener(new xc(this, (byte) 6));
-            if (view.isAttachedToWindow()) {
-                view.post(new vd2(this, (byte) 8));
-            }
-        }
+    public /* synthetic */ rp2(dq2 dq2Var, byte b) {
+        this.a = b;
+        this.b = dq2Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public void applyTheme(Resources.Theme theme) {
-        switch (this.a) {
+    @Override // kfc
+    public final void a(Object obj, Object obj2) {
+        boolean z;
+        byte b = this.a;
+        boolean z2 = true;
+        byte b2 = 2;
+        int i = 0;
+        dq2 dq2Var = this.b;
+        switch (b) {
+            case 0:
+                dq2Var.F0((ArrayList) obj, true);
+                break;
             case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.applyTheme(theme);
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error != null) {
+                    um8.u((FrameLayout) dq2Var.b, dq2Var.J0, tL_error, false);
+                    break;
+                }
+                break;
+            case 2:
+                ArrayList arrayList = (ArrayList) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                dq2Var.r1.setLoading(false);
+                if (tL_error2 == null) {
+                    if (arrayList != null) {
+                        dq2Var.K1 = arrayList;
+                        if (!arrayList.isEmpty()) {
+                            dq2Var.w1.d.g3.O(false);
+                            dq2Var.n1.F(2);
+                            break;
+                        } else {
+                            ht2.v(null, 2131751838, new d41((FrameLayout) dq2Var.b, dq2Var.J0), R.raw.info, 36);
+                            break;
+                        }
+                    }
+                } else {
+                    um8.u((FrameLayout) dq2Var.b, dq2Var.J0, tL_error2, false);
+                    break;
+                }
+                break;
+            case 3:
+                int i2 = dq2.P1;
+                dq2Var.F0((ArrayList) obj, false);
+                break;
+            case 4:
+                ArrayList arrayList2 = (ArrayList) obj;
+                int i3 = dq2.P1;
+                arrayList2.add(ebc.E(99, Math.min(hm.L(176.0f) + hm.m, (int) (hm.q.y * 0.25f))));
+                arrayList2.add(ebc.E(0, hm.L(56.0f)));
+                String M0 = nd6.M0(2131751782, null);
+                ebc ebcVar = new ebc(39);
+                ebcVar.d = 101;
+                ebcVar.m = M0;
+                ebcVar.A = 0;
+                ebcVar.L(dq2Var.q1);
+                arrayList2.add(ebcVar);
+                arrayList2.add(ebc.B(2, nd6.M0(2131751781, null)));
+                lq2 lq2Var = dq2Var.G1;
+                if (lq2Var.n && lq2Var.l == 1 && lq2Var.j.size() == 1) {
+                    arrayList2.add(ebc.t(3, nd6.M0(2131751837, null)));
+                    lq2Var.c(arrayList2);
+                    arrayList2.add(ebc.E(5, hm.L(14.33f)));
+                } else {
+                    int i4 = lq2Var.l;
+                    if (i4 > 0) {
+                        int i5 = lq2Var.p;
+                        String M02 = i4 == i5 ? nd6.M0(2131751828, null) : nd6.G(i4, "CommunityPendingRequestsRow", new Object[0]);
+                        String num = i5 > 0 ? Integer.toString(i5) : null;
+                        int i6 = pp2.b;
+                        ebc K = ebc.K(pp2.class);
+                        K.d = 100;
+                        K.k = R.drawable.filled_requests_24;
+                        K.m = M02;
+                        K.o = num;
+                        K.C = -66560164762966547L;
+                        K.r = true;
+                        arrayList2.add(K);
+                        arrayList2.add(ebc.E(5, hm.L(14.33f)));
+                    }
+                }
+                t1d v = ye7.t1(dq2Var.a).v(dq2Var.o1);
+                ArrayList arrayList3 = (ArrayList) v.e;
+                ArrayList arrayList4 = (ArrayList) v.d;
+                ArrayList arrayList5 = (ArrayList) v.c;
+                ArrayList arrayList6 = (ArrayList) v.b;
+                if (arrayList6.isEmpty()) {
+                    z = false;
+                } else {
+                    arrayList2.add(ebc.t(21, nd6.M0(2131751811, null)));
+                    int size = arrayList6.size();
+                    int i7 = 0;
+                    while (i7 < size) {
+                        Object obj3 = arrayList6.get(i7);
+                        i7++;
+                        arrayList2.add(hq2.i((de7) obj3, dq2Var));
+                    }
+                    z = true;
+                }
+                if (!arrayList5.isEmpty()) {
+                    if (z) {
+                        arrayList2.add(ebc.E(22, hm.L(12.0f)));
+                    }
+                    arrayList2.add(ebc.t(23, nd6.M0(2131751808, null)));
+                    int size2 = arrayList5.size();
+                    int i8 = 0;
+                    while (i8 < size2) {
+                        Object obj4 = arrayList5.get(i8);
+                        i8++;
+                        arrayList2.add(hq2.i((de7) obj4, dq2Var));
+                    }
+                    z = true;
+                }
+                if (arrayList4.isEmpty()) {
+                    z2 = z;
+                } else {
+                    if (z) {
+                        arrayList2.add(ebc.E(24, hm.L(12.0f)));
+                    }
+                    arrayList2.add(ebc.t(25, nd6.M0(2131751809, null)));
+                    int size3 = arrayList4.size();
+                    int i9 = 0;
+                    while (i9 < size3) {
+                        Object obj5 = arrayList4.get(i9);
+                        i9++;
+                        arrayList2.add(hq2.i((de7) obj5, dq2Var));
+                    }
+                }
+                if (!arrayList3.isEmpty()) {
+                    if (z2) {
+                        arrayList2.add(ebc.E(26, hm.L(12.0f)));
+                    }
+                    arrayList2.add(ebc.t(27, nd6.M0(2131751806, null)));
+                    int size4 = arrayList3.size();
+                    while (i < size4) {
+                        Object obj6 = arrayList3.get(i);
+                        i++;
+                        arrayList2.add(hq2.i((de7) obj6, dq2Var));
+                    }
                     break;
                 }
                 break;
             default:
-                super.applyTheme(theme);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void clearColorFilter() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    super.clearColorFilter();
-                    break;
+                ArrayList arrayList7 = (ArrayList) obj;
+                int i10 = dq2.P1;
+                lq2 lq2Var2 = dq2Var.G1;
+                arrayList7.add(ebc.E(99, (int) (hm.q.y * 0.35f)));
+                arrayList7.add(ebc.E(0, hm.L(48.0f)));
+                if (de2.w(2, dq2Var.p1)) {
+                    arrayList7.add(ebc.B(1, hm.D2(hm.N2(nd6.M0(2131751827, null), -1, 0, new tp2(dq2Var, b2), null), true)));
                 } else {
-                    drawable.clearColorFilter();
-                    break;
+                    arrayList7.add(ebc.B(1, nd6.M0(2131751826, null)));
                 }
-            default:
-                super.clearColorFilter();
+                arrayList7.add(ebc.j(2, dq2Var.F1));
+                arrayList7.add(ebc.t(3, nd6.G(lq2Var2.l, "CommunityPendingRequestsSuggestedHeader", new Object[0])));
+                lq2Var2.c(arrayList7);
                 break;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable getCurrent() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getCurrent();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumHeight() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getMinimumHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumWidth() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getMinimumWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean getPadding(Rect rect) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getPadding(rect);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int[] getState() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getState();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Region getTransparentRegion() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getTransparentRegion();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void jumpToCurrentState() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.jumpToCurrentState();
-                    break;
-                }
-                break;
-            default:
-                super.jumpToCurrentState();
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public boolean onLevelChange(int i) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.onLevelChange(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void setAlpha(int i) {
-        ((Paint) this.b).setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setChangingConfigurations(int i) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    super.setChangingConfigurations(i);
-                    break;
-                } else {
-                    drawable.setChangingConfigurations(i);
-                    break;
-                }
-            default:
-                super.setChangingConfigurations(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(int i, PorterDuff.Mode mode) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    super.setColorFilter(i, mode);
-                    break;
-                } else {
-                    drawable.setColorFilter(i, mode);
-                    break;
-                }
-            default:
-                super.setColorFilter(i, mode);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setFilterBitmap(boolean z) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.setFilterBitmap(z);
-                    break;
-                }
-                break;
-            default:
-                super.setFilterBitmap(z);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setHotspot(float f, float f2) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.setHotspot(f, f2);
-                    break;
-                }
-                break;
-            default:
-                super.setHotspot(f, f2);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.setHotspotBounds(i, i2, i3, i4);
-                    break;
-                }
-                break;
-            default:
-                super.setHotspotBounds(i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean setState(int[] iArr) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.setState(iArr);
-    }
-
-    public void a() {
-    }
-
-    public void b() {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void setColorFilter(ColorFilter colorFilter) {
-        ((Paint) this.b).setColorFilter(colorFilter);
-    }
-
-    public /* synthetic */ rp2() {
-        this.a = (byte) 1;
     }
 }

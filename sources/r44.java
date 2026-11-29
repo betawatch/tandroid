@@ -1,47 +1,7 @@
 // default package
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r4v1 r44, still in use, count: 1, list:
-  (r4v1 r44) from 0x0033: FILLED_NEW_ARRAY (r1v1 r44), (r0v0 r44), (r5v1 r44), (r4v1 r44) A[WRAPPED] (LINE:52) elemType: r44
-	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
-	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
-	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
-	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class r44 {
-    b(1),
-    c(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(3),
-    d(2);
-
-    public static final r44[] e;
-    public final byte a;
-
-    static {
-        r44 r44Var = b;
-        r44 r44Var2 = c;
-        r44 r44Var3 = d;
-        e = new r44[]{r44Var2, r44Var, r44Var3, r4};
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public r44(int i) {
-        this.a = i;
-    }
-
-    public static r44 valueOf(String str) {
-        return (r44) Enum.valueOf(r44.class, str);
-    }
-
-    public static r44[] values() {
-        return (r44[]) f.clone();
-    }
+public interface r44 {
+    r44 a(Class cls, et7 et7Var);
 }

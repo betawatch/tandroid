@@ -2,40 +2,33 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class jf2 extends pd2 {
-    public final /* synthetic */ boolean[] d1;
-    public final /* synthetic */ long e1;
-    public final /* synthetic */ bg2 f1;
+public final /* synthetic */ class jf2 implements rtb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o22 b;
+    public final /* synthetic */ ai1 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jf2(bg2 bg2Var, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, long j3) {
-        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
-        this.f1 = bg2Var;
-        this.d1 = zArr;
-        this.e1 = j3;
+    public /* synthetic */ jf2(o22 o22Var, ai1 ai1Var, byte b) {
+        this.a = b;
+        this.b = o22Var;
+        this.c = ai1Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.d1[0]) {
-            bg2 bg2Var = this.f1;
-            if (d31.a(bg2Var)) {
-                long j = this.e1;
-                if (j > 0) {
-                    TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j));
-                    if (X1 != null) {
-                        d31.C(X1.first_name, bg2Var).j();
-                        return;
-                    }
-                    return;
-                }
-                TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(-j));
-                if (M0 != null) {
-                    d31.C(M0.title, bg2Var).j();
-                }
-            }
+    @Override // rtb
+    public final void a(TLRPC.WallPaper wallPaper) {
+        byte b = this.a;
+        ai1 ai1Var = this.c;
+        o22 o22Var = this.b;
+        switch (b) {
+            case 0:
+                o22Var.H();
+                ai1Var.a(wallPaper);
+                break;
+            default:
+                o22Var.H();
+                ai1Var.a(wallPaper);
+                break;
         }
     }
 }

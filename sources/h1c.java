@@ -1,30 +1,49 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class h1c {
-    public static final h1c a;
-    public static final h1c b;
-    public static final h1c c;
-    public static final /* synthetic */ h1c[] d;
+import android.content.SharedPreferences;
 
-    static {
-        h1c h1cVar = new h1c("TOP", 0);
-        a = h1cVar;
-        h1c h1cVar2 = new h1c("LEFT", 1);
-        b = h1cVar2;
-        h1c h1cVar3 = new h1c("BOTTOM", 2);
-        c = h1cVar3;
-        d = new h1c[]{h1cVar, h1cVar2, h1cVar3};
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class h1c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s1c b;
+
+    public /* synthetic */ h1c(s1c s1cVar, byte b) {
+        this.a = b;
+        this.b = s1cVar;
     }
 
-    public static h1c valueOf(String str) {
-        return (h1c) Enum.valueOf(h1c.class, str);
-    }
-
-    public static h1c[] values() {
-        return (h1c[]) d.clone();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        s1c s1cVar = this.b;
+        switch (b) {
+            case 0:
+                op7 f = op7.f(s1cVar.currentAccount);
+                int i = ye7.t5;
+                f.k(2, 512);
+                break;
+            default:
+                s1cVar.a.b();
+                s1cVar.b.b();
+                s1cVar.d.clear();
+                SharedPreferences.Editor edit = s1cVar.getUserConfig().j().edit();
+                for (String str : s1cVar.getUserConfig().j().getAll().keySet()) {
+                    if (str.startsWith("topics_load_offset_message_id_")) {
+                        edit.remove(str);
+                    }
+                    if (str.startsWith("topics_load_offset_date_")) {
+                        edit.remove(str);
+                    }
+                    if (str.startsWith("topics_load_offset_topic_id_")) {
+                        edit.remove(str);
+                    }
+                    if (str.startsWith("topics_end_reached_")) {
+                        edit.remove(str);
+                    }
+                }
+                edit.apply();
+                break;
+        }
     }
 }

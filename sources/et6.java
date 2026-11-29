@@ -1,67 +1,38 @@
 // default package
 
-import android.net.Uri;
-import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public class et6 {
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public final Uri a;
-    public final String b;
-    public final String c;
-    public final int d;
-    public final int e;
-    public final String f;
-    public final String g;
+public final /* synthetic */ class et6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fu6 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ String d;
 
-    static {
-        String str = gcc.a;
-        h = "0";
-        i = "1";
-        j = "2";
-        k = "3";
-        l = "4";
-        m = "5";
-        n = "6";
+    public /* synthetic */ et6(fu6 fu6Var, ArrayList arrayList, String str, byte b) {
+        this.a = b;
+        this.b = fu6Var;
+        this.c = arrayList;
+        this.d = str;
     }
 
-    public et6(t95 t95Var) {
-        this.a = (Uri) t95Var.c;
-        this.b = (String) t95Var.d;
-        this.c = (String) t95Var.e;
-        this.d = t95Var.a;
-        this.e = t95Var.b;
-        this.f = (String) t95Var.f;
-        this.g = (String) t95Var.g;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        ArrayList arrayList = this.c;
+        fu6 fu6Var = this.b;
+        switch (b) {
+            case 0:
+                hm.c3(new et6(fu6Var, arrayList, str, (byte) 2));
+                break;
+            case 1:
+                fu6Var.c(str, arrayList);
+                break;
+            default:
+                fu6Var.c(str, arrayList);
+                break;
         }
-        if (!(obj instanceof et6)) {
-            return false;
-        }
-        et6 et6Var = (et6) obj;
-        return this.a.equals(et6Var.a) && Objects.equals(this.b, et6Var.b) && Objects.equals(this.c, et6Var.c) && this.d == et6Var.d && this.e == et6Var.e && Objects.equals(this.f, et6Var.f) && Objects.equals(this.g, et6Var.g);
-    }
-
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        String str = this.b;
-        int hashCode2 = (hashCode + (str == null ? 0 : str.hashCode())) * 31;
-        String str2 = this.c;
-        int hashCode3 = (((((hashCode2 + (str2 == null ? 0 : str2.hashCode())) * 31) + this.d) * 31) + this.e) * 31;
-        String str3 = this.f;
-        int hashCode4 = (hashCode3 + (str3 == null ? 0 : str3.hashCode())) * 31;
-        String str4 = this.g;
-        return hashCode4 + (str4 != null ? str4.hashCode() : 0);
     }
 }

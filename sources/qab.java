@@ -1,43 +1,29 @@
 // default package
 
-import org.telegram.messenger.camera.CameraController;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class qab implements Runnable {
+public final /* synthetic */ class qab implements rfc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sab b;
+    public final /* synthetic */ rab b;
 
-    public /* synthetic */ qab(sab sabVar, byte b) {
+    public /* synthetic */ qab(rab rabVar, byte b) {
         this.a = b;
-        this.b = sabVar;
+        this.b = rabVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // rfc
+    public final void a(Object obj) {
         byte b = this.a;
-        sab sabVar = this.b;
+        rab rabVar = this.b;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
         switch (b) {
             case 0:
-                sbb sbbVar = sabVar.a;
-                oy8 oy8Var = sbbVar.D0;
-                if (oy8Var != null) {
-                    oy8Var.f(false);
-                }
-                if (sbbVar.R1 && sbbVar.S1 && sbbVar.C0 != null) {
-                    sbbVar.i0(false);
-                    CameraController.getInstance().stopVideoRecording(sbbVar.C0.getCameraSessionRecording(), false, false);
-                    break;
-                }
-                break;
-            case 1:
-                sabVar.a.I(1, true);
-                break;
-            case 2:
-                sabVar.a.I(1, true);
+                rabVar.d(tL_messages_stickerSet);
                 break;
             default:
-                sabVar.a.I(1, true);
+                rabVar.b(tL_messages_stickerSet);
                 break;
         }
     }

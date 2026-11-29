@@ -1,70 +1,63 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.view.View;
+import java.io.Serializable;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u3c implements icc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b4c b;
+public final /* synthetic */ class u3c implements v94, pfc, qfc {
+    public final /* synthetic */ m4c a;
 
-    public /* synthetic */ u3c(b4c b4cVar, byte b) {
-        this.a = b;
-        this.b = b4cVar;
+    public /* synthetic */ u3c(m4c m4cVar) {
+        this.a = m4cVar;
     }
 
-    @Override // icc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        b4c b4cVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                l9c l9cVar = (l9c) obj2;
-                String[] strArr = b4cVar.d2;
-                arrayList.add(b8c.C(null));
-                l9cVar.G = true;
-                l9cVar.V();
-                String str = b4cVar.Z1;
-                arrayList.add(v3c.i(3, "", str != null ? r3c.F0(r3c.K0(str, null, null)) : ob6.M0(2131754983, null), null, null));
-                arrayList.add(z3c.i(4, b4cVar.V1, b4cVar.f2, new jjb(b4cVar, l9cVar, (byte) 3), new r94(b4cVar, (byte) 2), null));
-                StringBuilder sb = new StringBuilder();
-                sb.append(r3c.K0(b4cVar.a2, null, null));
-                sb.append((b4cVar.b2 == 1 || strArr == null) ? "" : c00.k(new StringBuilder(" ("), strArr[b4cVar.b2], ")"));
-                arrayList.add(v3c.i(5, "", r3c.F0(sb.toString()), null, new t3c(b4cVar, (byte) 4)));
-                arrayList.add(z3c.i(6, b4cVar.X1, false, null, new r94(b4cVar, (byte) 2), null));
-                l9cVar.U();
-                arrayList.add(b8c.C(null));
-                l9cVar.V();
-                arrayList.add(b8c.c(1, R.drawable.msg_copy, ob6.M0(2131743613, null)));
-                l9cVar.U();
-                break;
-            default:
-                TLRPC.TL_messages_translateResult tL_messages_translateResult = (TLRPC.TL_messages_translateResult) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                b4cVar.g2 = -1;
-                c51 c51Var = b4cVar.U1;
-                c51Var.setLoading(false);
-                if (tL_error == null) {
-                    if (tL_messages_translateResult != null && !tL_messages_translateResult.result.isEmpty()) {
-                        b4cVar.X1 = r47.h0(tL_messages_translateResult.result.get(0), false);
-                        b4cVar.W1 = false;
-                        b4cVar.e2.O(true);
-                        break;
-                    } else {
-                        c51Var.setText(ob6.M0(2131747558, null));
-                        c51Var.setOnClickListener(new t3c(b4cVar, (byte) 1));
-                        break;
-                    }
-                } else {
-                    ik8.u(b4cVar.F, b4cVar.J0, tL_error, false);
-                    c51Var.setText(ob6.M0(2131747558, null));
-                    c51Var.setOnClickListener(new t3c(b4cVar, (byte) 0));
-                    break;
-                }
-                break;
+    @Override // v94
+    public final void B(int i, float f, float f2, w94 w94Var) {
+        this.a.e();
+    }
+
+    @Override // qfc
+    public final Boolean d(ebc ebcVar, View view, Integer num, Float f, Float f2) {
+        m4c m4cVar = this.a;
+        boolean z = false;
+        if (!m4cVar.K.k3 && !m4cVar.y.k3) {
+            Object obj = ebcVar.H;
+            if (obj instanceof TLRPC.TL_forumTopic) {
+                z = m4cVar.l((TLRPC.TL_forumTopic) obj, view, false);
+            }
         }
+        return Boolean.valueOf(z);
+    }
+
+    @Override // pfc
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        ebc ebcVar = (ebc) obj;
+        m4c m4cVar = this.a;
+        if (m4cVar.n) {
+            kfc kfcVar = m4cVar.j0;
+            if (kfcVar != null) {
+                kfcVar.a(Long.valueOf(ebcVar.C), Boolean.FALSE);
+                return;
+            }
+            return;
+        }
+        if (ebcVar.C == -2) {
+            Runnable runnable = m4cVar.i0;
+            if (runnable != null) {
+                runnable.run();
+                return;
+            }
+            return;
+        }
+        kfc kfcVar2 = m4cVar.h0;
+        if (kfcVar2 != null) {
+            kfcVar2.a(Integer.valueOf(ebcVar.d), Boolean.FALSE);
+        }
+    }
+
+    @Override // v94
+    public final void X(float f, int i) {
     }
 }

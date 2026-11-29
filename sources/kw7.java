@@ -1,30 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kw7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dx7 b;
-    public final /* synthetic */ pp9 c;
+import android.os.Build;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 
-    public /* synthetic */ kw7(dx7 dx7Var, pp9 pp9Var, byte b) {
-        this.a = b;
-        this.b = dx7Var;
-        this.c = pp9Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class kw7 {
+    public final LaunchActivity a;
+    public final ArrayList b = new ArrayList();
+    public int c = TLObject.FLAG_31;
+
+    public kw7(LaunchActivity launchActivity) {
+        this.a = launchActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        pp9 pp9Var = this.c;
-        dx7 dx7Var = this.b;
-        switch (b) {
-            case 0:
-                dx7Var.C0(pp9Var, true);
-                break;
-            default:
-                dx7Var.B0(pp9Var);
-                break;
+    public final void a() {
+        boolean isEmpty = this.b.isEmpty();
+        LaunchActivity launchActivity = this.a;
+        try {
+            if (isEmpty || launchActivity.getResources().getConfiguration().smallestScreenWidthDp >= 600 || (Build.VERSION.SDK_INT >= 24 && launchActivity.isInMultiWindowMode())) {
+                int i = this.c;
+                if (i != Integer.MIN_VALUE) {
+                    launchActivity.setRequestedOrientation(i);
+                    this.c = TLObject.FLAG_31;
+                    return;
+                }
+                return;
+            }
+            if (this.c == Integer.MIN_VALUE) {
+                this.c = launchActivity.getRequestedOrientation();
+            }
+            if (launchActivity.getRequestedOrientation() != 1) {
+                launchActivity.setRequestedOrientation(1);
+            }
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
     }
 }

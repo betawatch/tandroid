@@ -1,40 +1,29 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.ui.o;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ft implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o b;
-    public final /* synthetic */ String c;
+public final class ft implements n7b {
+    public final /* synthetic */ View a;
+    public final /* synthetic */ TLRPC.StickerSetCovered b;
+    public final /* synthetic */ ht c;
 
-    public /* synthetic */ ft(o oVar, String str, byte b) {
-        this.a = b;
-        this.b = oVar;
-        this.c = str;
+    public ft(ht htVar, View view, TLRPC.StickerSetCovered stickerSetCovered) {
+        this.c = htVar;
+        this.a = view;
+        this.b = stickerSetCovered;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        o oVar = this.b;
-        switch (b) {
-            case 0:
-                xs0 xs0Var = oVar.i0.c0;
-                if (TextUtils.isEmpty(str)) {
-                    str = "about:blank";
-                }
-                xs0Var.setText(str);
-                xs0 xs0Var2 = oVar.i0.c0;
-                xs0Var2.setSelection(xs0Var2.getText().length());
-                hl.E3(oVar.i0.c0);
-                break;
-            default:
-                m01.o(oVar.M, str, false, null);
-                break;
+    @Override // n7b
+    public final void a() {
+        jy8 jy8Var = ((et) this.a).f;
+        if (jy8Var != null) {
+            jy8Var.a(true, true);
         }
+        zj6 zj6Var = this.c.a;
+        TLRPC.StickerSetCovered stickerSetCovered = this.b;
+        zj6Var.k(stickerSetCovered.set.id, stickerSetCovered);
     }
 }

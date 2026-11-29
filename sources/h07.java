@@ -1,27 +1,31 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class h07 implements a07 {
-    public final ml6 a;
-    public int d;
-    public boolean e;
-    public final ArrayList c = new ArrayList();
-    public final Object b = new Object();
+public final /* synthetic */ class h07 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n07 b;
+    public final /* synthetic */ zi8 c;
 
-    public h07(rg0 rg0Var, boolean z) {
-        this.a = new ml6(rg0Var, z);
+    public /* synthetic */ h07(n07 n07Var, zi8 zi8Var, byte b) {
+        this.a = b;
+        this.b = n07Var;
+        this.c = zi8Var;
     }
 
-    @Override // a07
-    public final Object a() {
-        return this.b;
-    }
-
-    @Override // a07
-    public final asb b() {
-        return this.a.o;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zi8 zi8Var = this.c;
+        n07 n07Var = this.b;
+        switch (b) {
+            case 0:
+                n07Var.p.M(n07Var.f0(zi8Var));
+                n07Var.l.w(zi8Var.q().a(17) ? zi8Var.y0() : cvb.a);
+                break;
+            default:
+                n07Var.p.M(n07Var.f0(zi8Var));
+                break;
+        }
     }
 }

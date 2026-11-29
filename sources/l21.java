@@ -1,66 +1,114 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.Rect;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final class l21 extends FrameLayout {
-    public final mm a;
-    public final mm b;
-    public final Paint c;
-    public final RectF d;
-    public final long e;
-    public final /* synthetic */ m21 f;
+    public final /* synthetic */ v31 E;
+    public final z21 a;
+    public final Rect b;
+    public final GestureDetector c;
+    public boolean d;
+    public boolean e;
+    public float f;
+    public float h;
+    public float n;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public boolean x;
+    public final /* synthetic */ FrameLayout y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l21(m21 m21Var, Activity activity) {
-        super(activity);
-        this.f = m21Var;
-        k43 k43Var = k43.h;
-        this.a = new mm(320L, this, k43Var);
-        this.b = new mm(320L, this, k43Var);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(268435455);
-        paint.setStrokeWidth(hl.L(1.66f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.d = new RectF();
-        this.e = System.currentTimeMillis();
+    public l21(v31 v31Var, z21 z21Var, FrameLayout frameLayout) {
+        super(z21Var.getContext());
+        this.E = v31Var;
+        this.y = frameLayout;
+        this.b = new Rect();
+        this.a = z21Var;
+        GestureDetector gestureDetector = new GestureDetector(z21Var.getContext(), new k31(this, z21Var));
+        this.c = gestureDetector;
+        gestureDetector.setIsLongpressEnabled(false);
+        addView(z21Var);
     }
 
+    /* JADX WARN: Removed duplicated region for block: B:47:0x010e  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x0119  */
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        m21 m21Var = this.f;
-        float e = this.a.e(false, m21Var.a);
-        float d = this.b.d(m21Var.a >= 1.0f);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float N = width - hl.N(13.0f);
-        float N2 = height - hl.N(13.0f);
-        float N3 = hl.N(13.0f) + width;
-        float N4 = hl.N(13.0f) + height;
-        RectF rectF = this.d;
-        rectF.set(N, N2, N3, N4);
-        float currentTimeMillis = ((System.currentTimeMillis() - this.e) * 0.45f) % 5400.0f;
-        float max = Math.max(0.0f, ((1520.0f * currentTimeMillis) / 5400.0f) - 20.0f);
-        for (int i = 0; i < 4; i++) {
-            x84 x84Var = di2.h;
-            x84Var.getInterpolation((currentTimeMillis - (i * 1350)) / 667.0f);
-            max += x84Var.getInterpolation((currentTimeMillis - (r8 + 667)) / 667.0f) * 250.0f;
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        View.OnClickListener onClickListener;
+        boolean z = this.e;
+        z21 z21Var = this.a;
+        if (!z) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            Rect rect = this.b;
+            z21Var.getHitRect(rect);
+            if (!rect.contains((int) x, (int) y)) {
+                return false;
+            }
         }
-        int p1 = aob.p1((1.0f - d) * 1.0f, -1);
-        Paint paint = this.c;
-        paint.setColor(p1);
-        canvas.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, e) * (-360.0f), false, paint);
-        if (e < 1.0f && d < 1.0f) {
-            invalidate();
+        this.c.onTouchEvent(motionEvent);
+        int actionMasked = motionEvent.getActionMasked();
+        FrameLayout frameLayout = this.y;
+        v31 v31Var = this.E;
+        byte b = 1;
+        if (actionMasked == 0) {
+            if (!this.e && !this.s) {
+                z21Var.animate().cancel();
+                this.n = 0.0f;
+                this.h = 0.0f;
+                this.r = false;
+                this.f = z21Var.getTranslationX();
+                System.currentTimeMillis();
+                v31 v31Var2 = z21Var.bulletin;
+                this.d = v31Var2 == null || v31Var2.n;
+                this.e = true;
+                v31Var.i(false);
+                if (frameLayout.getParent() != null) {
+                    frameLayout.getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                if (z21Var.onClickListener != null) {
+                    z21Var.setPressed(true);
+                    return true;
+                }
+            }
+        } else if ((actionMasked == 1 || actionMasked == 3) && this.e) {
+            if (!this.s) {
+                if (Math.abs(this.f) > z21Var.getWidth() / 3.0f) {
+                    float signum = Math.signum(this.f) * z21Var.getWidth();
+                    float f = this.f;
+                    z21Var.animate().translationX(signum).alpha(((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) < 0 && this.w) || ((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) > 0 && this.x) ? 0.0f : 1.0f).setDuration(200L).setInterpolator(hm.G).withEndAction(new iu(this, signum, b)).start();
+                    this.e = false;
+                    v31Var.i(true);
+                    if (frameLayout.getParent() != null) {
+                        frameLayout.getParent().requestDisallowInterceptTouchEvent(false);
+                    }
+                    if (z21Var.onClickListener != null) {
+                        z21Var.setPressed(false);
+                    }
+                } else {
+                    z21Var.animate().translationX(0.0f).alpha(1.0f).setDuration(200L).start();
+                }
+            }
+            if (actionMasked == 1 && z21Var.isPressed() && (onClickListener = z21Var.onClickListener) != null && !this.r) {
+                onClickListener.onClick(z21Var);
+            }
+            this.e = false;
+            v31Var.i(true);
+            if (frameLayout.getParent() != null) {
+            }
+            if (z21Var.onClickListener != null) {
+            }
         }
-        super.onDraw(canvas);
+        return true;
     }
 }

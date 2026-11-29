@@ -1,29 +1,48 @@
 // default package
 
-import java.util.TimerTask;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class sg6 extends TimerTask {
+public final class sg6 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ tg6 b;
+    public final /* synthetic */ rj6 b;
 
-    public /* synthetic */ sg6(tg6 tg6Var, byte b) {
+    public /* synthetic */ sg6(rj6 rj6Var, byte b) {
         this.a = b;
-        this.b = tg6Var;
+        this.b = rj6Var;
     }
 
-    @Override // java.util.TimerTask, java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        rj6 rj6Var = this.b;
+        switch (b) {
             case 0:
-                hl.c3(new z96(this, (byte) 8));
-                break;
-            default:
-                if (this.b.U != null) {
-                    hl.c3(new z96(this, (byte) 9));
+                if (rj6Var.d == animator) {
+                    rj6Var.d = null;
                     break;
                 }
+                break;
+            default:
+                rj6Var.c.setVisibility(8);
+                if (rj6Var.d == animator) {
+                    rj6Var.d = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.c.setVisibility(0);
+                break;
+            default:
+                super.onAnimationStart(animator);
                 break;
         }
     }

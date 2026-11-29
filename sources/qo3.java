@@ -1,64 +1,94 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.Iterator;
+import android.content.SharedPreferences;
+import android.util.Log;
+import java.io.File;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qo3 implements Handler.Callback {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qo3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ File b;
 
-    public /* synthetic */ qo3(Object obj, byte b) {
+    public /* synthetic */ qo3(File file, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = file;
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        int c;
         byte b = this.a;
-        Object obj = this.b;
+        File file = this.b;
         switch (b) {
             case 0:
-                ((uo3) obj).handleMessage(message);
-                return true;
+                ExecutorService executorService = DictationLid.a;
+                SharedPreferences f1 = ye7.f1();
+                boolean z = true;
+                long[] jArr = {0};
+                try {
+                    CountDownLatch e = xo3.e();
+                    if (e != null) {
+                        try {
+                            e.await(20000L, TimeUnit.MILLISECONDS);
+                        } catch (InterruptedException unused) {
+                        }
+                    }
+                    TLRPC.TL_transcriptionModel f = xo3.f(xo3.a(), "tinylid");
+                    if (f == null && !file.exists()) {
+                        Log.d("Dictation", "tinylid: not on the server");
+                    }
+                    if (xo3.i(f, file)) {
+                        Log.d("Dictation", "tinylid: a newer model on the server, updating");
+                    }
+                    c = xo3.c(f, file, true, new uh2(jArr, (byte) 29));
+                    if (c >= 0) {
+                        f1.edit().putLong("tinylid_checked", System.currentTimeMillis()).apply();
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    z = false;
+                }
+                if (c > 0) {
+                    DictationLid.e = true;
+                    DictationLid.g = true;
+                    try {
+                        DictationLid.a.execute(new qo3(file, (byte) 2));
+                    } catch (Throwable th2) {
+                        th = th2;
+                        try {
+                            Log.d("Dictation", "tinylid: download failed: " + th);
+                            break;
+                        } finally {
+                            if (!z) {
+                                DictationLid.h = false;
+                            }
+                            DictationLid.f = false;
+                            DictationLid.g();
+                            DictationAsr.K("tinylid.bin");
+                        }
+                    }
+                    return;
+                }
+                return;
             case 1:
-                e86 e86Var = (e86) obj;
-                c86 c86Var = e86Var.c;
-                c86Var.getClass();
-                Iterator it = e86Var.d.iterator();
-                while (it.hasNext()) {
-                    d86 d86Var = (d86) it.next();
-                    if (!d86Var.d && d86Var.c) {
-                        lk4 f = d86Var.b.f();
-                        d86Var.b = new n31();
-                        d86Var.c = false;
-                        c86Var.a(d86Var.a, f);
-                    }
-                    xgb xgbVar = e86Var.b;
-                    xgbVar.getClass();
-                    if (xgbVar.a.hasMessages(1)) {
-                        return true;
-                    }
-                }
-                return true;
+                DictationLid.f(file);
+                return;
+            case 2:
+                DictationLid.f(file);
+                DictationLid.h = false;
+                DictationLid.g();
+                return;
             default:
-                q90 q90Var = (q90) obj;
-                int i = message.what;
-                if (i == 1) {
-                    ((udb) q90Var.g).a();
-                } else if (i == 2) {
-                    ((vdb) q90Var.h).a();
-                } else if (i == 3) {
-                    ((wdb) q90Var.i).a();
-                } else {
-                    if (i != 4) {
-                        return false;
-                    }
-                    ((xdb) q90Var.j).a();
-                }
-                return true;
+                OpusDred.lambda$loadDocument$10(file);
+                return;
         }
     }
 }

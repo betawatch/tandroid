@@ -1,133 +1,135 @@
 // default package
 
-import android.text.Editable;
-import org.telegram.tgnet.tl.TL_iv;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class gm9 implements cg9 {
-    public final /* synthetic */ km9 a;
+public final class gm9 implements kp7 {
+    public final int a;
+    public final wn3 b;
+    public s67 c;
+    public qhc d;
+    public String e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
 
-    public gm9(km9 km9Var) {
-        this.a = km9Var;
+    public gm9(int i, lq6 lq6Var, wn3 wn3Var) {
+        this.a = i;
+        this.b = wn3Var;
     }
 
-    @Override // cg9
-    public final boolean F(dg9 dg9Var) {
-        dg9 dg9Var2 = this.a.f;
-        dg9Var2.O();
-        dg9Var2.setSelection(dg9Var2.length());
-        return true;
-    }
-
-    @Override // cg9
-    public final void M(CharSequence charSequence) {
-        hm9 hm9Var = this.a.E;
-        if (hm9Var != null) {
-            zh9 zh9Var = (zh9) hm9Var;
-            if (charSequence == null || charSequence.length() <= 0) {
-                return;
-            }
-            zh9Var.a.v4(charSequence.toString());
-        }
-    }
-
-    @Override // cg9
-    public final void Q(Editable editable) {
-        km9 km9Var = this.a;
-        if (km9Var.y != null) {
-            km9Var.v();
-            hm9 hm9Var = km9Var.E;
-            if (hm9Var != null) {
-                pi9 pi9Var = ((zh9) hm9Var).a;
-                ch9 ch9Var = pi9Var.R3;
-                if (ch9Var != null) {
-                    ch9Var.g();
-                }
-                pi9Var.p3.onContentChanged();
-            }
-            TL_iv.PageBlock pageBlock = km9Var.y.b;
-            if (pageBlock instanceof TL_iv.pageBlockPullquote) {
-                km9Var.invalidate();
-                return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
-                km9Var.invalidate();
-                int measuredWidth = km9Var.getMeasuredWidth();
-                if (measuredWidth > 0) {
-                    if (km9Var.e(measuredWidth, km9Var.getPaddingBottom() + km9Var.h.getMeasuredHeight() + km9Var.b.getMeasuredHeight() + km9Var.getPaddingTop()) == km9Var.P) {
-                        return;
+    public static boolean c(lq6 lq6Var) {
+        if (!lq6Var.b) {
+            ArrayList arrayList = lq6Var.q;
+            ArrayList arrayList2 = (arrayList == null || arrayList.isEmpty()) ? lq6Var.p : lq6Var.q;
+            if (arrayList2 != null) {
+                int size = arrayList2.size();
+                for (int i = 0; i < size; i++) {
+                    ohc ohcVar = (ohc) arrayList2.get(i);
+                    if (ohcVar != null) {
+                        if (ohcVar.a == 0) {
+                            byte b = ohcVar.b;
+                            if ((b & 1) != 0 || (b & 4) != 0) {
+                                return true;
+                            }
+                        }
+                        ArrayList arrayList3 = ohcVar.k;
+                        if (arrayList3 != null && !arrayList3.isEmpty()) {
+                            return true;
+                        }
                     }
                 }
-                km9Var.requestLayout();
             }
         }
-    }
-
-    @Override // cg9
-    public final void U(dg9 dg9Var) {
-        mk0 mk0Var;
-        km9 km9Var = this.a;
-        hm9 hm9Var = km9Var.E;
-        if (hm9Var == null || (mk0Var = km9Var.y) == null) {
-            return;
-        }
-        ((zh9) hm9Var).a.U3(mk0Var);
-    }
-
-    @Override // cg9
-    public final boolean W(boolean z) {
         return false;
     }
 
-    @Override // cg9
-    public final void e(dg9 dg9Var) {
-        hm9 hm9Var = this.a.E;
-        if (hm9Var != null) {
-            pi9 pi9Var = ((zh9) hm9Var).a;
-            pi9Var.j4(dg9Var);
-            pi9Var.p3.j(dg9Var, true);
-        }
-    }
-
-    @Override // cg9
-    public final boolean i() {
-        km9 km9Var = this.a;
-        hm9 hm9Var = km9Var.E;
-        if (hm9Var == null || km9Var.y == null) {
-            return false;
-        }
-        return ((zh9) hm9Var).a.W4();
-    }
-
-    @Override // cg9
-    public final void l(int i, int i2) {
-        ch9 ch9Var;
-        km9 km9Var = this.a;
-        hm9 hm9Var = km9Var.E;
-        if (hm9Var == null || km9Var.y == null || (ch9Var = ((zh9) hm9Var).a.R3) == null) {
+    public final void a() {
+        if (this.n || this.h) {
             return;
         }
-        ch9Var.f(i, i2);
+        this.h = true;
+        if (this.c != null && this.d != null) {
+            try {
+                MediaController.z().d(this.c);
+            } catch (Throwable unused) {
+            }
+        }
+        d();
     }
 
-    @Override // cg9
-    public final void s(dg9 dg9Var, int i, int i2) {
-        hm9 hm9Var;
-        amb textSelectionHelper;
-        km9 km9Var = this.a;
-        if (km9Var.n || i == i2 || (hm9Var = km9Var.E) == null || (textSelectionHelper = ((zh9) hm9Var).a.getTextSelectionHelper()) == null) {
+    public final void b() {
+        if (this.n) {
             return;
         }
-        dg9Var.post(new hz0(this, dg9Var, i2, textSelectionHelper, i, (byte) 7));
+        this.n = true;
+        d();
+        wn3 wn3Var = this.b;
+        hl9 hl9Var = (hl9) wn3Var.d;
+        IdentityHashMap identityHashMap = hl9Var.i4;
+        n27 n27Var = (n27) wn3Var.b;
+        identityHashMap.remove(n27Var);
+        n27Var.a = (byte) 3;
+        hl9Var.t4((ml0) wn3Var.c, n27Var);
+        hl9Var.p3.onContentChanged();
     }
 
-    @Override // cg9
-    public final boolean w(dg9 dg9Var) {
-        return false;
+    public final void d() {
+        op7 f = op7.f(this.a);
+        f.n(this, op7.a2);
+        f.n(this, op7.b2);
+        f.n(this, op7.c2);
     }
 
-    @Override // cg9
-    public final void G() {
+    @Override // kp7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        wn3 wn3Var = this.b;
+        ml0 ml0Var = (ml0) wn3Var.c;
+        n27 n27Var = (n27) wn3Var.b;
+        hl9 hl9Var = (hl9) wn3Var.d;
+        if (this.h || this.n || i2 != this.a || objArr.length == 0 || objArr[0] != this.c) {
+            return;
+        }
+        if (i != op7.b2) {
+            if (i == op7.c2) {
+                b();
+                return;
+            }
+            return;
+        }
+        long longValue = ((Long) objArr[3]).longValue();
+        n27Var.f = ((Float) objArr[4]).floatValue();
+        View E1 = hl9Var.E1(ml0Var);
+        if (E1 instanceof em9) {
+            E1.requestLayout();
+            E1.invalidate();
+        }
+        if (longValue > 0) {
+            this.n = true;
+            d();
+            String str = this.e;
+            qhc qhcVar = this.d;
+            int i3 = qhcVar.k;
+            int i4 = qhcVar.l;
+            int ceil = (int) Math.ceil(qhcVar.r / 1000.0d);
+            hl9Var.i4.remove(n27Var);
+            n27Var.b = true;
+            n27Var.e = str;
+            if (i3 > 0) {
+                n27Var.j = i3;
+            }
+            if (i4 > 0) {
+                n27Var.k = i4;
+            }
+            n27Var.l = 0;
+            n27Var.m = 0;
+            n27Var.f = 0.0f;
+            hl9Var.q4(ml0Var);
+            hl9Var.Q4((ml0) wn3Var.c, n27Var, str, true, n27Var.j, n27Var.k, ceil);
+        }
     }
 }

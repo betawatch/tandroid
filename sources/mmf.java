@@ -1,32 +1,29 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class mmf extends c4 {
-    public static final Parcelable.Creator<mmf> CREATOR = new m9d((byte) 7);
-    public final boolean a;
+public final class mmf implements lmf {
+    public final ArrayList a;
 
-    public mmf(boolean z) {
-        this.a = z;
+    public mmf(Context context, fmf fmfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        fmfVar.getClass();
+        arrayList.add(new wmf(context, fmfVar));
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof mmf) && this.a == ((mmf) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        bye.s(parcel, r);
+    @Override // lmf
+    public final void a(ry ryVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((lmf) obj).a(ryVar);
+        }
     }
 }

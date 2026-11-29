@@ -1,14 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ox2 implements lx2 {
-    public final ur4 a;
-    public final lx2 b;
+import android.view.ViewGroup;
 
-    public ox2(lx2 lx2Var, ur4 ur4Var) {
-        lx2Var.getClass();
-        this.a = ur4Var;
-        this.b = lx2Var instanceof ox2 ? ((ox2) lx2Var).b : lx2Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ox2 extends m8 {
+    public final /* synthetic */ tx2 o;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ox2(tx2 tx2Var, ViewGroup viewGroup) {
+        super(viewGroup, -2, -2);
+        this.o = tx2Var;
+    }
+
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        xx2 xx2Var = this.o.a;
+        xx2Var.k = null;
+        xx2Var.K = false;
+        if (xx2Var.R) {
+            xx2Var.b();
+        }
     }
 }

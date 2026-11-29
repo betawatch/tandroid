@@ -1,29 +1,70 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class vab implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vab implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sbb b;
+    public final /* synthetic */ zab b;
+    public final /* synthetic */ nk7 c;
 
-    public /* synthetic */ vab(sbb sbbVar, byte b) {
+    public /* synthetic */ vab(zab zabVar, nk7 nk7Var, byte b) {
         this.a = b;
-        this.b = sbbVar;
+        this.b = zabVar;
+        this.c = nk7Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        vab vabVar;
         byte b = this.a;
-        sbb sbbVar = this.b;
+        nk7 nk7Var = this.c;
+        zab zabVar = this.b;
         switch (b) {
             case 0:
-                sbbVar.d1.m();
-                break;
+                nk7Var.a(zabVar.d1);
+                return;
             default:
-                sbbVar.m0();
-                break;
+                zabVar.getClass();
+                byte b2 = 0;
+                try {
+                    try {
+                        yab yabVar = zabVar.d1;
+                        if (yabVar == null) {
+                            yabVar = new yab();
+                            zabVar.d1 = yabVar;
+                        }
+                        MediaExtractor mediaExtractor = new MediaExtractor();
+                        mediaExtractor.setDataSource(zabVar.L.getAbsolutePath());
+                        int t = MediaController.t(mediaExtractor, false);
+                        mediaExtractor.selectTrack(t);
+                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(t);
+                        if (trackFormat.containsKey("color-transfer")) {
+                            yabVar.b = trackFormat.getInteger("color-transfer");
+                        }
+                        if (trackFormat.containsKey("color-standard")) {
+                            yabVar.a = trackFormat.getInteger("color-standard");
+                        }
+                        if (trackFormat.containsKey("color-range")) {
+                            trackFormat.getInteger("color-range");
+                        }
+                        zabVar.d1 = zabVar.d1;
+                        vabVar = new vab(zabVar, nk7Var, b2);
+                    } catch (Exception e) {
+                        fd4.g(e, true);
+                        zabVar.d1 = zabVar.d1;
+                        vabVar = new vab(zabVar, nk7Var, b2);
+                    }
+                    hm.c3(vabVar);
+                    return;
+                } catch (Throwable th) {
+                    zabVar.d1 = zabVar.d1;
+                    hm.c3(new vab(zabVar, nk7Var, b2));
+                    throw th;
+                }
         }
     }
 }

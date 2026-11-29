@@ -1,55 +1,32 @@
 // default package
 
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.ValueAnimator;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class hu extends p79 {
-    public final /* synthetic */ nu a;
+public final /* synthetic */ class hu implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o b;
 
-    public hu(nu nuVar) {
-        this.a = nuVar;
+    public /* synthetic */ hu(o oVar, byte b) {
+        this.a = b;
+        this.b = oVar;
     }
 
-    @Override // p79
-    public final void d(Rect rect, View view, RecyclerView recyclerView, c89 c89Var) {
-        mu muVar = this.a.w;
-        int i = 0;
-        rect.bottom = 0;
-        j47 j47Var = view instanceof dv ? (j47) muVar.b.get(((dv) view).O) : view instanceof yv ? (j47) muVar.b.get(((yv) view).M) : null;
-        if (j47Var == null || j47Var.m == null) {
-            return;
-        }
-        Point point = hl.q;
-        float max = Math.max(point.x, point.y) * 0.5f;
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            if (i2 >= j47Var.m.length) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        o oVar = this.b;
+        switch (b) {
+            case 0:
+                oVar.V(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 break;
-            }
-            i3 += (int) Math.ceil(r2[i2] * max);
-            i2++;
-        }
-        int M = (hl.M(11.0f) * (j47Var.d - j47Var.c)) + i3;
-        int size = muVar.a.size();
-        while (true) {
-            if (i < size) {
-                j47 j47Var2 = (j47) muVar.a.get(i);
-                byte b = j47Var2.c;
-                byte b2 = j47Var.c;
-                if (b == b2 && ((j47Var2.a != j47Var.a || j47Var2.b != j47Var.b || b != b2 || j47Var2.d != j47Var.d) && b == b2)) {
-                    M = uh9.f(4.0f, (int) Math.ceil(max * j47Var2.f), M);
-                    break;
-                }
-                i++;
-            } else {
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oVar.a1 = floatValue;
+                oVar.r0.setTranslationY(((1.0f - floatValue) * hm.L(51.0f)) + oVar.q0);
                 break;
-            }
         }
-        rect.bottom = -M;
     }
 }

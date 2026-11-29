@@ -1,11 +1,16 @@
 // default package
 
-import android.view.View;
+import android.text.Spannable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
 public abstract class l2f {
-    public static void a(View view, float f, float f2, float f3, float f4) {
-        view.setPadding(hl.L(f), hl.L(f2), hl.L(f3), hl.L(f4));
+    public static void a(Spannable spannable, Object obj, int i, int i2) {
+        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
+            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
+                spannable.removeSpan(obj2);
+            }
+        }
+        spannable.setSpan(obj, i, i2, 33);
     }
 }

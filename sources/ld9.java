@@ -1,48 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ld9 implements fn7 {
-    public final int a;
-    public final axa b;
-    public final ed9 c;
-    public jd9 d;
-    public boolean e;
-
-    public ld9(int i, long j) {
-        this.a = i;
-        axa axaVar = new axa(i, 0L, false);
-        this.b = axaVar;
-        axaVar.p = j;
-        ed9 ed9Var = new ed9(i, j, new ji7(this, (byte) 28));
-        ed9Var.y = true;
-        this.c = ed9Var;
-    }
-
-    public final void a() {
-        if (this.e) {
-            return;
-        }
-        jn7.f(this.a).b(this, jn7.I3);
-        this.b.a();
-        this.c.o(false);
-        this.e = true;
-    }
-
-    public final void b() {
-        if (this.e) {
-            jn7.f(this.a).n(this, jn7.I3);
-            this.b.f();
-            this.c.i();
-            this.e = false;
-        }
-    }
-
-    @Override // fn7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        jd9 jd9Var;
-        if (i == jn7.I3 && objArr[1] == this.b && (jd9Var = this.d) != null) {
-            jd9Var.run();
-        }
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public interface ld9 {
+    void o(long j, n08 n08Var);
 }

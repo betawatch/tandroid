@@ -1,39 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vra implements pcc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wua b;
-    public final /* synthetic */ hw4 c;
+import android.graphics.RectF;
+import org.telegram.messenger.Utilities;
 
-    public /* synthetic */ vra(wua wuaVar, hw4 hw4Var, byte b) {
-        this.a = b;
-        this.b = wuaVar;
-        this.c = hw4Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class vra {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public long e;
+    public float f;
+    public final /* synthetic */ wra g;
+
+    public vra(wra wraVar) {
+        this.g = wraVar;
     }
 
-    @Override // pcc
-    public final void a(Object obj) {
-        byte b = this.a;
-        hw4 hw4Var = this.c;
-        wua wuaVar = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
-            case 0:
-                wuaVar.f2.setLoading(bool.booleanValue());
-                if (hw4Var != null) {
-                    hw4Var.G0(bool.booleanValue());
-                    break;
-                }
-                break;
-            default:
-                wuaVar.f2.setLoading(bool.booleanValue());
-                if (hw4Var != null) {
-                    hw4Var.G0(bool.booleanValue());
-                    break;
-                }
-                break;
-        }
+    public final void a(long j, boolean z) {
+        wra wraVar = this.g;
+        RectF rectF = wraVar.a;
+        y6d y6dVar = Utilities.c;
+        this.e = j + 2000 + y6dVar.nextInt(1000);
+        RectF rectF2 = z ? wraVar.b : rectF;
+        float abs = Math.abs(((int) y6dVar.nextLong()) % rectF2.width()) + rectF2.left;
+        float abs2 = Math.abs(((int) y6dVar.nextLong()) % rectF2.height()) + rectF2.top;
+        this.a = abs;
+        this.b = abs2;
+        double atan2 = Math.atan2(abs - rectF.centerX(), this.b - rectF.centerY());
+        this.c = (float) Math.sin(atan2);
+        this.d = (float) Math.cos(atan2);
+        y6dVar.nextInt(50);
+        this.f = 0.0f;
     }
 }

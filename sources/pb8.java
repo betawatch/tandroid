@@ -1,195 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.z;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class pb8 extends ub1 {
-    public final Path t1;
-    public final /* synthetic */ PhotoViewer u1;
+public final class pb8 implements la8 {
+    public final /* synthetic */ s30 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pb8(PhotoViewer photoViewer, Context context, z zVar, wma wmaVar, FrameLayout frameLayout, vnb vnbVar, tl0 tl0Var, y98 y98Var) {
-        super(context, zVar, wmaVar, frameLayout, vnbVar, tl0Var, y98Var);
-        this.u1 = photoViewer;
-        this.t1 = new Path();
+    public pb8(s30 s30Var) {
+        this.a = s30Var;
     }
 
-    @Override // ub1
-    public final void A() {
-        Drawable[] drawableArr = PhotoViewer.d9;
-        this.u1.v2();
-    }
-
-    @Override // ub1
-    public final void B() {
-        z();
-        qb8 qb8Var = this.u1.W1;
-        if (qb8Var != null) {
-            qb8Var.z();
-        }
-    }
-
-    @Override // ub1
-    public final boolean G() {
-        ed8 ed8Var = this.u1.d;
-        return ed8Var != null && ed8Var.l();
-    }
-
-    public final void I() {
-        PhotoViewer photoViewer = this.u1;
-        ed8 ed8Var = photoViewer.d;
-        D(ed8Var != null && ed8Var.l() && (photoViewer.V1.M.c() || !(photoViewer.s1 || TextUtils.isEmpty(photoViewer.c0().getText()))), true);
-    }
-
-    @Override // qb1
-    public final boolean e() {
-        PhotoViewer photoViewer = this.u1;
-        v21 v21Var = photoViewer.s7;
-        if (v21Var == null || v21.x != v21Var) {
-            return photoViewer.c2(photoViewer.f0);
-        }
-        return false;
-    }
-
-    @Override // qb1
-    public final void h(xl0 xl0Var, Canvas canvas, RectF rectF, float f, boolean z, float f2, float f3, boolean z2) {
-        canvas.save();
-        Path path = this.t1;
-        path.rewind();
-        path.addRoundRect(rectF, f, f, Path.Direction.CW);
-        canvas.clipPath(path);
-        PhotoViewer photoViewer = this.u1;
-        if (z2) {
-            canvas.translate(((-getX()) - photoViewer.Y1.getX()) + f2, ((-getY()) - photoViewer.Y1.getY()) + f3);
-        } else {
-            canvas.translate(f2, f3);
-        }
-        int p1 = aob.p1(1.0f, z ? -8882056 : -14277082);
-        int p12 = aob.p1(1.0f, z2 ? z ? 0 : 855638016 : 1140850688);
-        boolean z3 = false;
-        boolean z4 = !z;
-        if (!z && z2) {
-            z3 = true;
-        }
-        photoViewer.P(canvas, xl0Var, p1, p12, false, z4, z3);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        byte b;
-        if (xea.Z && ((b = this.u1.m4) == 1 || b == 2 || b == 3)) {
+    public final void a() {
+        zv1 zv1Var;
+        TLRPC.Chat chat;
+        sb8 sb8Var = (sb8) this.a.e;
+        if (!sb8Var.J || (zv1Var = sb8Var.V) == null || (chat = zv1Var.e) == null || de2.N(chat) || !chat.slowmode_enabled || sb8Var.X == 2) {
             return;
         }
-        super.invalidate();
-    }
-
-    @Override // qb1
-    public final boolean l(float f, float f2) {
-        return (this.p0 || this.u1.t4 == 0) ? false : true;
-    }
-
-    @Override // ub1, qb1
-    public final void setText(CharSequence charSequence) {
-        super.setText(charSequence);
-        I();
-    }
-
-    @Override // ub1, qb1
-    public final void u(float f) {
-        super.u(f);
-        PhotoViewer photoViewer = this.u1;
-        d7 d7Var = photoViewer.f1;
-        float f2 = 1.0f - f;
-        d7Var.setAlpha((d7Var.getTag() != null ? 1 : 0) * f2);
-        s96 s96Var = photoViewer.g1;
-        s96Var.setAlpha((s96Var.getTag() != null ? 1 : 0) * f2);
-        FrameLayout frameLayout = photoViewer.W7;
-        frameLayout.setAlpha(f2 * (frameLayout.getTag() != null ? 1 : 0));
-    }
-
-    @Override // qb1
-    public final void w() {
-        this.N.getAdapter().c = false;
-        this.N.getAdapter().d = false;
-        this.N.getAdapter().e = false;
-        PhotoViewer photoViewer = this.u1;
-        zu1 zu1Var = photoViewer.k4;
-        mb1 mb1Var = this.N;
-        if (zu1Var != null) {
-            mb1Var.getAdapter().n0 = false;
-            this.N.getAdapter().V(photoViewer.k4.r8);
-            this.N.getAdapter().f0 = photoViewer.k4.e != null;
-        } else {
-            mb1Var.getAdapter().n0 = true;
-            this.N.getAdapter().V(null);
-            this.N.getAdapter().f0 = false;
+        jk.r0(sb8Var, nd6.M0(2131745006, null), nd6.M0(2131744999, null), null);
+        if (sb8Var.X == 1) {
+            sb8Var.X = (byte) 2;
         }
-        this.N.getAdapter().g0 = false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x006e  */
-    /* JADX WARN: Removed duplicated region for block: B:26:? A[RETURN, SYNTHETIC] */
-    @Override // ub1, qb1
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void x(int i) {
-        float f;
-        PhotoViewer photoViewer = this.u1;
-        super.x(i - photoViewer.t2.bottom);
-        v21 v21Var = v21.x;
-        if (v21Var != null) {
-            v21Var.l();
-        }
-        I();
-        FrameLayout frameLayout = photoViewer.S0;
-        boolean z = false;
-        if (frameLayout != null) {
-            frameLayout.animate().translationY(-Math.max(0, (i - r1.bottom) - photoViewer.Q0.getHeight())).setDuration(250L).setInterpolator(hb.w).start();
-        }
-        ViewPropertyAnimator animate = photoViewer.G.animate();
-        if (photoViewer.K) {
-            ub1 c0 = photoViewer.c0();
-            qb8 qb8Var = photoViewer.W1;
-            if (c0 != qb8Var || !qb8Var.M.c()) {
-                f = 1.0f;
-                animate.alpha(f).start();
-                if (photoViewer.Q0.getVisibility() != 0) {
-                    if (photoViewer.K) {
-                        ub1 c02 = photoViewer.c0();
-                        qb8 qb8Var2 = photoViewer.W1;
-                        if (c02 != qb8Var2 || !qb8Var2.M.c()) {
-                            z = true;
-                        }
-                    }
-                    photoViewer.z2(z);
-                    return;
-                }
+    @Override // la8
+    public final void e(ma8 ma8Var) {
+        boolean z;
+        int intValue = ((Integer) ma8Var.getTag()).intValue();
+        sb8 sb8Var = (sb8) this.a.e;
+        bq6 bq6Var = sb8Var.K;
+        int i = -1;
+        if (bq6Var != null) {
+            lq6 lq6Var = (lq6) bq6Var.e.get(intValue);
+            boolean containsKey = sb8Var.b.containsKey(Integer.valueOf(lq6Var.C));
+            z = !containsKey;
+            if (!containsKey && sb8Var.I > 0 && sb8Var.b.size() >= sb8Var.I) {
+                a();
                 return;
             }
+            if (sb8Var.e && !containsKey) {
+                i = sb8Var.c.size();
+            }
+            ma8Var.b(i, z, true);
+            sb8Var.b0(intValue, lq6Var);
+        } else {
+            hm.t1(sb8Var.getParentActivity().getCurrentFocus());
+            pq6 pq6Var = (pq6) sb8Var.f.get(intValue);
+            boolean containsKey2 = sb8Var.b.containsKey(pq6Var.B);
+            z = !containsKey2;
+            if (!containsKey2 && sb8Var.I > 0 && sb8Var.b.size() >= sb8Var.I) {
+                a();
+                return;
+            }
+            if (sb8Var.e && !containsKey2) {
+                i = sb8Var.c.size();
+            }
+            ma8Var.b(i, z, true);
+            sb8Var.b0(intValue, pq6Var);
         }
-        f = 0.0f;
-        animate.alpha(f).start();
-        if (photoViewer.Q0.getVisibility() != 0) {
-        }
-    }
-
-    @Override // qb1
-    public final void y() {
-        mb1 mb1Var = this.N;
-        if (mb1Var != null) {
-            mb1Var.setTranslationY(((-getEditTextHeight()) - hl.L(14.0f)) - this.M.l);
-        }
+        sb8Var.n0(z ? 1 : 2);
+        sb8Var.t0.k();
     }
 }

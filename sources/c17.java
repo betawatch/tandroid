@@ -1,138 +1,181 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
+import android.app.NotificationChannel;
+import android.graphics.Bitmap;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import org.telegram.messenger.voip.CallAudioDevice;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_ephemeral;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.MediaSource;
+import org.webrtc.MediaStream;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class c17 extends ViewGroup {
-    public final GestureDetector a;
-    public final Path b;
-    public final RectF c;
-    public boolean d;
-    public final /* synthetic */ d17 e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class c17 implements tu2, m17, NativeLifecycleLock.NativePointerCallable, Vector.TLDeserializer, z5c, yk0, nn5, CallAudioDevice.SamplesCallback, fe, af3 {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c17(d17 d17Var, Context context) {
-        super(context);
-        this.e = d17Var;
-        this.a = new GestureDetector(getContext(), new yl3(this, (byte) 1));
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = true;
+    public static /* bridge */ /* synthetic */ NotificationChannel b(Object obj) {
+        return (NotificationChannel) obj;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.b);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public static /* synthetic */ void c(Object obj) {
+        throw new AssertionError(obj);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        this.e.c.draw(canvas);
-        super.onDraw(canvas);
+    @Override // yk0
+    public final Object a(Bitmap bitmap) {
+        return bitmap.getConfig() == Bitmap.Config.ALPHA_8 ? bitmap : bitmap.extractAlpha();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int height = getHeight();
-        d17 d17Var = this.e;
-        int i5 = d17Var.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = d17Var.f;
-        int i6 = d17Var.b;
-        int c = (height - d17Var.c()) / 2;
-        int width = getWidth();
-        et8 et8Var = d17Var.h;
-        int measuredWidth = (width - et8Var.getMeasuredWidth()) / 2;
-        et8Var.layout(measuredWidth, c, et8Var.getMeasuredWidth() + measuredWidth, et8Var.getMeasuredHeight() + c);
-        a17 a17Var = d17Var.n;
-        a17Var.layout(et8Var.getLeft(), et8Var.getTop(), et8Var.getRight(), a17Var.getMeasuredHeight() + et8Var.getTop());
-        int w = uh9.w(12.0f, et8Var.getMeasuredHeight(), c);
-        TextView textView = d17Var.d;
-        textView.layout(hl.L(16.0f) + et8Var.getLeft(), w, et8Var.getRight() - hl.L(16.0f), textView.getMeasuredHeight() + w);
-        int measuredHeight = textView.getMeasuredHeight() + w;
-        TextView textView2 = d17Var.e;
-        if (textView2.getVisibility() != 8) {
-            int L = hl.L(4.0f) + measuredHeight;
-            textView2.layout(textView.getLeft(), L, textView.getRight(), textView2.getMeasuredHeight() + L);
-            measuredHeight = textView2.getMeasuredHeight() + L;
+    @Override // tu2
+    public final void accept(Object obj) {
+        zi8 zi8Var = (zi8) obj;
+        switch (this.a) {
+            case 0:
+                zi8Var.t();
+                break;
+            case 1:
+            case 5:
+            default:
+                zi8Var.stop();
+                break;
+            case 2:
+                zi8Var.b();
+                break;
+            case 3:
+                zi8Var.L0();
+                break;
+            case 4:
+                zi8Var.S();
+                break;
+            case 6:
+                zi8Var.K0();
+                break;
+            case 7:
+                zi8Var.J0();
+                break;
         }
-        int L2 = hl.L(12.0f) + measuredHeight;
-        d17Var.c.setBounds(et8Var.getLeft() - i6, et8Var.getTop() - i5, et8Var.getRight() + i6, i5 + L2);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.layout((et8Var.getRight() - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + i6, L2, et8Var.getRight() + i6, actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight() + L2);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setVisibility(actionBarPopupWindow$ActionBarPopupWindowLayout.getBottom() < i4 ? 0 : 8);
-        int L3 = hl.L(6.0f);
-        float left = et8Var.getLeft();
-        float top = et8Var.getTop();
-        float right = et8Var.getRight();
-        float top2 = et8Var.getTop() + (L3 << 1);
-        RectF rectF = this.c;
-        rectF.set(left, top, right, top2);
-        Path path = this.b;
-        path.reset();
-        float f = L3;
-        Path.Direction direction = Path.Direction.CW;
-        path.addRoundRect(rectF, f, f, direction);
-        rectF.set(i, et8Var.getTop() + L3, i3, i4);
-        path.addRect(rectF, direction);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setWillNotDraw(false);
-        super.onMeasure(i, i2);
-        int min = Math.min(Math.min(getMeasuredWidth(), getMeasuredHeight()), (int) (getMeasuredHeight() * 0.66d)) - (hl.L(12.0f) << 1);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_31);
-        d17 d17Var = this.e;
-        et8 et8Var = d17Var.h;
-        et8Var.measure(makeMeasureSpec, makeMeasureSpec);
-        d17Var.n.measure(makeMeasureSpec, makeMeasureSpec);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(min - (hl.L(16.0f) << 1), TLObject.FLAG_30);
-        d17Var.d.measure(makeMeasureSpec2, 0);
-        d17Var.e.measure(makeMeasureSpec2, 0);
-        d17Var.f.measure(View.MeasureSpec.makeMeasureSpec(et8Var.getMeasuredWidth() + (d17Var.b << 1), TLObject.FLAG_31), 0);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Point point = hl.q;
-        int i5 = point.x;
-        int i6 = point.y;
-        d17 d17Var = this.e;
-        if (i5 > i6) {
-            super/*android.app.Dialog*/.dismiss();
+    @Override // z5c
+    public final Object apply(Object obj) {
+        sh7 sh7Var = (sh7) obj;
+        sh7Var.getClass();
+        gz8 gz8Var = yy8.a;
+        gz8Var.getClass();
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        try {
+            gz8Var.b(sh7Var, byteArrayOutputStream);
+        } catch (IOException unused) {
         }
-        if (i == i3 || i2 == i4) {
-            return;
-        }
-        if (!this.d) {
-            d17Var.f();
-        }
-        this.d = false;
+        return byteArrayOutputStream.toByteArray();
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.onTouchEvent(motionEvent);
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        MediaSource.State lambda$state$1;
+        String lambda$getId$11;
+        Boolean lambda$enabled$2;
+        MediaStreamTrack.State lambda$state$4;
+        String lambda$kind$1;
+        String lambda$id$0;
+        switch (this.a) {
+            case 10:
+                lambda$state$1 = MediaSource.lambda$state$1(j);
+                return lambda$state$1;
+            case 11:
+                lambda$getId$11 = MediaStream.lambda$getId$11(j);
+                return lambda$getId$11;
+            case 12:
+                lambda$enabled$2 = MediaStreamTrack.lambda$enabled$2(j);
+                return lambda$enabled$2;
+            case 13:
+                lambda$state$4 = MediaStreamTrack.lambda$state$4(j);
+                return lambda$state$4;
+            case 14:
+                lambda$kind$1 = MediaStreamTrack.lambda$kind$1(j);
+                return lambda$kind$1;
+            default:
+                lambda$id$0 = MediaStreamTrack.lambda$id$0(j);
+                return lambda$id$0;
+        }
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.e.c || super.verifyDrawable(drawable);
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 16:
+                return TLRPC.Peer.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TL_account.WebBrowserSettings.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TLRPC.MessageEntity.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TL_ephemeral.EphemeralMessage.TLdeserialize(inputSerializedData, i, z);
+        }
+    }
+
+    @Override // nn5
+    public final boolean e(int i, int i2, int i3, int i4, int i5) {
+        if (i2 == 67 && i3 == 79 && i4 == 77 && (i5 == 77 || i == 2)) {
+            return true;
+        }
+        if (i2 == 77 && i3 == 76 && i4 == 76) {
+            return i5 == 84 || i == 2;
+        }
+        return false;
+    }
+
+    @Override // m17
+    public final Object k(vz6 vz6Var, uy6 uy6Var, int i) {
+        switch (this.a) {
+            case 1:
+                vz6Var.getClass();
+                throw new ClassCastException();
+            default:
+                bnf bnfVar = vz6Var.e;
+                vz6Var.q(uy6Var);
+                bnfVar.getClass();
+                return pqe.c(new zca(-6));
+        }
+    }
+
+    @Override // org.telegram.messenger.voip.CallAudioDevice.SamplesCallback
+    public final void onSamples(byte[] bArr, int i, int i2) {
+        NativeInstance.onRecordedSamples(bArr, i, i2);
+    }
+
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        switch (this.a) {
+            case 27:
+                ieVar.dismiss();
+                break;
+            default:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(new ytc());
+                    break;
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ c17(byte b) {
+        this.a = b;
+    }
+
+    @Override // af3
+    public final void g(kz8 kz8Var) {
     }
 }

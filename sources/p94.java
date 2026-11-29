@@ -1,180 +1,75 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.Menu;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class p94 extends TextView implements snb {
-    public ul a;
-    public final Paint b;
-    public final Path c;
-    public final RectF d;
-    public ValueAnimator e;
-    public float f;
-    public float h;
-    public float n;
-    public boolean r;
-    public int s;
-    public final /* synthetic */ q94 w;
+public final class p94 extends gv3 {
+    public final lm f2;
+    public int g2;
+    public final io h2;
+    public final /* synthetic */ int i2;
+    public final /* synthetic */ wqb j2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p94(q94 q94Var, Context context) {
-        super(context);
-        this.w = q94Var;
-        this.b = new Paint(1);
-        this.c = new Path();
-        this.d = new RectF();
-        this.h = -1.0f;
-        int L = hl.L(14.0f);
-        int p1 = aob.p1(0.25f, aob.v0(aob.n6, q94Var.a));
-        setForeground(aob.i0(L, L, L, L, 0, p1, p1));
+    public p94(Activity activity, wqb wqbVar, int i, wqb wqbVar2) {
+        super(activity, wqbVar);
+        this.i2 = i;
+        this.j2 = wqbVar2;
+        this.f2 = new lm(this);
+        io ioVar = new io(false, true, true);
+        this.h2 = ioVar;
+        ioVar.n(0.2f, 160L, r53.h);
+        ioVar.w(hm.L(15.33f));
+        ioVar.setCallback(this);
+        ioVar.b = 5;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (z2 && isSelected() == z) {
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int a = this.f2.a(brb.v0(this.g2 < 0 ? brb.p7 : brb.P5, this.j2), false);
+        io ioVar = this.h2;
+        ioVar.u(a);
+        ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        ioVar.draw(canvas);
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final void o(ActionMode actionMode, Menu menu) {
+        if (menu.findItem(R.id.menu_bold) != null) {
             return;
         }
-        setSelected(z);
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (!z2) {
-            this.f = z ? 1.0f : 0.0f;
-            b();
-            invalidate();
-        } else {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.f, z ? 1.0f : 0.0f);
-            this.e = ofFloat;
-            ofFloat.setDuration(280L);
-            this.e.setInterpolator(k43.h);
-            this.e.addUpdateListener(new az1(this, (byte) 26));
-            this.e.start();
-        }
+        menu.removeItem(android.R.id.shareText);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nd6.M0(2131753632, null));
+        spannableStringBuilder.setSpan(new bbc(hm.o()), 0, spannableStringBuilder.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 6, spannableStringBuilder);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(nd6.M0(2131748809, null));
+        spannableStringBuilder2.setSpan(new bbc(hm.n1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 7, spannableStringBuilder2);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_link, 8, nd6.M0(2131751677, null));
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 9, nd6.M0(2131746032, null));
     }
 
-    public final void b() {
-        this.r = true;
-        int i = aob.n6;
-        vnb vnbVar = this.w.a;
-        int f = vm2.f(this.f, aob.v0(i, vnbVar), aob.v0(aob.Ji, vnbVar));
-        if (getCurrentTextColor() != f) {
-            setTextColor(f);
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ul ulVar = this.a;
-        if (ulVar != null) {
-            ulVar.a();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.f = isSelected() ? 1.0f : 0.0f;
-        b();
-        ul ulVar = this.a;
-        if (ulVar != null) {
-            ulVar.b();
-        }
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i = aob.n6;
-        vnb vnbVar = this.w.a;
-        int v0 = aob.v0(i, vnbVar);
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.d;
-        rectF.set(0.0f, 0.0f, width, height);
-        Path path = this.c;
-        path.rewind();
-        float L = hl.L(14.0f);
-        float L2 = hl.L(14.0f);
-        Path.Direction direction = Path.Direction.CW;
-        path.addRoundRect(rectF, L, L2, direction);
-        canvas.save();
-        canvas.clipPath(path);
-        int p1 = aob.p1(0.1f, v0);
-        Paint paint = this.b;
-        paint.setColor(p1);
-        canvas.drawRect(rectF, paint);
-        if (this.f > 0.0f) {
-            float f = this.h;
-            if (f < 0.0f) {
-                f = getWidth() / 2.0f;
-            }
-            float height2 = this.h < 0.0f ? getHeight() / 2.0f : this.n;
-            float hypot = (float) Math.hypot(Math.max(f, getWidth() - f), Math.max(height2, getHeight() - height2));
-            path.rewind();
-            path.addCircle(f, height2, hypot * this.f, direction);
-            canvas.clipPath(path);
-            paint.setColor(aob.v0(aob.Fi, vnbVar));
-            canvas.drawRect(rectF, paint);
-        }
-        canvas.restore();
-        super.onDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(isSelected());
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() == 0) {
-            this.h = motionEvent.getX();
-            this.n = motionEvent.getY();
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        try {
-            if (this.r) {
-                b();
-            }
-            int p1 = aob.p1(0.25f, aob.v0(aob.n6, this.w.a));
-            if (p1 != this.s) {
-                this.s = p1;
-                aob.F1(getForeground(), p1, true);
-            }
-            invalidate();
-        } catch (Exception e) {
-            cc4.g(e, true);
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, kv3, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        io ioVar = this.h2;
+        if (ioVar != null) {
+            this.g2 = this.i2 - charSequence.length();
+            ioVar.a();
+            ioVar.t(this.g2 > 4 ? "" : String.valueOf(this.g2), true, true);
         }
     }
 
     @Override // android.widget.TextView, android.view.View
     public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.a || super.verifyDrawable(drawable);
-    }
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
+        return drawable == this.h2 || super.verifyDrawable(drawable);
     }
 }

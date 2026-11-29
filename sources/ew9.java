@@ -1,52 +1,45 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ew9 extends FrameLayout implements snb {
-    public final Path a;
-    public jl0 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ew9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gw9 b;
 
-    public ew9(Activity activity) {
-        super(activity);
-        this.a = new Path();
+    public /* synthetic */ ew9(gw9 gw9Var, byte b) {
+        this.a = b;
+        this.b = gw9Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Path path = this.a;
-        path.rewind();
-        path.addRoundRect(hl.L(9.0f), hl.L(9.0f), i - hl.L(9.0f), i2 - hl.L(9.0f), hl.L(16.0f), hl.L(16.0f), Path.Direction.CW);
-    }
-
-    public void setBlurredBackground(jl0 jl0Var) {
-        this.b = jl0Var;
-        setBackground(jl0Var);
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        jl0 jl0Var = this.b;
-        if (jl0Var != null) {
-            jl0Var.updateColors();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gw9 gw9Var = this.b;
+        switch (b) {
+            case 0:
+                gw9Var.o = false;
+                gw9Var.l = false;
+                break;
+            case 1:
+                gw9Var.o = false;
+                break;
+            case 2:
+                gw9Var.k();
+                break;
+            case 3:
+                gw9Var.g(false);
+                break;
+            default:
+                if (!gw9Var.o) {
+                    gw9Var.o = true;
+                    ArrayList arrayList = new ArrayList(gw9Var.j);
+                    nh7 a0 = nh7.a0(gw9Var.a);
+                    a0.a.c(new cu9((Object) gw9Var, (Object) a0, (Object) arrayList, (byte) 1));
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

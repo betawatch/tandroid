@@ -1,159 +1,89 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class qg2 extends in {
-    public final /* synthetic */ byte s;
-    public Object w;
+public final class qg2 implements te2 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean[] e;
+    public final /* synthetic */ hh2 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qg2(FrameLayout frameLayout, Context context, byte b) {
-        super(context, false, false, false);
-        this.s = b;
-        this.w = frameLayout;
+    public qg2(hh2 hh2Var, int i, long j, int i2, boolean z, boolean[] zArr) {
+        this.f = hh2Var;
+        this.a = i;
+        this.b = j;
+        this.c = i2;
+        this.d = z;
+        this.e = zArr;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.s) {
-            case 4:
-                int measuredWidth = (int) ((getMeasuredWidth() - getDrawable().c()) - hl.L(20.0f));
-                Drawable drawable = (Drawable) this.w;
-                drawable.setBounds(measuredWidth, ik8.D(17.0f, getMeasuredHeight(), 2), hl.L(17.0f) + measuredWidth, (hl.L(17.0f) + getMeasuredHeight()) / 2);
-                drawable.draw(canvas);
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+    @Override // te2
+    public final void a(TLRPC.User user) {
+        this.f.w0(user);
+    }
+
+    @Override // te2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        hh2 hh2Var = this.f;
+        ArrayList arrayList = hh2Var.F;
+        long j = this.b;
+        int i2 = this.a;
+        if (i2 != 0) {
+            if (i2 == 1 && i == 0) {
+                hh2Var.z0(j);
+                return;
+            }
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.s) {
-            case 3:
-                super.invalidate();
-                si8 si8Var = (si8) this.w;
-                ui8 ui8Var = si8Var.d;
-                if (si8Var == ui8Var.l1.getPinnedHeader()) {
-                    ui8Var.l1.invalidate();
-                    break;
+        int i3 = 0;
+        while (true) {
+            if (i3 >= arrayList.size()) {
+                break;
+            }
+            TLObject tLObject = (TLObject) arrayList.get(i3);
+            if (tLObject instanceof TLRPC.ChannelParticipant) {
+                if (s67.B1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
+                    TLRPC.ChannelParticipant tL_channelParticipantAdmin = i == 1 ? new TLRPC.TL_channelParticipantAdmin() : new TLRPC.TL_channelParticipant();
+                    tL_channelParticipantAdmin.admin_rights = tL_chatAdminRights;
+                    tL_channelParticipantAdmin.banned_rights = tL_chatBannedRights;
+                    tL_channelParticipantAdmin.inviter_id = hh2Var.getUserConfig().e();
+                    if (j > 0) {
+                        TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                        tL_channelParticipantAdmin.peer = tL_peerUser;
+                        tL_peerUser.user_id = j;
+                    } else {
+                        TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
+                        tL_channelParticipantAdmin.peer = tL_peerChannel;
+                        tL_peerChannel.channel_id = -j;
+                    }
+                    tL_channelParticipantAdmin.date = this.c;
+                    tL_channelParticipantAdmin.flags |= 4;
+                    tL_channelParticipantAdmin.rank = str;
+                    arrayList.set(i3, tL_channelParticipantAdmin);
                 }
-                break;
-            default:
-                super.invalidate();
-                break;
-        }
-    }
-
-    @Override // in, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int p1;
-        switch (this.s) {
-            case 0:
-                super.onDraw(canvas);
-                ((sg2) this.w).f();
-                break;
-            case 1:
-                ShapeDrawable shapeDrawable = (ShapeDrawable) this.w;
-                if (shapeDrawable != null && shapeDrawable.getPaint().getColor() != (p1 = aob.p1(0.15f, aob.w0(null, aob.L6, false)))) {
-                    shapeDrawable.getPaint().setColor(p1);
+            } else if (tLObject instanceof TLRPC.ChatParticipant) {
+                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) tLObject;
+                TLRPC.ChatParticipant tL_chatParticipantAdmin = i == 1 ? new TLRPC.TL_chatParticipantAdmin() : new TLRPC.TL_chatParticipant();
+                tL_chatParticipantAdmin.user_id = chatParticipant.user_id;
+                tL_chatParticipantAdmin.date = chatParticipant.date;
+                tL_chatParticipantAdmin.inviter_id = chatParticipant.inviter_id;
+                int indexOf = hh2Var.r.participants.participants.indexOf(chatParticipant);
+                if (indexOf >= 0) {
+                    hh2Var.r.participants.participants.set(indexOf, tL_chatParticipantAdmin);
                 }
-                shapeDrawable.setBounds(0, 0, (int) (getDrawable().c() + getPaddingLeft() + getPaddingRight()), getMeasuredHeight());
-                shapeDrawable.draw(canvas);
-                super.onDraw(canvas);
-                break;
-            case 5:
-                canvas.save();
-                canvas.translate(hl.L(15.0f), 0.0f);
-                super.onDraw(canvas);
-                canvas.translate(((getMeasuredWidth() - d()) / 2.0f) - hl.L(30.0f), hl.L(11.0f));
-                ((kac) this.w).b.draw(canvas);
-                canvas.restore();
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+                hh2Var.u0();
+            }
+            i3++;
         }
-    }
-
-    @Override // in, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.s) {
-            case 2:
-                o86 o86Var = (o86) this.w;
-                TextView textView = o86Var.f;
-                TextView textView2 = o86Var.d;
-                int size = View.MeasureSpec.getSize(i);
-                if (size <= 0) {
-                    size = hl.q.x - hl.L(20.0f);
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) ((size - textView2.getPaint().measureText(textView2.getText().toString())) - textView.getPaint().measureText(textView.getText().toString())), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(24.0f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+        if (i != 1 || this.d) {
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final boolean post(Runnable runnable) {
-        switch (this.s) {
-            case 3:
-                ui8 ui8Var = ((si8) this.w).d;
-                qm qmVar = ui8.L1;
-                return ui8Var.b.post(runnable);
-            default:
-                return super.post(runnable);
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean postDelayed(Runnable runnable, long j) {
-        switch (this.s) {
-            case 3:
-                ui8 ui8Var = ((si8) this.w).d;
-                qm qmVar = ui8.L1;
-                return ui8Var.b.postDelayed(runnable, j);
-            default:
-                return super.postDelayed(runnable, j);
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qg2(Context context, boolean z, boolean z2, boolean z3) {
-        super(context, z, z2, z3);
-        this.s = (byte) 1;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qg2(kac kacVar, Context context) {
-        super(context, true, true, true);
-        this.s = (byte) 5;
-        this.w = kacVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qg2(o86 o86Var, Context context) {
-        super(context, false, true, true);
-        this.s = (byte) 2;
-        this.w = o86Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qg2(cza czaVar, Context context, Drawable drawable) {
-        super(context, false, false, false);
-        this.s = (byte) 4;
-        this.w = drawable;
+        this.e[0] = true;
     }
 }

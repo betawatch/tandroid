@@ -1,46 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.method.LinkMovementMethod;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public class r21 extends q11 {
-    public final de0 a;
-    public final TextView b;
-    public final TextView c;
+public interface r21 {
+    boolean a();
 
-    public r21(Context context, vnb vnbVar) {
-        super(context, vnbVar);
-        int i = aob.yj;
-        getThemedColor(i);
-        de0 de0Var = new de0(context);
-        this.a = de0Var;
-        addView(de0Var, tre.i(29.0f, 29.0f, 8388627, 12.0f, 12.0f, 12.0f, 12.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, tre.i(-2.0f, -2.0f, 8388627, 54.0f, 8.0f, 12.0f, 8.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setSingleLine();
-        qd4.w(textView, i, vnbVar, 1, 14.0f);
-        linearLayout.addView(textView);
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        textView2.setMaxLines(2);
-        yob.X(textView2, i, vnbVar);
-        yob.G(textView2, aob.xj, vnbVar);
-        textView2.setMovementMethod(new LinkMovementMethod());
-        textView2.setTypeface(Typeface.SANS_SERIF);
-        textView2.setTextSize(1, 13.0f);
-        linearLayout.addView(textView2);
-    }
+    void b(float f);
 
-    @Override // z11
-    public CharSequence getAccessibilityText() {
-        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
-    }
+    void c(v31 v31Var);
+
+    boolean d();
+
+    int e(int i);
+
+    boolean f(int i);
+
+    void g(v31 v31Var);
+
+    int h(int i);
 }

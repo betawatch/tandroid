@@ -1,58 +1,63 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class smb extends MetricAffectingSpan {
-    public final int a;
-    public final rmb b;
+public final class smb extends rpa {
+    public final wn3 m0;
+    public final /* synthetic */ wqb n0;
+    public final /* synthetic */ qmb o0;
 
-    public smb(rmb rmbVar, int i) {
-        this.b = rmbVar;
-        if (i > 0) {
-            this.a = i;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public smb(Context context, wqb wqbVar, qmb qmbVar) {
+        super(context, null);
+        this.n0 = wqbVar;
+        this.o0 = qmbVar;
+        this.m0 = new wn3((byte) 8);
     }
 
-    public final void a(TextPaint textPaint) {
-        rmb rmbVar = this.b;
-        if (vsd.a(rmbVar.a, 49152)) {
-            float textSize = textPaint.getTextSize();
-            textPaint.setTextSize(0.75f * textSize);
-            if (vsd.a(rmbVar.a, 32768)) {
-                textPaint.baselineShift -= (int) (textSize * 0.35f);
-            } else if (vsd.a(rmbVar.a, TLObject.FLAG_14)) {
-                textPaint.baselineShift += (int) (textSize * 0.12f);
-            }
-        }
+    @Override // rpa
+    public final boolean O() {
+        return false;
     }
 
-    public final boolean b() {
-        return (this.b.a & 256) > 0;
+    @Override // rpa
+    public final boolean P() {
+        return false;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != this.o0) {
+            return super.drawChild(canvas, view, j);
         }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), op7.d4, 31);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.save();
+        RectF rectF = hm.P;
+        rectF.set(0.0f, 0.0f, hm.L(45.0f), getHeight());
+        this.m0.r(canvas, rectF, 0, 1.0f);
+        canvas.restore();
+        canvas.restore();
+        return drawChild;
     }
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
+    @Override // rpa
+    public final wqb getResourceProvider() {
+        return this.n0;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(hm.q.x, TLObject.FLAG_30);
+        qmb qmbVar = this.o0;
+        qmbVar.measure(makeMeasureSpec, i2);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), qmbVar.getMeasuredHeight() + hm.L(24.0f));
     }
 }

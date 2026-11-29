@@ -1,31 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class eyb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qyb b;
-    public final /* synthetic */ long c;
-
-    public /* synthetic */ eyb(qyb qybVar, long j, byte b) {
-        this.a = b;
-        this.b = qybVar;
-        this.c = j;
+public enum eyb extends szb {
+    public eyb() {
+        super("AttributeName", 34);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        qyb qybVar = this.b;
-        switch (b) {
-            case 0:
-                qybVar.c.put(j, 0);
-                qybVar.getNotificationCenter().k(jn7.t5, Long.valueOf(j), Boolean.FALSE);
-                break;
-            default:
-                qybVar.n(0, j, false);
-                break;
+    @Override // szb
+    public final void c(cxb cxbVar, il1 il1Var) {
+        String h = il1Var.h(szb.H0);
+        xwb xwbVar = cxbVar.i;
+        String str = xwbVar.g;
+        if (str != null) {
+            h = str.concat(h);
         }
+        xwbVar.g = h;
+        char d = il1Var.d();
+        if (d == 0) {
+            cxbVar.m(this);
+            cxbVar.i.u((char) 65533);
+            return;
+        }
+        if (d != ' ') {
+            if (d != '\"' && d != '\'') {
+                if (d == '/') {
+                    cxbVar.c = szb.f0;
+                    return;
+                }
+                nxb nxbVar = szb.a;
+                if (d == 65535) {
+                    cxbVar.l(this);
+                    cxbVar.c = nxbVar;
+                    return;
+                }
+                if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                    switch (d) {
+                        case op7.w0 /* 60 */:
+                            break;
+                        case op7.x0 /* 61 */:
+                            cxbVar.c = szb.a0;
+                            break;
+                        case op7.y0 /* 62 */:
+                            cxbVar.k();
+                            cxbVar.c = nxbVar;
+                            break;
+                        default:
+                            cxbVar.i.u(d);
+                            break;
+                    }
+                    return;
+                }
+            }
+            cxbVar.m(this);
+            cxbVar.i.u(d);
+            return;
+        }
+        cxbVar.c = szb.Z;
     }
 }

@@ -1,54 +1,43 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.R;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class a82 extends q6b {
-    public final /* synthetic */ byte S = 0;
-    public final /* synthetic */ View T;
+public final class a82 extends lk8 {
+    public final /* synthetic */ s30 G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a82(vac vacVar) {
-        super(null, false);
-        this.T = vacVar;
+    public a82(s30 s30Var, Context context, int i) {
+        super(context, i, null, null);
+        this.G = s30Var;
     }
 
-    @Override // q6b
-    public final void f(long j) {
-        byte b = this.S;
-        View view = this.T;
-        switch (b) {
-            case 0:
-                b82 b82Var = (b82) view;
-                b82Var.I.getOrCreateStoryViewer().H(b82Var.getContext(), j, new rd1(this, (byte) 21));
-                break;
-            case 1:
-                ((e39) view).b(j);
-                break;
-            default:
-                vac vacVar = (vac) view;
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    Q.getOrCreateStoryViewer().getClass();
-                    Q.getOrCreateStoryViewer().H(vacVar.getContext(), j, l6b.a((d79) vacVar.getParent()));
-                    break;
-                }
-                break;
+    @Override // lk8
+    public final void h(pz pzVar, ActionMode actionMode) {
+        if (pzVar.isFocused() && pzVar.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(R.id.copy) != null) {
+                zv1.E6(menu, ((zv1) ((d82) this.G.e).b.Z1).h, false, true, true, true);
+            }
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a82(e39 e39Var, vnb vnbVar) {
-        super(vnbVar, false);
-        this.T = e39Var;
+    @Override // lk8
+    public final void j(boolean z) {
+        ((d82) this.G.e).b0(this, z);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a82(b82 b82Var) {
-        super(null, true);
-        this.T = b82Var;
+    @Override // lk8
+    public final void k(lk8 lk8Var) {
+        ((d82) this.G.e).c0(lk8Var);
+    }
+
+    @Override // lk8
+    public final void l(pz pzVar) {
+        ((d82) this.G.e).b.d1(pzVar, true);
     }
 }

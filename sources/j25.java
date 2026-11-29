@@ -1,27 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class j25 implements icc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ icc b;
+public final class j25 {
+    public final /* synthetic */ jl5 a;
 
-    public /* synthetic */ j25(icc iccVar, byte b) {
-        this.a = b;
-        this.b = iccVar;
-    }
-
-    @Override // icc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        icc iccVar = this.b;
-        switch (b) {
-            case 0:
-                iccVar.a((c35) obj, (String) obj2);
-                break;
-            default:
-                iccVar.a((Long) obj, (Boolean) obj2);
-                break;
-        }
+    public j25(jl5 jl5Var) {
+        this.a = jl5Var;
     }
 }

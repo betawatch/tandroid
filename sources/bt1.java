@@ -1,54 +1,17 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bt1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r47 b;
+public final class bt1 extends ja2 {
+    public boolean U0;
 
-    public /* synthetic */ bt1(r7a r7aVar, r47 r47Var) {
-        this.a = (byte) 2;
-        this.b = r47Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.Message message;
-        byte b = this.a;
-        r47 r47Var = this.b;
-        switch (b) {
-            case 0:
-                r47Var.q = false;
-                break;
-            case 1:
-                if (u2c.k(r47Var)) {
-                    u2c.z(r47Var, false, null);
-                    break;
-                }
-                break;
-            case 2:
-                if (r47Var != null && (message = r47Var.k) != null) {
-                    message.reqId = 0;
-                    break;
-                }
-                break;
-            case 3:
-                p40 p40Var = (p40) aob.e5.remove(r47Var);
-                if (p40Var != null) {
-                    p40Var.i = null;
-                    break;
-                }
-                break;
-            default:
-                jn7.f(r47Var.K1).k(jn7.A1, r47Var);
-                break;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.U0) {
+            return;
         }
-    }
-
-    public /* synthetic */ bt1(r47 r47Var, byte b) {
-        this.a = b;
-        this.b = r47Var;
+        n0();
+        this.U0 = true;
     }
 }

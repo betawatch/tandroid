@@ -1,91 +1,80 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.os.SystemClock;
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.ui.Components.q;
+import j$.util.Collection;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class uq5 extends TextureView {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class uq5 extends eq5 implements Collection, java.util.Collection {
+    public static final /* synthetic */ int d = 0;
+    public transient bc9 b;
+    public transient wq5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ uq5(byte b, Context context, Object obj) {
-        super(context);
-        this.a = b;
-        this.b = obj;
+    @Override // java.util.Collection
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof uq5)) {
+            return false;
+        }
+        uq5 uq5Var = (uq5) obj;
+        hc9 hc9Var = (hc9) this;
+        if (hc9Var.size() != uq5Var.size() || o().size() != uq5Var.o().size()) {
+            return false;
+        }
+        for (at7 at7Var : uq5Var.o()) {
+            if (hc9Var.e.b(at7Var.a) != at7Var.a()) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        ip9 ip9Var;
-        switch (this.a) {
-            case 0:
-                q qVar = (q) this.b;
-                if (!qVar.K0 && (ip9Var = qVar.S) != null && ip9Var.a == 3) {
-                    qVar.K0 = true;
-                    try {
-                        qVar.I0 = SystemClock.elapsedRealtimeNanos();
-                        qVar.B();
-                    } finally {
-                        qVar.K0 = false;
-                    }
-                }
-                super.invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
+    @Override // eq5
+    public final kq5 h() {
+        bc9 bc9Var = this.b;
+        if (bc9Var != null) {
+            return bc9Var;
         }
+        kq5 h = super.h();
+        this.b = (bc9) h;
+        return h;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                View.MeasureSpec.getSize(i);
-                super.onMeasure(i, i2);
-                break;
-            case 2:
-                mpa mpaVar = (mpa) this.b;
-                setMeasuredDimension(mpaVar.g, mpaVar.h);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
+    @Override // java.util.Collection
+    public final int hashCode() {
+        return a2f.c(o());
     }
 
-    @Override // android.view.TextureView
-    public final void setTransform(Matrix matrix) {
-        switch (this.a) {
-            case 1:
-                super.setTransform(matrix);
-                rf4 rf4Var = ((c98) this.b).m0;
-                if (rf4Var != null) {
-                    int width = getWidth();
-                    int height = getHeight();
-                    yl0 yl0Var = rf4Var.J;
-                    if (yl0Var != null) {
-                        Matrix matrix2 = yl0Var.v;
-                        matrix.invert(matrix2);
-                        float f = width;
-                        float f2 = height;
-                        matrix2.preScale(f, f2);
-                        matrix2.postScale(1.0f / f, 1.0f / f2);
-                        yl0Var.c(matrix2);
-                        rf4Var.b(false, false, false);
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.setTransform(matrix);
-                break;
+    @Override // eq5
+    public final int i(int i, Object[] objArr) {
+        xcc it = o().iterator();
+        while (it.hasNext()) {
+            at7 at7Var = (at7) it.next();
+            Arrays.fill(objArr, i, at7Var.a() + i, at7Var.a);
+            i += at7Var.a();
         }
+        return i;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    /* renamed from: n */
+    public final xcc iterator() {
+        return new rq5(o().iterator());
+    }
+
+    public final wq5 o() {
+        wq5 wq5Var = this.c;
+        if (wq5Var == null) {
+            wq5Var = isEmpty() ? ic9.s : new tq5(this, (byte) 0);
+            this.c = wq5Var;
+        }
+        return wq5Var;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return o().toString();
     }
 }

@@ -1,38 +1,40 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class y2a implements View.OnKeyListener {
-    public boolean a;
-    public final /* synthetic */ HashSet b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ b3a d;
+public final class y2a extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Integer b;
 
-    public y2a(b3a b3aVar, HashSet hashSet, Runnable runnable) {
-        this.d = b3aVar;
-        this.b = hashSet;
-        this.c = runnable;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ y2a(Context context, Integer num, byte b) {
+        super(context);
+        this.a = b;
+        this.b = num;
     }
 
-    @Override // android.view.View.OnKeyListener
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        b3a b3aVar = this.d;
-        ArrayList arrayList = b3aVar.e;
-        if (i == 67) {
-            if (keyEvent.getAction() == 0) {
-                this.a = b3aVar.b.length() == 0;
-                return false;
-            }
-            if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
-                b3aVar.a((zc5) c00.g(1, arrayList), this.b, this.c);
-                return true;
-            }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        Integer num = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    break;
+                }
+                break;
+            default:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    break;
+                }
+                break;
         }
-        return false;
     }
 }

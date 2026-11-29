@@ -1,47 +1,39 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class yv8 extends yo4 {
-    public final ys9 b;
-    public final po3 c;
-    public final AtomicBoolean d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yv8 implements rfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uw8 b;
 
-    public yv8(ys9 ys9Var) {
-        super(ys9Var);
-        this.b = ys9Var;
-        this.c = new po3();
-        this.d = new AtomicBoolean(false);
+    public /* synthetic */ yv8(uw8 uw8Var, byte b) {
+        this.a = b;
+        this.b = uw8Var;
     }
 
-    @Override // yo4, x1c
-    public final void a(long j, int i, int i2, int i3, w1c w1cVar) {
-        h().a(j, i, i2, i3, w1cVar);
-    }
-
-    @Override // yo4, x1c
-    public final void b(ey7 ey7Var, int i, int i2) {
-        h().b(ey7Var, i, i2);
-    }
-
-    @Override // yo4, x1c
-    public final int c(z63 z63Var, int i, boolean z) {
-        return h().c(z63Var, i, z);
-    }
-
-    @Override // yo4, x1c
-    public final void e(int i, ey7 ey7Var) {
-        h().e(i, ey7Var);
-    }
-
-    @Override // yo4, x1c
-    public final int f(z63 z63Var, int i, boolean z) {
-        return h().f(z63Var, i, z);
-    }
-
-    public final x1c h() {
-        return this.d.get() ? this.c : this.b;
+    @Override // rfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        uw8 uw8Var = this.b;
+        switch (b) {
+            case 0:
+                uw8Var.f(true);
+                wlc wlcVar = uw8Var.n;
+                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
+                wlcVar.e(i, uw8Var.e.f(i) + 1);
+                e eVar = uw8Var.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).n3(true);
+                }
+                uw8Var.o();
+                break;
+            default:
+                uw8Var.e.b(new yv8(uw8Var, (byte) 0), (String) obj);
+                break;
+        }
     }
 }

@@ -1,20 +1,21 @@
 package org.telegram.ui.Components;
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class v extends v79 {
-    public final /* synthetic */ ThemeEditorView.EditorAlert a;
+public final class v extends u99 {
+    public final /* synthetic */ ThemeEditorView.EditorAlert f3;
 
-    public v(ThemeEditorView.EditorAlert editorAlert) {
-        this.a = editorAlert;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v(ThemeEditorView.EditorAlert editorAlert, Context context) {
+        super(context, null);
+        this.f3 = editorAlert;
     }
 
-    @Override // v79
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int i3 = ThemeEditorView.EditorAlert.G1;
-        this.a.H0();
+    @Override // u99
+    public final boolean G0(float f) {
+        return f >= ((float) ((hm.L(48.0f) + this.f3.y1) + hm.m));
     }
 }

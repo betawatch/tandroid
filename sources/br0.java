@@ -1,29 +1,89 @@
 // default package
 
-import android.content.Context;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.messenger.support.LongSparseLongArray;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class br0 extends fr0 {
-    public final /* synthetic */ gr0 w;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class br0 extends rg0 {
+    public static volatile br0[] b = new br0[4];
+    public final LongSparseLongArray a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public br0(gr0 gr0Var, Context context) {
-        super(gr0Var, context);
-        this.w = gr0Var;
+    public br0(int i) {
+        super(i);
+        this.a = new LongSparseLongArray();
     }
 
-    @Override // fr0, j79
-    public final void f() {
-        super.f();
-        gr0 gr0Var = this.w;
-        if (gr0Var.r.getVisibility() == 0) {
-            gr0Var.x.f();
+    public static br0 b(int i) {
+        br0 br0Var;
+        br0 br0Var2 = b[i];
+        if (br0Var2 != null) {
+            return br0Var2;
         }
-        z2b z2bVar = gr0Var.E;
-        if (z2bVar != null) {
-            p5b p5bVar = this.e;
-            z2bVar.e(p5bVar != null && p5bVar.C, true);
+        synchronized (wq0.class) {
+            br0Var = b[i];
+            if (br0Var == null) {
+                br0[] br0VarArr = b;
+                br0 br0Var3 = new br0(i);
+                br0VarArr[i] = br0Var3;
+                br0Var = br0Var3;
+            }
         }
+        return br0Var;
+    }
+
+    public final void a(long j, long j2, TLRPC.JoinChatBotResult joinChatBotResult) {
+        this.a.get(j2, 0L);
+        getNotificationCenter().k(op7.T5, new ar0(j, joinChatBotResult));
+        HashSet hashSet = wx0.b1;
+        if (hashSet != null) {
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                wx0 wx0Var = (wx0) it.next();
+                n2d n2dVar = wx0Var.x0;
+                if (n2dVar != null && n2dVar.g == 5) {
+                    long j3 = n2dVar.b;
+                    if (j3 == j || j3 == 0) {
+                        TLObject tLObject = n2dVar.q;
+                        if ((tLObject instanceof TLRPC.TL_webViewResultUrl) && ((TLRPC.TL_webViewResultUrl) tLObject).query_id == j2) {
+                            wx0Var.m(false);
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public final void c(long j, long j2, long j3, boolean z) {
+        e Q;
+        if (LaunchActivity.H1 == null || (Q = LaunchActivity.Q()) == null) {
+            return;
+        }
+        TLRPC.User Y1 = getMessagesController().Y1(Long.valueOf(j2));
+        if (!z) {
+            if (f2f.b(this.currentAccount, j2) || getMessagesController().T3.contains(Long.valueOf(j2))) {
+                c(j, j2, j3, true);
+                return;
+            } else {
+                jk.n(Q, Y1, new zq0(this, j, j2, j3), new kd((byte) 10));
+                return;
+            }
+        }
+        this.a.put(j3, j2);
+        e Q2 = LaunchActivity.Q();
+        n2d b2 = n2d.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
+        b2.d = j3;
+        wx0 wx0Var = new wx0(LaunchActivity.H1, null);
+        wx0Var.B(false);
+        wx0Var.C0 = true;
+        wx0Var.m0 = LaunchActivity.H1;
+        wx0Var.x(Q2, b2);
+        wx0Var.show();
     }
 }

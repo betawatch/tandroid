@@ -1,237 +1,155 @@
 // default package
 
-import java.lang.reflect.Array;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ks implements Collection {
-    public final /* synthetic */ byte a = 1;
-    public final Object b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ks extends ga9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ks(Object[] objArr) {
-        objArr.getClass();
-        this.b = objArr;
+    public /* synthetic */ ks(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // java.util.Collection
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override // java.util.Collection
-    public final boolean addAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override // java.util.Collection
-    public final void clear() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-            default:
-                ((qs) this.b).clear();
-                return;
-        }
-    }
-
-    @Override // java.util.Collection
-    public final boolean contains(Object obj) {
+    @Override // ga9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, ua9 ua9Var) {
         byte b = this.a;
-        Object obj2 = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                return ts.a((Object[]) obj2, obj);
-            default:
-                return ((qs) obj2).b(obj) >= 0;
-        }
-    }
-
-    @Override // java.util.Collection
-    public final boolean containsAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                Collection collection2 = collection;
-                if (!collection2.isEmpty()) {
-                    Iterator it = collection2.iterator();
-                    while (it.hasNext()) {
-                        if (!ts.a((Object[]) this.b, it.next())) {
-                            break;
-                        }
+                os osVar = (os) obj;
+                int b2 = recyclerView.U(view).b();
+                if (b2 == 0) {
+                    rect.left = hm.L(18.0f);
+                }
+                if (b2 != osVar.getAdapter().b() - 1) {
+                    int b3 = osVar.getAdapter().b();
+                    if (b3 != 4) {
+                        rect.right = hm.L(24.0f);
+                        break;
+                    } else {
+                        rect.right = ((osVar.getWidth() - hm.L(36.0f)) - (hm.L(58.0f) * b3)) / (b3 - 1);
+                        break;
                     }
+                } else {
+                    rect.right = hm.L(18.0f);
+                    break;
+                }
+            case 1:
+                if (RecyclerView.S(view) == ((ArrayList) obj).size() - 1) {
+                    rect.bottom = hm.L(4.0f);
                     break;
                 }
                 break;
-            default:
-                Iterator it2 = collection.iterator();
-                while (it2.hasNext()) {
-                    if (!contains(it2.next())) {
+            case 2:
+                io3 io3Var = (io3) obj;
+                if (io3Var.G0 > 0.0f && RecyclerView.S(view) == 0) {
+                    rect.bottom += (int) io3Var.G0;
+                    break;
+                }
+                break;
+            case 3:
+                rect.right = ((ox3) obj).e.C1(RecyclerView.S(view)) ? 0 : hm.L(4.0f);
+                rect.bottom = hm.L(4.0f);
+                break;
+            case 4:
+                boolean z = view instanceof pz3;
+                hx hxVar = ((qz3) obj).q1;
+                if (!z) {
+                    hxVar.getClass();
+                    if (RecyclerView.S(view) == 1) {
+                        rect.top = hm.L(14.0f);
+                        break;
+                    }
+                } else {
+                    rect.left = -hxVar.getPaddingLeft();
+                    rect.right = -hxVar.getPaddingRight();
+                    break;
+                }
+                break;
+            case 5:
+                t34 t34Var = (t34) obj;
+                g24 g24Var = t34Var.Q;
+                if (!(view instanceof q6b)) {
+                    if (!(view instanceof u99) && !(view instanceof l24)) {
+                        if (view instanceof df0) {
+                            rect.bottom = hm.L(12.0f);
+                            break;
+                        }
+                    } else {
+                        rect.left = -g24Var.getPaddingLeft();
+                        rect.right = -g24Var.getPaddingRight();
+                        if (view instanceof l24) {
+                            rect.top = hm.L(8.0f);
+                            break;
+                        }
+                    }
+                } else {
+                    rect.left = hm.L(5.0f);
+                    rect.right = hm.L(5.0f);
+                    if (RecyclerView.S(view) + 1 > t34Var.S.F && !aec.h(t34Var.d1).p() && !t34Var.V0) {
+                        rect.top = hm.L(10.0f);
                         break;
                     }
                 }
                 break;
-        }
-        return false;
-    }
-
-    @Override // java.util.Collection
-    public final boolean isEmpty() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((Object[]) obj).length == 0;
-            default:
-                return ((qs) obj).isEmpty();
-        }
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable
-    public final Iterator iterator() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Object[] objArr = (Object[]) obj;
-                objArr.getClass();
-                return new w2(objArr);
-            default:
-                return new ns((qs) obj, (byte) 1);
-        }
-    }
-
-    @Override // java.util.Collection
-    public final boolean remove(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-            default:
-                qs qsVar = (qs) this.b;
-                int b = qsVar.b(obj);
-                if (b < 0) {
-                    return false;
+            case 6:
+                if (RecyclerView.S(view) == ((b87) obj).c.size() - 1) {
+                    rect.bottom = hm.L(4.0f);
+                    break;
                 }
-                qsVar.g(b);
-                return true;
-        }
-    }
-
-    @Override // java.util.Collection
-    public final boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-            default:
-                qs qsVar = (qs) this.b;
-                int i = qsVar.c;
-                int i2 = 0;
-                boolean z = false;
-                while (i2 < i) {
-                    if (collection.contains(qsVar.i(i2))) {
-                        qsVar.g(i2);
-                        i2--;
-                        i--;
-                        z = true;
+                break;
+            case 7:
+                super.d(rect, view, recyclerView, ua9Var);
+                uk7 uk7Var = (uk7) obj;
+                if (RecyclerView.S(view) == uk7Var.X1.size()) {
+                    rect.bottom = uk7Var.g2;
+                    break;
+                }
+                break;
+            case 8:
+                int S = RecyclerView.S(view);
+                i68 i68Var = (i68) obj;
+                int i = i68Var.c0;
+                if (S >= i) {
+                    int i2 = i68Var.g0;
+                    if (S < i + i2) {
+                        int i3 = S - i;
+                        int i4 = i3 / 3;
+                        boolean z2 = i4 == 0;
+                        boolean z3 = i4 == (i2 - 1) / 3;
+                        int i5 = i3 % 3;
+                        boolean z4 = i5 == 0;
+                        boolean z5 = i5 == 2;
+                        rect.top = z2 ? hm.L(8.0f) : 0;
+                        rect.bottom = z3 ? hm.L(8.0f) : 0;
+                        rect.left = z4 ? hm.L(10.0f) : 0;
+                        rect.right = z5 ? hm.L(10.0f) : 0;
+                        break;
                     }
-                    i2++;
                 }
-                return z;
-        }
-    }
-
-    @Override // java.util.Collection
-    public final boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+                break;
+            case 9:
+                super.d(rect, view, recyclerView, ua9Var);
+                l5a l5aVar = (l5a) obj;
+                if (RecyclerView.S(view) == l5aVar.Y1.size()) {
+                    rect.bottom = l5aVar.k2;
+                    break;
+                }
+                break;
             default:
-                qs qsVar = (qs) this.b;
-                int i = qsVar.c;
-                int i2 = 0;
-                boolean z = false;
-                while (i2 < i) {
-                    if (!collection.contains(qsVar.i(i2))) {
-                        qsVar.g(i2);
-                        i2--;
-                        i--;
-                        z = true;
-                    }
-                    i2++;
+                super.d(rect, view, recyclerView, ua9Var);
+                uec uecVar = (uec) obj;
+                if (RecyclerView.S(view) == uecVar.a2.size()) {
+                    rect.bottom = uecVar.k2;
+                    break;
                 }
-                return z;
-        }
-    }
-
-    @Override // java.util.Collection
-    public final int size() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((Object[]) obj).length;
-            default:
-                return ((qs) obj).c;
-        }
-    }
-
-    @Override // java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        switch (this.a) {
-            case 0:
-                objArr.getClass();
-                return l93.c(this, objArr);
-            default:
-                qs qsVar = (qs) this.b;
-                int i = qsVar.c;
-                if (objArr.length < i) {
-                    objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
-                }
-                for (int i2 = 0; i2 < i; i2++) {
-                    objArr[i2] = qsVar.i(i2);
-                }
-                if (objArr.length > i) {
-                    objArr[i] = null;
-                }
-                return objArr;
-        }
-    }
-
-    public ks(qs qsVar) {
-        this.b = qsVar;
-    }
-
-    @Override // java.util.Collection
-    public final Object[] toArray() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Object[] objArr = (Object[]) obj;
-                objArr.getClass();
-                Object[] copyOf = Arrays.copyOf(objArr, objArr.length, Object[].class);
-                copyOf.getClass();
-                return copyOf;
-            default:
-                qs qsVar = (qs) obj;
-                int i = qsVar.c;
-                Object[] objArr2 = new Object[i];
-                for (int i2 = 0; i2 < i; i2++) {
-                    objArr2[i2] = qsVar.i(i2);
-                }
-                return objArr2;
+                break;
         }
     }
 }

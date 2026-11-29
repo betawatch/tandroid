@@ -1,19 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class zoe implements zq7 {
-    public static final zoe a = new zoe();
+public final class zoe extends sqe {
+    public final int e;
+    public final int f;
 
-    static {
-        xnb.y(xnb.p(xmd.class, new skd(1)));
+    public zoe(byte[] bArr, int i, int i2) {
+        super(bArr);
+        sqe.l(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
     }
 
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // sqe
+    public final byte h(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[this.e + i];
         }
-        throw null;
+        if (i < 0) {
+            StringBuilder sb = new StringBuilder(22);
+            sb.append("Index < 0: ");
+            sb.append(i);
+            throw new ArrayIndexOutOfBoundsException(sb.toString());
+        }
+        StringBuilder sb2 = new StringBuilder(40);
+        sb2.append("Index > length: ");
+        sb2.append(i);
+        sb2.append(", ");
+        sb2.append(i2);
+        throw new ArrayIndexOutOfBoundsException(sb2.toString());
+    }
+
+    @Override // sqe
+    public final int i() {
+        return this.f;
+    }
+
+    @Override // sqe
+    public final byte k(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override // sqe
+    public final int m() {
+        return this.e;
     }
 }

@@ -1,72 +1,32 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import java.io.File;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class up6 implements Runnable {
+public final class up6 extends File {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ls6 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
 
-    public /* synthetic */ up6(ls6 ls6Var, ArrayList arrayList, int i, int i2, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ up6(File file, String str, byte b) {
+        super(file, str);
         this.a = b;
-        this.b = ls6Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        ArrayList arrayList = this.c;
-        ls6 ls6Var = this.b;
-        switch (b) {
+    @Override // java.io.File
+    public final boolean delete() {
+        switch (this.a) {
             case 0:
-                ls6Var.y1(i2, i, arrayList, true);
+                if (f21.a) {
+                    fd4.d("delete voice file (trimmed)");
+                }
                 break;
             default:
-                try {
-                    if (arrayList != null) {
-                        ls6Var.getMessagesStorage().b.executeFast("DELETE FROM reactions").stepThis().dispose();
-                        SQLitePreparedStatement executeFast = ls6Var.getMessagesStorage().b.executeFast("REPLACE INTO reactions VALUES(?, ?, ?)");
-                        executeFast.requery();
-                        int i3 = 4;
-                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                            i3 += ((TLRPC.TL_availableReaction) arrayList.get(i4)).getObjectSize();
-                        }
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(i3);
-                        nativeByteBuffer.writeInt32(arrayList.size());
-                        for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                            ((TLRPC.TL_availableReaction) arrayList.get(i5)).serializeToStream(nativeByteBuffer);
-                        }
-                        executeFast.bindByteBuffer(1, nativeByteBuffer);
-                        executeFast.bindInteger(2, i2);
-                        executeFast.bindInteger(3, i);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                        executeFast.dispose();
-                        break;
-                    } else {
-                        SQLitePreparedStatement executeFast2 = ls6Var.getMessagesStorage().b.executeFast("UPDATE reactions SET date = ?");
-                        executeFast2.requery();
-                        executeFast2.bindLong(1, i);
-                        executeFast2.step();
-                        executeFast2.dispose();
-                        break;
-                    }
-                } catch (Exception e) {
-                    cc4.g(e, true);
-                    return;
+                if (f21.a) {
+                    fd4.d("delete voice file (from resume)");
                 }
+                break;
         }
+        return super.delete();
     }
 }

@@ -1,51 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bi8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ji8 b;
+import android.media.session.PlaybackState;
+import android.os.Bundle;
 
-    public /* synthetic */ bi8(ji8 ji8Var, boolean z) {
-        this.a = (byte) 0;
-        this.b = ji8Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class bi8 {
+    public static Bundle a(PlaybackState playbackState) {
+        return playbackState.getExtras();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ji8 ji8Var = this.b;
-        switch (b) {
-            case 0:
-                hl.c3(new bi8(ji8Var, (byte) 3));
-                wb2 wb2Var = ji8Var.M;
-                if (wb2Var != null) {
-                    wb2Var.setVisibility(0);
-                    wb2 wb2Var2 = ji8Var.M;
-                    wb2Var2.d6 = null;
-                    wb2Var2.invalidate();
-                }
-                st1 st1Var = ji8Var.f0;
-                if (st1Var != null) {
-                    hl.c3(st1Var);
-                    ji8Var.f0 = null;
-                    break;
-                }
-                break;
-            case 1:
-                ji8Var.b(false);
-                break;
-            case 2:
-                ji8Var.b(false);
-                break;
-            default:
-                ji8Var.c();
-                break;
-        }
-    }
-
-    public /* synthetic */ bi8(ji8 ji8Var, byte b) {
-        this.a = b;
-        this.b = ji8Var;
+    public static void b(PlaybackState.Builder builder, Bundle bundle) {
+        builder.setExtras(bundle);
     }
 }

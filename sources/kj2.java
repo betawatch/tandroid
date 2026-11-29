@@ -1,89 +1,117 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class kj2 implements at9 {
-    public final at9 a;
-    public final boolean b;
-    public boolean c;
-    public final /* synthetic */ lj2 d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 
-    public kj2(lj2 lj2Var, at9 at9Var, boolean z) {
-        this.d = lj2Var;
-        this.a = at9Var;
-        this.b = z;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public class kj2 extends Drawable {
+    public static final aa4 h = new aa4();
+    public float a;
+    public final float b;
+    public long c;
+    public final float[] d;
+    public final Paint e;
+    public float f;
+    public final RectF g;
+
+    public kj2(float f, float f2, int i) {
+        this.a = hm.L(18.0f);
+        this.b = hm.L(2.25f);
+        this.c = -1L;
+        this.d = new float[2];
+        Paint paint = new Paint();
+        this.e = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.g = new RectF();
+        this.a = f;
+        this.b = f2;
+        b(i);
     }
 
-    @Override // at9
-    public final int a() {
-        int a = this.a.a();
-        if (this.d.r != Long.MIN_VALUE) {
-            a |= 1;
+    public static void a(float f, float[] fArr) {
+        float f2 = (1520.0f * f) / 5400.0f;
+        fArr[0] = Math.max(0.0f, f2 - 20.0f);
+        fArr[1] = f2;
+        for (int i = 0; i < 4; i++) {
+            aa4 aa4Var = h;
+            fArr[1] = (aa4Var.getInterpolation((f - (i * 1350)) / 667.0f) * 250.0f) + fArr[1];
+            fArr[0] = (aa4Var.getInterpolation((f - (r4 + 667)) / 667.0f) * 250.0f) + fArr[0];
         }
-        return this.b ? (a & (-3)) | 4 : a;
     }
 
-    @Override // at9
-    public final void g() {
-        this.a.g();
+    public final void b(int i) {
+        this.e.setColor(i);
     }
 
-    @Override // at9
-    public final int i(ym4 ym4Var, s93 s93Var, int i) {
-        lj2 lj2Var = this.d;
-        if (lj2Var.b()) {
-            return -3;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.c < 0) {
+            this.c = SystemClock.elapsedRealtime();
         }
-        if (this.c) {
-            s93Var.setFlags(4);
-            return -4;
-        }
-        long t = lj2Var.t();
-        int i2 = this.a.i(ym4Var, s93Var, i);
-        if (lj2Var.h != -9223372036854775807L && i2 != -3) {
-            lj2Var.h = -9223372036854775807L;
-        }
-        if (i2 != -5) {
-            long j = lj2Var.r;
-            if (j == Long.MIN_VALUE || ((i2 != -4 || s93Var.e < j) && !(i2 == -3 && t == Long.MIN_VALUE && !s93Var.d))) {
-                return i2;
-            }
-            s93Var.clear();
-            s93Var.setFlags(4);
-            this.c = true;
-            return -4;
-        }
-        long j2 = lj2Var.n;
-        long j3 = lj2Var.r;
-        ko4 ko4Var = (ko4) ym4Var.c;
-        ko4Var.getClass();
-        int i3 = ko4Var.S;
-        int i4 = ko4Var.R;
-        if (i4 != 0 || i3 != 0) {
-            if (j2 != 0) {
-                i4 = 0;
-            }
-            if (j3 != Long.MIN_VALUE) {
-                i3 = 0;
-            }
-            jo4 a = ko4Var.a();
-            a.Q = i4;
-            a.R = i3;
-            ym4Var.c = new ko4(a);
-        }
-        return -5;
+        float elapsedRealtime = (SystemClock.elapsedRealtime() - this.c) % 5400;
+        float[] fArr = this.d;
+        a(elapsedRealtime, fArr);
+        float f = this.f;
+        float f2 = fArr[0];
+        canvas.drawArc(this.g, f + f2, fArr[1] - f2, false, this.e);
+        invalidateSelf();
     }
 
-    @Override // at9
-    public final boolean k() {
-        return !this.d.b() && this.a.k();
+    @Override // android.graphics.drawable.Drawable
+    public int getIntrinsicHeight() {
+        return (int) (this.a + this.b);
     }
 
-    @Override // at9
-    public final int o(long j) {
-        if (this.d.b()) {
-            return -3;
-        }
-        return this.a.o(j);
+    @Override // android.graphics.drawable.Drawable
+    public int getIntrinsicWidth() {
+        return (int) (this.a + this.b);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.e.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        float f = i;
+        float f2 = i3 - i;
+        float f3 = this.b;
+        float f4 = this.a;
+        float f5 = i2;
+        float f6 = i4 - i2;
+        this.g.set(bq1.z(f2 - (f3 / 2.0f), f4, 2.0f, f), (((f6 - (f3 / 2.0f)) - f4) / 2.0f) + f5, ((((f3 / 2.0f) + f2) + f4) / 2.0f) + f, ((((f3 / 2.0f) + f6) + f4) / 2.0f) + f5);
+        super.setBounds(i, i2, i3, i4);
+        this.e.setStrokeWidth(f3);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public kj2(int i) {
+        this.a = hm.L(18.0f);
+        this.b = hm.L(2.25f);
+        this.c = -1L;
+        this.d = new float[2];
+        Paint paint = new Paint();
+        this.e = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.g = new RectF();
+        b(i);
     }
 }

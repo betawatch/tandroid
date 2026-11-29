@@ -1,45 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class e76 extends y1 {
-    public final c76 a;
-    public boolean b;
-    public int c;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    public e76(c76 c76Var) {
-        this.a = c76Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class e76 extends jd0 {
+    public final /* synthetic */ d91 e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e76(d91 d91Var, Context context) {
+        super(context, false);
+        this.e = d91Var;
     }
 
-    @Override // y1
-    public final boolean b(hk0 hk0Var) {
-        if (!(hk0Var instanceof j76)) {
-            return false;
-        }
-        if (this.b && this.c == 1) {
-            this.b = false;
-        }
-        return true;
-    }
-
-    @Override // y1
-    public final hk0 e() {
-        return this.a;
-    }
-
-    @Override // y1
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // y1
-    public final qk2 h(mp3 mp3Var) {
-        if (mp3Var.h) {
-            this.b = true;
-            this.c = 0;
-        } else if (this.b) {
-            this.c++;
-        }
-        return qk2.a(mp3Var.b);
+    @Override // jd0, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hm.L(Math.min(3, ((g76) this.e.d).x) == 0 ? 0 : bq1.h(r4, 1, 20, 32)), TLObject.FLAG_30), i2);
     }
 }

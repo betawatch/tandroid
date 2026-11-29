@@ -1,94 +1,281 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.hardware.Sensor;
+import android.hardware.SensorManager;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class xs0 extends EditTextBoldCursor {
-    public final /* synthetic */ byte N1;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class xs0 {
+    public final SensorManager a;
+    public Sensor b;
+    public long c;
+    public Sensor d;
+    public long e;
+    public Sensor f;
+    public Sensor g;
+    public long h;
+    public Sensor i;
+    public long j;
+    public mw0 k;
+    public boolean l;
+    public f00 m;
+    public f00 o;
+    public f00 q;
+    public vs0 s;
+    public final ts0 n = new ts0(this, (byte) 0);
+    public final ts0 p = new ts0(this, (byte) 1);
+    public final us0 r = new us0(this);
+    public final ws0 t = new ws0(this);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xs0(cw9 cw9Var, Context context) {
-        super(context);
-        this.N1 = (byte) 5;
+    public xs0(Context context) {
+        this.a = (SensorManager) context.getSystemService("sensor");
     }
 
-    @Override // cu3, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.N1) {
-            case 4:
+    public static int a(long j) {
+        if (j >= 160) {
+            return 3;
+        }
+        return j >= 60 ? 2 : 1;
+    }
+
+    public final void b() {
+        if (this.l) {
+            return;
+        }
+        this.l = true;
+        SensorManager sensorManager = this.a;
+        if (sensorManager != null) {
+            Sensor sensor = this.b;
+            if (sensor != null) {
+                sensorManager.unregisterListener(this.n, sensor);
+            }
+            f00 f00Var = this.m;
+            if (f00Var != null) {
+                hm.r(f00Var);
+                this.m = null;
+            }
+            Sensor sensor2 = this.d;
+            if (sensor2 != null) {
+                sensorManager.unregisterListener(this.p, sensor2);
+            }
+            f00 f00Var2 = this.o;
+            if (f00Var2 != null) {
+                hm.r(f00Var2);
+                this.o = null;
+            }
+            Sensor sensor3 = this.g;
+            us0 us0Var = this.r;
+            if (sensor3 != null) {
+                sensorManager.unregisterListener(us0Var, sensor3);
+            }
+            Sensor sensor4 = this.f;
+            if (sensor4 != null) {
+                sensorManager.unregisterListener(us0Var, sensor4);
+            }
+            f00 f00Var3 = this.q;
+            if (f00Var3 != null) {
+                hm.r(f00Var3);
+                this.q = null;
+            }
+            Sensor sensor5 = this.i;
+            if (sensor5 != null) {
+                sensorManager.unregisterListener(this.t, sensor5);
+            }
+            vs0 vs0Var = this.s;
+            if (vs0Var != null) {
+                hm.r(vs0Var);
+                this.s = null;
+            }
+        }
+    }
+
+    public final boolean c(long j) {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        if (this.b == null) {
+            Sensor defaultSensor = sensorManager.getDefaultSensor(1);
+            this.b = defaultSensor;
+            if (defaultSensor == null) {
                 return false;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
+            }
+            this.c = j;
+            if (!this.l) {
+                sensorManager.registerListener(this.n, defaultSensor, a(j));
+            }
         }
+        return true;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, cu3, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.N1) {
-            case 0:
-                super.onDetachedFromWindow();
-                hl.t1(this);
-                break;
-            case 1:
-                super.onDetachedFromWindow();
-                hl.t1(this);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
+    public final boolean d(long j) {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
         }
+        if (this.d == null) {
+            Sensor defaultSensor = sensorManager.getDefaultSensor(4);
+            this.d = defaultSensor;
+            if (defaultSensor == null) {
+                return false;
+            }
+            this.e = j;
+            if (!this.l) {
+                sensorManager.registerListener(this.p, defaultSensor, a(j));
+            }
+        }
+        return true;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.N1) {
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(64.0f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+    public final boolean e(long j, boolean z) {
+        Sensor sensor;
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
         }
+        ws0 ws0Var = this.t;
+        us0 us0Var = this.r;
+        if (z) {
+            if (this.i != null) {
+                vs0 vs0Var = this.s;
+                if (vs0Var != null) {
+                    hm.r(vs0Var);
+                    this.s = null;
+                }
+                if (!this.l && (sensor = this.i) != null) {
+                    sensorManager.unregisterListener(ws0Var, sensor);
+                }
+                this.i = null;
+            }
+            if (this.f == null || this.g == null) {
+                this.g = sensorManager.getDefaultSensor(1);
+                Sensor defaultSensor = sensorManager.getDefaultSensor(2);
+                this.f = defaultSensor;
+                Sensor sensor2 = this.g;
+                if (sensor2 == null || defaultSensor == null) {
+                    return false;
+                }
+                this.h = j;
+                if (!this.l) {
+                    sensorManager.registerListener(us0Var, sensor2, a(j));
+                    sensorManager.registerListener(us0Var, this.f, a(j));
+                    return true;
+                }
+            }
+        } else {
+            if (this.f != null || this.g != null) {
+                f00 f00Var = this.q;
+                if (f00Var != null) {
+                    hm.r(f00Var);
+                    this.q = null;
+                }
+                if (!this.l) {
+                    Sensor sensor3 = this.g;
+                    if (sensor3 != null) {
+                        sensorManager.unregisterListener(us0Var, sensor3);
+                    }
+                    Sensor sensor4 = this.f;
+                    if (sensor4 != null) {
+                        sensorManager.unregisterListener(us0Var, sensor4);
+                    }
+                }
+                this.g = null;
+                this.f = null;
+            }
+            if (this.i == null) {
+                Sensor defaultSensor2 = sensorManager.getDefaultSensor(15);
+                this.i = defaultSensor2;
+                if (defaultSensor2 == null) {
+                    return false;
+                }
+                this.j = j;
+                if (!this.l) {
+                    sensorManager.registerListener(ws0Var, defaultSensor2, a(j));
+                }
+            }
+        }
+        return true;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.N1) {
-            case 2:
-                if (isEnabled()) {
-                    break;
-                }
-                break;
-            case 5:
-                if (isEnabled()) {
-                    motionEvent.getAction();
-                    break;
-                }
-                break;
-            case 6:
-                if (motionEvent.getAction() == 0 && !hl.E3(this)) {
-                    clearFocus();
-                    requestFocus();
-                }
-                break;
-            case 7:
-                if (motionEvent.getAction() == 0 && !hl.E3(this)) {
-                    clearFocus();
-                    requestFocus();
-                }
-                break;
+    public final boolean f() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
         }
-        return super.onTouchEvent(motionEvent);
+        Sensor sensor = this.b;
+        if (sensor == null) {
+            return true;
+        }
+        if (!this.l) {
+            sensorManager.unregisterListener(this.n, sensor);
+        }
+        f00 f00Var = this.m;
+        if (f00Var != null) {
+            hm.r(f00Var);
+            this.m = null;
+        }
+        this.b = null;
+        return true;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xs0(Context context, byte b) {
-        super(context);
-        this.N1 = b;
+    public final boolean g() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        Sensor sensor = this.d;
+        if (sensor == null) {
+            return true;
+        }
+        if (!this.l) {
+            sensorManager.unregisterListener(this.p, sensor);
+        }
+        f00 f00Var = this.o;
+        if (f00Var != null) {
+            hm.r(f00Var);
+            this.o = null;
+        }
+        this.d = null;
+        return true;
+    }
+
+    public final boolean h() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        Sensor sensor = this.g;
+        if (sensor == null && this.f == null && this.i == null) {
+            return true;
+        }
+        if (!this.l) {
+            us0 us0Var = this.r;
+            if (sensor != null) {
+                sensorManager.unregisterListener(us0Var, sensor);
+            }
+            Sensor sensor2 = this.f;
+            if (sensor2 != null) {
+                sensorManager.unregisterListener(us0Var, sensor2);
+            }
+            Sensor sensor3 = this.i;
+            if (sensor3 != null) {
+                sensorManager.unregisterListener(this.t, sensor3);
+            }
+        }
+        f00 f00Var = this.q;
+        if (f00Var != null) {
+            hm.r(f00Var);
+            this.q = null;
+        }
+        vs0 vs0Var = this.s;
+        if (vs0Var != null) {
+            hm.r(vs0Var);
+            this.s = null;
+        }
+        this.g = null;
+        this.f = null;
+        this.i = null;
+        return true;
     }
 }

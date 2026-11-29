@@ -1,182 +1,134 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.EditText;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ts0 implements View.OnFocusChangeListener {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class ts0 implements SensorEventListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public long b;
+    public float[] c;
+    public final /* synthetic */ xs0 d;
 
-    public /* synthetic */ ts0(Object obj, byte b) {
+    public ts0(xs0 xs0Var, byte b) {
         this.a = b;
-        this.b = obj;
+        switch (b) {
+            case 1:
+                this.d = xs0Var;
+                this.c = new float[3];
+                break;
+            default:
+                this.d = xs0Var;
+                break;
+        }
     }
 
-    @Override // android.view.View.OnFocusChangeListener
-    public final void onFocusChange(View view, boolean z) {
-        float f;
+    public final void c() {
         byte b = this.a;
-        Object obj = this.b;
+        xs0 xs0Var = this.d;
         switch (b) {
             case 0:
-                ws0 ws0Var = ((at0) obj).W;
-                f = z ? 1.0f : 0.0f;
-                ws0Var.b(f, f, true);
+                if (xs0Var.k != null && this.c != null) {
+                    this.b = System.currentTimeMillis();
+                    try {
+                        JSONObject jSONObject = new JSONObject();
+                        jSONObject.put("x", -this.c[0]);
+                        jSONObject.put("y", -this.c[1]);
+                        jSONObject.put("z", -this.c[2]);
+                        xs0Var.k.c("window.Telegram.WebView.receiveEvent('accelerometer_changed', " + jSONObject + ");");
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
                 break;
-            case 1:
-                ws0 ws0Var2 = ((ij1) obj).K0;
-                f = z ? 1.0f : 0.0f;
-                ws0Var2.b(f, f, true);
-                break;
-            case 2:
-                EditTextBoldCursor editTextBoldCursor = ((qm2) obj).c;
-                if (!z && TextUtils.isEmpty(editTextBoldCursor.getText())) {
-                    editTextBoldCursor.setText("0");
+            default:
+                float[] fArr = this.c;
+                if (xs0Var.k != null) {
+                    this.b = System.currentTimeMillis();
+                    try {
+                        JSONObject jSONObject2 = new JSONObject();
+                        jSONObject2.put("x", fArr[0]);
+                        jSONObject2.put("y", fArr[1]);
+                        jSONObject2.put("z", fArr[2]);
+                        xs0Var.k.c("window.Telegram.WebView.receiveEvent('gyroscope_changed', " + jSONObject2 + ");");
+                    } catch (Exception unused2) {
+                    }
+                    fArr[0] = 0.0f;
+                    fArr[1] = 0.0f;
+                    fArr[2] = 0.0f;
                     break;
                 }
                 break;
-            case 3:
-                EditTextBoldCursor editTextBoldCursor2 = ((rm2) obj).d;
-                if (!z && TextUtils.isEmpty(editTextBoldCursor2.getText())) {
-                    editTextBoldCursor2.setText("0");
-                    break;
+        }
+    }
+
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
+        byte b = this.a;
+    }
+
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        byte b = this.a;
+        xs0 xs0Var = this.d;
+        switch (b) {
+            case 0:
+                f00 f00Var = xs0Var.m;
+                if (f00Var != null) {
+                    hm.r(f00Var);
+                    xs0Var.m = null;
                 }
-                break;
-            case 4:
-                q82 q82Var = (q82) obj;
-                if (!z) {
-                    q82Var.J();
-                    break;
-                } else {
-                    q82Var.K(true);
-                    Runnable runnable = q82Var.h2;
-                    if (runnable != null) {
-                        runnable.run();
+                if (!xs0Var.l && xs0Var.k != null) {
+                    long currentTimeMillis = System.currentTimeMillis() - this.b;
+                    this.c = sensorEvent.values;
+                    long j = xs0Var.c;
+                    if (currentTimeMillis >= j) {
+                        c();
+                        break;
+                    } else {
+                        f00 f00Var2 = new f00(this, (byte) 27);
+                        xs0Var.m = f00Var2;
+                        hm.d3(f00Var2, j - currentTimeMillis);
                         break;
                     }
                 }
                 break;
-            case 5:
-                uj3 uj3Var = (uj3) obj;
-                if (z) {
-                    uj3Var.Z.b(true);
-                    break;
-                }
-                break;
-            case 6:
-                qh6 qh6Var = ((df6) obj).a0;
-                if (z) {
-                    qh6Var.c.setEditText((EditText) view);
-                    qh6Var.c.setDispatchBackWhenEmpty(true);
-                    break;
-                }
-                break;
-            case 7:
-                lu7 lu7Var = (lu7) obj;
-                f = z ? 1.0f : 0.0f;
-                lu7Var.b(f, f, true);
-                break;
-            case 8:
-                lu7 lu7Var2 = ((lf6) obj).y;
-                f = z ? 1.0f : 0.0f;
-                lu7Var2.b(f, f, true);
-                break;
-            case 9:
-                lu7 lu7Var3 = ((sf6) obj).b;
-                f = z ? 1.0f : 0.0f;
-                lu7Var3.b(f, f, true);
-                break;
-            case 10:
-                qh6 qh6Var2 = ((vf6) obj).E;
-                if (z) {
-                    qh6Var2.c.setEditText((EditText) view);
-                    qh6Var2.c.setDispatchBackWhenEmpty(true);
-                    break;
-                }
-                break;
-            case 11:
-                lu7 lu7Var4 = ((fg6) obj).a;
-                f = z ? 1.0f : 0.0f;
-                lu7Var4.b(f, f, true);
-                break;
-            case 12:
-                qh6 qh6Var3 = ((tg6) obj).v0;
-                if (z) {
-                    qh6Var3.c.setEditText((EditText) view);
-                    qh6Var3.c.setDispatchBackWhenEmpty(true);
-                    break;
-                }
-                break;
-            case 13:
-                lu7 lu7Var5 = ((ph6) obj).e;
-                f = z ? 1.0f : 0.0f;
-                lu7Var5.b(f, f, true);
-                break;
-            case 14:
-                ((a77) obj).o1.c(z, !TextUtils.isEmpty(r5.p1.getText()));
-                break;
-            case 15:
-                lm7 lm7Var = (lm7) obj;
-                if (z && lm7Var.y != null) {
-                    lm7Var.I0(true);
-                    lm7Var.y.setCloseButtonVisible(true);
-                    if (!lm7Var.y.r.isFocused()) {
-                        lm7Var.y.r.requestFocus();
-                    }
-                    hl.E3(lm7Var.y.r);
-                    break;
-                }
-                break;
-            case 16:
-                lu7 lu7Var6 = ((PasscodeActivity) obj).f;
-                f = z ? 1.0f : 0.0f;
-                lu7Var6.b(f, f, true);
-                break;
-            case 17:
-                ((km9) obj).o(z);
-                break;
-            case 18:
-                ((h4a) obj).l1.c(z, !TextUtils.isEmpty(r5.m1.getText()));
-                break;
-            case 19:
-                ilb ilbVar = ((xqb) obj).d;
-                if (!z) {
-                    ilbVar.setText(hl.S2(ob6.M0(2131743838, null)));
-                    break;
-                } else {
-                    ilbVar.setText(hl.S2(ob6.M0(2131743837, null)));
-                    break;
-                }
-            case 20:
-                lu7 lu7Var7 = ((TwoStepVerificationActivity) obj).w;
-                f = z ? 1.0f : 0.0f;
-                lu7Var7.b(f, f, true);
-                break;
             default:
-                zuc zucVar = (zuc) obj;
-                if (z) {
-                    zucVar.setError(false);
-                    zucVar.e();
-                    String lowerCase = zucVar.a.getText().toString().trim().toLowerCase();
-                    if (lowerCase.isEmpty()) {
-                        zucVar.a();
+                f00 f00Var3 = xs0Var.o;
+                if (f00Var3 != null) {
+                    hm.r(f00Var3);
+                    xs0Var.o = null;
+                }
+                if (!xs0Var.l && xs0Var.k != null) {
+                    float[] fArr = this.c;
+                    float f = fArr[0];
+                    float[] fArr2 = sensorEvent.values;
+                    fArr[0] = f + fArr2[0];
+                    fArr[1] = fArr[1] + fArr2[1];
+                    fArr[2] = fArr[2] + fArr2[2];
+                    long currentTimeMillis2 = System.currentTimeMillis() - this.b;
+                    long j2 = xs0Var.e;
+                    if (currentTimeMillis2 >= j2) {
+                        c();
+                        break;
                     } else {
-                        zucVar.f(lowerCase);
-                    }
-                } else {
-                    zucVar.a();
-                    if (!zucVar.w && !zucVar.b()) {
-                        zucVar.setError(true);
+                        f00 f00Var4 = new f00(this, (byte) 28);
+                        xs0Var.o = f00Var4;
+                        hm.d3(f00Var4, j2 - currentTimeMillis2);
+                        break;
                     }
                 }
-                zucVar.d();
                 break;
         }
+    }
+
+    private final void a(Sensor sensor, int i) {
+    }
+
+    private final void b(Sensor sensor, int i) {
     }
 }

@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class pmd implements zq7 {
-    public static final pmd a = new pmd();
+public abstract class pmd {
+    public static final da4 a;
+    public static final da4 b;
+    public static final da4[] c;
 
     static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)));
-    }
-
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        da4 da4Var = new da4("GET_CREDENTIAL", 1L);
+        a = da4Var;
+        da4 da4Var2 = new da4("CREDENTIAL_REGISTRY", 1L);
+        da4 da4Var3 = new da4("CLEAR_REGISTRY", 2L);
+        da4 da4Var4 = new da4("CLEAR_CREATION_OPTIONS", 1L);
+        da4 da4Var5 = new da4("CLEAR_CREDENTIAL_STATE", 1L);
+        da4 da4Var6 = new da4("CREATE_CREDENTIAL", 3L);
+        b = da4Var6;
+        c = new da4[]{da4Var, da4Var2, da4Var3, da4Var4, da4Var5, da4Var6, new da4("REGISTER_CREATION_OPTIONS", 1L), new da4("REGISTER_EXPORT", 1L), new da4("IMPORT_CREDENTIALS", 1L), new da4("SIGNAL_CREDENTIAL_STATE", 1L), new da4("CLEAR_EXPORT", 1L), new da4("IMPORT_CREDENTIALS_FOR_DEVICE_SETUP", 3L), new da4("EXPORT_CREDENTIALS_TO_DEVICE_SETUP", 3L), new da4("GET_CREDENTIAL_TRANSFER_CAPABILITIES", 3L)};
     }
 }

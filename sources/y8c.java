@@ -1,32 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class y8c implements kx2, lx2 {
-    public static final y8c a = new y8c();
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    @Override // mx2
-    public final Object fold(Object obj, is4 is4Var) {
-        return is4Var.invoke(obj, this);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class y8c implements n7b {
+    public final /* synthetic */ TLRPC.InputStickerSet a;
+    public final /* synthetic */ e9c b;
+
+    public y8c(e9c e9cVar, TLRPC.InputStickerSet inputStickerSet) {
+        this.b = e9cVar;
+        this.a = inputStickerSet;
     }
 
-    @Override // mx2
-    public final kx2 get(lx2 lx2Var) {
-        return azd.a(this, lx2Var);
-    }
-
-    @Override // mx2
-    public final mx2 minusKey(lx2 lx2Var) {
-        return azd.b(this, lx2Var);
-    }
-
-    @Override // mx2
-    public final mx2 plus(mx2 mx2Var) {
-        return azd.c(this, mx2Var);
-    }
-
-    @Override // kx2
-    public final lx2 getKey() {
-        return this;
+    @Override // n7b
+    public final void a() {
+        e9c e9cVar = this.b;
+        aa9 adapter = e9cVar.n.getAdapter();
+        d9c d9cVar = e9cVar.s;
+        TLRPC.InputStickerSet inputStickerSet = this.a;
+        int i = 0;
+        if (adapter == d9cVar) {
+            while (i < d9cVar.e.size()) {
+                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) d9cVar.e.get(i);
+                if (stickerSetCovered.set.id == inputStickerSet.id) {
+                    d9cVar.F(stickerSetCovered, null);
+                    return;
+                }
+                i++;
+            }
+            return;
+        }
+        w7b w7bVar = e9cVar.w;
+        ArrayList arrayList = w7bVar.F;
+        while (i < arrayList.size()) {
+            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
+            if (stickerSetCovered2.set.id == inputStickerSet.id) {
+                w7bVar.F(stickerSetCovered2, null);
+                return;
+            }
+            i++;
+        }
     }
 }

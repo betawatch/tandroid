@@ -1,197 +1,91 @@
 // default package
 
-import android.app.Activity;
-import android.os.Bundle;
+import android.content.Context;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
 import android.view.View;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class jq1 implements s69 {
-    public final /* synthetic */ zu1 a;
+public final class jq1 extends bx7 {
+    public final /* synthetic */ int c;
+    public final /* synthetic */ SparseArray d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ List f;
+    public final /* synthetic */ s67 g;
+    public final /* synthetic */ r59 h;
+    public final /* synthetic */ s67 i;
+    public final /* synthetic */ SparseIntArray j;
+    public final /* synthetic */ int k;
+    public final /* synthetic */ hlc l;
+    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout m;
+    public final /* synthetic */ int[] n;
+    public final /* synthetic */ int o;
+    public final /* synthetic */ zv1 p;
 
-    public jq1(zu1 zu1Var) {
-        this.a = zu1Var;
+    public jq1(zv1 zv1Var, int i, SparseArray sparseArray, boolean z, List list, s67 s67Var, r59 r59Var, s67 s67Var2, SparseIntArray sparseIntArray, int i2, hlc hlcVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr, int i3) {
+        this.p = zv1Var;
+        this.c = i;
+        this.d = sparseArray;
+        this.e = z;
+        this.f = list;
+        this.g = s67Var;
+        this.h = r59Var;
+        this.i = s67Var2;
+        this.j = sparseIntArray;
+        this.k = i2;
+        this.l = hlcVar;
+        this.m = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.n = iArr;
+        this.o = i3;
     }
 
-    @Override // s69
-    public final boolean C(View view) {
-        boolean z;
-        r47 messageObject;
-        a aVar;
-        TLRPC.ChatFull chatFull;
-        zu1 zu1Var = this.a;
-        if (!zu1Var.b8() && (!((z = view instanceof wb2)) || !((wb2) view).S2())) {
-            String S = zu1Var.getMediaDataController().S();
-            TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) zu1Var.getMediaDataController().r.get(S);
-            if (tL_availableReaction != null || (S != null && S.startsWith("animated_"))) {
-                boolean z2 = zu1Var.l6 >= 0;
-                if (!z2 && (chatFull = zu1Var.r8) != null) {
-                    if (tL_availableReaction != null) {
-                        S = tL_availableReaction.reaction;
-                    }
-                    z2 = xc2.w0(chatFull, S);
-                }
-                if (z2) {
-                    if (z) {
-                        messageObject = ((wb2) view).getPrimaryMessageObject();
-                    } else if (view instanceof dl1) {
-                        messageObject = ((dl1) view).getMessageObject();
-                    }
-                    if (messageObject != null && !messageObject.l0 && !messageObject.n4() && messageObject.z() && !messageObject.Y2()) {
-                        aVar = ((e) zu1Var).actionBar;
-                        if (!aVar.z() && !zu1Var.y() && !zu1Var.X7() && !messageObject.q4()) {
-                            return true;
-                        }
-                    }
-                }
-            }
-        }
-        return false;
+    @Override // bx7
+    public final void a(hlc hlcVar, Object obj) {
+        hlcVar.removeView((View) obj);
     }
 
-    @Override // s69
-    public final void d(float f, float f2, int i, View view) {
-        boolean z;
-        a aVar;
-        wb2 wb2Var;
-        r47 messageObject;
-        r47 messageObject2;
+    @Override // bx7
+    public final int b() {
+        return this.c;
+    }
+
+    @Override // bx7
+    public final Object e(hlc hlcVar, int i) {
         int i2;
-        vnb vnbVar;
-        zu1 zu1Var = this.a;
-        z = ((e) zu1Var).inPreviewMode;
-        if (z) {
-            return;
+        SparseArray sparseArray = this.d;
+        View view = (View) sparseArray.get(i);
+        if (view != null) {
+            hlcVar.addView(view);
+            return view;
         }
-        zu1Var.R4 = true;
-        boolean z2 = view instanceof dl1;
-        if (z2 && (messageObject2 = ((dl1) view).getMessageObject()) != null) {
-            TLRPC.MessageAction messageAction = messageObject2.k.action;
-            if (messageAction instanceof TLRPC.TL_messageActionWalletTonConnectRequest) {
-                TLRPC.TL_messageActionWalletTonConnectRequest tL_messageActionWalletTonConnectRequest = (TLRPC.TL_messageActionWalletTonConnectRequest) messageAction;
-                if (tL_messageActionWalletTonConnectRequest.expires <= zu1Var.getConnectionsManager().getCurrentTime() || messageObject2.N3() || r47.B0(messageObject2.k) != 777000) {
-                    return;
-                }
-                Activity parentActivity = zu1Var.getParentActivity();
-                i2 = ((e) zu1Var).currentAccount;
-                long j = tL_messageActionWalletTonConnectRequest.session_id;
-                int e1 = messageObject2.e1();
-                vnbVar = ((e) zu1Var).resourceProvider;
-                a55.q(parentActivity, i2, j, e1, vnbVar, null);
-                return;
-            }
+        int i3 = this.e ? i - 1 : i;
+        TLRPC.ReactionCount reactionCount = i3 >= 0 ? (TLRPC.ReactionCount) this.f.get(i3) : null;
+        Context context = hlcVar.getContext();
+        zv1 zv1Var = this.p;
+        xv1 xv1Var = zv1Var.Ca;
+        i2 = ((e) zv1Var).currentAccount;
+        e69 e69Var = new e69(context, xv1Var, i2, this.g, reactionCount, true);
+        r59 r59Var = this.h;
+        e69Var.d(r59Var.getSeenUsers());
+        e69Var.H = new yc1(this, (byte) 9);
+        e69Var.F = new h11(this, this.i, (byte) 16);
+        e69Var.E = new qn0(this.j, i, this.k, this.l, this.m, this.n);
+        if (i3 < 0) {
+            e69Var.setPredictiveCount(this.o);
+            r59Var.setSeenCallback(new gx(e69Var, (byte) 3));
         }
-        boolean z3 = false;
-        if (z2) {
-            dl1 dl1Var = (dl1) view;
-            if (dl1Var.getMessageObject().l0) {
-                if (zu1Var.mb) {
-                    return;
-                }
-                Bundle bundle = new Bundle();
-                int i3 = dl1Var.getMessageObject().k.date;
-                bundle.putLong("dialog_id", zu1Var.l6);
-                bundle.putLong("topic_id", zu1Var.c());
-                bundle.putInt(TeXSymbolParser.TYPE_ATTR, 0);
-                j81 j81Var = new j81(0, i3, bundle);
-                j81Var.O = zu1Var;
-                zu1Var.presentFragment(j81Var);
-                return;
-            }
-            if (dl1Var.getMessageObject() != null && (dl1Var.getMessageObject().k.action instanceof TLRPC.TL_messageActionBoostApply)) {
-                zu1Var.getNotificationCenter().k(jn7.p3, Long.valueOf(zu1Var.l6));
-                return;
-            }
-        }
-        if (z2) {
-            dl1 dl1Var2 = (dl1) view;
-            if (dl1Var2.getMessageObject() != null && (dl1Var2.getMessageObject().k.action instanceof TLRPC.TL_messageActionSetSameChatWallPaper)) {
-                hl.d3(new zd(this, dl1Var2.getMessageObject().N1(), (byte) 15), 16L);
-                return;
-            }
-        }
-        aVar = ((e) zu1Var).actionBar;
-        if (aVar.z() || zu1Var.c8()) {
-            if (view instanceof wb2) {
-                ot1 ot1Var = zu1Var.u9;
-                wb2 wb2Var2 = (wb2) view;
-                if (ot1Var.y(wb2Var2.getMessageObject())) {
-                    return;
-                } else {
-                    z3 = !wb2Var2.E2(f);
-                }
-            }
-            zu1Var.Sa(view, f, f2, z3);
-            return;
-        }
-        if (!(view instanceof wb2) || (messageObject = (wb2Var = (wb2) view).getMessageObject()) == null || messageObject.D != 27) {
-            zu1Var.Y5(view, true, false, f, f2, true, false, false);
-            return;
-        }
-        messageObject.X5();
-        messageObject.M1 = true;
-        wb2Var.J1();
-        view.requestLayout();
-        if (i >= 0) {
-            zu1Var.D0.g(i);
-        }
+        hlcVar.addView(e69Var);
+        sparseArray.put(i, e69Var);
+        return e69Var;
     }
 
-    @Override // s69
-    public final void u(View view, float f, float f2) {
-        r47 messageObject;
-        boolean z;
-        TLRPC.ChatFull chatFull;
-        TLRPC.ChatFull chatFull2;
-        zu1 zu1Var = this.a;
-        if (zu1Var.getParentActivity() == null || zu1Var.y() || zu1Var.X7() || zu1Var.isInPreviewMode() || zu1Var.b8()) {
-            return;
-        }
-        if (view instanceof wb2) {
-            messageObject = ((wb2) view).getPrimaryMessageObject();
-        } else {
-            if (!(view instanceof dl1)) {
-                return;
-            }
-            messageObject = ((dl1) view).getMessageObject();
-            if (messageObject.l0) {
-                return;
-            }
-        }
-        r47 r47Var = messageObject;
-        if ((r47Var.k instanceof TLRPC.TL_message_secret) || !r47Var.z() || r47Var.g3() || r47Var.D == 27) {
-            return;
-        }
-        TLRPC.Chat chat = zu1Var.e;
-        if (chat == null || xc2.V(chat) || xc2.w(26, zu1Var.e)) {
-            s49.b(false);
-            String S = zu1Var.getMediaDataController().S();
-            if (S.startsWith("animated_")) {
-                z = zu1Var.l6 >= 0;
-                if (!z && (chatFull2 = zu1Var.r8) != null) {
-                    z = xc2.w0(chatFull2, S);
-                }
-                if (z) {
-                    zu1Var.wb(view, r47Var, null, null, f, f2, w49.b(S), true, false, false, false);
-                    return;
-                }
-                return;
-            }
-            TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) zu1Var.getMediaDataController().r.get(S);
-            if (tL_availableReaction == null || r47Var.q4()) {
-                return;
-            }
-            z = zu1Var.l6 >= 0;
-            if (!z && (chatFull = zu1Var.r8) != null) {
-                z = xc2.w0(chatFull, tL_availableReaction.reaction);
-            }
-            if (z) {
-                zu1Var.wb(view, r47Var, null, null, f, f2, w49.c(tL_availableReaction), true, false, false, false);
-            }
-        }
+    @Override // bx7
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

@@ -1,21 +1,6 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public interface g6d {
-    void F0(int i);
-
-    void H1();
-
-    void J(Bundle bundle);
-
-    void a();
-
-    jg0 c(jg0 jg0Var);
-
-    boolean m1();
-
-    void x1(ws2 ws2Var, zn znVar, boolean z);
+public enum g6d extends i6d {
 }

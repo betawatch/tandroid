@@ -1,61 +1,201 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.os.SystemClock;
+import android.os.Looper;
+import android.view.SurfaceHolder;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class oi8 extends d79 {
-    public final n15 f3;
-    public long g3;
-    public final /* synthetic */ ui8 h3;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public interface oi8 {
+    int A();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oi8(ui8 ui8Var, Context context) {
-        super(context, null);
-        this.h3 = ui8Var;
-        this.f3 = new n15(8);
-    }
+    void A0(int i, dv6 dv6Var);
 
-    @Override // d79
-    public final boolean G0(float f) {
-        return f >= ((float) (this.h3.y1 + hl.m));
-    }
+    ijc B();
 
-    @Override // d79, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        ui8 ui8Var = this.h3;
-        if (ui8Var.F1) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long abs = Math.abs(this.g3 - elapsedRealtime);
-            if (abs > 17) {
-                abs = 16;
-            }
-            this.g3 = elapsedRealtime;
-            ui8Var.D1 = qu6.d(abs, ui8Var.E1, 1800.0f, ui8Var.D1);
-            while (true) {
-                f = ui8Var.D1;
-                float f2 = ui8Var.E1 * 2.0f;
-                if (f < f2) {
-                    break;
-                } else {
-                    ui8Var.D1 = f - f2;
-                }
-            }
-            ui8Var.C1.setTranslate(f, 0.0f);
-            ui8Var.B1.setLocalMatrix(ui8Var.C1);
-            i1();
-            invalidate();
-        }
-        super.dispatchDraw(canvas);
-        int measuredHeight = getMeasuredHeight() - hl.n;
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight2 = getMeasuredHeight();
-        n15 n15Var = this.f3;
-        n15Var.setBounds(0, measuredHeight, measuredWidth, measuredHeight2);
-        n15Var.b(aob.v0(aob.i5, this.o2));
-        n15Var.draw(canvas);
-    }
+    Looper B0();
+
+    void C();
+
+    void C0();
+
+    float D();
+
+    void D0(dv6 dv6Var);
+
+    void E();
+
+    void E0();
+
+    o00 F();
+
+    boolean F0();
+
+    void G(int i, boolean z);
+
+    d5c G0();
+
+    fg3 H();
+
+    long H0();
+
+    void I();
+
+    void I0(int i);
+
+    void J(int i, int i2);
+
+    void J0();
+
+    void K(int i);
+
+    void K0();
+
+    int L();
+
+    void L0();
+
+    void M(d5c d5cVar);
+
+    lv6 M0();
+
+    boolean N();
+
+    void N0(List list);
+
+    void O(int i);
+
+    long O0();
+
+    void P(int i, int i2);
+
+    boolean P0();
+
+    void Q(SurfaceHolder surfaceHolder);
+
+    void R(float f);
+
+    void S();
+
+    void T(List list, int i, long j);
+
+    i74 U();
+
+    void V(boolean z);
+
+    void W(int i);
+
+    long X();
+
+    long Y();
+
+    void Z(int i, List list);
+
+    void a();
+
+    void a0();
+
+    void b();
+
+    long b0();
+
+    void c(zh8 zh8Var);
+
+    boolean c0();
+
+    void d(float f);
+
+    void d0();
+
+    boolean e();
+
+    void e0(int i);
+
+    zh8 f();
+
+    g5c f0();
+
+    void g(long j);
+
+    lv6 g0();
+
+    long getDuration();
+
+    int h();
+
+    u53 h0();
+
+    boolean i();
+
+    void i0(o00 o00Var, boolean z);
+
+    void j();
+
+    void j0(lv6 lv6Var);
+
+    long k();
+
+    int k0();
+
+    int l();
+
+    int l0();
+
+    boolean m();
+
+    boolean m0(int i);
+
+    long n();
+
+    void n0(int i);
+
+    long o();
+
+    void o0(boolean z);
+
+    void p(int i, long j);
+
+    void p0(mi8 mi8Var);
+
+    ki8 q();
+
+    void q0(dv6 dv6Var);
+
+    void r(dv6 dv6Var, long j);
+
+    void r0(List list, int i, int i2);
+
+    boolean s();
+
+    void s0(int i, int i2);
+
+    void stop();
+
+    void t();
+
+    void t0(int i, int i2, int i3);
+
+    dv6 u();
+
+    boolean u0();
+
+    void v(boolean z);
+
+    int v0();
+
+    int w();
+
+    void w0(List list);
+
+    long x();
+
+    int x0();
+
+    void y(mi8 mi8Var);
+
+    cvb y0();
+
+    long z();
+
+    boolean z0();
 }

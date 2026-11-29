@@ -1,156 +1,39 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReference;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class xkf extends ebd {
-    public final AtomicReference c;
-    public final b99 d;
+public final class xkf extends c4 {
+    public static final Parcelable.Creator<xkf> CREATOR = new c8f((byte) 25);
+    public final ArrayList a;
 
-    public xkf(olf olfVar) {
-        super((byte) 1);
-        this.c = new AtomicReference(olfVar);
-        this.d = new b99(olfVar.i, (byte) 3);
+    public xkf(ArrayList arrayList) {
+        hze.h(arrayList);
+        this.a = arrayList;
     }
 
-    @Override // ebd
-    public final void T(xr xrVar, String str, String str2, boolean z) {
-        olf olfVar = (olf) this.c.get();
-        if (olfVar == null) {
-            return;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof xkf)) {
+            return false;
         }
-        olfVar.F = xrVar;
-        olfVar.T = xrVar.a;
-        olfVar.U = str2;
-        olfVar.L = str;
-        synchronized (olf.Y) {
-        }
+        ArrayList arrayList = ((xkf) obj).a;
+        ArrayList arrayList2 = this.a;
+        return arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
     }
 
-    @Override // ebd
-    public final void V(int i) {
-        if (((olf) this.c.get()) == null) {
-            return;
-        }
-        synchronized (olf.Y) {
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{new HashSet(this.a)});
     }
 
-    @Override // ebd
-    public final void W(int i) {
-        olf olfVar = (olf) this.c.get();
-        if (olfVar != null) {
-            olfVar.T = null;
-            olfVar.U = null;
-            olfVar.D(i);
-            if (olfVar.H != null) {
-                this.d.post(new gf0(olfVar, i, (byte) 6));
-            }
-        }
-    }
-
-    @Override // ebd
-    public final void X(int i) {
-        olf olfVar = (olf) this.c.get();
-        if (olfVar == null) {
-            return;
-        }
-        olfVar.D(i);
-    }
-
-    @Override // ebd
-    public final void Y(t9d t9dVar) {
-        olf olfVar = (olf) this.c.get();
-        if (olfVar == null) {
-            return;
-        }
-        olf.X.b("onApplicationStatusChanged", new Object[0]);
-        this.d.post(new iqd(olfVar, t9dVar, (byte) 22));
-    }
-
-    @Override // ebd
-    public final void Z(int i) {
-        olf olfVar = (olf) this.c.get();
-        if (olfVar == null) {
-            return;
-        }
-        olfVar.D(i);
-    }
-
-    @Override // ebd
-    public final void a0(String str, byte[] bArr) {
-        if (((olf) this.c.get()) == null) {
-            return;
-        }
-        olf.X.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
-    }
-
-    @Override // ebd
-    public final void c0(fad fadVar) {
-        olf olfVar = (olf) this.c.get();
-        if (olfVar == null) {
-            return;
-        }
-        olf.X.b("onDeviceStatusChanged", new Object[0]);
-        this.d.post(new iqd(olfVar, fadVar, (byte) 21));
-    }
-
-    @Override // ebd
-    public final void d0(int i) {
-        olf olfVar = null;
-        olf olfVar2 = (olf) this.c.getAndSet(null);
-        if (olfVar2 != null) {
-            olfVar2.R = -1;
-            olfVar2.S = -1;
-            olfVar2.F = null;
-            olfVar2.L = null;
-            olfVar2.P = 0.0d;
-            olfVar2.E();
-            olfVar2.M = false;
-            olfVar2.Q = null;
-            olfVar = olfVar2;
-        }
-        if (olfVar != null) {
-            olf.X.b("ICastDeviceControllerListener.onDisconnected: %d", Integer.valueOf(i));
-            if (i != 0) {
-                int i2 = olfVar.C.get();
-                igd igdVar = olfVar.k;
-                igdVar.sendMessage(igdVar.obtainMessage(6, i2, 2));
-            }
-        }
-    }
-
-    @Override // ebd
-    public final void e0(long j) {
-        olf olfVar = (olf) this.c.get();
-        if (olfVar == null) {
-            return;
-        }
-        olfVar.C(0, j);
-    }
-
-    @Override // ebd
-    public final void f0(int i, long j) {
-        olf olfVar = (olf) this.c.get();
-        if (olfVar == null) {
-            return;
-        }
-        olfVar.C(i, j);
-    }
-
-    @Override // ebd
-    public final void g0() {
-        olf.X.b("Deprecated callback: \"onStatusreceived\"", new Object[0]);
-    }
-
-    @Override // ebd
-    public final void i0(String str, String str2) {
-        olf olfVar = (olf) this.c.get();
-        if (olfVar == null) {
-            return;
-        }
-        olf.X.b("Receive (type=text, ns=%s) %s", str, str2);
-        this.d.post(new uy1(olfVar, str, str2, false, (byte) 11));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.p(parcel, 1, this.a);
+        m1f.s(parcel, r);
     }
 }

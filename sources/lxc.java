@@ -1,83 +1,131 @@
 // default package
 
-import android.webkit.ValueCallback;
-import android.webkit.WebView;
-import java.io.File;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.os.SystemClock;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.web.a;
+import java.util.Random;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class lxc implements ValueCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final class lxc {
+    public static final int[] f = {-16106272, -16754689, -14779393, -13326081, -10235137, -6559233};
+    public final ArrayList a = new ArrayList();
+    public final Random b = new Random();
+    public final Paint c = new Paint(1);
+    private final Path d;
+    public long e;
 
-    public /* synthetic */ lxc(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public lxc() {
+        Path path = new Path();
+        this.d = path;
+        path.moveTo(0.0f, -1.0f);
+        path.quadTo(0.12f, -0.12f, 1.0f, 0.0f);
+        path.quadTo(0.12f, 0.12f, 0.0f, 1.0f);
+        path.quadTo(-0.12f, 0.12f, -1.0f, 0.0f);
+        path.quadTo(-0.12f, -0.12f, 0.0f, -1.0f);
+        path.close();
     }
 
-    @Override // android.webkit.ValueCallback
-    public final void onReceiveValue(Object obj) {
-        switch (this.a) {
-            case 0:
-                rxc rxcVar = (rxc) this.b;
-                nv0 nv0Var = (nv0) this.c;
-                File file = (File) this.d;
-                nv0Var.saveWebArchive(file.getAbsolutePath(), false, new lxc(rxcVar, nv0Var, file, (a) this.e, (byte) 1));
-                return;
-            case 1:
-                rxc rxcVar2 = (rxc) this.b;
-                nv0 nv0Var2 = (nv0) this.c;
-                File file2 = (File) this.d;
-                a aVar = (a) this.e;
-                nv0Var2.evaluateJavascript(hl.v2(null, R.raw.open_collapsed).replace("$OPEN$", "false"), new vu0());
-                try {
-                    lyc lycVar = new lyc(file2);
-                    rxcVar2.b = lycVar;
-                    if (!((ArrayList) lycVar.c).isEmpty()) {
-                        aVar.a(((ni6) ((ArrayList) rxcVar2.b.c).get(0)).a());
-                        return;
-                    }
-                } catch (Exception e) {
-                    cc4.g(e, true);
-                }
-                aVar.a(null);
-                return;
-            default:
-                pyc pycVar = (pyc) this.b;
-                jwc jwcVar = (jwc) this.c;
-                WebView webView = (WebView) this.d;
-                cv5 cv5Var = (cv5) this.e;
-                String str = (String) obj;
-                hl.r(jwcVar);
-                synchronized (pycVar.a) {
-                    if (pycVar.u || pycVar.o != webView || pycVar.p != cv5Var || pycVar.r) {
-                        return;
-                    }
-                    if (!"true".equals(str)) {
-                        cc4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
-                        pycVar.q();
-                        return;
-                    } else {
-                        if (!pycVar.j(webView)) {
-                            pycVar.h();
-                            return;
-                        }
-                        pycVar.s = false;
-                        pycVar.r = true;
-                        cc4.b("WEB proxy: Base64 bridge ready");
-                        pycVar.n(16, 0, new byte[]{1});
-                        return;
-                    }
-                }
+    public final kxc a(float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            this.e = SystemClock.uptimeMillis();
         }
+        kxc kxcVar = new kxc();
+        kxcVar.l = 1.0f;
+        kxcVar.a = f2;
+        kxcVar.b = f3;
+        double d = f4;
+        kxcVar.c = ((float) Math.cos(d)) * f5;
+        kxcVar.d = ((float) Math.sin(d)) * f5;
+        kxcVar.e = f6;
+        kxcVar.f = f7;
+        kxcVar.g = f8;
+        kxcVar.k = f[this.b.nextInt(6)];
+        kxcVar.h = e(0.0f, 90.0f);
+        kxcVar.i = e(-180.0f, 180.0f);
+        arrayList.add(kxcVar);
+        return kxcVar;
+    }
+
+    public final void b(float f2, float f3) {
+        float f4 = hm.p;
+        for (int i = 0; i < 28; i++) {
+            a(f2, f3, e(0.0f, 6.2831855f), e(60.0f, 300.0f) * f4, e(2.5f, 6.0f) * f4, e(0.5f, 0.9f), 3.0f);
+        }
+    }
+
+    public final void c(Canvas canvas) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        float min = Math.min(0.033f, (uptimeMillis - this.e) / 1000.0f);
+        this.e = uptimeMillis;
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            kxc kxcVar = (kxc) arrayList.get(size);
+            float f2 = kxcVar.j + min;
+            kxcVar.j = f2;
+            if (f2 >= 0.0f) {
+                if (f2 >= kxcVar.f) {
+                    arrayList.remove(size);
+                } else {
+                    float exp = (float) Math.exp((-kxcVar.g) * min);
+                    float f3 = kxcVar.c * exp;
+                    kxcVar.c = f3;
+                    float f4 = kxcVar.d * exp;
+                    kxcVar.d = f4;
+                    kxcVar.a = (f3 * min) + kxcVar.a;
+                    kxcVar.b = (f4 * min) + kxcVar.b;
+                    kxcVar.h = (kxcVar.i * min) + kxcVar.h;
+                    float f5 = kxcVar.j / kxcVar.f;
+                    float max = Math.max(0.0f, Math.min(1.0f, (f5 - 0.35f) / 0.65f));
+                    float min2 = (1.0f - ((3.0f - (max * 2.0f)) * (max * max))) * Math.min(1.0f, 8.0f * f5) * kxcVar.l;
+                    float B = yqb.B(f5, 0.5f, 1.0f, kxcVar.e);
+                    int save = canvas.save();
+                    canvas.translate(kxcVar.a, kxcVar.b);
+                    canvas.rotate(kxcVar.h);
+                    canvas.scale(B, B);
+                    int i = kxcVar.k;
+                    Paint paint = this.c;
+                    paint.setColor(i);
+                    paint.setAlpha(Math.round(20.4f * min2));
+                    canvas.drawCircle(0.0f, 0.0f, 1.4f, paint);
+                    paint.setAlpha(Math.round(min2 * 255.0f));
+                    canvas.drawPath(this.d, paint);
+                    canvas.restoreToCount(save);
+                }
+            }
+        }
+    }
+
+    public final boolean d() {
+        return !this.a.isEmpty();
+    }
+
+    public final float e(float f2, float f3) {
+        return te4.A(f3, f2, this.b.nextFloat(), f2);
+    }
+
+    public final void f() {
+        this.a.clear();
+        float f2 = hm.p;
+        for (int i = 0; i < 48; i++) {
+            int i2 = -1;
+            while (i2 <= 1) {
+                lxc lxcVar = this;
+                kxc a = lxcVar.a(0.0f, (this.e(-3.0f, 3.0f) * f2) + 0.0f, this.e(-0.6f, 0.6f) + (i2 < 0 ? 3.1415927f : 0.0f), this.e(150.0f, 310.0f) * f2, this.e(1.3f, 3.2f) * f2, this.e(0.65f, 1.05f), 1.8f);
+                a.k = -6562049;
+                a.l = lxcVar.e(0.3f, 1.0f);
+                a.j = (-i) * 0.006f;
+                i2 += 2;
+                this = lxcVar;
+            }
+        }
+    }
+
+    public final void g(float f2, float f3) {
+        float f4 = hm.p;
+        a(f2, f3, e(0.0f, 6.2831855f), e(0.0f, 28.0f) * f4, e(1.5f, 3.5f) * f4, e(0.35f, 0.6f), 2.0f);
     }
 }

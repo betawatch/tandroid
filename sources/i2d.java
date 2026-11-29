@@ -1,115 +1,34 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public class i2d {
-    public static final l2d b;
-    public final l2d a;
+public final class i2d extends dp {
+    public final /* synthetic */ byte e;
 
-    static {
-        int i = Build.VERSION.SDK_INT;
-        b = (i >= 34 ? new a2d() : i >= 30 ? new z1d() : i >= 29 ? new y1d() : new x1d()).b().a.a().a.b().a.c();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ i2d(String str, String str2, byte b) {
+        super(str, str2, (byte) 2);
+        this.e = b;
     }
 
-    public i2d(l2d l2dVar) {
-        this.a = l2dVar;
-    }
-
-    public l2d a() {
-        return this.a;
-    }
-
-    public l2d b() {
-        return this.a;
-    }
-
-    public l2d c() {
-        return this.a;
-    }
-
-    public cp3 e() {
-        return null;
-    }
-
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // ep
+    public final boolean b() {
+        switch (this.e) {
+            case 0:
+                if (!super.b() || !j2d.a("MULTI_PROCESS")) {
+                    return false;
+                }
+                boolean z = g2d.a;
+                if (j2d.b.b()) {
+                    return k2d.a.getStatics().isMultiProcessEnabled();
+                }
+                xjc.f("This method is not supported by the current version of the framework and the current WebView APK");
+                return false;
+            default:
+                if (j2d.a("MULTI_PROFILE")) {
+                    return super.b();
+                }
+                return false;
         }
-        if (!(obj instanceof i2d)) {
-            return false;
-        }
-        i2d i2dVar = (i2d) obj;
-        return o() == i2dVar.o() && n() == i2dVar.n() && Objects.equals(k(), i2dVar.k()) && Objects.equals(i(), i2dVar.i()) && Objects.equals(e(), i2dVar.e());
-    }
-
-    public mq5 f(int i) {
-        return mq5.e;
-    }
-
-    public mq5 g(int i) {
-        if ((i & 8) == 0) {
-            return mq5.e;
-        }
-        lq5.j("Unable to query the maximum insets for IME");
-        return null;
-    }
-
-    public mq5 h() {
-        return k();
-    }
-
-    public int hashCode() {
-        return Objects.hash(Boolean.valueOf(o()), Boolean.valueOf(n()), k(), i(), e());
-    }
-
-    public mq5 i() {
-        return mq5.e;
-    }
-
-    public mq5 j() {
-        return k();
-    }
-
-    public mq5 k() {
-        return mq5.e;
-    }
-
-    public mq5 l() {
-        return k();
-    }
-
-    public l2d m(int i, int i2, int i3, int i4) {
-        return b;
-    }
-
-    public boolean n() {
-        return false;
-    }
-
-    public boolean o() {
-        return false;
-    }
-
-    public boolean p(int i) {
-        return true;
-    }
-
-    public void d(View view) {
-    }
-
-    public void q(mq5[] mq5VarArr) {
-    }
-
-    public void r(l2d l2dVar) {
-    }
-
-    public void s(mq5 mq5Var) {
-    }
-
-    public void t(int i) {
     }
 }

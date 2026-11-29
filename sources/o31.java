@@ -1,116 +1,119 @@
 // default package
 
-import android.util.SparseArray;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class o31 implements g84 {
-    public static final v11 s = new v11();
-    public final e84 a;
-    public final int b;
-    public final ko4 c;
-    public final SparseArray d = new SparseArray();
-    public boolean e;
-    public lh2 f;
-    public long h;
-    public zy9 n;
-    public ko4[] r;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public class o31 extends View {
+    public final Paint a;
+    public long b;
+    public int c;
+    public String d;
+    public int e;
+    public StaticLayout f;
+    public StaticLayout h;
+    public int n;
+    public float r;
+    public final TextPaint s;
+    public long w;
+    public final RectF x;
 
-    public o31(e84 e84Var, int i, ko4 ko4Var) {
-        this.a = e84Var;
-        this.b = i;
-        this.c = ko4Var;
+    public o31(Context context, wqb wqbVar) {
+        super(context);
+        this.r = 1.0f;
+        this.x = new RectF();
+        TextPaint textPaint = new TextPaint(1);
+        this.s = textPaint;
+        textPaint.setTextSize(hm.L(12.0f));
+        textPaint.setTypeface(hm.n1("fonts/num.otf"));
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(hm.L(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        setColor(brb.v0(brb.yj, wqbVar));
     }
 
-    @Override // g84
-    public final void D() {
-        SparseArray sparseArray = this.d;
-        ko4[] ko4VarArr = new ko4[sparseArray.size()];
-        for (int i = 0; i < sparseArray.size(); i++) {
-            ko4 ko4Var = ((m31) sparseArray.valueAt(i)).d;
-            ko4Var.getClass();
-            ko4VarArr[i] = ko4Var;
-        }
-        this.r = ko4VarArr;
-    }
-
-    public final sh2 a() {
-        zy9 zy9Var = this.n;
-        if (zy9Var instanceof sh2) {
-            return (sh2) zy9Var;
-        }
-        if (zy9Var instanceof tl6) {
-            return ((tl6) zy9Var).a;
-        }
-        return null;
-    }
-
-    public final void b(lh2 lh2Var, long j, long j2) {
-        this.f = lh2Var;
-        this.h = j2;
-        boolean z = this.e;
-        e84 e84Var = this.a;
-        if (!z) {
-            e84Var.f(this);
-            if (j != -9223372036854775807L) {
-                e84Var.d(0L, j);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int ceil = this.b > 0 ? (int) Math.ceil(r2 / 1000.0f) : 0;
+        float L = hm.L(1.0f);
+        float L2 = hm.L(1.0f);
+        float measuredWidth = getMeasuredWidth() - hm.L(1.0f);
+        float measuredHeight = getMeasuredHeight() - hm.L(1.0f);
+        RectF rectF = this.x;
+        rectF.set(L, L2, measuredWidth, measuredHeight);
+        int i = this.c;
+        TextPaint textPaint = this.s;
+        if (i != ceil) {
+            this.c = ceil;
+            this.d = String.valueOf(Math.max(0, ceil));
+            StaticLayout staticLayout = this.f;
+            if (staticLayout != null) {
+                this.h = staticLayout;
+                this.r = 0.0f;
+                this.n = this.e;
             }
-            this.e = true;
-            return;
+            this.e = (int) Math.ceil(textPaint.measureText(r2));
+            this.f = new StaticLayout(this.d, textPaint, ConnectionsManager.DEFAULT_DATACENTER_ID, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
         }
-        if (j == -9223372036854775807L) {
-            j = 0;
-        }
-        e84Var.d(0L, j);
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.d;
-            if (i >= sparseArray.size()) {
-                return;
-            }
-            m31 m31Var = (m31) sparseArray.valueAt(i);
-            if (lh2Var == null) {
-                m31Var.e = m31Var.c;
+        float f = this.r;
+        if (f < 1.0f) {
+            float f2 = f + 0.10666667f;
+            this.r = f2;
+            if (f2 > 1.0f) {
+                this.r = 1.0f;
             } else {
-                m31Var.f = j2;
-                x1c V = lh2Var.V(m31Var.a);
-                m31Var.e = V;
-                ko4 ko4Var = m31Var.d;
-                if (ko4Var != null) {
-                    V.g(ko4Var);
-                }
+                invalidate();
             }
-            i++;
         }
+        int alpha = textPaint.getAlpha();
+        if (this.h != null) {
+            float f3 = this.r;
+            if (f3 < 1.0f) {
+                textPaint.setAlpha((int) ((1.0f - f3) * alpha));
+                canvas.save();
+                canvas.translate(rectF.centerX() - (this.n / 2.0f), ((hm.L(10.0f) * this.r) + (rectF.centerY() - (this.h.getHeight() / 2.0f))) - hm.L(0.5f));
+                this.h.draw(canvas);
+                textPaint.setAlpha(alpha);
+                canvas.restore();
+            }
+        }
+        if (this.f != null) {
+            float f4 = this.r;
+            if (f4 != 1.0f) {
+                textPaint.setAlpha((int) (alpha * f4));
+            }
+            canvas.save();
+            canvas.translate(rectF.centerX() - (this.e / 2.0f), ow6.B(1.0f, this.r, hm.L(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - hm.L(0.5f));
+            this.f.draw(canvas);
+            if (this.r != 1.0f) {
+                textPaint.setAlpha(alpha);
+            }
+            canvas.restore();
+        }
+        canvas.drawArc(rectF, -90.0f, (Math.max(0L, this.b) / 5000.0f) * (-360.0f), false, this.a);
+        if (this.w != 0) {
+            long currentTimeMillis = System.currentTimeMillis();
+            this.b -= currentTimeMillis - this.w;
+            this.w = currentTimeMillis;
+        } else {
+            this.w = System.currentTimeMillis();
+        }
+        invalidate();
     }
 
-    @Override // g84
-    public final x1c e0(int i, int i2) {
-        SparseArray sparseArray = this.d;
-        m31 m31Var = (m31) sparseArray.get(i);
-        if (m31Var == null) {
-            yve.p(this.r == null);
-            m31Var = new m31(i, i2, i2 == this.b ? this.c : null);
-            lh2 lh2Var = this.f;
-            long j = this.h;
-            if (lh2Var == null) {
-                m31Var.e = m31Var.c;
-            } else {
-                m31Var.f = j;
-                x1c V = lh2Var.V(i2);
-                m31Var.e = V;
-                ko4 ko4Var = m31Var.d;
-                if (ko4Var != null) {
-                    V.g(ko4Var);
-                }
-            }
-            sparseArray.put(i, m31Var);
-        }
-        return m31Var;
-    }
-
-    @Override // g84
-    public final void m0(zy9 zy9Var) {
-        this.n = zy9Var;
+    public void setColor(int i) {
+        this.s.setColor(i);
+        this.a.setColor(i);
     }
 }

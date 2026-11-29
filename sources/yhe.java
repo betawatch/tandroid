@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
 /* loaded from: classes.dex */
-public final class yhe implements zq7 {
-    public static final yhe a = new yhe();
-
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class yhe {
+    public static hfe a(int i) {
+        if (i == 0) {
+            return hfe.b;
         }
-        throw null;
+        if (i == 1) {
+            return hfe.c;
+        }
+        if (i == 2) {
+            return hfe.d;
+        }
+        if (i == 3) {
+            return hfe.e;
+        }
+        if (i != 4) {
+            return null;
+        }
+        return hfe.f;
     }
 }

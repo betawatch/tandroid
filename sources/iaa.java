@@ -1,27 +1,39 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
 public final class iaa {
-    public static final iaa a;
-    public static final iaa b;
-    public static final /* synthetic */ iaa[] c;
-
-    static {
-        iaa iaaVar = new iaa("CRASHLYTICS", 0);
-        a = iaaVar;
-        iaa iaaVar2 = new iaa("PERFORMANCE", 1);
-        b = iaaVar2;
-        c = new iaa[]{iaaVar, iaaVar2, new iaa("MATT_SAYS_HI", 2)};
-    }
-
-    public static iaa valueOf(String str) {
-        return (iaa) Enum.valueOf(iaa.class, str);
-    }
-
-    public static iaa[] values() {
-        return (iaa[]) c.clone();
-    }
+    public long A;
+    public int B;
+    public Uri a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public TLRPC.Photo g;
+    public int h;
+    public ArrayList i;
+    public ArrayList j;
+    public qhc k;
+    public pq6 l;
+    public TLRPC.BotInlineResult m;
+    public HashMap n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public TLRPC.VideoSize v;
+    public long w;
+    public boolean x;
+    public lq6 y;
+    public long z;
 }

@@ -1,77 +1,71 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import android.widget.HorizontalScrollView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class lj9 extends a8c {
-    public static final /* synthetic */ int b = 0;
+public final class lj9 extends HorizontalScrollView {
+    public final wn3 a;
+    public final mn b;
+    public final mn c;
+    public final /* synthetic */ qj9 d;
 
-    static {
-        a8c.h(new lj9());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lj9(qj9 qj9Var, Context context) {
+        super(context);
+        this.d = qj9Var;
+        this.a = new wn3((byte) 8);
+        r53 r53Var = r53.h;
+        this.b = new mn(300L, this, r53Var);
+        this.c = new mn(300L, this, r53Var);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0021, code lost:
-    
-        if ((r2 instanceof org.telegram.tgnet.tl.TL_iv.pageBlockSlideshow) == false) goto L10;
-     */
-    @Override // a8c
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        mj9 mj9Var = (mj9) view;
-        mk0 mk0Var = (mk0) b8cVar.H;
-        ii9 ii9Var = (ii9) b8cVar.I;
-        ArrayList arrayList = mj9Var.E;
-        mj9Var.a = mk0Var;
-        mj9Var.O = ii9Var;
-        mj9Var.c(mk0Var);
-        if (mk0Var != null) {
-            mk0 mk0Var2 = mj9Var.a;
-            if (mk0Var2 != null) {
-                TL_iv.PageBlock pageBlock = mk0Var2.b;
-                if (!(pageBlock instanceof TL_iv.pageBlockCollage)) {
-                }
-            }
-            if (mk0Var.g == null) {
-                mk0Var.g = new p07();
-            }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(canScrollHorizontally(-1));
+        float d2 = this.c.d(canScrollHorizontally(1));
+        if (d > 0.0f || d2 > 0.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), op7.d4, 31);
+        } else {
+            canvas2 = canvas;
         }
-        mj9Var.p();
-        mj9Var.w.b();
-        if (mj9Var.a0 >= arrayList.size()) {
-            mj9Var.a0 = Math.max(0, arrayList.size() - 1);
+        super.dispatchDraw(canvas2);
+        if (d > 0.0f || d2 > 0.0f) {
+            canvas2.save();
+            wn3 wn3Var = this.a;
+            if (d > 0.0f) {
+                RectF rectF = hm.P;
+                rectF.set(getScrollX(), 0.0f, hm.L(48.0f) + getScrollX(), getHeight());
+                wn3Var.r(canvas2, rectF, 0, d);
+            }
+            if (d2 > 0.0f) {
+                RectF rectF2 = hm.P;
+                rectF2.set((getWidth() + getScrollX()) - hm.L(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
+                wn3Var.r(canvas2, rectF2, 2, d2);
+            }
+            canvas2.restore();
         }
-        mj9Var.b0 = 0.0f;
-        mj9Var.V.e(true, mj9Var.n() ? 1.0f : 0.0f);
-        mj9Var.q(false);
-        mj9Var.requestLayout();
-        mj9Var.invalidate();
     }
 
-    @Override // a8c
-    public final boolean c(b8c b8cVar, b8c b8cVar2) {
-        return b8cVar.d == b8cVar2.d;
-    }
-
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        mj9 mj9Var = new mj9(context, vnbVar);
-        mj9Var.setBackground(new vg9(aob.v0(aob.d6, vnbVar)));
-        return mj9Var;
-    }
-
-    @Override // a8c
-    public final boolean e(b8c b8cVar, b8c b8cVar2) {
-        return b8cVar.d == b8cVar2.d;
-    }
-
-    @Override // a8c
-    public final boolean f() {
-        return false;
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        if (mode == 1073741824) {
+            super.onMeasure(i, i2);
+            return;
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+        int measuredWidth = getMeasuredWidth();
+        int i3 = this.d.l0;
+        if (mode == Integer.MIN_VALUE) {
+            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+        }
+        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
     }
 }

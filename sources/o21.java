@@ -1,119 +1,65 @@
 // default package
 
+import android.app.Dialog;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Build;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public class o21 extends View {
-    public final Paint a;
-    public long b;
-    public int c;
-    public String d;
-    public int e;
-    public StaticLayout f;
-    public StaticLayout h;
-    public int n;
-    public float r;
-    public final TextPaint s;
-    public long w;
-    public final RectF x;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class o21 extends Dialog {
+    public final n21 a;
+    public final WindowManager.LayoutParams b;
 
-    public o21(Context context, vnb vnbVar) {
+    public o21(Context context, oz ozVar) {
         super(context);
-        this.r = 1.0f;
-        this.x = new RectF();
-        TextPaint textPaint = new TextPaint(1);
-        this.s = textPaint;
-        textPaint.setTextSize(hl.L(12.0f));
-        textPaint.setTypeface(hl.n1("fonts/num.otf"));
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.L(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        setColor(aob.v0(aob.yj, vnbVar));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int ceil = this.b > 0 ? (int) Math.ceil(r2 / 1000.0f) : 0;
-        float L = hl.L(1.0f);
-        float L2 = hl.L(1.0f);
-        float measuredWidth = getMeasuredWidth() - hl.L(1.0f);
-        float measuredHeight = getMeasuredHeight() - hl.L(1.0f);
-        RectF rectF = this.x;
-        rectF.set(L, L2, measuredWidth, measuredHeight);
-        int i = this.c;
-        TextPaint textPaint = this.s;
-        if (i != ceil) {
-            this.c = ceil;
-            this.d = String.valueOf(Math.max(0, ceil));
-            StaticLayout staticLayout = this.f;
-            if (staticLayout != null) {
-                this.h = staticLayout;
-                this.r = 0.0f;
-                this.n = this.e;
-            }
-            this.e = (int) Math.ceil(textPaint.measureText(r2));
-            this.f = new StaticLayout(this.d, textPaint, ConnectionsManager.DEFAULT_DATACENTER_ID, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        }
-        float f = this.r;
-        if (f < 1.0f) {
-            float f2 = f + 0.10666667f;
-            this.r = f2;
-            if (f2 > 1.0f) {
-                this.r = 1.0f;
-            } else {
-                invalidate();
-            }
-        }
-        int alpha = textPaint.getAlpha();
-        if (this.h != null) {
-            float f3 = this.r;
-            if (f3 < 1.0f) {
-                textPaint.setAlpha((int) ((1.0f - f3) * alpha));
-                canvas.save();
-                canvas.translate(rectF.centerX() - (this.n / 2.0f), ((hl.L(10.0f) * this.r) + (rectF.centerY() - (this.h.getHeight() / 2.0f))) - hl.L(0.5f));
-                this.h.draw(canvas);
-                textPaint.setAlpha(alpha);
-                canvas.restore();
-            }
-        }
-        if (this.f != null) {
-            float f4 = this.r;
-            if (f4 != 1.0f) {
-                textPaint.setAlpha((int) (alpha * f4));
-            }
-            canvas.save();
-            canvas.translate(rectF.centerX() - (this.e / 2.0f), qu6.B(1.0f, this.r, hl.L(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - hl.L(0.5f));
-            this.f.draw(canvas);
-            if (this.r != 1.0f) {
-                textPaint.setAlpha(alpha);
-            }
-            canvas.restore();
-        }
-        canvas.drawArc(rectF, -90.0f, (Math.max(0L, this.b) / 5000.0f) * (-360.0f), false, this.a);
-        if (this.w != 0) {
-            long currentTimeMillis = System.currentTimeMillis();
-            this.b -= currentTimeMillis - this.w;
-            this.w = currentTimeMillis;
+        hm.S(getWindow());
+        n21 n21Var = new n21(this, context);
+        this.a = n21Var;
+        setContentView(n21Var, new ViewGroup.LayoutParams(-1, -1));
+        zg0 zg0Var = new zg0(this, (byte) 19);
+        WeakHashMap weakHashMap = lkc.a;
+        dkc.i(n21Var, zg0Var);
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 30) {
+            n21Var.setSystemUiVisibility(1792);
         } else {
-            this.w = System.currentTimeMillis();
+            n21Var.setSystemUiVisibility(1280);
         }
-        invalidate();
+        n21Var.setTag(R.id.bulletin_delegate_tag, new s20(ozVar, (byte) 2));
+        try {
+            Window window = getWindow();
+            window.setWindowAnimations(R.style.DialogNoAnimation);
+            window.setBackgroundDrawable(null);
+            WindowManager.LayoutParams attributes = window.getAttributes();
+            this.b = attributes;
+            attributes.width = -1;
+            attributes.height = -1;
+            attributes.gravity = 51;
+            attributes.dimAmount = 0.0f;
+            attributes.format = -3;
+            attributes.flags = ((attributes.flags & (-3)) | (-1946091240)) & (-1025);
+            if (i >= 28) {
+                attributes.layoutInDisplayCutoutMode = 1;
+            }
+            window.setAttributes(attributes);
+            hm.i3(this, hm.B(brb.w0(null, brb.a7, false)) > 0.721f);
+        } catch (Exception unused) {
+        }
     }
 
-    public void setColor(int i) {
-        this.s.setColor(i);
-        this.a.setColor(i);
+    public static n21 a(Context context) {
+        return new o21(context, null).a;
+    }
+
+    @Override // android.app.Dialog
+    public final void show() {
+        if (hm.K1(getContext())) {
+            super.show();
+        }
     }
 }

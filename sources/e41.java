@@ -1,64 +1,79 @@
 // default package
 
-import android.content.Context;
-import android.text.Editable;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class e41 extends zt3 {
-    public final /* synthetic */ byte F;
-    public final /* synthetic */ g41 G;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class e41 {
+    public static final byte[] a = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 43, 47};
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e41(g41 g41Var, Context context, String str, int i, vnb vnbVar, byte b) {
-        super(context, str, false, false, i, vnbVar);
-        this.F = b;
-        switch (b) {
-            case 1:
-                this.G = g41Var;
-                super(context, str, true, false, i, vnbVar);
-                break;
-            default:
-                this.G = g41Var;
-                break;
+    public static String a(byte[] bArr) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        if (bArr == 0) {
+            return null;
         }
+        int length = (((((bArr.length << 3) + 5) / 6) + 3) / 4) << 2;
+        StringBuilder sb = new StringBuilder(length);
+        int i5 = 0;
+        while (true) {
+            int i6 = i5 / 8;
+            if (bArr.length <= i6) {
+                i2 = -1;
+            } else {
+                int i7 = bArr.length - 1 == i6 ? 0 : bArr[i6 + 1];
+                int i8 = (i5 % 24) / 6;
+                if (i8 != 0) {
+                    if (i8 == 1) {
+                        i3 = (bArr[i6] << 4) & 48;
+                        i4 = (i7 >> 4) & 15;
+                    } else if (i8 == 2) {
+                        i3 = (bArr[i6] << 2) & 60;
+                        i4 = (i7 >> 6) & 3;
+                    } else if (i8 != 3) {
+                        i2 = 0;
+                    } else {
+                        i = bArr[i6];
+                    }
+                    i2 = i3 | i4;
+                } else {
+                    i = bArr[i6] >> 2;
+                }
+                i2 = i & 63;
+            }
+            if (i2 < 0) {
+                break;
+            }
+            sb.append((char) a[i2]);
+            i5 += 6;
+        }
+        for (int length2 = sb.length(); length2 < length; length2++) {
+            sb.append('=');
+        }
+        return sb.toString();
     }
 
-    @Override // zt3
-    public final void a(boolean z) {
-        wa waVar;
-        wa waVar2;
-        byte b = this.F;
-        g41 g41Var = this.G;
-        switch (b) {
-            case 0:
-                if (z && (waVar = g41Var.a) != null) {
-                    waVar.A0(2);
-                    break;
-                }
-                break;
-            default:
-                if (z && (waVar2 = g41Var.a) != null) {
-                    waVar2.A0(3);
-                    break;
-                }
-                break;
+    public static bc9 b(gt4 gt4Var, ArrayList arrayList) {
+        hq5 p = kq5.p();
+        for (int i = 0; i < arrayList.size(); i++) {
+            Bundle bundle = (Bundle) arrayList.get(i);
+            bundle.getClass();
+            p.c(gt4Var.apply(bundle));
         }
+        return p.f();
     }
 
-    @Override // zt3
-    public final void b(Editable editable) {
-        byte b = this.F;
-        g41 g41Var = this.G;
-        switch (b) {
-            case 0:
-                g41Var.n.c(g41Var.s.getText().toString(), g41Var.w.getText().toString());
-                g41Var.f0(true);
-                break;
-            default:
-                g41Var.n.c(g41Var.s.getText().toString(), g41Var.w.getText().toString());
-                g41Var.f0(true);
-                break;
+    public static ArrayList c(Collection collection, gt4 gt4Var) {
+        ArrayList arrayList = new ArrayList(collection.size());
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            arrayList.add((Bundle) gt4Var.apply(it.next()));
         }
+        return arrayList;
     }
 }

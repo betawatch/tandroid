@@ -1,6 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class b5c extends Exception {
+public final class b5c {
+    public static final b5c d = new b5c(new t02());
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+
+    static {
+        String str = ifc.a;
+        e = "1";
+        f = "2";
+        g = "3";
+    }
+
+    public b5c(t02 t02Var) {
+        this.a = t02Var.a;
+        this.b = t02Var.b;
+        this.c = t02Var.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && b5c.class == obj.getClass()) {
+            b5c b5cVar = (b5c) obj;
+            if (this.a == b5cVar.a && this.b == b5cVar.b && this.c == b5cVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
+    }
 }

@@ -1,37 +1,16 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v81 implements ncc, occ, nr7 {
-    public final /* synthetic */ i91 a;
+public final class v81 {
+    public final String a;
+    public final byte b;
+    public final i81 c;
 
-    public /* synthetic */ v81(i91 i91Var) {
-        this.a = i91Var;
-    }
-
-    @Override // nr7
-    public final l2d S(View view, l2d l2dVar) {
-        return this.a.onInsetsInternal(view, l2dVar);
-    }
-
-    @Override // occ
-    public final Boolean e(b8c b8cVar, View view, Integer num, Float f, Float f2) {
-        boolean z;
-        Object obj = b8cVar.H;
-        if (obj instanceof f91) {
-            this.a.Z(((f91) obj).c, (e91) view);
-            z = true;
-        } else {
-            z = false;
-        }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // ncc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.i0((b8c) obj, (View) obj2);
+    /* JADX WARN: Multi-variable type inference failed */
+    public v81(String str, int i, i81 i81Var) {
+        this.a = str;
+        this.b = i;
+        this.c = i81Var;
     }
 }

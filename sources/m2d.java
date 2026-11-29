@@ -1,77 +1,15 @@
 // default package
 
-import android.view.View;
-import android.view.Window;
-import org.telegram.tgnet.TLObject;
+import android.webkit.WebView;
+import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
+import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public class m2d extends c3f {
-    public final Window a;
-    public final ve9 b;
+public interface m2d {
+    String[] O0();
 
-    public m2d(Window window, ve9 ve9Var) {
-        this.a = window;
-        this.b = ve9Var;
-    }
+    WebViewProviderBoundaryInterface createWebView(WebView webView);
 
-    @Override // c3f
-    public final void a() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i == 1) {
-                    f(4);
-                } else if (i == 2) {
-                    f(2);
-                } else if (i == 8) {
-                    ((pq8) this.b.b).q();
-                }
-            }
-        }
-    }
-
-    @Override // c3f
-    public final void c(boolean z) {
-        if (!z) {
-            g(TLObject.FLAG_13);
-            return;
-        }
-        Window window = this.a;
-        window.clearFlags(67108864);
-        window.addFlags(TLObject.FLAG_31);
-        f(TLObject.FLAG_13);
-    }
-
-    @Override // c3f
-    public final void d() {
-        this.a.getDecorView().setTag(356039078, 2);
-        g(2048);
-        f(TLObject.FLAG_12);
-    }
-
-    @Override // c3f
-    public final void e() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i == 1) {
-                    g(4);
-                    this.a.clearFlags(1024);
-                } else if (i == 2) {
-                    g(2);
-                } else if (i == 8) {
-                    ((pq8) this.b.b).t();
-                }
-            }
-        }
-    }
-
-    public final void f(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void g(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
-    }
+    StaticsBoundaryInterface getStatics();
 }

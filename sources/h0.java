@@ -13,7 +13,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final class h0 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -51,7 +51,7 @@ public final class h0 extends AnimatorListenerAdapter {
                 break;
             case 1:
                 t1 t1Var = (t1) obj;
-                ((qr8) t1Var).f0.e.c.r = false;
+                ((fu8) t1Var).f0.e.c.r = false;
                 FrameLayout frameLayout = t1Var.K;
                 if (frameLayout.getBackground() == null) {
                     frameLayout.setBackground(t1Var.L);
@@ -69,14 +69,14 @@ public final class h0 extends AnimatorListenerAdapter {
                 int itemsCount = actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount();
                 for (int i = 0; i < itemsCount; i++) {
                     View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i);
-                    if (!(childAt instanceof k8)) {
+                    if (!(childAt instanceof j8)) {
                         childAt.setTranslationY(0.0f);
                         childAt.setAlpha(childAt.isEnabled() ? 1.0f : 0.5f);
                     }
                 }
                 break;
             case 4:
-                ((bv2) obj).run();
+                ((hw2) obj).run();
                 break;
             case 5:
                 hb hbVar = (hb) obj;
@@ -86,73 +86,84 @@ public final class h0 extends AnimatorListenerAdapter {
                 }
                 break;
             case 6:
-                HashMap hashMap = hl.l0;
+                jc jcVar = (jc) obj;
+                if (jcVar.d == animator) {
+                    jcVar.d = null;
+                    jcVar.a();
+                    break;
+                }
+                break;
+            case 7:
+                ((sc) obj).h = 0.0f;
+                break;
+            case 8:
+                HashMap hashMap = hm.l0;
                 if (hashMap != null) {
                     hashMap.remove((Window) obj);
                     break;
                 }
                 break;
-            case 7:
-                rm rmVar = (rm) obj;
-                rmVar.d = null;
-                rmVar.b.clear();
+            case 9:
+                rn rnVar = (rn) obj;
+                rnVar.d = null;
+                rnVar.b.clear();
                 break;
-            case 8:
+            case 10:
                 AnimatedPhoneNumberEditText animatedPhoneNumberEditText = (AnimatedPhoneNumberEditText) obj;
                 animatedPhoneNumberEditText.T1 = null;
                 animatedPhoneNumberEditText.R1.clear();
                 break;
-            case 9:
+            case 11:
                 super.onAnimationEnd(animator);
-                hn hnVar = (hn) obj;
-                hnVar.b();
-                hnVar.o = null;
-                hnVar.j = 0.0f;
-                hnVar.m = 0.0f;
-                hnVar.l = 0.0f;
-                hnVar.k = 0.0f;
-                hnVar.r = 0.0f;
-                hnVar.q = 0.0f;
-                hnVar.invalidateSelf();
-                Runnable runnable = hnVar.c0;
+                io ioVar = (io) obj;
+                ioVar.b();
+                ioVar.o = null;
+                ioVar.j = 0.0f;
+                ioVar.m = 0.0f;
+                ioVar.l = 0.0f;
+                ioVar.k = 0.0f;
+                ioVar.r = 0.0f;
+                ioVar.q = 0.0f;
+                ioVar.invalidateSelf();
+                Runnable runnable = ioVar.c0;
                 if (runnable != null) {
                     runnable.run();
                 }
-                hnVar.t = null;
-                CharSequence charSequence = hnVar.u;
+                ioVar.t = null;
+                CharSequence charSequence = ioVar.u;
                 if (charSequence != null) {
-                    hnVar.t(charSequence, true, hnVar.v);
-                    hnVar.u = null;
-                    hnVar.v = false;
+                    ioVar.t(charSequence, true, ioVar.v);
+                    ioVar.u = null;
+                    ioVar.v = false;
                     break;
                 } else {
-                    c1 c1Var = hnVar.J;
+                    c1 c1Var = ioVar.J;
                     if (c1Var != null) {
                         c1Var.run();
                         break;
                     }
                 }
                 break;
-            case 10:
-                fs fsVar = (fs) obj;
-                Button button = fsVar.n;
-                uv8 uv8Var = fsVar.f;
-                if (button == uv8Var) {
-                    fsVar.e.setVisibility(4);
+            case 12:
+                et etVar = (et) obj;
+                Button button = etVar.n;
+                jy8 jy8Var = etVar.f;
+                if (button == jy8Var) {
+                    etVar.e.setVisibility(4);
                     break;
                 } else {
-                    uv8Var.setVisibility(4);
+                    jy8Var.setVisibility(4);
                     break;
                 }
-            case 11:
+            case 13:
                 super.onAnimationEnd(animator);
-                dt dtVar = (dt) obj;
-                if (dtVar != null) {
-                    dtVar.run();
+                du duVar = (du) obj;
+                if (duVar != null) {
+                    duVar.run();
                     break;
                 }
                 break;
-            case 12:
+            case 14:
                 o oVar = (o) obj;
                 Runnable runnable2 = oVar.b0;
                 if (runnable2 != null) {
@@ -161,113 +172,106 @@ public final class h0 extends AnimatorListenerAdapter {
                     break;
                 }
                 break;
-            case 13:
-                tw twVar = (tw) obj;
-                twVar.x = 1.0f;
-                twVar.A();
-                twVar.t();
-                twVar.r();
-                twVar.a.e();
-                break;
-            case 14:
-                de0 de0Var = (de0) obj;
-                de0Var.setVisibility(8);
-                de0Var.setImageDrawable(null);
-                de0Var.setAlpha(1.0f);
-                break;
             case 15:
-                ob0 ob0Var = (ob0) ((ab0) obj).m1;
-                ob0Var.f = false;
-                ob0Var.e.setVisibility(8);
+                sx sxVar = (sx) obj;
+                sxVar.x = 1.0f;
+                sxVar.A();
+                sxVar.u();
+                sxVar.r();
+                sxVar.a.e();
                 break;
             case 16:
-                ((sb0) obj).setVisibility(8);
+                df0 df0Var = (df0) obj;
+                df0Var.setVisibility(8);
+                df0Var.setImageDrawable(null);
+                df0Var.setAlpha(1.0f);
                 break;
             case 17:
-                vb0 vb0Var = (vb0) obj;
-                vb0Var.c = false;
-                vb0Var.invalidate();
+                oc0 oc0Var = (oc0) ((ac0) obj).m1;
+                oc0Var.f = false;
+                oc0Var.e.setVisibility(8);
                 break;
             case 18:
-                ic0 ic0Var = (ic0) obj;
-                if (ic0Var.f != null) {
-                    ic0Var.e = 1.0f;
-                    ic0Var.k();
-                    if (ic0Var.g) {
-                        ic0Var.g = false;
-                        Runnable runnable3 = ic0Var.j;
+                ((sc0) obj).setVisibility(8);
+                break;
+            case 19:
+                vc0 vc0Var = (vc0) obj;
+                vc0Var.c = false;
+                vc0Var.invalidate();
+                break;
+            case 20:
+                id0 id0Var = (id0) obj;
+                if (id0Var.f != null) {
+                    id0Var.e = 1.0f;
+                    id0Var.k();
+                    if (id0Var.g) {
+                        id0Var.g = false;
+                        Runnable runnable3 = id0Var.j;
                         if (runnable3 != null) {
                             runnable3.run();
                         }
                     }
-                    ic0Var.d();
+                    id0Var.d();
                 }
-                ic0Var.f = null;
-                break;
-            case 19:
-                super.onAnimationEnd(animator);
-                pf0 pf0Var = (pf0) obj;
-                if (!pf0Var.j1) {
-                    pf0Var.v0 = false;
-                    pf0Var.u0.setVisibility(8);
-                    pf0Var.invalidate();
-                }
-                pf0Var.g0 = false;
-                break;
-            case 20:
-                mm0 mm0Var = (mm0) obj;
-                mm0Var.b = 1.0f;
-                mm0Var.invalidate();
+                id0Var.f = null;
                 break;
             case 21:
-                ((lo0) obj).i0.setVisibility(8);
+                super.onAnimationEnd(animator);
+                pg0 pg0Var = (pg0) obj;
+                if (!pg0Var.j1) {
+                    pg0Var.v0 = false;
+                    pg0Var.u0.setVisibility(8);
+                    pg0Var.invalidate();
+                }
+                pg0Var.g0 = false;
                 break;
             case 22:
-                super.onAnimationEnd(animator);
-                ((wo0) obj).x = null;
+                mn0 mn0Var = (mn0) obj;
+                mn0Var.b = 1.0f;
+                mn0Var.invalidate();
                 break;
             case 23:
-                ap0 ap0Var = (ap0) obj;
-                ap0Var.setVisibility(8);
-                ap0Var.a = null;
+                ((lp0) obj).i0.setVisibility(8);
                 break;
             case 24:
-                ((rv0) obj).s.setVisibility(8);
+                super.onAnimationEnd(animator);
+                ((wp0) obj).x = null;
                 break;
             case 25:
-                ((xw0) obj).F.setVisibility(8);
+                aq0 aq0Var = (aq0) obj;
+                aq0Var.setVisibility(8);
+                aq0Var.a = null;
                 break;
             case 26:
-                yx0 yx0Var = (yx0) obj;
-                if (yx0Var.G == animator) {
-                    yx0Var.H = yx0Var.I;
-                    Iterator it = yx0Var.J.iterator();
+                ((qw0) obj).s.setVisibility(8);
+                break;
+            case 27:
+                ((wx0) obj).F.setVisibility(8);
+                break;
+            case 28:
+                yy0 yy0Var = (yy0) obj;
+                if (yy0Var.G == animator) {
+                    yy0Var.H = yy0Var.I;
+                    Iterator it = yy0Var.J.iterator();
                     while (it.hasNext()) {
                         ((Runnable) it.next()).run();
                     }
                     break;
                 }
                 break;
-            case 27:
-                gy0 gy0Var = (gy0) obj;
-                yx0 yx0Var2 = gy0Var.a;
-                if (yx0Var2 != null) {
-                    yx0Var2.b = true;
-                    yx0Var2.invalidate();
+            default:
+                gz0 gz0Var = (gz0) obj;
+                yy0 yy0Var2 = gz0Var.a;
+                if (yy0Var2 != null) {
+                    yy0Var2.b = true;
+                    yy0Var2.invalidate();
                 }
-                gy0Var.W = gy0Var.V ? 1.0f : 0.0f;
-                gy0Var.invalidate();
-                if (!gy0Var.V) {
-                    gy0Var.S.clear();
+                gz0Var.W = gz0Var.V ? 1.0f : 0.0f;
+                gz0Var.invalidate();
+                if (!gz0Var.V) {
+                    gz0Var.S.clear();
                     break;
                 }
-                break;
-            case 28:
-            default:
-                super.onAnimationEnd(animator);
-                break;
-            case 29:
-                ((la1) obj).w = null;
                 break;
         }
     }
@@ -278,20 +282,10 @@ public final class h0 extends AnimatorListenerAdapter {
         Object obj = this.b;
         switch (b) {
             case 1:
-                ((qr8) ((t1) obj)).f0.e.c.r = true;
+                ((fu8) ((t1) obj)).f0.e.c.r = true;
                 break;
-            case 16:
-                ((sb0) obj).setVisibility(0);
-                break;
-            case 28:
-                j81 j81Var = (j81) obj;
-                for (int i = 0; i < j81Var.b.getChildCount(); i++) {
-                    g81 g81Var = (g81) j81Var.b.getChildAt(i);
-                    int i2 = j81Var.Q;
-                    int i3 = j81Var.R;
-                    int i4 = g81.E;
-                    g81Var.c(i2, i3);
-                }
+            case 18:
+                ((sc0) obj).setVisibility(0);
                 break;
             default:
                 super.onAnimationStart(animator);

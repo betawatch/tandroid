@@ -1,139 +1,160 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.UndoView;
+import android.content.pm.PackageManager;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.Build;
+import android.telephony.TelephonyManager;
+import android.util.SparseArray;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.util.Calendar;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.TimeZone;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class te1 extends p66 {
-    public final /* synthetic */ byte M;
-    public final /* synthetic */ Object N;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class te1 implements e8c {
+    public final dj4 a;
+    public final ConnectivityManager b;
+    public final Context c;
+    public final URL d;
+    public final wk2 e;
+    public final wk2 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ te1(byte b, Context context, Object obj) {
-        super(context, null);
-        this.M = b;
-        this.N = obj;
+    public te1(Context context, wk2 wk2Var, wk2 wk2Var2) {
+        ry5 ry5Var = new ry5();
+        h60 h60Var = h60.a;
+        ry5Var.a(bi0.class, h60Var);
+        ry5Var.a(y80.class, h60Var);
+        o60 o60Var = o60.a;
+        ry5Var.a(dg6.class, o60Var);
+        ry5Var.a(db0.class, o60Var);
+        i60 i60Var = i60.a;
+        ry5Var.a(ok2.class, i60Var);
+        ry5Var.a(z80.class, i60Var);
+        g60 g60Var = g60.a;
+        ry5Var.a(cl.class, g60Var);
+        ry5Var.a(w80.class, g60Var);
+        n60 n60Var = n60.a;
+        ry5Var.a(ag6.class, n60Var);
+        ry5Var.a(cb0.class, n60Var);
+        j60 j60Var = j60.a;
+        ry5Var.a(hr2.class, j60Var);
+        ry5Var.a(a90.class, j60Var);
+        m60 m60Var = m60.a;
+        ry5Var.a(g94.class, m60Var);
+        ry5Var.a(va0.class, m60Var);
+        l60 l60Var = l60.a;
+        ry5Var.a(f94.class, l60Var);
+        ry5Var.a(ua0.class, l60Var);
+        p60 p60Var = p60.a;
+        ry5Var.a(mn7.class, p60Var);
+        ry5Var.a(fb0.class, p60Var);
+        k60 k60Var = k60.a;
+        ry5Var.a(i84.class, k60Var);
+        ry5Var.a(ta0.class, k60Var);
+        ry5Var.d = true;
+        this.a = new dj4((Object) ry5Var, (byte) 10);
+        this.c = context;
+        this.b = (ConnectivityManager) context.getSystemService("connectivity");
+        this.d = b(q61.c);
+        this.e = wk2Var2;
+        this.f = wk2Var;
     }
 
-    @Override // p66
-    public final int a() {
-        switch (this.M) {
-            case 4:
-                return ((UndoView) this.N).a;
-            default:
-                return super.a();
+    public static URL b(String str) {
+        try {
+            return new URL(str);
+        } catch (MalformedURLException e) {
+            throw new IllegalArgumentException(b10.i("Invalid url: ", str), e);
         }
     }
 
-    @Override // p66
-    public final int c() {
-        switch (this.M) {
-            case 3:
-                Integer num = ((ilb) this.N).d;
-                if (num == null) {
-                    break;
-                } else {
-                    break;
-                }
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x00a8, code lost:
+    
+        if (((kn7) kn7.a.get(r0)) != null) goto L21;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x00b0  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x010f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final ra0 a(ra0 ra0Var) {
+        int type;
+        int subtype;
+        HashMap hashMap;
+        NetworkInfo activeNetworkInfo = this.b.getActiveNetworkInfo();
+        qa0 c = ra0Var.c();
+        int i = Build.VERSION.SDK_INT;
+        HashMap hashMap2 = (HashMap) c.h;
+        if (hashMap2 == null) {
+            okb.g("Property \"autoMetadata\" has not been set");
+            return null;
         }
-        return super.c();
-    }
-
-    @Override // p66, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.M;
-        Object obj = this.N;
-        switch (b) {
-            case 2:
-                super.onDraw(canvas);
-                ((sg2) obj).f();
-                break;
-            case 3:
-                ilb ilbVar = (ilb) obj;
-                ilbVar.b();
-                super.onDraw(canvas);
-                ilbVar.a();
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+        hashMap2.put("sdk-version", String.valueOf(i));
+        c.a("model", Build.MODEL);
+        c.a("hardware", Build.HARDWARE);
+        c.a("device", Build.DEVICE);
+        c.a("product", Build.PRODUCT);
+        c.a("os-uild", Build.ID);
+        c.a("manufacturer", Build.MANUFACTURER);
+        c.a("fingerprint", Build.FINGERPRINT);
+        Calendar.getInstance();
+        long offset = TimeZone.getDefault().getOffset(Calendar.getInstance().getTimeInMillis()) / 1000;
+        HashMap hashMap3 = (HashMap) c.h;
+        if (hashMap3 == null) {
+            okb.g("Property \"autoMetadata\" has not been set");
+            return null;
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r8v0, types: [android.widget.TextView, java.lang.Object, p66, te1] */
-    /* JADX WARN: Type inference failed for: r9v0, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r9v1, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r9v3, types: [android.text.SpannableStringBuilder] */
-    /* JADX WARN: Type inference failed for: r9v4, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r9v6, types: [android.text.SpannableStringBuilder] */
-    @Override // p66, android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        byte b = this.M;
-        Object obj = this.N;
-        int i = 0;
-        switch (b) {
-            case 0:
-                if (charSequence != 0) {
-                    charSequence = hl.S2(charSequence.toString());
-                    int indexOf = charSequence.toString().indexOf(10);
-                    if (indexOf >= 0) {
-                        charSequence.replace(indexOf, indexOf + 1, " ");
-                        charSequence.setSpan(new ho4(aob.p7, ((ue1) obj).e.getResourceProvider()), 0, indexOf, 33);
-                    }
-                    y7c[] y7cVarArr = (y7c[]) charSequence.getSpans(0, charSequence.length(), y7c.class);
-                    while (i < y7cVarArr.length) {
-                        charSequence.setSpan(new a31(this, (byte) 1), charSequence.getSpanStart(y7cVarArr[i]), charSequence.getSpanEnd(y7cVarArr[i]), 33);
-                        charSequence.removeSpan(y7cVarArr[i]);
-                        i++;
-                    }
-                }
-                super.setText(charSequence, bufferType);
-                break;
-            case 1:
-                gi1 gi1Var = (gi1) obj;
-                if (charSequence != 0) {
-                    charSequence = hl.S2(charSequence.toString());
-                    int indexOf2 = charSequence.toString().indexOf(10);
-                    if (indexOf2 >= 0) {
-                        charSequence.replace(indexOf2, indexOf2 + 1, " ");
-                        charSequence.setSpan(new ho4(aob.p7, gi1Var.getResourceProvider()), 0, indexOf2, 33);
-                    }
-                    y7c[] y7cVarArr2 = (y7c[]) charSequence.getSpans(0, charSequence.length(), y7c.class);
-                    EditTextBoldCursor editTextBoldCursor = gi1Var.y;
-                    String obj2 = (editTextBoldCursor == null || editTextBoldCursor.getText() == null) ? "" : gi1Var.y.getText().toString();
-                    while (i < y7cVarArr2.length) {
-                        charSequence.setSpan(new r1((Object) this, (Object) obj2, (byte) 2), charSequence.getSpanStart(y7cVarArr2[i]), charSequence.getSpanEnd(y7cVarArr2[i]), 33);
-                        charSequence.removeSpan(y7cVarArr2[i]);
-                        i++;
-                    }
-                }
-                super.setText(charSequence, bufferType);
-                break;
-            case 2:
-                super.setText(pv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                break;
-            default:
-                super.setText(charSequence, bufferType);
-                break;
+        hashMap3.put("tz-offset", String.valueOf(offset));
+        int i2 = -1;
+        if (activeNetworkInfo == null) {
+            SparseArray sparseArray = ln7.a;
+            type = -1;
+        } else {
+            type = activeNetworkInfo.getType();
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public te1(ilb ilbVar, Context context, m66 m66Var, vnb vnbVar) {
-        super(context, m66Var, vnbVar);
-        this.M = (byte) 3;
-        this.N = ilbVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public te1(UndoView undoView, Context context, vnb vnbVar) {
-        super(context, vnbVar);
-        this.M = (byte) 4;
-        this.N = undoView;
+        HashMap hashMap4 = (HashMap) c.h;
+        if (hashMap4 == null) {
+            okb.g("Property \"autoMetadata\" has not been set");
+            return null;
+        }
+        hashMap4.put("net-type", String.valueOf(type));
+        if (activeNetworkInfo != null) {
+            subtype = activeNetworkInfo.getSubtype();
+            if (subtype == -1) {
+                SparseArray sparseArray2 = kn7.a;
+                subtype = 100;
+            }
+            hashMap = (HashMap) c.h;
+            if (hashMap != null) {
+                okb.g("Property \"autoMetadata\" has not been set");
+                return null;
+            }
+            hashMap.put("mobile-subtype", String.valueOf(subtype));
+            c.a("country", Locale.getDefault().getCountry());
+            c.a("locale", Locale.getDefault().getLanguage());
+            Context context = this.c;
+            String simOperator = ((TelephonyManager) context.getSystemService("phone")).getSimOperator();
+            if (simOperator == null) {
+                simOperator = "";
+            }
+            c.a("mcc_mnc", simOperator);
+            try {
+                i2 = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
+            } catch (PackageManager.NameNotFoundException e) {
+                zve.b("CctTransportBackend", "Unable to find version code for package", e);
+            }
+            c.a("application_build", Integer.toString(i2));
+            return c.b();
+        }
+        SparseArray sparseArray3 = kn7.a;
+        subtype = 0;
+        hashMap = (HashMap) c.h;
+        if (hashMap != null) {
+        }
     }
 }

@@ -1,32 +1,78 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nv8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sv8 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class nv8 implements flc {
+    public final /* synthetic */ ys8 a;
 
-    public /* synthetic */ nv8(sv8 sv8Var, byte b) {
-        this.a = b;
-        this.b = sv8Var;
+    public nv8(ys8 ys8Var) {
+        this.a = ys8Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        sv8 sv8Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sv8Var.R = floatValue;
-                sv8Var.r.setUseGyroscope(floatValue);
-                break;
-            default:
-                sv8Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sv8Var.e();
-                break;
+    @Override // flc
+    public final void a(int i) {
+        ys8 ys8Var = this.a;
+        int i2 = ys8Var.p1;
+        boolean z = i >= i2;
+        if (i != i2) {
+            ys8Var.p1 = i;
         }
+        he7 he7Var = ys8Var.T0;
+        if (he7Var != null) {
+            sv8 sv8Var = ys8Var.E0;
+            he7Var.b(i - (sv8Var != null ? sv8Var.j() : 0), z);
+        }
+    }
+
+    @Override // flc
+    public final void b(float f, int i, int i2) {
+        ep5 ep5Var;
+        ys8 ys8Var = this.a;
+        ys8Var.B(f, i);
+        if (i2 == 0) {
+            int k = ys8Var.E0.k(i);
+            ys8Var.getCurrentItemView();
+            int childCount = ys8Var.getChildCount();
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = ys8Var.getChildAt(i3);
+                if (childAt instanceof df0) {
+                    sv8 sv8Var = ys8Var.E0;
+                    int k2 = sv8Var.k(sv8Var.d.indexOf(childAt));
+                    ImageReceiver imageReceiver = ((df0) childAt).getImageReceiver();
+                    boolean z = imageReceiver.u0;
+                    if (k2 >= 0 && k2 < ys8Var.X0.size()) {
+                        if (k2 == k) {
+                            if (!z) {
+                                imageReceiver.u0 = true;
+                                imageReceiver.w0(false);
+                            }
+                            ep5 ep5Var2 = (ep5) ys8Var.X0.get(k2);
+                            if (ep5Var2 != null) {
+                                ad4 G = ad4.G(ys8Var.M0);
+                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = ep5Var2.f;
+                                if (tL_fileLocationToBeDeprecated != null) {
+                                    ad4.K.c(new lx3(G, tL_fileLocationToBeDeprecated, (byte) 19));
+                                }
+                            }
+                        } else if (z) {
+                            ln m = imageReceiver.m();
+                            if (m != null && (ep5Var = (ep5) ys8Var.X0.get(k2)) != null) {
+                                m.y(ep5Var.j, false, true);
+                            }
+                            imageReceiver.u0 = false;
+                            imageReceiver.x0();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // flc
+    public final void c(int i) {
     }
 }

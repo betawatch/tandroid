@@ -1,37 +1,47 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.Map;
-import java.util.WeakHashMap;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class xgc implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
-    public final WeakHashMap a = new WeakHashMap();
+public final class xgc extends c4 {
+    public static final Parcelable.Creator<xgc> CREATOR = new jz6((byte) 23);
+    public final int a;
+    public final String b;
+    public final int c;
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        if (Build.VERSION.SDK_INT < 28) {
-            for (Map.Entry entry : this.a.entrySet()) {
-                View view = (View) entry.getKey();
-                boolean booleanValue = ((Boolean) entry.getValue()).booleanValue();
-                boolean z = view.isShown() && view.getWindowVisibility() == 0;
-                if (booleanValue != z) {
-                    ihc.h(z ? 16 : 32, view);
-                    entry.setValue(Boolean.valueOf(z));
-                }
-            }
+    public xgc(int i, int i2, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
+        this.c = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof xgc)) {
+            return false;
+        }
+        xgc xgcVar = (xgc) obj;
+        return this.a == xgcVar.a && pt5.a(this.b, xgcVar.b) && this.c == xgcVar.c;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        view.getViewTreeObserver().addOnGlobalLayoutListener(this);
+    public final int hashCode() {
+        return ht2.j(this.a * 31, 31, this.b) + this.c;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        m1f.l(parcel, 2, this.b);
+        m1f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        m1f.s(parcel, r);
     }
 }

@@ -1,30 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class k54 {
-    public final double a;
-    public double b;
-    public double c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public interface k54 {
+    void A(m54 m54Var);
 
-    public k54(double d) {
-        this.a = d != 0.0d ? Math.exp((-0.6931471805599453d) / d) : 0.0d;
-    }
+    void B(boolean z);
 
-    public final double a() {
-        double d = this.a;
-        if (d != 0.0d) {
-            double pow = 1.0d - Math.pow(d, this.c);
-            if (pow != 0.0d) {
-                return this.b / pow;
-            }
-        }
-        return this.b;
-    }
+    void C();
 
-    public final void b(double d, double d2) {
-        double pow = Math.pow(this.a, d);
-        this.b = (pow * this.b) + ((1.0d - pow) * d2);
-        this.c += d;
-    }
+    void d(boolean z);
+
+    void e(boolean z);
+
+    void f();
+
+    void g();
+
+    boolean i(m54 m54Var);
+
+    void j(boolean z);
+
+    boolean o();
+
+    boolean p();
+
+    void u(float f, float f2, float[] fArr);
+
+    int[] v(m54 m54Var);
+
+    void x();
 }

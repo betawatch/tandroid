@@ -1,38 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class oaf extends ljf {
-    private static final oaf zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private long zzg;
-
-    static {
-        oaf oafVar = new oaf();
-        zzb = oafVar;
-        ljf.e(oaf.class, oafVar);
+public abstract class oaf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = saf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    no5.i(mk9.k(i2, "negative size: "));
+                    return;
+                }
+                a = saf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
+        }
     }
 
-    @Override // ljf
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : saf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
-        if (i2 == 2) {
-            return new ilf(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return saf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        if (i2 == 3) {
-            return new oaf();
+        if (i2 >= 0) {
+            return saf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        if (i2 == 4) {
-            return new lde(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        no5.i(mk9.k(i2, "negative size: "));
+        return null;
     }
 }

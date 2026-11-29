@@ -1,230 +1,232 @@
 // default package
 
-import android.view.View;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.messaging.FirebaseMessaging;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.PopupNotificationActivity;
+import org.telegram.messenger.a;
+import org.telegram.messenger.b;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.RLottieNative;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
+import org.telegram.ui.b0;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class aj8 implements xy1 {
-    public final /* synthetic */ PopupNotificationActivity a;
+public final /* synthetic */ class aj8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public aj8(PopupNotificationActivity popupNotificationActivity) {
-        this.a = popupNotificationActivity;
+    public /* synthetic */ aj8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // xy1
-    public final int E0() {
-        return 0;
-    }
-
-    @Override // xy1
-    public final TL_stories.StoryItem F0() {
-        return null;
-    }
-
-    @Override // xy1
-    public final boolean H0(long j) {
-        return false;
-    }
-
-    @Override // xy1
-    public final boolean L0() {
-        return false;
-    }
-
-    @Override // xy1
-    public final ou1 R() {
-        return null;
-    }
-
-    @Override // xy1
-    public final boolean T0() {
-        return false;
-    }
-
-    @Override // xy1
-    public final boolean e0() {
-        return true;
-    }
-
-    @Override // xy1
-    public final boolean e1() {
-        return false;
-    }
-
-    @Override // xy1
-    public final boolean g() {
-        return false;
-    }
-
-    @Override // xy1
-    public final int j() {
-        return 0;
-    }
-
-    @Override // xy1
-    public final TLRPC.Peer k() {
-        return null;
-    }
-
-    @Override // xy1
-    public final void p1() {
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        r47 r47Var = popupNotificationActivity.R;
-        if (r47Var != null) {
-            uc7.s1(r47Var.K1).P4(0, popupNotificationActivity.L, r47.B0(popupNotificationActivity.R.k), 0L, null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        FirebaseMessaging firebaseMessaging;
+        Task task;
+        byte b = this.a;
+        int i = 0;
+        byte b2 = 1;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((bj8) obj).f();
+                return;
+            case 1:
+                hm.E3(((jj8) obj).a);
+                return;
+            case 2:
+                t49 t49Var = ((an8) obj).G;
+                t49Var.getAnimatedDrawable().I(0, true, false);
+                t49Var.d();
+                return;
+            case 3:
+                ((jn8) ((gn8) obj).c).E0();
+                return;
+            case 4:
+                PremiumPreviewFragment premiumPreviewFragment = ((b0) obj).c;
+                premiumPreviewFragment.showDialog(new kh9(premiumPreviewFragment.getParentActivity(), false, premiumPreviewFragment.getResourceProvider(), null));
+                return;
+            case 5:
+                qo8 qo8Var = (qo8) obj;
+                int size = 1073741823 - (1073741823 % qo8Var.f3.size());
+                v66 v66Var = qo8Var.g3;
+                qo8Var.t3 = size;
+                v66Var.g1(size, (qo8Var.getMeasuredHeight() - qo8Var.getChildAt(0).getMeasuredHeight()) >> 1);
+                qo8Var.B1(null, false);
+                return;
+            case 6:
+                er8 er8Var = (er8) obj;
+                h56 h56Var = er8Var.f;
+                if (er8Var.b == 0) {
+                    er8Var.c = true;
+                    h56Var.e(v46.ON_PAUSE);
+                }
+                if (er8Var.a == 0 && er8Var.c) {
+                    h56Var.e(v46.ON_STOP);
+                    er8Var.d = true;
+                    return;
+                }
+                return;
+            case 7:
+                RectF rectF = ProfileActivity.e7;
+                ((rr8) obj).a(0);
+                return;
+            case 8:
+                ps8 ps8Var = (ps8) obj;
+                ps8Var.G.getNotificationCenter().j(ps8Var.F);
+                return;
+            case 9:
+                ProfileActivity profileActivity = (ProfileActivity) ((su) obj).c;
+                if (profileActivity.y5 != 1.0f) {
+                    ys8 ys8Var = profileActivity.o0;
+                    while (ys8Var.E0.k(i) != ys8Var.getRealCount() - 1) {
+                        i++;
+                    }
+                    ys8Var.x(i, true);
+                    return;
+                }
+                return;
+            case 10:
+                ProfileActivity profileActivity2 = ((rt8) obj).b;
+                RectF rectF2 = ProfileActivity.e7;
+                profileActivity2.getMessagesController().s5(profileActivity2.e1, 0, true, new up2(profileActivity2, true, b2));
+                return;
+            case 11:
+                vt8 vt8Var = (vt8) obj;
+                vt8Var.T0(vt8Var.getTabProgress());
+                return;
+            case 12:
+                ((nu8) obj).c();
+                return;
+            case 13:
+                ((cv8) obj).a();
+                return;
+            case 14:
+                zu8 zu8Var = (zu8) obj;
+                zu8Var.f.add(zu8Var.c);
+                zu8Var.a();
+                return;
+            case 15:
+                Runnable[] runnableArr = (Runnable[]) obj;
+                runnableArr[0].run();
+                runnableArr[0] = null;
+                return;
+            case 16:
+                ((qx8) obj).invalidate();
+                return;
+            case 17:
+                rx8 rx8Var = (rx8) obj;
+                if (rx8Var.getParent() instanceof u99) {
+                    ((u99) rx8Var.getParent()).getOnItemClickListener().d(RecyclerView.S(rx8Var), rx8Var);
+                    return;
+                } else {
+                    rx8Var.callOnClick();
+                    return;
+                }
+            case 18:
+                ((o8b) obj).e();
+                return;
+            case 19:
+                int i2 = ProfileStoriesView.t0;
+                hm.W3((ProfileStoriesView) obj);
+                return;
+            case 20:
+                try {
+                    qz8 qz8Var = ((pz8) obj).b;
+                    if (qz8Var.getParent() instanceof ViewGroup) {
+                        ((ViewGroup) qz8Var.getParent()).removeView(qz8Var);
+                    }
+                    qz8Var.R.run();
+                    return;
+                } catch (Exception e) {
+                    fd4.g(e, true);
+                    return;
+                }
+            case 21:
+                xz8 xz8Var = (xz8) obj;
+                xz8Var.a = true;
+                int i3 = aec.t0;
+                int i4 = 0;
+                boolean z = false;
+                while (true) {
+                    ArrayList arrayList = rha.v1;
+                    if (i4 >= arrayList.size()) {
+                        if (z) {
+                            return;
+                        }
+                        xz8Var.a = false;
+                        xz8Var.a();
+                        return;
+                    }
+                    qha qhaVar = (qha) arrayList.get(i4);
+                    if (!qhaVar.c && SystemClock.elapsedRealtime() - qhaVar.e >= 120000) {
+                        qhaVar.c = true;
+                        ConnectionsManager.getInstance(i3).checkProxy(qhaVar.a, new uz8(qhaVar, b2));
+                        z = true;
+                    }
+                    i4++;
+                }
+                break;
+            case 22:
+                b bVar = (b) obj;
+                try {
+                    rha.h = SystemClock.elapsedRealtime();
+                    oj4.f(a.b);
+                    synchronized (FirebaseMessaging.class) {
+                        firebaseMessaging = FirebaseMessaging.getInstance(oj4.c());
+                    }
+                    byte b3 = 6;
+                    if (firebaseMessaging.d.r()) {
+                        task = Tasks.forException(new IllegalStateException("API disabled. Please use {@link #register()} instead or enable this API by removing {@code <meta-data android:name=\"firebase_messaging_installation_id_enabled\" android:value=\"true\" />} from your app's manifest."));
+                    } else {
+                        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+                        firebaseMessaging.g.execute(new vf4(firebaseMessaging, taskCompletionSource, b3));
+                        task = taskCompletionSource.getTask();
+                    }
+                    task.addOnCompleteListener(new vr8(bVar, b3));
+                    return;
+                } catch (Throwable th) {
+                    fd4.g(th, true);
+                    return;
+                }
+            case 23:
+                ((kv0) obj).a(Boolean.FALSE);
+                return;
+            case 24:
+                op7.f(((q39) obj).a).k(op7.F1, new Object[0]);
+                return;
+            case 25:
+                ((RLottieNative) obj).d();
+                return;
+            case 26:
+                x69 x69Var = (x69) obj;
+                x69Var.y0 = null;
+                x69Var.g();
+                w69 w69Var = x69Var.h0;
+                if (w69Var != null) {
+                    w69Var.m();
+                    return;
+                }
+                return;
+            case 27:
+                ((u69) obj).I.a.setVisibility(4);
+                return;
+            case 28:
+                ((g89) obj).c.g3.O(true);
+                return;
+            default:
+                ((f89) obj).a();
+                return;
         }
-    }
-
-    @Override // xy1
-    public final void x(CharSequence charSequence, boolean z, int i, int i2, long j) {
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        ArrayList arrayList = popupNotificationActivity.b0;
-        if (popupNotificationActivity.R == null) {
-            return;
-        }
-        int i3 = popupNotificationActivity.T;
-        if (i3 >= 0 && i3 < arrayList.size()) {
-            arrayList.remove(popupNotificationActivity.T);
-        }
-        uc7.s1(popupNotificationActivity.R.K1).r3(r47.B0(popupNotificationActivity.R.k), popupNotificationActivity.R.e1(), Math.max(0, popupNotificationActivity.R.e1()), popupNotificationActivity.R.k.date, true, 0L, 0, true, 0);
-        popupNotificationActivity.R = null;
-        popupNotificationActivity.f();
-    }
-
-    @Override // xy1
-    public final TLRPC.TL_channels_sendAsPeers y() {
-        return null;
-    }
-
-    @Override // xy1
-    public final void B1() {
-    }
-
-    @Override // xy1
-    public final void C() {
-    }
-
-    @Override // xy1
-    public final void D1() {
-    }
-
-    @Override // xy1
-    public final void J() {
-    }
-
-    @Override // xy1
-    public final void O1() {
-    }
-
-    @Override // xy1
-    public final void P1() {
-    }
-
-    @Override // xy1
-    public final void S0() {
-    }
-
-    @Override // xy1
-    public final void S1() {
-    }
-
-    @Override // xy1
-    public final void V() {
-    }
-
-    @Override // xy1
-    public final void W0() {
-    }
-
-    @Override // xy1
-    public final void X0() {
-    }
-
-    @Override // xy1
-    public final void Z0() {
-    }
-
-    @Override // xy1
-    public final void a() {
-    }
-
-    @Override // xy1
-    public final void e() {
-    }
-
-    @Override // xy1
-    public final void f0() {
-    }
-
-    @Override // xy1
-    public final void g1() {
-    }
-
-    @Override // xy1
-    public final void i0() {
-    }
-
-    @Override // xy1
-    public final void n() {
-    }
-
-    @Override // xy1
-    public final void s() {
-    }
-
-    @Override // xy1
-    public final void t0() {
-    }
-
-    @Override // xy1
-    public final void w() {
-    }
-
-    @Override // xy1
-    public final void C1(int i) {
-    }
-
-    @Override // xy1
-    public final void D(boolean z) {
-    }
-
-    @Override // xy1
-    public final void E1(boolean z) {
-    }
-
-    @Override // xy1
-    public final void d1(CharSequence charSequence) {
-    }
-
-    @Override // xy1
-    public final void o(float f) {
-    }
-
-    @Override // xy1
-    public final void p(boolean z) {
-    }
-
-    @Override // xy1
-    public final void z0(int i) {
-    }
-
-    @Override // xy1
-    public final void B(float f, int i) {
-    }
-
-    @Override // xy1
-    public final void R0(CharSequence charSequence, boolean z, boolean z2) {
-    }
-
-    @Override // xy1
-    public final void b1(View view, CharSequence charSequence, boolean z) {
-    }
-
-    @Override // xy1
-    public final void H1(int i, int i2, int i3, long j, long j2, boolean z) {
     }
 }

@@ -1,35 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public abstract class qx0 extends ny0 {
-    public final LinearLayout S1;
-    public FrameLayout T1;
-    public c51 U1;
+public final /* synthetic */ class qx0 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rx0 b;
 
-    public qx0(Context context, vnb vnbVar) {
-        super(context, null, false, false, vnbVar);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.S1 = linearLayout;
-        linearLayout.setOrientation(1);
+    public /* synthetic */ qx0(rx0 rx0Var, byte b) {
+        this.a = b;
+        this.b = rx0Var;
     }
 
-    @Override // ny0
-    public final c79 H0(d79 d79Var) {
-        return new ox0(this, (byte) 0);
-    }
-
-    @Override // ny0
-    public final CharSequence K0() {
-        return null;
-    }
-
-    @Override // nx0, android.app.Dialog
-    public final void setTitle(CharSequence charSequence) {
-        this.o1.setTitle(charSequence);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        rx0 rx0Var = this.b;
+        switch (b) {
+            case 0:
+                wx0 wx0Var = rx0Var.d;
+                if (tLObject instanceof TLRPC.TL_updates) {
+                    ye7.t1(wx0Var.I).Z3((TLRPC.TL_updates) tLObject, false);
+                }
+                hm.c3(new vw0(wx0Var, (byte) 16));
+                break;
+            default:
+                hm.c3(new tv0(rx0Var, tLObject, tL_error, (byte) 2));
+                break;
+        }
     }
 }

@@ -1,135 +1,211 @@
 // default package
 
-import android.graphics.Typeface;
-import android.view.View;
+import java.util.AbstractCollection;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.RandomAccess;
+import java.util.Set;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class wda extends hb {
-    public final /* synthetic */ xda x;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public class wda extends AbstractCollection implements Set {
+    public final Set a;
+    public final bm8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wda(xda xdaVar, xda xdaVar2) {
-        super(xdaVar2);
-        this.x = xdaVar;
+    public wda(Set set, bm8 bm8Var) {
+        this.a = set;
+        this.b = bm8Var;
     }
 
-    @Override // hb
-    public final boolean b() {
-        kea keaVar = this.x.q0;
-        if (keaVar.J || !keaVar.T1) {
-            return false;
-        }
-        return !keaVar.n1.m();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean add(Object obj) {
+        kze.f(this.b.apply(obj));
+        return this.a.add(obj);
     }
 
-    @Override // hb
-    public final void e(float f, float f2, boolean z) {
-        xda xdaVar = this.x;
-        kea keaVar = xdaVar.q0;
-        int i = kea.T2;
-        for (int i2 = 0; i2 < keaVar.b.getChildCount(); i2++) {
-            View childAt = keaVar.b.getChildAt(i2);
-            if (childAt != keaVar.q1 && childAt != keaVar.v1 && childAt != keaVar.N1[1] && childAt != keaVar.x1 && childAt != keaVar.m1 && childAt != keaVar.X1 && childAt != keaVar.p1) {
-                childAt.setTranslationY(f);
-            }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean addAll(Collection collection) {
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            kze.f(this.b.apply(it.next()));
         }
-        mda mdaVar = keaVar.A1;
-        keaVar.o2 = f;
-        int i3 = xdaVar.l0;
-        if (i3 != -1) {
-            if (!z) {
-                f2 = 1.0f - f2;
-            }
-            float f3 = 1.0f - f2;
-            keaVar.k2 = (int) ((xdaVar.m0 * f2) + (i3 * f3));
-            float f4 = ((i3 - r5) * f3) + f;
-            mdaVar.setTranslationY(f4);
-            if (z) {
-                keaVar.B1.setTranslationY(f4);
-            } else {
-                keaVar.B1.setTranslationY(f4 + keaVar.A1.getPaddingTop());
-            }
-        } else {
-            int i4 = xdaVar.n0;
-            if (i4 != -1) {
-                float f5 = 1.0f - f2;
-                keaVar.k2 = (int) ((xdaVar.o0 * f2) + (i4 * f5));
-                if (!z) {
-                    f5 = f2;
-                }
-                if (z) {
-                    mdaVar.setTranslationY(f - ((i4 - r5) * f2));
-                } else {
-                    mdaVar.setTranslationY(((r5 - i4) * f5) + f);
+        return this.a.addAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        Set set = this.a;
+        boolean z = set instanceof RandomAccess;
+        bm8 bm8Var = this.b;
+        if (!z || !(set instanceof List)) {
+            Iterator it = set.iterator();
+            bm8Var.getClass();
+            while (it.hasNext()) {
+                if (bm8Var.apply(it.next())) {
+                    it.remove();
                 }
             }
+            return;
         }
-        keaVar.A1.setTopGlowOffset((int) (keaVar.k2 + keaVar.o2));
-        keaVar.l1.setTranslationY(keaVar.k2 + keaVar.o2);
-        keaVar.L1.setTranslationY(keaVar.k2 + keaVar.o2);
-        keaVar.m1.invalidate();
-        keaVar.F0 = keaVar.o2;
-        keaVar.c.invalidate();
-        keaVar.U0();
-        xdaVar.invalidate();
-    }
-
-    @Override // hb
-    public final void f() {
-        kea keaVar = this.x.q0;
-        qda qdaVar = keaVar.n1;
-        if (qdaVar == null || !qdaVar.m()) {
-            Typeface typeface = hl.a;
-        }
-        keaVar.m2 = false;
-        int i = keaVar.k2;
-        keaVar.l2 = i;
-        keaVar.A1.setTopGlowOffset(i);
-        keaVar.l1.setTranslationY(keaVar.k2);
-        keaVar.L1.setTranslationY(keaVar.k2);
-        keaVar.A1.setTranslationY(0.0f);
-        keaVar.B1.setTranslationY(0.0f);
-        keaVar.U0();
-    }
-
-    @Override // hb
-    public final void g(int i, boolean z) {
-        xda xdaVar = this.x;
-        kea keaVar = xdaVar.q0;
-        int i2 = keaVar.l2;
-        int i3 = keaVar.k2;
-        if (i2 != i3) {
-            xdaVar.l0 = i2;
-            xdaVar.m0 = i3;
-            keaVar.m2 = true;
-            keaVar.k2 = i2;
-            i3 = i2;
-        } else {
-            xdaVar.l0 = -1;
-            i2 = -1;
-        }
-        int i4 = xdaVar.j0;
-        int i5 = xdaVar.k0;
-        if (i4 != i5) {
-            xdaVar.n0 = 0;
-            xdaVar.o0 = 0;
-            keaVar.m2 = true;
-            int i6 = i4 - i5;
-            if (z) {
-                xdaVar.o0 = i6;
-            } else {
-                xdaVar.o0 = 0 - i6;
-                i2 = xdaVar.m0;
+        List list = (List) set;
+        bm8Var.getClass();
+        int i = 0;
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            Object obj = list.get(i2);
+            if (!bm8Var.apply(obj)) {
+                if (i2 > i) {
+                    try {
+                        list.set(i, obj);
+                    } catch (IllegalArgumentException unused) {
+                        nte.c(list, bm8Var, i, i2);
+                        return;
+                    } catch (UnsupportedOperationException unused2) {
+                        nte.c(list, bm8Var, i, i2);
+                        return;
+                    }
+                }
+                i++;
             }
-            keaVar.k2 = i2;
-            i3 = i2;
-        } else {
-            xdaVar.n0 = -1;
         }
-        keaVar.A1.setTopGlowOffset((int) (keaVar.o2 + i3));
-        keaVar.l1.setTranslationY(keaVar.o2 + keaVar.k2);
-        keaVar.L1.setTranslationY(keaVar.o2 + keaVar.k2);
-        xdaVar.invalidate();
+        list.subList(i, list.size()).clear();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        boolean z;
+        Set set = this.a;
+        set.getClass();
+        try {
+            z = set.contains(obj);
+        } catch (ClassCastException | NullPointerException unused) {
+            z = false;
+        }
+        if (z) {
+            return this.b.apply(obj);
+        }
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            if (!contains(it.next())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        return a2f.a(this, obj);
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return a2f.c(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        Iterator it = this.a.iterator();
+        bm8 bm8Var = this.b;
+        kze.l(bm8Var, "predicate");
+        int i = 0;
+        while (true) {
+            if (!it.hasNext()) {
+                i = -1;
+                break;
+            }
+            if (bm8Var.apply(it.next())) {
+                break;
+            }
+            i++;
+        }
+        return !(i != -1);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        bm8 bm8Var = this.b;
+        bm8Var.getClass();
+        return new iw5(it, bm8Var);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        return contains(obj) && this.a.remove(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean removeAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean retainAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && !collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        Iterator it = this.a.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            if (this.b.apply(it.next())) {
+                i++;
+            }
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final Object[] toArray() {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            iw5 iw5Var = (iw5) it;
+            if (!iw5Var.hasNext()) {
+                return arrayList.toArray();
+            }
+            arrayList.add(iw5Var.next());
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final Object[] toArray(Object[] objArr) {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            iw5 iw5Var = (iw5) it;
+            if (iw5Var.hasNext()) {
+                arrayList.add(iw5Var.next());
+            } else {
+                return arrayList.toArray(objArr);
+            }
+        }
     }
 }

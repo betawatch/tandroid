@@ -1,46 +1,55 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class dw8 implements uz6 {
-    public final f73 a;
-    public final jz7 b;
-    public final rx6 c;
-    public final z6f d;
-    public final int e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class dw8 extends dha {
+    public final /* synthetic */ e U2;
+    public final /* synthetic */ xia V2;
 
-    public dw8(f73 f73Var, db3 db3Var) {
-        jz7 jz7Var = new jz7(db3Var, (byte) 21);
-        rx6 rx6Var = new rx6();
-        z6f z6fVar = new z6f((byte) 17);
-        this.a = f73Var;
-        this.b = jz7Var;
-        this.c = rx6Var;
-        this.d = z6fVar;
-        this.e = TLObject.FLAG_20;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dw8(xia xiaVar, Context context, String str, String str2, wqb wqbVar, e eVar) {
+        super(context, null, str, false, str2, false, wqbVar);
+        this.V2 = xiaVar;
+        this.U2 = eVar;
     }
 
-    @Override // uz6
-    /* renamed from: e, reason: merged with bridge method [inline-methods] */
-    public final ew8 d(ft6 ft6Var) {
-        ft6Var.b.getClass();
-        return new ew8(ft6Var, this.a, this.b, this.c.G(ft6Var), this.d, this.e, null);
-    }
-
-    @Override // uz6
-    public final uz6 a() {
-        return this;
-    }
-
-    @Override // uz6
-    public final uz6 b() {
-        return this;
-    }
-
-    @Override // uz6
-    public final uz6 c(uif uifVar) {
-        return this;
+    @Override // dha
+    public final void M0(zj6 zj6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        d41 b0;
+        if (!z || (b0 = d41.b0(this.U2)) == null) {
+            return;
+        }
+        if (zj6Var.m() == 1) {
+            long j = zj6Var.j(0);
+            if (j == aec.h(this.a).n) {
+                v31 G = b0.G(R.raw.saved_messages, 5000, hm.S2(nd6.a0(null, null, 2131749716, new Object[0])));
+                G.s = false;
+                G.j();
+            } else {
+                int i2 = this.a;
+                if (j < 0) {
+                    v31 G2 = b0.G(R.raw.forward, 5000, hm.S2(nd6.a0(null, null, 2131749720, tL_forumTopic != null ? tL_forumTopic.title : ye7.t1(i2).N0(Long.valueOf(-j)).title)));
+                    G2.s = false;
+                    G2.j();
+                } else {
+                    v31 G3 = b0.G(R.raw.forward, 5000, hm.S2(nd6.a0(null, null, 2131749720, ye7.t1(i2).Y1(Long.valueOf(j)).first_name)));
+                    G3.s = false;
+                    G3.j();
+                }
+            }
+        } else {
+            v31 Q = b0.Q(R.raw.forward, 36, hm.S2(nd6.G(zj6Var.m(), "GiftCollectionSharedToManyChats", Integer.valueOf(zj6Var.m()))));
+            Q.s = false;
+            Q.j();
+        }
+        try {
+            this.V2.performHapticFeedback(3);
+        } catch (Exception unused) {
+        }
     }
 }

@@ -1,111 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.io.Serializable;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public enum pxe implements pod {
-    b(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(5),
-    c(100),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(101),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(jn7.m1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(jn7.n1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(jn7.o1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(jn7.p1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.q1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(jn7.r1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(jn7.s1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.t1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(jn7.u1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(jn7.v1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.w1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(jn7.x1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.y1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(jn7.z1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.A1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(jn7.e3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.f3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(203),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.h3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(jn7.i3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.j3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(jn7.k3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.X4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(jn7.Y4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.Z4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(jn7.a5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.b5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(400),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(401),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(402),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(403),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(404),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(405),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(406),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(407),
-    d(9999);
+public enum pxe {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(sqe.class, sqe.c),
+    s(Integer.class, null),
+    w(Object.class, null);
 
-    public final short a;
+    public final Class a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    pxe(int i) {
-        this.a = i;
-    }
-
-    @Override // pod
-    public final int zza() {
-        return this.a;
+    pxe(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

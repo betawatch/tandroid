@@ -1,372 +1,146 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.drawable.BitmapDrawable;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.util.SparseArray;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class dt8 extends gi2 {
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final Context e;
-    public final Paint f;
-    public de0 g;
-    public final /* synthetic */ et8 h;
+public final class dt8 extends so {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ ProfileActivity c;
 
-    public dt8(et8 et8Var, Context context, iq8 iq8Var) {
-        this.h = et8Var;
-        this.e = context;
-        this.g = iq8Var;
-        Paint paint = new Paint(1);
-        this.f = paint;
-        paint.setColor(-16777216);
-    }
-
-    @Override // vu7
-    public final void a(fic ficVar, Object obj) {
-        bt8 bt8Var = (bt8) obj;
-        View view = bt8Var.b;
-        if (view != null) {
-            ficVar.removeView(view);
-        }
-        if (bt8Var.a) {
-            return;
-        }
-        zs8 zs8Var = bt8Var.c;
-        if (zs8Var.getImageReceiver().n0 != null) {
-            Drawable t = zs8Var.getImageReceiver().t();
-            if (t instanceof lm) {
-                ((lm) t).w(zs8Var);
-            }
-        }
-        zs8Var.setRoundRadius(0);
-        ficVar.removeView(zs8Var);
-        zs8Var.getImageReceiver().c();
-    }
-
-    @Override // vu7
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override // vu7
-    public final int c(Object obj) {
-        int indexOf = this.c.indexOf((bt8) obj);
-        if (indexOf == -1) {
-            return -2;
-        }
-        return indexOf;
-    }
-
-    @Override // vu7
-    public final CharSequence d(int i) {
-        return (k(i) + 1) + "/" + this.h.getRealCount();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:39:0x028c  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x029d  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x0168  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x01ac  */
-    @Override // vu7
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object e(fic ficVar, int i) {
-        int i2;
-        SparseArray sparseArray;
-        boolean z;
-        boolean z2;
-        String str;
-        Bitmap n;
-        bt8 bt8Var = (bt8) this.c.get(i);
-        int k = k(i);
-        et8 et8Var = this.h;
-        boolean z3 = et8Var.j1;
-        SparseArray sparseArray2 = et8Var.e1;
-        ArrayList arrayList = et8Var.c1;
-        ArrayList arrayList2 = et8Var.b1;
-        ArrayList arrayList3 = et8Var.Y0;
-        ArrayList arrayList4 = et8Var.Z0;
-        ArrayList arrayList5 = et8Var.a1;
-        ArrayList arrayList6 = et8Var.X0;
-        Context context = this.e;
-        if (z3 && k == 0) {
-            bt8Var.a = true;
-            ct8 ct8Var = bt8Var.b;
-            if (ct8Var == null) {
-                ct8Var = new ct8(context);
-                bt8Var.b = ct8Var;
-            }
-            if (ct8Var.getParent() == null) {
-                ficVar.addView(bt8Var.b);
-            }
-            return bt8Var;
-        }
-        bt8Var.a = false;
-        ct8 ct8Var2 = bt8Var.b;
-        if (ct8Var2 != null && ct8Var2.getParent() != null) {
-            ficVar.removeView(bt8Var.b);
-        }
-        if (bt8Var.c == null) {
-            zs8 zs8Var = new zs8(et8Var, context, i, this.f);
-            bt8Var.c = zs8Var;
-            this.d.set(i, zs8Var);
-        }
-        if (bt8Var.c.getParent() == null) {
-            ficVar.addView(bt8Var.c);
-        }
-        bt8Var.c.getImageReceiver().x0 = true;
-        int i3 = et8Var.j1 ? k - 1 : k;
-        if (i3 != 0) {
-            i2 = k;
-            sparseArray = sparseArray2;
-            if (i3 >= 0 && i3 < arrayList6.size()) {
-                jn5 jn5Var = (jn5) arrayList6.get(i3);
-                bt8Var.c.M = jn5Var != null;
-                z = arrayList5.get(i3) == null;
-                jn5 jn5Var2 = (jn5) arrayList4.get(i3);
-                String str2 = (jn5Var2 == null || !(jn5Var2.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
-                String str3 = "avatar_" + et8Var.F0;
-                zs8 zs8Var2 = bt8Var.c;
-                idc idcVar = (idc) arrayList5.get(i3);
-                jn5 jn5Var3 = (jn5) arrayList3.get(i3);
-                jn5 jn5Var4 = (jn5) arrayList4.get(i3);
-                int intValue = ((Integer) arrayList2.get(i3)).intValue();
-                ImageReceiver imageReceiver = zs8Var2.a;
-                if (idcVar != null) {
-                    imageReceiver.g0(idcVar);
-                } else {
-                    imageReceiver.Y(jn5Var, null, jn5Var3, null, jn5Var4, str2, null, intValue, null, str3, 1);
-                }
-                zs8Var2.e();
-                if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
-                }
-                bt8Var.c.getImageReceiver().h1 = new v34(this, (byte) 28);
-                bt8Var.c.getImageReceiver().l1 = (byte) 2;
-                zs8 zs8Var3 = bt8Var.c;
-                int i4 = et8Var.n1;
-                int i5 = et8Var.o1;
-                zs8Var3.s(i4, i4, i5, i5);
-                bt8Var.c.setTag(Integer.valueOf(i2));
-                return bt8Var;
-            }
-            z = false;
-            if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
-            }
-            bt8Var.c.getImageReceiver().h1 = new v34(this, (byte) 28);
-            bt8Var.c.getImageReceiver().l1 = (byte) 2;
-            zs8 zs8Var32 = bt8Var.c;
-            int i42 = et8Var.n1;
-            int i52 = et8Var.o1;
-            zs8Var32.s(i42, i42, i52, i52);
-            bt8Var.c.setTag(Integer.valueOf(i2));
-            return bt8Var;
-        }
-        de0 de0Var = this.g;
-        Drawable t = de0Var == null ? null : de0Var.getImageReceiver().t();
-        if (t instanceof lm) {
-            lm lmVar = (lm) t;
-            if (lmVar.s()) {
-                bt8Var.c.setImageDrawable(t);
-                lmVar.f(bt8Var.c);
-                lmVar.S = true;
-                i2 = k;
-                sparseArray = sparseArray2;
-                z = false;
-                if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
-                    SparseArray sparseArray3 = sparseArray;
-                    bt8Var.c.I = (RadialProgress2) sparseArray3.get(i3);
-                    zs8 zs8Var4 = bt8Var.c;
-                    if (zs8Var4.I == null) {
-                        zs8Var4.I = new RadialProgress2(zs8Var4, null);
-                        RadialProgress2 radialProgress2 = bt8Var.c.I;
-                        radialProgress2.E = 0.0f;
-                        radialProgress2.setIcon(10, false, false);
-                        bt8Var.c.I.setColors(1107296256, 1107296256, -1, -1);
-                        sparseArray3.append(i3, bt8Var.c.I);
-                    }
-                    if (et8Var.h1) {
-                        et8Var.invalidate();
-                    } else {
-                        et8Var.postInvalidateOnAnimation();
-                    }
-                }
-                bt8Var.c.getImageReceiver().h1 = new v34(this, (byte) 28);
-                bt8Var.c.getImageReceiver().l1 = (byte) 2;
-                zs8 zs8Var322 = bt8Var.c;
-                int i422 = et8Var.n1;
-                int i522 = et8Var.o1;
-                zs8Var322.s(i422, i422, i522, i522);
-                bt8Var.c.setTag(Integer.valueOf(i2));
-                return bt8Var;
-            }
-        }
-        if (i3 >= 0 && i3 < arrayList6.size()) {
-            jn5 jn5Var5 = (jn5) arrayList6.get(i3);
-            bt8Var.c.M = jn5Var5 != null;
-            boolean z4 = arrayList5.get(i3) == null;
-            if (!et8Var.K0 || jn5Var5 == null) {
-                z2 = z4;
-            } else {
-                z2 = z4;
-                if (jn5Var5.p == 2) {
-                    str = "avatar";
-                    jn5 jn5Var6 = (jn5) arrayList4.get(i3);
-                    de0 de0Var2 = this.g;
-                    i2 = k;
-                    n = (de0Var2 == null && et8Var.f1) ? de0Var2.getImageReceiver().n() : null;
-                    StringBuilder sb = new StringBuilder("avatar_");
-                    sparseArray = sparseArray2;
-                    sb.append(et8Var.F0);
-                    String sb2 = sb.toString();
-                    if (n == null && arrayList5.get(i3) == null) {
-                        zs8 zs8Var5 = bt8Var.c;
-                        jn5 jn5Var7 = (jn5) arrayList6.get(i3);
-                        jn5 jn5Var8 = (jn5) arrayList3.get(i3);
-                        int intValue2 = ((Integer) arrayList2.get(i3)).intValue();
-                        zs8Var5.getClass();
-                        zs8Var5.a.Y(jn5Var7, str, jn5Var8, null, null, null, new BitmapDrawable((Resources) null, n), intValue2, null, sb2, 1);
-                        zs8Var5.e();
-                    } else if (et8Var.L0 == null) {
-                        zs8 zs8Var6 = bt8Var.c;
-                        idc idcVar2 = (idc) arrayList5.get(i3);
-                        jn5 jn5Var9 = (jn5) arrayList6.get(i3);
-                        jn5 jn5Var10 = (jn5) arrayList3.get(i3);
-                        jn5 jn5Var11 = et8Var.L0;
-                        int intValue3 = ((Integer) arrayList2.get(i3)).intValue();
-                        ImageReceiver imageReceiver2 = zs8Var6.a;
-                        if (idcVar2 != null) {
-                            imageReceiver2.g0(idcVar2);
-                        } else {
-                            imageReceiver2.Y(jn5Var9, str, jn5Var10, null, jn5Var11, null, null, intValue3, null, sb2, 1);
-                        }
-                        zs8Var6.e();
-                    } else {
-                        String str4 = (jn5Var6 == null || !(jn5Var6.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
-                        zs8 zs8Var7 = bt8Var.c;
-                        idc idcVar3 = (idc) arrayList5.get(i3);
-                        jn5 jn5Var12 = (jn5) arrayList3.get(i3);
-                        jn5 jn5Var13 = (jn5) arrayList4.get(i3);
-                        int intValue4 = ((Integer) arrayList2.get(i3)).intValue();
-                        ImageReceiver imageReceiver3 = zs8Var7.a;
-                        if (idcVar3 != null) {
-                            imageReceiver3.g0(idcVar3);
-                        } else {
-                            imageReceiver3.Y(jn5Var5, null, jn5Var12, null, jn5Var13, str4, null, intValue4, null, sb2, 1);
-                        }
-                        zs8Var7.e();
-                    }
-                    z = z2;
-                    if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
-                    }
-                    bt8Var.c.getImageReceiver().h1 = new v34(this, (byte) 28);
-                    bt8Var.c.getImageReceiver().l1 = (byte) 2;
-                    zs8 zs8Var3222 = bt8Var.c;
-                    int i4222 = et8Var.n1;
-                    int i5222 = et8Var.o1;
-                    zs8Var3222.s(i4222, i4222, i5222, i5222);
-                    bt8Var.c.setTag(Integer.valueOf(i2));
-                    return bt8Var;
-                }
-            }
-            str = null;
-            jn5 jn5Var62 = (jn5) arrayList4.get(i3);
-            de0 de0Var22 = this.g;
-            i2 = k;
-            if (de0Var22 == null) {
-            }
-            StringBuilder sb3 = new StringBuilder("avatar_");
-            sparseArray = sparseArray2;
-            sb3.append(et8Var.F0);
-            String sb22 = sb3.toString();
-            if (n == null) {
-            }
-            if (et8Var.L0 == null) {
-            }
-            z = z2;
-            if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
-            }
-            bt8Var.c.getImageReceiver().h1 = new v34(this, (byte) 28);
-            bt8Var.c.getImageReceiver().l1 = (byte) 2;
-            zs8 zs8Var32222 = bt8Var.c;
-            int i42222 = et8Var.n1;
-            int i52222 = et8Var.o1;
-            zs8Var32222.s(i42222, i42222, i52222, i52222);
-            bt8Var.c.setTag(Integer.valueOf(i2));
-            return bt8Var;
-        }
-        i2 = k;
-        sparseArray = sparseArray2;
-        z = false;
-        if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
-        }
-        bt8Var.c.getImageReceiver().h1 = new v34(this, (byte) 28);
-        bt8Var.c.getImageReceiver().l1 = (byte) 2;
-        zs8 zs8Var322222 = bt8Var.c;
-        int i422222 = et8Var.n1;
-        int i522222 = et8Var.o1;
-        zs8Var322222.s(i422222, i422222, i522222, i522222);
-        bt8Var.c.setTag(Integer.valueOf(i2));
-        return bt8Var;
-    }
-
-    @Override // vu7
-    public final boolean f(View view, Object obj) {
-        bt8 bt8Var = (bt8) obj;
-        return bt8Var.a ? view == bt8Var.b : view == bt8Var.c;
-    }
-
-    @Override // vu7
-    public final void g() {
-        ArrayList arrayList;
-        int i = 0;
-        while (true) {
-            arrayList = this.d;
-            if (i >= arrayList.size()) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dt8(ProfileActivity profileActivity, byte b) {
+        super("headerShadow", (byte) 0);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = profileActivity;
+                super("avatarAnimationProgress", (byte) 0);
                 break;
-            }
-            if (arrayList.get(i) != null) {
-                ((de0) arrayList.get(i)).getImageReceiver().c();
-            }
-            i++;
+            default:
+                this.c = profileActivity;
+                break;
         }
-        ArrayList arrayList2 = this.c;
-        arrayList2.clear();
-        arrayList.clear();
-        et8 et8Var = this.h;
-        int size = et8Var.Y0.size();
-        if (et8Var.j1) {
-            size++;
-        }
-        dc7 dc7Var = et8Var.T0;
-        int max = Math.max(dc7Var == null ? 0 : dc7Var.b.size(), size) + (j() << 1);
-        for (int i2 = 0; i2 < max; i2++) {
-            arrayList2.add(new bt8());
-            arrayList.add(null);
-        }
-        super.g();
     }
 
-    @Override // gi2
-    public final int j() {
-        et8 et8Var = this.h;
-        int size = et8Var.Y0.size();
-        if (et8Var.j1) {
-            size++;
+    @Override // so
+    public final void c(Object obj, float f) {
+        o05 o05Var;
+        a aVar;
+        a aVar2;
+        moa moaVar;
+        int v0;
+        byte b = this.b;
+        ProfileActivity profileActivity = this.c;
+        switch (b) {
+            case 0:
+                profileActivity.b1 = f;
+                break;
+            default:
+                boolean z = ((profileActivity.b6 > 0.0f ? 1 : (profileActivity.b6 == 0.0f ? 0 : -1)) > 0) != ((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) > 0);
+                profileActivity.b6 = f;
+                o05Var = ((e) profileActivity).glassEngine;
+                o05Var.g();
+                if (z) {
+                    profileActivity.I1();
+                }
+                profileActivity.V3();
+                profileActivity.W3();
+                zs8 zs8Var = profileActivity.r;
+                if (zs8Var != null && !profileActivity.q2) {
+                    Object tag = zs8Var.getTag();
+                    zs8Var.setTextColor(co2.f(f, tag instanceof Integer ? profileActivity.B1(brb.v0(((Integer) tag).intValue(), profileActivity.A0), Boolean.valueOf(profileActivity.K0[0])) : profileActivity.B1(brb.v0(brb.B8, profileActivity.A0), Boolean.TRUE), brb.v0(brb.Gj, profileActivity.A0)));
+                }
+                profileActivity.Y3();
+                at8 at8Var = profileActivity.v0;
+                if (at8Var != null) {
+                    at8Var.setActionBarActionMode(f);
+                }
+                ww8 ww8Var = profileActivity.w0;
+                if (ww8Var != null) {
+                    ww8Var.setActionBarActionMode(f);
+                }
+                profileActivity.d1.invalidate();
+                int v02 = profileActivity.s6 != null ? -1 : brb.v0(brb.mi, profileActivity.A0);
+                int i = brb.Fj;
+                int v03 = brb.v0(i, profileActivity.A0);
+                int R0 = hm.R0(f, 1.0f, v02, v03);
+                profileActivity.f.setTextColor(R0);
+                Drawable drawable = profileActivity.x;
+                if (drawable != null) {
+                    if (profileActivity.s6 != null) {
+                        R0 = -1;
+                    }
+                    drawable.setColorFilter(R0, PorterDuff.Mode.MULTIPLY);
+                }
+                if (profileActivity.L != null) {
+                    profileActivity.L.b(hm.R0(f, 1.0f, brb.v0(brb.h8, profileActivity.A0), v03));
+                }
+                int v04 = profileActivity.s6 != null ? -1 : brb.v0(brb.v8, profileActivity.A0);
+                int v05 = brb.v0(brb.y8, profileActivity.A0);
+                aVar = ((e) profileActivity).actionBar;
+                aVar.I(hm.R0(f, 1.0f, v04, v05), false);
+                oe7 oe7Var = profileActivity.s6;
+                int v06 = oe7Var != null ? 1090519039 : oe7Var != null ? 553648127 : brb.v0(brb.f8, profileActivity.A0);
+                int v07 = brb.v0(brb.z8, profileActivity.A0);
+                aVar2 = ((e) profileActivity).actionBar;
+                aVar2.H(hm.R0(f, 1.0f, v06, v07), false);
+                profileActivity.d1.invalidate();
+                if (profileActivity.y != null) {
+                    oe7 oe7Var2 = profileActivity.s6;
+                    if (oe7Var2 != null) {
+                        int g = oe7Var2.g();
+                        boolean o = profileActivity.s6.o(brb.I.o());
+                        oe7 oe7Var3 = profileActivity.s6;
+                        v0 = brb.a(0.1f, brb.I.o() ? -0.1f : -0.08f, co2.f(0.4f, g, o ? oe7Var3.k() : oe7Var3.i()));
+                    } else {
+                        v0 = brb.v0(brb.qi, profileActivity.A0);
+                    }
+                    profileActivity.y.setColorFilter(hm.R0(f, 1.0f, v0, brb.v0(i, profileActivity.A0)), PorterDuff.Mode.MULTIPLY);
+                }
+                if (profileActivity.I != null) {
+                    profileActivity.I.setColorFilter(hm.R0(f, 1.0f, profileActivity.s6 == null ? brb.v0(brb.ri, profileActivity.A0) : -1, brb.v0(brb.d6, profileActivity.A0)), PorterDuff.Mode.MULTIPLY);
+                }
+                if (profileActivity.E != null) {
+                    profileActivity.E.setColorFilter(hm.R0(f, 1.0f, brb.v0(brb.qi, profileActivity.A0), brb.v0(i, profileActivity.A0)), PorterDuff.Mode.MULTIPLY);
+                }
+                profileActivity.P3();
+                nu8 nu8Var = profileActivity.p0;
+                int i2 = nu8.r;
+                ProfileActivity profileActivity2 = nu8Var.n;
+                if (profileActivity2.M0) {
+                    moaVar = profileActivity2.Q0;
+                } else if (profileActivity2.O0) {
+                    moaVar = profileActivity2.S0;
+                } else {
+                    moaVar = profileActivity2.U0;
+                    if (moaVar == null) {
+                        moaVar = null;
+                    }
+                }
+                if (moaVar != null) {
+                    if (profileActivity.N0 || profileActivity.O0 || profileActivity.M0) {
+                        profileActivity.R2(0, profileActivity.E1(), true);
+                        break;
+                    }
+                }
+                break;
         }
-        if (size >= 2) {
-            return et8Var.getOffscreenPageLimit();
+    }
+
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        byte b = this.b;
+        ProfileActivity profileActivity = this.c;
+        switch (b) {
+            case 0:
+                return Float.valueOf(profileActivity.b1);
+            default:
+                return Float.valueOf(profileActivity.b6);
         }
-        return 0;
     }
 }

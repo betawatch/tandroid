@@ -1,198 +1,209 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.Collections;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.MotionEvent;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pz implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class pz extends gv3 {
+    public final /* synthetic */ byte f2;
+    public final /* synthetic */ Object g2;
 
-    public /* synthetic */ pz(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pz(Context context, wqb wqbVar, Drawable drawable) {
+        super(context, wqbVar);
+        this.f2 = (byte) 0;
+        this.g2 = drawable;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        byte b = this.a;
-        int i2 = -1;
-        Object obj = this.b;
-        switch (b) {
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.f2) {
             case 0:
-                qz qzVar = (qz) obj;
-                if (qzVar.c.a) {
-                    qzVar.a.a.v1(3, false);
-                    break;
-                }
-                break;
-            case 1:
-                ((vz) obj).l();
-                break;
-            case 2:
-                ((i20) obj).n.r1.setVisibility(8);
-                break;
-            case 3:
-                e86 e86Var = (e86) obj;
-                e86Var.getClass();
-                if (Thread.currentThread() == e86Var.a) {
-                    e86Var.e(-1, new xz((byte) 3));
-                    break;
-                }
-                break;
-            case 4:
-                ((a70) ((guc) obj).d).N();
-                break;
-            case 5:
-                dc0 dc0Var = (dc0) obj;
-                if (!dc0Var.x) {
-                    dc0Var.x = true;
-                    mu9.d(new c(dc0Var, (byte) 13));
-                    break;
-                }
-                break;
-            case 6:
-                dd0 dd0Var = (dd0) obj;
-                dd0Var.b.g3.O(true);
-                dd0Var.Y(true);
-                break;
-            case 7:
-                ie0 ie0Var = (ie0) obj;
-                new eza(ie0Var.getContext(), ie0Var.b).show();
-                break;
-            case 8:
-                try {
-                    ((Bitmap) obj).recycle();
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
-            case 9:
-                wk0 wk0Var = (wk0) obj;
-                wk0Var.o = true;
-                wk0Var.d.invalidate();
-                break;
-            case 10:
-                vk0 vk0Var = (vk0) obj;
-                if (!vk0Var.a) {
-                    wk0 wk0Var2 = vk0Var.d;
-                    Bitmap[] bitmapArr = wk0Var2.g;
-                    Canvas[] canvasArr = wk0Var2.h;
-                    wk0Var2.g = wk0Var2.f;
-                    wk0Var2.h = wk0Var2.i;
-                    wk0Var2.f = bitmapArr;
-                    wk0Var2.i = canvasArr;
-                    wk0Var2.k = false;
-                    a81 a81Var = wk0Var2.d;
-                    if (a81Var != null) {
-                        a81Var.invalidate();
-                        break;
-                    }
-                }
-                break;
-            case 11:
-                tl0 tl0Var = ((yl0) obj).t;
-                if (tl0Var != null) {
-                    tl0Var.d();
-                    break;
-                }
-                break;
-            case 12:
-                tl0 tl0Var2 = (tl0) obj;
-                tl0Var2.o = (Bitmap) tl0Var2.n.c;
-                tl0Var2.d();
-                break;
-            case 13:
-                dm0 dm0Var = (dm0) obj;
-                int i3 = 0;
-                while (true) {
-                    if (i3 < dm0Var.a.getChildCount()) {
-                        View childAt = dm0Var.a.getChildAt(i3);
-                        dm0Var.a.getClass();
-                        i2 = RecyclerView.S(childAt);
-                        if (i2 < 0) {
-                            i3++;
-                        } else {
-                            i = childAt.getTop();
-                        }
-                    } else {
-                        i = 0;
-                    }
-                }
-                dm0Var.a.g3.O(true);
-                wa waVar = dm0Var.a;
-                if (i2 < 0) {
-                    waVar.f3.g1(0, 0);
-                    break;
-                } else {
-                    waVar.f3.g1(i2, i);
-                    break;
-                }
-            case 14:
-                db dbVar = ((dm0) ((cm0) obj).c).f;
-                if (dbVar != null) {
-                    dbVar.d();
-                    break;
-                }
-                break;
-            case 15:
-                ((tn0) obj).a(null);
-                break;
-            case 16:
-                ((wn0) obj).a(null);
-                break;
-            case 17:
-                ((v35) obj).a(Collections.EMPTY_LIST);
-                break;
-            case 18:
-                ((ip0) obj).invalidateSelf();
-                break;
-            case 19:
-                ((jp0) obj).invalidateSelf();
-                break;
-            case 20:
-                ((lp0) obj).d();
-                break;
-            case 21:
-                yp0 yp0Var = (yp0) obj;
-                hl.r(yp0Var.b0);
-                yp0Var.N = false;
-                yp0Var.invalidate();
-                break;
-            case 22:
-                ((xp0) obj).invalidateSelf();
-                break;
-            case 23:
-                gr0 gr0Var = (gr0) obj;
-                bga bgaVar = gr0Var.a0;
-                p5b p5bVar = gr0Var.a;
-                bgaVar.a(p5bVar == null ? "" : p5bVar.E);
-                break;
-            case 24:
-                ((sr0) obj).e();
-                break;
-            case 25:
-            case 26:
-                ((tr0) obj).c();
-                break;
-            case 27:
-                ((ur0) obj).a();
-                break;
-            case 28:
-                ((vr0) obj).a();
+                super.dispatchDraw(canvas);
+                Drawable drawable = (Drawable) this.g2;
+                drawable.setBounds(0, hm.L(8.0f), hm.L(20.0f), hm.L(28.0f));
+                drawable.draw(canvas);
                 break;
             default:
-                zs0 zs0Var = (zs0) obj;
-                if (zs0Var.isAttachedToWindow() && !zs0Var.c.canScrollVertically(1)) {
-                    zs0Var.a();
+                super.dispatchDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // kv3
+    public final int e() {
+        switch (this.f2) {
+            case 1:
+            case 2:
+                return 3;
+            default:
+                return super.e();
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.f2) {
+            case 3:
+                if (!lk5.b) {
+                    super.invalidate();
                     break;
                 }
                 break;
+            default:
+                super.invalidate();
+                break;
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        switch (this.f2) {
+            case 1:
+                InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+                editorInfo.imeOptions &= -1073741825;
+                return onCreateInputConnection;
+            case 2:
+                InputConnection onCreateInputConnection2 = super.onCreateInputConnection(editorInfo);
+                if (((lk8) this.g2).s) {
+                    editorInfo.imeOptions &= -1073741825;
+                }
+                return onCreateInputConnection2;
+            default:
+                return super.onCreateInputConnection(editorInfo);
+        }
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        byte b = this.f2;
+        Object obj = this.g2;
+        switch (b) {
+            case 2:
+                super.onFocusChanged(z, i, rect);
+                ((lk8) obj).j(z);
+                break;
+            case 3:
+                if (z) {
+                    ((x2a) obj).G.p();
+                    hm.d3(new t3a(this, (byte) 0), 200L);
+                }
+                super.onFocusChanged(z, i, rect);
+                break;
+            default:
+                super.onFocusChanged(z, i, rect);
+                break;
+        }
+    }
+
+    @Override // kv3, android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.f2) {
+            case 1:
+                super.onSizeChanged(i, i2, i3, i4);
+                postOnAnimation(new lp1(this, (byte) 1));
+                break;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // gv3, android.widget.EditText, android.widget.TextView
+    public final boolean onTextContextMenuItem(int i) {
+        ClipData primaryClip;
+        switch (this.f2) {
+            case 2:
+                if (i == 16908322 && (primaryClip = ((ClipboardManager) getContext().getSystemService("clipboard")).getPrimaryClip()) != null && primaryClip.getItemCount() == 1 && hm.t(primaryClip.getItemAt(0).getText(), "\n") > 0) {
+                    CharSequence text = primaryClip.getItemAt(0).getText();
+                    ArrayList arrayList = new ArrayList();
+                    StringBuilder sb = new StringBuilder();
+                    for (int i2 = 0; i2 < text.length(); i2++) {
+                        char charAt = text.charAt(i2);
+                        if (charAt == '\n') {
+                            arrayList.add(sb.toString());
+                            sb.setLength(0);
+                        } else {
+                            sb.append(charAt);
+                        }
+                    }
+                    if (!TextUtils.isEmpty(sb)) {
+                        arrayList.add(sb);
+                    }
+                    if (((lk8) this.g2).m(arrayList)) {
+                    }
+                }
+                break;
+        }
+        return super.onTextContextMenuItem(i);
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        byte b = this.f2;
+        Object obj = this.g2;
+        byte b2 = 1;
+        switch (b) {
+            case 2:
+                if (isEnabled()) {
+                    if (motionEvent.getAction() == 1) {
+                        ((lk8) obj).l(this);
+                    }
+                    break;
+                }
+                break;
+            case 3:
+                if (motionEvent.getAction() != 1 || !((x2a) obj).G.t()) {
+                    break;
+                } else {
+                    hm.d3(new t3a(this, b2), 200L);
+                    break;
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // gv3, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
+    public final ActionMode startActionMode(ActionMode.Callback callback, int i) {
+        switch (this.f2) {
+            case 2:
+                ActionMode startActionMode = super.startActionMode(callback, i);
+                ((lk8) this.g2).h(this, startActionMode);
+                return startActionMode;
+            default:
+                return super.startActionMode(callback, i);
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ pz(FrameLayout frameLayout, Context context, wqb wqbVar, byte b) {
+        super(context, wqbVar);
+        this.f2 = b;
+        this.g2 = frameLayout;
+    }
+
+    @Override // gv3, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
+    public final ActionMode startActionMode(ActionMode.Callback callback) {
+        switch (this.f2) {
+            case 2:
+                ActionMode startActionMode = super.startActionMode(callback);
+                ((lk8) this.g2).h(this, startActionMode);
+                return startActionMode;
+            default:
+                return super.startActionMode(callback);
         }
     }
 }

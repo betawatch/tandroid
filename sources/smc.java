@@ -1,47 +1,63 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.SurfaceTexture;
+import android.opengl.EGL14;
+import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class smc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tmc b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class smc implements Runnable {
+    public SurfaceTexture a;
+    public final boolean b;
+    public final /* synthetic */ tmc c;
 
-    public /* synthetic */ smc(tmc tmcVar, byte b) {
-        this.a = b;
-        this.b = tmcVar;
+    public smc(tmc tmcVar, boolean z) {
+        this.c = tmcVar;
+        this.b = z;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        tmc tmcVar = this.b;
-        switch (b) {
-            case 0:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                tmcVar.d = intValue;
-                tmcVar.e = intValue;
-                tmcVar.f = intValue;
-                tmcVar.h = intValue;
-                tmcVar.n = intValue;
-                tmcVar.invalidate();
-                break;
-            default:
-                tmcVar.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tmcVar.d = hl.U1(floatValue, tmcVar.G, hl.L(56.0f));
-                tmcVar.e = hl.U1(floatValue, tmcVar.G, hl.L(36.0f));
-                tmcVar.f = hl.U1(floatValue, tmcVar.G, hl.L(60.0f));
-                tmcVar.h = hl.U1(floatValue, tmcVar.G, hl.L(36.0f));
-                tmcVar.n = hl.U1(floatValue, tmcVar.G, hl.L(64.0f));
-                tmcVar.r = hl.U1(floatValue, 0, hl.L(50.0f));
-                tmcVar.s = hl.U1(floatValue, 0, hl.L(20.0f));
-                tmcVar.w = hl.U1(floatValue, 0, 0);
-                tmcVar.x = hl.U1(floatValue, 0, hl.L(-20.0f));
-                tmcVar.y = hl.U1(floatValue, 0, hl.L(-40.0f));
-                tmcVar.invalidate();
-                break;
+    public final synchronized void a(SurfaceTexture surfaceTexture) {
+        this.a = surfaceTexture;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x0023, code lost:
+    
+        if (r1.hasSurface() == false) goto L18;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized void run() {
+        pmc pmcVar;
+        if (this.a != null && (pmcVar = this.c.r) != null) {
+            if (this.b) {
+                if (!(pmcVar.e != EGL14.EGL_NO_SURFACE)) {
+                    SurfaceTexture surfaceTexture = this.a;
+                    if (!um8.A(surfaceTexture)) {
+                        throw new IllegalStateException("Invalid surface: " + this.a);
+                    }
+                    boolean z = this.b;
+                    pmc pmcVar2 = this.c.r;
+                    if (z) {
+                        pmcVar2.b(surfaceTexture, true);
+                    } else {
+                        pmcVar2.b(surfaceTexture, false);
+                    }
+                    boolean z2 = this.b;
+                    pmc pmcVar3 = this.c.r;
+                    if (z2) {
+                        pmcVar3.c(pmcVar3.e);
+                        GLES20.glPixelStorei(3317, 1);
+                        if (this.c.r.hasSurface()) {
+                            this.c.r.makeCurrent();
+                        }
+                    } else {
+                        pmcVar3.makeCurrent();
+                        GLES20.glPixelStorei(3317, 1);
+                    }
+                }
+            }
         }
     }
 }

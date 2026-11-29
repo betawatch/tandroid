@@ -1,49 +1,39 @@
 // default package
 
-import android.util.LongSparseArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class u07 extends rf0 {
-    public static final u07[] b = new u07[4];
-    public final LongSparseArray a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class u07 implements j17, k17, tu2 {
+    public final /* synthetic */ p17 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
 
-    public u07(int i) {
-        super(i);
-        this.a = new LongSparseArray();
+    public /* synthetic */ u07(p17 p17Var, int i, int i2) {
+        this.a = p17Var;
+        this.b = i;
+        this.c = i2;
     }
 
-    public static u07 a(int i) {
-        u07 u07Var;
-        u07[] u07VarArr = b;
-        u07 u07Var2 = u07VarArr[i];
-        if (u07Var2 != null) {
-            return u07Var2;
+    @Override // tu2
+    public final void accept(Object obj) {
+        p17 p17Var = this.a;
+        ((vz6) p17Var.a.get()).getClass();
+        n17 n17Var = p17Var.n;
+        if (n17Var != null) {
+            n17Var.setFixedSize(this.b, this.c);
         }
-        synchronized (u07.class) {
-            u07Var = u07VarArr[i];
-            if (u07Var == null) {
-                u07Var = new u07(i);
-                u07VarArr[i] = u07Var;
-            }
-        }
-        return u07Var;
     }
 
-    public final void b(TL_update.TL_updatePendingJoinRequests tL_updatePendingJoinRequests) {
-        long j = -r47.B1(tL_updatePendingJoinRequests.peer);
-        this.a.put(j, null);
-        TLRPC.ChatFull N0 = getMessagesController().N0(j);
-        if (N0 != null) {
-            N0.requests_pending = tL_updatePendingJoinRequests.requests_pending;
-            N0.recent_requesters = tL_updatePendingJoinRequests.recent_requesters;
-            N0.flags |= 131072;
-            getMessagesStorage().P1(N0, false);
-            jn7 notificationCenter = getNotificationCenter();
-            Boolean bool = Boolean.FALSE;
-            notificationCenter.k(jn7.T, N0, 0, bool, bool);
-        }
+    @Override // k17
+    public final void b(zi8 zi8Var, uy6 uy6Var, List list) {
+        p17 p17Var = this.a;
+        zi8Var.r0(list, p17Var.f(uy6Var, zi8Var, this.b), p17Var.f(uy6Var, zi8Var, this.c));
+    }
+
+    @Override // j17
+    public final void f(zi8 zi8Var, uy6 uy6Var) {
+        p17 p17Var = this.a;
+        zi8Var.P(p17Var.f(uy6Var, zi8Var, this.b), p17Var.f(uy6Var, zi8Var, this.c));
     }
 }

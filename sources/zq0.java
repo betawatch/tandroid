@@ -1,69 +1,49 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class zq0 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Object e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class zq0 extends p79 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gr0 b;
-
-    public /* synthetic */ zq0(gr0 gr0Var, byte b) {
-        this.a = b;
-        this.b = gr0Var;
+    public /* synthetic */ zq0(long j, long j2, long j3, q92 q92Var) {
+        this.b = j;
+        this.c = j2;
+        this.d = j3;
+        this.e = q92Var;
     }
 
-    @Override // p79
-    public final void d(Rect rect, View view, RecyclerView recyclerView, c89 c89Var) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        gr0 gr0Var = this.b;
+        Object obj = this.e;
         switch (b) {
             case 0:
-                if (!(view instanceof jja)) {
-                    rect.left = 0;
-                    rect.top = 0;
-                    rect.bottom = 0;
-                    rect.right = 0;
-                    break;
-                } else {
-                    jja jjaVar = (jja) view;
-                    gr0Var.f.getClass();
-                    int S = RecyclerView.S(jjaVar);
-                    int i = gr0Var.h.J;
-                    jjaVar.b0 = S < i;
-                    int i2 = S % i;
-                    jjaVar.W = i2 == 0;
-                    jjaVar.a0 = i2 == i - 1;
-                    rect.left = 0;
-                    rect.top = 0;
-                    rect.bottom = 0;
-                    rect.right = 0;
-                    break;
-                }
+                br0 br0Var = (br0) obj;
+                long j = this.d;
+                long j2 = this.b;
+                long j3 = this.c;
+                br0Var.c(j2, j3, j, true);
+                f2f.c(br0Var.currentAccount, j3);
+                break;
             default:
-                if (!(view instanceof jja)) {
-                    rect.left = 0;
-                    rect.top = 0;
-                    rect.bottom = 0;
-                    rect.right = 0;
-                    break;
-                } else {
-                    jja jjaVar2 = (jja) view;
-                    gr0Var.r.getClass();
-                    int S2 = RecyclerView.S(jjaVar2);
-                    int i3 = gr0Var.s.J;
-                    jjaVar2.b0 = S2 < i3;
-                    int i4 = S2 % i3;
-                    jjaVar2.W = i4 == 0;
-                    jjaVar2.a0 = i4 == i3 - 1;
-                    rect.left = 0;
-                    rect.top = 0;
-                    rect.bottom = 0;
-                    rect.right = 0;
-                    break;
-                }
+                long j4 = this.b;
+                long j5 = this.c;
+                z71.l0 = Long.valueOf(j4 * j5);
+                Long valueOf = Long.valueOf(this.d * j5);
+                z71.m0 = valueOf;
+                ((q92) obj).a(z71.l0, valueOf);
+                break;
         }
+    }
+
+    public /* synthetic */ zq0(br0 br0Var, long j, long j2, long j3) {
+        this.e = br0Var;
+        this.b = j;
+        this.c = j2;
+        this.d = j3;
     }
 }

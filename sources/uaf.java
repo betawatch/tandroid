@@ -1,33 +1,57 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import org.telegram.messenger.WearAuthListenerService;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class uaf extends c4 {
-    public static final Parcelable.Creator<uaf> CREATOR = new t4f((byte) 10);
-    public final String a;
-    public final float b;
-    public final String c;
-    public final int d;
+public final class uaf extends Handler {
+    public boolean a;
+    public final b8f b;
+    public final /* synthetic */ WearAuthListenerService c;
 
-    public uaf(float f, int i, String str, String str2) {
-        this.a = str;
-        this.b = f;
-        this.c = str2;
-        this.d = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uaf(WearAuthListenerService wearAuthListenerService, Looper looper) {
+        super(looper);
+        this.c = wearAuthListenerService;
+        this.b = new b8f();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.l(parcel, 1, this.a);
-        bye.q(parcel, 2, 4);
-        parcel.writeFloat(this.b);
-        bye.l(parcel, 3, this.c);
-        bye.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        bye.s(parcel, r);
+    public final synchronized void a(String str) {
+        if (this.a) {
+            if (Log.isLoggable("WearableLS", 2)) {
+                Log.v("WearableLS", "unbindService: " + str + ", " + String.valueOf(this.c.a));
+            }
+            try {
+                this.c.unbindService(this.b);
+            } catch (RuntimeException e) {
+                Log.e("WearableLS", "Exception when unbinding from local service", e);
+            }
+            this.a = false;
+        }
+    }
+
+    @Override // android.os.Handler
+    public final void dispatchMessage(Message message) {
+        synchronized (this) {
+            if (!this.a) {
+                if (Log.isLoggable("WearableLS", 2)) {
+                    Log.v("WearableLS", "bindService: ".concat(String.valueOf(this.c.a)));
+                }
+                WearAuthListenerService wearAuthListenerService = this.c;
+                wearAuthListenerService.bindService(wearAuthListenerService.d, this.b, 1);
+                this.a = true;
+            }
+        }
+        try {
+            super.dispatchMessage(message);
+        } finally {
+            if (!hasMessages(0)) {
+                a("dispatch");
+            }
+        }
     }
 }

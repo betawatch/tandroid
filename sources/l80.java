@@ -1,31 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class l80 extends gz2 {
-    public final int a;
+public final class l80 implements et7 {
+    public static final l80 a = new l80();
+    public static final vb4 b = new vb4("currentCacheSizeBytes", b10.n(b10.m(cz8.class, new wy(1))));
+    public static final vb4 c = new vb4("maxCacheSizeBytes", b10.n(b10.m(cz8.class, new wy(2))));
 
-    public l80(int i) {
-        this.a = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof gz2) {
-            if (this.a == ((l80) ((gz2) obj)).a) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 1000003 ^ this.a;
-    }
-
-    public final String toString() {
-        return uh9.l(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
+    @Override // q44
+    public final void a(Object obj, Object obj2) {
+        z7b z7bVar = (z7b) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.g(b, z7bVar.a);
+        ft7Var.g(c, z7bVar.b);
     }
 }

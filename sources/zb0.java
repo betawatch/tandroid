@@ -1,64 +1,88 @@
 // default package
 
-import android.content.Intent;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class zb0 implements fn7 {
+public final /* synthetic */ class zb0 implements fe, on2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ oc0 b;
 
-    public /* synthetic */ zb0(Object obj, byte b) {
+    public /* synthetic */ zb0(oc0 oc0Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = oc0Var;
     }
 
-    @Override // fn7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+    @Override // on2
+    public final void c(int i, int i2, boolean z) {
+        oc0 oc0Var = this.b;
+        if (i2 == 0) {
+            jc0 jc0Var = oc0Var.Z;
+            int i3 = jc0Var.c;
+            if (i3 != i && (i3 == 0 || i == 0)) {
+                jc0 a = jc0Var.a();
+                oc0Var.Z = a;
+                oc0Var.a.b(a, true);
+                oc0Var.s0();
+            }
+            oc0Var.Z.c = i;
+        } else if (i2 == 1) {
+            jc0 jc0Var2 = oc0Var.Z;
+            int i4 = jc0Var2.d;
+            if (i4 != i && (i4 == 0 || i == 0)) {
+                jc0 a2 = jc0Var2.a();
+                oc0Var.Z = a2;
+                oc0Var.a.b(a2, true);
+                oc0Var.s0();
+            }
+            oc0Var.Z.d = i;
+        } else if (i2 == 2) {
+            jc0 jc0Var3 = oc0Var.Z;
+            int i5 = jc0Var3.e;
+            if (i5 != i && (i5 == 0 || i == 0)) {
+                jc0 a3 = jc0Var3.a();
+                oc0Var.Z = a3;
+                oc0Var.a.b(a3, true);
+                oc0Var.s0();
+            }
+            oc0Var.Z.e = i;
+        } else if (i2 == 3) {
+            jc0 jc0Var4 = oc0Var.Z;
+            int i6 = jc0Var4.f;
+            if (i6 != i && (i6 == 0 || i == 0)) {
+                jc0 a4 = jc0Var4.a();
+                oc0Var.Z = a4;
+                oc0Var.a.b(a4, true);
+                oc0Var.s0();
+            }
+            oc0Var.Z.f = i;
+        }
+        op7.e().k(op7.u4, new Object[0]);
+        oc0Var.a.invalidate();
+    }
+
+    @Override // on2
+    public final int d(int i) {
+        return 0;
+    }
+
+    @Override // fe
+    public final void v(ie ieVar, int i) {
         byte b = this.a;
-        Object obj = this.b;
+        oc0 oc0Var = this.b;
         switch (b) {
             case 0:
-                ac0 ac0Var = (ac0) obj;
-                if (ac0Var.g && i == ac0Var.e) {
-                    ac0Var.b(objArr);
-                    break;
-                }
-                break;
-            case 1:
-                df6 df6Var = (df6) obj;
-                int intValue = ((Integer) objArr[0]).intValue();
-                ((Integer) objArr[1]).getClass();
-                Intent intent = (Intent) objArr[2];
-                jn7.e().n(this, jn7.f5);
-                if (intValue == 200) {
-                    try {
-                        df6Var.G = (GoogleSignInAccount) sne.b(intent).getResult(ao.class);
-                        df6Var.h(null);
-                        break;
-                    } catch (ao e) {
-                        cc4.g(e, true);
-                        return;
-                    }
-                }
+                oc0Var.finishFragment();
                 break;
             default:
-                fg6 fg6Var = (fg6) obj;
-                int intValue2 = ((Integer) objArr[0]).intValue();
-                ((Integer) objArr[1]).getClass();
-                Intent intent2 = (Intent) objArr[2];
-                jn7.e().n(this, jn7.f5);
-                if (intValue2 == 200) {
-                    try {
-                        fg6Var.E = (GoogleSignInAccount) sne.b(intent2).getResult(ao.class);
-                        fg6Var.h(null);
-                        break;
-                    } catch (ao e2) {
-                        cc4.g(e2, true);
-                    }
-                }
+                oc0Var.finishFragment();
                 break;
         }
+    }
+
+    @Override // on2
+    public final void b() {
+    }
+
+    @Override // on2
+    public final void a(boolean z) {
     }
 }

@@ -1,44 +1,58 @@
 // default package
 
-import android.view.DisplayCutout;
-import android.view.WindowInsets;
-import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public class e2d extends d2d {
-    public e2d(l2d l2dVar, WindowInsets windowInsets) {
-        super(l2dVar, windowInsets);
+public abstract class e2d extends Thread {
+    public final y1d a;
+
+    public e2d(String str, y1d y1dVar, int i) {
+        super(str);
+        this.a = y1dVar;
     }
 
-    @Override // i2d
-    public l2d a() {
-        return l2d.h(null, this.c.consumeDisplayCutout());
-    }
+    public abstract void a();
 
-    @Override // i2d
-    public cp3 e() {
-        DisplayCutout displayCutout = this.c.getDisplayCutout();
-        if (displayCutout == null) {
-            return null;
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        bj4 bj4Var = this.a.d;
+        int i = 0;
+        if (bj4Var != null) {
+            ArrayList arrayList = (ArrayList) bj4Var.u();
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                l55 l55Var = (l55) obj;
+                try {
+                    try {
+                        l55Var.getClass();
+                    } catch (Throwable unused) {
+                        l55Var.getClass();
+                    }
+                } catch (Throwable unused2) {
+                }
+            }
         }
-        return new cp3(displayCutout);
-    }
-
-    @Override // c2d, i2d
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        a();
+        if (bj4Var != null) {
+            ArrayList arrayList2 = (ArrayList) bj4Var.u();
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                Object obj2 = arrayList2.get(i);
+                i++;
+                l55 l55Var2 = (l55) obj2;
+                try {
+                    try {
+                        l55Var2.getClass();
+                    } catch (Throwable unused3) {
+                        l55Var2.getClass();
+                    }
+                } catch (Throwable unused4) {
+                }
+            }
         }
-        if (!(obj instanceof e2d)) {
-            return false;
-        }
-        e2d e2dVar = (e2d) obj;
-        return Objects.equals(this.c, e2dVar.c) && Objects.equals(this.g, e2dVar.g) && c2d.B(this.h, e2dVar.h);
-    }
-
-    @Override // i2d
-    public int hashCode() {
-        return this.c.hashCode();
     }
 }

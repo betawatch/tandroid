@@ -1,70 +1,29 @@
 // default package
 
-import android.os.Looper;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class nq2 implements ViewTreeObserver.OnDrawListener, Runnable, Executor {
-    public Runnable b;
-    public final /* synthetic */ pq2 d;
-    public final long a = SystemClock.uptimeMillis() + 10000;
-    public boolean c = false;
+public final class nq2 extends pq2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ rq2 h;
 
-    public nq2(pq2 pq2Var) {
-        this.d = pq2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nq2(rq2 rq2Var, byte b) {
+        super(rq2Var);
+        this.f = b;
+        this.h = rq2Var;
     }
 
-    public final void a(View view) {
-        if (this.c) {
-            return;
+    @Override // pq2
+    public final Object a(int i) {
+        byte b = this.f;
+        rq2 rq2Var = this.h;
+        switch (b) {
+            case 0:
+                return rq2Var.g(i);
+            case 1:
+                return new qq2(rq2Var, i);
+            default:
+                return rq2Var.l(i);
         }
-        this.c = true;
-        view.getViewTreeObserver().addOnDrawListener(this);
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        this.b = runnable;
-        View decorView = this.d.getWindow().getDecorView();
-        if (!this.c) {
-            decorView.postOnAnimation(new vd2(this, (byte) 10));
-        } else if (Looper.myLooper() == Looper.getMainLooper()) {
-            decorView.invalidate();
-        } else {
-            decorView.postInvalidate();
-        }
-    }
-
-    @Override // android.view.ViewTreeObserver.OnDrawListener
-    public final void onDraw() {
-        boolean z;
-        Runnable runnable = this.b;
-        if (runnable == null) {
-            if (SystemClock.uptimeMillis() > this.a) {
-                this.c = false;
-                this.d.getWindow().getDecorView().post(this);
-                return;
-            }
-            return;
-        }
-        runnable.run();
-        this.b = null;
-        rx rxVar = this.d.s;
-        synchronized (rxVar.c) {
-            z = rxVar.b;
-        }
-        if (z) {
-            this.c = false;
-            this.d.getWindow().getDecorView().post(this);
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.d.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(this);
     }
 }

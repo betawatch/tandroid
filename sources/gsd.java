@@ -1,16 +1,30 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class gsd extends wfd implements rxd {
-    public static rxd asInterface(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class gsd extends xcc {
+    public static final Object c = new Object();
+    public Object b;
+
+    public gsd(Object obj) {
+        super((byte) 10);
+        this.b = obj;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b != c;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
-        return queryLocalInterface instanceof rxd ? (rxd) queryLocalInterface : new zld(iBinder);
+        no5.n();
+        return null;
     }
 }

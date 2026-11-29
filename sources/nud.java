@@ -1,89 +1,59 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class nud extends s6e {
-    private static final nud zzb;
-    private q7e zzd = ffe.e;
+public final class nud implements yud {
+    public static final g46 b = new g46(nud.class, (byte) 3);
+    public final Object a;
 
-    static {
-        nud nudVar = new nud();
-        zzb = nudVar;
-        s6e.k(nud.class, nudVar);
+    public nud(Object obj) {
+        this.a = obj;
     }
 
-    public static gud n() {
-        return (gud) zzb.f();
-    }
-
-    public static void o(nud nudVar, ArrayList arrayList) {
-        q7e q7eVar = nudVar.zzd;
-        if (!((rwd) q7eVar).a) {
-            q7eVar = q7eVar.zzd(q7eVar.size() << 1);
-            nudVar.zzd = q7eVar;
+    @Override // yud
+    public final void c(Runnable runnable, Executor executor) {
+        if (executor == null) {
+            w3d.j("Executor was null.");
+            return;
         }
-        Charset charset = x7e.a;
-        int size = arrayList.size();
-        if (q7eVar instanceof ArrayList) {
-            ((ArrayList) q7eVar).ensureCapacity(q7eVar.size() + size);
-        } else if (q7eVar instanceof ffe) {
-            ffe ffeVar = (ffe) q7eVar;
-            int i = ffeVar.c + size;
-            int length = ffeVar.b.length;
-            if (i > length) {
-                if (length != 0) {
-                    while (length < i) {
-                        length = Math.max(((length * 3) / 2) + 1, 10);
-                    }
-                    ffeVar.b = Arrays.copyOf(ffeVar.b, length);
-                } else {
-                    ffeVar.b = new Object[Math.max(i, 10)];
-                }
-            }
-        }
-        int size2 = q7eVar.size();
-        int size3 = arrayList.size();
-        for (int i2 = 0; i2 < size3; i2++) {
-            Object obj = arrayList.get(i2);
-            if (obj == null) {
-                String n = qd4.n(q7eVar.size() - size2, "Element at index ", " is null.");
-                int size4 = q7eVar.size();
-                while (true) {
-                    size4--;
-                    if (size4 < size2) {
-                        p3d.h(n);
-                        return;
-                    }
-                    q7eVar.remove(size4);
-                }
-            } else {
-                q7eVar.add(obj);
-            }
+        try {
+            executor.execute(runnable);
+        } catch (Exception e) {
+            b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", te4.q("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
         }
     }
 
-    @Override // s6e
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new lfe(zzb, "\u0004\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzd", ztd.class});
-        }
-        if (i2 == 3) {
-            return new nud();
-        }
-        if (i2 == 4) {
-            return new gud(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        return false;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return false;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return true;
+    }
+
+    public final String toString() {
+        return super.toString() + "[status=SUCCESS, result=[" + this.a.toString() + "]]";
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.a;
     }
 }

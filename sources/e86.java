@@ -1,115 +1,65 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import java.util.ArrayDeque;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArraySet;
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class e86 {
-    public final Thread a;
-    public final xgb b;
-    public final c86 c;
-    public final CopyOnWriteArraySet d;
-    public final ArrayDeque e;
-    public final ArrayDeque f;
-    public final Object g;
-    public boolean h;
-    public final boolean i;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class e86 extends TLObject {
+    public static final /* synthetic */ int j = 0;
+    public int a;
+    public String b;
+    public String c;
+    public TLRPC.WebPage d;
+    public boolean e;
+    public boolean f = true;
+    public int i;
 
-    public e86(CopyOnWriteArraySet copyOnWriteArraySet, Looper looper, Thread thread, vgb vgbVar, c86 c86Var, boolean z) {
-        this.a = thread;
-        this.d = copyOnWriteArraySet;
-        this.c = c86Var;
-        this.g = new Object();
-        this.e = new ArrayDeque();
-        this.f = new ArrayDeque();
-        if (looper == null || vgbVar == null || c86Var == null) {
-            this.b = null;
-        } else {
-            this.b = vgbVar.a(looper, new qo3(this, (byte) 1));
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.a = readInt32;
+        this.e = (readInt32 & 8) != 0;
+        this.f = (readInt32 & 16) != 0;
+        this.c = inputSerializedData.readString(z);
+        if ((this.a & 1) != 0) {
+            this.d = TLRPC.WebPage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        this.i = z;
-    }
-
-    public final void a(Object obj) {
-        obj.getClass();
-        synchronized (this.g) {
-            if (this.h) {
-                return;
-            }
-            this.d.add(new d86(obj));
+        if ((this.a & 2) != 0) {
+            this.b = inputSerializedData.readString(z);
+        }
+        if ((this.a & 4) != 0) {
+            this.i = inputSerializedData.readInt32(z);
         }
     }
 
-    public final void b() {
-        if (this.i) {
-            yve.p(Thread.currentThread() == this.a);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-625858389);
+        TLRPC.WebPage webPage = this.d;
+        int i = this.a;
+        this.a = webPage != null ? i | 1 : i & (-2);
+        boolean isEmpty = TextUtils.isEmpty(this.b);
+        int i2 = this.a;
+        int i3 = !isEmpty ? i2 | 2 : i2 & (-3);
+        this.a = i3;
+        int i4 = this.e ? i3 | 8 : i3 & (-9);
+        this.a = i4;
+        int i5 = this.f ? i4 | 16 : i4 & (-17);
+        this.a = i5;
+        outputSerializedData.writeInt32(i5);
+        outputSerializedData.writeString(this.c);
+        if ((this.a & 1) != 0) {
+            this.d.serializeToStream(outputSerializedData);
         }
-        ArrayDeque arrayDeque = this.f;
-        if (arrayDeque.isEmpty()) {
-            return;
+        if ((this.a & 2) != 0) {
+            outputSerializedData.writeString(this.b);
         }
-        if (this.c != null) {
-            xgb xgbVar = this.b;
-            xgbVar.getClass();
-            Handler handler = xgbVar.a;
-            if (!handler.hasMessages(1)) {
-                wgb a = xgbVar.a(1);
-                Message message = a.a;
-                message.getClass();
-                handler.sendMessageAtFrontOfQueue(message);
-                a.a();
-            }
+        if ((this.a & 4) != 0) {
+            outputSerializedData.writeInt32(this.i);
         }
-        ArrayDeque arrayDeque2 = this.e;
-        boolean isEmpty = arrayDeque2.isEmpty();
-        arrayDeque2.addAll(arrayDeque);
-        arrayDeque.clear();
-        if (isEmpty) {
-            while (!arrayDeque2.isEmpty()) {
-                ((Runnable) arrayDeque2.peekFirst()).run();
-                arrayDeque2.removeFirst();
-            }
-        }
-    }
-
-    public final void c(int i, b86 b86Var) {
-        if (this.i) {
-            yve.p(Thread.currentThread() == this.a);
-        }
-        this.f.add(new l65((Object) new CopyOnWriteArraySet(this.d), i, (Object) b86Var, (byte) 5));
-    }
-
-    public final void d() {
-        if (this.i) {
-            yve.p(Thread.currentThread() == this.a);
-        }
-        synchronized (this.g) {
-            this.h = true;
-        }
-        Iterator it = this.d.iterator();
-        while (it.hasNext()) {
-            d86 d86Var = (d86) it.next();
-            c86 c86Var = this.c;
-            d86Var.d = true;
-            if (c86Var != null && d86Var.c) {
-                d86Var.c = false;
-                c86Var.a(d86Var.a, d86Var.b.f());
-            }
-        }
-        this.d.clear();
-    }
-
-    public final void e(int i, b86 b86Var) {
-        c(i, b86Var);
-        b();
-    }
-
-    public e86(Thread thread) {
-        this(new CopyOnWriteArraySet(), null, thread, null, null, true);
     }
 }

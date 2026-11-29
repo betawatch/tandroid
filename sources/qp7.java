@@ -1,72 +1,46 @@
 // default package
 
-import j$.util.Objects;
+import android.app.PendingIntent;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class qp7 extends ka {
-    public int c;
-    public int d;
-    public String e;
-    public String f;
-    public vp7 g;
-    public int h;
-    public boolean i;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class qp7 {
+    public final Bundle a;
+    public IconCompat b;
+    public final lc9[] c;
+    public final boolean d;
+    public final boolean e;
+    public final byte f;
+    public final int g;
+    public final CharSequence h;
+    public final PendingIntent i;
 
-    public static qp7 b(int i, String str, boolean z) {
-        qp7 qp7Var = new qp7(1, true);
-        qp7Var.c = i;
-        qp7Var.e = str;
-        qp7Var.i = z;
-        return qp7Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public qp7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, lc9[] lc9VarArr, boolean z, int i, boolean z2) {
+        this.e = true;
+        this.b = iconCompat;
+        if (iconCompat != null && iconCompat.i() == 2) {
+            this.g = iconCompat.g();
+        }
+        this.h = bq7.c(charSequence);
+        this.i = pendingIntent;
+        this.a = bundle;
+        this.c = lc9VarArr;
+        this.d = z;
+        this.f = i;
+        this.e = z2;
     }
 
-    public static qp7 c(int i, String str, String str2) {
-        qp7 qp7Var = new qp7(5, true);
-        qp7Var.c = i;
-        qp7Var.e = str;
-        qp7Var.f = str2;
-        return qp7Var;
-    }
-
-    public static qp7 d(int i, String str) {
-        qp7 qp7Var = new qp7(4, true);
-        qp7Var.c = i;
-        qp7Var.e = str;
-        return qp7Var;
-    }
-
-    @Override // ka
-    public final boolean a(ka kaVar) {
-        if (this == kaVar) {
-            return true;
+    public final IconCompat a() {
+        int i;
+        IconCompat iconCompat = this.b;
+        if (iconCompat != null || (i = this.g) == 0) {
+            return iconCompat;
         }
-        if (qp7.class != kaVar.getClass()) {
-            return false;
-        }
-        qp7 qp7Var = (qp7) kaVar;
-        return this.c == qp7Var.c && this.d == qp7Var.d && this.h == qp7Var.h && this.i == qp7Var.i && Objects.equals(this.e, qp7Var.e) && Objects.equals(this.f, qp7Var.f) && this.g == qp7Var.g;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || qp7.class != obj.getClass()) {
-            return false;
-        }
-        qp7 qp7Var = (qp7) obj;
-        if (this.c != qp7Var.c || this.h != qp7Var.h) {
-            return false;
-        }
-        if (this.a != 8) {
-            if (this.d != qp7Var.d || !Objects.equals(this.e, qp7Var.e)) {
-                return false;
-            }
-            if (this.a != 6 && !Objects.equals(this.f, qp7Var.f)) {
-                return false;
-            }
-        }
-        return this.g == qp7Var.g;
+        IconCompat e = IconCompat.e(null, "", i);
+        this.b = e;
+        return e;
     }
 }

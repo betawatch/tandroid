@@ -1,26 +1,76 @@
 // default package
 
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class jb8 implements vd5 {
-    public final /* synthetic */ PhotoViewer a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class jb8 extends View {
+    public boolean E;
+    public long F;
+    public float G;
+    public float H;
+    public float I;
+    public z48 J;
+    public TextPaint a;
+    public TextPaint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public StaticLayout f;
+    public float h;
+    public float n;
+    public boolean r;
+    public mn s;
+    public boolean w;
+    public kb8 x;
+    public bdb y;
 
-    public jb8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float d = this.s.d(this.r);
+        if (d <= 0.0f || this.c == null || this.f == null) {
+            return;
+        }
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (d * 255.0f), 31);
+        canvas.save();
+        canvas.translate(((getWidth() - this.d) / 2.0f) - this.e, getHeight() * 0.22f);
+        this.c.draw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.translate(((getWidth() - this.h) / 2.0f) - this.n, (getHeight() * 0.22f) + hm.L(60.0f));
+        this.f.draw(canvas);
+        canvas.restore();
+        canvas.restore();
     }
 
-    public final void a(int i) {
-        PhotoViewer photoViewer = this.a;
-        photoViewer.O4 = -1;
-        mn5 mn5Var = photoViewer.i5;
-        if (mn5Var != null) {
-            mn5Var.a();
-            photoViewer.i5 = null;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        TextPaint textPaint = this.a;
+        textPaint.setColor(-1);
+        textPaint.setShadowLayer(hm.L(8.0f), 0.0f, 0.0f, 805306368);
+        textPaint.setTextSize(hm.L(34.0f));
+        TextPaint textPaint2 = this.b;
+        textPaint2.setColor(-1);
+        textPaint2.setShadowLayer(hm.L(12.0f), 0.0f, 0.0f, 805306368);
+        textPaint2.setTextSize(hm.L(58.0f));
+        if (this.c == null) {
+            StaticLayout staticLayout = new StaticLayout(nd6.M0(2131751059, null), textPaint, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            this.d = staticLayout.getLineCount() > 0 ? this.c.getLineWidth(0) : 0.0f;
+            this.e = this.c.getLineCount() > 0 ? this.c.getLineLeft(0) : 0.0f;
         }
-        photoViewer.k5 = true;
-        photoViewer.K1(i);
-        photoViewer.k5 = false;
+    }
+
+    public void setAllowTouch(boolean z) {
+        this.w = z;
+    }
+
+    public void setFilterView(kb8 kb8Var) {
+        this.x = kb8Var;
     }
 }

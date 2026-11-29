@@ -1,147 +1,89 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class rrb implements xt6, wt6 {
-    public final xt6 a;
-    public final long b;
-    public wt6 c;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Cells.f;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.f0;
 
-    public rrb(xt6 xt6Var, long j) {
-        this.a = xt6Var;
-        this.b = j;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class rrb extends f {
+    public final /* synthetic */ byte r3 = 1;
+    public final /* synthetic */ Object s3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rrb(f0 f0Var, Context context, e eVar, int i, ArrayList arrayList, ArrayList arrayList2) {
+        super(context, eVar, i, arrayList, arrayList2);
+        this.s3 = f0Var;
     }
 
-    @Override // wt6
-    public final void a(xt6 xt6Var) {
-        wt6 wt6Var = this.c;
-        wt6Var.getClass();
-        wt6Var.a(this);
-    }
-
-    @Override // xt6
-    public final long c(e74[] e74VarArr, boolean[] zArr, at9[] at9VarArr, boolean[] zArr2, long j) {
-        at9[] at9VarArr2 = new at9[at9VarArr.length];
-        int i = 0;
-        while (true) {
-            at9 at9Var = null;
-            if (i >= at9VarArr.length) {
-                break;
-            }
-            qrb qrbVar = (qrb) at9VarArr[i];
-            if (qrbVar != null) {
-                at9Var = qrbVar.a;
-            }
-            at9VarArr2[i] = at9Var;
-            i++;
-        }
-        xt6 xt6Var = this.a;
-        long j2 = this.b;
-        long c = xt6Var.c(e74VarArr, zArr, at9VarArr2, zArr2, j - j2);
-        for (int i2 = 0; i2 < at9VarArr.length; i2++) {
-            at9 at9Var2 = at9VarArr2[i2];
-            if (at9Var2 == null) {
-                at9VarArr[i2] = null;
-            } else {
-                at9 at9Var3 = at9VarArr[i2];
-                if (at9Var3 == null || ((qrb) at9Var3).a != at9Var2) {
-                    at9VarArr[i2] = new qrb(at9Var2, j2);
+    @Override // org.telegram.ui.Cells.f
+    public final void E1(arb arbVar) {
+        CharSequence[] charSequenceArr;
+        boolean z;
+        int[] iArr;
+        switch (this.r3) {
+            case 0:
+                f0 f0Var = ((f0) this.s3).e.a;
+                ThemeActivity themeActivity = f0Var.e;
+                if (themeActivity.getParentActivity() != null) {
+                    if ((arbVar.G == null || arbVar.V) && themeActivity.f != 1) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
+                        if (arbVar.b == null) {
+                            charSequenceArr = new CharSequence[]{null, nd6.M0(2131750791, "ExportTheme")};
+                            iArr = new int[]{0, R.drawable.msg_shareout};
+                            z = false;
+                        } else {
+                            TLRPC.TL_theme tL_theme = arbVar.G;
+                            boolean z2 = tL_theme == null || !tL_theme.isDefault;
+                            String M0 = nd6.M0(2131745155, "ShareFile");
+                            String M02 = nd6.M0(2131750791, "ExportTheme");
+                            TLRPC.TL_theme tL_theme2 = arbVar.G;
+                            String M03 = (tL_theme2 == null || (!tL_theme2.isDefault && tL_theme2.creator)) ? nd6.M0(2131751268, "Edit") : null;
+                            TLRPC.TL_theme tL_theme3 = arbVar.G;
+                            boolean z3 = z2;
+                            charSequenceArr = new CharSequence[]{M0, M02, M03, (tL_theme3 == null || !tL_theme3.creator) ? null : nd6.M0(2131743766, "ThemeSetUrl"), z2 ? nd6.M0(2131751531, "Delete") : null};
+                            z = z3;
+                            iArr = new int[]{R.drawable.msg_share, R.drawable.msg_shareout, R.drawable.msg_edit, R.drawable.msg_link, R.drawable.msg_delete};
+                        }
+                        oi oiVar = new oi((Object) f0Var, (Object) arbVar, (byte) 14);
+                        ie ieVar = alertDialog$Builder.a;
+                        ieVar.Q = charSequenceArr;
+                        ieVar.R = iArr;
+                        ieVar.N = oiVar;
+                        themeActivity.showDialog(ieVar);
+                        if (z) {
+                            ieVar.l(ieVar.O0.size() - 1, brb.w0(null, brb.q7, false), brb.w0(null, brb.p7, false));
+                            break;
+                        }
+                    }
                 }
-            }
+                break;
         }
-        return c + j2;
     }
 
-    @Override // xt6
-    public final void d() {
-        String str = gcc.a;
-        this.a.d();
-    }
-
-    @Override // i8a
-    public final boolean e() {
-        return this.a.e();
-    }
-
-    @Override // h8a
-    public final void f(i8a i8aVar) {
-        wt6 wt6Var = this.c;
-        wt6Var.getClass();
-        wt6Var.f(this);
-    }
-
-    @Override // i8a
-    public final long h() {
-        long h = this.a.h();
-        if (h == Long.MIN_VALUE) {
-            return Long.MIN_VALUE;
+    @Override // org.telegram.ui.Cells.f
+    public final void F1() {
+        byte b = this.r3;
+        Object obj = this.s3;
+        switch (b) {
+            case 0:
+                ((f0) obj).e.F0(false);
+                break;
+            default:
+                ((my0) ((jcd) obj).b).y0.run();
+                break;
         }
-        return h + this.b;
     }
 
-    @Override // xt6
-    public final long j(long j, az9 az9Var) {
-        long j2 = this.b;
-        return this.a.j(j - j2, az9Var) + j2;
-    }
-
-    @Override // xt6
-    public final void l() {
-        this.a.l();
-    }
-
-    @Override // xt6
-    public final long m(long j) {
-        long j2 = this.b;
-        return this.a.m(j - j2) + j2;
-    }
-
-    @Override // xt6
-    public final void n(long j) {
-        this.a.n(j - this.b);
-    }
-
-    @Override // xt6
-    public final long p() {
-        long p = this.a.p();
-        if (p == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        return p + this.b;
-    }
-
-    @Override // xt6
-    public final void q(wt6 wt6Var, long j) {
-        this.c = wt6Var;
-        this.a.q(this, j - this.b);
-    }
-
-    @Override // xt6
-    public final u1c r() {
-        return this.a.r();
-    }
-
-    @Override // i8a
-    public final boolean s(xa6 xa6Var) {
-        wa6 wa6Var = new wa6();
-        long j = xa6Var.a;
-        wa6Var.b = xa6Var.b;
-        wa6Var.c = xa6Var.c;
-        wa6Var.a = j - this.b;
-        return this.a.s(new xa6(wa6Var));
-    }
-
-    @Override // i8a
-    public final long t() {
-        long t = this.a.t();
-        if (t == Long.MIN_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        return t + this.b;
-    }
-
-    @Override // i8a
-    public final void u(long j) {
-        this.a.u(j - this.b);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rrb(Context context, e eVar, ArrayList arrayList, ArrayList arrayList2, jcd jcdVar) {
+        super(context, eVar, 2, arrayList, arrayList2);
+        this.s3 = jcdVar;
     }
 }

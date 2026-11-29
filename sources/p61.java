@@ -1,41 +1,96 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class p61 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ tt c;
-    public final /* synthetic */ long[] d;
-    public final /* synthetic */ q61 e;
+import java.io.InputStream;
 
-    public /* synthetic */ p61(boolean[] zArr, tt ttVar, long[] jArr, q61 q61Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = ttVar;
-        this.d = jArr;
-        this.e = q61Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class p61 {
+    public static int f;
+    public InputStream a;
+    public int b;
+    public int c;
+    public int d;
+    public wk1 e;
+
+    public final int a() {
+        int i = this.d;
+        if (i == 8) {
+            this.b = this.c;
+            this.c = this.a.read();
+            i = 0;
+            this.d = 0;
+            if (this.b == -1) {
+                return -1;
+            }
+        }
+        int i2 = (this.b >> (7 - i)) & 1;
+        this.d = i + 1;
+        wk1 wk1Var = this.e;
+        char c = i2 == 0 ? '0' : '1';
+        int i3 = wk1Var.c;
+        char[] cArr = wk1Var.b;
+        if (i3 < cArr.length - 1) {
+            cArr[i3] = c;
+            wk1Var.c = i3 + 1;
+        }
+        f++;
+        return i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                hl.c3(new p61(this.b, this.c, this.d, this.e, (byte) 1));
-                break;
-            default:
-                this.b[0] = true;
-                this.c.e(1.0f);
-                long[] jArr = this.d;
-                long j = jArr[0];
-                q61 q61Var = this.e;
-                if (j <= 0) {
-                    q61Var.dismiss();
-                    break;
-                } else {
-                    hl.d3(new fv0(q61Var, (byte) 13), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
-                    break;
-                }
+    public final boolean b(String str) {
+        boolean z = a() != 0;
+        f(str, z ? "1" : "0");
+        return z;
+    }
+
+    public final long c(int i) {
+        if (i > 64) {
+            no5.i("Can not readByte more then 64 bit");
+            return 0L;
         }
+        long j = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            j = (j << 1) | a();
+        }
+        return j;
+    }
+
+    public final long d(int i, String str) {
+        long c = c(i);
+        f(str, String.valueOf(c));
+        return c;
+    }
+
+    public final int e(String str) {
+        int i = 0;
+        int i2 = 0;
+        while (a() == 0) {
+            i2++;
+        }
+        if (i2 > 0) {
+            i = (int) (((1 << i2) - 1) + c(i2));
+        }
+        f(str, String.valueOf(i));
+        return i;
+    }
+
+    public final void f(String str, String str2) {
+        StringBuilder sb = new StringBuilder();
+        int i = f;
+        wk1 wk1Var = this.e;
+        String valueOf = String.valueOf(i - wk1Var.c);
+        int length = 8 - valueOf.length();
+        sb.append("@".concat(valueOf));
+        for (int i2 = 0; i2 < length; i2++) {
+            sb.append(' ');
+        }
+        sb.append(str);
+        int length2 = (100 - sb.length()) - wk1Var.c;
+        for (int i3 = 0; i3 < length2; i3++) {
+            sb.append(' ');
+        }
+        sb.append(wk1Var);
+        sb.append(" (" + str2 + ")");
+        wk1Var.c = 0;
     }
 }

@@ -1,64 +1,95 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.media.AudioManager;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class c10 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fu5 b;
-    public final /* synthetic */ fu5 c;
+public final class c10 {
+    public final mib a;
+    public final Handler b;
+    public f84 c;
+    public o00 d;
+    public byte f;
+    public f10 h;
+    public float g = 1.0f;
+    public byte e = 0;
 
-    public /* synthetic */ c10(fu5 fu5Var, fu5 fu5Var2, byte b) {
-        this.a = b;
-        this.b = fu5Var;
-        this.c = fu5Var2;
+    public c10(Context context, Looper looper, f84 f84Var) {
+        this.a = z2f.a(new a10(context, (byte) 0));
+        this.c = f84Var;
+        this.b = new Handler(looper);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fu5 fu5Var = this.c;
-        fu5 fu5Var2 = this.b;
-        switch (b) {
-            case 0:
-                fu5Var2.L(fu5Var);
-                break;
-            case 1:
-                fu5Var2.L(fu5Var);
-                break;
-            case 2:
-                fu5Var2.L(fu5Var);
-                break;
-            case 3:
-                fu5Var2.L(fu5Var);
-                break;
-            case 4:
-                fu5Var2.L(fu5Var);
-                break;
-            case 5:
-                fu5Var2.L(fu5Var);
-                break;
-            case 6:
-                Drawable[] drawableArr = PhotoViewer.d9;
-                fu5Var2.L(fu5Var);
-                break;
-            case 7:
-                fu5Var2.L(fu5Var);
-                break;
-            case 8:
-                fu5Var2.L(fu5Var);
-                break;
-            case 9:
-                fu5Var2.L(fu5Var);
-                break;
-            case 10:
-                fu5Var2.L(fu5Var);
-                break;
-            default:
-                fu5Var2.L(fu5Var);
-                break;
+    public final void a() {
+        byte b = this.e;
+        if (b == 1 || b == 0 || this.h == null) {
+            return;
         }
+        i10.a((AudioManager) this.a.get(), this.h);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(int i) {
+        if (this.e != i) {
+            this.e = i;
+            float f = i == 4 ? 0.2f : 1.0f;
+            if (this.g != f) {
+                this.g = f;
+                f84 f84Var = this.c;
+                if (f84Var != null) {
+                    f84Var.h.h(34);
+                }
+            }
+        }
+    }
+
+    public final int c(int i, boolean z) {
+        byte b;
+        d10 d10Var;
+        byte b2 = 0;
+        if (i == 1 || (b = this.f) != 1) {
+            a();
+            b(0);
+            return 1;
+        }
+        byte b3 = this.e;
+        if (z) {
+            if (b3 != 2) {
+                f10 f10Var = this.h;
+                if (f10Var == null) {
+                    if (f10Var == null) {
+                        d10Var = new d10();
+                        o00 o00Var = o00.i;
+                        d10Var.a = b;
+                    } else {
+                        d10 d10Var2 = new d10();
+                        d10Var2.a = f10Var.a;
+                        d10Var = d10Var2;
+                    }
+                    o00 o00Var2 = this.d;
+                    boolean z2 = o00Var2 != null && o00Var2.a == 1;
+                    o00Var2.getClass();
+                    this.h = new f10(d10Var.a, new z00(this, b2), this.b, o00Var2, z2, true);
+                }
+                int i2 = i10.i((AudioManager) this.a.get(), this.h);
+                if (i2 == 1 || i2 == 2) {
+                    b(2);
+                    return 1;
+                }
+                b(1);
+                return -1;
+            }
+        } else {
+            if (b3 == 1) {
+                return -1;
+            }
+            if (b3 == 3) {
+                return 0;
+            }
+        }
+        return 1;
     }
 }

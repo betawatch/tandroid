@@ -1,115 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.View;
-import android.view.WindowManager;
-import java.util.Iterator;
-import java.util.WeakHashMap;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class hrc implements SensorEventListener {
-    public static hrc H;
-    public float E;
-    public float F;
-    public final SensorManager a;
-    public final Sensor b;
-    public final WindowManager c;
-    public boolean r;
-    public boolean s;
-    public float w;
-    public float x;
-    public final Handler d = new Handler(Looper.getMainLooper());
-    public final WeakHashMap e = new WeakHashMap();
-    public final float[] f = new float[9];
-    public final float[] h = new float[9];
-    public final float[] n = new float[3];
-    public int y = -1;
-    public final grc G = new grc(this);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hrc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jrc b;
 
-    public hrc(Context context) {
-        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-        this.a = sensorManager;
-        this.c = (WindowManager) context.getSystemService("window");
-        Sensor defaultSensor = sensorManager == null ? null : sensorManager.getDefaultSensor(15);
-        if (defaultSensor == null && sensorManager != null) {
-            defaultSensor = sensorManager.getDefaultSensor(11);
-        }
-        this.b = defaultSensor;
+    public /* synthetic */ hrc(jrc jrcVar, byte b) {
+        this.a = b;
+        this.b = jrcVar;
     }
 
-    public final void a() {
-        if (this.r) {
-            this.a.unregisterListener(this);
-        }
-        this.s = false;
-        this.r = false;
-        this.d.removeCallbacks(this.G);
-        this.F = 0.0f;
-        this.E = 0.0f;
-    }
-
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        int i;
-        float[] fArr = sensorEvent.values;
-        float[] fArr2 = this.f;
-        SensorManager.getRotationMatrixFromVector(fArr2, fArr);
-        int rotation = this.c.getDefaultDisplay().getRotation();
-        int i2 = this.y;
-        if (i2 != rotation) {
-            this.s = false;
-            this.y = rotation;
-        } else {
-            rotation = i2;
-        }
-        int i3 = jn7.M1;
-        if (rotation == 1) {
-            i = 129;
-            i3 = 2;
-        } else {
-            i = jn7.N1;
-            if (rotation != 2) {
-                if (rotation == 3) {
-                    i3 = 130;
-                    i = 1;
-                } else {
-                    i = 2;
-                    i3 = 1;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        byte b2 = 2;
+        jrc jrcVar = this.b;
+        switch (b) {
+            case 0:
+                jrcVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jrcVar.k.invalidate();
+                if (jrcVar.n > 1.0f && jrcVar.r == null) {
+                    ValueAnimator ofInt = ValueAnimator.ofInt(hm.L(12.0f), 0);
+                    jrcVar.r = ofInt;
+                    ofInt.addUpdateListener(new hrc(jrcVar, b2));
+                    jrcVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
+                    jrcVar.r.start();
+                    break;
                 }
-            }
+                break;
+            case 1:
+                jrcVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                jrcVar.k.invalidate();
+                break;
+            default:
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                if (jrcVar.i <= jrcVar.o / 2) {
+                    intValue = -intValue;
+                }
+                jrcVar.p = intValue;
+                jrcVar.k.invalidate();
+                break;
         }
-        float[] fArr3 = this.h;
-        SensorManager.remapCoordinateSystem(fArr2, i3, i, fArr3);
-        float[] fArr4 = this.n;
-        SensorManager.getOrientation(fArr3, fArr4);
-        if (Float.isNaN(fArr4[1]) || Float.isNaN(fArr4[2])) {
-            return;
-        }
-        if (!this.s) {
-            this.w = fArr4[1];
-            this.x = fArr4[2];
-            this.s = true;
-        }
-        float w = qu6.w((float) Math.IEEEremainder(fArr4[2] - this.x, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
-        float w2 = qu6.w((float) Math.IEEEremainder(fArr4[1] - this.w, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
-        float f = this.E;
-        this.E = qd4.A(w, f, 0.12f, f);
-        float f2 = this.F;
-        this.F = qd4.A(w2, f2, 0.12f, f2);
-        Iterator it = this.e.keySet().iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-    }
-
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

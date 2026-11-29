@@ -1,51 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ky5 implements fx7 {
+import j$.util.Objects;
+import java.io.IOException;
+import java.util.Iterator;
+import java.util.List;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ky5 {
     public final /* synthetic */ byte a;
-    public final Object b;
-    public final float c;
+    public final String b;
 
-    public /* synthetic */ ky5(Object obj, float f, byte b) {
+    public ky5(String str, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = f;
-    }
-
-    @Override // fx7
-    public final void G(float f) {
-        byte b = this.a;
-        float f2 = this.c;
-        Object obj = this.b;
         switch (b) {
-            case 0:
-                rlb rlbVar = (rlb) obj;
-                rlbVar.B0 = true;
-                rlbVar.setBaseFontSize((int) (f2 * f));
+            case 1:
+                this.b = str;
                 break;
             default:
-                rlb rlbVar2 = (rlb) obj;
-                rlbVar2.B0 = true;
-                rlbVar2.setBaseFontSize((int) (f2 * f));
+                str.getClass();
+                this.b = str;
                 break;
         }
     }
 
-    @Override // fx7
-    public final float get() {
-        float baseFontSize;
-        float f;
-        switch (this.a) {
-            case 0:
-                baseFontSize = ((rlb) this.b).getBaseFontSize();
-                f = this.c;
-                break;
-            default:
-                baseFontSize = ((rlb) this.b).getBaseFontSize();
-                f = this.c;
-                break;
+    public static CharSequence c(Object obj) {
+        Objects.requireNonNull(obj);
+        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
+    }
+
+    public final void a(StringBuilder sb, Iterator it) {
+        try {
+            if (it.hasNext()) {
+                sb.append(c(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) this.b);
+                    sb.append(c(it.next()));
+                }
+            }
+        } catch (IOException e) {
+            c17.c(e);
         }
-        return baseFontSize / f;
+    }
+
+    public final String b(List list) {
+        Iterator it = list.iterator();
+        StringBuilder sb = new StringBuilder();
+        a(sb, it);
+        return sb.toString();
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return "<" + this.b + '>';
+            default:
+                return super.toString();
+        }
     }
 }

@@ -1,57 +1,6 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
-import android.os.Bundle;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class cf3 extends b5b {
-    public final /* synthetic */ qx6 J;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cf3(Context context, long j, qx6 qx6Var) {
-        super(context);
-        this.J = qx6Var;
-        this.a = new RectF();
-        this.f = 0.0f;
-        hn hnVar = new hn(false, true, true);
-        this.r = hnVar;
-        hn hnVar2 = new hn(false, true, false);
-        this.s = hnVar2;
-        hnVar.setCallback(this);
-        hnVar2.setCallback(this);
-        this.n = Long.valueOf(j);
-        rb0 rb0Var = new rb0((vnb) null);
-        rb0Var.p = 1.5f;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.h = imageReceiver;
-        imageReceiver.p0(this);
-        if (j == Long.MAX_VALUE) {
-            this.w = ob6.M0(2131752628, null);
-            rb0Var.f(14);
-            imageReceiver.U(null, rb0Var, null);
-        } else {
-            String G = wf3.G(imageReceiver, rb0Var, uc7.s1(yac.t0).b2(j));
-            this.w = G;
-            this.w = pv3.m(G, null, false, null, 0);
-        }
-    }
-
-    @Override // b5b
-    public final void b() {
-        qx6 qx6Var = this.J;
-        z61 z61Var = (z61) qx6Var.c;
-        z61Var.a0.dismiss();
-        Bundle bundle = new Bundle();
-        long j = ((t61) qx6Var.b).a;
-        if (j > 0) {
-            bundle.putLong("user_id", j);
-        } else {
-            bundle.putLong("chat_id", -j);
-        }
-        z61Var.presentFragment(new ProfileActivity(bundle, null));
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class cf3 extends c2 implements bf3 {
 }

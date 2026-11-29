@@ -1,90 +1,76 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_chatlists;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ef4 extends ka {
-    public View.OnClickListener c;
-    public String d;
-    public String e;
-    public boolean f;
-    public boolean g;
-    public long h;
-    public String i;
-    public short j;
-    public int k;
-    public boolean l;
-    public TL_chatlists.TL_exportedChatlistInvite m;
+public final class ef4 extends FrameLayout implements tqb {
+    public final Paint a;
+    public final float[] b;
+    private Path c;
+    public float d;
 
-    public static ef4 b(int i, String str, boolean z) {
-        ef4 ef4Var = new ef4(4, false);
-        ef4Var.k = i;
-        ef4Var.d = str;
-        ef4Var.l = z;
-        return ef4Var;
+    public ef4(Activity activity) {
+        super(activity);
+        Paint paint = new Paint();
+        this.a = paint;
+        this.b = new float[8];
+        this.c = new Path();
+        setWillNotDraw(false);
+        paint.setColor(brb.w0(null, brb.Fi, false));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static ef4 c(int i, String str, String str2, boolean z) {
-        ef4 ef4Var = new ef4(1, false);
-        ef4Var.g = z;
-        ef4Var.d = str;
-        ef4Var.i = str2;
-        ef4Var.j = i;
-        return ef4Var;
+    public final void a(float f, float f2) {
+        float[] fArr = this.b;
+        fArr[7] = f;
+        fArr[6] = f;
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[5] = f2;
+        fArr[4] = f2;
+        fArr[3] = f2;
+        fArr[2] = f2;
     }
 
-    public static ef4 d(String str) {
-        ef4 ef4Var = new ef4(TextUtils.isEmpty(str) ? 3 : 6, false);
-        ef4Var.d = str;
-        return ef4Var;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        this.c.rewind();
+        RectF rectF = hm.P;
+        rectF.set(0.0f, 0.0f, measuredWidth - hm.U1(this.d, 0, hm.L(4.0f)), getMeasuredHeight());
+        a(hm.L(8.0f), hm.U1(this.d, 0, hm.L(8.0f)));
+        Path path = this.c;
+        Path.Direction direction = Path.Direction.CW;
+        float[] fArr = this.b;
+        path.addRoundRect(rectF, fArr, direction);
+        Path path2 = this.c;
+        Paint paint = this.a;
+        canvas.drawPath(path2, paint);
+        this.c.rewind();
+        rectF.set(measuredWidth + hm.U1(this.d, 0, hm.L(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        a(hm.U1(this.d, 0, hm.L(8.0f)), hm.L(8.0f));
+        this.c.addRoundRect(rectF, fArr, direction);
+        canvas.drawPath(this.c, paint);
     }
 
-    public final boolean equals(Object obj) {
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite;
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite2;
-        if (this != obj) {
-            if (obj == null || ef4.class != obj.getClass()) {
-                return false;
-            }
-            ef4 ef4Var = (ef4) obj;
-            int i = this.a;
-            if (i != ef4Var.a) {
-                return false;
-            }
-            if (i == 11) {
-                if (!TextUtils.equals(this.d, ef4Var.d) || !TextUtils.equals(this.e, ef4Var.e)) {
-                    return false;
-                }
-            } else {
-                if ((i == 0 || i == 1 || i == 3 || i == 4) && !TextUtils.equals(this.d, ef4Var.d)) {
-                    return false;
-                }
-                int i2 = this.a;
-                if (i2 == 0) {
-                    if (this.f != ef4Var.f) {
-                        return false;
-                    }
-                } else if (i2 == 1) {
-                    if (this.h != ef4Var.h || !TextUtils.equals(this.i, ef4Var.i) || this.j != ef4Var.j) {
-                        return false;
-                    }
-                } else if (i2 == 7 && (tL_exportedChatlistInvite = this.m) != (tL_exportedChatlistInvite2 = ef4Var.m)) {
-                    if (!TextUtils.equals(tL_exportedChatlistInvite.url, tL_exportedChatlistInvite2.url)) {
-                        return false;
-                    }
-                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite3 = this.m;
-                    boolean z = tL_exportedChatlistInvite3.revoked;
-                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite4 = ef4Var.m;
-                    if (z != tL_exportedChatlistInvite4.revoked || !TextUtils.equals(tL_exportedChatlistInvite3.title, tL_exportedChatlistInvite4.title) || this.m.peers.size() != ef4Var.m.peers.size()) {
-                        return false;
-                    }
-                }
-            }
+    @Override // tqb
+    public final void updateColors() {
+        try {
+            this.a.setColor(brb.w0(null, brb.Fi, false));
+            invalidate();
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
-        return true;
+    }
+
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

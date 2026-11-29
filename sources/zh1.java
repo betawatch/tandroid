@@ -1,40 +1,61 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zh1 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gi1 b;
+public final /* synthetic */ class zh1 implements mfc {
+    public final /* synthetic */ wi1 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ View c;
 
-    public /* synthetic */ zh1(gi1 gi1Var, byte b) {
-        this.a = b;
-        this.b = gi1Var;
+    public /* synthetic */ zh1(wi1 wi1Var, int i, View view) {
+        this.a = wi1Var;
+        this.b = i;
+        this.c = view;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        gi1 gi1Var = this.b;
-        switch (b) {
-            case 0:
-                hl.c3(new z21(gi1Var, tLObject, (byte) 26));
-                break;
-            case 1:
-                hl.c3(new z21(gi1Var, tL_error, (byte) 25));
-                break;
-            case 2:
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    hl.c3(new xh1(gi1Var, (byte) 3));
-                    break;
+    @Override // mfc
+    public final void a(Object obj, Object obj2, Object obj3) {
+        Long l = (Long) obj;
+        Integer num = (Integer) obj2;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+        wi1 wi1Var = this.a;
+        int i = wi1Var.V;
+        int i2 = this.b;
+        if (i2 == i) {
+            wi1Var.n = l.longValue();
+            wi1Var.h1(true);
+        } else if (i2 == wi1Var.d0) {
+            wi1Var.x = l.longValue();
+            wi1Var.i1();
+        } else if (i2 == wi1Var.g0) {
+            if (l.longValue() == 0) {
+                wi1Var.E = null;
+            } else if (tL_starGiftUnique != null) {
+                TLRPC.TL_emojiStatusCollectible p0 = ye7.p0(tL_starGiftUnique);
+                if (num != null) {
+                    p0.flags |= 1;
+                    p0.until = num.intValue();
                 }
-                break;
-            default:
-                hl.c3(new tu0(gi1Var, tL_error, tLObject, (byte) 20));
-                break;
+                wi1Var.E = p0;
+                wi1Var.s = -1;
+                wi1Var.x = 0L;
+            } else {
+                TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+                tL_emojiStatus.document_id = l.longValue();
+                if (num != null) {
+                    tL_emojiStatus.flags |= 1;
+                    tL_emojiStatus.until = num.intValue();
+                }
+                wi1Var.E = tL_emojiStatus;
+            }
+            wi1Var.i1();
         }
+        wi1Var.e1(true);
+        ((ki1) this.c).c(l.longValue(), tL_starGiftUnique != null, true);
+        wi1Var.g1(true);
     }
 }

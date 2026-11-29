@@ -1,65 +1,25 @@
 // default package
 
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public abstract class uk0 {
-    public static final Matrix a = new Matrix();
-    public static final RectF b = new RectF();
-    public static final RectF c = new RectF();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class uk0 extends cb3 {
+    public Bitmap a;
+    public final /* synthetic */ wk0 b;
 
-    public static void a(yi5 yi5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
-        b(yi5Var, canvas, rectF, view, viewGroup, jn7.d4);
+    public uk0(wk0 wk0Var) {
+        this.b = wk0Var;
     }
 
-    public static void b(yi5 yi5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
-        if (i <= 0 || yi5Var == null) {
-            return;
-        }
-        RectF rectF2 = c;
-        if (yic.c(view, viewGroup, rectF2)) {
-            float f = rectF2.left;
-            float f2 = rectF2.top;
-            RectF rectF3 = b;
-            rectF3.set(rectF);
-            rectF3.offset(-f, -f2);
-            boolean z = (f == 0.0f && f2 == 0.0f) ? false : true;
-            boolean z2 = i != 255;
-            if (z) {
-                canvas.save();
-                canvas.translate(f, f2);
-            }
-            if (z2) {
-                canvas.saveLayerAlpha(rectF3, i);
-            }
-            yi5Var.g(canvas, rectF3);
-            if (z2) {
-                canvas.restore();
-            }
-            if (z) {
-                canvas.restore();
-            }
-        }
+    @Override // cb3, w11
+    public final void clear() {
+        this.a = null;
+        super.clear();
     }
 
-    public static void c(nz4 nz4Var, View view) {
-        Bitmap bitmap;
-        if (nz4Var == null || view == null || view.getWidth() == 0 || view.getHeight() == 0 || (bitmap = nz4Var.d) == null || bitmap.isRecycled() || bitmap.getWidth() == 0 || bitmap.getHeight() == 0) {
-            return;
-        }
-        Matrix matrix = a;
-        matrix.reset();
-        matrix.setScale(view.getWidth() / bitmap.getWidth(), view.getHeight() / bitmap.getHeight());
-        nz4Var.b.set(matrix);
-    }
-
-    public static tk0 d(jl0 jl0Var, int i, int i2) {
-        return new tk0(i, i2, jl0Var);
+    @Override // cb3
+    public final void release() {
+        this.b.o(this);
     }
 }

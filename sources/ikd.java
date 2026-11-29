@@ -1,57 +1,52 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
 /* loaded from: classes.dex */
-public final class ikd extends thd {
-    public final transient ybd h;
-    public final transient Object[] n;
-    public final transient boolean r;
-
-    public ikd(ybd ybdVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = ybdVar;
-        this.n = objArr;
-        this.r = true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
+public final class ikd implements rkd, ymf, kc9 {
+    public static final rfe a(Object obj, Object obj2) {
+        rfe rfeVar = (rfe) obj;
+        rfe rfeVar2 = (rfe) obj2;
+        if (!rfeVar2.isEmpty()) {
+            if (!rfeVar.a) {
+                if (rfeVar.isEmpty()) {
+                    rfeVar = new rfe();
+                } else {
+                    rfe rfeVar3 = new rfe(rfeVar);
+                    rfeVar3.a = true;
+                    rfeVar = rfeVar3;
+                }
+            }
+            rfeVar.c();
+            if (!rfeVar2.isEmpty()) {
+                rfeVar.putAll(rfeVar2);
             }
         }
-        return false;
+        return rfeVar;
     }
 
-    @Override // qdd
-    public final int h(Object[] objArr) {
-        ghd ghdVar = this.f;
-        if (ghdVar == null) {
-            ghdVar = new dkd(this);
-            this.f = ghdVar;
+    @Override // kc9
+    public final void accept(Object obj, Object obj2) {
+        mke mkeVar = (mke) ((zof) obj).k();
+        w6e w6eVar = new w6e((TaskCompletionSource) obj2, (byte) 2);
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
+        int i = jpd.a;
+        obtain.writeStrongBinder(w6eVar);
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            mkeVar.a.transact(1, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
         }
-        return ghdVar.h(objArr);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        ghd ghdVar = this.f;
-        if (ghdVar == null) {
-            ghdVar = new dkd(this);
-            this.f = ghdVar;
-        }
-        return ghdVar.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r ? 1 : 0;
+    @Override // rkd
+    public final byte[] c(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
     }
 }

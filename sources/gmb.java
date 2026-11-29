@@ -1,42 +1,72 @@
 // default package
 
+import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.RectF;
-import java.util.ArrayList;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class gmb extends Path {
-    public static ArrayList d;
-    public float a;
-    public ArrayList b;
-    public int c;
+public final class gmb extends TextView {
+    public final hmb a;
+    public boolean b;
+    public boolean c;
 
-    @Override // android.graphics.Path
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        ArrayList arrayList = d;
-        RectF rectF = (arrayList == null || arrayList.size() <= 0) ? new RectF() : (RectF) d.remove(0);
-        rectF.set(f, f2, f3, f4);
-        this.b.add(rectF);
-        this.c++;
-        super.addRect(f, f2, f3, f4, direction);
-        if (f4 > this.a) {
-            this.a = f4;
-        }
+    public gmb(hmb hmbVar, String str) {
+        super(hmbVar.getContext());
+        this.a = hmbVar;
+        wqb wqbVar = hmbVar.a;
+        setPadding(hm.L(12.66f), hm.L(9.33f), hm.L(12.66f), hm.L(9.33f));
+        asb.X(this, brb.G6, wqbVar);
+        setTypeface(hm.o());
+        setTextSize(1, 14.0f);
+        setText(str);
     }
 
-    @Override // android.graphics.Path
-    public final void reset() {
-        ArrayList arrayList = this.b;
-        super.reset();
-        ArrayList arrayList2 = d;
-        if (arrayList2 == null) {
-            arrayList2 = new ArrayList(arrayList.size());
-            d = arrayList2;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        Path path;
+        Path path2;
+        Path path3;
+        Path path4;
+        boolean z = this.b;
+        hmb hmbVar = this.a;
+        if (z || this.c) {
+            canvas2 = canvas;
+            float L = hm.L(10.0f);
+            float[] fArr = hmbVar.c;
+            float f = hmbVar.h;
+            float f2 = this.b ? L : 0.0f;
+            fArr[1] = f2;
+            fArr[0] = f2;
+            fArr[3] = 0.0f;
+            fArr[2] = 0.0f;
+            fArr[5] = 0.0f;
+            fArr[4] = 0.0f;
+            if (!this.c) {
+                L = 0.0f;
+            }
+            fArr[7] = L;
+            fArr[6] = L;
+            path = hmbVar.b;
+            path.rewind();
+            RectF rectF = hm.P;
+            rectF.set(f, f, getWidth() + f, ((this.c ? -1 : 1) * f) + getHeight());
+            path2 = hmbVar.b;
+            path2.addRoundRect(rectF, hmbVar.c, Path.Direction.CW);
+            path3 = hmbVar.b;
+            canvas2.drawPath(path3, hmbVar.d);
+            path4 = hmbVar.b;
+            canvas2.drawPath(path4, hmbVar.e);
+        } else {
+            float f3 = hmbVar.h;
+            float f4 = hmbVar.h;
+            canvas2 = canvas;
+            canvas2.drawRect(f3, f3, getWidth() + f4, getHeight() + f4, hmbVar.d);
+            float f5 = hmbVar.h;
+            canvas2.drawRect(f5, f5, getWidth() + f4, getHeight() + f4, hmbVar.e);
         }
-        arrayList2.addAll(arrayList);
-        arrayList.clear();
-        this.c = 0;
-        this.a = 0.0f;
+        super.onDraw(canvas2);
     }
 }

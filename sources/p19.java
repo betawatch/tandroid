@@ -1,12 +1,19 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class p19 extends CharacterStyle {
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
+public final class p19 {
+    public final byte a;
+    public final String b;
+    public final ArrayList c;
+    public int d;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public p19(int i, String str, ArrayList arrayList) {
+        this.a = i;
+        this.b = str;
+        this.c = arrayList;
     }
 }

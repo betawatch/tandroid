@@ -1,45 +1,27 @@
 // default package
 
-import android.content.SharedPreferences;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class k44 {
-    public final String a;
-    public final Enum b;
-    public volatile boolean c;
-    public volatile Enum d;
+public final class k44 extends dbc {
+    public static final /* synthetic */ int b = 0;
 
-    public k44(String str, Enum r2) {
-        this.a = str;
-        this.b = r2;
+    static {
+        dbc.h(new k44());
     }
 
-    public final Enum a() {
-        if (!this.c) {
-            synchronized (this) {
-                if (!this.c) {
-                    SharedPreferences sharedPreferences = aca.a;
-                    String str = this.a;
-                    Enum r2 = this.b;
-                    String string = sharedPreferences.getString(str, r2.name());
-                    if (string != null) {
-                        try {
-                            r2 = Enum.valueOf(r2.getDeclaringClass(), string);
-                        } catch (IllegalArgumentException unused) {
-                        }
-                    }
-                    this.d = r2;
-                    this.c = true;
-                }
-            }
-        }
-        return this.d;
+    @Override // dbc
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        l44 l44Var = (l44) view;
+        l44Var.n = (rfc) ebcVar.H;
+        l44Var.r = ebcVar;
+        l44Var.b(ebcVar.A, false);
     }
 
-    public final synchronized void b(Enum r3) {
-        this.d = r3;
-        this.c = true;
-        aca.a.edit().putString(this.a, r3.name()).apply();
+    @Override // dbc
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new l44(context, wqbVar);
     }
 }

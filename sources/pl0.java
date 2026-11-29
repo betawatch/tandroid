@@ -1,36 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pl0 implements nl0 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vnb b;
+import java.util.concurrent.locks.LockSupport;
 
-    public /* synthetic */ pl0(vnb vnbVar, byte b) {
-        this.a = b;
-        this.b = vnbVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class pl0 extends c2 {
+    public final Thread e;
+    public final d64 f;
+
+    public pl0(sy2 sy2Var, Thread thread, d64 d64Var) {
+        super(sy2Var, true);
+        this.e = thread;
+        this.f = d64Var;
     }
 
-    @Override // nl0
-    public final int l(vnb vnbVar, boolean z) {
-        byte b = this.a;
-        vnb vnbVar2 = this.b;
-        switch (b) {
-            case 0:
-                if (dtd.d(yac.t0, vnbVar2)) {
-                    return aob.p1(i86.e(262144) ? 0.85f : 0.76f, aob.v0(aob.Je, vnbVar));
-                }
-                return vm2.o(aob.v0(aob.Je, vnbVar), jn7.d4);
-            case 1:
-                if (dtd.d(yac.t0, vnbVar2)) {
-                    return aob.p1(i86.e(262144) ? 0.85f : 0.76f, aob.v0(aob.Te, vnbVar));
-                }
-                return vm2.o(aob.v0(z ? aob.s8 : aob.Te, vnbVar), jn7.d4);
-            default:
-                if (dtd.d(yac.t0, vnbVar2)) {
-                    return aob.p1(i86.e(262144) ? 0.85f : 0.76f, aob.v0(aob.Te, vnbVar));
-                }
-                return vm2.o(aob.v0(z ? aob.s8 : aob.Te, vnbVar), jn7.d4);
+    @Override // ox5
+    public final void f(Object obj) {
+        Thread currentThread = Thread.currentThread();
+        Thread thread = this.e;
+        if (pt5.a(currentThread, thread)) {
+            return;
         }
+        LockSupport.unpark(thread);
     }
 }

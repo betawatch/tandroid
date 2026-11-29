@@ -1,122 +1,59 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.camera.CameraView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class n62 implements l12 {
-    public final /* synthetic */ e a;
-    public final /* synthetic */ pcc b;
-    public final /* synthetic */ f41 c;
+public final class n62 implements CameraView.CameraViewDelegate {
+    public final /* synthetic */ ChatAttachAlertPhotoLayout a;
 
-    public n62(f41 f41Var, pcc pccVar, e eVar) {
-        this.a = eVar;
-        this.b = pccVar;
-        this.c = f41Var;
+    public n62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = chatAttachAlertPhotoLayout;
     }
 
-    @Override // l12
-    public final boolean E0() {
-        return false;
-    }
-
-    @Override // l12
-    public final void O0(vq0 vq0Var) {
-        jn7.f(this.a.getCurrentAccount()).d(vq0Var);
-    }
-
-    @Override // l12
-    public final boolean o() {
-        return false;
-    }
-
-    @Override // l12
-    public final void z0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        f41 f41Var = this.c;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = f41Var.d2;
-        pcc pccVar = this.b;
-        if (i == 15) {
-            e eVar = this.a;
-            jj.d0(eVar.getContext(), eVar.getResourceProvider(), null, null, new m62(pccVar, (byte) 0), null);
-        } else if (i == 7 || i == 8) {
-            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            if (selectedPhotosOrder.size() > 0) {
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(0));
-                q7a q7aVar = new q7a();
-                if (obj instanceof no6) {
-                    no6 no6Var = (no6) obj;
-                    String str = no6Var.h;
-                    if (str != null) {
-                        q7aVar.c = str;
-                    } else {
-                        q7aVar.c = no6Var.I;
-                    }
-                    q7aVar.e = no6Var.c;
-                    q7aVar.f = no6Var.g;
-                    q7aVar.k = no6Var.s;
-                    q7aVar.p = no6Var.d();
-                    q7aVar.z = no6Var.m;
-                    q7aVar.q = true;
-                    q7aVar.o = no6Var.b;
-                    CharSequence charSequence = no6Var.a;
-                    q7aVar.d = charSequence != null ? charSequence.toString() : null;
-                    q7aVar.i = no6Var.n;
-                    q7aVar.j = no6Var.r;
-                    q7aVar.h = no6Var.x;
-                    q7aVar.v = no6Var.S;
-                    q7aVar.y = no6Var;
-                } else if (obj instanceof ro6) {
-                    ro6 ro6Var = (ro6) obj;
-                    String str2 = ro6Var.h;
-                    if (str2 != null) {
-                        q7aVar.c = str2;
-                    } else {
-                        q7aVar.l = ro6Var;
-                    }
-                    q7aVar.e = ro6Var.c;
-                    q7aVar.f = ro6Var.g;
-                    q7aVar.k = ro6Var.s;
-                    CharSequence charSequence2 = ro6Var.I;
-                    q7aVar.d = charSequence2 != null ? charSequence2.toString() : null;
-                    q7aVar.i = ro6Var.n;
-                    q7aVar.j = ro6Var.r;
-                    q7aVar.h = ro6Var.x;
-                    TLRPC.BotInlineResult botInlineResult = ro6Var.N;
-                    if (botInlineResult != null && ro6Var.H) {
-                        q7aVar.m = botInlineResult;
-                        q7aVar.n = ro6Var.O;
-                    }
-                    System.currentTimeMillis();
-                }
-                pccVar.a(new dh8(q7aVar));
+    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
+    public final void onCameraInit() {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
+        ImageView imageView = chatAttachAlertPhotoLayout.s0;
+        ImageView[] imageViewArr = chatAttachAlertPhotoLayout.T;
+        String currentFlashMode = chatAttachAlertPhotoLayout.Q.getCameraSession().getCurrentFlashMode();
+        String nextFlashMode = chatAttachAlertPhotoLayout.Q.getCameraSession().getNextFlashMode();
+        if (currentFlashMode == null || nextFlashMode == null) {
+            return;
+        }
+        if (currentFlashMode.equals(nextFlashMode)) {
+            for (int i = 0; i < 2; i++) {
+                imageViewArr[i].setVisibility(4);
+                imageViewArr[i].setAlpha(0.0f);
+                imageViewArr[i].setTranslationY(0.0f);
+            }
+        } else {
+            ChatAttachAlertPhotoLayout.s0(imageViewArr[0], chatAttachAlertPhotoLayout.Q.getCameraSession().getCurrentFlashMode());
+            int i2 = 0;
+            while (i2 < 2) {
+                imageViewArr[i2].setVisibility(i2 == 0 ? 0 : 4);
+                imageViewArr[i2].setAlpha((i2 == 0 && chatAttachAlertPhotoLayout.c0) ? 1.0f : 0.0f);
+                imageViewArr[i2].setTranslationY(0.0f);
+                i2++;
             }
         }
-        f41Var.a(true);
-    }
-
-    @Override // l12
-    public final void R() {
-    }
-
-    @Override // l12
-    public final void V() {
-    }
-
-    @Override // l12
-    public final void e0(Object obj) {
-    }
-
-    @Override // l12
-    public final void i0(TLRPC.User user) {
-    }
-
-    @Override // l12
-    public final void f0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        imageView.setImageResource(chatAttachAlertPhotoLayout.Q.isFrontface() ? R.drawable.camera_revert1 : R.drawable.camera_revert2);
+        imageView.setVisibility(chatAttachAlertPhotoLayout.Q.hasFrontFaceCamera() ? 0 : 4);
+        if (chatAttachAlertPhotoLayout.c0) {
+            return;
+        }
+        AnimatorSet animatorSet = new AnimatorSet();
+        chatAttachAlertPhotoLayout.P = animatorSet;
+        animatorSet.playTogether(ObjectAnimator.ofFloat(chatAttachAlertPhotoLayout.Q, (Property<t62, Float>) View.ALPHA, 0.0f, 1.0f));
+        chatAttachAlertPhotoLayout.P.setDuration(180L);
+        chatAttachAlertPhotoLayout.P.addListener(new c91(this, (byte) 19));
+        chatAttachAlertPhotoLayout.P.start();
     }
 }

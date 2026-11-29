@@ -1,63 +1,14 @@
 // default package
 
-import java.util.Arrays;
+import android.os.IInterface;
+import android.support.v4.media.session.PlaybackStateCompat;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class im5 {
-    public final String a;
-    public final float b;
-    public final int c;
-    public final String d;
+public interface im5 extends IInterface {
+    void C(em5 em5Var);
 
-    public im5(float f, int i, String str, String str2) {
-        int i2 = uge.a;
-        this.a = str == null ? "" : str;
-        this.b = f;
-        this.c = i;
-        this.d = str2;
-    }
+    void F(em5 em5Var);
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof im5)) {
-            return false;
-        }
-        im5 im5Var = (im5) obj;
-        return vue.a(this.a, im5Var.a) && Float.compare(this.b, im5Var.b) == 0 && this.c == im5Var.c && vue.a(this.d, im5Var.d);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Float.valueOf(this.b), Integer.valueOf(this.c), this.d});
-    }
-
-    public final String toString() {
-        ko9 ko9Var = new ko9(im5.class.getSimpleName(), (byte) 29);
-        byte b = 26;
-        boolean z = false;
-        ko9 ko9Var2 = new ko9(b, z);
-        ((ko9) ko9Var.d).d = ko9Var2;
-        ko9Var.d = ko9Var2;
-        ko9Var2.c = this.a;
-        ko9Var2.b = "text";
-        String valueOf = String.valueOf(this.b);
-        xfd xfdVar = new xfd(b, z);
-        ((ko9) ko9Var.d).d = xfdVar;
-        ko9Var.d = xfdVar;
-        xfdVar.c = valueOf;
-        xfdVar.b = "confidence";
-        String valueOf2 = String.valueOf(this.c);
-        xfd xfdVar2 = new xfd(b, z);
-        ((ko9) ko9Var.d).d = xfdVar2;
-        xfdVar2.c = valueOf2;
-        xfdVar2.b = "index";
-        ko9 ko9Var3 = new ko9(b, z);
-        xfdVar2.d = ko9Var3;
-        ko9Var.d = ko9Var3;
-        ko9Var3.c = this.d;
-        ko9Var3.b = "mid";
-        return ko9Var.toString();
-    }
+    PlaybackStateCompat h();
 }

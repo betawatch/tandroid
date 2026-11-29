@@ -1,35 +1,75 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class twe extends ebd {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ TaskCompletionSource d;
+public final class twe extends dae {
+    private static final twe zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private lte zzg;
+    private xte zzh;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ twe(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+    static {
+        twe tweVar = new twe();
+        zzb = tweVar;
+        dae.k(twe.class, tweVar);
     }
 
-    @Override // ebd
-    public final void U(Bundle bundle) {
-        byte b = this.c;
-        TaskCompletionSource taskCompletionSource = this.d;
-        switch (b) {
-            case 0:
-                taskCompletionSource.setResult(bundle);
-                break;
-            case 1:
-                taskCompletionSource.setResult(bundle);
-                break;
-            default:
-                taskCompletionSource.setResult(bundle);
-                break;
+    public static /* synthetic */ void n(twe tweVar, fpe fpeVar) {
+        tweVar.zzf = fpeVar;
+        tweVar.zze = 2;
+    }
+
+    public static /* synthetic */ void o(twe tweVar, fqe fqeVar) {
+        tweVar.zzf = fqeVar;
+        tweVar.zze = 3;
+    }
+
+    public static /* synthetic */ void p(twe tweVar, vre vreVar) {
+        vreVar.getClass();
+        tweVar.zzf = vreVar;
+        tweVar.zze = 7;
+    }
+
+    public static /* synthetic */ void q(twe tweVar, lte lteVar) {
+        lteVar.getClass();
+        tweVar.zzg = lteVar;
+        tweVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void r(twe tweVar, zxe zxeVar) {
+        tweVar.zzf = zxeVar;
+        tweVar.zze = 8;
+    }
+
+    public static /* synthetic */ void s(twe tweVar, oye oyeVar) {
+        tweVar.zzf = oyeVar;
+        tweVar.zze = 4;
+    }
+
+    public static kwe t() {
+        return (kwe) zzb.f();
+    }
+
+    @Override // dae
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
+        if (i2 == 2) {
+            return new vie(zzb, "\u0004\b\u0001\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဉ\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005<\u0000\u0006ဉ\u0001\u0007<\u0000\b<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", fpe.class, fqe.class, oye.class, vse.class, "zzh", vre.class, zxe.class});
+        }
+        if (i2 == 3) {
+            return new twe();
+        }
+        if (i2 == 4) {
+            return new kwe(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

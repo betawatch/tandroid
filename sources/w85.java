@@ -1,38 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w85 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x85 b;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public /* synthetic */ w85(x85 x85Var, byte b) {
-        this.a = b;
-        this.b = x85Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class w85 extends na9 {
+    public final /* synthetic */ db5 a;
+
+    public w85(db5 db5Var) {
+        this.a = db5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        x85 x85Var = this.b;
-        switch (b) {
-            case 0:
-                tb tbVar = x85Var.b;
-                if (tbVar != null) {
-                    tbVar.setVisibility(0);
-                }
-                hl.d3(new w85(x85Var, (byte) 2), 16L);
-                break;
-            case 1:
-                tb tbVar2 = x85Var.b;
-                if (tbVar2 != null) {
-                    tbVar2.setVisibility(4);
-                    break;
-                }
-                break;
-            default:
-                x85Var.b();
-                break;
-        }
+    @Override // na9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        db5 db5Var = this.a;
+        db5Var.b.invalidate();
+        db5Var.T3.invalidate();
     }
 }

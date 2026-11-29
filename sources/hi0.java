@@ -1,38 +1,32 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class hi0 extends TLObject {
-    public int a;
-    public long b;
-    public TLRPC.InputStorePaymentPurpose c;
+public final class hi0 extends c4 {
+    public static final Parcelable.Creator<hi0> CREATOR = new b9d((byte) 22);
+    public final boolean a;
 
-    public static hi0 a(int i, SerializedData serializedData) {
-        return (hi0) TLObject.TLdeserialize(hi0.class, i != 495638674 ? null : new hi0(), serializedData, i, true);
+    public hi0(boolean z) {
+        this.a = z;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt32(z);
-        this.b = inputSerializedData.readInt64(z);
-        if ((this.a & 1) != 0) {
-            this.c = TLRPC.InputStorePaymentPurpose.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+    public final boolean equals(Object obj) {
+        return (obj instanceof hi0) && this.a == ((hi0) obj).a;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(495638674);
-        outputSerializedData.writeInt32(this.a);
-        outputSerializedData.writeInt64(this.b);
-        if ((this.a & 1) != 0) {
-            this.c.serializeToStream(outputSerializedData);
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        m1f.s(parcel, r);
     }
 }

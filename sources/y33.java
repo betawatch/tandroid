@@ -1,32 +1,44 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class y33 extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ b43 e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class y33 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c43 b;
+    public final /* synthetic */ JSONException c;
 
-    public y33(b43 b43Var, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.e = b43Var;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
+    public /* synthetic */ y33(c43 c43Var, JSONException jSONException, byte b) {
+        this.a = b;
+        this.b = c43Var;
+        this.c = jSONException;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        b43 b43Var = this.e;
-        b43Var.G = false;
-        if (this.a) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        JSONException jSONException = this.c;
+        c43 c43Var = this.b;
+        switch (b) {
+            case 0:
+                o33 o33Var = c43Var.f;
+                if (o33Var != null) {
+                    o33Var.a(new y23(new i1((byte) 4), jSONException.getMessage()));
+                    return;
+                } else {
+                    pt5.e("callback");
+                    throw null;
+                }
+            default:
+                o33 o33Var2 = c43Var.f;
+                if (o33Var2 == null) {
+                    pt5.e("callback");
+                    throw null;
+                }
+                String message = jSONException.getMessage();
+                o33Var2.a((message == null || message.length() <= 0) ? new y23(new i1((byte) 4), "Unknown error") : new y23(new i1((byte) 4), message));
+                return;
         }
-        b43Var.d(this.b, this.c, this.d, true);
     }
 }

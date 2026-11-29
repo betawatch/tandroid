@@ -1,21 +1,25 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class qi extends hq7 {
-    public final /* synthetic */ int[] z0;
+public final class qi extends FrameLayout {
+    public final /* synthetic */ ai2[] a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qi(Context context, vnb vnbVar, int[] iArr) {
-        super(context, vnbVar);
-        this.z0 = iArr;
+    public qi(Activity activity, ai2[] ai2VarArr) {
+        super(activity);
+        this.a = ai2VarArr;
     }
 
-    @Override // hq7
-    public final CharSequence d(int i) {
-        int i2 = this.z0[i];
-        return i2 == 0 ? ob6.M0(2131753842, null) : i2 < 10080 ? ob6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? ob6.G(i2 / 1440, "Weeks", new Object[0]) : i2 < 525600 ? ob6.G(i2 / 10080, "Months", new Object[0]) : ob6.G(((i2 * 5) / 31) * 1440, "Years", new Object[0]);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ai2[] ai2VarArr = this.a;
+        if (ai2VarArr[0] != null) {
+            setMeasuredDimension(getMeasuredWidth(), hm.L(7.0f) + ai2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+        }
     }
 }

@@ -1,48 +1,24 @@
 // default package
 
-import android.content.pm.PackageInfo;
-import android.net.Uri;
-import android.webkit.WebView;
-import java.util.Set;
-import java.util.WeakHashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class zyc {
-    public static final boolean a;
-    public static final WeakHashMap b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zyc implements fe, rtb {
+    public final /* synthetic */ WallpapersListActivity a;
 
-    static {
-        Uri.parse("*");
-        Uri.parse("");
-        a = true;
-        b = new WeakHashMap();
+    public /* synthetic */ zyc(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
-    public static void a(WebView webView, String str, Set set, yyc yycVar) {
-        if (!czc.c.b()) {
-            qyc.c("This method is not supported by the current version of the framework and the current WebView APK");
-            return;
-        }
-        ezc c = c(webView);
-        c.a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new oy0(new ve9((Object) yycVar, (byte) 20)));
+    @Override // rtb
+    public final void a(TLRPC.WallPaper wallPaper) {
+        this.a.removeSelfFromStack();
     }
 
-    public static PackageInfo b() {
-        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
-    }
-
-    public static ezc c(WebView webView) {
-        if (!czc.e.b() || !a) {
-            return new ezc(dzc.a.createWebView(webView));
-        }
-        WeakHashMap weakHashMap = b;
-        ezc ezcVar = (ezc) weakHashMap.get(webView);
-        if (ezcVar != null) {
-            return ezcVar;
-        }
-        ezc ezcVar2 = new ezc(dzc.a.createWebView(webView));
-        weakHashMap.put(webView, ezcVar2);
-        return ezcVar2;
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        this.a.C0();
     }
 }

@@ -1,47 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class nee extends ljf {
-    private static final nee zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private int zzi;
-    private int zzj;
-    private int zzk;
-    private int zzl;
-    private int zzm;
-    private int zzn;
-    private int zzo;
-    private boolean zzp;
+import java.util.Iterator;
 
-    static {
-        nee neeVar = new nee();
-        zzb = neeVar;
-        ljf.e(nee.class, neeVar);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class nee extends rce {
+    public final transient afe s;
+    public final transient tee w;
+
+    public nee(afe afeVar, tee teeVar) {
+        super((byte) 5);
+        this.s = afeVar;
+        this.w = teeVar;
     }
 
-    @Override // ljf
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new ilf(zzb, "\u0001\f\u0000\u0001\u0001\f\f\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007᠌\u0006\b᠌\u0007\tင\b\nင\t\u000bင\n\fဇ\u000b", new Object[]{"zzd", "zze", "zzf", "zzg", z6f.h, "zzh", faf.h, "zzi", sae.e, "zzj", uif.f, "zzk", sjf.n, "zzl", sg7.f, "zzm", "zzn", "zzo", "zzp"});
-        }
-        if (i2 == 3) {
-            return new nee();
-        }
-        if (i2 == 4) {
-            return new lde(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.s.get(obj) != null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.w.listIterator(0);
+    }
+
+    @Override // k7d
+    public final int p(Object[] objArr) {
+        return this.w.p(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.s.h;
     }
 }

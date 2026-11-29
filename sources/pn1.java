@@ -1,197 +1,344 @@
 // default package
 
-import android.content.Context;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.text.style.CharacterStyle;
 import android.util.Base64;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.json.JSONObject;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_update;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PasskeysActivity;
+import org.telegram.ui.Wallet.a;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pn1 implements icc {
+public final /* synthetic */ class pn1 implements kfc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+    public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ pn1(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
+    public /* synthetic */ pn1(zv1 zv1Var, cr1 cr1Var, bd2 bd2Var, String str, CharacterStyle characterStyle) {
+        this.a = (byte) 1;
+        this.b = zv1Var;
+        this.c = cr1Var;
+        this.d = bd2Var;
+        this.e = str;
+        this.f = characterStyle;
     }
 
-    @Override // icc
+    /* JADX WARN: Removed duplicated region for block: B:58:0x013c  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x0148  */
+    /* JADX WARN: Removed duplicated region for block: B:67:0x015c  */
+    @Override // kfc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void a(Object obj, Object obj2) {
-        e S;
-        byte b = this.a;
-        TLRPC.Updates updates = null;
-        int i = this.b;
-        byte b2 = 1;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
+        boolean z;
+        long j;
+        int i;
+        boolean z2;
+        SpannableString spannableString;
+        int i2;
+        int i3;
+        TL_iv.RichMessage richMessage;
+        TLRPC.Message message;
+        String str;
+        boolean z3;
+        String str2;
+        boolean z4;
+        String z5;
+        String str3;
+        String str4 = "NULL_ERROR";
+        byte b = 16;
+        byte b2 = 4;
+        boolean z6 = true;
+        TLRPC.User user = null;
+        byte b3 = 0;
+        switch (this.a) {
             case 0:
-                zu1 zu1Var = (zu1) obj4;
-                zu1Var.getClass();
-                hl.c3(new l77((Object) zu1Var, this.b, obj, obj2, obj3, (byte) 8));
+                zv1 zv1Var = (zv1) this.b;
+                boolean[] zArr = (boolean[]) this.d;
+                cr1 cr1Var = (cr1) this.c;
+                TLRPC.User[] userArr = (TLRPC.User[]) this.e;
+                q9a q9aVar = (q9a) this.f;
+                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
+                if (!zArr[0]) {
+                    if (cr1Var != null) {
+                        cr1Var.c(false);
+                    }
+                    if (walletuseraddress != null && walletuseraddress.user_id != 0) {
+                        user = zv1Var.getMessagesController().Y1(Long.valueOf(walletuseraddress.user_id));
+                    }
+                    userArr[0] = user;
+                    q9aVar.run();
+                    break;
+                }
                 break;
             case 1:
-                LaunchActivity launchActivity = (LaunchActivity) obj4;
-                tg5 tg5Var = (tg5) obj3;
-                TLRPC.ChatInviteJoinResult chatInviteJoinResult = (TLRPC.ChatInviteJoinResult) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                String str = LaunchActivity.C1;
-                if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultOk) {
-                    updates = ((TLRPC.TL_chatInviteJoinResultOk) chatInviteJoinResult).updates;
-                    uc7.s1(launchActivity.P).Y3(updates, false);
-                } else if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultWebView) {
-                    hl.c3(new tg5(launchActivity, (TLRPC.TL_chatInviteJoinResultWebView) chatInviteJoinResult, (byte) 18));
+                zv1 zv1Var2 = (zv1) this.b;
+                cr1 cr1Var2 = (cr1) this.c;
+                bd2 bd2Var = (bd2) this.d;
+                String str5 = (String) this.e;
+                CharacterStyle characterStyle = (CharacterStyle) this.f;
+                TLObject tLObject = (TLObject) obj;
+                Boolean bool = (Boolean) obj2;
+                cr1Var2.c(false);
+                if (tLObject instanceof TLRPC.User) {
+                    j = ((TLRPC.User) tLObject).id;
+                    z = false;
+                } else if (tLObject instanceof TLRPC.Chat) {
+                    TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                    j = -chat.id;
+                    z = de2.V(chat);
+                    z6 = false;
+                } else {
+                    z = false;
+                    z6 = false;
+                    j = 0;
                 }
-                hl.c3(new l77((Object) launchActivity, (Object) tg5Var, (Object) tL_error, (Object) updates, this.b, (byte) 17));
+                bw5 J = bw5.J(zv1Var2, bd2Var);
+                ex9 ex9Var = new ex9(zv1Var2.getParentActivity(), zv1Var2.Ca);
+                J.p = new dn1(ex9Var, b3);
+                int i4 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                if (i4 != 0) {
+                    if (z) {
+                        i2 = R.drawable.msg_channel;
+                        i3 = 2131743181;
+                    } else {
+                        i2 = R.drawable.msg_discussion;
+                        i3 = 2131745297;
+                    }
+                    i = i4;
+                    z2 = false;
+                    J.b(i2, nd6.M0(i3, null), new xo0(zv1Var2, j, (byte) 4), false);
+                } else {
+                    i = i4;
+                    z2 = false;
+                }
+                J.b(R.drawable.msg_copy, nd6.M0(2131746373, null), new mn1(zv1Var2, ex9Var, str5, (byte) 3), z2);
+                if (bool.booleanValue()) {
+                    J.b(R.drawable.outline_gram_24, nd6.M0(2131752602, null), new hm1(zv1Var2, str5, (byte) 11), z2);
+                }
+                J.j();
+                if (i != 0) {
+                    spannableString = null;
+                    J.m(tLObject, nd6.M0(z6 ? 2131743166 : z ? 2131743180 : 2131743173, null), new xo0(zv1Var2, j, (byte) 5));
+                } else {
+                    spannableString = null;
+                    J.o(13, hm.L(200.0f), nd6.M0(2131747832, null));
+                }
+                ex9Var.e(J);
+                ex9Var.f(bd2Var, characterStyle, spannableString, false);
+                zv1Var2.showDialog(ex9Var);
                 break;
             case 2:
-                PasskeysActivity passkeysActivity = (PasskeysActivity) obj4;
-                TL_account.Passkey passkey = (TL_account.Passkey) obj3;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                ArrayList arrayList = passkeysActivity.b;
-                if (((TLRPC.Bool) obj) instanceof TLRPC.TL_boolFalse) {
-                    d31.b0(passkeysActivity).f0("FALSE", false);
-                    arrayList.add(Utilities.j(i, arrayList.size(), 0), passkey);
-                    passkeysActivity.a.g3.O(true);
-                    break;
-                } else if (tL_error2 != null) {
-                    d31.b0(passkeysActivity).g0(tL_error2, false);
-                    arrayList.add(Utilities.j(i, arrayList.size(), 0), passkey);
-                    passkeysActivity.a.g3.O(true);
-                    break;
+                zv1 zv1Var3 = (zv1) this.b;
+                dr1 dr1Var = (dr1) this.d;
+                int[] iArr = (int[]) this.c;
+                bd2 bd2Var2 = (bd2) this.e;
+                s67 s67Var = (s67) this.f;
+                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) obj;
+                if (zv1Var3.sc == dr1Var) {
+                    iArr[0] = 0;
+                    dr1Var.c(false);
+                    if (messages_messages != null) {
+                        zv1Var3.getMessagesController().k4(messages_messages.users, false);
+                        zv1Var3.getMessagesController().d4(messages_messages.chats, false);
+                        int i5 = 0;
+                        while (true) {
+                            if (i5 < messages_messages.messages.size()) {
+                                TLRPC.Message message2 = messages_messages.messages.get(i5);
+                                if (message2 == null || (richMessage = message2.rich_message) == null) {
+                                    i5++;
+                                }
+                            } else {
+                                richMessage = null;
+                            }
+                        }
+                        if (richMessage != null && (message = s67Var.k) != null) {
+                            message.rich_message = richMessage;
+                            s67Var.y2 = null;
+                            jv1 jv1Var = zv1Var3.nd;
+                            if (jv1Var != null && bd2Var2 != null) {
+                                jv1Var.f(bd2Var2, true, false, true);
+                                break;
+                            }
+                        }
+                    }
                 }
                 break;
             case 3:
-                icc iccVar = (icc) obj4;
-                Context context = (Context) obj3;
-                d13 d13Var = (d13) obj;
-                Throwable th = (Throwable) obj2;
-                if ((th instanceof u03) || (th instanceof y03)) {
-                    hl.c3(new g25(iccVar, b2));
-                    break;
-                } else if (th instanceof z03) {
-                    hl.c3(new g25(iccVar, (byte) 2));
-                    break;
-                } else if (th != null) {
-                    cc4.g(th, true);
-                    hl.c3(new ql7(iccVar, th, (byte) 19));
-                    break;
-                } else {
-                    TL_account.registerPasskey registerpasskey = new TL_account.registerPasskey();
-                    try {
-                        JSONObject jSONObject = new JSONObject(d13Var.a.getString("androidx.credentials.BUNDLE_KEY_REGISTRATION_RESPONSE_JSON"));
-                        TL_account.inputPasskeyCredentialPublicKey inputpasskeycredentialpublickey = new TL_account.inputPasskeyCredentialPublicKey();
-                        registerpasskey.credential = inputpasskeycredentialpublickey;
-                        inputpasskeycredentialpublickey.id = jSONObject.getString("id");
-                        registerpasskey.credential.raw_id = jSONObject.getString("rawId");
-                        JSONObject jSONObject2 = jSONObject.getJSONObject("response");
-                        TL_account.inputPasskeyResponseRegister inputpasskeyresponseregister = new TL_account.inputPasskeyResponseRegister();
-                        TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
-                        inputpasskeyresponseregister.client_data = tL_dataJSON;
-                        tL_dataJSON.data = new String(Base64.decode(jSONObject2.getString("clientDataJSON"), 8));
-                        inputpasskeyresponseregister.attestation_object = Base64.decode(jSONObject2.getString("attestationObject"), 8);
-                        StringBuilder sb = new StringBuilder();
-                        sb.append("AAGUID: ");
-                        byte[] copyOfRange = Arrays.copyOfRange(inputpasskeyresponseregister.attestation_object, 67, 83);
-                        StringBuilder sb2 = new StringBuilder(copyOfRange.length << 1);
-                        for (byte b3 : copyOfRange) {
-                            sb2.append(String.format("%02x", Byte.valueOf(b3)));
+                c cVar = (c) this.b;
+                bp1 bp1Var = (bp1) this.d;
+                s45 s45Var = (s45) this.c;
+                v45 v45Var = (v45) this.e;
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) this.f;
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                TL_update.TL_updateSentWalletTransaction F = c.F(updates);
+                if (updates != null) {
+                    Utilities.d.c(new vf4(cVar, updates, b));
+                }
+                if (F != null) {
+                    String str6 = F.msg_hash;
+                    if (!TextUtils.isEmpty(str6) && c.u0(str6) != null) {
+                        c.P("disable backup: transfer is sent, msg_hash=" + F.msg_hash + ", gasless=" + F.gasless);
+                        a aVar = new a(cVar);
+                        aVar.a = F.msg_hash;
+                        aVar.c = s45Var.c;
+                        aVar.b = v45Var;
+                        if (F.transaction != null) {
+                            aVar.a();
+                        } else {
+                            cVar.s.add(aVar);
                         }
-                        sb.append(sb2.toString());
-                        cc4.b(sb.toString());
-                        registerpasskey.credential.response = inputpasskeyresponseregister;
-                        hl.c3(new y36((Object) context, this.b, (Object) registerpasskey, (Object) iccVar, (byte) 18));
+                        cVar.d(wallettransaction, F);
                         break;
-                    } catch (Exception e) {
-                        cc4.g(e, true);
-                        hl.c3(new h25(iccVar, e, (byte) 3));
-                        return;
                     }
                 }
+                bp1Var.run();
+                if (tL_error != null && (str = tL_error.text) != null) {
+                    str4 = str;
+                }
+                c.m("disable backup: sendTransfer: ".concat(str4));
                 break;
             case 4:
-                pcc pccVar = (pcc) obj3;
-                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                HashSet hashSet = ((a5c) obj4).G;
-                if (tL_textWithEntities != null) {
-                    hashSet.remove(Integer.valueOf(i));
-                    pccVar.a(tL_textWithEntities);
-                    break;
-                } else if (tL_error3 != null) {
-                    if ("SUMMARY_FLOOD_PREMIUM".equalsIgnoreCase(tL_error3.text) && (S = LaunchActivity.S()) != null) {
-                        v21 K = d31.b0(S).K(R.raw.star_premium_2, ob6.M0(2131743984, null), ob6.M0(2131743983, null), new ds8(S, (byte) 28));
-                        K.j = 5000;
-                        K.k(true);
-                    }
-                    hashSet.remove(Integer.valueOf(i));
-                    pccVar.a(null);
-                    break;
-                }
-                break;
-            default:
-                wsc wscVar = (wsc) obj4;
-                TL_wallet.card cardVar = (TL_wallet.card) obj3;
-                TL_wallet.card cardVar2 = (TL_wallet.card) obj;
-                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                wscVar.g1 = 0;
-                if (cardVar2 != null) {
-                    wsc.e0(i, cardVar2);
-                    if (!wscVar.b1) {
-                        if (wscVar.e1) {
-                            wscVar.c1 = cardVar2;
-                            wscVar.d1 = wsc.T(cardVar2);
-                            wscVar.Q();
+                c cVar2 = (c) this.b;
+                TL_wallet.walletTransaction wallettransaction2 = (TL_wallet.walletTransaction) this.d;
+                jaa jaaVar = (jaa) this.c;
+                s67 s67Var2 = (s67) this.e;
+                bp1 bp1Var2 = (bp1) this.f;
+                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                TL_update.TL_updateSentWalletTransaction F2 = c.F(updates2);
+                if (tL_error2 == null && F2 != null) {
+                    String str7 = F2.msg_hash;
+                    if (!TextUtils.isEmpty(str7) && c.u0(str7) != null) {
+                        z3 = true;
+                        boolean z7 = (!wallettransaction2.pending || wallettransaction2.failed || TextUtils.isEmpty(wallettransaction2.id)) ? false : true;
+                        if (!z3 && !z7) {
+                            z6 = false;
+                        }
+                        jaaVar.k(s67Var2, updates2, z6);
+                        if (updates2 != null) {
+                            Utilities.d.c(new vf4(cVar2, updates2, b));
+                        }
+                        if (!z3) {
+                            c.P("transfer is sent, msg_hash=" + F2.msg_hash + ", gasless=" + F2.gasless);
+                            Runnable runnable = (Runnable) cVar2.r.remove(wallettransaction2);
+                            if (runnable != null) {
+                                runnable.run();
+                            }
+                            cVar2.d(wallettransaction2, F2);
                             break;
                         } else {
-                            wscVar.d(cardVar2);
-                            break;
-                        }
-                    }
-                } else {
-                    if (cardVar != null) {
-                        wsc.e0(i, cardVar);
-                    }
-                    if (!wscVar.b1) {
-                        if (tL_error4 != null) {
-                            d31.b0(wscVar.a).g0(tL_error4, false);
-                            if ("WALLET_NFT_NOT_OWNED".equals(tL_error4.text)) {
-                                wscVar.E1 = true;
-                                c.C(i).A().d();
+                            bp1Var2.run();
+                            if (tL_error2 != null && (str2 = tL_error2.text) != null) {
+                                str4 = str2;
                             }
-                        }
-                        wscVar.e1 = false;
-                        TL_wallet.card cardVar3 = wscVar.c1;
-                        if (cardVar3 != null) {
-                            wscVar.d(cardVar3);
+                            c.m("sendTransfer: ".concat(str4));
                             break;
                         }
                     }
+                }
+                z3 = false;
+                if (!wallettransaction2.pending) {
+                }
+                if (!z3) {
+                    z6 = false;
+                }
+                jaaVar.k(s67Var2, updates2, z6);
+                if (updates2 != null) {
+                }
+                if (!z3) {
+                }
+                break;
+            case 5:
+                s65 s65Var = (s65) this.b;
+                gu guVar = (gu) this.d;
+                TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) this.c;
+                String str8 = (String) this.e;
+                byte[] bArr = (byte[]) this.f;
+                v45 v45Var2 = (v45) obj;
+                String str9 = (String) obj2;
+                s65Var.getClass();
+                if (str9 == null) {
+                    if (v45Var2 != null) {
+                        v45 b4 = v45Var2.b();
+                        i45 i45Var = new i45(b4, guVar, b2);
+                        TL_wallet.tonConnectGetNextEventId tonconnectgetnexteventid = new TL_wallet.tonConnectGetNextEventId();
+                        tonconnectgetnexteventid.session_id = tonconnectsession.id;
+                        s65Var.f.sendRequestTyped(tonconnectgetnexteventid, new lc(b3), new s55(s65Var, i45Var, b4, tonconnectsession, str8, bArr));
+                        break;
+                    } else {
+                        str9 = "Recovery phrase is unavailable";
+                    }
+                }
+                guVar.a(str9);
+                break;
+            default:
+                s65 s65Var2 = (s65) this.b;
+                rfc rfcVar = (rfc) this.d;
+                o65 o65Var = (o65) this.c;
+                v45 v45Var3 = (v45) this.e;
+                TL_wallet.sendTransfer sendtransfer = (TL_wallet.sendTransfer) this.f;
+                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (updates3 != null) {
+                    z4 = updates3.update instanceof TL_update.TL_updateSentWalletTransaction;
+                    ArrayList<TLRPC.Update> arrayList = updates3.updates;
+                    int size = arrayList.size();
+                    int i6 = 0;
+                    while (i6 < size) {
+                        TLRPC.Update update = arrayList.get(i6);
+                        i6++;
+                        z4 |= update instanceof TL_update.TL_updateSentWalletTransaction;
+                    }
+                    Utilities.d.c(new vf4(s65Var2, updates3, (byte) 19));
+                } else {
+                    z4 = false;
+                }
+                if (tL_error3 != null && "WALLET_KEY_MISMATCH".equals(tL_error3.text)) {
+                    s65Var2.b.J();
+                }
+                if (tL_error3 == null) {
+                    if (z4) {
+                        b3 = -1;
+                        str3 = Base64.encodeToString(sendtransfer.data_normal, 2);
+                        z5 = null;
+                        s65Var2.y(o65Var, v45Var3, str3, b3, z5, rfcVar);
+                        break;
+                    }
+                    rfcVar.a(s65.z(tL_error3, "sendTransfer"));
+                    break;
+                } else {
+                    int i7 = tL_error3.code;
+                    if (i7 >= 0 && i7 < 500) {
+                        z5 = s65.z(tL_error3, "sendTransfer");
+                        str3 = null;
+                        s65Var2.y(o65Var, v45Var3, str3, b3, z5, rfcVar);
+                    }
+                    rfcVar.a(s65.z(tL_error3, "sendTransfer"));
                 }
                 break;
         }
     }
 
-    public /* synthetic */ pn1(Object obj, Object obj2, int i, byte b) {
+    public /* synthetic */ pn1(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
         this.a = b;
-        this.c = obj;
+        this.b = obj;
         this.d = obj2;
-        this.b = i;
+        this.c = obj3;
+        this.e = obj4;
+        this.f = obj5;
     }
 }

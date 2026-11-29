@@ -1,30 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nca implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oca b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class nca {
+    public final tca a;
+    public final ss b;
 
-    public /* synthetic */ nca(oca ocaVar, byte b) {
-        this.a = b;
-        this.b = ocaVar;
+    public nca(tca tcaVar, ss ssVar) {
+        this.a = tcaVar;
+        this.b = ssVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        oca ocaVar = this.b;
-        switch (b) {
-            case 0:
-                if (ocaVar.x) {
-                    ocaVar.d();
-                    break;
-                }
-                break;
-            default:
-                ocaVar.invalidateSelf();
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof nca)) {
+            return false;
+        }
+        nca ncaVar = (nca) obj;
+        return this.a.equals(ncaVar.a) && this.b.equals(ncaVar.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + ((this.a.hashCode() + (n64.b.hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "SessionEvent(eventType=" + n64.b + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

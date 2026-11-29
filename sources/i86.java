@@ -1,202 +1,80 @@
 // default package
 
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.os.SystemClock;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class i86 {
-    public static int a = 198684;
-    public static int b = 204383;
-    public static int c = 262143;
-    public static int d = 10;
-    public static int e = 10;
-    public static int f = 10;
-    public static int g = 0;
-    public static boolean h = false;
-    public static int i = 0;
-    public static boolean j = false;
-    public static volatile int k = -1;
-    public static volatile long l;
-    public static volatile boolean m;
-    public static HashSet n;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public abstract class i86 extends yoa {
+    public final k86 N0;
+    public final Paint O0;
+    public o86 P0;
 
-    public static void a(pcc pccVar) {
-        HashSet hashSet = n;
-        if (hashSet == null) {
-            hashSet = new HashSet();
-            n = hashSet;
-        }
-        hashSet.add(pccVar);
+    public i86(Context context) {
+        super(context);
+        this.N0 = new k86(this);
+        this.O0 = new Paint(1);
     }
 
-    public static int b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!m && (l == 0 || elapsedRealtime - l > 60000)) {
-            m = true;
-            l = elapsedRealtime;
-            Utilities.e.c(new jm3((byte) 23));
-        }
-        return k;
+    private int getLinkColor() {
+        return co2.p(getTextColor(), (int) (Color.alpha(getTextColor()) * 0.1175f));
     }
 
-    public static int c() {
-        if (!j) {
-            g();
+    @Override // yoa, android.view.View
+    public void onDraw(Canvas canvas) {
+        if (isClickable()) {
+            RectF rectF = hm.P;
+            rectF.set(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight());
+            int linkColor = getLinkColor();
+            Paint paint = this.O0;
+            paint.setColor(linkColor);
+            canvas.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint);
         }
-        return g;
+        super.onDraw(canvas);
+        if (isClickable() && this.N0.g(canvas)) {
+            invalidate();
+        }
     }
 
-    public static int d(boolean z) {
-        if (!j) {
-            g();
+    @Override // yoa, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!isClickable()) {
+            return super.onTouchEvent(motionEvent);
         }
-        if (!z) {
-            if (g > 0) {
-                int b2 = b();
-                int i2 = g;
-                if (i2 >= 100 || (b2 >= 0 && b2 <= i2)) {
-                    if (!h) {
-                        h = true;
-                        j(true);
-                    }
-                    return 0;
-                }
+        k86 k86Var = this.N0;
+        if (k86Var != null) {
+            byte b = 3;
+            if (motionEvent.getAction() == 0) {
+                o86 o86Var = new o86(null, null, motionEvent.getX(), motionEvent.getY(), 0);
+                o86Var.d(getLinkColor());
+                this.P0 = o86Var;
+                k86Var.a(o86Var, null);
+                d86 b2 = this.P0.b();
+                b2.e(null, 0, 0.0f, 0.0f);
+                b2.addRect(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight(), Path.Direction.CW);
+                hm.d3(new x56(this, o86Var, b), ViewConfiguration.getLongPressTimeout());
+                return true;
             }
-            if (h) {
-                h = false;
-                j(false);
+            if (motionEvent.getAction() == 1) {
+                k86Var.e(true);
+                if (this.P0 != null) {
+                    performClick();
+                }
+                this.P0 = null;
+                return true;
             }
-        }
-        return i;
-    }
-
-    public static boolean e(int i2) {
-        if (i2 == 64 && hl.O1()) {
-            return true;
-        }
-        int d2 = d(false);
-        if ((i2 & 16388) > 0) {
-            i2 = (i2 & (-16389)) | (yac.n() ? 4 : TLObject.FLAG_14);
-        }
-        if ((i2 & 8200) > 0) {
-            i2 = (i2 & (-8201)) | (yac.n() ? 8 : TLObject.FLAG_13);
-        }
-        if ((i2 & 4112) > 0) {
-            i2 = (i2 & (-4113)) | (yac.n() ? 16 : TLObject.FLAG_12);
-        }
-        return (d2 & i2) > 0;
-    }
-
-    public static boolean f() {
-        d(false);
-        return h;
-    }
-
-    public static void g() {
-        int i2 = c;
-        int i3 = f;
-        if (xea.o() == 0) {
-            i2 = a;
-            i3 = d;
-        } else if (xea.o() == 1) {
-            i2 = b;
-            i3 = e;
-        }
-        SharedPreferences e1 = uc7.e1();
-        if (!e1.contains("lite_mode6")) {
-            if (e1.contains("lite_mode5")) {
-                i2 = e1.getInt("lite_mode5", i2) & (-262145);
-                e1.edit().putInt("lite_mode6", i2).apply();
-            } else if (e1.contains("lite_mode4")) {
-                i2 = e1.getInt("lite_mode4", i2);
-                e1.edit().putInt("lite_mode5", i2).apply();
-            } else if (e1.contains("lite_mode3")) {
-                i2 = e1.getInt("lite_mode3", i2) | 131072;
-                e1.edit().putInt("lite_mode5", i2).apply();
-            } else if (e1.contains("lite_mode2")) {
-                i2 = e1.getInt("lite_mode2", i2) | 65536;
-                e1.edit().putInt("lite_mode3", i2).apply();
-            } else if (e1.contains("lite_mode")) {
-                i2 = e1.getInt("lite_mode", i2);
-                if (i2 == 4095) {
-                    i2 = c;
-                }
-            } else {
-                if (e1.contains("light_mode")) {
-                    i2 = (e1.getInt("light_mode", xea.o() == 0 ? 1 : 0) & 1) > 0 ? a : c;
-                }
-                if (e1.contains("loopStickers")) {
-                    i2 = e1.getBoolean("loopStickers", true) ? i2 | 2 : i2 & (-3);
-                }
-                if (e1.contains("autoplay_video")) {
-                    i2 = (e1.getBoolean("autoplay_video", true) || e1.getBoolean("autoplay_video_liteforce", false)) ? i2 | 1024 : i2 & (-1025);
-                }
-                if (e1.contains("autoplay_gif")) {
-                    i2 = e1.getBoolean("autoplay_gif", true) ? i2 | 2048 : i2 & (-2049);
-                }
-                if (e1.contains("chatBlur")) {
-                    i2 = e1.getBoolean("chatBlur", true) ? i2 | 256 : i2 & (-257);
-                }
+            if (motionEvent.getAction() == 3) {
+                k86Var.e(true);
+                this.P0 = null;
+                return true;
             }
         }
-        int i4 = i;
-        int i5 = e1.getInt("lite_mode6", i2);
-        i = i5;
-        if (j) {
-            i(i4, i5);
-        }
-        g = e1.getInt("lite_mode_battery_level", i3);
-        j = true;
-    }
-
-    public static void h(Intent intent) {
-        if (intent != null) {
-            int intExtra = intent.getIntExtra("level", -1);
-            int intExtra2 = intent.getIntExtra("scale", -1);
-            if (intExtra < 0 || intExtra2 <= 0) {
-                return;
-            }
-            int b2 = ete.b(Math.round((intExtra * 100.0f) / intExtra2), 0, 100);
-            l = SystemClock.elapsedRealtime();
-            if (k != b2) {
-                k = b2;
-                hl.c3(new jm3((byte) 24));
-            }
-        }
-    }
-
-    public static void i(int i2, int i3) {
-        int i4 = (~i2) & i3;
-        if ((i4 & 28700) > 0) {
-            wl.t();
-        }
-        if ((i4 & 32) > 0) {
-            int[] iArr = ggb.u;
-            ggb.A = e(32);
-            aob.s1(true);
-        }
-        if (vsd.a(i4, 256) || vsd.a(i4, 262144)) {
-            vy4.f();
-        }
-    }
-
-    public static void j(boolean z) {
-        if (z) {
-            i(d(true), 0);
-        } else {
-            i(0, d(true));
-        }
-        if (n != null) {
-            hl.c3(new wh4((byte) 2, z));
-        }
-    }
-
-    public static void k() {
-        uc7.e1().edit().putInt("lite_mode6", i).putInt("lite_mode_battery_level", g).apply();
+        return this.P0 != null || super.onTouchEvent(motionEvent);
     }
 }

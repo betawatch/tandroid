@@ -1,53 +1,77 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class j96 extends TextView {
-    public int a;
-    public final pm3 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class j96 extends BaseAdapter {
+    public int a = -1;
+    public final /* synthetic */ k96 b;
 
-    public j96(Context context) {
-        super(context);
-        this.a = -1;
-        this.b = new pm3((byte) 7);
+    public j96(k96 k96Var) {
+        this.b = k96Var;
+        a();
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i = this.a;
-        if (i < 0) {
-            i = getLayout() == null ? 0 : (int) getLayout().getLineWidth(0);
-            this.a = i;
+    public final void a() {
+        d47 d47Var = this.b.c;
+        h47 h47Var = d47Var.v;
+        if (h47Var != null) {
+            d47Var.i();
+            ArrayList arrayList = d47Var.j;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                if (((h47) arrayList.get(i)) == h47Var) {
+                    this.a = i;
+                    return;
+                }
+            }
         }
-        if (i <= hl.L(100.0f)) {
-            super.onDraw(canvas);
-            return;
-        }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), jn7.d4, 31);
-        super.onDraw(canvas);
-        canvas.save();
-        RectF rectF = hl.P;
-        rectF.set(getWidth() - hl.L(15.0f), 0.0f, getWidth(), getHeight());
-        this.b.r(canvas, rectF, 2, 1.0f);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hl.L(100.0f), TLObject.FLAG_31), i2);
-    }
-
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
         this.a = -1;
+    }
+
+    @Override // android.widget.Adapter
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final h47 getItem(int i) {
+        d47 d47Var = this.b.c;
+        d47Var.i();
+        ArrayList arrayList = d47Var.j;
+        int i2 = this.a;
+        if (i2 >= 0 && i >= i2) {
+            i++;
+        }
+        return (h47) arrayList.get(i);
+    }
+
+    @Override // android.widget.Adapter
+    public final int getCount() {
+        d47 d47Var = this.b.c;
+        d47Var.i();
+        int size = d47Var.j.size();
+        return this.a < 0 ? size : size - 1;
+    }
+
+    @Override // android.widget.Adapter
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override // android.widget.Adapter
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        if (view == null) {
+            view = this.b.b.inflate(R.layout.abc_list_menu_item_layout, viewGroup, false);
+        }
+        ((z47) view).a(getItem(i));
+        return view;
+    }
+
+    @Override // android.widget.BaseAdapter
+    public final void notifyDataSetChanged() {
+        a();
+        super.notifyDataSetChanged();
     }
 }

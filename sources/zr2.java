@@ -1,15 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class zr2 extends vr2 {
-    public float d;
-
-    public final as2 u(js2 js2Var) {
-        float f = this.d;
-        r(f >= -3.4028235E38f && f <= Float.MAX_VALUE, Float.valueOf(f));
-        as2 as2Var = new as2(s(), this.a, this.d);
-        q(js2Var, as2Var);
-        return as2Var;
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public interface zr2 {
+    Object b0(hn2 hn2Var);
 }

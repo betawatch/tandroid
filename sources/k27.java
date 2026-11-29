@@ -1,24 +1,36 @@
 // default package
 
-import android.view.ActionProvider;
+import org.webrtc.AudioTrack;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class k27 implements ActionProvider.VisibilityListener {
-    public final ActionProvider a;
-    public xh4 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class k27 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ MediaStream b;
+    public final /* synthetic */ AudioTrack c;
 
-    public k27(n27 n27Var, ActionProvider actionProvider) {
-        this.a = actionProvider;
+    public /* synthetic */ k27(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = audioTrack;
     }
 
-    @Override // android.view.ActionProvider.VisibilityListener
-    public final void onActionProviderVisibilityChanged(boolean z) {
-        xh4 xh4Var = this.b;
-        if (xh4Var != null) {
-            f27 f27Var = ((j27) xh4Var.b).n;
-            f27Var.h = true;
-            f27Var.p(true);
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$addTrack$1;
+        Boolean lambda$removeTrack$7;
+        byte b = this.a;
+        AudioTrack audioTrack = this.c;
+        MediaStream mediaStream = this.b;
+        switch (b) {
+            case 0:
+                lambda$addTrack$1 = mediaStream.lambda$addTrack$1(audioTrack, j);
+                return lambda$addTrack$1;
+            default:
+                lambda$removeTrack$7 = mediaStream.lambda$removeTrack$7(audioTrack, j);
+                return lambda$removeTrack$7;
         }
     }
 }

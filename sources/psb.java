@@ -1,24 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public class psb {
-    public final String c;
-    public int d;
-    public final /* synthetic */ qsb e;
-    public long b = -1;
-    public final long a = System.currentTimeMillis();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class psb extends hd3 {
+    public final /* synthetic */ stb F;
 
-    public psb(qsb qsbVar, String str) {
-        this.e = qsbVar;
-        this.c = str;
-        qsbVar.a++;
+    public psb(stb stbVar) {
+        this.F = stbVar;
     }
 
-    public String toString() {
-        StringBuilder sb = new StringBuilder(this.c);
-        sb.append(": ");
-        sb.append(this.b < 0 ? "not done" : qu6.p(new StringBuilder(), this.b - this.a, "ms"));
-        return sb.toString();
+    @Override // hd3
+    public final void P(xa9 xa9Var) {
+        this.F.w0.j1();
     }
 }

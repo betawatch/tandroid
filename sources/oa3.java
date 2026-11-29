@@ -1,24 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+@Retention(RetentionPolicy.RUNTIME)
 /* loaded from: classes.dex */
-public final class oa3 extends qg0 {
-    public final na3 d;
+public @interface oa3 {
+    String c() default "";
 
-    public oa3(na3 na3Var, long j, long j2) {
-        super(j, j2);
-        this.d = na3Var;
-    }
+    String f() default "";
 
-    @Override // gm6
-    public final long a() {
-        b();
-        return this.d.e(this.c);
-    }
+    int[] l() default {};
 
-    @Override // gm6
-    public final long g() {
-        b();
-        return this.d.d(this.c);
-    }
+    String m() default "";
+
+    int v() default 1;
 }

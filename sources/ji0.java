@@ -1,29 +1,24 @@
 // default package
 
-import java.util.Arrays;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ji0 extends wl5 {
-    public final byte[] b;
+public final class ji0 extends c4 {
+    public static final Parcelable.Creator<ji0> CREATOR = new b9d((byte) 18);
+    public final PendingIntent a;
 
-    public ji0(String str, byte[] bArr) {
-        super(str);
-        this.b = bArr;
+    public ji0(PendingIntent pendingIntent) {
+        hze.h(pendingIntent);
+        this.a = pendingIntent;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ji0.class != obj.getClass()) {
-            return false;
-        }
-        ji0 ji0Var = (ji0) obj;
-        return this.a.equals(ji0Var.a) && Arrays.equals(this.b, ji0Var.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + bs2.j(527, 31, this.a);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.k(parcel, 1, this.a, i);
+        m1f.s(parcel, r);
     }
 }

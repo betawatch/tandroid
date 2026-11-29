@@ -1,108 +1,34 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ps implements Iterator, Map.Entry {
-    public int a;
-    public int b = -1;
-    public boolean c;
-    public final /* synthetic */ qs d;
+public final class ps implements wh7 {
+    public final int a;
+    public final String b;
 
-    public ps(qs qsVar) {
-        this.d = qsVar;
-        this.a = qsVar.c - 1;
+    public ps(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (!this.c) {
-            grb.i("This container does not support retaining Map.Entry objects");
-            return false;
-        }
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            int i = this.b;
-            qs qsVar = this.d;
-            if (ur5.a(key, qsVar.f(i)) && ur5.a(entry.getValue(), qsVar.i(this.b))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        if (this.c) {
-            return this.d.f(this.b);
-        }
-        grb.i("This container does not support retaining Map.Entry objects");
+    @Override // wh7
+    public final np4 a() {
         return null;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        if (this.c) {
-            return this.d.i(this.b);
-        }
-        grb.i("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b < this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        if (!this.c) {
-            grb.i("This container does not support retaining Map.Entry objects");
-            return 0;
-        }
-        int i = this.b;
-        qs qsVar = this.d;
-        Object f = qsVar.f(i);
-        Object i2 = qsVar.i(this.b);
-        return (f == null ? 0 : f.hashCode()) ^ (i2 != null ? i2.hashCode() : 0);
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!hasNext()) {
-            lq5.n();
-            return null;
-        }
-        this.b++;
-        this.c = true;
-        return this;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        if (!this.c) {
-            grb.g();
-            return;
-        }
-        this.d.g(this.b);
-        this.b--;
-        this.a--;
-        this.c = false;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        if (this.c) {
-            return this.d.h(this.b, obj);
-        }
-        grb.i("This container does not support retaining Map.Entry objects");
+    @Override // wh7
+    public final byte[] c() {
         return null;
     }
 
     public final String toString() {
-        return getKey() + "=" + getValue();
+        StringBuilder sb = new StringBuilder("Ait(controlCode=");
+        sb.append(this.a);
+        sb.append(",url=");
+        return b10.k(sb, this.b, ")");
+    }
+
+    @Override // wh7
+    public final void b(jv6 jv6Var) {
     }
 }

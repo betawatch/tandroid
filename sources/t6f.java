@@ -1,57 +1,27 @@
 // default package
 
-import java.math.RoundingMode;
+import android.content.Context;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class t6f {
-    public static int a(int i, int i2) {
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        roundingMode.getClass();
-        if (i2 == 0) {
-            throw new ArithmeticException("/ by zero");
+public final class t6f implements p5f {
+    public final f46 a;
+    public final h4f b;
+
+    public t6f(Context context, h4f h4fVar) {
+        this.b = h4fVar;
+        q61 q61Var = q61.e;
+        i8c.b(context);
+        g8c c = i8c.a().c(q61Var);
+        if (q61.d.contains(new s44("json"))) {
+            new f46(new j6f(c, (byte) 0));
         }
-        int i3 = i / i2;
-        int i4 = i - (i2 * i3);
-        if (i4 == 0) {
-            return i3;
-        }
-        int i5 = ((i ^ i2) >> 31) | 1;
-        switch (jce.a[roundingMode.ordinal()]) {
-            case 1:
-                throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
-            case 2:
-                return i3;
-            case 3:
-                if (i5 >= 0) {
-                    return i3;
-                }
-                break;
-            case 4:
-                break;
-            case 5:
-                if (i5 <= 0) {
-                    return i3;
-                }
-                break;
-            case 6:
-            case 7:
-            case 8:
-                int abs = Math.abs(i4);
-                int abs2 = abs - (Math.abs(i2) - abs);
-                if (abs2 == 0) {
-                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
-                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
-                    return i3;
-                }
-                if (abs2 <= 0) {
-                    return i3;
-                }
-                break;
-            default:
-                lq5.f();
-                return 0;
-        }
-        return i3 + i5;
+        this.a = new f46(new j6f(c, (byte) 1));
+    }
+
+    @Override // p5f
+    public final void a(ry ryVar) {
+        this.b.getClass();
+        ((h8c) this.a.get()).a(ryVar.b ? pa0.a(ryVar.k()) : new pa0(null, ryVar.k(), dp8.b, null), new okb((byte) 19));
     }
 }

@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
 /* loaded from: classes.dex */
-public final class v2e implements zq7 {
-    public static final v2e a = new v2e();
+public interface v2e {
+    Object a();
 
-    static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)), 3)), 4)), 5)));
-    }
+    void b(Object obj);
 
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, uid uidVar);
+
+    void d(vqd vqdVar, vqd vqdVar2);
+
+    int e(vqd vqdVar);
+
+    boolean f(vqd vqdVar, vqd vqdVar2);
+
+    boolean g(Object obj);
 }

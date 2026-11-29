@@ -1,38 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class a1d {
-    public final d0d a;
-    public final b1d[] b;
-    public final double c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final h1d g;
-    public final boolean h;
-    public final boolean i;
+import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
 
-    public a1d(d0d d0dVar, b1d[] b1dVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, h1d h1dVar, boolean z, boolean z2) {
-        this.g = h1dVar;
-        this.h = z;
-        this.i = z2;
-        this.a = d0dVar;
-        this.b = b1dVarArr;
-        this.c = d;
-        this.d = i;
-        this.e = i2;
-        this.f = i5;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class a1d implements WebMessagePayloadBoundaryInterface {
+    public final byte[] a;
+
+    public a1d(byte[] bArr) {
+        this.a = bArr;
     }
 
-    public final boolean a() {
-        if (this.a.e()) {
-            for (b1d b1dVar : this.b) {
-                if (b1dVar.a.e()) {
-                }
-            }
-            return true;
-        }
-        return false;
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final byte[] getAsArrayBuffer() {
+        return this.a;
+    }
+
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final String getAsString() {
+        throw new IllegalStateException("Expected 0, but type is 1");
+    }
+
+    @Override // org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface
+    public final String[] getSupportedFeatures() {
+        return new String[0];
+    }
+
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final int getType() {
+        return 1;
     }
 }

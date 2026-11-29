@@ -1,62 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class x8c extends ju9 {
-    public final ThreadLocal f;
-    private volatile boolean threadLocalIsSet;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public x8c(zw2 zw2Var, mx2 mx2Var) {
-        super(zw2Var, mx2Var.get(r0) == null ? mx2Var.plus(r0) : mx2Var);
-        y8c y8cVar = y8c.a;
-        this.f = new ThreadLocal();
-        if (zw2Var.getContext().get(rj2.b) instanceof px2) {
-            return;
-        }
-        Object c = xhd.c(mx2Var, null);
-        xhd.a(mx2Var, c);
-        T(mx2Var, c);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class x8c implements m7b {
+    public final /* synthetic */ e9c a;
+
+    public x8c(e9c e9cVar) {
+        this.a = e9cVar;
     }
 
-    public final boolean S() {
-        boolean z = this.threadLocalIsSet && this.f.get() == null;
-        this.f.remove();
-        return !z;
+    @Override // m7b
+    public final boolean b() {
+        return this.a.b.a();
     }
 
-    public final void T(mx2 mx2Var, Object obj) {
-        this.threadLocalIsSet = true;
-        this.f.set(new rx7(mx2Var, obj));
+    @Override // m7b
+    public final boolean c() {
+        return this.a.b.c();
     }
 
-    @Override // ju9, sv5
-    public final void g(Object obj) {
-        if (this.threadLocalIsSet) {
-            rx7 rx7Var = (rx7) this.f.get();
-            if (rx7Var != null) {
-                xhd.a((mx2) rx7Var.a, rx7Var.b);
-            }
-            this.f.remove();
-        }
-        Object a = pxd.a(obj);
-        zw2 zw2Var = this.e;
-        mx2 context = zw2Var.getContext();
-        Object c = xhd.c(context, null);
-        x8c c2 = c != xhd.a ? g4e.c(zw2Var, context, c) : null;
-        try {
-            this.e.resumeWith(a);
-            if (c2 == null || c2.S()) {
-                xhd.a(context, c);
-            }
-        } catch (Throwable th) {
-            if (c2 == null || c2.S()) {
-                xhd.a(context, c);
-            }
-            throw th;
-        }
+    @Override // m7b
+    public final void e(TLRPC.Document document, String str, Object obj, o67 o67Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

@@ -1,46 +1,23 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class xse {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+public final class xse {
+    public final Long a;
+    public final ose b;
+    public final nre c;
+    public final Integer d;
+    public final Integer e;
+    public final Integer f;
+    public final Integer g;
 
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw wte.b();
-            }
-            if (length > Integer.MAX_VALUE) {
-                throw wte.a();
-            }
-        } catch (wte e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
-
-    public static int a(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public static ese b(Object obj, Object obj2) {
-        ese eseVar = (ese) ((hie) obj);
-        ase aseVar = (ase) eseVar.d(5);
-        aseVar.a(eseVar);
-        hie hieVar = (hie) obj2;
-        if (aseVar.a.getClass().isInstance(hieVar)) {
-            aseVar.a((ese) hieVar);
-            return aseVar.e();
-        }
-        lq5.j("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+    public /* synthetic */ xse(je4 je4Var) {
+        this.a = (Long) je4Var.a;
+        this.b = (ose) je4Var.b;
+        this.c = (nre) je4Var.c;
+        this.d = (Integer) je4Var.d;
+        this.e = (Integer) je4Var.e;
+        this.f = (Integer) je4Var.f;
+        this.g = (Integer) je4Var.g;
     }
 }

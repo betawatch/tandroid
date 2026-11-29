@@ -1,36 +1,45 @@
 // default package
 
-import android.widget.Toast;
-import java.util.ArrayList;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class le2 implements ResultCallback {
-    public final /* synthetic */ af2 a;
-    public final /* synthetic */ oe2 b;
+public final class le2 extends df0 {
+    Path H;
+    public final /* synthetic */ isa I;
+    public final /* synthetic */ me2 J;
 
-    public le2(oe2 oe2Var, af2 af2Var) {
-        this.b = oe2Var;
-        this.a = af2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public le2(me2 me2Var, Context context, isa isaVar) {
+        super(context);
+        this.J = me2Var;
+        this.I = isaVar;
+        this.H = new Path();
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        af2 af2Var = this.a;
-        ArrayList d = af2Var.d((af2Var.f.c ? 2 : 0) | 5);
-        oe2 oe2Var = this.b;
-        jn7.f(oe2Var.a).d(new ea2(this, d, (byte) 10));
-        oe2Var.U1 = false;
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        if (this.J.h) {
+            this.H.rewind();
+            RectF rectF = hm.P;
+            ImageReceiver imageReceiver = this.a;
+            rectF.set(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), this.a.x());
+            this.H.addRoundRect(rectF, hm.L(2.0f), hm.L(2.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.H);
+            int p = co2.p(-1, 82);
+            isa isaVar = this.I;
+            isaVar.h(p);
+            ImageReceiver imageReceiver2 = this.a;
+            isaVar.setBounds((int) imageReceiver2.L0, (int) imageReceiver2.M0, (int) imageReceiver2.w(), (int) this.a.x());
+            isaVar.draw(canvas);
+            invalidate();
+            canvas.restore();
+        }
     }
 }

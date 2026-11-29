@@ -1,167 +1,142 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.WindowInsets;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.messenger.voip.VoIPService;
+import android.opengl.EGL14;
+import android.opengl.EGLSurface;
+import android.opengl.GLES20;
+import org.telegram.tgnet.TLObject;
+import org.webrtc.GlUtil;
+import org.webrtc.Logging;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public abstract class qmc extends FrameLayout {
-    public Activity a;
-    public boolean b;
-    public pn c;
-    public VelocityTracker d;
-    public boolean e;
-    public boolean f;
-    public float h;
-    public float n;
-    public boolean r;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qmc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tmc b;
 
-    public static WindowManager.LayoutParams a() {
-        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
-        layoutParams.height = -1;
-        layoutParams.format = -2;
-        layoutParams.width = -1;
-        layoutParams.gravity = 51;
-        layoutParams.type = 99;
-        layoutParams.screenOrientation = 1;
-        hl.m(layoutParams);
-        layoutParams.flags = -2144665216;
-        return layoutParams;
+    public /* synthetic */ qmc(tmc tmcVar, byte b) {
+        this.a = b;
+        this.b = tmcVar;
     }
 
-    public final void b() {
-        c(330L);
-    }
-
-    public final void c(long j) {
-        if (this.f) {
-            return;
-        }
-        this.f = true;
-        if (mkc.m1 != null) {
-            if (VoIPService.getSharedInstance() != null) {
-                int measuredHeight = mkc.m1.u0.getMeasuredHeight();
-                if (mkc.m1.D0 && !VoIPService.getSharedInstance().isConverting()) {
-                    mkc mkcVar = mkc.m1;
-                    dlc.f(mkcVar.b, mkcVar.a, mkcVar.u0.getMeasuredWidth(), measuredHeight, 0);
-                    WindowInsets windowInsets = mkc.m1.r0;
-                    if (windowInsets != null) {
-                        dlc.W = windowInsets.getSystemWindowInsetTop();
-                        mkc.m1.r0.getSystemWindowInsetBottom();
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean z;
+        float f;
+        float f2;
+        float f3;
+        EGLSurface eGLSurface;
+        byte b = this.a;
+        tmc tmcVar = this.b;
+        switch (b) {
+            case 0:
+                synchronized (tmcVar.y) {
+                    VideoFrame videoFrame = tmcVar.E;
+                    if (videoFrame == null) {
+                        return;
                     }
-                }
-            }
-            mkc.m1.d0.d.e();
-            mkc.m1.e0.d.e();
-            mkc.m1.c0.e();
-            mkc.m1.b();
-        }
-        mkc.m1 = null;
-        elc.c();
-        if (this.b) {
-            try {
-                ((WindowManager) this.a.getSystemService("window")).removeView(this);
-            } catch (Exception unused) {
-            }
-        } else {
-            this.c.d();
-            animate().translationY(getMeasuredHeight()).alpha(0.0f).setListener(new omb(this, (byte) 21)).setDuration(j).setInterpolator(k43.f).start();
-        }
-    }
-
-    public final void d() {
-        if (getParent() != null) {
-            hl.K3(this.a);
-            WindowManager windowManager = (WindowManager) this.a.getSystemService("window");
-            setVisibility(8);
-            windowManager.removeView(this);
-            OrientationHelper.cameraRotationDisabled = false;
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return onTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.e) {
-            return;
-        }
-        this.e = true;
-        if (this.b) {
-            return;
-        }
-        setTranslationY(getMeasuredHeight());
-        setAlpha(0.0f);
-        animate().translationY(0.0f).alpha(1.0f).setDuration(330L).setInterpolator(k43.f).start();
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.b) {
-            if (motionEvent.getAction() == 0) {
-                this.h = motionEvent.getX();
-                this.n = motionEvent.getY();
-                VelocityTracker velocityTracker = this.d;
-                if (velocityTracker == null) {
-                    velocityTracker = VelocityTracker.obtain();
-                    this.d = velocityTracker;
-                }
-                velocityTracker.clear();
-                return false;
-            }
-            if (motionEvent.getAction() == 2) {
-                float x = motionEvent.getX() - this.h;
-                float y = motionEvent.getY() - this.n;
-                if (!this.r && Math.abs(y) > hl.Z0(true, 0.4f) && Math.abs(y) / 3.0f > x) {
-                    this.n = motionEvent.getY();
-                    this.r = true;
-                    y = 0.0f;
-                }
-                if (this.r) {
-                    float f = y >= 0.0f ? y : 0.0f;
-                    VelocityTracker velocityTracker2 = this.d;
-                    if (velocityTracker2 == null) {
-                        velocityTracker2 = VelocityTracker.obtain();
-                        this.d = velocityTracker2;
+                    tmcVar.E = null;
+                    pmc pmcVar = tmcVar.r;
+                    if (pmcVar == null || !pmcVar.hasSurface()) {
+                        tmcVar.c("Dropping frame - No surface");
+                        return;
                     }
-                    velocityTracker2.addMovement(motionEvent);
-                    setTranslationY(f);
+                    synchronized (tmcVar.f) {
+                        long j = tmcVar.n;
+                        if (j != Long.MAX_VALUE) {
+                            if (j > 0) {
+                                long nanoTime = System.nanoTime();
+                                long j2 = tmcVar.h;
+                                if (nanoTime >= j2) {
+                                    long j3 = j2 + tmcVar.n;
+                                    tmcVar.h = j3;
+                                    tmcVar.h = Math.max(j3, nanoTime);
+                                }
+                            }
+                            z = true;
+                        }
+                        z = false;
+                    }
+                    System.nanoTime();
+                    boolean z2 = Math.abs(tmcVar.I) == 90 || Math.abs(tmcVar.I) == 270;
+                    float rotatedHeight = (z2 ? videoFrame.getRotatedHeight() : videoFrame.getRotatedWidth()) / (z2 ? videoFrame.getRotatedWidth() : videoFrame.getRotatedHeight());
+                    synchronized (tmcVar.F) {
+                        f = tmcVar.G;
+                        if (f == 0.0f) {
+                            f = rotatedHeight;
+                        }
+                    }
+                    if (rotatedHeight > f) {
+                        f3 = f / rotatedHeight;
+                        f2 = 1.0f;
+                    } else {
+                        f2 = rotatedHeight / f;
+                        f3 = 1.0f;
+                    }
+                    tmcVar.x.reset();
+                    tmcVar.x.preTranslate(0.5f, 0.5f);
+                    tmcVar.x.preRotate(tmcVar.I);
+                    tmcVar.x.preScale(tmcVar.H ? -1.0f : 1.0f, 1.0f);
+                    tmcVar.x.preScale(f3, f2);
+                    tmcVar.x.preTranslate(-0.5f, -0.5f);
+                    if (z) {
+                        try {
+                            try {
+                                tmcVar.s.a(videoFrame, tmcVar.w, tmcVar.x, tmcVar.r.surfaceWidth(), tmcVar.r.surfaceHeight(), z2, false);
+                                pmc pmcVar2 = tmcVar.r;
+                                EGLSurface eGLSurface2 = pmcVar2.e;
+                                if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
+                                    pmcVar2.c(eGLSurface2);
+                                    tmcVar.s.a(videoFrame, tmcVar.w, tmcVar.x, tmcVar.r.surfaceWidth(), tmcVar.r.surfaceHeight(), z2, true);
+                                    tmcVar.r.e(true);
+                                    tmcVar.r.makeCurrent();
+                                }
+                                System.nanoTime();
+                                tmcVar.r.e(false);
+                                if (!tmcVar.a) {
+                                    tmcVar.a = true;
+                                    hm.c3(new bab((bqb) tmcVar, (byte) 22));
+                                }
+                            } catch (GlUtil.GlOutOfMemoryException e) {
+                                Logging.e("VoIPEglRenderer", tmcVar.b + "Error while drawing frame", e);
+                                tmcVar.w.d();
+                                qpc qpcVar = tmcVar.s;
+                                ppc ppcVar = qpcVar.d;
+                                ppcVar.a = null;
+                                int[] iArr = ppcVar.b;
+                                if (iArr != null) {
+                                    GLES20.glDeleteTextures(3, iArr, 0);
+                                    ppcVar.b = null;
+                                }
+                                qpcVar.e = null;
+                                tmcVar.J.release();
+                            }
+                        } finally {
+                            videoFrame.release();
+                        }
+                    }
+                    tmcVar.d(z);
+                    return;
                 }
-                return this.r;
-            }
-            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                float translationY = getTranslationY();
-                VelocityTracker velocityTracker3 = this.d;
-                if (velocityTracker3 == null) {
-                    velocityTracker3 = VelocityTracker.obtain();
-                    this.d = velocityTracker3;
+            default:
+                pmc pmcVar3 = tmcVar.r;
+                if (pmcVar3 != null && pmcVar3.hasSurface()) {
+                    tmcVar.c("clearSurface");
+                    GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                    GLES20.glClear(TLObject.FLAG_14);
+                    tmcVar.r.e(false);
                 }
-                velocityTracker3.computeCurrentVelocity(1000);
-                float xVelocity = this.d.getXVelocity();
-                float yVelocity = this.d.getYVelocity();
-                if (translationY >= getMeasuredHeight() / 3.0f || (xVelocity >= 3500.0f && xVelocity >= yVelocity)) {
-                    c(Math.max((int) ((200.0f / getMeasuredHeight()) * (getMeasuredHeight() - getTranslationY())), 50));
-                } else {
-                    animate().translationY(0.0f).start();
+                pmc pmcVar4 = tmcVar.r;
+                if (pmcVar4 == null || (eGLSurface = pmcVar4.e) == EGL14.EGL_NO_SURFACE) {
+                    return;
                 }
-                this.r = false;
-                return false;
-            }
+                pmcVar4.c(eGLSurface);
+                tmcVar.c("clearSurface in background");
+                GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                GLES20.glClear(TLObject.FLAG_14);
+                tmcVar.r.e(true);
+                tmcVar.r.makeCurrent();
+                return;
         }
-        return false;
-    }
-
-    public void setLockOnScreen(boolean z) {
-        this.b = z;
     }
 }

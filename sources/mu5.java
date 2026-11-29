@@ -1,92 +1,55 @@
 // default package
 
-import java.util.Iterator;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class mu5 extends v9c {
-    public int b;
-    public Object c;
-    public final /* synthetic */ byte d;
-    public final Iterator e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mu5 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ t99 h;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public mu5(cba cbaVar) {
-        this();
-        this.d = (byte) 1;
-        this.f = cbaVar;
-        this.e = cbaVar.a.iterator();
+    public /* synthetic */ mu5(t99 t99Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
+        this.a = b;
+        this.h = t99Var;
+        this.b = user;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        Object next;
-        yve.p(this.b != 4);
-        int F = ik8.F(this.b);
-        if (F == 0) {
-            return true;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        int i;
+        wqb wqbVar;
+        byte b = this.a;
+        t99 t99Var = this.h;
+        switch (b) {
+            case 0:
+                wu5 wu5Var = ((ru5) t99Var).c;
+                tmb.b(wu5Var.getContext(), wu5Var.a, -wu5Var.a2, this.b, this.c, this.d, this.e, this.f, wu5Var.J0);
+                break;
+            case 1:
+                ProfileActivity profileActivity = ((lu8) t99Var).e;
+                Activity parentActivity = profileActivity.getParentActivity();
+                i = ((e) profileActivity).currentAccount;
+                long a = profileActivity.a();
+                wqbVar = ((e) profileActivity).resourceProvider;
+                tmb.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, wqbVar);
+                break;
+            default:
+                zla zlaVar = ((mka) t99Var).f;
+                tmb.b(zlaVar.getContext(), zlaVar.y1.getCurrentAccount(), zlaVar.m1, this.b, this.c, this.d, this.e, this.f, zlaVar.I1);
+                break;
         }
-        if (F != 2) {
-            this.b = 4;
-            byte b = this.d;
-            Object obj = null;
-            Object obj2 = this.f;
-            Iterator it = this.e;
-            switch (b) {
-                case 0:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((pj8) obj2).apply(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-                default:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((cba) obj2).b.contains(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-            }
-            this.c = obj;
-            if (this.b != 3) {
-                this.b = 1;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!hasNext()) {
-            lq5.n();
-            return null;
-        }
-        this.b = 2;
-        Object obj = this.c;
-        this.c = null;
-        return obj;
-    }
-
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public mu5(Iterator it, pj8 pj8Var) {
-        this();
-        this.d = (byte) 0;
-        this.e = it;
-        this.f = pj8Var;
-    }
-
-    public mu5() {
-        super((byte) 0);
-        this.b = 2;
     }
 }

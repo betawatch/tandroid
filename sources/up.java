@@ -1,30 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.app.Activity;
+import android.graphics.drawable.Drawable;
+import android.window.OnBackInvokedCallback;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class up extends uo4 {
-    public final /* synthetic */ dq s;
-    public final /* synthetic */ gq w;
+public final /* synthetic */ class up implements OnBackInvokedCallback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public up(gq gqVar, gq gqVar2, dq dqVar) {
-        super(gqVar2);
-        this.w = gqVar;
-        this.s = dqVar;
+    public /* synthetic */ up(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // uo4
-    public final oka b() {
-        return this.s;
-    }
-
-    @Override // uo4
-    public final boolean c() {
-        gq gqVar = this.w;
-        if (gqVar.getInternalPopup().a()) {
-            return true;
+    public final void onBackInvoked() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((bq) obj).r();
+                break;
+            case 1:
+                ((us4) obj).invoke();
+                break;
+            case 2:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                Activity activity = photoViewer.E;
+                if (!(activity instanceof LaunchActivity)) {
+                    if (photoViewer.V0()) {
+                        photoViewer.z(true, false);
+                        break;
+                    }
+                } else {
+                    ((LaunchActivity) activity).onBackPressed();
+                    break;
+                }
+                break;
+            case 3:
+                ((seb) obj).L();
+                break;
+            case 4:
+                lfb lfbVar = (lfb) obj;
+                LaunchActivity launchActivity = LaunchActivity.H1;
+                if (launchActivity == null) {
+                    lfbVar.p();
+                    break;
+                } else {
+                    launchActivity.onBackPressed();
+                    break;
+                }
+            case 5:
+                ((Runnable) obj).run();
+                break;
+            default:
+                ((anc) obj).run();
+                break;
         }
-        gqVar.f.l(xp.b(gqVar), xp.a(gqVar));
-        return true;
     }
 }

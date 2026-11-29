@@ -1,49 +1,33 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class oda extends v79 {
+public final /* synthetic */ class oda implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kea b;
+    public final /* synthetic */ pda b;
 
-    public /* synthetic */ oda(kea keaVar, byte b) {
+    public /* synthetic */ oda(pda pdaVar, byte b) {
         this.a = b;
-        this.b = keaVar;
+        this.b = pdaVar;
     }
 
-    @Override // v79
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        z11 z11Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        String str;
         byte b = this.a;
-        kea keaVar = this.b;
+        pda pdaVar = this.b;
         switch (b) {
             case 0:
-                if (i2 != 0) {
-                    keaVar.V0();
-                    keaVar.l2 = keaVar.k2;
+                String str2 = pdaVar.b.text;
+                if (str2 == null || !str2.equals("AUTH_TOKEN_EXCEPTION")) {
+                    str = nd6.M0(2131751038, null) + "\n" + pdaVar.b.text;
+                } else {
+                    str = nd6.M0(2131754704, null);
                 }
-                v21 v21Var = v21.x;
-                if (v21Var != null && (z11Var = v21Var.e) != null && (z11Var.getParent() instanceof View) && ((View) v21.x.e.getParent()).getParent() == keaVar.w1) {
-                    v21.e();
-                    break;
-                }
-                break;
-            case 1:
-                if (i2 != 0) {
-                    keaVar.V0();
-                    keaVar.l2 = keaVar.k2;
-                    break;
-                }
+                jk.r0(pdaVar.c, nd6.M0(2131753855, null), str, null);
                 break;
             default:
-                if (i2 != 0) {
-                    keaVar.V0();
-                    keaVar.l2 = keaVar.k2;
-                    break;
-                }
+                jk.r0(pdaVar.c, nd6.M0(2131753855, null), nd6.M0(2131751038, null), null);
                 break;
         }
     }

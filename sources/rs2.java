@@ -1,67 +1,29 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.ThreadFactory;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rs2 implements Runnable {
+public final /* synthetic */ class rs2 implements ThreadFactory {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yx6 b;
-    public final /* synthetic */ xw6 c;
+    public final /* synthetic */ String b;
 
-    public /* synthetic */ rs2(yx6 yx6Var, xw6 xw6Var, byte b) {
+    public /* synthetic */ rs2(String str, byte b) {
         this.a = b;
-        this.b = yx6Var;
-        this.c = xw6Var;
+        this.b = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // java.util.concurrent.ThreadFactory
+    public final Thread newThread(Runnable runnable) {
         byte b = this.a;
-        byte b2 = 27;
-        xw6 xw6Var = this.c;
-        yx6 yx6Var = this.b;
+        String str = this.b;
         switch (b) {
             case 0:
-                if (!yx6Var.i()) {
-                    if (yx6Var.x) {
-                        if (!yx6.j(xw6Var)) {
-                            if (yx6Var.h(xw6Var)) {
-                                yx6Var.x = false;
-                            }
-                        }
-                    }
-                    yx6Var.e.getClass();
-                    break;
-                }
-                break;
-            case 1:
-                yx6Var.g.S(xw6Var, TLObject.FLAG_31, 1, sz6.X(new tq6(b2)));
-                break;
-            case 2:
-                yx6Var.g.S(xw6Var, TLObject.FLAG_31, 9, sz6.X(new hz6((byte) 2)));
-                break;
-            case 3:
-                yx6Var.g.S(xw6Var, TLObject.FLAG_31, 7, sz6.X(new tq6((byte) 29)));
-                break;
-            case 4:
-                yx6Var.g.S(xw6Var, TLObject.FLAG_31, 12, sz6.X(new hz6((byte) 1)));
-                break;
-            case 5:
-                yx6Var.g.S(xw6Var, TLObject.FLAG_31, 11, sz6.X(new tq6((byte) 28)));
-                break;
-            case 6:
-                yx6Var.g.S(xw6Var, TLObject.FLAG_31, 3, sz6.X(new hz6((byte) 3)));
-                break;
-            case 7:
-                yx6Var.g.S(xw6Var, TLObject.FLAG_31, 1, sz6.X(new tq6(b2)));
-                break;
-            case 8:
-                yx6Var.g.Q(xw6Var, TLObject.FLAG_31);
-                break;
+                Thread thread = new Thread(runnable, str);
+                thread.setPriority(10);
+                return thread;
             default:
-                yx6Var.g.Q(xw6Var, TLObject.FLAG_31);
-                break;
+                return new Thread(runnable, str);
         }
     }
 }

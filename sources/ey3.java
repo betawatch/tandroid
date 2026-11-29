@@ -1,60 +1,144 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
 public final class ey3 extends View {
-    public ln5[] a;
-    public nl b;
-    public hm c;
-    public ValueAnimator d;
+    public final RectF E;
+    public final RectF F;
+    public float G;
+    public ax3 H;
+    public int I;
+    public final TextPaint a;
+    public final Paint b;
+    public StaticLayout c;
+    public float d;
     public float e;
+    public StaticLayout f;
+    public float h;
+    public float n;
+    public StaticLayout r;
+    public float s;
+    public float w;
+    public final RectF x;
+    public final RectF y;
 
-    public TLRPC.Document getDocument() {
-        hm hmVar = this.c;
-        if (hmVar == null) {
-            return null;
+    public ey3(Context context) {
+        super(context);
+        this.a = new TextPaint(1);
+        this.b = new Paint(1);
+        this.x = new RectF();
+        this.y = new RectF();
+        this.E = new RectF();
+        this.F = new RectF();
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.drawColor(-14737633);
+        Paint paint = this.b;
+        paint.setColor(-13224394);
+        float f = this.G;
+        int i = (int) f;
+        RectF rectF = this.E;
+        RectF rectF2 = this.y;
+        RectF rectF3 = this.x;
+        RectF rectF4 = i <= 0 ? rectF3 : i == 1 ? rectF2 : rectF;
+        int ceil = (int) Math.ceil(f);
+        RectF rectF5 = ceil <= 0 ? rectF3 : ceil == 1 ? rectF2 : rectF;
+        float f2 = this.G;
+        RectF rectF6 = this.F;
+        hm.X1(rectF4, rectF5, f2 - ((int) f2), rectF6);
+        canvas.drawRoundRect(rectF6, hm.L(20.0f), hm.L(20.0f), paint);
+        StaticLayout staticLayout = this.c;
+        TextPaint textPaint = this.a;
+        if (staticLayout != null) {
+            canvas.save();
+            canvas.translate((rectF3.left + hm.L(12.0f)) - this.e, bq1.z(rectF3.height(), this.c.getHeight(), 2.0f, rectF3.top));
+            textPaint.setColor(co2.f(Utilities.i(1.0f - Math.abs(this.G - 0.0f), 1.0f, 0.0f), -8158333, -1));
+            this.c.draw(canvas);
+            canvas.restore();
         }
-        TLRPC.Document document = hmVar.document;
-        if (document != null) {
-            return document;
+        if (this.f != null) {
+            canvas.save();
+            canvas.translate((rectF2.left + hm.L(12.0f)) - this.n, bq1.z(rectF2.height(), this.f.getHeight(), 2.0f, rectF2.top));
+            textPaint.setColor(co2.f(Utilities.i(1.0f - Math.abs(this.G - 1.0f), 1.0f, 0.0f), -8158333, -1));
+            this.f.draw(canvas);
+            canvas.restore();
         }
-        return wl.e(yac.t0, hmVar.getDocumentId());
+        if (this.r != null) {
+            canvas.save();
+            canvas.translate((rectF.left + hm.L(12.0f)) - this.w, bq1.z(rectF.height(), this.r.getHeight(), 2.0f, rectF.top));
+            textPaint.setColor(co2.f(Utilities.i(1.0f - Math.abs(this.G - 2.0f), 1.0f, 0.0f), -8158333, -1));
+            this.r.draw(canvas);
+            canvas.restore();
+        }
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        setPadding(hl.L(2.0f), hl.L(2.0f), hl.L(2.0f), hl.L(2.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), hm.L(40.0f) + hm.n);
+        if (getMeasuredWidth() != this.I || this.c == null) {
+            float L = hm.L(14.0f);
+            TextPaint textPaint = this.a;
+            textPaint.setTextSize(L);
+            textPaint.setTypeface(hm.o());
+            String N0 = nd6.N0("Emoji");
+            int measuredWidth = getMeasuredWidth();
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+            StaticLayout staticLayout = new StaticLayout(N0, textPaint, measuredWidth, alignment, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            this.d = staticLayout.getLineCount() >= 1 ? this.c.getLineWidth(0) : 0.0f;
+            this.e = this.c.getLineCount() >= 1 ? this.c.getLineLeft(0) : 0.0f;
+            StaticLayout staticLayout2 = new StaticLayout(nd6.N0("AccDescrStickers"), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
+            this.f = staticLayout2;
+            this.h = staticLayout2.getLineCount() >= 1 ? this.f.getLineWidth(0) : 0.0f;
+            this.n = this.f.getLineCount() >= 1 ? this.f.getLineLeft(0) : 0.0f;
+            StaticLayout staticLayout3 = new StaticLayout(nd6.M0(2131754875, null), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
+            this.r = staticLayout3;
+            this.s = staticLayout3.getLineCount() >= 1 ? this.r.getLineWidth(0) : 0.0f;
+            this.w = this.r.getLineCount() >= 1 ? this.r.getLineLeft(0) : 0.0f;
+            float L2 = hm.L(14.0f) / 2.0f;
+            float L3 = hm.L(66.0f) / 2.0f;
+            float measuredWidth2 = (getMeasuredWidth() - ((((((hm.L(12.0f) + this.d) + hm.L(36.0f)) + this.h) + hm.L(36.0f)) + this.s) + hm.L(12.0f))) / 2.0f;
+            this.x.set(measuredWidth2, L2, this.d + measuredWidth2 + hm.L(24.0f), L3);
+            float L4 = this.d + hm.L(36.0f) + measuredWidth2;
+            this.y.set(L4, L2, this.h + L4 + hm.L(24.0f), L3);
+            float L5 = this.h + hm.L(36.0f) + L4;
+            this.E.set(L5, L2, this.s + L5 + hm.L(24.0f), L3);
+            hm.L(36.0f);
+        }
+        this.I = getMeasuredWidth();
     }
 
     @Override // android.view.View
-    public void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        if (isPressed() != z) {
-            super.setPressed(z);
-            invalidate();
-            if (z && (valueAnimator = this.d) != null) {
-                valueAnimator.removeAllListeners();
-                this.d.cancel();
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0) {
+            if (motionEvent.getAction() != 1 || this.H == null) {
+                return super.onTouchEvent(motionEvent);
             }
-            if (z) {
-                return;
+            if (this.x.contains(motionEvent.getX(), motionEvent.getY())) {
+                this.H.a(0);
+                return true;
             }
-            float f = this.e;
-            if (f != 0.0f) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                this.d = ofFloat;
-                ofFloat.addUpdateListener(new az1(this, (byte) 20));
-                this.d.addListener(new cn2(this, (byte) 16));
-                c00.o(5.0f, this.d);
-                this.d.setDuration(350L);
-                this.d.start();
+            if (this.y.contains(motionEvent.getX(), motionEvent.getY())) {
+                this.H.a(1);
+                return true;
+            }
+            if (this.E.contains(motionEvent.getX(), motionEvent.getY())) {
+                this.H.a(2);
             }
         }
+        return true;
     }
 }

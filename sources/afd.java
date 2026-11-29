@@ -1,34 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class afd extends c4 {
-    public static final Parcelable.Creator<afd> CREATOR = new ced((byte) 7);
-    public final String a;
+public final class afd {
+    public static final afd a;
+    public static final /* synthetic */ afd[] b;
 
-    public afd(String str) {
-        this.a = str;
+    static {
+        afd afdVar = new afd("DEFAULT", 0);
+        a = afdVar;
+        b = new afd[]{afdVar, new afd("SIGNED", 1), new afd("FIXED", 2)};
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof afd) {
-            return vue.a(this.a, ((afd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.l(parcel, 1, this.a);
-        bye.s(parcel, r);
+    public static afd[] values() {
+        return (afd[]) b.clone();
     }
 }

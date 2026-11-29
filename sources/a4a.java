@@ -1,57 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.view.GestureDetector;
-import android.view.animation.OvershootInterpolator;
-import android.widget.Scroller;
-import java.util.ArrayList;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class a4a extends h3a {
-    public final /* synthetic */ lcb O;
-    public final /* synthetic */ g4a P;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class a4a extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ z3a b;
+    public final /* synthetic */ boolean[] c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ z3a e;
+    public final /* synthetic */ c4a f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a4a(g4a g4aVar, lcb lcbVar, Context context) {
-        super(context);
-        this.P = g4aVar;
-        this.O = lcbVar;
-        this.x = -1;
-        this.F = new ArrayList();
-        this.G = new ArrayList();
-        this.H = new ArrayList();
-        this.J = new GestureDetector(new f3a(this));
-        this.d = new Scroller(context, new OvershootInterpolator());
-        this.I = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, vm2.o(-16777216, jn7.p2)});
+    public a4a(c4a c4aVar, boolean z, z3a z3aVar, boolean[] zArr, boolean z2, z3a z3aVar2) {
+        this.f = c4aVar;
+        this.a = z;
+        this.b = z3aVar;
+        this.c = zArr;
+        this.d = z2;
+        this.e = z3aVar2;
     }
 
-    @Override // h3a
-    public final void b(int i) {
-        hcb hcbVar;
-        g4a g4aVar = this.P;
-        b4a b4aVar = g4aVar.F;
-        if (g4aVar.x) {
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        z3a z3aVar;
+        c4a c4aVar = this.f;
+        a46 a46Var = c4aVar.s;
+        boolean z = this.a;
+        float f = z ? 1.0f : 0.0f;
+        c4aVar.J = f;
+        hm.V1(c4aVar.c, c4aVar.d, f, c4aVar.e);
+        a46Var.invalidate();
+        if (!z) {
+            c4aVar.w.setAlpha(c4aVar.J);
         }
-        if (b4aVar.getCurrentItem() != i) {
-            try {
-                b4aVar.x(i, false);
-            } catch (Throwable th) {
-                cc4.g(th, true);
-                b4aVar.getAdapter().g();
-                b4aVar.x(i, false);
+        if (c4aVar.J < 0.5f && !z && (z3aVar = this.b) != null) {
+            boolean[] zArr = this.c;
+            if (!zArr[0]) {
+                zArr[0] = true;
+                z3aVar.run();
             }
         }
-        lcb lcbVar = this.O;
-        if (lcbVar.O0 == null || (hcbVar = lcbVar.u0) == null) {
-            return;
+        if (!z) {
+            if (this.d) {
+                c4aVar.a.b = false;
+                c4aVar.Q.i0.invalidate();
+            }
+            op7.e().k(op7.k1, 4);
         }
-        if (i < 10) {
-            hcbVar.f(false);
-        } else if (i >= this.F.size() - 10) {
-            lcbVar.u0.f(true);
+        c4aVar.L = null;
+        a46Var.invalidate();
+        z3a z3aVar2 = this.e;
+        if (z3aVar2 != null) {
+            z3aVar2.run();
         }
     }
 }

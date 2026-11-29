@@ -1,44 +1,42 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ze7 implements tg3 {
+    public final /* synthetic */ cf7 a;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ze7 implements Runnable {
-    public final /* synthetic */ kf7 a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ TLRPC.Reaction d;
-    public final /* synthetic */ short e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ mcc n;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ze7(kf7 kf7Var, String str, long j, TLRPC.Reaction reaction, int i, int i2, boolean z, mcc mccVar) {
-        this.a = kf7Var;
-        this.b = str;
-        this.c = j;
-        this.d = reaction;
-        this.e = i;
-        this.f = i2;
-        this.h = z;
-        this.n = mccVar;
+    public ze7(cf7 cf7Var) {
+        this.a = cf7Var;
     }
 
-    /*  JADX ERROR: Type inference failed
-        jadx.core.utils.exceptions.JadxOverflowException: Type inference error: updates count limit reached
-        	at jadx.core.utils.ErrorsCounter.addError(ErrorsCounter.java:59)
-        	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:31)
-        	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:19)
-        	at jadx.core.dex.visitors.typeinference.TypeInferenceVisitor.visit(TypeInferenceVisitor.java:77)
-        */
-    @Override // java.lang.Runnable
-    public final void run() {
-        /*
-            Method dump skipped, instructions count: 665
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: ze7.run():void");
+    @Override // tg3
+    public final void k(xg3 xg3Var) {
+        cf7 cf7Var = this.a;
+        zv1 zv1Var = cf7Var.f;
+        if (ye7.t1(cf7Var.r).P1().J(xg3Var.getDialogId())) {
+            zv1Var.getOrCreateStoryViewer().getClass();
+            zv1Var.getOrCreateStoryViewer().H(cf7Var.c, xg3Var.getDialogId(), i9b.a((u99) xg3Var.getParent()));
+        }
+    }
+
+    @Override // tg3
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // tg3
+    public final void r() {
+    }
+
+    @Override // tg3
+    public final void o(xg3 xg3Var) {
+    }
+
+    @Override // tg3
+    public final void u(xg3 xg3Var) {
+    }
+
+    @Override // tg3
+    public final void v(xg3 xg3Var) {
     }
 }

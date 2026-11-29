@@ -1,40 +1,119 @@
 // default package
 
-import android.net.Uri;
-import org.telegram.ui.o;
+import j$.util.Map;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qt implements hcc {
-    public final /* synthetic */ o a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ boolean[] c;
-    public final /* synthetic */ wt d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class qt extends poa implements Map, j$.util.Map {
+    public mt d;
+    public ot e;
+    public kt f;
 
-    public /* synthetic */ qt(o oVar, String str, boolean[] zArr, wt wtVar) {
-        this.a = oVar;
-        this.b = str;
-        this.c = zArr;
-        this.d = wtVar;
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$compute(this, obj, biFunction);
     }
 
-    @Override // hcc
-    public final Object run() {
-        String str = this.b;
-        if (!m01.g(Uri.parse(str), false, this.c)) {
-            return Boolean.FALSE;
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
+        return Map.-CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final Set entrySet() {
+        mt mtVar = this.d;
+        if (mtVar != null) {
+            return mtVar;
         }
-        o oVar = this.a;
-        wt wtVar = this.d;
-        if (wtVar != null) {
-            wtVar.c = new ve2(oVar, wtVar, (byte) 25);
-        } else {
-            tw twVar = oVar.L;
-            if (twVar != null) {
-                twVar.a(true);
+        mt mtVar2 = new mt(this, (byte) 0);
+        this.d = mtVar2;
+        return mtVar2;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
+        Map.-CC.$default$forEach(this, biConsumer);
+    }
+
+    public final boolean j(Collection collection) {
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            if (!super.containsKey(it.next())) {
+                return false;
             }
         }
-        m01.t(oVar.M, Uri.parse(str), true, true, false, wtVar, null, true, true, false, false);
-        return Boolean.TRUE;
+        return true;
+    }
+
+    public final boolean k(Collection collection) {
+        int i = this.c;
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            super.remove(it.next());
+        }
+        return i != this.c;
+    }
+
+    @Override // java.util.Map
+    public final Set keySet() {
+        ot otVar = this.e;
+        if (otVar != null) {
+            return otVar;
+        }
+        ot otVar2 = new ot(this);
+        this.e = otVar2;
+        return otVar2;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final void putAll(java.util.Map map) {
+        int size = map.size() + this.c;
+        int i = this.c;
+        int[] iArr = this.a;
+        if (iArr.length < size) {
+            this.a = Arrays.copyOf(iArr, size);
+            this.b = Arrays.copyOf(this.b, size << 1);
+        }
+        if (this.c != i) {
+            bh.b();
+            return;
+        }
+        for (Map.Entry entry : map.entrySet()) {
+            put(entry.getKey(), entry.getValue());
+        }
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
+        Map.-CC.$default$replaceAll(this, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final Collection values() {
+        kt ktVar = this.f;
+        if (ktVar != null) {
+            return ktVar;
+        }
+        kt ktVar2 = new kt(this);
+        this.f = ktVar2;
+        return ktVar2;
     }
 }

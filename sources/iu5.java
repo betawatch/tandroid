@@ -1,187 +1,126 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.WeakHashMap;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class iu5 {
-    public static final if3 c = new if3(1);
-    public static final if3 d = new if3(2);
-    public final /* synthetic */ byte a;
-    public int b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class iu5 extends FrameLayout {
+    public final RectF a;
+    public boolean b;
+    public Boolean c;
+    public final /* synthetic */ wu5 d;
 
-    public iu5() {
-        this.a = (byte) 0;
-        this.b = -1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iu5(wu5 wu5Var, Context context) {
+        super(context);
+        this.d = wu5Var;
+        this.a = new RectF();
     }
 
-    public static int c(int i, int i2) {
-        int i3 = i & 789516;
-        if (i3 == 0) {
-            return i;
-        }
-        int i4 = i & (~i3);
-        if (i2 != 0) {
-            int i5 = i3 << 1;
-            i4 |= (-789517) & i5;
-            i3 = i5 & 789516;
-        }
-        return i4 | (i3 << 2);
-    }
-
-    public static String e(int i) {
-        return "" + ((char) ((i >> 24) & jn7.d4)) + ((char) ((i >> 16) & jn7.d4)) + ((char) ((i >> 8) & jn7.d4)) + ((char) (i & jn7.d4));
-    }
-
-    public static int m(int i, int i2) {
-        return i2 | i | (i2 << 8) | (i << 16);
-    }
-
-    public static void t(StringBuilder sb) {
-        sb.delete(0, sb.length());
-    }
-
-    public void a(RecyclerView recyclerView, f89 f89Var) {
-        View view = f89Var.a;
-        Object tag = view.getTag();
-        if (tag instanceof Float) {
-            float floatValue = ((Float) tag).floatValue();
-            WeakHashMap weakHashMap = ihc.a;
-            ahc.h(view, floatValue);
-        }
-        view.setTag(null);
-        view.setTranslationX(0.0f);
-        view.setTranslationY(0.0f);
-    }
-
-    public int b(int i, int i2) {
-        int i3 = i & 3158064;
-        if (i3 == 0) {
-            return i;
-        }
-        int i4 = i & (~i3);
-        if (i2 != 0) {
-            int i5 = i3 >> 1;
-            i4 |= (-3158065) & i5;
-            i3 = i5 & 3158064;
-        }
-        return i4 | (i3 >> 2);
-    }
-
-    public long d(RecyclerView recyclerView, int i, float f, float f2) {
-        o79 itemAnimator = recyclerView.getItemAnimator();
-        return itemAnimator == null ? i == 8 ? 200L : 250L : i == 8 ? itemAnimator.j() : itemAnimator.d;
-    }
-
-    public int f(RecyclerView recyclerView, f89 f89Var) {
-        return f89Var.f != 3 ? m(0, 0) : m(3, 0);
-    }
-
-    public float h() {
-        return 0.5f;
-    }
-
-    public final int j(int i, int i2, long j) {
-        int i3 = this.b;
-        if (i3 == -1) {
-            i3 = hl.L(20.0f);
-            this.b = i3;
-        }
-        int interpolation = (int) (c.getInterpolation(j <= 500 ? j / 500.0f : 1.0f) * ((int) (d.getInterpolation(Math.min(1.0f, (Math.abs(i2) * 1.0f) / i)) * ((int) Math.signum(i2)) * i3)));
-        return interpolation == 0 ? i2 > 0 ? 1 : -1 : interpolation;
-    }
-
-    public boolean k() {
-        return true;
-    }
-
-    public boolean l() {
-        return !(this instanceof pu3);
-    }
-
-    public void n(Canvas canvas, RecyclerView recyclerView, f89 f89Var, float f, float f2, int i, boolean z) {
-        View view = f89Var.a;
-        if (z && view.getTag() == null) {
-            WeakHashMap weakHashMap = ihc.a;
-            Float valueOf = Float.valueOf(ahc.e(view));
-            int childCount = recyclerView.getChildCount();
-            float f3 = 0.0f;
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = recyclerView.getChildAt(i2);
-                if (childAt != view) {
-                    WeakHashMap weakHashMap2 = ihc.a;
-                    float e = ahc.e(childAt);
-                    if (e > f3) {
-                        f3 = e;
-                    }
-                }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i;
+        float f;
+        wu5 wu5Var = this.d;
+        int L = (wu5Var.T1 - wu5Var.t0) - hm.L(8.0f);
+        int L2 = hm.L(36.0f) + getMeasuredHeight();
+        int i2 = wu5Var.t0;
+        int i3 = hm.m;
+        int i4 = L + i3;
+        int i5 = (L2 + i2) - i3;
+        if (this.b) {
+            int i6 = i3 << 1;
+            if (i4 + i2 < i6) {
+                int min = Math.min(i3, (i6 - i4) - i2);
+                i4 -= min;
+                i5 += min;
+                f = 1.0f - Math.min(1.0f, (min << 1) / hm.m);
+            } else {
+                f = 1.0f;
             }
-            ahc.h(view, f3 + 1.0f);
-            view.setTag(valueOf);
+            int i7 = wu5Var.t0;
+            int i8 = i4 + i7;
+            int i9 = hm.m;
+            i = i8 < i9 ? Math.min(i9, (i9 - i4) - i7) : 0;
+        } else {
+            i = 0;
+            f = 1.0f;
         }
-        view.setTranslationX(f);
-        view.setTranslationY(f2);
+        wu5Var.s0.setBounds(0, i4, getMeasuredWidth(), hm.L(10.0f) + i5 + hm.n);
+        wu5Var.s0.draw(canvas);
+        if (f != 1.0f) {
+            brb.s0.setColor(brb.w0(null, brb.h5, false));
+            float f2 = wu5Var.u0;
+            float f3 = wu5Var.t0 + i4;
+            float measuredWidth = getMeasuredWidth() - wu5Var.u0;
+            float L3 = hm.L(24.0f) + wu5Var.t0 + i4;
+            RectF rectF = this.a;
+            rectF.set(f2, f3, measuredWidth, L3);
+            canvas.drawRoundRect(rectF, hm.L(12.0f) * f, hm.L(12.0f) * f, brb.s0);
+        }
+        if (i > 0) {
+            brb.s0.setColor(brb.w0(null, brb.h5, false));
+            canvas.drawRect(wu5Var.u0, hm.m - i, getMeasuredWidth() - wu5Var.u0, hm.m, brb.s0);
+        }
+        boolean z = i > hm.m / 2;
+        Boolean bool = this.c;
+        if (bool == null || bool.booleanValue() != z) {
+            boolean z2 = hm.B(brb.v0(brb.h5, wu5Var.J0)) > 0.721f;
+            boolean z3 = hm.B(brb.v(brb.v0(brb.s8, wu5Var.J0), 855638016)) > 0.721f;
+            this.c = Boolean.valueOf(z);
+            if (!z) {
+                z2 = z3;
+            }
+            hm.n3(wu5Var.getWindow(), z2);
+        }
     }
 
-    public abstract boolean o(RecyclerView recyclerView, f89 f89Var, f89 f89Var2);
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            wu5 wu5Var = this.d;
+            if (wu5Var.T1 != 0 && motionEvent.getY() < wu5Var.T1) {
+                wu5Var.dismiss();
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
 
-    public void p(RecyclerView recyclerView, f89 f89Var, f89 f89Var2, int i, int i2, int i3) {
-        View view = f89Var2.a;
-        q79 layoutManager = recyclerView.getLayoutManager();
-        if (layoutManager instanceof x46) {
-            ((x46) layoutManager).a1(f89Var.a, view, i2, i3);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.d.J0();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        wu5 wu5Var = this.d;
+        wu5Var.U1 = true;
+        int i3 = wu5Var.u0;
+        setPadding(i3, hm.m, i3, 0);
+        wu5Var.U1 = false;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+        this.b = true;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.d.J && super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.d.U1) {
             return;
         }
-        if (layoutManager.d()) {
-            if (q79.w(view) <= recyclerView.getPaddingLeft()) {
-                recyclerView.x0(i);
-            }
-            if (q79.x(view) >= recyclerView.getWidth() - recyclerView.getPaddingRight()) {
-                recyclerView.x0(i);
-            }
-        }
-        if (layoutManager.e()) {
-            if (q79.y(view) <= recyclerView.getPaddingTop()) {
-                recyclerView.x0(i);
-            }
-            if (q79.v(view) >= recyclerView.getHeight() - recyclerView.getPaddingBottom()) {
-                recyclerView.x0(i);
-            }
-        }
-    }
-
-    public String toString() {
-        switch (this.a) {
-            case 1:
-                return e(this.b);
-            default:
-                return super.toString();
-        }
-    }
-
-    public /* synthetic */ iu5(int i, byte b) {
-        this.a = b;
-        this.b = i;
-    }
-
-    public iu5 s() {
-        return this;
-    }
-
-    public float g(float f) {
-        return f;
-    }
-
-    public float i(float f) {
-        return f;
-    }
-
-    public void r(f89 f89Var) {
-    }
-
-    public void q(f89 f89Var, int i) {
+        super.requestLayout();
     }
 }

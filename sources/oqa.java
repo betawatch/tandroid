@@ -1,88 +1,47 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.ListIterator;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class oqa implements pe3 {
-    public final char a;
-    public int b = 0;
-    public final LinkedList c = new LinkedList();
+public final class oqa implements wh7 {
+    public final float a;
+    public final short b;
 
-    public oqa(char c) {
-        this.a = c;
+    /* JADX WARN: Multi-variable type inference failed */
+    public oqa(float f, int i) {
+        this.a = f;
+        this.b = i;
     }
 
-    @Override // pe3
-    public final void a(qkb qkbVar, qkb qkbVar2, int i) {
-        pe3 pe3Var;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                pe3Var = (pe3) linkedList.getFirst();
-                break;
-            } else {
-                pe3Var = (pe3) it.next();
-                if (pe3Var.c() <= i) {
-                    break;
-                }
-            }
+    @Override // wh7
+    public final np4 a() {
+        return null;
+    }
+
+    @Override // wh7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        pe3Var.a(qkbVar, qkbVar2, i);
-    }
-
-    @Override // pe3
-    public final char b() {
-        return this.a;
-    }
-
-    @Override // pe3
-    public final int c() {
-        return this.b;
-    }
-
-    @Override // pe3
-    public final int d(oe3 oe3Var, oe3 oe3Var2) {
-        pe3 pe3Var;
-        int i = oe3Var.g;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                pe3Var = (pe3) linkedList.getFirst();
-                break;
-            }
-            pe3Var = (pe3) it.next();
-            if (pe3Var.c() <= i) {
-                break;
-            }
+        if (obj == null || oqa.class != obj.getClass()) {
+            return false;
         }
-        return pe3Var.d(oe3Var, oe3Var2);
+        oqa oqaVar = (oqa) obj;
+        return this.a == oqaVar.a && this.b == oqaVar.b;
     }
 
-    @Override // pe3
-    public final char e() {
-        return this.a;
+    public final int hashCode() {
+        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
     }
 
-    public final void f(pe3 pe3Var) {
-        int c = pe3Var.c();
-        LinkedList linkedList = this.c;
-        ListIterator listIterator = linkedList.listIterator();
-        while (listIterator.hasNext()) {
-            int c2 = ((pe3) listIterator.next()).c();
-            if (c > c2) {
-                listIterator.previous();
-                listIterator.add(pe3Var);
-                return;
-            } else if (c == c2) {
-                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
-            }
-        }
-        linkedList.add(pe3Var);
-        this.b = c;
+    public final String toString() {
+        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
+    }
+
+    @Override // wh7
+    public final void b(jv6 jv6Var) {
     }
 }

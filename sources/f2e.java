@@ -1,19 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
 /* loaded from: classes.dex */
-public final class f2e implements zq7 {
-    public static final f2e a = new f2e();
+public final class f2e {
+    public final vqd a;
+    public final g2e b;
 
-    static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)), 3)), 4)));
-    }
-
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public f2e(vqd vqdVar, String str, Object[] objArr) {
+        this.a = vqdVar;
+        this.b = new g2e(vqdVar.getClass(), str, objArr);
     }
 }

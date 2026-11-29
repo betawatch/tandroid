@@ -1,84 +1,52 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class rqb extends wb2 {
-    public final GestureDetector Ld;
-    public final ll Md;
-    public final ll Nd;
-    public final /* synthetic */ int Od;
-    public final /* synthetic */ sqb Pd;
+public final class rqb extends Drawable {
+    public final RectF a = new RectF();
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ float f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rqb(sqb sqbVar, Context context, int i, vnb vnbVar, Context context2, int i2) {
-        super(context, i, false, null, vnbVar);
-        this.Pd = sqbVar;
-        this.Od = i2;
-        this.Ld = new GestureDetector(context2, new yl3(this, (byte) 2));
-        k43 k43Var = k43.g;
-        this.Md = new ll(this, 180L, k43Var, 0);
-        this.Nd = new ll(this, 180L, k43Var, 0);
+    public rqb(int i, int i2, int i3, int i4, float f) {
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = f;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int v0;
-        int v02;
-        r47 messageObject = getMessageObject();
-        ll llVar = this.Nd;
-        ll llVar2 = this.Md;
-        rb0 rb0Var = this.B7;
-        if (messageObject == null || getMessageObject().e1 < 0) {
-            llVar2.a(rb0Var.b(), false);
-            boolean z = rb0Var.g;
-            int i = rb0Var.e;
-            if (z) {
-                ynb i2 = aob.I.i(false);
-                i = aob.B(aob.I, i2 != null ? i2.c : 0, i);
-            }
-            llVar.a(i, false);
-        } else {
-            int i3 = getMessageObject().e1;
-            if (i3 >= 14) {
-                lc7 lc7Var = uc7.s1(yac.t0).F3;
-                kc7 d = lc7Var != null ? lc7Var.d(i3) : null;
-                if (d != null) {
-                    int f = d.f();
-                    v0 = aob.v0(aob.p8[rb0.e(f)], this.cc);
-                    v02 = aob.v0(aob.q8[rb0.e(f)], this.cc);
-                } else {
-                    long j = i3;
-                    v0 = aob.v0(aob.p8[rb0.d(j)], this.cc);
-                    v02 = aob.v0(aob.q8[rb0.d(j)], this.cc);
-                }
-            } else {
-                long j2 = i3;
-                v0 = aob.v0(aob.p8[rb0.d(j2)], this.cc);
-                v02 = aob.v0(aob.q8[rb0.d(j2)], this.cc);
-            }
-            rb0Var.h(llVar2.a(v0, false), llVar.a(v02, false));
-        }
-        if (getAvatarImage() != null && getAvatarImage().O0 != 0.0f) {
-            getAvatarImage().i0(getAvatarImage().L0, (getMeasuredHeight() - getAvatarImage().O0) - hl.L(4.0f), getAvatarImage().N0, getAvatarImage().O0);
-            getAvatarImage().q0((int) (getAvatarImage().O0 / 2.0f));
-            getAvatarImage().h(canvas, null);
-        } else if (this.Od == 2) {
-            invalidate();
-        }
-        super.dispatchDraw(canvas);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.a;
+        rectF.set(bounds);
+        rectF.left += this.b;
+        rectF.top += this.c;
+        rectF.right -= this.d;
+        rectF.bottom -= this.e;
+        float f = this.f;
+        canvas.drawRoundRect(rectF, f, f, brb.z);
     }
 
-    @Override // wb2, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.Pd.a()) {
-            return super.onTouchEvent(motionEvent);
-        }
-        this.Ld.onTouchEvent(motionEvent);
-        return true;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

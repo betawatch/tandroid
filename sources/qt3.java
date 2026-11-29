@@ -1,63 +1,100 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RectShape;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class qt3 extends ShapeDrawable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ EditTextBoldCursor b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class qt3 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qt3(EditTextBoldCursor editTextBoldCursor, RectShape rectShape) {
-        super(rectShape);
-        this.b = editTextBoldCursor;
+    public /* synthetic */ qt3(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 
-    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                super.draw(canvas);
-                editTextBoldCursor.H0 = true;
-                break;
-            default:
-                if (!editTextBoldCursor.e1) {
-                    super.draw(canvas);
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    public static qt3 a(String str) {
+        char c;
+        kze.f(str.startsWith("Format:"));
+        String[] split = TextUtils.split(str.substring(7), ",");
+        int i = -1;
+        int i2 = -1;
+        int i3 = -1;
+        int i4 = -1;
+        int i5 = -1;
+        for (int i6 = 0; i6 < split.length; i6++) {
+            String c2 = wud.c(split[i6].trim());
+            c2.getClass();
+            switch (c2.hashCode()) {
+                case 100571:
+                    if (c2.equals("end")) {
+                        c = 0;
+                        break;
+                    }
+                    c = 65535;
                     break;
-                } else {
-                    editTextBoldCursor.H0 = true;
+                case 3556653:
+                    if (c2.equals("text")) {
+                        c = 1;
+                        break;
+                    }
+                    c = 65535;
                     break;
-                }
+                case 102749521:
+                    if (c2.equals("layer")) {
+                        c = 2;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 109757538:
+                    if (c2.equals("start")) {
+                        c = 3;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 109780401:
+                    if (c2.equals("style")) {
+                        c = 4;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                default:
+                    c = 65535;
+                    break;
+            }
+            switch (c) {
+                case 0:
+                    i3 = i6;
+                    break;
+                case 1:
+                    i5 = i6;
+                    break;
+                case 2:
+                    i = i6;
+                    break;
+                case 3:
+                    i2 = i6;
+                    break;
+                case 4:
+                    i4 = i6;
+                    break;
+            }
         }
-    }
-
-    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 1:
-                return hl.L(this.b.j0 + 20);
-            default:
-                return super.getIntrinsicHeight();
+        if (i2 == -1 || i3 == -1 || i5 == -1) {
+            return null;
         }
-    }
-
-    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 1:
-                return hl.L(this.b.F0);
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    public qt3(EditTextBoldCursor editTextBoldCursor) {
-        this.b = editTextBoldCursor;
+        return new qt3(i, i2, i3, i4, i5, split.length);
     }
 }

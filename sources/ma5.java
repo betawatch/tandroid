@@ -1,32 +1,57 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ma5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ra5 b;
+public final class ma5 extends na9 {
+    public final /* synthetic */ db5 a;
 
-    public /* synthetic */ ma5(ra5 ra5Var, byte b) {
-        this.a = b;
-        this.b = ra5Var;
+    public ma5(db5 db5Var) {
+        this.a = db5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ra5 ra5Var = this.b;
-        switch (b) {
-            case 0:
-                ra5Var.b.setVisibility(8);
-                ra5Var.F = false;
-                ra5Var.G = 0.0f;
-                break;
-            default:
-                ra5Var.e.setVisibility(8);
-                break;
+    @Override // na9
+    public final void a(RecyclerView recyclerView, int i) {
+        e99 e99Var;
+        db5 db5Var = this.a;
+        la5 la5Var = db5Var.J1;
+        if (i != 0) {
+            fi5 fi5Var = db5Var.f2;
+            if (fi5Var != null) {
+                fi5Var.a();
+            }
+            fi5 fi5Var2 = db5Var.g2;
+            if (fi5Var2 != null) {
+                fi5Var2.a();
+                return;
+            }
+            return;
         }
+        float L = db5Var.s2 - hm.L(74.0f);
+        la5Var.getChildAt(0);
+        if (L + db5Var.t0 >= a.getCurrentActionBarHeight() || !la5Var.canScrollVertically(1) || (e99Var = (e99) la5Var.L(0)) == null) {
+            return;
+        }
+        View view = e99Var.a;
+        if (view.getTop() > 0) {
+            la5Var.y0(0, view.getTop(), null);
+        }
+    }
+
+    @Override // na9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        be2 be2Var;
+        db5 db5Var = this.a;
+        if (db5Var.J1.getChildCount() <= 0 || (be2Var = db5Var.T2) == null) {
+            return;
+        }
+        if (!be2Var.u && !be2Var.t && db5Var.R1.M0() > db5Var.I1.G - 5) {
+            db5Var.T2.l(false);
+        }
+        db5Var.G1();
+        db5Var.b.invalidate();
     }
 }

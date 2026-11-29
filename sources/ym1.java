@@ -1,265 +1,94 @@
 // default package
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.RequestDelegate;
+import j$.util.function.Predicate$-CC;
+import java.util.function.Predicate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ym1 implements RequestDelegate {
+public final /* synthetic */ class ym1 implements Predicate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zu1 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ ym1(zu1 zu1Var, byte b) {
+    public /* synthetic */ ym1(Object obj, byte b) {
         this.a = b;
-        this.b = zu1Var;
+        this.b = obj;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final /* synthetic */ Predicate and(Predicate predicate) {
         byte b = this.a;
-        final byte b2 = 0;
-        final zu1 zu1Var = this.b;
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
+        boolean z;
+        byte b = this.a;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                final byte b3 = 2;
-                hl.c3(new Runnable() { // from class: jl1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        boolean z = false;
-                        switch (b3) {
-                            case 0:
-                                zu1Var.o9(tLObject);
-                                break;
-                            case 1:
-                                zu1 zu1Var2 = zu1Var;
-                                TLObject tLObject2 = tLObject;
-                                zu1Var2.G5 = 0;
-                                if (tLObject2 == null && zu1Var2.getParentActivity() != null) {
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, zu1Var2.Ba, zu1Var2.getParentActivity());
-                                    alertDialog$Builder.a.S = ob6.M0(R.string.AppName, null);
-                                    alertDialog$Builder.a.U = ob6.M0(2131751236, null);
-                                    alertDialog$Builder.j(ob6.M0(2131747558, null), null);
-                                    zu1Var2.showDialog(alertDialog$Builder.a);
-                                    nr1 nr1Var = zu1Var2.a0;
-                                    if (nr1Var != null) {
-                                        nr1Var.N1(null, null, false);
-                                        zu1Var2.E7(true);
-                                        break;
-                                    }
-                                }
-                                break;
-                            case 2:
-                                zu1 zu1Var3 = zu1Var;
-                                TLObject tLObject3 = tLObject;
-                                if (tLObject3 != null) {
-                                    TLRPC.TL_exportedMessageLink tL_exportedMessageLink = (TLRPC.TL_exportedMessageLink) tLObject3;
-                                    try {
-                                        ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", tL_exportedMessageLink.link));
-                                        if (d31.a(zu1Var3)) {
-                                            d31 b0 = d31.b0(zu1Var3);
-                                            if (!zu1Var3.k8() && tL_exportedMessageLink.link.contains("/c/")) {
-                                                z = true;
-                                            }
-                                            b0.k(z).j();
-                                            break;
-                                        }
-                                    } catch (Exception e) {
-                                        cc4.g(e, true);
-                                        return;
-                                    }
-                                }
-                                break;
-                            default:
-                                zu1Var.u8(tLObject);
-                                break;
-                        }
-                    }
-                });
-                break;
+                return ((zv1) obj2).o8((TLRPC.MessageEntity) obj);
             case 1:
-                final byte b4 = 1;
-                hl.c3(new Runnable() { // from class: jl1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        boolean z = false;
-                        switch (b4) {
-                            case 0:
-                                zu1Var.o9(tLObject);
-                                break;
-                            case 1:
-                                zu1 zu1Var2 = zu1Var;
-                                TLObject tLObject2 = tLObject;
-                                zu1Var2.G5 = 0;
-                                if (tLObject2 == null && zu1Var2.getParentActivity() != null) {
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, zu1Var2.Ba, zu1Var2.getParentActivity());
-                                    alertDialog$Builder.a.S = ob6.M0(R.string.AppName, null);
-                                    alertDialog$Builder.a.U = ob6.M0(2131751236, null);
-                                    alertDialog$Builder.j(ob6.M0(2131747558, null), null);
-                                    zu1Var2.showDialog(alertDialog$Builder.a);
-                                    nr1 nr1Var = zu1Var2.a0;
-                                    if (nr1Var != null) {
-                                        nr1Var.N1(null, null, false);
-                                        zu1Var2.E7(true);
-                                        break;
-                                    }
-                                }
-                                break;
-                            case 2:
-                                zu1 zu1Var3 = zu1Var;
-                                TLObject tLObject3 = tLObject;
-                                if (tLObject3 != null) {
-                                    TLRPC.TL_exportedMessageLink tL_exportedMessageLink = (TLRPC.TL_exportedMessageLink) tLObject3;
-                                    try {
-                                        ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", tL_exportedMessageLink.link));
-                                        if (d31.a(zu1Var3)) {
-                                            d31 b0 = d31.b0(zu1Var3);
-                                            if (!zu1Var3.k8() && tL_exportedMessageLink.link.contains("/c/")) {
-                                                z = true;
-                                            }
-                                            b0.k(z).j();
-                                            break;
-                                        }
-                                    } catch (Exception e) {
-                                        cc4.g(e, true);
-                                        return;
-                                    }
-                                }
-                                break;
-                            default:
-                                zu1Var.u8(tLObject);
-                                break;
-                        }
+                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj2;
+                TLRPC.Peer peer = ((s67) obj).k.from_id;
+                if (inputPeer == null) {
+                    if (peer != null) {
+                        return false;
                     }
-                });
-                break;
-            case 2:
-                if (tL_error == null) {
-                    zu1Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
-                    break;
                 } else {
-                    zu1Var.getClass();
-                    break;
+                    if (peer == null) {
+                        return false;
+                    }
+                    if ((inputPeer instanceof TLRPC.TL_inputPeerChat) && (peer instanceof TLRPC.TL_peerChat)) {
+                        if (inputPeer.chat_id != peer.chat_id) {
+                            return false;
+                        }
+                    } else if ((inputPeer instanceof TLRPC.TL_inputPeerChannel) && (peer instanceof TLRPC.TL_peerChannel)) {
+                        if (inputPeer.channel_id != peer.channel_id) {
+                            return false;
+                        }
+                    } else if (!(inputPeer instanceof TLRPC.TL_inputPeerUser) || !(peer instanceof TLRPC.TL_peerUser) || inputPeer.user_id != peer.user_id) {
+                        return false;
+                    }
                 }
-            case 3:
-                final byte b5 = 3;
-                hl.c3(new Runnable() { // from class: jl1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        boolean z = false;
-                        switch (b5) {
-                            case 0:
-                                zu1Var.o9(tLObject);
-                                break;
-                            case 1:
-                                zu1 zu1Var2 = zu1Var;
-                                TLObject tLObject2 = tLObject;
-                                zu1Var2.G5 = 0;
-                                if (tLObject2 == null && zu1Var2.getParentActivity() != null) {
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, zu1Var2.Ba, zu1Var2.getParentActivity());
-                                    alertDialog$Builder.a.S = ob6.M0(R.string.AppName, null);
-                                    alertDialog$Builder.a.U = ob6.M0(2131751236, null);
-                                    alertDialog$Builder.j(ob6.M0(2131747558, null), null);
-                                    zu1Var2.showDialog(alertDialog$Builder.a);
-                                    nr1 nr1Var = zu1Var2.a0;
-                                    if (nr1Var != null) {
-                                        nr1Var.N1(null, null, false);
-                                        zu1Var2.E7(true);
-                                        break;
-                                    }
-                                }
-                                break;
-                            case 2:
-                                zu1 zu1Var3 = zu1Var;
-                                TLObject tLObject3 = tLObject;
-                                if (tLObject3 != null) {
-                                    TLRPC.TL_exportedMessageLink tL_exportedMessageLink = (TLRPC.TL_exportedMessageLink) tLObject3;
-                                    try {
-                                        ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", tL_exportedMessageLink.link));
-                                        if (d31.a(zu1Var3)) {
-                                            d31 b0 = d31.b0(zu1Var3);
-                                            if (!zu1Var3.k8() && tL_exportedMessageLink.link.contains("/c/")) {
-                                                z = true;
-                                            }
-                                            b0.k(z).j();
-                                            break;
-                                        }
-                                    } catch (Exception e) {
-                                        cc4.g(e, true);
-                                        return;
-                                    }
-                                }
-                                break;
-                            default:
-                                zu1Var.u8(tLObject);
-                                break;
-                        }
+                return true;
+            case 2:
+                TLObject tLObject = (TLObject) obj2;
+                s67 s67Var = (s67) obj;
+                if (tLObject instanceof TLRPC.User) {
+                    if (s67Var.k.from_id.user_id != ((TLRPC.User) tLObject).id) {
+                        return false;
                     }
-                });
-                break;
-            case 4:
-                zu1Var.E8(tLObject);
-                break;
+                } else if (!(tLObject instanceof TLRPC.Chat) || s67Var.k.from_id.user_id != ((TLRPC.Chat) tLObject).id) {
+                    return false;
+                }
+                return true;
             default:
-                hl.c3(new Runnable() { // from class: jl1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        boolean z = false;
-                        switch (b2) {
-                            case 0:
-                                zu1Var.o9(tLObject);
-                                break;
-                            case 1:
-                                zu1 zu1Var2 = zu1Var;
-                                TLObject tLObject2 = tLObject;
-                                zu1Var2.G5 = 0;
-                                if (tLObject2 == null && zu1Var2.getParentActivity() != null) {
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, zu1Var2.Ba, zu1Var2.getParentActivity());
-                                    alertDialog$Builder.a.S = ob6.M0(R.string.AppName, null);
-                                    alertDialog$Builder.a.U = ob6.M0(2131751236, null);
-                                    alertDialog$Builder.j(ob6.M0(2131747558, null), null);
-                                    zu1Var2.showDialog(alertDialog$Builder.a);
-                                    nr1 nr1Var = zu1Var2.a0;
-                                    if (nr1Var != null) {
-                                        nr1Var.N1(null, null, false);
-                                        zu1Var2.E7(true);
-                                        break;
-                                    }
-                                }
-                                break;
-                            case 2:
-                                zu1 zu1Var3 = zu1Var;
-                                TLObject tLObject3 = tLObject;
-                                if (tLObject3 != null) {
-                                    TLRPC.TL_exportedMessageLink tL_exportedMessageLink = (TLRPC.TL_exportedMessageLink) tLObject3;
-                                    try {
-                                        ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", tL_exportedMessageLink.link));
-                                        if (d31.a(zu1Var3)) {
-                                            d31 b0 = d31.b0(zu1Var3);
-                                            if (!zu1Var3.k8() && tL_exportedMessageLink.link.contains("/c/")) {
-                                                z = true;
-                                            }
-                                            b0.k(z).j();
-                                            break;
-                                        }
-                                    } catch (Exception e) {
-                                        cc4.g(e, true);
-                                        return;
-                                    }
-                                }
-                                break;
-                            default:
-                                zu1Var.u8(tLObject);
-                                break;
-                        }
+                rz4 rz4Var = (rz4) obj2;
+                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+                if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                    z = rz4Var.V1.disallow_unique_stargifts;
+                } else {
+                    boolean z2 = starGift.limited;
+                    TLRPC.DisallowedGiftsSettings disallowedGiftsSettings = rz4Var.V1;
+                    if (z2) {
+                        return !disallowedGiftsSettings.disallow_limited_stargifts || (starGift.can_upgrade && !disallowedGiftsSettings.disallow_unique_stargifts);
                     }
-                });
-                break;
+                    z = disallowedGiftsSettings.disallow_unlimited_stargifts;
+                }
+                return !z;
         }
     }
 }

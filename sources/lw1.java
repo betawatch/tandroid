@@ -1,44 +1,50 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lw1 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ fn7 c;
+public abstract class lw1 extends FrameLayout {
+    public zd a;
+    public jw1 b;
+    public boolean c;
 
-    public /* synthetic */ lw1(fn7 fn7Var, boolean z, byte b) {
-        this.a = b;
-        this.c = fn7Var;
-        this.b = z;
+    public final void a(jw1 jw1Var, FrameLayout.LayoutParams layoutParams) {
+        if (this.b == null) {
+            this.b = jw1Var;
+            jw1Var.setVisibility(8);
+            addView(jw1Var, layoutParams);
+        }
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        boolean z = this.b;
-        fn7 fn7Var = this.c;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) fn7Var;
-                int i = ChatActivityEnterView.X7;
-                boolean z2 = fc.b(chatActivityEnterView.R, chatActivityEnterView.l()) != null;
-                if (z2 || z) {
-                    hl.d3(new vv1(chatActivityEnterView, z2, (byte) 0), 180L);
-                    break;
-                }
-            default:
-                sbb sbbVar = (sbb) fn7Var;
-                sbbVar.A2 = false;
-                sbbVar.Y0.x(7, true);
-                if (z) {
-                    sbbVar.o(true);
-                    break;
-                }
-                break;
+    public final void b(zd zdVar, FrameLayout.LayoutParams layoutParams) {
+        if (this.a == null) {
+            this.a = zdVar;
+            addView(zdVar, layoutParams);
         }
+    }
+
+    public jw1 getEditView() {
+        return this.b;
+    }
+
+    public View getReplyView() {
+        return this.a;
+    }
+
+    public void setEditMode(boolean z) {
+        this.c = z;
+        this.a.setVisibility(z ? 8 : 0);
+        this.b.setVisibility(z ? 0 : 8);
+    }
+
+    public void setEditSuggestionMode(boolean z) {
+        setEditMode(z);
+        if (z) {
+            this.a.setVisibility(0);
+        }
+        this.b.a[0].setOnlyIconMode(z);
+        this.b.a[1].setOnlyIconMode(z);
     }
 }

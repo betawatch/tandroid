@@ -1,55 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class tr7 implements f36, sa1 {
-    public final a36 a;
-    public final cq4 b;
-    public ur7 c;
-    public final /* synthetic */ vr7 d;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-    public tr7(vr7 vr7Var, a36 a36Var, cq4 cq4Var) {
-        cq4Var.getClass();
-        this.d = vr7Var;
-        this.a = a36Var;
-        this.b = cq4Var;
-        a36Var.a(this);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class tr7 extends hd3 {
+    public final /* synthetic */ NotificationsCustomSettingsActivity F;
+
+    public tr7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
+        this.F = notificationsCustomSettingsActivity;
     }
 
-    @Override // f36
-    public final void b(i36 i36Var, y26 y26Var) {
-        if (y26Var == y26.ON_START) {
-            vr7 vr7Var = this.d;
-            ls lsVar = vr7Var.b;
-            cq4 cq4Var = this.b;
-            lsVar.addLast(cq4Var);
-            ur7 ur7Var = new ur7(vr7Var, cq4Var);
-            cq4Var.b.add(ur7Var);
-            vr7Var.c();
-            cq4Var.c = new j03(0, vr7Var, vr7.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 4);
-            this.c = ur7Var;
-            return;
-        }
-        if (y26Var != y26.ON_STOP) {
-            if (y26Var == y26.ON_DESTROY) {
-                cancel();
-            }
-        } else {
-            ur7 ur7Var2 = this.c;
-            if (ur7Var2 != null) {
-                ur7Var2.cancel();
-            }
-        }
-    }
-
-    @Override // sa1
-    public final void cancel() {
-        this.a.b(this);
-        this.b.b.remove(this);
-        ur7 ur7Var = this.c;
-        if (ur7Var != null) {
-            ur7Var.cancel();
-        }
-        this.c = null;
+    @Override // hd3
+    public final void P(xa9 xa9Var) {
+        this.F.a.invalidate();
     }
 }

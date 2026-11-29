@@ -1,39 +1,19 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ee4 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ee4 {
+    public static final LinkedHashSet d = new LinkedHashSet();
+    public static final Object e = new Object();
+    public final lba a;
+    public final ws4 b;
+    public final us4 c;
 
-    public /* synthetic */ ee4(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
-    }
-
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                hl.c3(new l(editTextBoldCursor, (byte) 4));
-                break;
-            case 1:
-                editTextBoldCursor.requestFocus();
-                hl.E3(editTextBoldCursor);
-                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
-                break;
-            case 2:
-                editTextBoldCursor.requestFocus();
-                hl.E3(editTextBoldCursor);
-                break;
-            default:
-                hl.c3(new l(editTextBoldCursor, (byte) 10));
-                break;
-        }
+    public ee4(lba lbaVar, ws4 ws4Var, us4 us4Var) {
+        this.a = lbaVar;
+        this.b = ws4Var;
+        this.c = us4Var;
     }
 }

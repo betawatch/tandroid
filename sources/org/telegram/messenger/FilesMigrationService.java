@@ -18,17 +18,17 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public class FilesMigrationService extends Service {
     public static boolean c = false;
     public static boolean d = false;
-    public static ab0 e = null;
+    public static ac0 e = null;
     public static boolean f = false;
     public int a;
     public int b;
 
-    public static void a(uj3 uj3Var) {
+    public static void a(bl3 bl3Var) {
         boolean z = false;
         SharedPreferences sharedPreferences = a.b.getSharedPreferences("systemConfig", 0);
         if (!Environment.isExternalStorageLegacy() || sharedPreferences.getBoolean("migration_to_scoped_storage_finished", false) || sharedPreferences.getInt("migration_to_scoped_storage_count", 0) >= 5 || f || e != null || d) {
@@ -36,8 +36,8 @@ public class FilesMigrationService extends Service {
         }
         if (Build.VERSION.SDK_INT >= 30) {
             File externalStorageDirectory = Environment.getExternalStorageDirectory();
-            if (!TextUtils.isEmpty(xea.e0)) {
-                ArrayList c1 = hl.c1();
+            if (!TextUtils.isEmpty(rha.e0)) {
+                ArrayList c1 = hm.c1();
                 int size = c1.size();
                 int i = 0;
                 while (true) {
@@ -45,7 +45,7 @@ public class FilesMigrationService extends Service {
                         break;
                     }
                     File file = (File) c1.get(i);
-                    if (file.getAbsolutePath().startsWith(xea.e0)) {
+                    if (file.getAbsolutePath().startsWith(rha.e0)) {
                         externalStorageDirectory = file;
                         break;
                     }
@@ -58,42 +58,42 @@ public class FilesMigrationService extends Service {
             sharedPreferences.edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
             return;
         }
-        ab0 ab0Var = new ab0(uj3Var.getParentActivity(), z);
-        ab0Var.m1 = uj3Var;
-        ab0Var.setCanceledOnTouchOutside(false);
-        Activity parentActivity = uj3Var.getParentActivity();
-        LinearLayout m = bs2.m(parentActivity, 1);
-        a3b a3bVar = new a3b(parentActivity, ab0Var.a);
-        a3bVar.setStickerNum(7);
-        a3bVar.getImageReceiver().M(1);
-        m.addView(a3bVar, tre.t(jn7.Z1, jn7.Z1, 1, 0, 16, 0, 0));
+        ac0 ac0Var = new ac0(bl3Var.getParentActivity(), z);
+        ac0Var.m1 = bl3Var;
+        ac0Var.setCanceledOnTouchOutside(false);
+        Activity parentActivity = bl3Var.getParentActivity();
+        LinearLayout m = ht2.m(parentActivity, 1);
+        w5b w5bVar = new w5b(parentActivity, ac0Var.a);
+        w5bVar.setStickerNum(7);
+        w5bVar.getImageReceiver().M(1);
+        m.addView(w5bVar, dve.t(op7.Z1, op7.Z1, 1, 0, 16, 0, 0));
         TextView textView = new TextView(parentActivity);
         textView.setGravity(8388611);
-        int i2 = aob.j5;
-        qd4.w(textView, i2, null, 1, 20.0f);
-        textView.setText(ob6.M0(2131748185, null));
-        m.addView(textView, tre.d(-1, -2.0f, 0, 21.0f, 30.0f, 21.0f, 0.0f));
+        int i2 = brb.j5;
+        te4.w(textView, i2, null, 1, 20.0f);
+        textView.setText(nd6.M0(2131748153, null));
+        m.addView(textView, dve.d(-1, -2.0f, 0, 21.0f, 30.0f, 21.0f, 0.0f));
         TextView textView2 = new TextView(parentActivity);
         textView2.setGravity(8388611);
         textView2.setTextSize(1, 15.0f);
-        yob.X(textView2, i2, null);
-        textView2.setText(hl.S2(ob6.M0(2131748186, null)));
-        m.addView(textView2, tre.d(-1, -2.0f, 0, 21.0f, 15.0f, 21.0f, 16.0f));
+        asb.X(textView2, i2, null);
+        textView2.setText(hm.S2(nd6.M0(2131748154, null)));
+        m.addView(textView2, dve.d(-1, -2.0f, 0, 21.0f, 15.0f, 21.0f, 16.0f));
         TextView textView3 = new TextView(parentActivity);
-        textView3.setPadding(hl.L(34.0f), 0, hl.L(34.0f), 0);
+        textView3.setPadding(hm.L(34.0f), 0, hm.L(34.0f), 0);
         textView3.setGravity(17);
         textView3.setTextSize(1, 14.0f);
-        textView3.setTypeface(hl.o());
-        textView3.setText(ob6.M0(2131748187, null));
-        yob.X(textView3, aob.Ji, null);
-        textView3.setBackground(rnb.f(aob.Fi, 6.0f));
-        m.addView(textView3, tre.d(-1, 48.0f, 0, 16.0f, 15.0f, 16.0f, 16.0f));
-        textView3.setOnClickListener(new mh3(ab0Var, (byte) 10));
+        textView3.setTypeface(hm.o());
+        textView3.setText(nd6.M0(2131748155, null));
+        asb.X(textView3, brb.Ji, null);
+        textView3.setBackground(sqb.f(brb.Fi, 6.0f));
+        m.addView(textView3, dve.d(-1, 48.0f, 0, 16.0f, 15.0f, 16.0f, 16.0f));
+        textView3.setOnClickListener(new jg3(ac0Var, (byte) 11));
         ScrollView scrollView = new ScrollView(parentActivity);
         scrollView.addView(m);
-        ab0Var.O = scrollView;
-        e = ab0Var;
-        ab0Var.show();
+        ac0Var.O = scrollView;
+        e = ac0Var;
+        ac0Var.show();
         f = true;
         sharedPreferences.edit().putInt("migration_to_scoped_storage_count", sharedPreferences.getInt("migration_to_scoped_storage_count", 0) + 1).apply();
     }
@@ -117,17 +117,17 @@ public class FilesMigrationService extends Service {
                 try {
                     convert = Stream.VivifiedWrapper.convert(Files.list(file.toPath()));
                     try {
-                        convert.forEach(new vy2(this, file2, (byte) 1));
+                        convert.forEach(new a03(this, file2, (byte) 1));
                         convert.close();
                     } finally {
                     }
                 } catch (Exception e2) {
-                    cc4.g(e2, true);
+                    fd4.g(e2, true);
                 }
                 try {
                     file.delete();
                 } catch (Exception e3) {
-                    cc4.g(e3, true);
+                    fd4.g(e3, true);
                 }
             }
         }
@@ -140,21 +140,21 @@ public class FilesMigrationService extends Service {
 
     @Override // android.app.Service
     public final int onStartCommand(Intent intent, int i, int i2) {
-        ip7.c();
-        bs2.q();
-        Notification build = gk.b(this, ip7.k0).setContentTitle(ob6.M0(2131748184, null)).setAutoCancel(false).setSmallIcon(R.drawable.notification).build();
+        nr7.c();
+        ht2.q();
+        Notification build = gl.b(this, nr7.k0).setContentTitle(nd6.M0(2131748152, null)).setAutoCancel(false).setSmallIcon(R.drawable.notification).build();
         d = true;
-        new rd4(this).start();
+        new ue4(this).start();
         try {
-            startForeground(jn7.X4, build);
+            startForeground(op7.X4, build);
         } catch (Throwable th) {
-            cc4.g(th, true);
+            fd4.g(th, true);
         }
         return super.onStartCommand(intent, i, i2);
     }
 
     public final void onTimeout(int i, int i2) {
-        cc4.b("FilesMigrationService timeout, type = " + i2);
+        fd4.b("FilesMigrationService timeout, type = " + i2);
         try {
             stopForeground(true);
         } catch (Throwable unused) {

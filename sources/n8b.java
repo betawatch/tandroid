@@ -1,40 +1,132 @@
 // default package
 
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class n8b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r8b b;
+public final class n8b extends s8b {
+    public final String C;
+    public final String D;
+    public final TL_stories.MediaArea E;
+    public final ArrayList F;
+    public boolean G;
+    public String H;
+    public int I;
+    public int J;
 
-    public /* synthetic */ n8b(r8b r8bVar, byte b) {
-        this.a = b;
-        this.b = r8bVar;
+    public n8b(int i, String str, String str2) {
+        super(i, 0L, 3, -1, null);
+        this.F = new ArrayList();
+        this.H = "";
+        this.C = str2;
+        this.D = str;
+        this.E = null;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        r8b r8bVar = this.b;
-        switch (b) {
-            case 0:
-                TL_account.getWebPagePreview getwebpagepreview = new TL_account.getWebPagePreview();
-                getwebpagepreview.message = r8bVar.T1.d.getText().toString();
-                r8bVar.d2 = ConnectionsManager.getInstance(r8bVar.a).sendRequest(getwebpagepreview, new yp9(r8bVar, (byte) 13));
-                break;
-            case 1:
-                r8bVar.d1();
-                break;
-            default:
-                zt3 zt3Var = r8bVar.T1;
-                if (r8bVar.isShowing()) {
-                    zt3Var.d.requestFocus();
-                    hl.E3(zt3Var.d);
-                    break;
-                }
-                break;
+    @Override // s8b
+    public final s67 f(int i) {
+        if (i < 0) {
+            return null;
         }
+        ArrayList arrayList = this.i;
+        if (i < arrayList.size()) {
+            return (s67) arrayList.get(i);
+        }
+        return null;
+    }
+
+    @Override // s8b
+    public final int g() {
+        return this.J;
+    }
+
+    @Override // s8b
+    public final ArrayList h() {
+        return this.F;
+    }
+
+    @Override // s8b
+    public final int i() {
+        return this.i.size();
+    }
+
+    @Override // s8b
+    public final boolean k() {
+        return this.G;
+    }
+
+    @Override // s8b
+    public final boolean l() {
+        return false;
+    }
+
+    @Override // s8b
+    public final boolean q(int i, List list, boolean z) {
+        if (this.G || this.H == null) {
+            return false;
+        }
+        TL_stories.TL_stories_searchPosts tL_stories_searchPosts = new TL_stories.TL_stories_searchPosts();
+        tL_stories_searchPosts.offset = this.H;
+        tL_stories_searchPosts.limit = i;
+        String str = this.C;
+        if (str != null) {
+            tL_stories_searchPosts.flags |= 1;
+            tL_stories_searchPosts.hashtag = str;
+        }
+        TL_stories.MediaArea mediaArea = this.E;
+        if (mediaArea != null) {
+            tL_stories_searchPosts.flags |= 2;
+            tL_stories_searchPosts.area = mediaArea;
+        }
+        this.G = true;
+        String str2 = this.D;
+        boolean isEmpty = TextUtils.isEmpty(str2);
+        TLObject tLObject = null;
+        int i2 = this.c;
+        if (!isEmpty) {
+            TLObject d2 = ye7.t1(i2).d2(str2);
+            if (d2 == null) {
+                ye7.t1(i2).b2().a(str2, null, new h42(this, z, i, list));
+                return true;
+            }
+            tLObject = d2;
+        }
+        if (tLObject != null) {
+            tL_stories_searchPosts.flags |= 4;
+            tL_stories_searchPosts.peer = ye7.l1(tLObject);
+        }
+        this.I = ConnectionsManager.getInstance(i2).sendRequest(tL_stories_searchPosts, new qs9(this, (byte) 10));
+        return true;
+    }
+
+    @Override // s8b
+    public final boolean r(int i) {
+        return false;
+    }
+
+    public n8b(int i, TL_stories.MediaArea mediaArea) {
+        super(i, 0L, 3, -1, null);
+        this.F = new ArrayList();
+        this.H = "";
+        this.C = null;
+        this.D = null;
+        this.E = mediaArea;
+    }
+
+    @Override // s8b
+    public final void j() {
+    }
+
+    @Override // s8b
+    public final void s() {
+    }
+
+    @Override // s8b
+    public final void x() {
     }
 }

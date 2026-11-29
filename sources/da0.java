@@ -1,74 +1,38 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class da0 extends de6 {
-    public final long a;
-    public final long b;
-    public final z70 c;
-    public final Integer d;
-    public final String e;
-    public final ArrayList f;
+public final class da0 extends w03 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    public da0(long j, long j2, z70 z70Var, Integer num, String str, ArrayList arrayList) {
-        py8 py8Var = py8.a;
-        this.a = j;
-        this.b = j2;
-        this.c = z70Var;
-        this.d = num;
-        this.e = str;
-        this.f = arrayList;
+    public da0(int i, int i2, String str, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof de6)) {
-            return false;
-        }
-        da0 da0Var = (da0) ((de6) obj);
-        if (this.a != da0Var.a || this.b != da0Var.b || !this.c.equals(da0Var.c)) {
-            return false;
-        }
-        Integer num = da0Var.d;
-        Integer num2 = this.d;
-        if (num2 == null) {
-            if (num != null) {
-                return false;
+        if (obj instanceof w03) {
+            da0 da0Var = (da0) ((w03) obj);
+            if (this.a.equals(da0Var.a) && this.b == da0Var.b && this.c == da0Var.c && this.d == da0Var.d) {
+                return true;
             }
-        } else if (!num2.equals(num)) {
-            return false;
         }
-        String str = da0Var.e;
-        String str2 = this.e;
-        if (str2 == null) {
-            if (str != null) {
-                return false;
-            }
-        } else if (!str2.equals(str)) {
-            return false;
-        }
-        if (!this.f.equals(da0Var.f)) {
-            return false;
-        }
-        Object obj2 = py8.a;
-        return obj2.equals(obj2);
+        return false;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int hashCode = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
-        Integer num = this.d;
-        int hashCode2 = (hashCode ^ (num == null ? 0 : num.hashCode())) * 1000003;
-        String str = this.e;
-        return ((((hashCode2 ^ (str != null ? str.hashCode() : 0)) * 1000003) ^ this.f.hashCode()) * 1000003) ^ py8.a.hashCode();
+        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003) ^ (this.d ? 1231 : 1237);
     }
 
     public final String toString() {
-        return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + py8.a + "}";
+        return "ProcessDetails{processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", defaultProcess=" + this.d + "}";
     }
 }

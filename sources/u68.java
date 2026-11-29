@@ -1,49 +1,38 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import org.webrtc.MediaConstraints;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.SdpObserver;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class u68 extends s29 {
-    public static final String c;
-    public final float b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class u68 implements NativeLifecycleLock.NativeRunnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ SdpObserver c;
+    public final /* synthetic */ MediaConstraints d;
 
-    static {
-        String str = gcc.a;
-        c = "1";
+    public /* synthetic */ u68(PeerConnection peerConnection, SdpObserver sdpObserver, MediaConstraints mediaConstraints, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = sdpObserver;
+        this.d = mediaConstraints;
     }
 
-    public u68(float f) {
-        yve.e("percent must be in the range of [0, 100]", f >= 0.0f && f <= 100.0f);
-        this.b = f;
-    }
-
-    @Override // s29
-    public final boolean b() {
-        return this.b != -1.0f;
-    }
-
-    @Override // s29
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(s29.a, 1);
-        bundle.putFloat(c, this.b);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof u68) {
-            return this.b == ((u68) obj).b;
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
+        byte b = this.a;
+        MediaConstraints mediaConstraints = this.d;
+        SdpObserver sdpObserver = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$createOffer$4(sdpObserver, mediaConstraints);
+                break;
+            default:
+                peerConnection.lambda$createAnswer$5(sdpObserver, mediaConstraints);
+                break;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Float.valueOf(this.b));
-    }
-
-    public u68() {
-        this.b = -1.0f;
     }
 }

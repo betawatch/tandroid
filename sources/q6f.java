@@ -1,20 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.app.AppOpsManager;
+import android.os.Process;
+import android.text.TextUtils;
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class q6f {
-    public static o3f a;
-
-    public static synchronized w5f a(b5f b5fVar) {
-        w5f w5fVar;
-        synchronized (q6f.class) {
-            o3f o3fVar = a;
-            if (o3fVar == null) {
-                o3fVar = new o3f((byte) 1);
-                a = o3fVar;
-            }
-            w5fVar = (w5f) o3fVar.c(b5fVar);
+    public static boolean a() {
+        try {
+            AppOpsManager appOpsManager = (AppOpsManager) a.b.getSystemService("appops");
+            Class cls = Integer.TYPE;
+            return ((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke(appOpsManager, 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0;
+        } catch (Exception e) {
+            fd4.g(e, true);
+            return true;
         }
-        return w5fVar;
+    }
+
+    public static boolean b() {
+        return !TextUtils.isEmpty(hm.j1("ro.miui.ui.version.name"));
     }
 }

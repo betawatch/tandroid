@@ -1,65 +1,96 @@
 // default package
 
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.inputmethod.InputMethodManager;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_agent;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
+public final class vc extends t99 {
+    public final /* synthetic */ bd c;
 
-    public /* synthetic */ vc(View view, byte b) {
-        this.a = b;
-        this.b = view;
+    public vc(bd bdVar) {
+        this.c = bdVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                if (view instanceof xmb) {
-                    xmb xmbVar = (xmb) view;
-                    if (!xmbVar.a) {
-                        xmbVar.a = true;
-                        xmbVar.invalidate();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                view.setBackgroundDrawable(null);
-                break;
-            case 2:
-            case 4:
-                view.callOnClick();
-                break;
-            case 3:
-                view.performClick();
-                break;
-            case 5:
-                hl.t1(view);
-                break;
-            case 6:
-                view.invalidate();
-                break;
-            case 7:
-                ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
-                break;
-            case 8:
-                xea.H(0);
-                ((qmb) view).c.c(ob6.M0(2131744054, null), true, true);
-                break;
-            case 9:
-                xea.H(1);
-                ((qmb) view).c.c(ob6.M0(2131744053, null), true, true);
-                break;
-            default:
-                xea.H(2);
-                ((qmb) view).c.c(ob6.M0(2131744052, null), true, true);
-                break;
+    @Override // t99
+    public final boolean D(xa9 xa9Var) {
+        return xa9Var.f == 0;
+    }
+
+    @Override // aa9
+    public final int b() {
+        return this.c.S.size();
+    }
+
+    @Override // aa9
+    public final int d(int i) {
+        return ((yc) this.c.S.get(i)).a;
+    }
+
+    @Override // aa9
+    public final void t(xa9 xa9Var, int i) {
+        TL_agent.agentModel agentmodel;
+        bd bdVar = this.c;
+        yc ycVar = (yc) bdVar.S.get(i);
+        View view = xa9Var.a;
+        if (!(view instanceof ad) || (agentmodel = ycVar.b) == null) {
+            if (ycVar.a == 3 && (view instanceof TextView)) {
+                ((TextView) view).setText(ycVar.c);
+                return;
+            }
+            return;
         }
+        String str = bdVar.M;
+        if (str == null) {
+            TL_agent.settings settingsVar = bdVar.y.d;
+            str = settingsVar != null ? settingsVar.model : null;
+        }
+        ad adVar = (ad) view;
+        boolean equals = TextUtils.equals(agentmodel.id, str);
+        adVar.a.setText(agentmodel.name);
+        adVar.b.setText(!TextUtils.isEmpty(agentmodel.description) ? agentmodel.description : agentmodel.id);
+        adVar.c.setVisibility(equals ? 0 : 4);
+    }
+
+    @Override // aa9
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        View view;
+        Context context = viewGroup.getContext();
+        int i2 = brb.E8;
+        bd bdVar = this.c;
+        int p1 = brb.p1(0.5f, brb.v0(i2, bdVar.d));
+        int i3 = 55;
+        if (i == 0) {
+            view = new ad(bdVar, context);
+        } else if (i == 1) {
+            view = new zc(bdVar, context);
+        } else {
+            if (i == 3) {
+                TextView textView = new TextView(context);
+                textView.setTextSize(1, 13.0f);
+                textView.setTypeface(hm.o());
+                textView.setTextColor(p1);
+                textView.setSingleLine();
+                textView.setGravity((nd6.a0 ? 5 : 3) | 80);
+                textView.setPadding(hm.L(16.0f), 0, hm.L(16.0f), hm.L(3.0f));
+                i3 = 26;
+                view = textView;
+            } else {
+                TextView textView2 = new TextView(context);
+                textView2.setTextSize(1, 14.0f);
+                textView2.setTextColor(p1);
+                textView2.setGravity((nd6.a0 ? 5 : 3) | 16);
+                textView2.setPadding(hm.L(16.0f), 0, hm.L(16.0f), 0);
+                textView2.setText(nd6.M0(2131754278, null));
+                i3 = 48;
+                view = textView2;
+            }
+        }
+        view.setLayoutParams(new ja9(-1, hm.L(i3)));
+        return new e99(view);
     }
 }

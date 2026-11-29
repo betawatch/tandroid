@@ -1,51 +1,70 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class qd5 implements rv9 {
-    public final /* synthetic */ rd5 a;
+public final class qd5 extends yoa {
+    public float N0;
+    public final /* synthetic */ int O0;
+    public final /* synthetic */ td5 P0;
 
-    public qd5(rd5 rd5Var) {
-        this.a = rd5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qd5(td5 td5Var, Context context, int i) {
+        super(context);
+        this.P0 = td5Var;
+        this.O0 = i;
     }
 
-    @Override // rv9
-    public final boolean C1(int i) {
-        return true;
+    @Override // android.view.View
+    public final float getAlpha() {
+        return this.N0;
     }
 
-    @Override // rv9
-    public final zh6 D0() {
-        return this.a.x.Y1;
-    }
-
-    @Override // rv9
-    public final zh6 Z0() {
-        return null;
-    }
-
-    @Override // rv9
-    public final void p(int i) {
-        rd5 rd5Var = this.a;
-        sd5 sd5Var = rd5Var.x;
-        if (i < 0 || i != rd5Var.n || rd5Var.h) {
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        this.N0 = f;
+        td5 td5Var = this.P0;
+        yoa[] yoaVarArr = td5Var.d;
+        if (this.O0 != 4) {
+            super.setAlpha((1.0f - yoaVarArr[4].getFullAlpha()) * f);
             return;
         }
-        int i2 = rd5Var.f - 1;
-        boolean z = sd5Var.t1.getVisibility() == 0;
-        rd5Var.f();
-        if (rd5Var.f > i2) {
-            sd5Var.K0(i2);
+        float fullAlpha = yoaVarArr[4].getFullAlpha();
+        if (td5Var.c()) {
+            float f2 = td5Var.f0;
+            if (f2 > 0.0f) {
+                super.setAlpha(1.0f - f2);
+                return;
+            }
         }
-        if (rd5Var.d.e() || !sd5Var.n1.T0()) {
-            return;
+        if (fullAlpha > 0.0f) {
+            super.setAlpha(Math.max(f, fullAlpha));
+        } else {
+            super.setAlpha(f);
         }
-        sd5Var.t1.e(false, z);
     }
 
-    @Override // rv9
-    public final void X1(ArrayList arrayList) {
+    @Override // yoa
+    public final void setFullAlpha(float f) {
+        super.setFullAlpha(f);
+        int i = 0;
+        while (true) {
+            yoa[] yoaVarArr = this.P0.d;
+            if (i >= yoaVarArr.length) {
+                return;
+            }
+            yoa yoaVar = yoaVarArr[i];
+            yoaVar.setAlpha(yoaVar.getAlpha());
+            i++;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (this.O0 == 4 && getFullAlpha() > 0.0f) {
+            f = 0.0f;
+        }
+        super.setTranslationY(f);
     }
 }

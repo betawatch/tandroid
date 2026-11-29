@@ -1,43 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.app.Activity;
+import android.content.Context;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class nf1 extends bb2 {
-    public int W;
-    public fv0 X;
-    public final /* synthetic */ wf1 Y;
+public final class nf1 extends rf1 {
+    public final /* synthetic */ byte K = 0;
+    public final /* synthetic */ t99 L;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nf1(wf1 wf1Var, d79 d79Var, vnb vnbVar) {
-        super(null, d79Var, vnbVar);
-        this.Y = wf1Var;
-        this.W = -1;
+    public nf1(of1 of1Var, Activity activity, wqb wqbVar) {
+        super(activity, wqbVar);
+        this.L = of1Var;
+        this.a = true;
     }
 
-    @Override // bb2, zb3
-    public final void N() {
-        super.N();
-        fv0 fv0Var = this.X;
-        if (fv0Var != null) {
-            hl.r(fv0Var);
+    @Override // rf1
+    public final String getUsernameEditable() {
+        byte b = this.K;
+        t99 t99Var = this.L;
+        switch (b) {
+            case 0:
+                return ((of1) t99Var).c.r;
+            default:
+                l7 l7Var = ((wa2) t99Var).c.i3.b;
+                if (l7Var == null) {
+                    return null;
+                }
+                return l7Var.getText().toString();
         }
-        fv0 fv0Var2 = new fv0(this, (byte) 24);
-        this.X = fv0Var2;
-        hl.c3(fv0Var2);
     }
 
-    @Override // bb2
-    public final void V() {
-        if (this.W == -1) {
-            this.W = this.Y.getNotificationCenter().p(wf1.R0, this.W, false);
-        }
-        fv0 fv0Var = this.X;
-        if (fv0Var != null) {
-            hl.r(fv0Var);
-            this.X = null;
-        }
-        if (f11.a) {
-            cc4.b("admin logs chatItemAnimator disable notifications");
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nf1(wa2 wa2Var, Context context, wqb wqbVar) {
+        super(context, wqbVar);
+        this.L = wa2Var;
     }
 }

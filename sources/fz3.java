@@ -1,40 +1,21 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.method.TransformationMethod;
-import android.view.View;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class fz3 implements TransformationMethod {
-    public final TransformationMethod a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class fz3 extends dha {
+    public final /* synthetic */ qz3 U2;
 
-    public fz3(TransformationMethod transformationMethod) {
-        this.a = transformationMethod;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fz3(qz3 qz3Var, Context context, String str, String str2, wqb wqbVar) {
+        super(context, null, str, false, str2, false, wqbVar);
+        this.U2 = qz3Var;
     }
 
-    @Override // android.text.method.TransformationMethod
-    public final CharSequence getTransformation(CharSequence charSequence, View view) {
-        if (view.isInEditMode()) {
-            return charSequence;
-        }
-        TransformationMethod transformationMethod = this.a;
-        if (transformationMethod != null) {
-            charSequence = transformationMethod.getTransformation(charSequence, view);
-        }
-        if (charSequence == null || gx3.a().b() != 1) {
-            return charSequence;
-        }
-        gx3 a = gx3.a();
-        a.getClass();
-        return a.e(0, charSequence.length(), charSequence);
-    }
-
-    @Override // android.text.method.TransformationMethod
-    public final void onFocusChanged(View view, CharSequence charSequence, boolean z, int i, Rect rect) {
-        TransformationMethod transformationMethod = this.a;
-        if (transformationMethod != null) {
-            transformationMethod.onFocusChanged(view, charSequence, z, i, rect);
-        }
+    @Override // dha
+    public final void M0(zj6 zj6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        hm.d3(new eh7((Object) this, (Object) zj6Var, i, (byte) 23), 100L);
     }
 }

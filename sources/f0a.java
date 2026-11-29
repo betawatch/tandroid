@@ -1,39 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class f0a extends View {
+public final class f0a extends na9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Integer b;
+    public final /* synthetic */ bo0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ f0a(Context context, Integer num, byte b) {
-        super(context);
+    public /* synthetic */ f0a(bo0 bo0Var, byte b) {
         this.a = b;
-        this.b = num;
+        this.b = bo0Var;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
+    @Override // na9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         byte b = this.a;
-        Integer num = this.b;
+        bo0 bo0Var = this.b;
         switch (b) {
             case 0:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    break;
-                }
+                ((hk3) bo0Var.c).U();
                 break;
             default:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    break;
-                }
+                ((hk3) bo0Var.c).U();
                 break;
         }
     }

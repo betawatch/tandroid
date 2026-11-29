@@ -1,68 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class d14 extends FrameLayout implements snb {
-    public int a;
-    public boolean b;
-    public final FrameLayout c;
-    public final /* synthetic */ o24 d;
+public final class d14 extends yp {
+    public final /* synthetic */ t34 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d14(o24 o24Var, Context context) {
-        super(context);
-        this.d = o24Var;
-        xob xobVar = yob.a;
-        in inVar = new in(getContext(), false, false, false);
-        inVar.b(0.3f, 250L, k43.h);
-        inVar.setTextSize(hl.L(14.0f));
-        inVar.setTypeface(hl.o());
-        int i = aob.Ji;
-        vnb vnbVar = o24Var.a2;
-        yob.U(inVar, i, vnbVar);
-        inVar.setGravity(17);
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        this.c = frameLayout;
-        frameLayout.setBackground(rnb.e(o24Var.y(aob.Fi), 8.0f));
-        frameLayout.addView(inVar, tre.e(-1, -2, 17));
-        addView(frameLayout, tre.c(-1.0f, -1));
-        ok8 ok8Var = new ok8(vnbVar, getContext(), false);
-        ok8Var.setIcon(R.raw.unlock_icon);
-        addView(ok8Var, tre.c(-1.0f, -1));
+    public d14(t34 t34Var) {
+        this.c = t34Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setPadding(hl.L(6.0f), hl.L(11.0f), hl.L(6.0f), hl.L(11.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + hl.L(44.0f), TLObject.FLAG_30));
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        try {
-            int y = this.d.y(aob.Fi);
-            FrameLayout frameLayout = this.c;
-            if (frameLayout != null && (y != this.a || this.b != aob.I.o())) {
-                this.b = aob.I.o();
-                this.a = y;
-                aob.F1(frameLayout.getBackground(), y, false);
-                aob.F1(frameLayout.getBackground(), rnb.b(y), true);
-                frameLayout.invalidate();
+    @Override // yp
+    public final int i(int i) {
+        t34 t34Var = this.c;
+        o34 o34Var = t34Var.A0;
+        aa9 adapter = t34Var.E0.getAdapter();
+        l34 l34Var = t34Var.z0;
+        if (adapter != l34Var) {
+            if (i == o34Var.y || !(o34Var.r.get(i) == null || (o34Var.r.get(i) instanceof TLRPC.Document))) {
+                return l34Var.d;
             }
-            invalidate();
-        } catch (Exception e) {
-            cc4.g(e, true);
+            return 1;
         }
-    }
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
+        if (i == 0) {
+            return l34Var.d;
+        }
+        if (i == l34Var.s || !(l34Var.h.get(i) == null || (l34Var.h.get(i) instanceof TLRPC.Document))) {
+            return l34Var.d;
+        }
+        return 1;
     }
 }

@@ -1,94 +1,116 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.Spannable;
+import android.text.Spanned;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.view.MotionEvent;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class lb1 implements TextWatcher {
-    public int a;
-    public boolean b;
-    public final /* synthetic */ qb1 c;
+public final class lb1 extends TextView {
+    public d86 a;
+    public o86 b;
+    public final k86 c;
+    public final /* synthetic */ Paint d;
 
-    public lb1(qb1 qb1Var) {
-        this.c = qb1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lb1(Context context, Paint paint) {
+        super(context);
+        this.d = paint;
+        this.c = new k86(this);
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        qb1 qb1Var = this.c;
-        hb1 hb1Var = qb1Var.d0;
-        in inVar = qb1Var.w;
-        qb1Var.x = Character.codePointCount(editable, 0, editable.length());
-        int captionLimit = qb1Var.getCaptionLimit();
-        int i = qb1Var.x;
-        String valueOf = i + 25 > captionLimit ? String.valueOf(captionLimit - i) : null;
-        inVar.a();
-        inVar.setText(valueOf);
-        inVar.setTextColor(qb1Var.x >= captionLimit ? -1280137 : -1);
-        if (qb1Var.x > captionLimit && !yac.h(qb1Var.V).p() && qb1Var.x < qb1Var.getCaptionPremiumLimit() && qb1Var.x > this.a && (qb1Var.e() || uc7.s1(qb1Var.V).M3())) {
-            int i2 = -qb1Var.O;
-            qb1Var.O = i2;
-            hl.A3(i2, inVar, null);
-            yw0.E.a();
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        d86 d86Var = this.a;
+        if (d86Var != null) {
+            canvas.drawPath(d86Var, this.d);
         }
-        int i3 = qb1Var.x;
-        this.a = i3;
-        boolean z = i3 > captionLimit;
-        if (z != this.b) {
-            qb1Var.q(z);
+        if (this.c.g(canvas)) {
+            invalidate();
         }
-        this.b = z;
-        if (!qb1Var.W) {
-            hl.r(hb1Var);
-            hl.d3(hb1Var, 1500L);
-        }
-        qb1Var.W = false;
-        hl.c3(new fv0(this, (byte) 18));
+        super.onDraw(canvas);
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        qb1 qb1Var = this.c;
-        ObjectAnimator objectAnimator = qb1Var.g0;
-        if (objectAnimator == null || !objectAnimator.isRunning()) {
-            qb1Var.b0 = qb1Var.f.getEditText().getScrollY();
-            qb1Var.a0 = true;
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        qb1 qb1Var = this.c;
-        kb1 kb1Var = qb1Var.f;
-        if (kb1Var.getEditText().h) {
-            return;
-        }
-        if (qb1Var.N == null) {
-            mb1 mb1Var = new mb1(qb1Var, qb1Var.getContext(), qb1Var.y, LaunchActivity.Q(), new x53(), (byte) 0);
-            qb1Var.N = mb1Var;
-            qb1Var.U = new xl0(qb1Var.P, mb1Var, 0, false);
-            qb1Var.N.p(new ri6(qb1Var, (byte) 14));
-            ll0 ll0Var = qb1Var.h0;
-            if (ll0Var != null) {
-                mb1 mb1Var2 = qb1Var.N;
-                jl0 c = ll0Var.c(mb1Var2, null, false);
-                c.p(dtd.i(qb1Var.a));
-                mb1Var2.setBackgroundDrawable(c);
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (getText() instanceof Spanned) {
+            Spanned spanned = (Spanned) getText();
+            ibc[] ibcVarArr = (ibc[]) spanned.getSpans(0, spanned.length(), ibc.class);
+            if (ibcVarArr == null || ibcVarArr.length <= 0) {
+                return;
             }
-            qb1Var.b.addView(qb1Var.N, tre.e(-1, -1, 83));
-            qb1Var.w();
+            d86 d86Var = new d86(true);
+            this.a = d86Var;
+            d86Var.n = false;
+            for (int i3 = 0; i3 < ibcVarArr.length; i3++) {
+                int spanStart = spanned.getSpanStart(ibcVarArr[i3]);
+                int spanEnd = spanned.getSpanEnd(ibcVarArr[i3]);
+                this.a.d(getLayout(), spanStart, 0.0f);
+                int i4 = getText() != null ? getPaint().baselineShift : 0;
+                d86 d86Var2 = this.a;
+                d86Var2.o = i4 != 0 ? hm.L(i4 > 0 ? 5.0f : -2.0f) + i4 : 0;
+                getLayout().getSelectionPath(spanStart, spanEnd, this.a);
+            }
+            this.a.n = true;
         }
-        if (qb1Var.N.getAdapter() != null) {
-            r17 adapter = qb1Var.N.getAdapter();
-            uc7.s1(qb1Var.V).X1(Long.valueOf(qb1Var.y));
-            TLRPC.Chat M0 = uc7.s1(qb1Var.V).M0(Long.valueOf(-qb1Var.y));
-            adapter.getClass();
-            adapter.m0 = M0;
-            qb1Var.N.getAdapter().U(charSequence, kb1Var.getEditText().getSelectionStart(), null, false, false);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        Layout layout = getLayout();
+        int x = (int) (motionEvent.getX() - 0.0f);
+        int y = (int) (motionEvent.getY() - 0.0f);
+        int action = motionEvent.getAction();
+        k86 k86Var = this.c;
+        if (action == 0 || motionEvent.getAction() == 1) {
+            int lineForVertical = layout.getLineForVertical(y);
+            float f = x;
+            int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
+            float lineLeft = layout.getLineLeft(lineForVertical);
+            if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && y >= 0 && y <= layout.getHeight()) {
+                Spannable spannable = (Spannable) layout.getText();
+                ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
+                if (clickableSpanArr.length != 0) {
+                    k86Var.e(true);
+                    if (motionEvent.getAction() != 0) {
+                        if (motionEvent.getAction() == 1) {
+                            o86 o86Var = this.b;
+                            if (o86Var != null) {
+                                CharacterStyle characterStyle = o86Var.i;
+                                ClickableSpan clickableSpan = clickableSpanArr[0];
+                                if (characterStyle == clickableSpan) {
+                                    clickableSpan.onClick(this);
+                                }
+                            }
+                            this.b = null;
+                        }
+                        return true;
+                    }
+                    o86 o86Var2 = new o86(clickableSpanArr[0], null, motionEvent.getX(), motionEvent.getY(), 0);
+                    this.b = o86Var2;
+                    o86Var2.d(771751935);
+                    k86Var.a(this.b, null);
+                    int spanStart = spannable.getSpanStart(this.b.i);
+                    int spanEnd = spannable.getSpanEnd(this.b.i);
+                    d86 b = this.b.b();
+                    b.d(layout, spanStart, 0.0f);
+                    layout.getSelectionPath(spanStart, spanEnd, b);
+                    return true;
+                }
+            }
         }
+        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            k86Var.e(true);
+            this.b = null;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

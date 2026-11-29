@@ -1,24 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class jv5 extends va1 {
-    public final sv5 r;
+public final class jv5 extends ex5 {
+    public final ws4 e;
 
-    public jv5(zw2 zw2Var, sv5 sv5Var) {
-        super(1, zw2Var);
-        this.r = sv5Var;
+    public jv5(ws4 ws4Var) {
+        this.e = ws4Var;
     }
 
-    @Override // va1
-    public final Throwable p(sv5 sv5Var) {
-        Throwable c;
-        Object v = this.r.v();
-        return (!(v instanceof lv5) || (c = ((lv5) v).c()) == null) ? v instanceof yp2 ? ((yp2) v).a : sv5Var.getCancellationException() : c;
+    @Override // ex5
+    public final boolean k() {
+        return false;
     }
 
-    @Override // va1
-    public final String y() {
-        return "AwaitContinuation";
+    @Override // ex5
+    public final void l(Throwable th) {
+        this.e.invoke(th);
     }
 }

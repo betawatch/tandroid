@@ -1,16 +1,41 @@
 // default package
 
-import android.text.TextPaint;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class eb3 {
-    public static final ThreadLocal b = new ThreadLocal();
-    public final TextPaint a;
+    public final String a;
+    public final np4 b;
+    public final np4 c;
+    public final byte d;
+    public final int e;
 
-    public eb3() {
-        TextPaint textPaint = new TextPaint();
-        this.a = textPaint;
-        textPaint.setTextSize(10.0f);
+    /* JADX WARN: Multi-variable type inference failed */
+    public eb3(String str, np4 np4Var, np4 np4Var2, int i, int i2) {
+        kze.f(i == 0 || i2 == 0);
+        kze.f(!TextUtils.isEmpty(str));
+        this.a = str;
+        np4Var.getClass();
+        this.b = np4Var;
+        np4Var2.getClass();
+        this.c = np4Var2;
+        this.d = i;
+        this.e = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || eb3.class != obj.getClass()) {
+            return false;
+        }
+        eb3 eb3Var = (eb3) obj;
+        return this.d == eb3Var.d && this.e == eb3Var.e && this.a.equals(eb3Var.a) && this.b.equals(eb3Var.b) && this.c.equals(eb3Var.c);
+    }
+
+    public final int hashCode() {
+        return this.c.hashCode() + ((this.b.hashCode() + ht2.j((((527 + this.d) * 31) + this.e) * 31, 31, this.a)) * 31);
     }
 }

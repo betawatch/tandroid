@@ -5,9 +5,9 @@ import android.graphics.Typeface;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public class GroupCreateCheckBox extends View implements snb {
+public class GroupCreateCheckBox extends View implements tqb {
     public float a;
 
     public float getProgress() {
@@ -33,7 +33,7 @@ public class GroupCreateCheckBox extends View implements snb {
         }
         getMeasuredWidth();
         getMeasuredHeight();
-        Typeface typeface = hl.a;
+        Typeface typeface = hm.a;
         throw null;
     }
 
@@ -45,13 +45,13 @@ public class GroupCreateCheckBox extends View implements snb {
         invalidate();
     }
 
-    @Override // snb
+    @Override // tqb
     public final void updateColors() {
-        aob.u0(0);
+        brb.u0(0);
         throw null;
     }
 
-    @Override // snb
+    @Override // tqb
     public final void addColorKeys(HashSet hashSet) {
     }
 

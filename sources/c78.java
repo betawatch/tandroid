@@ -1,43 +1,109 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class c78 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
+import android.app.Activity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-    public c78(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
-        this.a = f;
-        this.b = f4;
-        this.c = f7;
-        this.d = f2;
-        this.e = f5;
-        this.f = f8;
-        this.g = f3;
-        this.h = f6;
-        this.i = f9;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class c78 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x88 b;
+
+    public /* synthetic */ c78(x88 x88Var, byte b) {
+        this.a = b;
+        this.b = x88Var;
     }
 
-    public static c78 a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
-        float f9 = ((f - f3) + f5) - f7;
-        float f10 = ((f2 - f4) + f6) - f8;
-        if (f9 == 0.0f && f10 == 0.0f) {
-            return new c78(f3 - f, f5 - f3, f, f4 - f2, f6 - f4, f2, 0.0f, 0.0f, 1.0f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = false;
+        byte b2 = 1;
+        x88 x88Var = this.b;
+        switch (b) {
+            case 0:
+                x88Var.h0(true);
+                break;
+            case 1:
+                x88Var.X0(false);
+                ye7.f1().edit().putInt("taptostorysoundhint", ye7.f1().getInt("taptostorysoundhint", 0) + 1).apply();
+                break;
+            case 2:
+                x88Var.Z1.setVisibility(8);
+                break;
+            case 3:
+                if (!x88Var.z0.H0) {
+                    x88Var.p3 = null;
+                    if (x88Var.x0 == null) {
+                        ei5 ei5Var = new ei5(x88Var.getContext(), 3);
+                        ei5Var.o(1.0f, -22.0f);
+                        x88Var.x0 = ei5Var;
+                        ei5Var.i(co2.p(co2.f(0.13f, -16777216, -1), op7.O3));
+                        ei5 ei5Var2 = x88Var.x0;
+                        ei5Var2.V = false;
+                        ei5Var2.u(nd6.M0(2131746094, null));
+                        x88Var.x0.setPadding(hm.L(8.0f), 0, hm.L(8.0f), hm.L(1.0f));
+                        x88Var.S0.addView(x88Var.x0, dve.d(-1, -2.0f, 85, 0.0f, 0.0f, 0.0f, x88Var.n2 ? 0.0f : 56.0f));
+                    }
+                    x88Var.x0.w();
+                    rha.G(true);
+                    break;
+                }
+                break;
+            case 4:
+                x88Var.K0();
+                break;
+            case 5:
+                ((cfb) x88Var.G1).b(true);
+                break;
+            case 6:
+                x88Var.H0();
+                break;
+            case 7:
+                x88Var.A3 = 0L;
+                p78 p78Var = x88Var.R1;
+                if (p78Var != null) {
+                    p78Var.P(true);
+                    x88Var.R1.O2();
+                    x88Var.h0(true);
+                    break;
+                }
+                break;
+            case 8:
+                Activity W = hm.W(x88Var.getContext());
+                if (W != null) {
+                    h78 h78Var = new h78(x88Var, W, b2);
+                    lfb lfbVar = ((cfb) x88Var.G1).d;
+                    kfb kfbVar = lfbVar.A0;
+                    if (kfbVar != null) {
+                        z = kfbVar.release(h78Var);
+                        lfbVar.A0 = null;
+                    }
+                    if (!z) {
+                        hm.d3(h78Var, 80L);
+                        break;
+                    }
+                }
+                break;
+            case 9:
+                lfb lfbVar2 = ((cfb) x88Var.G1).d;
+                lfbVar2.i1 = false;
+                lfbVar2.U();
+                break;
+            case 10:
+                x88Var.E0(null);
+                break;
+            case 11:
+                lfb lfbVar3 = x88Var.z0;
+                if (lfbVar3 != null) {
+                    lfbVar3.L(new PremiumPreviewFragment(0, "noncontacts"));
+                    break;
+                }
+                break;
+            default:
+                x88Var.J3 = true;
+                x88Var.setActive(false);
+                break;
         }
-        float f11 = f3 - f5;
-        float f12 = f7 - f5;
-        float f13 = f4 - f6;
-        float f14 = f8 - f6;
-        float f15 = (f11 * f14) - (f12 * f13);
-        float c = c00.c(f12, f10, f14 * f9, f15);
-        float c2 = c00.c(f9, f13, f11 * f10, f15);
-        return new c78((c * f3) + (f3 - f), (c2 * f7) + (f7 - f), f, (c * f4) + (f4 - f2), (c2 * f8) + (f8 - f2), f2, c, c2, 1.0f);
     }
 }

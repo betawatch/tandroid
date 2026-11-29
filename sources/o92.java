@@ -1,36 +1,50 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class o92 implements h56 {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ v92 b;
+public final /* synthetic */ class o92 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w92 b;
 
-    public o92(v92 v92Var, Context context) {
-        this.b = v92Var;
-        this.a = context;
+    public /* synthetic */ o92(w92 w92Var, byte b) {
+        this.a = b;
+        this.b = w92Var;
     }
 
-    @Override // h56
-    public final void d() {
-        this.b.c0(true);
-    }
-
-    @Override // h56
-    public final void f() {
-        v92 v92Var = this.b;
-        bt5 bt5Var = new bt5(this.a, v92Var.m0, v92Var.Z, v92Var.p0, v92Var, v92Var.a0, true, xc2.T(v92Var.Y));
-        v92Var.q0 = bt5Var;
-        bt5Var.show();
-    }
-
-    @Override // h56
-    public final void b() {
-    }
-
-    @Override // h56
-    public final void h() {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        w92 w92Var = this.b;
+        switch (b) {
+            case 0:
+                w92Var.h.requestFocus();
+                break;
+            case 1:
+                w92Var.h.setFocusableInTouchMode(true);
+                break;
+            case 2:
+                w92Var.finishFragment();
+                break;
+            case 3:
+                if (w92Var.Q && !w92Var.P) {
+                    w92Var.P = true;
+                    op7.e().k(99, 512);
+                    w92Var.c.setVisibility(0);
+                    w92Var.c.setLayerType(2, null);
+                    w92Var.j0(w92Var.R.e);
+                    w92Var.R.a(true, true);
+                    break;
+                }
+                break;
+            case 4:
+                m11.u(w92Var.getParentActivity(), "https://t.me/stickers");
+                break;
+            case 5:
+                m11.u(w92Var.getParentActivity(), nd6.M0(2131752349, null));
+                break;
+            default:
+                w92Var.e0(false);
+                break;
+        }
     }
 }

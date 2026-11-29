@@ -1,41 +1,31 @@
 // default package
 
+import android.content.DialogInterface;
+import android.graphics.drawable.Drawable;
+import android.view.ContextThemeWrapper;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.ListAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qd implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sg2 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class qd {
+    public final ContextThemeWrapper a;
+    public final LayoutInflater b;
+    public Drawable c;
+    public CharSequence d;
+    public View e;
+    public CharSequence f;
+    public lk0 g;
+    public e47 h;
+    public ListAdapter i;
+    public DialogInterface.OnClickListener j;
+    public View k;
+    public boolean l;
+    public int m = -1;
 
-    public /* synthetic */ qd(sg2 sg2Var, byte b) {
-        this.a = b;
-        this.b = sg2Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        sg2 sg2Var = this.b;
-        switch (b) {
-            case 0:
-                sg2Var.c(!sg2Var.b(), true);
-                break;
-            case 1:
-                sg2Var.c(!sg2Var.b(), true);
-                break;
-            case 2:
-                sg2Var.c(!sg2Var.b(), true);
-                break;
-            case 3:
-                sg2Var.c(!sg2Var.b(), true);
-                break;
-            case 4:
-                sg2Var.c(!sg2Var.b(), true);
-                break;
-            default:
-                sg2Var.c(!sg2Var.b(), true);
-                break;
-        }
+    public qd(ContextThemeWrapper contextThemeWrapper) {
+        this.a = contextThemeWrapper;
+        this.b = (LayoutInflater) contextThemeWrapper.getSystemService("layout_inflater");
     }
 }

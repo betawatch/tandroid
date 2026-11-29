@@ -1,38 +1,11 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class cad {
-    public final /* synthetic */ md1 a;
+public abstract class cad extends xad {
+    public abstract da4[] f(u9d u9dVar);
 
-    public cad(md1 md1Var) {
-        this.a = md1Var;
-    }
+    public abstract boolean g(u9d u9dVar);
 
-    public final void a() {
-        md1 md1Var = this.a;
-        ycd ycdVar = md1Var.e;
-        if (ycdVar != null) {
-            try {
-                v99 v99Var = md1Var.j;
-                if (v99Var != null) {
-                    v99Var.u();
-                }
-                ncd ncdVar = (ncd) ycdVar;
-                Parcel R = ncdVar.R();
-                int i = ald.a;
-                R.writeInt(0);
-                ncdVar.V(R, 1);
-            } catch (RemoteException e) {
-                md1.m.a(e, "Unable to call %s on %s.", "onConnected", ycd.class.getSimpleName());
-            }
-            uae uaeVar = md1Var.l;
-            if (uaeVar != null) {
-                am2.R((am2) uaeVar.b, new nmf(new pe8(3)));
-            }
-        }
-    }
+    public abstract int h(u9d u9dVar);
 }

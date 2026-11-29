@@ -1,15 +1,35 @@
 // default package
 
-import android.graphics.Canvas;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class a1b extends qk1 {
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (getTranslationY() != 0.0f) {
-            canvas.drawColor(aob.w0(null, aob.d6, false));
+public final /* synthetic */ class a1b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Runnable b;
+    public final /* synthetic */ Runnable c;
+
+    public /* synthetic */ a1b(Runnable runnable, Runnable runnable2, byte b) {
+        this.a = b;
+        this.b = runnable;
+        this.c = runnable2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        Runnable runnable2 = this.b;
+        switch (b) {
+            case 0:
+                runnable2.run();
+                runnable.run();
+                break;
+            default:
+                iqb.b(runnable2);
+                if (runnable != null) {
+                    hm.c3(runnable);
+                    break;
+                }
+                break;
         }
-        super.onDraw(canvas);
     }
 }

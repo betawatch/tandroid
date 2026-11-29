@@ -1,157 +1,100 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.util.HashSet;
+import java.util.Random;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class xha extends c79 {
-    public final Context c;
-    public final sv9 e;
-    public wha f;
-    public final TLRPC.Chat n;
-    public final /* synthetic */ eja s;
-    public ArrayList d = new ArrayList();
-    public int h = 0;
-    public int r = 0;
+public final class xha extends View implements tqb {
+    public Random a;
+    public Paint b;
+    public Paint c;
+    public Paint d;
+    public Paint e;
+    public float f;
+    public float h;
+    public float n;
 
-    public xha(eja ejaVar, Context context) {
-        this.s = ejaVar;
-        this.c = context;
-        sv9 sv9Var = new sv9(true);
-        this.e = sv9Var;
-        sv9Var.a = new vha(this);
-        this.n = ejaVar.G1.e();
-    }
-
-    @Override // j79
-    public final void A(f89 f89Var) {
-        View view = f89Var.a;
-        if (view instanceof lj6) {
-            ((lj6) view).a();
-        }
-    }
-
-    @Override // c79
-    public final boolean D(f89 f89Var) {
-        return true;
-    }
-
-    public final TLObject E(int i) {
-        sv9 sv9Var = this.e;
-        int size = sv9Var.g.size();
-        if (i < 0 || i >= size) {
-            return null;
-        }
-        return (TLObject) sv9Var.g.get(i);
-    }
-
-    public final void F(String str, boolean z) {
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        this.d.clear();
-        this.e.f(null, null);
-        this.e.g(null, true, false, true, false, xc2.T(this.n) ? this.n.id : 0L, false, 2, 0);
-        f();
-        byte b = 0;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        super.onDraw(canvas);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), op7.d4, 31);
+        float f2 = 3.0f;
+        int measuredWidth = (getMeasuredWidth() / 2) - hm.L(3.0f);
+        int L = hm.L(1.0f) + ((hm.L(1.0f) + measuredWidth) * 7);
+        r53 r53Var = r53.g;
+        float f3 = this.f;
+        float interpolation = r53Var.getInterpolation(f3 > 0.4f ? (f3 - 0.4f) / 0.6f : 0.0f);
+        float f4 = (this.n * interpolation) + ((1.0f - interpolation) * this.h);
+        canvas.save();
+        canvas.translate(0.0f, (-mk9.f(4.0f, getMeasuredHeight(), L)) * f4);
         int i = 0;
-        while (true) {
-            zha[] zhaVarArr = this.s.n0;
-            if (i >= zhaVarArr.length) {
-                break;
-            }
-            if (zhaVarArr[i].F == 7 && !TextUtils.isEmpty(str)) {
-                this.s.n0[i].w.e(true, z);
-            }
+        for (int i2 = 7; i < i2; i2 = 7) {
+            int L2 = ((hm.L(1.0f) + measuredWidth) * i) + hm.L(f2);
+            RectF rectF = hm.P;
+            float f5 = L2;
+            float f6 = L2 + measuredWidth;
+            rectF.set(0.0f, f5, measuredWidth, f6);
+            canvas.drawRoundRect(rectF, hm.L(2.0f), hm.L(2.0f), paint2);
+            rectF.set(hm.L(1.0f) + measuredWidth, f5, mk9.w(1.0f, measuredWidth, measuredWidth), f6);
+            canvas.drawRoundRect(rectF, hm.L(2.0f), hm.L(2.0f), paint2);
             i++;
+            f2 = f2;
         }
-        if (TextUtils.isEmpty(str)) {
-            return;
-        }
-        to3 to3Var = Utilities.g;
-        wha whaVar = new wha(this, str, b);
-        this.f = whaVar;
-        to3Var.d(whaVar, 300L);
-    }
-
-    @Override // j79
-    public final int b() {
-        return this.h;
-    }
-
-    @Override // j79
-    public final int d(int i) {
-        return 22;
-    }
-
-    @Override // j79
-    public final void f() {
-        int size = this.e.g.size();
-        this.h = size;
-        if (size > 0) {
-            eja ejaVar = this.s;
-            if (ejaVar.Y0) {
-                zha zhaVar = ejaVar.n0[0];
-                if (zhaVar.F == 7 && zhaVar.h.getAdapter() != this) {
-                    ejaVar.z1(false);
-                }
+        float f7 = f2;
+        canvas.restore();
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), hm.L(4.0f), this.d);
+        canvas.translate(0.0f, getMeasuredHeight() - hm.L(4.0f));
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), hm.L(4.0f), this.e);
+        canvas.restore();
+        float measuredHeight = ((getMeasuredHeight() - hm.L(21.0f)) * f4) + hm.L(f7);
+        RectF rectF2 = hm.P;
+        rectF2.set(getMeasuredWidth() - hm.L(f7), measuredHeight, getMeasuredWidth(), hm.L(15.0f) + measuredHeight);
+        canvas.drawRoundRect(rectF2, hm.L(1.5f), hm.L(1.5f), paint);
+        float centerY = rectF2.centerY();
+        float L3 = hm.L(0.5f) + measuredWidth;
+        rectF2.set(L3 - hm.L(8.0f), centerY - hm.L(f7), L3 + hm.L(8.0f), centerY + hm.L(f7));
+        canvas.drawRoundRect(rectF2, hm.L(f7), hm.L(f7), paint);
+        float f8 = this.f + 0.016f;
+        this.f = f8;
+        if (f8 > 1.0f) {
+            this.h = this.n;
+            float abs = Math.abs(this.a.nextInt() % 1001) / 1000.0f;
+            this.n = abs;
+            if (abs > this.h) {
+                f = abs + 0.3f;
+                this.n = f;
+            } else {
+                f = abs - 0.3f;
+                this.n = f;
             }
+            this.n = Math.max(0.0f, Math.min(1.0f, f));
+            this.f = 0.0f;
         }
-        super.f();
+        invalidate();
     }
 
-    @Override // j79
-    public final void t(f89 f89Var, int i) {
-        TLRPC.User X1;
-        SpannableStringBuilder spannableStringBuilder;
-        eja ejaVar = this.s;
-        e eVar = ejaVar.y1;
-        TLObject E = E(i);
-        if (E instanceof TLRPC.ChannelParticipant) {
-            X1 = eVar.getMessagesController().X1(Long.valueOf(r47.B1(((TLRPC.ChannelParticipant) E).peer)));
-        } else if (!(E instanceof TLRPC.ChatParticipant)) {
-            return;
-        } else {
-            X1 = eVar.getMessagesController().X1(Long.valueOf(((TLRPC.ChatParticipant) E).user_id));
-        }
-        lbc.p(X1);
-        sv9 sv9Var = this.e;
-        sv9Var.g.size();
-        String str = sv9Var.n;
-        if (str != null) {
-            String r = lbc.r(X1);
-            spannableStringBuilder = new SpannableStringBuilder(r);
-            int y1 = hl.y1(r, str);
-            if (y1 != -1) {
-                spannableStringBuilder.setSpan(new ho4(aob.q6, ejaVar.I1), y1, str.length() + y1, 33);
-            }
-        } else {
-            spannableStringBuilder = null;
-        }
-        View view = f89Var.a;
-        if (view instanceof lj6) {
-            lj6 lj6Var = (lj6) view;
-            lj6Var.setTag(Integer.valueOf(i));
-            lj6Var.c(X1, spannableStringBuilder, null, false);
+    @Override // tqb
+    public final void updateColors() {
+        try {
+            Paint paint = this.b;
+            int i = brb.gg;
+            paint.setColor(co2.p(brb.w0(null, i, false), 76));
+            this.c.setColor(brb.w0(null, i, false));
+            invalidate();
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
     }
 
-    @Override // j79
-    public final f89 x(ViewGroup viewGroup, int i) {
-        eja ejaVar = this.s;
-        lj6 lj6Var = new lj6(this.c, 9, 5, true, ejaVar.I1);
-        yob.h(aob.d6, ejaVar.I1, lj6Var);
-        lj6Var.setDelegate(new vha(this));
-        return new n69(lj6Var);
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

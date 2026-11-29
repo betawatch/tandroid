@@ -1,31 +1,18 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ts5 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vs5 b;
+public interface ts5 {
+    void G(lq6 lq6Var, qhc qhcVar, boolean z, int i, boolean z2, long j);
 
-    public /* synthetic */ ts5(vs5 vs5Var, byte b) {
-        this.a = b;
-        this.b = vs5Var;
-    }
+    int getClassGuid();
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        vs5 vs5Var = this.b;
-        switch (b) {
-            case 0:
-                hl.c3(new ls5(vs5Var, tL_error, tLObject, (byte) 1));
-                break;
-            default:
-                hl.c3(new tg5(vs5Var, tL_error, (byte) 11));
-                break;
-        }
-    }
+    View getFragmentView();
+
+    Activity getParentActivity();
+
+    boolean x();
 }

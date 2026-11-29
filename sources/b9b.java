@@ -1,58 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
+import android.view.ViewTreeObserver;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class b9b extends FrameLayout {
-    public final Paint a;
-    public final mm b;
-    public final /* synthetic */ vnb c;
-    public final /* synthetic */ e9b d;
+public final class b9b implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ TextView a;
+    public final /* synthetic */ zeb b;
+    public final /* synthetic */ TextView c;
+    public final /* synthetic */ d9b d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b9b(e9b e9bVar, Context context, vnb vnbVar) {
-        super(context);
-        this.d = e9bVar;
-        this.c = vnbVar;
-        this.a = new Paint(1);
-        this.b = new mm(this, 0L, 350L, k43.h);
+    public b9b(d9b d9bVar, TextView textView, zeb zebVar, TextView textView2) {
+        this.d = d9bVar;
+        this.a = textView;
+        this.b = zebVar;
+        this.c = textView2;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int v0 = aob.v0(aob.h5, this.c);
-        Paint paint = this.a;
-        paint.setColor(v0);
-        e9b e9bVar = this.d;
-        float max = Math.max(0.0f, e9bVar.E0());
-        boolean z = max < ((float) hl.m);
-        mm mmVar = this.b;
-        float R1 = hl.R1(max, 0.0f, mmVar.d(z));
-        RectF rectF = hl.P;
-        rectF.set(e9bVar.u0, R1, getWidth() - e9bVar.u0, hl.L(14.0f) + getHeight());
-        float L = (1.0f - mmVar.c) * hl.L(14.0f);
-        canvas.drawRoundRect(rectF, L, L, paint);
-        e9bVar.q1.setTranslationY(Math.max(hl.L(8.0f) + hl.m, hl.L(14.0f) + R1));
-        canvas.save();
-        canvas.clipRect(e9bVar.u0, hl.L(14.0f) + hl.m, getWidth() - e9bVar.u0, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float y = motionEvent.getY();
-        e9b e9bVar = this.d;
-        if (y >= e9bVar.E0()) {
-            return super.dispatchTouchEvent(motionEvent);
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        int[] iArr = new int[2];
+        TextView textView = this.a;
+        textView.getLocationOnScreen(iArr);
+        int L = hm.L(24.0f) + iArr[1];
+        int measuredHeight = this.b.getMeasuredHeight();
+        d9b d9bVar = this.d;
+        if (L > measuredHeight) {
+            textView.setLayoutParams(dve.k(0.0f, 13.0f, 0.0f, 0.0f, -2, -2));
+            this.c.setLayoutParams(dve.k(68.0f, 8.0f, 68.0f, 13.0f, -2, -2));
+            d9bVar.requestLayout();
         }
-        e9bVar.dismiss();
-        return true;
+        d9bVar.getViewTreeObserver().removeOnGlobalLayoutListener(this);
     }
 }

@@ -1,31 +1,43 @@
 // default package
 
-import java.io.Serializable;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.DataSettingsActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class j83 extends ax2 {
-    public Object a;
-    public Object b;
-    public Serializable c;
-    public p89 d;
-    public boolean e;
-    public int f;
-    public /* synthetic */ Object h;
-    public final /* synthetic */ o83 n;
-    public int r;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class j83 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ DataSettingsActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j83(o83 o83Var, ax2 ax2Var) {
-        super(ax2Var);
-        this.n = o83Var;
+    public /* synthetic */ j83(DataSettingsActivity dataSettingsActivity, byte b) {
+        this.a = b;
+        this.b = dataSettingsActivity;
     }
 
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        this.h = obj;
-        this.r |= TLObject.FLAG_31;
-        return this.n.h(false, this);
+    /* JADX WARN: Type inference failed for: r9v3, types: [boolean] */
+    @Override // java.lang.Runnable
+    public final void run() {
+        ?? r9;
+        byte b = this.a;
+        DataSettingsActivity dataSettingsActivity = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                dataSettingsActivity.getMediaDataController().G(true);
+                break;
+            case 1:
+                dataSettingsActivity.X = true;
+                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
+                    dataSettingsActivity.s0(r9 == true ? 1 : 0);
+                    break;
+                }
+                break;
+            default:
+                z71.k0 = null;
+                DataSettingsActivity dataSettingsActivity2 = this.b;
+                j83 j83Var = new j83(dataSettingsActivity2, b2);
+                hm.d3(j83Var, 100L);
+                z71.d0(new q7c((Object) dataSettingsActivity2, (Object) j83Var, System.currentTimeMillis(), (byte) 1));
+                break;
+        }
     }
 }

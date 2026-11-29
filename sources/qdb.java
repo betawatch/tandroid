@@ -1,25 +1,44 @@
 // default package
 
-import java.io.IOException;
+import org.telegram.messenger.camera.CameraController;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class qdb extends Exception {
-    public final String a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qdb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sdb b;
 
-    public qdb(String str, String str2) {
-        super(str, null);
-        this.a = str2;
+    public /* synthetic */ qdb(sdb sdbVar, byte b) {
+        this.a = b;
+        this.b = sdbVar;
     }
 
-    @Override // java.lang.Throwable
-    public final String toString() {
-        String str = this.a;
-        return c00.k(new StringBuilder(), super.toString(), str != null ? c00.i("; request-id: ", str) : "");
-    }
-
-    public qdb(String str, String str2, IOException iOException) {
-        super(str, iOException);
-        this.a = str2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        sdb sdbVar = this.b;
+        switch (b) {
+            case 0:
+                seb sebVar = sdbVar.a;
+                d19 d19Var = sebVar.D0;
+                if (d19Var != null) {
+                    d19Var.f(false);
+                }
+                if (sebVar.R1 && sebVar.S1 && sebVar.C0 != null) {
+                    sebVar.j0(false);
+                    CameraController.getInstance().stopVideoRecording(sebVar.C0.getCameraSessionRecording(), false, false);
+                    break;
+                }
+                break;
+            case 1:
+                sdbVar.a.J(1, true);
+                break;
+            case 2:
+                sdbVar.a.J(1, true);
+                break;
+            default:
+                sdbVar.a.J(1, true);
+                break;
+        }
     }
 }

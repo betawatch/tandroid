@@ -1,52 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ia4 {
-    public long a;
-    public int b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final fa4 j;
-    public final String k;
-    public int l;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public ia4(long j, int i, long j2, int i2, int i3, int i4, int i5, fa4 fa4Var, String str) {
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = i2;
-        this.g = i3;
-        this.h = i4;
-        this.i = i5;
-        this.j = fa4Var;
-        this.k = str;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ia4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ ka4 a;
+
+    public ia4(ka4 ka4Var) {
+        this.a = ka4Var;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.e);
-        sb.append(" ");
-        sb.append(this.f);
-        sb.append("/");
-        sb.append(this.g);
-        sb.append("ms ");
-        sb.append(this.h);
-        sb.append("/");
-        sb.append(this.i);
-        sb.append("‰ ");
-        sb.append(this.k);
-        sb.append(" ");
-        Object obj = this.j;
-        if (obj == null) {
-            obj = "-#0 -";
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        ka4 ka4Var = this.a;
+        if (ka4Var.r) {
+            ka4Var.d.setVisibility(4);
+        } else {
+            ka4Var.e.setVisibility(4);
         }
-        sb.append(obj);
-        return sb.toString();
     }
 }

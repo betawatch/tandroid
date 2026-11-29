@@ -1,13 +1,59 @@
 // default package
 
-import java.util.logging.Logger;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class gre {
-    public static final /* synthetic */ int a = 0;
+public final class gre extends ycd {
+    public r8e b;
 
-    static {
-        Logger.getLogger(gre.class.getName());
+    @Override // ycd
+    public final void T(ele eleVar) {
+        String str;
+        int i = eleVar.a;
+        switch (i) {
+            case 4000:
+                str = "TARGET_NODE_NOT_CONNECTED";
+                break;
+            case 4001:
+                str = "DUPLICATE_LISTENER";
+                break;
+            case 4002:
+                str = "UNKNOWN_LISTENER";
+                break;
+            case 4003:
+                str = "DATA_ITEM_TOO_LARGE";
+                break;
+            case 4004:
+                str = "INVALID_TARGET_NODE";
+                break;
+            case 4005:
+                str = "ASSET_UNAVAILABLE";
+                break;
+            case 4006:
+                str = "DUPLICATE_CAPABILITY";
+                break;
+            case 4007:
+                str = "UNKNOWN_CAPABILITY";
+                break;
+            case 4008:
+                str = "WIFI_CREDENTIAL_SYNC_NO_CREDENTIAL_FETCHED";
+                break;
+            case 4009:
+                str = "UNSUPPORTED_BY_TARGET";
+                break;
+            case 4010:
+                str = "ACCOUNT_KEY_CREATION_FAILED";
+                break;
+            default:
+                str = d0e.a(i);
+                break;
+        }
+        nae naeVar = new nae(new Status(i, str, null, null), eleVar.b);
+        r8e r8eVar = this.b;
+        if (r8eVar != null) {
+            r8eVar.a(naeVar);
+            this.b = null;
+        }
     }
 }

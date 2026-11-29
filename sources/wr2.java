@@ -1,31 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class wr2 extends vr2 {
-    public double d;
-    public double e;
-    public double f;
-    public double g;
+import java.util.Set;
 
-    public final xr2 u(js2 js2Var) {
-        double d = this.d;
-        r(d >= this.e && d <= this.f, Double.valueOf(d));
-        xr2 xr2Var = new xr2(s(), this.d, this.e, this.f, this.g, this.a);
-        q(js2Var, xr2Var);
-        return xr2Var;
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public interface wr2 {
+    Object a(Class cls);
 
-    public final void v(double d) {
-        if (d >= 0.0d) {
-            this.g = d;
-        } else {
-            throw new IllegalArgumentException("precision " + d);
-        }
-    }
+    Set c(z29 z29Var);
 
-    public final void w() {
-        this.e = 0.0d;
-        this.f = Double.MAX_VALUE;
-    }
+    kz8 d(Class cls);
+
+    fw7 e(z29 z29Var);
+
+    kz8 f(z29 z29Var);
+
+    Object g(z29 z29Var);
 }

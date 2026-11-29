@@ -1,21 +1,152 @@
 package org.telegram.ui.Components;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class u extends d79 {
-    public final /* synthetic */ ThemeEditorView.EditorAlert f3;
+public final class u extends FrameLayout {
+    public boolean a;
+    public final RectF b;
+    public Boolean c;
+    public final /* synthetic */ ThemeEditorView.EditorAlert d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public u(ThemeEditorView.EditorAlert editorAlert, Context context) {
-        super(context, null);
-        this.f3 = editorAlert;
+        super(context);
+        this.d = editorAlert;
+        this.a = false;
+        this.b = new RectF();
     }
 
-    @Override // d79
-    public final boolean G0(float f) {
-        return f >= ((float) ((hl.L(48.0f) + this.f3.y1) + hl.m));
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i;
+        float f;
+        ThemeEditorView.EditorAlert editorAlert = this.d;
+        Drawable drawable = editorAlert.x1;
+        int L = hm.L(6.0f) + (editorAlert.y1 - editorAlert.t0);
+        int L2 = (editorAlert.y1 - editorAlert.t0) - hm.L(13.0f);
+        int L3 = hm.L(30.0f) + getMeasuredHeight();
+        int i2 = editorAlert.t0;
+        int i3 = L3 + i2;
+        if (editorAlert.W) {
+            i = 0;
+            f = 1.0f;
+        } else {
+            int i4 = hm.m;
+            L2 += i4;
+            L += i4;
+            i3 -= i4;
+            int i5 = i4 << 1;
+            if (L2 + i2 < i5) {
+                int min = Math.min(i4, (i5 - L2) - i2);
+                L2 -= min;
+                i3 += min;
+                f = 1.0f - Math.min(1.0f, (min << 1) / hm.m);
+            } else {
+                f = 1.0f;
+            }
+            int i6 = editorAlert.t0;
+            int i7 = L2 + i6;
+            int i8 = hm.m;
+            i = i7 < i8 ? Math.min(i8, (i8 - L2) - i6) : 0;
+        }
+        drawable.setBounds(0, L2, getMeasuredWidth(), i3);
+        drawable.draw(canvas);
+        RectF rectF = this.b;
+        if (f != 1.0f) {
+            brb.s0.setColor(-1);
+            rectF.set(editorAlert.u0, editorAlert.t0 + L2, getMeasuredWidth() - editorAlert.u0, hm.L(24.0f) + editorAlert.t0 + L2);
+            canvas.drawRoundRect(rectF, hm.L(12.0f) * f, hm.L(12.0f) * f, brb.s0);
+        }
+        int L4 = hm.L(36.0f);
+        rectF.set((getMeasuredWidth() - L4) / 2, L, (getMeasuredWidth() + L4) / 2, hm.L(4.0f) + L);
+        brb.s0.setColor(-1973016);
+        brb.s0.setAlpha((int) (editorAlert.m1.getAlpha() * 255.0f));
+        canvas.drawRoundRect(rectF, hm.L(2.0f), hm.L(2.0f), brb.s0);
+        if (i > 0) {
+            brb.s0.setColor(brb.w0(null, brb.h5, false));
+            canvas.drawRect(editorAlert.u0, hm.m - i, getMeasuredWidth() - editorAlert.u0, hm.m, brb.s0);
+        }
+        boolean z = i > hm.m / 2;
+        Boolean bool = this.c;
+        if (bool == null || bool.booleanValue() != z) {
+            int i9 = brb.h5;
+            int i10 = ThemeEditorView.EditorAlert.G1;
+            boolean z2 = hm.B(brb.v0(i9, editorAlert.J0)) > 0.721f;
+            boolean z3 = hm.B(brb.v(brb.v0(brb.s8, editorAlert.J0), 855638016)) > 0.721f;
+            this.c = Boolean.valueOf(z);
+            if (!z) {
+                z2 = z3;
+            }
+            hm.n3(editorAlert.getWindow(), z2);
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            ThemeEditorView.EditorAlert editorAlert = this.d;
+            if (editorAlert.y1 != 0 && motionEvent.getY() < editorAlert.y1) {
+                editorAlert.dismiss();
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int i5 = ThemeEditorView.EditorAlert.G1;
+        this.d.H0();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        ThemeEditorView.EditorAlert editorAlert = this.d;
+        v vVar = editorAlert.m1;
+        int i3 = ThemeEditorView.EditorAlert.G1;
+        if (!editorAlert.W) {
+            this.a = true;
+            int i4 = editorAlert.u0;
+            setPadding(i4, hm.m, i4, 0);
+            this.a = false;
+        }
+        int L = (hm.L(8.0f) + (size2 - hm.m)) - Math.min(size, size2 - hm.m);
+        if (vVar.getPaddingTop() != L) {
+            this.a = true;
+            vVar.getPaddingTop();
+            vVar.setPadding(0, L, 0, hm.L(48.0f));
+            if (editorAlert.l1.getVisibility() == 0) {
+                editorAlert.setScrollOffsetY(vVar.getPaddingTop());
+                editorAlert.A1 = 0;
+            }
+            this.a = false;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.d.J && super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a) {
+            return;
+        }
+        super.requestLayout();
     }
 }

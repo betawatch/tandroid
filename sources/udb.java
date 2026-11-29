@@ -1,71 +1,48 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Objects;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class udb {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public long e;
-    public long f;
-    public boolean g;
-    public long h;
-    public final /* synthetic */ q90 i;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class udb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ seb b;
 
-    public udb(q90 q90Var, int i) {
-        this.i = q90Var;
-        this.a = i;
+    public /* synthetic */ udb(seb sebVar, byte b) {
+        this.a = b;
+        this.b = sebVar;
     }
 
-    public final void a() {
-        Object obj;
-        q90 q90Var = this.i;
-        xgb xgbVar = (xgb) q90Var.f;
-        s64 s64Var = (s64) q90Var.a;
-        if (s64Var.h() != 2 || !s64Var.s() || s64Var.v0() != 0) {
-            if (this.g) {
-                xgbVar.g(1);
-            }
-            this.g = false;
-            return;
-        }
-        asb y0 = s64Var.y0();
-        Object l = y0.p() ? null : y0.l(s64Var.A());
-        int k0 = s64Var.k0();
-        int L = s64Var.L();
-        long b0 = s64Var.b0();
-        long max = Math.max(0L, s64Var.o() - Math.max(0L, b0 - s64Var.k()));
-        if (l != null && k0 == -1) {
-            b0 -= gcc.i0(y0.g(l, (xrb) q90Var.e).e);
-        }
-        ((vgb) q90Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.g;
-        int i = this.a;
-        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-            obj = l;
-            if (b0 == this.e && max == this.f) {
-                if (elapsedRealtime - this.h >= i) {
-                    ((n64) q90Var.c).a.t1(new e64(2, new ydb(1, i), 1003));
-                    return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        seb sebVar = this.b;
+        switch (b) {
+            case 0:
+                sebVar.k2 = null;
+                sebVar.r.setTranslationY(0.0f);
+                sebVar.r.b(0.0f);
+                break;
+            case 1:
+                sebVar.n.removeView(sebVar.N0);
+                sebVar.N0 = null;
+                sebVar.o2 = null;
+                sebVar.q2 = null;
+                sebVar.d1.M.b(sebVar.g0 != 1);
+                break;
+            default:
+                ceb cebVar = sebVar.E2;
+                if (cebVar != null) {
+                    if (cebVar.getParent() != null) {
+                        ((ViewGroup) sebVar.E2.getParent()).removeView(sebVar.E2);
+                    }
+                    sebVar.E2 = null;
                 }
-                return;
-            }
-        } else {
-            obj = l;
+                sebVar.G2 = null;
+                super.onAnimationEnd(animator);
+                break;
         }
-        this.g = true;
-        this.h = elapsedRealtime;
-        this.b = obj;
-        this.c = k0;
-        this.d = L;
-        this.e = b0;
-        this.f = max;
-        xgbVar.g(1);
-        xgbVar.a.sendEmptyMessageDelayed(1, i);
     }
 }

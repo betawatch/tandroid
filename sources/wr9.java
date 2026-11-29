@@ -1,21 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class wr9 {
-    public static final String c;
-    public static final String d;
-    public final String a;
-    public final int b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public enum wr9 {
+    b(30),
+    c(60);
 
-    static {
-        String str = gcc.a;
-        c = "0";
-        d = "1";
-    }
+    public final byte a;
 
-    public wr9(String str, int i) {
-        this.a = str;
-        this.b = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    wr9(int i) {
+        this.a = i;
     }
 }

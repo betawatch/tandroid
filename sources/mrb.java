@@ -1,79 +1,109 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mrb implements ku4 {
-    public static final mrb a;
-    private static final o8a descriptor;
+import android.content.SharedPreferences;
+import android.widget.TextView;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ThemeActivity;
 
-    static {
-        mrb mrbVar = new mrb();
-        a = mrbVar;
-        ug8 ug8Var = new ug8("com.google.firebase.sessions.Time", mrbVar, 3);
-        ug8Var.j("ms", false);
-        ug8Var.j("us", true);
-        ug8Var.j("seconds", true);
-        descriptor = ug8Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class mrb extends d6 {
+    public final /* synthetic */ ThemeActivity a;
+
+    public mrb(ThemeActivity themeActivity) {
+        this.a = themeActivity;
     }
 
-    @Override // ku4
-    public final hx5[] a() {
-        yh6 yh6Var = yh6.a;
-        return new hx5[]{yh6Var, yh6Var, yh6Var};
-    }
-
-    @Override // hx5
-    public final void b(d30 d30Var, Object obj) {
-        orb orbVar = (orb) obj;
-        orbVar.getClass();
-        o8a o8aVar = descriptor;
-        d30 a2 = d30Var.a(o8aVar);
-        long j = orbVar.a;
-        long j2 = orbVar.c;
-        long j3 = orbVar.b;
-        a2.f(o8aVar, 0, j);
-        if (a2.p(o8aVar) || j3 != j * 1000) {
-            a2.f(o8aVar, 1, j3);
+    /* JADX WARN: Removed duplicated region for block: B:53:0x014a  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x014f  */
+    @Override // d6
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(int i) {
+        if (i == -1) {
+            this.a.finishFragment();
+            return;
         }
-        if (a2.p(o8aVar) || j2 != j / 1000) {
-            a2.f(o8aVar, 2, j2);
+        if (i == 1) {
+            this.a.v0();
+            return;
         }
-        a2.l(o8aVar);
-    }
-
-    @Override // hx5
-    public final Object c(ykf ykfVar) {
-        o8a o8aVar = descriptor;
-        ykf a2 = ykfVar.a(o8aVar);
-        int i = 0;
-        long j = 0;
-        long j2 = 0;
-        long j3 = 0;
-        boolean z = true;
-        while (z) {
-            int b = a2.b(o8aVar);
-            if (b == -1) {
-                z = false;
-            } else if (b == 0) {
-                j = a2.h(o8aVar, 0);
-                i |= 1;
-            } else if (b == 1) {
-                j2 = a2.h(o8aVar, 1);
-                i |= 2;
-            } else {
-                if (b != 2) {
-                    throw new yw5(b);
-                }
-                j3 = a2.h(o8aVar, 2);
-                i |= 4;
+        if (i == 2) {
+            zqb i2 = brb.B0().i(false);
+            TLRPC.TL_theme tL_theme = i2.r;
+            ThemeActivity themeActivity = this.a;
+            if (tL_theme == null) {
+                themeActivity.getMessagesController().K4(i2.b, i2);
+                op7.e().k(op7.v4, i2.b, i2);
+                return;
             }
+            String str = "https://" + themeActivity.getMessagesController().N2 + "/addtheme/" + i2.r.slug;
+            this.a.showDialog(new dha(this.a.getParentActivity(), null, str, false, str, false, null));
+            return;
         }
-        a2.o(o8aVar);
-        return new orb(i, j, j2, j3);
-    }
-
-    @Override // hx5
-    public final o8a d() {
-        return descriptor;
+        if (i == 3) {
+            this.a.w0();
+            return;
+        }
+        if (i == 4) {
+            if (this.a.getParentActivity() != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.a.getParentActivity());
+                alertDialog$Builder.a.S = nd6.M0(2131743767, "ThemeResetToDefaultsTitle");
+                alertDialog$Builder.a.U = nd6.M0(2131743768, "ThemeResetToDefaultsText");
+                alertDialog$Builder.j(nd6.M0(2131745813, "Reset"), new lrb(this, (byte) 0));
+                alertDialog$Builder.g(nd6.M0(2131752538, "Cancel"), null);
+                ie ieVar = alertDialog$Builder.a;
+                this.a.showDialog(ieVar);
+                TextView textView = (TextView) ieVar.c(-1);
+                if (textView != null) {
+                    asb.X(textView, brb.q7, null);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        if (i == 5) {
+            SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
+            String str2 = "Blue";
+            String string = sharedPreferences.getString("lastDayTheme", "Blue");
+            if (brb.O0(string) == null || brb.O0(string).o()) {
+                string = "Blue";
+            }
+            String str3 = "Dark Blue";
+            String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
+            if (brb.O0(string2) == null || !brb.O0(string2).o()) {
+                string2 = "Dark Blue";
+            }
+            arb arbVar = brb.I;
+            if (!string.equals(string2)) {
+                str3 = string2;
+            } else if (arbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
+                str3 = string2;
+                boolean equals = str2.equals(arbVar.k());
+                arb O0 = !equals ? brb.O0(str3) : brb.O0(str2);
+                int[] iArr = {(this.a.s.getIconView().getMeasuredWidth() / 2) + r9, (this.a.s.getIconView().getMeasuredHeight() / 2) + r9};
+                this.a.s.getIconView().getLocationInWindow(iArr);
+                int i3 = iArr[0];
+                int i4 = iArr[1];
+                op7.e().k(op7.w4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), this.a.s.getIconView());
+                this.a.F0(true);
+                brb.K1(this.a);
+            }
+            str2 = string;
+            boolean equals2 = str2.equals(arbVar.k());
+            if (!equals2) {
+            }
+            int[] iArr2 = {(this.a.s.getIconView().getMeasuredWidth() / 2) + i3, (this.a.s.getIconView().getMeasuredHeight() / 2) + i4};
+            this.a.s.getIconView().getLocationInWindow(iArr2);
+            int i32 = iArr2[0];
+            int i42 = iArr2[1];
+            op7.e().k(op7.w4, O0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(equals2), this.a.s.getIconView());
+            this.a.F0(true);
+            brb.K1(this.a);
+        }
     }
 }

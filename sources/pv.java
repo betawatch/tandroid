@@ -2,45 +2,32 @@
 
 import android.app.Activity;
 import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import org.telegram.messenger.Utilities;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final class pv extends View {
-    public final /* synthetic */ qv a;
+    public final RectF a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pv(qv qvVar, Activity activity) {
+    public pv(Activity activity) {
         super(activity);
-        this.a = qvVar;
+        this.a = new RectF();
+        setImportantForAccessibility(2);
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        float i;
-        qv qvVar = this.a;
-        if (qvVar.e == null) {
-            return;
-        }
-        int b = qvVar.c.b();
-        int L = hl.L(4.0f) + uh9.y(6.0f, b - 1, hl.L(7.0f) * b);
-        float f = qvVar.x + qvVar.w;
-        if (L < getMeasuredWidth()) {
-            i = (getMeasuredWidth() - L) / 2.0f;
-        } else {
-            float L2 = hl.L(4.0f);
-            int L3 = hl.L(13.0f);
-            i = L2 - (Utilities.i(f - (((getMeasuredWidth() - hl.L(8.0f)) / 2) / L3), Math.max(0, (b - (r10 << 1)) - 1), 0.0f) * L3);
-        }
-        canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        for (int i2 = 0; i2 < qvVar.e.items.size(); i2++) {
-            float max = Math.max(0.0f, 1.0f - Math.abs(i2 - f));
-            o.D1.setAlpha((int) ((max * 95.0f) + 160.0f));
-            canvas.drawCircle(hl.L(4.0f) + i + (hl.L(13.0f) * i2), getMeasuredHeight() / 2.0f, (hl.L(1.0f) * max) + hl.L(2.0f), o.D1);
-        }
-        canvas.restore();
+        int measuredWidth = getMeasuredWidth() / 3;
+        float L = hm.L(10.0f);
+        RectF rectF = this.a;
+        rectF.set(measuredWidth, hm.L(8.0f), measuredWidth << 1, L);
+        canvas.drawRoundRect(rectF, hm.L(1.0f), hm.L(1.0f), o.t1);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), hm.L(18.0f));
     }
 }

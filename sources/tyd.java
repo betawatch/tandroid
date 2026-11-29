@@ -1,121 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
 public abstract class tyd {
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
-    java.lang.NullPointerException: Cannot invoke "java.util.List.iterator()" because the return value of "jadx.core.dex.visitors.regions.SwitchOverStringVisitor$SwitchData.getNewCases()" is null
-    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.restoreSwitchOverString(SwitchOverStringVisitor.java:109)
-    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.visitRegion(SwitchOverStringVisitor.java:66)
-    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:77)
-    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:82)
-    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterative(DepthRegionTraversal.java:31)
-    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.visit(SwitchOverStringVisitor.java:60)
-     */
-    public static final w03 a(CharSequence charSequence, String str) {
-        switch (str.hashCode()) {
-            case -2055374133:
-                if (str.equals("android.credentials.CreateCredentialException.TYPE_USER_CANCELED")) {
-                    return new u03(charSequence);
-                }
-                break;
-            case -1166690414:
-                if (str.equals("androidx.credentials.TYPE_CREATE_CREDENTIAL_UNSUPPORTED_EXCEPTION")) {
-                    return new v03(charSequence, (byte) 3);
-                }
-                break;
-            case -580283253:
-                if (str.equals("androidx.credentials.TYPE_CREATE_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION")) {
-                    return new v03(charSequence, (byte) 1);
-                }
-                break;
-            case 1316905704:
-                if (str.equals("android.credentials.CreateCredentialException.TYPE_UNKNOWN")) {
-                    return new v03(charSequence, (byte) 2);
-                }
-                break;
-            case 2092588512:
-                if (str.equals("android.credentials.CreateCredentialException.TYPE_INTERRUPTED")) {
-                    return new y03(charSequence);
-                }
-                break;
-            case 2131915191:
-                if (str.equals("android.credentials.CreateCredentialException.TYPE_NO_CREATE_OPTIONS")) {
-                    return new z03(charSequence);
-                }
-                break;
-        }
-        if (!str.startsWith("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION")) {
-            return new v03(charSequence, str);
-        }
-        int i = s13.c;
-        String obj = charSequence != null ? charSequence.toString() : null;
-        try {
-            if (!(ddb.f(0, 2, str, "androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION") >= 0)) {
-                throw new nr4();
+    public static void a(long j, n08 n08Var, y4c[] y4cVarArr) {
+        int i;
+        while (true) {
+            if (n08Var.a() <= 1) {
+                return;
             }
-            int i2 = s13.c;
-            return qee.a(str, obj);
-        } catch (nr4 unused) {
-            return new v03(obj, str);
+            int i2 = 0;
+            while (true) {
+                if (n08Var.a() == 0) {
+                    i = -1;
+                    break;
+                }
+                int A = n08Var.A();
+                i2 += A;
+                if (A != 255) {
+                    i = i2;
+                    break;
+                }
+            }
+            int i3 = 0;
+            while (true) {
+                if (n08Var.a() == 0) {
+                    i3 = -1;
+                    break;
+                }
+                int A2 = n08Var.A();
+                i3 += A2;
+                if (A2 != 255) {
+                    break;
+                }
+            }
+            int i4 = n08Var.b + i3;
+            if (i3 == -1 || i3 > n08Var.a()) {
+                rid.f("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
+                i4 = n08Var.c;
+            } else if (i == 4 && i3 >= 8) {
+                int A3 = n08Var.A();
+                int H = n08Var.H();
+                int m = H == 49 ? n08Var.m() : 0;
+                int A4 = n08Var.A();
+                if (H == 47) {
+                    n08Var.O(1);
+                }
+                boolean z = A3 == 181 && (H == 49 || H == 47) && A4 == 3;
+                if (H == 49) {
+                    z &= m == 1195456820;
+                }
+                if (z) {
+                    b(j, n08Var, y4cVarArr);
+                }
+            }
+            n08Var.N(i4);
         }
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
-    java.lang.NullPointerException: Cannot invoke "java.util.List.iterator()" because the return value of "jadx.core.dex.visitors.regions.SwitchOverStringVisitor$SwitchData.getNewCases()" is null
-    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.restoreSwitchOverString(SwitchOverStringVisitor.java:109)
-    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.visitRegion(SwitchOverStringVisitor.java:66)
-    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:77)
-    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:82)
-    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterative(DepthRegionTraversal.java:31)
-    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.visit(SwitchOverStringVisitor.java:60)
-     */
-    public static final yu4 b(CharSequence charSequence, String str) {
-        switch (str.hashCode()) {
-            case -781118336:
-                if (str.equals("android.credentials.GetCredentialException.TYPE_UNKNOWN")) {
-                    return new xu4(charSequence, (byte) 2);
-                }
-                break;
-            case -408155724:
-                if (str.equals("androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION")) {
-                    return new xu4(charSequence, (byte) 3);
-                }
-                break;
-            case -45448328:
-                if (str.equals("android.credentials.GetCredentialException.TYPE_INTERRUPTED")) {
-                    return new zu4(charSequence);
-                }
-                break;
-            case 580557411:
-                if (str.equals("android.credentials.GetCredentialException.TYPE_USER_CANCELED")) {
-                    return new vu4(charSequence);
-                }
-                break;
-            case 627896683:
-                if (str.equals("android.credentials.GetCredentialException.TYPE_NO_CREDENTIAL")) {
-                    return new om7(charSequence);
-                }
-                break;
-            case 1594095913:
-                if (str.equals("androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION")) {
-                    return new xu4(charSequence, (byte) 1);
-                }
-                break;
-        }
-        if (!str.startsWith("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION")) {
-            return new xu4(charSequence, str);
-        }
-        int i = ev4.b;
-        String obj = charSequence != null ? charSequence.toString() : null;
-        try {
-            if (!str.startsWith("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION")) {
-                throw new nr4();
+    public static void b(long j, n08 n08Var, y4c[] y4cVarArr) {
+        int A = n08Var.A();
+        if ((A & 64) != 0) {
+            n08Var.O(1);
+            int i = (A & 31) * 3;
+            int i2 = n08Var.b;
+            for (y4c y4cVar : y4cVarArr) {
+                n08Var.N(i2);
+                y4cVar.e(i, n08Var);
+                kze.p(j != -9223372036854775807L);
+                y4cVar.a(j, 1, i, 0, null);
             }
-            int i2 = ev4.b;
-            return nne.a(str, obj);
-        } catch (nr4 unused) {
-            return new xu4(obj, str);
         }
     }
 }

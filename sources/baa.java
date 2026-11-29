@@ -1,71 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class baa {
-    public static final he6 c = new he6("SessionManager", null);
-    public final gfd a;
-    public final Context b;
+public final class baa implements RequestDelegate {
+    public final /* synthetic */ Runnable a;
+    public final /* synthetic */ caa b;
 
-    public baa(gfd gfdVar, Context context) {
-        this.a = gfdVar;
-        this.b = context;
+    public baa(caa caaVar, Runnable runnable) {
+        this.b = caaVar;
+        this.a = runnable;
     }
 
-    public final void a(caa caaVar) {
-        xve.e("Must be called from the main thread.");
-        try {
-            gfd gfdVar = this.a;
-            aid aidVar = new aid(caaVar);
-            Parcel R = gfdVar.R();
-            ald.d(R, aidVar);
-            gfdVar.V(R, 2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", gfd.class.getSimpleName());
-        }
-    }
-
-    public final void b(boolean z) {
-        he6 he6Var = c;
-        xve.e("Must be called from the main thread.");
-        try {
-            Log.i(he6Var.a, he6Var.d("End session for %s", this.b.getPackageName()));
-            gfd gfdVar = this.a;
-            Parcel R = gfdVar.R();
-            int i = ald.a;
-            R.writeInt(1);
-            R.writeInt(z ? 1 : 0);
-            gfdVar.V(R, 6);
-        } catch (RemoteException e) {
-            he6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", gfd.class.getSimpleName());
-        }
-    }
-
-    public final md1 c() {
-        xve.e("Must be called from the main thread.");
-        v8a d = d();
-        if (d == null || !(d instanceof md1)) {
-            return null;
-        }
-        return (md1) d;
-    }
-
-    public final v8a d() {
-        xve.e("Must be called from the main thread.");
-        try {
-            gfd gfdVar = this.a;
-            Parcel T = gfdVar.T(gfdVar.R(), 1);
-            al5 T2 = br7.T(T.readStrongBinder());
-            T.recycle();
-            return (v8a) br7.U(T2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", gfd.class.getSimpleName());
-            return null;
-        }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        hm.c3(new cu9((Object) this, (Object) tLObject, (Object) this.a, (byte) 9));
     }
 }

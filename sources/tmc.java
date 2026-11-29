@@ -1,186 +1,194 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.os.HandlerThread;
+import java.util.ArrayList;
+import java.util.Iterator;
+import org.webrtc.EglBase;
+import org.webrtc.GlTextureFrameBuffer;
+import org.webrtc.Logging;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class tmc extends View {
-    public boolean E;
-    public boolean F;
-    public int G;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class tmc implements VideoSink {
+    public VideoFrame E;
+    public final Object F;
+    public float G;
     public boolean H;
-    public final kjc I;
-    public final Paint J;
-    public final Rect K;
-    public final boolean L;
-    public final foc[] a;
-    public final foc[] b;
-    public ValueAnimator c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public int y;
+    public int I;
+    public final GlTextureFrameBuffer J;
+    public final smc K;
+    public final smc L;
+    public boolean a;
+    public final String b;
+    public final Object c;
+    public d1 d;
+    public final ArrayList e;
+    public final Object f;
+    public long h;
+    public long n;
+    public pmc r;
+    public final qpc s;
+    public qnc w;
+    public final Matrix x;
+    public final Object y;
 
-    public tmc(Activity activity, TLRPC.User user, kjc kjcVar) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.J = paint;
-        this.K = new Rect();
-        boolean e = i86.e(512);
-        this.L = e;
-        this.I = kjcVar;
-        if (e) {
-            this.a = new foc[]{new foc(user, this, hl.L(32.0f)), new foc(user, this, hl.L(28.0f)), new foc(user, this, hl.L(35.0f)), new foc(user, this, hl.L(28.0f)), new foc(user, this, hl.L(26.0f))};
-            this.b = new foc[]{new foc(user, this, hl.L(32.0f)), new foc(user, this, hl.L(28.0f)), new foc(user, this, hl.L(35.0f)), new foc(user, this, hl.L(28.0f)), new foc(user, this, hl.L(26.0f))};
-            kjcVar.a(this);
-            setLayerType(2, null);
-            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        }
+    public tmc(String str) {
+        qpc qpcVar = new qpc();
+        this.c = new Object();
+        this.e = new ArrayList();
+        this.f = new Object();
+        this.x = new Matrix();
+        this.y = new Object();
+        this.F = new Object();
+        this.J = new GlTextureFrameBuffer(6408);
+        this.K = new smc(this, false);
+        this.L = new smc(this, true);
+        this.b = str;
+        this.s = qpcVar;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.L) {
-            for (foc focVar : this.a) {
-                ul ulVar = focVar.a;
-                if (ulVar != null) {
-                    ulVar.a();
-                    ValueAnimator valueAnimator = focVar.b;
-                    if (valueAnimator != null) {
-                        valueAnimator.start();
-                    }
-                }
-            }
-            for (foc focVar2 : this.b) {
-                ul ulVar2 = focVar2.a;
-                if (ulVar2 != null) {
-                    ulVar2.a();
-                    ValueAnimator valueAnimator2 = focVar2.b;
-                    if (valueAnimator2 != null) {
-                        valueAnimator2.start();
-                    }
-                }
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        if (this.L) {
-            for (foc focVar : this.a) {
-                ul ulVar = focVar.a;
-                if (ulVar != null) {
-                    ValueAnimator valueAnimator = focVar.b;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        focVar.b = null;
-                    }
-                    ulVar.b();
-                }
-            }
-            for (foc focVar2 : this.b) {
-                ul ulVar2 = focVar2.a;
-                if (ulVar2 != null) {
-                    ValueAnimator valueAnimator2 = focVar2.b;
-                    if (valueAnimator2 != null) {
-                        valueAnimator2.cancel();
-                        focVar2.b = null;
-                    }
-                    ulVar2.b();
-                }
-            }
-            ValueAnimator valueAnimator3 = this.c;
-            if (valueAnimator3 != null) {
-                valueAnimator3.cancel();
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (!this.L || this.H) {
+    public final void a(SurfaceTexture surfaceTexture, boolean z) {
+        if (!z) {
+            this.K.a(surfaceTexture);
+            e(this.K);
             return;
         }
-        int width = getWidth();
-        int height = getHeight();
-        Rect rect = this.K;
-        rect.set(0, 0, width, height);
-        float x = getX();
-        float y = getY();
-        kjc kjcVar = this.I;
-        kjcVar.d(x, y);
-        int measuredWidth = getMeasuredWidth() / 2;
-        foc[] focVarArr = this.a;
-        focVarArr[0].b((measuredWidth - hl.L(120.0f)) - this.d, hl.L(120.0f) - this.r);
-        focVarArr[1].b((measuredWidth - hl.L(180.0f)) - this.e, hl.L(150.0f) - this.s);
-        focVarArr[2].b((measuredWidth - hl.L(150.0f)) - this.f, hl.L(185.0f) - this.w);
-        focVarArr[3].b((measuredWidth - hl.L(176.0f)) - this.h, hl.L(240.0f) - this.x);
-        focVarArr[4].b((measuredWidth - hl.L(130.0f)) - this.n, hl.L(265.0f) - this.y);
-        for (foc focVar : focVarArr) {
-            focVar.a(canvas);
-        }
-        foc[] focVarArr2 = this.b;
-        focVarArr2[0].b(hl.L(50.0f) + measuredWidth + this.d, hl.L(120.0f) - this.r);
-        focVarArr2[1].b(hl.L(110.0f) + measuredWidth + this.e, hl.L(150.0f) - this.s);
-        focVarArr2[2].b(hl.L(80.0f) + measuredWidth + this.f, hl.L(185.0f) - this.w);
-        focVarArr2[3].b(hl.L(106.0f) + measuredWidth + this.h, hl.L(240.0f) - this.x);
-        focVarArr2[4].b(hl.L(60.0f) + measuredWidth + this.n, hl.L(265.0f) - this.y);
-        for (foc focVar2 : focVarArr2) {
-            focVar2.a(canvas);
-        }
-        int alpha = kjcVar.b().getAlpha();
-        Paint paint = this.J;
-        paint.setAlpha(jn7.d4);
-        canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint, 31);
-        kjcVar.b().setAlpha(jn7.d4);
-        canvas.drawRect(rect, kjcVar.b());
-        kjcVar.b().setAlpha(alpha);
-        if (kjcVar.e) {
-            int alpha2 = ((Paint) kjcVar.d.a).getAlpha();
-            ((Paint) kjcVar.d.a).setAlpha(jn7.d4);
-            canvas.drawRect(rect, (Paint) kjcVar.d.a);
-            ((Paint) kjcVar.d.a).setAlpha(alpha2);
-        }
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.L) {
-            for (foc focVar : this.a) {
-                int measuredWidth = getMeasuredWidth();
-                getMeasuredHeight();
-                focVar.o = measuredWidth;
-                focVar.k.invalidate();
-            }
-            for (foc focVar2 : this.b) {
-                int measuredWidth2 = getMeasuredWidth();
-                getMeasuredHeight();
-                focVar2.o = measuredWidth2;
-                focVar2.k.invalidate();
+        this.L.a(surfaceTexture);
+        synchronized (this.c) {
+            d1 d1Var = this.d;
+            if (d1Var != null) {
+                d1Var.post(this.L);
+            } else {
+                fd4.b("can't create background surface. render thread is null");
             }
         }
     }
 
-    public void setState(boolean z) {
-        this.H = z;
-        invalidate();
+    public final void b(EglBase.Context context, int[] iArr, qnc qncVar) {
+        synchronized (this.c) {
+            if (this.d != null) {
+                throw new IllegalStateException(this.b + "Already initialized");
+            }
+            c("Initializing VoIPEglRenderer");
+            this.w = qncVar;
+            this.a = false;
+            HandlerThread handlerThread = new HandlerThread(this.b + "VoIPEglRenderer");
+            handlerThread.start();
+            byte b = 14;
+            d1 d1Var = new d1(handlerThread.getLooper(), new rmc((bqb) this), b);
+            this.d = d1Var;
+            d1Var.post(new c9c((bqb) this, context, iArr, b));
+            this.d.post(this.K);
+        }
+    }
+
+    public final void c(String str) {
+        Logging.d("VoIPEglRenderer", this.b + str);
+    }
+
+    public final void d(boolean z) {
+        ArrayList arrayList = this.e;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        Matrix matrix = this.x;
+        matrix.reset();
+        matrix.preTranslate(0.5f, 0.5f);
+        matrix.preRotate(this.I);
+        matrix.preScale(this.H ? -1.0f : 1.0f, 1.0f);
+        matrix.preScale(1.0f, -1.0f);
+        matrix.preTranslate(-0.5f, -0.5f);
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            if (it.next() != null) {
+                xjc.d();
+            } else {
+                if (!z) {
+                    throw null;
+                }
+                it.remove();
+                throw null;
+            }
+        }
+    }
+
+    public final void e(Runnable runnable) {
+        synchronized (this.c) {
+            d1 d1Var = this.d;
+            if (d1Var != null) {
+                d1Var.post(runnable);
+            }
+        }
+    }
+
+    public final void f(uo3 uo3Var, boolean z) {
+        this.K.a(null);
+        synchronized (this.c) {
+            d1 d1Var = this.d;
+            if (d1Var != null) {
+                d1Var.removeCallbacks(this.K);
+                this.d.postAtFrontOfQueue(new tt6((Object) this, z, (Object) uo3Var, (byte) 28));
+            } else if (uo3Var != null) {
+                uo3Var.run();
+            }
+        }
+    }
+
+    public void g(float f) {
+        long j;
+        c("setFpsReduction: " + f);
+        synchronized (this.f) {
+            long j2 = this.n;
+            if (f <= 0.0f) {
+                j = Long.MAX_VALUE;
+                this.n = Long.MAX_VALUE;
+            } else {
+                j = (long) (1.0E9f / f);
+                this.n = j;
+            }
+            if (j != j2) {
+                this.h = System.nanoTime();
+            }
+        }
+    }
+
+    public final void h(boolean z) {
+        c("setMirrorHorizontally: " + z);
+        synchronized (this.F) {
+            this.H = z;
+        }
+    }
+
+    public final void i(int i) {
+        synchronized (this.F) {
+            this.I = i;
+        }
+    }
+
+    @Override // org.webrtc.VideoSink
+    public void onFrame(VideoFrame videoFrame) {
+        synchronized (this.c) {
+            if (this.d == null) {
+                c("Dropping frame - Not initialized or already released.");
+                return;
+            }
+            synchronized (this.y) {
+                try {
+                    VideoFrame videoFrame2 = this.E;
+                    if (videoFrame2 != null) {
+                        videoFrame2.release();
+                    }
+                    this.E = videoFrame;
+                    videoFrame.retain();
+                    this.d.post(new qmc(this, (byte) 0));
+                } catch (Throwable th) {
+                    throw th;
+                }
+            }
+        }
     }
 }

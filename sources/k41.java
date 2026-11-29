@@ -1,61 +1,57 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.os.Bundle;
+import android.os.IBinder;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class k41 extends EditTextBoldCursor {
-    public final ll N1;
-    public int O1;
-    public final hn P1;
-    public final /* synthetic */ vnb Q1;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class k41 {
+    public static final int b = o61.a;
+    public final f41 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k41(Activity activity, vnb vnbVar) {
-        super(activity);
-        this.Q1 = vnbVar;
-        this.N1 = new ll(this);
-        hn hnVar = new hn(false, true, true);
-        this.P1 = hnVar;
-        hnVar.n(0.2f, 160L, k43.h);
-        hnVar.w(hl.L(15.33f));
-        hnVar.setCallback(this);
-        hnVar.b = 5;
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.N1.a(aob.v0(this.O1 < 0 ? aob.p7 : aob.P5, this.Q1), false);
-        hn hnVar = this.P1;
-        hnVar.u(a);
-        hnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        hnVar.draw(canvas);
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(36.0f), TLObject.FLAG_30));
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, cu3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        hn hnVar = this.P1;
-        if (hnVar != null) {
-            this.O1 = 32 - charSequence.length();
-            hnVar.a();
-            hnVar.t(this.O1 > 4 ? "" : String.valueOf(this.O1), true, true);
+    public k41(byte[] bArr) {
+        hq5 p = kq5.p();
+        int length = bArr.length;
+        int i = b;
+        int g = ifc.g(length, i);
+        for (int i2 = 0; i2 < g; i2++) {
+            Bundle bundle = new Bundle();
+            int i3 = i2 * i;
+            bundle.putByteArray("bytes", Arrays.copyOfRange(bArr, i3, Math.min(i3 + i, bArr.length)));
+            p.c(bundle);
         }
+        this.a = new f41(p.f());
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.P1 || super.verifyDrawable(drawable);
+    public static byte[] a(Bundle bundle) {
+        IBinder binder = bundle.getBinder(l41.g);
+        if (binder != null) {
+            try {
+                kq5 a = f41.a(binder);
+                if (a.isEmpty()) {
+                    return ifc.b;
+                }
+                byte[] byteArray = ((Bundle) nte.b(a)).getByteArray("bytes");
+                if (byteArray != null) {
+                    int size = a.size() - 1;
+                    int i = b;
+                    int i2 = size * i;
+                    byte[] bArr = new byte[byteArray.length + i2];
+                    System.arraycopy(byteArray, 0, bArr, i2, byteArray.length);
+                    for (int i3 = 0; i3 < size; i3++) {
+                        byte[] byteArray2 = ((Bundle) a.get(i3)).getByteArray("bytes");
+                        if (byteArray2 != null && byteArray2.length == i) {
+                            System.arraycopy(byteArray2, 0, bArr, i3 * i, i);
+                        }
+                    }
+                    return bArr;
+                }
+            } catch (RuntimeException e) {
+                rid.g("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
+                return null;
+            }
+        }
+        return null;
     }
 }

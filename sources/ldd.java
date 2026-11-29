@@ -1,32 +1,38 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ldd extends kbd {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
+public final class ldd {
+    public final /* synthetic */ ne1 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ldd(int i, int i2, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
+    public ldd(ne1 ne1Var) {
+        this.a = ne1Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        d9f.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.w;
+    public final void a() {
+        ne1 ne1Var = this.a;
+        hgd hgdVar = ne1Var.e;
+        if (hgdVar != null) {
+            try {
+                nc9 nc9Var = ne1Var.j;
+                if (nc9Var != null) {
+                    nc9Var.u();
+                }
+                wfd wfdVar = (wfd) hgdVar;
+                Parcel R = wfdVar.R();
+                int i = jod.a;
+                R.writeInt(0);
+                wfdVar.V(R, 1);
+            } catch (RemoteException e) {
+                ne1.m.a(e, "Unable to call %s on %s.", "onConnected", hgd.class.getSimpleName());
+            }
+            u6e u6eVar = ne1Var.l;
+            if (u6eVar != null) {
+                hn2.K((hn2) u6eVar.b, new wpf(new ah8(3)));
+            }
+        }
     }
 }

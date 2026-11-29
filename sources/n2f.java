@@ -1,40 +1,36 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
 public abstract class n2f {
-    public static thc a(View view, vhc vhcVar) {
-        thc thcVar = vhcVar.b;
-        if (thcVar != null) {
-            return thcVar;
-        }
-        View rootView = view.getRootView();
-        if (view == rootView) {
-            lq5.j("Cannot add OnPostDrawListener to root view");
-            return null;
-        }
-        if (!(rootView instanceof ViewGroup)) {
-            return null;
-        }
-        ViewGroup viewGroup = (ViewGroup) rootView;
-        thc thcVar2 = (thc) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
-        if (thcVar2 == null) {
-            vl4 vl4Var = new vl4(viewGroup.getContext());
-            thc thcVar3 = new thc(vl4Var);
-            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, thcVar3);
-            if (viewGroup instanceof FrameLayout) {
-                viewGroup.addView(vl4Var, new FrameLayout.LayoutParams(1, 1, 17));
-            } else {
-                viewGroup.addView(vl4Var, new ViewGroup.LayoutParams(1, 1));
-            }
-            thcVar2 = thcVar3;
-        }
-        vhcVar.b = thcVar2;
-        return thcVar2;
+    public static FrameLayout a(Activity activity, wqb wqbVar, int i, int i2, String str, String str2) {
+        FrameLayout frameLayout = new FrameLayout(activity);
+        ImageView imageView = new ImageView(activity);
+        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
+        imageView.setImageResource(i);
+        frameLayout.addView(imageView, dve.d(24, 24.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(activity);
+        textView.setTextColor(brb.v0(brb.j5, wqbVar));
+        textView.setTypeface(hm.o());
+        textView.setTextSize(0, hm.L(14.0f));
+        textView.setText(str);
+        linearLayout.addView(textView, dve.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
+        TextView textView2 = new TextView(activity);
+        textView2.setTextColor(brb.v0(brb.z6, wqbVar));
+        textView2.setTextSize(0, hm.L(14.0f));
+        textView2.setText(str2);
+        linearLayout.addView(textView2, dve.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
+        frameLayout.addView(linearLayout, dve.d(-1, -2.0f, 55, 41.0f, 0.0f, 0.0f, 0.0f));
+        return frameLayout;
     }
 }

@@ -1,74 +1,165 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class we4 extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
-    public boolean c;
+public class we4 extends v66 {
+    public final SparseArray I;
+    public int J;
+    public int K;
+    public int L;
+    public int M;
+    public final u99 N;
+    public boolean O;
+    public boolean P;
+    public final boolean Q;
+    public boolean R;
+    public int S;
+    public final boolean T;
 
-    public we4(Context context) {
-        super(context);
-        int i;
-        int i2;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        yob.X(textView, aob.q6, null);
-        bs2.r(16.0f, 1, 2131751678, textView, null);
-        textView.setGravity(ob6.a0 ? 5 : 3);
-        if (ob6.a0) {
-            i2 = 16;
-            i = 0;
+    public we4(int i, int i2, u99 u99Var) {
+        super(1, false);
+        this.I = new SparseArray();
+        this.J = -1;
+        this.P = true;
+        this.Q = true;
+        this.T = true;
+        this.N = u99Var;
+        this.M = i;
+    }
+
+    @Override // ia9
+    public final void O(View view) {
+        if (this.T) {
+            u99 u99Var = this.N;
+            View G = u99Var.G(view);
+            if ((G == null ? null : u99Var.U(G)).b() == A() - 1) {
+                ((ViewGroup.MarginLayoutParams) ((ja9) view.getLayoutParams())).height = Math.max(this.J, 0);
+            }
+        }
+        super.O(view);
+    }
+
+    @Override // ia9
+    public final void P() {
+        this.I.clear();
+        o1();
+    }
+
+    @Override // ia9
+    public final void U(RecyclerView recyclerView, int i, int i2) {
+        o1();
+    }
+
+    @Override // ia9
+    public final void V(RecyclerView recyclerView) {
+        this.I.clear();
+        o1();
+    }
+
+    @Override // ia9
+    public final void W(RecyclerView recyclerView, int i, int i2) {
+        o1();
+    }
+
+    @Override // ia9
+    public final void X(RecyclerView recyclerView, int i, int i2) {
+        o1();
+    }
+
+    @Override // ia9
+    public final void Y() {
+        o1();
+    }
+
+    @Override // ia9
+    public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
+        o1();
+        o1();
+    }
+
+    @Override // ia9
+    public final void c0(vi2 vi2Var, ua9 ua9Var, int i, int i2) {
+        int i3 = this.K;
+        this.L = View.MeasureSpec.getSize(i);
+        int size = View.MeasureSpec.getSize(i2);
+        this.K = size;
+        if (i3 != size) {
+            o1();
+        }
+        super.c0(vi2Var, ua9Var, i, i2);
+    }
+
+    @Override // v66, ia9
+    public final boolean e() {
+        return this.Q;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void o1() {
+        u99 u99Var;
+        aa9 adapter;
+        if (this.K <= 0 || (adapter = (u99Var = this.N).getAdapter()) == null) {
+            return;
+        }
+        int b = adapter.b() - 1;
+        int i = 0;
+        int i2 = 0;
+        for (int i3 = this.O; i3 < b; i3++) {
+            int d = adapter.d(i3);
+            SparseArray sparseArray = this.I;
+            xa9 xa9Var = (xa9) sparseArray.get(d, null);
+            if (xa9Var == null) {
+                xa9Var = adapter.a(u99Var, d);
+                View view = xa9Var.a;
+                sparseArray.put(d, xa9Var);
+                if (view.getLayoutParams() == null) {
+                    view.setLayoutParams(n());
+                }
+            }
+            View view2 = xa9Var.a;
+            if (this.P) {
+                adapter.t(xa9Var, i3);
+            }
+            ja9 ja9Var = (ja9) view2.getLayoutParams();
+            view2.measure(ia9.s(d(), this.L, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) ja9Var).leftMargin + ((ViewGroup.MarginLayoutParams) ja9Var).rightMargin, ((ViewGroup.MarginLayoutParams) ja9Var).width), ia9.s(this.Q, this.K, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) ja9Var).topMargin + ((ViewGroup.MarginLayoutParams) ja9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) ja9Var).height));
+            i += view2.getMeasuredHeight();
+            if (i3 == 0) {
+                i2 = view2.getMeasuredHeight();
+            }
+            boolean z = this.R;
+            int i4 = this.K;
+            if (!z) {
+                if (i >= i4) {
+                    break;
+                }
+            } else {
+                if (i >= i4 + i2) {
+                    break;
+                }
+            }
+        }
+        boolean z2 = this.R;
+        int i5 = this.S;
+        int i6 = this.K - i;
+        if (z2) {
+            this.J = Math.max(i5, ((i6 - this.M) - u99Var.getPaddingBottom()) + i2);
         } else {
-            i = 16;
-            i2 = 0;
-        }
-        textView.setPadding(i2, 0, i, 0);
-        boolean z = ob6.a0;
-        addView(textView, tre.d(-1, -2.0f, 23, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        Drawable drawable = context.getResources().getDrawable(R.drawable.poll_add_circle);
-        Drawable drawable2 = context.getResources().getDrawable(R.drawable.poll_add_plus);
-        int i3 = aob.Fi;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        yob.x(this, drawable, i3, null, mode);
-        yob.x(this, drawable2, aob.k7, null, mode);
-        imageView.setImageDrawable(new zm2(drawable, drawable2));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        boolean z2 = ob6.a0;
-        addView(imageView, tre.d(32, 32.0f, (z2 ? 5 : 3) | 16, z2 ? 0.0f : 16.0f, 0.0f, z2 ? 16.0f : 0.0f, 0.0f));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c) {
-            TextView textView = this.a;
-            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), aob.j0);
+            this.J = Math.max(i5, (i6 - this.M) - u99Var.getPaddingBottom());
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(45.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final void setEnabled(boolean z) {
-        super.setEnabled(z);
-        this.a.setAlpha(z ? 1.0f : 0.5f);
-        this.b.setAlpha(z ? 1.0f : 0.5f);
+    public we4(int i, u99 u99Var) {
+        this.I = new SparseArray();
+        this.J = -1;
+        this.P = true;
+        this.Q = true;
+        this.T = true;
+        this.N = u99Var;
+        this.M = i;
     }
 }

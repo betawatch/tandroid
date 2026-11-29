@@ -1,118 +1,233 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.util.Property;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.PointF;
+import android.graphics.Rect;
+import android.os.Build;
 import android.view.View;
-import org.telegram.ui.PhotoViewer;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ec8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ PhotoViewer c;
+public final class ec8 extends m54 {
+    public final mn A0;
+    public final a46 B0;
+    public final Bitmap C0;
+    public boolean D0;
+    public boolean E0;
+    public final Rect F0;
+    public final Rect G0;
+    public final Paint H0;
+    private Path I0;
+    public dq6 J0;
+    public final TLObject s0;
+    public final String t0;
+    public final int u0;
+    public boolean v0;
+    public final mn w0;
+    public final kpa x0;
+    public final int y0;
+    public boolean z0;
 
-    public /* synthetic */ ec8(PhotoViewer photoViewer, boolean z, byte b) {
-        this.a = b;
-        this.c = photoViewer;
-        this.b = z;
+    public ec8(Context context, PointF pointF, kpa kpaVar, String str, int i) {
+        super(context, pointF);
+        this.u0 = -1;
+        this.v0 = false;
+        this.z0 = false;
+        new Paint(3);
+        this.F0 = new Rect();
+        this.G0 = new Rect();
+        this.H0 = new Paint(3);
+        setRotation(0.0f);
+        setScale(1.0f);
+        this.t0 = str;
+        this.x0 = kpaVar;
+        a46 a46Var = new a46(this, context);
+        this.B0 = a46Var;
+        addView(a46Var, dve.c(-1.0f, -1));
+        r53 r53Var = r53.h;
+        this.w0 = new mn(a46Var, 0L, 500L, r53Var);
+        this.A0 = new mn(a46Var, 0L, 350L, r53Var);
+        this.y0 = i;
+        Bitmap q = zab.q(new bb4(str, (byte) 4), 1920, 1920, 0, false);
+        this.C0 = q;
+        if (q != null) {
+            s(q);
+        }
+        k();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.c;
-        switch (b) {
-            case 1:
-                if (animator.equals(photoViewer.x)) {
-                    photoViewer.x = null;
-                    break;
-                }
-                break;
-            case 2:
-                if (animator.equals(photoViewer.M)) {
-                    photoViewer.M = null;
-                    break;
-                }
-                break;
-            case 3:
-                photoViewer.Z7 = null;
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
+    private String getImageFilter() {
+        Point point = hm.q;
+        int round = Math.round((Math.min(point.x, point.y) * 0.8f) / hm.p);
+        return te4.m(round, round, "_");
+    }
+
+    @Override // m54
+    public final l54 a() {
+        return new dc8(this, getContext());
+    }
+
+    public int getAnchor() {
+        return this.u0;
+    }
+
+    public kpa getBaseSize() {
+        return this.x0;
+    }
+
+    public int getContentHeight() {
+        Bitmap bitmap = this.C0;
+        if (bitmap == null) {
+            return 1;
+        }
+        return bitmap.getHeight();
+    }
+
+    public int getContentWidth() {
+        Bitmap bitmap = this.C0;
+        if (bitmap == null) {
+            return 1;
+        }
+        return bitmap.getWidth();
+    }
+
+    public int getOrientation() {
+        return this.y0;
+    }
+
+    public Bitmap getSegmentedOutBitmap() {
+        return null;
+    }
+
+    @Override // m54
+    public p89 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new p89();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float L = (hm.L(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        float L2 = (hm.L(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float L3 = (hm.L(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        getMeasuredHeight();
+        getScale();
+        hm.L(64.0f);
+        float e = mk9.e(L, 2.0f, getPositionX(), scaleX);
+        return new p89(e, mk9.e(L2, 2.0f, getPositionY(), scaleX), ((L3 * scaleX) + e) - e, L2 * scaleX);
+    }
+
+    @Override // m54
+    public final void k() {
+        kpa kpaVar = this.x0;
+        float f = kpaVar.a / 2.0f;
+        float f2 = kpaVar.b / 2.0f;
+        dq6 dq6Var = this.J0;
+        if (dq6Var != null) {
+            f *= dq6Var.e;
+            f2 *= dq6Var.f;
+        }
+        setX(getPositionX() - f);
+        setY(getPositionY() - f2);
+        m();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        kpa kpaVar = this.x0;
+        float f = kpaVar.a;
+        float f2 = kpaVar.b;
+        dq6 dq6Var = this.J0;
+        if (dq6Var != null) {
+            f *= dq6Var.e;
+            f2 *= dq6Var.f;
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) f, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) f2, TLObject.FLAG_30));
+    }
+
+    public final String q(int i) {
+        TLObject tLObject = this.s0;
+        if (tLObject instanceof TLRPC.Photo) {
+            TLRPC.PhotoSize w = ad4.w(((TLRPC.Photo) tLObject).sizes, 1000, false, null, false);
+            try {
+                ad4.G(i);
+                return ad4.J(w, null, true, true).getAbsolutePath();
+            } catch (Exception unused) {
+            }
+        }
+        return this.t0;
+    }
+
+    public final void r(boolean z) {
+        boolean z2 = !this.v0;
+        this.v0 = z2;
+        if (!z) {
+            this.w0.f(z2, true);
+        }
+        a46 a46Var = this.B0;
+        if (a46Var != null) {
+            a46Var.invalidate();
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        PhotoViewer photoViewer = this.c;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    photoViewer.i3.setVisibility(8);
-                    break;
-                }
-                break;
-            case 1:
-                if (animator.equals(photoViewer.x)) {
-                    if (!z) {
-                        photoViewer.Y0.setVisibility(4);
-                    }
-                    photoViewer.x = null;
-                    break;
-                }
-                break;
-            case 2:
-                if (animator.equals(photoViewer.M)) {
-                    if (!z) {
-                        photoViewer.G.setVisibility(4);
-                        if (photoViewer.j0.getTag() != null) {
-                            photoViewer.j0.setVisibility(4);
-                        }
-                        if (photoViewer.R1.getTag() != null) {
-                            photoViewer.R1.setVisibility(4);
-                        }
-                    }
-                    photoViewer.M = null;
-                    break;
-                }
-                break;
-            default:
-                if (animator.equals(photoViewer.Z7)) {
-                    photoViewer.Z7 = new AnimatorSet();
-                    if (z) {
-                        photoViewer.T7.setVisibility(0);
-                        photoViewer.U7.setVisibility(0);
-                        AnimatorSet animatorSet = photoViewer.Z7;
-                        gd8 gd8Var = photoViewer.T7;
-                        Property property = View.TRANSLATION_Y;
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(gd8Var, (Property<gd8, Float>) property, 0.0f), ObjectAnimator.ofFloat(photoViewer.U7, (Property<pa2, Float>) property, 0.0f));
-                    } else {
-                        if (photoViewer.R4) {
-                            photoViewer.k0.setVisibility(8);
-                            photoViewer.k0.setAlpha(0.0f);
-                            photoViewer.k0.setBackgroundColor(photoViewer.d2 == 11 ? -16777216 : 2130706432);
-                        }
-                        photoViewer.T7.setVisibility(4);
-                        photoViewer.U7.setVisibility(4);
-                        AnimatorSet animatorSet2 = photoViewer.Z7;
-                        jo0 jo0Var = photoViewer.Q0;
-                        Property property2 = View.TRANSLATION_Y;
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(jo0Var, (Property<jo0, Float>) property2, 0.0f), ObjectAnimator.ofFloat(photoViewer.Q0, (Property<jo0, Float>) View.ALPHA, 1.0f), ObjectAnimator.ofFloat(photoViewer.T0, (Property<di3, Float>) property2, 0.0f));
-                    }
-                    photoViewer.Z7.addListener(new n88(this, (byte) 10));
-                    photoViewer.Z7.setDuration(200L);
-                    photoViewer.Z7.setInterpolator(hl.F);
-                    photoViewer.Z7.start();
-                    break;
-                }
-                break;
+    public final void s(Bitmap bitmap) {
+        if (this.E0 || this.D0 || bitmap == null || Build.VERSION.SDK_INT < 24) {
+            return;
         }
+        j10 j10Var = new j10();
+        j10Var.a = true;
+        lvd a = w2f.a(new ehb(j10Var));
+        this.D0 = true;
+        a.c(es5.a(this.y0, bitmap)).addOnSuccessListener(new ez7(this, (byte) 8)).addOnFailureListener(new va8((Object) this, (Object) bitmap, (byte) 1));
+    }
+
+    public final void t(boolean z) {
+        boolean z2 = !this.z0;
+        this.z0 = z2;
+        if (!z) {
+            this.A0.f(z2, true);
+        }
+        a46 a46Var = this.B0;
+        if (a46Var != null) {
+            a46Var.invalidate();
+        }
+    }
+
+    public ec8(Context context, PointF pointF, kpa kpaVar, TLObject tLObject) {
+        super(context, pointF);
+        this.u0 = -1;
+        this.v0 = false;
+        this.z0 = false;
+        new Paint(3);
+        this.F0 = new Rect();
+        this.G0 = new Rect();
+        this.H0 = new Paint(3);
+        setRotation(0.0f);
+        setScale(1.0f);
+        this.s0 = tLObject;
+        this.x0 = kpaVar;
+        a46 a46Var = new a46(this, context);
+        this.B0 = a46Var;
+        addView(a46Var, dve.c(-1.0f, -1));
+        r53 r53Var = r53.h;
+        this.w0 = new mn(a46Var, 0L, 500L, r53Var);
+        this.A0 = new mn(a46Var, 0L, 350L, r53Var);
+        k();
     }
 }

@@ -1,53 +1,22 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ucd extends kbd {
-    public static final ucd w = new ucd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+public final class ucd extends c4 {
+    public static final Parcelable.Creator<ucd> CREATOR = new lhd(13);
+    public final String a;
 
-    public ucd(int i, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
+    public ucd(String str) {
+        this.a = str;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        d9f.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // kbd, b4d
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // b4d
-    public final int q() {
-        return this.s;
-    }
-
-    @Override // b4d
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // b4d
-    public final Object[] v() {
-        return this.r;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.l(parcel, 2, this.a);
+        m1f.s(parcel, r);
     }
 }

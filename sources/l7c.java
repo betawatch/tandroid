@@ -1,128 +1,45 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.method.TransformationMethod;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class l7c implements TextWatcher {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class l7c implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o7c b;
+    public final /* synthetic */ b8c b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ l7c(o7c o7cVar, byte b) {
+    public /* synthetic */ l7c(b8c b8cVar, long j, byte b) {
         this.a = b;
-        this.b = o7cVar;
+        this.b = b8cVar;
+        this.c = j;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        b29 b29Var;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        o7c o7cVar = this.b;
+        long j = this.c;
+        b8c b8cVar = this.b;
         switch (b) {
             case 0:
-                if (!o7cVar.N) {
-                    byte b2 = o7cVar.P;
-                    if (b2 != 0) {
-                        if (b2 != 1) {
-                            if (b2 == 8 && editable.length() > 0) {
-                                o7cVar.M0(true);
-                                break;
-                            }
-                        } else {
-                            try {
-                                o7cVar.g0[6].K((int) ((Math.min(1.0f, o7cVar.n.getLayout().getLineWidth(0) / o7cVar.n.getWidth()) * 142.0f) + 18.0f));
-                                o7cVar.a.d();
-                                break;
-                            } catch (Exception e) {
-                                cc4.g(e, true);
-                                return;
-                            }
-                        }
-                    } else {
-                        b29 animatedDrawable = o7cVar.a.getAnimatedDrawable();
-                        if (o7cVar.n.length() <= 0) {
-                            if (animatedDrawable != o7cVar.g0[3] || o7cVar.n.getTransformationMethod() != null) {
-                                b29[] b29VarArr = o7cVar.g0;
-                                if (animatedDrawable != b29VarArr[5]) {
-                                    b29VarArr[2].K(-1);
-                                    b29 b29Var2 = o7cVar.g0[2];
-                                    if (animatedDrawable != b29Var2) {
-                                        o7cVar.a.setAnimation(b29Var2);
-                                        o7cVar.g0[2].I(49, false, false);
-                                    }
-                                    o7cVar.a.d();
-                                    break;
-                                }
-                            }
-                            o7cVar.a.setAnimation(o7cVar.g0[4]);
-                            o7cVar.g0[4].O(false, 0.0f);
-                            o7cVar.a.d();
-                            break;
-                        } else {
-                            TransformationMethod transformationMethod = o7cVar.n.getTransformationMethod();
-                            b29[] b29VarArr2 = o7cVar.g0;
-                            if (transformationMethod != null) {
-                                if (animatedDrawable != b29VarArr2[3]) {
-                                    b29 b29Var3 = b29VarArr2[2];
-                                    if (animatedDrawable == b29Var3) {
-                                        if (b29Var3.b0 < 49) {
-                                            b29Var3.K(49);
-                                            break;
-                                        }
-                                    } else {
-                                        o7cVar.a.setAnimation(b29Var3);
-                                        o7cVar.g0[2].K(49);
-                                        o7cVar.g0[2].O(false, 0.0f);
-                                        o7cVar.a.d();
-                                        break;
-                                    }
-                                }
-                            } else if (animatedDrawable != b29VarArr2[3] && animatedDrawable != (b29Var = b29VarArr2[5])) {
-                                o7cVar.a.setAnimation(b29Var);
-                                o7cVar.g0[5].O(false, 0.0f);
-                                o7cVar.a.d();
-                                break;
-                            }
-                        }
-                    }
-                }
+                op7.f(b8cVar.currentAccount).k(op7.O1, Long.valueOf(j));
                 break;
             default:
-                if (o7cVar.G) {
-                    if (o7cVar.F.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        hl.T3(o7cVar.F, true, 0.1f, true, true);
-                        break;
-                    } else if (o7cVar.F.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
-                        hl.T3(o7cVar.F, false, 0.1f, true, true);
-                        break;
+                ArrayList arrayList = (ArrayList) b8cVar.n.S.f(j);
+                if (arrayList != null) {
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        s67 s67Var = (s67) arrayList.get(i);
+                        if (s67Var == null || s67Var.k == null) {
+                            arrayList2.add(null);
+                        } else {
+                            arrayList2.add(b8cVar.getMessagesStorage().e0(s67Var.e1(), s67.B0(s67Var.k)));
+                        }
                     }
+                    hm.c3(new bu6((Object) b8cVar, (Object) arrayList2, (Object) arrayList, (byte) 5));
+                    break;
                 }
                 break;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

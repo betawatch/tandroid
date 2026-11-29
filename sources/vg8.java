@@ -1,45 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class vg8 {
-    public final double a;
-    public final double b;
-    public final double c;
-    public boolean d;
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.webrtc.EglBase;
+import org.webrtc.EglRenderer;
+import org.webrtc.GlRectDrawer;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-    public vg8(double d, double d2, double d3, int i) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
-        this.d = true;
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class vg8 implements VideoSink {
+    public final EglRenderer a;
+    public SurfaceTexture b;
+    public boolean c;
 
-    public final float a(vg8 vg8Var) {
-        return (float) Math.sqrt(Math.pow(this.c - vg8Var.c, 2.0d) + Math.pow(this.b - vg8Var.b, 2.0d) + Math.pow(this.a - vg8Var.a, 2.0d));
-    }
-
-    public final vg8 b(vg8 vg8Var) {
-        return new vg8((this.a + vg8Var.a) * 0.5d, (this.b + vg8Var.b) * 0.5d, (this.c + vg8Var.c) * 0.5d);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
+    public vg8(yg8 yg8Var) {
+        EglRenderer eglRenderer = new EglRenderer("pip-egl");
+        this.a = eglRenderer;
+        eglRenderer.init(VideoCapturerDevice.getEglBase().getEglBaseContext(), EglBase.CONFIG_PLAIN, new GlRectDrawer());
+        yg8Var.setSurfaceTextureListener(new rt5(this, (byte) 1));
+        SurfaceTexture surfaceTexture = yg8Var.getSurfaceTexture();
+        if (surfaceTexture == null || yg8Var.a == null) {
+            return;
         }
-        if (obj == this) {
-            return true;
+        int width = yg8Var.getWidth();
+        int height = yg8Var.getHeight();
+        if (this.c || this.b == surfaceTexture) {
+            return;
         }
-        if (!(obj instanceof vg8)) {
-            return false;
+        this.b = surfaceTexture;
+        if (width > 0 && height > 0) {
+            eglRenderer.setLayoutAspectRatio(width / height);
         }
-        vg8 vg8Var = (vg8) obj;
-        return this.a == vg8Var.a && this.b == vg8Var.b && this.c == vg8Var.c;
+        eglRenderer.createEglSurface(surfaceTexture);
     }
 
-    public vg8(double d, double d2, double d3) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
+    public final void a() {
+        if (this.c) {
+            return;
+        }
+        this.c = true;
+        this.a.release();
+        this.b = null;
+    }
+
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        if (this.c) {
+            return;
+        }
+        this.a.onFrame(videoFrame);
     }
 }

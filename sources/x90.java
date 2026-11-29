@@ -1,37 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class x90 {
-    public final String a;
-    public final String b;
+public final class x90 extends q03 {
+    public final long a;
+    public final long b;
     public final String c;
+    public final String d;
 
-    public x90(String str, String str2, String str3) {
-        if (str == null) {
-            p3d.h("Null crashlyticsInstallId");
-            throw null;
-        }
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+    public x90(String str, String str2, long j, long j2) {
+        this.a = j;
+        this.b = j2;
+        this.c = str;
+        this.d = str2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof x90) {
-            x90 x90Var = (x90) obj;
-            if (this.a.equals(x90Var.a)) {
-                String str = x90Var.b;
-                String str2 = this.b;
+        if (obj instanceof q03) {
+            x90 x90Var = (x90) ((q03) obj);
+            if (this.a == x90Var.a && this.b == x90Var.b && this.c.equals(x90Var.c)) {
+                String str = x90Var.d;
+                String str2 = this.d;
                 if (str2 != null ? str2.equals(str) : str == null) {
-                    String str3 = x90Var.c;
-                    String str4 = this.c;
-                    if (str4 != null ? str4.equals(str3) : str3 == null) {
-                        return true;
-                    }
+                    return true;
                 }
             }
         }
@@ -39,19 +33,21 @@ public final class x90 {
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003;
-        String str2 = this.c;
-        return hashCode2 ^ (str2 != null ? str2.hashCode() : 0);
+        long j = this.a;
+        long j2 = this.b;
+        int hashCode = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
+        String str = this.d;
+        return hashCode ^ (str == null ? 0 : str.hashCode());
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("InstallIds{crashlyticsInstallId=");
+        StringBuilder sb = new StringBuilder("BinaryImage{baseAddress=");
         sb.append(this.a);
-        sb.append(", firebaseInstallationId=");
+        sb.append(", size=");
         sb.append(this.b);
-        sb.append(", firebaseAuthenticationToken=");
-        return c00.k(sb, this.c, "}");
+        sb.append(", name=");
+        sb.append(this.c);
+        sb.append(", uuid=");
+        return b10.k(sb, this.d, "}");
     }
 }

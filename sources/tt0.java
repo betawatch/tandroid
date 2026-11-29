@@ -1,91 +1,222 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.app.Activity;
+import android.util.SparseArray;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tt0 implements fd {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
+public final /* synthetic */ class tt0 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
 
-    public /* synthetic */ tt0(long j, vra vraVar, int i, long j2, v06 v06Var) {
-        this.b = j;
-        this.e = vraVar;
-        this.c = i;
-        this.d = j2;
-        this.f = v06Var;
+    public /* synthetic */ tt0(au0 au0Var, TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, Activity activity, boolean z, long j, TLObject tLObject) {
+        this.d = au0Var;
+        this.e = tL_error;
+        this.f = twoStepVerificationActivity;
+        this.h = activity;
+        this.b = z;
+        this.c = j;
+        this.n = tLObject;
     }
 
-    @Override // fd
-    public final void w(id idVar, int i) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        ArrayList arrayList3;
+        ArrayList arrayList4;
+        String str;
+        ArrayList arrayList5;
+        switch (this.a) {
             case 0:
-                boolean[] zArr = (boolean[]) obj2;
-                qt0 qt0Var = (qt0) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    TL_bots.setCustomVerification setcustomverification = new TL_bots.setCustomVerification();
-                    setcustomverification.enabled = false;
-                    setcustomverification.flags |= 1;
-                    int i2 = this.c;
-                    setcustomverification.bot = uc7.s1(i2).o1(this.b);
-                    setcustomverification.peer = uc7.s1(i2).j1(this.d);
-                    ConnectionsManager.getInstance(i2).sendRequest(setcustomverification, new ql(zArr, qt0Var, (byte) 7));
-                    break;
-                }
-                break;
-            default:
-                final vra vraVar = (vra) obj2;
-                final v06 v06Var = (v06) obj;
-                final e S = LaunchActivity.S();
-                if (S != null) {
-                    final TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                    final long j = this.b;
-                    final int i3 = this.c;
-                    final long j2 = this.d;
-                    b7c b7cVar = new b7c() { // from class: v15
-                        @Override // b7c
-                        public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-                            vra vraVar2 = vraVar;
-                            int i4 = i3;
-                            long j3 = j2;
-                            e eVar = e.this;
-                            wy wyVar = new wy(vraVar2, i4, j3, eVar, v06Var, (byte) 4);
-                            int currentAccount = eVar.getCurrentAccount();
-                            boolean[] zArr2 = z15.a;
-                            if (zArr2[currentAccount]) {
-                                return;
+                ((au0) this.d).t0((TLRPC.TL_error) this.e, (TwoStepVerificationActivity) this.f, (Activity) this.h, this.b, this.c, (TLObject) this.n);
+                return;
+            case 1:
+                boolean z = true;
+                iu6 iu6Var = (iu6) this.d;
+                ArrayList arrayList6 = (ArrayList) this.e;
+                boolean z2 = this.b;
+                ArrayList arrayList7 = (ArrayList) this.f;
+                ArrayList arrayList8 = (ArrayList) this.h;
+                zj6 zj6Var = (zj6) this.n;
+                long j = this.c;
+                iu6Var.getMessagesController().k4(arrayList6, z2);
+                iu6Var.getMessagesController().d4(arrayList7, z2);
+                int size = arrayList8.size();
+                int i = 0;
+                boolean z3 = false;
+                while (i < size) {
+                    s67 s67Var = (s67) arrayList8.get(i);
+                    SparseArray sparseArray = (SparseArray) zj6Var.f(s67.B0(s67Var.k));
+                    if (sparseArray != null && (arrayList = (ArrayList) sparseArray.get(s67Var.e1())) != null) {
+                        int i2 = 0;
+                        while (i2 < arrayList.size()) {
+                            s67 s67Var2 = (s67) arrayList.get(i2);
+                            s67Var2.C = s67Var;
+                            s67Var2.m();
+                            TLRPC.MessageAction messageAction = s67Var2.k.action;
+                            if (messageAction instanceof TLRPC.TL_messageActionPinMessage) {
+                                s67Var2.q0(null, null);
+                            } else if (messageAction instanceof TLRPC.TL_messageActionGameScore) {
+                                s67Var2.m0(null);
+                            } else if (messageAction instanceof TLRPC.TL_messageActionPaymentSent) {
+                                s67Var2.p0(null, false);
+                            } else if (messageAction instanceof TLRPC.TL_messageActionPaymentSentMe) {
+                                s67Var2.p0(null, z);
                             }
-                            zArr2[currentAccount] = true;
-                            z15.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, wyVar);
+                            i2++;
+                            z = true;
                         }
-                    };
-                    twoStepVerificationActivity.a0 = (byte) 1;
-                    twoStepVerificationActivity.c0 = b7cVar;
-                    twoStepVerificationActivity.x0(new p15(S, twoStepVerificationActivity, (byte) 1));
-                    break;
+                        z3 = true;
+                    }
+                    i++;
+                    z = true;
                 }
-                break;
+                if (z3) {
+                    iu6Var.getNotificationCenter().k(56, Long.valueOf(j), arrayList8, zj6Var);
+                    return;
+                }
+                return;
+            case 2:
+                s27 s27Var = (s27) this.d;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
+                TLObject tLObject = (TLObject) this.n;
+                TLRPC.TL_chatInviteImporter tL_chatInviteImporter = (TLRPC.TL_chatInviteImporter) this.f;
+                boolean z4 = this.b;
+                long j2 = this.c;
+                u27 u27Var = (u27) this.h;
+                s27Var.getClass();
+                if (tL_error == null) {
+                    TLRPC.TL_messages_chatInviteImporters tL_messages_chatInviteImporters = (TLRPC.TL_messages_chatInviteImporters) tLObject;
+                    if (tL_chatInviteImporter == null && z4) {
+                        s27Var.a.put(j2, tL_messages_chatInviteImporters);
+                    }
+                }
+                u27Var.run(tLObject, tL_error);
+                return;
+            case 3:
+                e0b e0bVar = (e0b) this.d;
+                kfc kfcVar = (kfc) this.e;
+                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) this.f;
+                TL_stars.StarGift starGift = (TL_stars.StarGift) this.h;
+                long j3 = this.c;
+                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) this.n;
+                boolean z5 = this.b;
+                if (e0bVar.e) {
+                    e0bVar.f(tL_payments_paymentFormStarGift, starGift, j3, tL_textWithEntities, z5, kfcVar);
+                    return;
+                } else {
+                    e0b.c("NO_BALANCE");
+                    kfcVar.a(Boolean.FALSE, null);
+                    return;
+                }
+            default:
+                b8c b8cVar = (b8c) this.d;
+                x7c x7cVar = (x7c) this.f;
+                TLObject tLObject2 = (TLObject) this.n;
+                boolean z6 = this.b;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.e;
+                long j4 = this.c;
+                HashSet hashSet = (HashSet) this.h;
+                synchronized (b8cVar) {
+                    arrayList2 = x7cVar.b;
+                    arrayList3 = x7cVar.d;
+                    arrayList4 = x7cVar.c;
+                    str = x7cVar.e;
+                }
+                if (tLObject2 instanceof TLRPC.TL_messages_translateResult) {
+                    ArrayList<TLRPC.TL_textWithEntities> arrayList9 = ((TLRPC.TL_messages_translateResult) tLObject2).result;
+                    int min = Math.min(arrayList3.size(), arrayList9.size());
+                    for (int i3 = 0; i3 < min; i3++) {
+                        ((ofc) arrayList3.get(i3)).a(Boolean.valueOf(z6), (Integer) arrayList2.get(i3), s6c.M0((TLRPC.TL_textWithEntities) arrayList4.get(i3), arrayList9.get(i3)), str);
+                    }
+                } else {
+                    if (tL_error2 == null) {
+                        arrayList5 = arrayList3;
+                    } else if ("TRANSLATIONS_DISABLED_ALT".equalsIgnoreCase(tL_error2.text)) {
+                        int i4 = 0;
+                        while (i4 < arrayList2.size()) {
+                            int intValue = ((Integer) arrayList2.get(i4)).intValue();
+                            ofc ofcVar = (ofc) arrayList3.get(i4);
+                            ArrayList arrayList10 = arrayList3;
+                            String str2 = str;
+                            s6c.E0(((TLRPC.TL_textWithEntities) arrayList4.get(i4)).text, null, str2, new o7c(b8cVar, ofcVar, z6, intValue, str2, j4, (byte) 1));
+                            i4++;
+                            arrayList3 = arrayList10;
+                            str = str2;
+                            arrayList4 = arrayList4;
+                        }
+                    } else {
+                        arrayList5 = arrayList3;
+                        if ("TO_LANG_INVALID".equals(tL_error2.text)) {
+                            b8cVar.K(j4, false);
+                            op7.e().k(op7.S4, 1, nd6.M0(2131743569, null));
+                        } else if ("QUOTA_EXCEEDED".equals(tL_error2.text)) {
+                            op7.e().k(op7.S4, 1, nd6.M0(2131743570, null));
+                        }
+                    }
+                    for (int i5 = 0; i5 < arrayList5.size(); i5++) {
+                        ((ofc) arrayList5.get(i5)).a(Boolean.valueOf(z6), (Integer) arrayList2.get(i5), null, x7cVar.e);
+                    }
+                }
+                synchronized (b8cVar) {
+                    for (int i6 = 0; i6 < arrayList2.size(); i6++) {
+                        hashSet.remove(arrayList2.get(i6));
+                    }
+                }
+                return;
         }
     }
 
-    public /* synthetic */ tt0(boolean[] zArr, int i, long j, long j2, qt0 qt0Var) {
-        this.e = zArr;
-        this.c = i;
-        this.b = j;
-        this.d = j2;
-        this.f = qt0Var;
+    public /* synthetic */ tt0(iu6 iu6Var, ArrayList arrayList, boolean z, ArrayList arrayList2, ArrayList arrayList3, zj6 zj6Var, long j) {
+        this.d = iu6Var;
+        this.e = arrayList;
+        this.b = z;
+        this.f = arrayList2;
+        this.h = arrayList3;
+        this.n = zj6Var;
+        this.c = j;
+    }
+
+    public /* synthetic */ tt0(s27 s27Var, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, long j, u27 u27Var) {
+        this.d = s27Var;
+        this.e = tL_error;
+        this.n = tLObject;
+        this.f = tL_chatInviteImporter;
+        this.b = z;
+        this.c = j;
+        this.h = u27Var;
+    }
+
+    public /* synthetic */ tt0(e0b e0bVar, kfc kfcVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift, TL_stars.StarGift starGift, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+        this.d = e0bVar;
+        this.e = kfcVar;
+        this.f = tL_payments_paymentFormStarGift;
+        this.h = starGift;
+        this.c = j;
+        this.n = tL_textWithEntities;
+        this.b = z;
+    }
+
+    public /* synthetic */ tt0(b8c b8cVar, x7c x7cVar, TLObject tLObject, boolean z, TLRPC.TL_error tL_error, long j, HashSet hashSet) {
+        this.d = b8cVar;
+        this.f = x7cVar;
+        this.n = tLObject;
+        this.b = z;
+        this.e = tL_error;
+        this.c = j;
+        this.h = hashSet;
     }
 }

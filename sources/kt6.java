@@ -1,80 +1,86 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.cast.MediaInfo;
-import java.util.Arrays;
-import org.json.JSONObject;
+import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class kt6 extends c4 {
-    public final MediaInfo a;
-    public final du6 b;
-    public final Boolean c;
-    public final long d;
-    public final double e;
-    public final long[] f;
-    public String h;
-    public final JSONObject n;
-    public final String r;
-    public final String s;
-    public final String w;
-    public final String x;
-    public final long y;
-    public static final he6 E = new he6("MediaLoadRequestData", null);
-    public static final Parcelable.Creator<kt6> CREATOR = new zkd(9);
+public final /* synthetic */ class kt6 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Serializable h;
 
-    public kt6(MediaInfo mediaInfo, du6 du6Var, Boolean bool, long j, double d, long[] jArr, JSONObject jSONObject, String str, String str2, String str3, String str4, long j2) {
-        this.a = mediaInfo;
-        this.b = du6Var;
-        this.c = bool;
-        this.d = j;
-        this.e = d;
-        this.f = jArr;
-        this.n = jSONObject;
-        this.r = str;
-        this.s = str2;
-        this.w = str3;
-        this.x = str4;
-        this.y = j2;
+    public /* synthetic */ kt6(iu6 iu6Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, int i, String str, boolean z2) {
+        this.e = iu6Var;
+        this.c = z;
+        this.f = tL_messages_stickerSet;
+        this.b = i;
+        this.h = str;
+        this.d = z2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.f;
+        Serializable serializable = this.h;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                iu6 iu6Var = (iu6) obj2;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+                String str = (String) serializable;
+                boolean z = this.c;
+                int i = this.b;
+                if (z) {
+                    if (tL_messages_stickerSet == null || Math.abs((System.currentTimeMillis() / 1000) - i) >= 86400) {
+                        hm.d3(new pr6(iu6Var, str, this.d, (byte) 0), (tL_messages_stickerSet != null || z) ? 0L : 1000L);
+                        if (tL_messages_stickerSet == null) {
+                        }
+                    }
+                }
+                if (tL_messages_stickerSet == null) {
+                    if (!z) {
+                        iu6Var.J1(str, null, i);
+                        break;
+                    }
+                } else {
+                    if (!z) {
+                        iu6Var.J1(str, tL_messages_stickerSet, i);
+                    }
+                    hm.c3(new aj6(iu6Var, str, tL_messages_stickerSet, (byte) 3));
+                    break;
+                }
+                break;
+            case 1:
+                ((p37) obj2).U((CharSequence) obj, this.b, (ArrayList) serializable, this.c, this.d);
+                break;
+            default:
+                hm.c3(new bab(brb.n1((vqb) obj2, (String) serializable, this.b, this.c, (TLRPC.Document) obj, this.d), (byte) 24));
+                break;
         }
-        if (!(obj instanceof kt6)) {
-            return false;
-        }
-        kt6 kt6Var = (kt6) obj;
-        return ax5.a(this.n, kt6Var.n) && vue.a(this.a, kt6Var.a) && vue.a(this.b, kt6Var.b) && vue.a(this.c, kt6Var.c) && this.d == kt6Var.d && this.e == kt6Var.e && Arrays.equals(this.f, kt6Var.f) && vue.a(this.r, kt6Var.r) && vue.a(this.s, kt6Var.s) && vue.a(this.w, kt6Var.w) && vue.a(this.x, kt6Var.x) && this.y == kt6Var.y;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Long.valueOf(this.d), Double.valueOf(this.e), this.f, String.valueOf(this.n), this.r, this.s, this.w, this.x, Long.valueOf(this.y)});
+    public /* synthetic */ kt6(p37 p37Var, CharSequence charSequence, int i, ArrayList arrayList, boolean z, boolean z2) {
+        this.e = p37Var;
+        this.f = charSequence;
+        this.b = i;
+        this.h = arrayList;
+        this.c = z;
+        this.d = z2;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        JSONObject jSONObject = this.n;
-        this.h = jSONObject == null ? null : jSONObject.toString();
-        int r = bye.r(parcel, 20293);
-        bye.k(parcel, 2, this.a, i);
-        bye.k(parcel, 3, this.b, i);
-        bye.a(parcel, 4, this.c);
-        bye.q(parcel, 5, 8);
-        parcel.writeLong(this.d);
-        bye.q(parcel, 6, 8);
-        parcel.writeDouble(this.e);
-        bye.j(parcel, 7, this.f);
-        bye.l(parcel, 8, this.h);
-        bye.l(parcel, 9, this.r);
-        bye.l(parcel, 10, this.s);
-        bye.l(parcel, 11, this.w);
-        bye.l(parcel, 12, this.x);
-        bye.q(parcel, 13, 8);
-        parcel.writeLong(this.y);
-        bye.s(parcel, r);
+    public /* synthetic */ kt6(vqb vqbVar, String str, int i, boolean z, TLRPC.Document document, boolean z2) {
+        this.e = vqbVar;
+        this.h = str;
+        this.b = i;
+        this.c = z;
+        this.f = document;
+        this.d = z2;
     }
 }

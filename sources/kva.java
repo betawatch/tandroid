@@ -1,43 +1,31 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kva implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lva b;
+    public final /* synthetic */ sxa b;
+    public final /* synthetic */ TLRPC.TL_payments_paymentResult c;
 
-    public /* synthetic */ kva(lva lvaVar, byte b) {
+    public /* synthetic */ kva(sxa sxaVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
         this.a = b;
-        this.b = lvaVar;
+        this.b = sxaVar;
+        this.c = tL_payments_paymentResult;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = 0;
-        lva lvaVar = this.b;
+        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
+        sxa sxaVar = this.b;
         switch (b) {
             case 0:
-                lvaVar.r = false;
-                lvaVar.invalidate();
-                lvaVar.a();
-                lvaVar.c();
-                break;
-            case 1:
-                lvaVar.invalidate();
+                ye7.t1(sxaVar.a).Z3(tL_payments_paymentResult.updates, false);
                 break;
             default:
-                lvaVar.setMessageCell(null);
-                ArrayList arrayList = lvaVar.K;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((b29) obj).x(true);
-                }
-                arrayList.clear();
+                ye7.t1(sxaVar.a).Z3(tL_payments_paymentResult.updates, false);
                 break;
         }
     }

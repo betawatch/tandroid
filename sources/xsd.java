@@ -1,53 +1,19 @@
 // default package
 
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
-import android.net.Network;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class xsd extends ConnectivityManager.NetworkCallback {
-    public final /* synthetic */ etd a;
+public final class xsd implements et7 {
+    public static final xsd a = new xsd();
 
-    public xsd(etd etdVar) {
-        this.a = etdVar;
+    static {
+        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)), 4)), 5)));
     }
 
-    @Override // android.net.ConnectivityManager.NetworkCallback
-    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
-        this.a.a(network, linkProperties);
-    }
-
-    @Override // android.net.ConnectivityManager.NetworkCallback
-    public final void onLost(Network network) {
-        etd etdVar = this.a;
-        synchronized (etdVar.h) {
-            if (etdVar.d == null || etdVar.e == null) {
-                return;
-            }
-            etd.j.b("the network is lost", new Object[0]);
-            if (etdVar.e.remove(network)) {
-                etdVar.d.remove(network);
-            }
-            etdVar.b();
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    @Override // android.net.ConnectivityManager.NetworkCallback
-    public final void onUnavailable() {
-        etd etdVar = this.a;
-        synchronized (etdVar.h) {
-            if (etdVar.d == null || etdVar.e == null) {
-                return;
-            }
-            etd.j.b("all networks are unavailable.", new Object[0]);
-            etdVar.d.clear();
-            etdVar.e.clear();
-            etdVar.b();
-        }
-    }
-
-    @Override // android.net.ConnectivityManager.NetworkCallback
-    public final void onAvailable(Network network) {
+        throw null;
     }
 }

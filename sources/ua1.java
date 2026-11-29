@@ -1,39 +1,118 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.io.Serializable;
+import java.lang.annotation.Annotation;
+import java.util.List;
+import java.util.Map;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ua1 implements ks4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public abstract class ua1 implements zy5, Serializable {
+    public static final Object NO_RECEIVER = ta1.a;
+    private final boolean isTopLevel;
+    private final String name;
+    private final Class owner;
+    protected final Object receiver;
+    private transient zy5 reflected;
+    private final String signature;
 
-    public /* synthetic */ ua1(xj7 xj7Var, wj7 wj7Var) {
-        this.a = (byte) 1;
-        this.b = xj7Var;
+    public ua1(Object obj, Class cls, String str, String str2, boolean z) {
+        this.receiver = obj;
+        this.owner = cls;
+        this.name = str;
+        this.signature = str2;
+        this.isTopLevel = z;
     }
 
-    @Override // ks4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        byte b = this.a;
-        g9c g9cVar = g9c.a;
-        Object obj4 = this.b;
-        switch (b) {
-            case 0:
-                ((a2) obj4).invoke((Throwable) obj);
-                break;
-            case 1:
-                xj7 xj7Var = (xj7) obj4;
-                xj7.h.set(xj7Var, null);
-                xj7Var.f(null);
-                break;
-            default:
-                ((k4a) obj4).b();
-                break;
+    @Override // zy5
+    public Object call(Object... objArr) {
+        return getReflected().call(objArr);
+    }
+
+    @Override // zy5
+    public Object callBy(Map map) {
+        return getReflected().callBy(map);
+    }
+
+    public zy5 compute() {
+        zy5 zy5Var = this.reflected;
+        if (zy5Var != null) {
+            return zy5Var;
         }
-        return g9cVar;
+        zy5 computeReflected = computeReflected();
+        this.reflected = computeReflected;
+        return computeReflected;
     }
 
-    public /* synthetic */ ua1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public zy5 computeReflected() {
+        kb9.a.getClass();
+        return this;
+    }
+
+    @Override // yy5
+    public List<Annotation> getAnnotations() {
+        return getReflected().getAnnotations();
+    }
+
+    public Object getBoundReceiver() {
+        return this.receiver;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public az5 getOwner() {
+        Class cls = this.owner;
+        if (cls == null) {
+            return null;
+        }
+        if (!this.isTopLevel) {
+            return kb9.a(cls);
+        }
+        kb9.a.getClass();
+        return new vw7(cls);
+    }
+
+    @Override // zy5
+    public List<Object> getParameters() {
+        return getReflected().getParameters();
+    }
+
+    public abstract zy5 getReflected();
+
+    @Override // zy5
+    public ez5 getReturnType() {
+        getReflected().getReturnType();
+        return null;
+    }
+
+    public String getSignature() {
+        return this.signature;
+    }
+
+    @Override // zy5
+    public List<Object> getTypeParameters() {
+        return getReflected().getTypeParameters();
+    }
+
+    @Override // zy5
+    public fz5 getVisibility() {
+        return getReflected().getVisibility();
+    }
+
+    @Override // zy5
+    public boolean isAbstract() {
+        return getReflected().isAbstract();
+    }
+
+    @Override // zy5
+    public boolean isFinal() {
+        return getReflected().isFinal();
+    }
+
+    @Override // zy5
+    public boolean isOpen() {
+        return getReflected().isOpen();
     }
 }

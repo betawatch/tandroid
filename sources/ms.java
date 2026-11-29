@@ -1,96 +1,62 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ms extends AbstractSet {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Map b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public class ms extends ImageView {
+    public Drawable a;
+    private Path b;
+    public int c;
+    public int d;
 
-    public /* synthetic */ ms(Map map, byte b) {
-        this.a = b;
-        this.b = map;
+    public ms(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = hm.L(5.0f);
+        this.d = hm.L(42.0f);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                if (contains(entry)) {
-                    return false;
-                }
-                ((ona) this.b).put((Comparable) entry.getKey(), entry.getValue());
-                return true;
-            default:
-                return super.add(obj);
+    @Override // android.view.View
+    public void draw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        canvas.scale((this.d / getWidth()) + 1.0f, (this.d / getHeight()) + 1.0f, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            int i = this.c;
+            drawable.setBounds(-i, -i, getWidth() + this.c, getHeight() + this.c);
+            this.a.draw(canvas);
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        switch (this.a) {
-            case 1:
-                ((ona) this.b).clear();
-                break;
-            default:
-                super.clear();
-                break;
-        }
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.b.rewind();
+        this.b.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f, Path.Direction.CW);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        switch (this.a) {
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                Object obj2 = ((ona) this.b).get(entry.getKey());
-                Object value = entry.getValue();
-                return obj2 == value || (obj2 != null && obj2.equals(value));
-            default:
-                return super.contains(obj);
-        }
+    public void setBackgroundOuterPadding(int i) {
+        this.d = i;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.a;
-        Map map = this.b;
-        switch (b) {
-            case 0:
-                return new ps((qs) map);
-            default:
-                return new qna((ona) map);
-        }
+    public void setForeground(int i) {
+        this.a = getContext().getDrawable(i);
+        invalidate();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        switch (this.a) {
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                if (!contains(entry)) {
-                    return false;
-                }
-                ((ona) this.b).remove(entry.getKey());
-                return true;
-            default:
-                return super.remove(obj);
-        }
+    public void setOuterPadding(int i) {
+        this.c = i;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.a;
-        Map map = this.b;
-        switch (b) {
-            case 0:
-                return ((qs) map).c;
-            default:
-                return ((ona) map).size();
-        }
+    public void setPadding(int i) {
+        setPadding(i, i, i, i);
     }
 }

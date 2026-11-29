@@ -3,14 +3,14 @@
 import android.content.Context;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ub extends c51 {
+public final class ub extends c61 {
     public final /* synthetic */ byte m0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ub(Context context, boolean z, vnb vnbVar, byte b) {
-        super(vnbVar, context, z);
+    public /* synthetic */ ub(Context context, boolean z, wqb wqbVar, byte b) {
+        super(wqbVar, context, z);
         this.m0 = b;
     }
 
@@ -27,7 +27,7 @@ public final class ub extends c51 {
         }
     }
 
-    @Override // c51
+    @Override // c61
     public final boolean j() {
         switch (this.m0) {
             case 0:

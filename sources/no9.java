@@ -1,44 +1,84 @@
 // default package
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import j$.util.Objects;
+import java.util.LinkedHashSet;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class no9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
-    public final /* synthetic */ qo9 a;
+public final class no9 extends dbc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ no9(qo9 qo9Var) {
-        this.a = qo9Var;
+    static {
+        dbc.h(new no9());
     }
 
-    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
-    public final void onCameraInit() {
-        qo9 qo9Var = this.a;
-        oo9 oo9Var = qo9Var.a;
-        if (qo9Var.c > 0) {
-            return;
+    @Override // dbc
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        po9 po9Var = (po9) view;
+        ml0 ml0Var = (ml0) ebcVar.H;
+        pk9 pk9Var = (pk9) ebcVar.I;
+        ro9 ro9Var = po9Var.w;
+        boolean z2 = true;
+        boolean z3 = po9Var.a != ml0Var;
+        po9Var.a = ml0Var;
+        po9Var.F = pk9Var;
+        po9Var.E = nd6.a0;
+        po9Var.c(ml0Var);
+        TL_iv.PageBlock pageBlock = ml0Var.b;
+        if (pageBlock instanceof TL_iv.pageBlockTable) {
+            amb ambVar = new amb((TL_iv.pageBlockTable) pageBlock);
+            po9Var.G = ambVar;
+            ro9Var.setModel(ambVar);
+            LinkedHashSet linkedHashSet = po9Var.I;
+            Objects.requireNonNull(linkedHashSet);
+            ro9Var.setSelectionProvider(new y89((Object) linkedHashSet, (byte) 12));
+            po9Var.B();
+            vi9 vi9Var = po9Var.r;
+            ml0 ml0Var2 = po9Var.a;
+            if (ml0Var2 != null) {
+                TL_iv.PageBlock pageBlock2 = ml0Var2.b;
+                if (pageBlock2 instanceof TL_iv.pageBlockTable) {
+                    TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock2;
+                    TL_iv.RichText richText = pageblocktable.title;
+                    if (richText == null) {
+                        richText = new TL_iv.textEmpty();
+                        pageblocktable.title = richText;
+                    }
+                    String l = ep9.l(richText);
+                    SpannableStringBuilder r = ep9.r(pageblocktable.title, null, true);
+                    ml0 ml0Var3 = po9Var.a;
+                    if (!ml0Var3.s) {
+                        ml0Var3.s = true;
+                        if (r.length() != 0 && (ep9.q(0, r.length(), r) & 1) == 0) {
+                            z2 = false;
+                        }
+                        ml0Var3.r = z2;
+                    }
+                    vi9Var.setAutoBold(po9Var.a.r);
+                    if (z3 || !String.valueOf(vi9Var.getText()).equals(l)) {
+                        vi9Var.setTextSilently(uw3.m(r, vi9Var.getPaint().getFontMetricsInt(), false, null, 0));
+                        vi9Var.f();
+                    }
+                }
+            }
+            po9Var.updateColors();
+            po9Var.x.requestLayout();
         }
-        CameraController.getInstance().recordVideo(oo9Var.getCameraSessionObject(), qo9Var.b, false, new no9(qo9Var), new mo9(qo9Var, (byte) 1), oo9Var, true);
     }
 
-    @Override // org.telegram.messenger.camera.CameraController.VideoTakeCallback
-    public final void onFinishVideoRecording(String str, long j) {
-        long currentTimeMillis = System.currentTimeMillis();
-        qo9 qo9Var = this.a;
-        qo9Var.d = currentTimeMillis;
-        hl.r(qo9Var.h);
-        if (qo9Var.y) {
-            return;
-        }
-        if (j <= 1000) {
-            qo9Var.a(false);
-            return;
-        }
-        qo9Var.a.destroy(true, null);
-        qo0 qo0Var = qo9Var.n;
-        if (qo0Var != null) {
-            qo0Var.a(qo9Var.b, str, Long.valueOf(j));
-        }
+    @Override // dbc
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        po9 po9Var = new po9(context, wqbVar);
+        po9Var.setBackground(new nj9(brb.v0(brb.d6, wqbVar)));
+        return po9Var;
+    }
+
+    @Override // dbc
+    public final boolean f() {
+        return false;
     }
 }

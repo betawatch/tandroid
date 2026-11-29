@@ -1,66 +1,34 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class wx8 extends c4 {
-    public static final Parcelable.Creator<wx8> CREATOR;
-    public final ay8 a;
-    public final gfe b;
-    public final ArrayList c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class wx8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ at8 b;
 
-    static {
-        dnd.y(2, ojd.a, ojd.b);
-        CREATOR = new m9d((byte) 27);
+    public /* synthetic */ wx8(at8 at8Var, byte b) {
+        this.a = b;
+        this.b = at8Var;
     }
 
-    public wx8(String str, byte[] bArr, ArrayList arrayList) {
-        gfe gfeVar = gfe.c;
-        gfe o = gfe.o(bArr.length, bArr);
-        xve.h(str);
-        try {
-            this.a = ay8.a(str);
-            this.b = o;
-            this.c = arrayList;
-        } catch (zx8 e) {
-            throw new IllegalArgumentException(e);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        at8 at8Var = this.b;
+        switch (b) {
+            case 0:
+                int i = ProfileStoriesView.t0;
+                ProfileActivity profileActivity = at8Var.v0;
+                RectF rectF = ProfileActivity.e7;
+                profileActivity.d3(false);
+                break;
+            default:
+                at8Var.invalidate();
+                break;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof wx8)) {
-            return false;
-        }
-        wx8 wx8Var = (wx8) obj;
-        ArrayList arrayList = wx8Var.c;
-        if (!this.a.equals(wx8Var.a) || !vue.a(this.b, wx8Var.b)) {
-            return false;
-        }
-        ArrayList arrayList2 = this.c;
-        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String b = lsd.b(this.b.p());
-        return c00.k(xnb.l("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        this.a.getClass();
-        bye.l(parcel, 2, "public-key");
-        bye.c(parcel, 3, this.b.p());
-        bye.p(parcel, 4, this.c);
-        bye.s(parcel, r);
     }
 }

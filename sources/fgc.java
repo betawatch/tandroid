@@ -1,56 +1,59 @@
 // default package
 
-import android.view.Surface;
-import java.util.List;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public interface fgc {
-    boolean a();
+public final class fgc extends c4 {
+    public static final Parcelable.Creator<fgc> CREATOR = new rxd(7);
+    public final String a;
+    public final String b;
 
-    Surface b();
+    public fgc(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
 
-    void c(Surface surface, rma rmaVar);
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            String str = this.a;
+            if (str != null) {
+                jSONObject.put("adTagUrl", str);
+            }
+            String str2 = this.b;
+            if (str2 != null) {
+                jSONObject.put("adsResponse", str2);
+            }
+        } catch (JSONException unused) {
+        }
+        return jSONObject;
+    }
 
-    void d(float f);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof fgc)) {
+            return false;
+        }
+        fgc fgcVar = (fgc) obj;
+        return re1.d(this.a, fgcVar.a) && re1.d(this.b, fgcVar.b);
+    }
 
-    void e();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
 
-    void f();
-
-    void g(ko4 ko4Var, long j, int i, List list);
-
-    void h(long j);
-
-    void i(v34 v34Var);
-
-    void j();
-
-    void k(int i);
-
-    void l();
-
-    boolean m(long j, ym6 ym6Var);
-
-    boolean n(ko4 ko4Var);
-
-    void o(boolean z);
-
-    void p(List list);
-
-    void q(long j, long j2);
-
-    void r(boolean z);
-
-    void release();
-
-    boolean s(boolean z);
-
-    void t(sec secVar);
-
-    void u();
-
-    boolean v();
-
-    void w();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.l(parcel, 2, this.a);
+        m1f.l(parcel, 3, this.b);
+        m1f.s(parcel, r);
+    }
 }

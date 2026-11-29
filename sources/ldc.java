@@ -1,233 +1,205 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import java.util.ArrayList;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.io.File;
+import org.telegram.messenger.ApplicationLoaderImpl;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ldc extends mdc {
-    public final Matrix a;
-    public final ArrayList b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public final Matrix j;
-    public String k;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ldc extends my0 {
+    public final Drawable l1;
+    public final kdc m1;
+    public AnimatorSet n1;
+    public final View o1;
+    public final LinearLayout p1;
+    public int q1;
+    public final int[] r1;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ldc(ldc ldcVar, qs qsVar) {
-        jdc jdcVar;
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        Matrix matrix = new Matrix();
-        this.j = matrix;
-        this.k = null;
-        this.c = ldcVar.c;
-        this.d = ldcVar.d;
-        this.e = ldcVar.e;
-        this.f = ldcVar.f;
-        this.g = ldcVar.g;
-        this.h = ldcVar.h;
-        this.i = ldcVar.i;
-        String str = ldcVar.k;
-        this.k = str;
-        if (str != null) {
-            qsVar.put(str, this);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ldc(Context context, mi0 mi0Var) {
+        super(context, false);
+        final byte b = 0;
+        this.r1 = new int[2];
+        setCanceledOnTouchOutside(false);
+        this.v0 = false;
+        this.w0 = false;
+        Drawable e = b10.e(context, R.drawable.sheet_shadow_round);
+        this.l1 = e;
+        e.setColorFilter(new PorterDuffColorFilter(brb.w0(null, brb.h5, false), PorterDuff.Mode.MULTIPLY));
+        ebb ebbVar = new ebb((byte) 7, context, this);
+        ebbVar.setWillNotDraw(false);
+        this.b = ebbVar;
+        kdc kdcVar = new kdc(this, context);
+        this.m1 = kdcVar;
+        final byte b2 = 1;
+        kdcVar.setFillViewport(true);
+        kdcVar.setWillNotDraw(false);
+        kdcVar.setClipToPadding(false);
+        kdcVar.setVerticalScrollBarEnabled(false);
+        ebbVar.addView(kdcVar, dve.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 130.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.p1 = linearLayout;
+        linearLayout.setOrientation(1);
+        kdcVar.addView(linearLayout, dve.x(-1, -2, 51));
+        TextView textView = new TextView(context);
+        um8.v(textView, 1, 20.0f);
+        int i = brb.j5;
+        textView.setTextColor(brb.w0(null, i, false));
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setText(nd6.M0(2131754190, null));
+        linearLayout.addView(textView, dve.t(-2, -2, 49, 23, 16, 23, 0));
+        TextView textView2 = new TextView(getContext());
+        textView2.setTextColor(brb.w0(null, brb.r5, false));
+        textView2.setTextSize(1, 14.0f);
+        textView2.setMovementMethod(new dm((byte) 0));
+        int i2 = brb.k5;
+        textView2.setLinkTextColor(brb.w0(null, i2, false));
+        textView2.setText(nd6.a0(null, null, 2131754203, mi0Var.b, Integer.valueOf(mi0Var.a)));
+        textView2.setGravity(49);
+        linearLayout.addView(textView2, dve.t(-2, -2, 49, 23, 0, 23, 5));
+        String str = mi0Var.c;
+        if (!TextUtils.isEmpty(str)) {
+            TextView textView3 = new TextView(getContext());
+            textView3.setTextColor(brb.w0(null, i, false));
+            textView3.setTextSize(1, 14.0f);
+            textView3.setMovementMethod(new dm((byte) 0));
+            textView3.setLinkTextColor(brb.w0(null, i2, false));
+            textView3.setText(uw3.m(str, textView3.getPaint().getFontMetricsInt(), false, null, 0));
+            op7.i(textView3);
+            textView3.setGravity(51);
+            linearLayout.addView(textView3, dve.t(-2, -2, 51, 23, 15, 23, 0));
         }
-        matrix.set(ldcVar.j);
-        ArrayList arrayList = ldcVar.b;
-        for (int i = 0; i < arrayList.size(); i++) {
-            Object obj = arrayList.get(i);
-            if (obj instanceof ldc) {
-                this.b.add(new ldc((ldc) obj, qsVar));
-            } else {
-                if (obj instanceof kdc) {
-                    kdc kdcVar = (kdc) obj;
-                    kdc kdcVar2 = new kdc(kdcVar);
-                    kdcVar2.e = 0.0f;
-                    kdcVar2.g = 1.0f;
-                    kdcVar2.h = 1.0f;
-                    kdcVar2.i = 0.0f;
-                    kdcVar2.j = 1.0f;
-                    kdcVar2.k = 0.0f;
-                    kdcVar2.l = Paint.Cap.BUTT;
-                    kdcVar2.m = Paint.Join.MITER;
-                    kdcVar2.n = 4.0f;
-                    kdcVar2.d = kdcVar.d;
-                    kdcVar2.e = kdcVar.e;
-                    kdcVar2.g = kdcVar.g;
-                    kdcVar2.f = kdcVar.f;
-                    kdcVar2.c = kdcVar.c;
-                    kdcVar2.h = kdcVar.h;
-                    kdcVar2.i = kdcVar.i;
-                    kdcVar2.j = kdcVar.j;
-                    kdcVar2.k = kdcVar.k;
-                    kdcVar2.l = kdcVar.l;
-                    kdcVar2.m = kdcVar.m;
-                    kdcVar2.n = kdcVar.n;
-                    jdcVar = kdcVar2;
-                } else {
-                    if (!(obj instanceof jdc)) {
-                        grb.i("Unknown object in the tree!");
-                        throw null;
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, hm.e1(), 83);
+        layoutParams.bottomMargin = hm.L(130.0f);
+        View view = new View(context);
+        this.o1 = view;
+        view.setBackgroundColor(brb.w0(null, brb.V5, false));
+        view.setAlpha(0.0f);
+        view.setTag(1);
+        ebbVar.addView(view, layoutParams);
+        c61 c61Var = new c61(null, context, true);
+        File g = a.a.g();
+        if (g != null) {
+            c61Var.i(nd6.a0(null, null, 2131754186, new Object[0]), false, true);
+            c61Var.setOnClickListener(new jmb((Object) this, (Object) g, (byte) 8));
+        } else {
+            c61Var.i(nd6.a0(null, null, 2131754188, new Object[0]), false, true);
+            c61Var.setOnClickListener(new View.OnClickListener(this) { // from class: jdc
+                public final /* synthetic */ ldc b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view2) {
+                    byte b3 = b;
+                    ldc ldcVar = this.b;
+                    switch (b3) {
+                        case 0:
+                            ((ApplicationLoaderImpl) a.a).getClass();
+                            pi0.e().b(false);
+                            ldcVar.dismiss();
+                            break;
+                        default:
+                            ldcVar.dismiss();
+                            break;
                     }
-                    jdcVar = new jdc((jdc) obj);
                 }
-                this.b.add(jdcVar);
-                Object obj2 = jdcVar.b;
-                if (obj2 != null) {
-                    qsVar.put(obj2, jdcVar);
+            });
+        }
+        ebbVar.addView(c61Var, dve.d(-1, 48.0f, 87, 20.0f, 0.0f, 20.0f, 60.0f));
+        c61 c61Var2 = new c61(null, context, false);
+        c61Var2.i(nd6.M0(2131754185, null), false, true);
+        c61Var2.setOnClickListener(new View.OnClickListener(this) { // from class: jdc
+            public final /* synthetic */ ldc b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view2) {
+                byte b3 = b2;
+                ldc ldcVar = this.b;
+                switch (b3) {
+                    case 0:
+                        ((ApplicationLoaderImpl) a.a).getClass();
+                        pi0.e().b(false);
+                        ldcVar.dismiss();
+                        break;
+                    default:
+                        ldcVar.dismiss();
+                        break;
                 }
             }
-        }
+        });
+        ebbVar.addView(c61Var2, dve.d(-1, 48.0f, 87, 20.0f, 4.0f, 20.0f, 8.0f));
     }
 
-    @Override // mdc
-    public final boolean a() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return false;
+    @Override // my0
+    public final boolean D() {
+        return false;
+    }
+
+    public final void E0(boolean z) {
+        Integer num;
+        View view = this.o1;
+        Object tag = view.getTag();
+        if (z) {
+            if (tag == null) {
+                return;
+            } else {
+                num = null;
             }
-            if (((mdc) arrayList.get(i)).a()) {
-                return true;
-            }
-            i++;
+        } else if (tag != null) {
+            return;
+        } else {
+            num = 1;
         }
-    }
-
-    @Override // mdc
-    public final boolean b(int[] iArr) {
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return z;
-            }
-            z |= ((mdc) arrayList.get(i)).b(iArr);
-            i++;
+        view.setTag(num);
+        if (z) {
+            view.setVisibility(0);
         }
-    }
-
-    public final void c() {
-        Matrix matrix = this.j;
-        matrix.reset();
-        matrix.postTranslate(-this.d, -this.e);
-        matrix.postScale(this.f, this.g);
-        matrix.postRotate(this.c, 0.0f, 0.0f);
-        matrix.postTranslate(this.h + this.d, this.i + this.e);
-    }
-
-    public String getGroupName() {
-        return this.k;
-    }
-
-    public Matrix getLocalMatrix() {
-        return this.j;
-    }
-
-    public float getPivotX() {
-        return this.d;
-    }
-
-    public float getPivotY() {
-        return this.e;
-    }
-
-    public float getRotation() {
-        return this.c;
-    }
-
-    public float getScaleX() {
-        return this.f;
-    }
-
-    public float getScaleY() {
-        return this.g;
-    }
-
-    public float getTranslateX() {
-        return this.h;
-    }
-
-    public float getTranslateY() {
-        return this.i;
-    }
-
-    public void setPivotX(float f) {
-        if (f != this.d) {
-            this.d = f;
-            c();
+        AnimatorSet animatorSet = this.n1;
+        if (animatorSet != null) {
+            animatorSet.cancel();
         }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.n1 = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, z ? 1.0f : 0.0f));
+        this.n1.setDuration(150L);
+        this.n1.addListener(new b4a((byte) 13, this, z));
+        this.n1.start();
     }
 
-    public void setPivotY(float f) {
-        if (f != this.e) {
-            this.e = f;
-            c();
+    public final void F0() {
+        View childAt = this.p1.getChildAt(0);
+        int[] iArr = this.r1;
+        childAt.getLocationInWindow(iArr);
+        int max = Math.max(iArr[1] - hm.L(24.0f), 0);
+        if (r0.getMeasuredHeight() + iArr[1] <= this.b.getTranslationY() + (this.c.getMeasuredHeight() - hm.L(113.0f))) {
+            E0(false);
+        } else {
+            E0(true);
         }
-    }
-
-    public void setRotation(float f) {
-        if (f != this.c) {
-            this.c = f;
-            c();
+        if (this.q1 != max) {
+            this.q1 = max;
+            this.m1.invalidate();
         }
-    }
-
-    public void setScaleX(float f) {
-        if (f != this.f) {
-            this.f = f;
-            c();
-        }
-    }
-
-    public void setScaleY(float f) {
-        if (f != this.g) {
-            this.g = f;
-            c();
-        }
-    }
-
-    public void setTranslateX(float f) {
-        if (f != this.h) {
-            this.h = f;
-            c();
-        }
-    }
-
-    public void setTranslateY(float f) {
-        if (f != this.i) {
-            this.i = f;
-            c();
-        }
-    }
-
-    public ldc() {
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        this.j = new Matrix();
-        this.k = null;
     }
 }

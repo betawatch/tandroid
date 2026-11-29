@@ -1,34 +1,57 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ph8 extends kk6 {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ph8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wh8 b;
-
-    public /* synthetic */ ph8(wh8 wh8Var, byte b) {
-        this.a = b;
-        this.b = wh8Var;
+    public ph8(int i, int i2, int i3, int i4, int i5, int i6) {
+        super(i5, i6);
+        if (i5 + i3 > i || i6 + i4 > i2) {
+            no5.i("Crop rectangle does not fit within image data.");
+            throw null;
+        }
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        wh8 wh8Var = this.b;
-        switch (b) {
-            case 0:
-                wh8Var.S.setTranslationY(0.0f);
-                break;
-            case 1:
-                wh8Var.S.setTranslationY(0.0f);
-                break;
-            default:
-                wh8Var.S.setTranslationY(0.0f);
-                wh8Var.m0();
-                break;
+    @Override // kk6
+    public final byte[] a() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        if (i == i3 && i2 == this.d) {
+            return null;
         }
+        int i4 = i * i2;
+        byte[] bArr = new byte[i4];
+        int i5 = (this.f * i3) + this.e;
+        if (i == i3) {
+            System.arraycopy(null, i5, bArr, 0, i4);
+            throw null;
+        }
+        if (i2 <= 0) {
+            return bArr;
+        }
+        System.arraycopy(null, i5, bArr, 0, i);
+        throw null;
+    }
+
+    @Override // kk6
+    public final byte[] b(int i, byte[] bArr) {
+        if (i < 0 || i >= this.b) {
+            throw new IllegalArgumentException(mk9.k(i, "Requested row is outside the image: "));
+        }
+        int i2 = this.a;
+        if (bArr == null || bArr.length < i2) {
+            bArr = new byte[i2];
+        }
+        System.arraycopy(null, ((i + this.f) * this.c) + this.e, bArr, 0, i2);
+        throw null;
     }
 }

@@ -1,39 +1,38 @@
 // default package
 
-import java.util.Locale;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public enum dub extends rwb {
-    public dub() {
-        super("RcdataLessthanSign", 10);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class dub extends FrameLayout {
+    public TextView a;
+    public ImageView b;
+    public boolean c;
+
+    public final void a(String str, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.setVisibility(z ? 0 : 4);
+        this.c = z2;
     }
 
-    @Override // rwb
-    public final void c(bub bubVar, ik1 ik1Var) {
-        if (ik1Var.m('/')) {
-            bubVar.e();
-            bubVar.a(rwb.w);
-            return;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c) {
+            canvas.drawLine(nd6.a0 ? 0.0f : hm.L(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (nd6.a0 ? hm.L(20.0f) : 0), getMeasuredHeight() - 1, brb.j0);
         }
-        if (ik1Var.o() && bubVar.o != null) {
-            String str = "</" + bubVar.o;
-            Locale locale = Locale.ENGLISH;
-            String lowerCase = str.toLowerCase(locale);
-            String upperCase = str.toUpperCase(locale);
-            if (ik1Var.p(lowerCase) <= -1 && ik1Var.p(upperCase) <= -1) {
-                wtb d = bubVar.d(false);
-                String str2 = bubVar.o;
-                d.e = str2;
-                d.f = str2 != null ? str2.toLowerCase(locale) : "";
-                bubVar.i = d;
-                bubVar.k();
-                ik1Var.q();
-                bubVar.c = rwb.a;
-                return;
-            }
-        }
-        bubVar.h("<");
-        bubVar.c = rwb.c;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(50.0f) + (this.c ? 1 : 0), TLObject.FLAG_30));
+    }
+
+    public void setTypeChecked(boolean z) {
+        this.b.setVisibility(z ? 0 : 4);
     }
 }

@@ -1,39 +1,42 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class av4 {
-    public final List a;
-    public final boolean b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class av4 extends df0 {
+    public final /* synthetic */ byte H;
 
-    public av4(List list, boolean z) {
-        this.a = list;
-        this.b = z;
-        if (list.isEmpty()) {
-            lq5.j("credentialOptions should not be empty");
-            throw null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ av4(Context context, byte b) {
+        super(context);
+        this.H = b;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.H) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                setMeasuredDimension(size, size);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-        if (list.size() > 1) {
-            List list2 = list;
-            int i = 0;
-            if (!(list2 instanceof Collection) || !list2.isEmpty()) {
-                Iterator it = list2.iterator();
-                while (it.hasNext()) {
-                    if ((((j23) it.next()) instanceof cv4) && (i = i + 1) < 0) {
-                        throw new ArithmeticException("Count overflow has happened.");
-                    }
-                }
-            }
-            if (i > 0 && i != this.a.size()) {
-                lq5.j("Digital Credential Option cannot be used with other credential option.");
-                throw null;
-            }
-            for (j23 j23Var : this.a) {
-            }
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        switch (this.H) {
+            case 1:
+                super.setAlpha(f);
+                setVisibility(f > 0.0f ? 0 : 4);
+                break;
+            default:
+                super.setAlpha(f);
+                break;
         }
     }
 }

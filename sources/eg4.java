@@ -1,214 +1,187 @@
 // default package
 
-import android.util.SparseIntArray;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class eg4 extends iu5 {
-    public final /* synthetic */ byte e = 0;
-    public final Runnable f = new lw3(this, (byte) 23);
-    public final /* synthetic */ Object g;
+public final class eg4 extends nz0 {
+    public int S1;
+    public final ee7 T1;
+    public final ArrayList U1;
+    public final FrameLayout V1;
+    public dg4 W1;
+    public final TextView X1;
+    public final ArrayList Y1;
+    public final ArrayList Z1;
 
-    public eg4(FiltersSetupActivity filtersSetupActivity) {
-        this.g = filtersSetupActivity;
+    public eg4(e eVar, ee7 ee7Var, ArrayList arrayList) {
+        super(eVar, false);
+        ArrayList arrayList2 = new ArrayList();
+        this.U1 = arrayList2;
+        this.Y1 = new ArrayList();
+        this.Z1 = new ArrayList();
+        this.T1 = ee7Var;
+        if (arrayList != null) {
+            arrayList2.addAll(arrayList);
+        }
+        d1(false);
+        this.o1.setTitle(a1(null));
+        K(brb.w0(null, brb.h5, false));
+        this.S1 = this.H0;
+        TextView textView = new TextView(getContext());
+        this.X1 = textView;
+        textView.setTextSize(1, 14.0f);
+        asb.X(textView, brb.Ji, null);
+        textView.setTypeface(hm.o());
+        textView.setBackground(sqb.f(brb.Fi, 8.0f));
+        textView.setText(nd6.M0(2131750574, null));
+        textView.setGravity(17);
+        textView.setOnClickListener(new jg3(this, (byte) 12));
+        FrameLayout.LayoutParams d = dve.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 10.0f);
+        int i = d.leftMargin;
+        int i2 = this.u0;
+        d.leftMargin = i + i2;
+        d.rightMargin += i2;
+        this.b.addView(textView, d);
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.V1 = frameLayout;
+        this.b.addView(frameLayout, dve.d(-1, 100.0f, 80, 6.0f, 0.0f, 6.0f, 0.0f));
+        c1();
     }
 
-    @Override // iu5
-    public final void a(RecyclerView recyclerView, f89 f89Var) {
-        switch (this.e) {
-            case 0:
-                super.a(recyclerView, f89Var);
-                View view = f89Var.a;
-                view.setPressed(false);
-                view.setBackground(null);
-                view.setTag(R.id.dragging, null);
+    public static void b1(e eVar, ee7 ee7Var, zw3 zw3Var) {
+        long currentTimeMillis = System.currentTimeMillis();
+        TL_chatlists.TL_chatlists_getExportedInvites tL_chatlists_getExportedInvites = new TL_chatlists.TL_chatlists_getExportedInvites();
+        TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
+        tL_chatlists_getExportedInvites.chatlist = tL_inputChatlistDialogFilter;
+        tL_inputChatlistDialogFilter.filter_id = ee7Var.a;
+        eVar.getConnectionsManager().sendRequest(tL_chatlists_getExportedInvites, new fu0((Object) eVar, (Object) ee7Var, (Object) zw3Var, currentTimeMillis, (byte) 1));
+    }
+
+    @Override // nz0
+    public final t99 H0(u99 u99Var) {
+        dg4 dg4Var = new dg4(this);
+        this.W1 = dg4Var;
+        return dg4Var;
+    }
+
+    @Override // nz0
+    public final CharSequence K0() {
+        return a1(null);
+    }
+
+    @Override // nz0
+    public final void Q0(rpa rpaVar) {
+        u99 u99Var = this.n1;
+        u99Var.setOverScrollMode(2);
+        u99Var.setOnItemClickListener(new u(this, (byte) 29));
+        hd3 hd3Var = new hd3();
+        hd3Var.m = false;
+        hd3Var.C = false;
+        hd3Var.o(r53.h);
+        hd3Var.n(350L);
+        u99Var.setItemAnimator(hd3Var);
+    }
+
+    public final void Z0() {
+        ee7 ee7Var;
+        e eVar;
+        ArrayList<TLRPC.InputPeer> arrayList = new ArrayList<>();
+        int i = 0;
+        while (true) {
+            ee7Var = this.T1;
+            int size = ee7Var.h.size();
+            eVar = this.r1;
+            if (i >= size) {
                 break;
-            default:
-                super.a(recyclerView, f89Var);
-                View view2 = f89Var.a;
-                view2.setPressed(false);
-                view2.setTag(R.id.dragging, null);
-                if (view2 instanceof eh4) {
-                    ((eh4) view2).setDragging(false);
-                    break;
-                }
-                break;
+            }
+            long longValue = ((Long) ee7Var.h.get(i)).longValue();
+            if (longValue < 0 && rg4.j0(eVar.getMessagesController().N0(Long.valueOf(-longValue)))) {
+                arrayList.add(eVar.getMessagesController().k1(longValue));
+            }
+            i++;
+        }
+        if (arrayList.isEmpty()) {
+            dismiss();
+            eVar.presentFragment(new nf4(ee7Var, null));
+            return;
+        }
+        TL_chatlists.TL_chatlists_exportChatlistInvite tL_chatlists_exportChatlistInvite = new TL_chatlists.TL_chatlists_exportChatlistInvite();
+        TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
+        tL_chatlists_exportChatlistInvite.chatlist = tL_inputChatlistDialogFilter;
+        tL_inputChatlistDialogFilter.filter_id = ee7Var.a;
+        tL_chatlists_exportChatlistInvite.peers = arrayList;
+        tL_chatlists_exportChatlistInvite.title = "";
+        eVar.getConnectionsManager().sendRequest(tL_chatlists_exportChatlistInvite, new zf(this, (byte) 27));
+    }
+
+    public final CharSequence a1(osa osaVar) {
+        Object obj;
+        ee7 ee7Var = this.T1;
+        if (ee7Var != null) {
+            Paint.FontMetricsInt fontMetricsInt = osaVar == null ? null : osaVar.getPaint().getFontMetricsInt();
+            obj = s67.A5(uw3.m(new SpannableStringBuilder(ee7Var.b), fontMetricsInt, false, null, 0), ee7Var.c, fontMetricsInt, false);
+        } else {
+            obj = "";
+        }
+        return nd6.V(null, null, 2131750571, obj);
+    }
+
+    public final void c1() {
+        ArrayList arrayList = this.U1;
+        this.X1.setVisibility(arrayList.isEmpty() ? 0 : 8);
+        this.n1.setPadding(hm.L(6.0f), 0, hm.L(6.0f), arrayList.isEmpty() ? hm.L(68.0f) : 0);
+    }
+
+    public final void d1(boolean z) {
+        ArrayList arrayList = this.Y1;
+        arrayList.clear();
+        ArrayList arrayList2 = this.Z1;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        ig4 ig4Var = new ig4(0, false);
+        ig4Var.d = null;
+        arrayList2.add(ig4Var);
+        ArrayList arrayList3 = this.U1;
+        if (!arrayList3.isEmpty()) {
+            arrayList2.add(ig4.d(null));
+            arrayList2.add(new ig4(8, false));
+            for (int i = 0; i < arrayList3.size(); i++) {
+                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = (TL_chatlists.TL_exportedChatlistInvite) arrayList3.get(i);
+                ig4 ig4Var2 = new ig4(7, false);
+                ig4Var2.m = tL_exportedChatlistInvite;
+                arrayList2.add(ig4Var2);
+            }
+        }
+        dg4 dg4Var = this.W1;
+        if (dg4Var != null) {
+            if (z) {
+                dg4Var.E(arrayList, arrayList2);
+            } else {
+                this.n1.getAdapter().f();
+            }
         }
     }
 
-    @Override // iu5
-    public final int f(RecyclerView recyclerView, f89 f89Var) {
-        switch (this.e) {
-            case 0:
-                fg4 fg4Var = (fg4) this.g;
-                return (!uc7.s1(yac.t0).M3() || (fg4Var.n && !(f89Var.b() == 0 && ((bg4) fg4Var.h.get(0)).e && !yac.h(yac.t0).p()))) ? iu5.m(12, 0) : iu5.m(0, 0);
-            default:
-                return f89Var.f != 2 ? iu5.m(0, 0) : iu5.m(3, 0);
+    @Override // my0
+    public final void q0() {
+        int w0;
+        super.q0();
+        try {
+            if (this.H0 != this.S1 || (w0 = brb.w0(null, brb.h5, false)) == this.H0) {
+                return;
+            }
+            K(w0);
+            this.S1 = this.H0;
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
-    }
-
-    @Override // iu5
-    public final boolean l() {
-        switch (this.e) {
-            case 0:
-                return ((fg4) this.g).n;
-            default:
-                return true;
-        }
-    }
-
-    @Override // iu5
-    public final boolean o(RecyclerView recyclerView, f89 f89Var, f89 f89Var2) {
-        ac7 ac7Var;
-        ac7 ac7Var2;
-        byte b = this.e;
-        Object obj = this.g;
-        switch (b) {
-            case 0:
-                if (!uc7.s1(yac.t0).M3() || ((f89Var.b() != 0 && f89Var2.b() != 0) || yac.h(yac.t0).p())) {
-                    t20 t20Var = ((fg4) obj).J;
-                    int b2 = f89Var.b();
-                    int b3 = f89Var2.b();
-                    fg4 fg4Var = (fg4) t20Var.e;
-                    ArrayList arrayList = fg4Var.h;
-                    SparseIntArray sparseIntArray = fg4Var.m0;
-                    int size = arrayList.size();
-                    if (b2 >= 0 && b3 >= 0 && b2 < size && b3 < size) {
-                        ArrayList T0 = uc7.s1(yac.t0).T0();
-                        ac7 ac7Var3 = (ac7) T0.get(b2);
-                        ac7 ac7Var4 = (ac7) T0.get(b3);
-                        int i = ac7Var3.f;
-                        ac7Var3.f = ac7Var4.f;
-                        ac7Var4.f = i;
-                        T0.set(b2, ac7Var4);
-                        T0.set(b3, ac7Var3);
-                        bg4 bg4Var = (bg4) arrayList.get(b2);
-                        bg4 bg4Var2 = (bg4) arrayList.get(b3);
-                        int i2 = bg4Var.a;
-                        bg4Var.a = bg4Var2.a;
-                        bg4Var2.a = i2;
-                        int i3 = sparseIntArray.get(b2);
-                        sparseIntArray.put(b2, sparseIntArray.get(b3));
-                        sparseIntArray.put(b3, i3);
-                        fg4Var.K.p(bg4Var2.a, bg4Var.a);
-                        int i4 = fg4Var.L;
-                        if (i4 == b2) {
-                            fg4Var.L = b3;
-                            fg4Var.M = bg4Var.a;
-                        } else if (i4 == b3) {
-                            fg4Var.L = b2;
-                            fg4Var.M = bg4Var2.a;
-                        }
-                        int i5 = fg4Var.s0;
-                        if (i5 == b2) {
-                            fg4Var.s0 = b3;
-                            fg4Var.t0 = bg4Var.a;
-                        } else if (i5 == b3) {
-                            fg4Var.s0 = b2;
-                            fg4Var.t0 = bg4Var2.a;
-                        }
-                        arrayList.set(b2, bg4Var2);
-                        arrayList.set(b3, bg4Var);
-                        fg4Var.o();
-                        fg4Var.E = true;
-                        fg4Var.G.setItemAnimator(fg4Var.u0);
-                        t20Var.j(b2, b3);
-                    }
-                    break;
-                }
-                break;
-            default:
-                if (f89Var.f == f89Var2.f) {
-                    ih4 ih4Var = ((FiltersSetupActivity) obj).b;
-                    int b4 = f89Var.b();
-                    int b5 = f89Var2.b();
-                    FiltersSetupActivity filtersSetupActivity = ih4Var.e;
-                    int i6 = filtersSetupActivity.r;
-                    ArrayList arrayList2 = filtersSetupActivity.n;
-                    if (b4 >= i6 && b5 >= i6) {
-                        gh4 gh4Var = (gh4) arrayList2.get(b4);
-                        gh4 gh4Var2 = (gh4) arrayList2.get(b5);
-                        if (gh4Var != null && gh4Var2 != null && (ac7Var = gh4Var.d) != null && (ac7Var2 = gh4Var2.d) != null) {
-                            int i7 = ac7Var.f;
-                            ac7Var.f = ac7Var2.f;
-                            ac7Var2.f = i7;
-                            ArrayList arrayList3 = filtersSetupActivity.getMessagesController().G0;
-                            try {
-                                arrayList3.set(b4 - filtersSetupActivity.r, gh4Var2.d);
-                                arrayList3.set(b5 - filtersSetupActivity.r, gh4Var.d);
-                            } catch (Exception unused) {
-                            }
-                            filtersSetupActivity.e = true;
-                            filtersSetupActivity.f0(true);
-                        }
-                    }
-                    break;
-                }
-                break;
-        }
-        return true;
-    }
-
-    @Override // iu5
-    public final void q(f89 f89Var, int i) {
-        byte b = this.e;
-        Object obj = this.g;
-        Runnable runnable = this.f;
-        switch (b) {
-            case 0:
-                lw3 lw3Var = (lw3) runnable;
-                fg4 fg4Var = (fg4) obj;
-                if (i != 0) {
-                    fg4Var.G.K0(false);
-                    f89Var.a.setPressed(true);
-                    yob.h(fg4Var.d0, fg4Var.a, f89Var.a);
-                } else {
-                    hl.r(lw3Var);
-                    hl.d3(lw3Var, 320L);
-                }
-                if (f89Var != null) {
-                    f89Var.a.setTag(R.id.dragging, i == 2 ? Boolean.TRUE : null);
-                    break;
-                }
-                break;
-            default:
-                lw3 lw3Var2 = (lw3) runnable;
-                if (i != 0) {
-                    ((FiltersSetupActivity) obj).a.K0(false);
-                    f89Var.a.setPressed(true);
-                } else {
-                    hl.r(lw3Var2);
-                    hl.d3(lw3Var2, 320L);
-                }
-                if (f89Var != null) {
-                    View view = f89Var.a;
-                    view.setTag(R.id.dragging, i == 2 ? Boolean.TRUE : null);
-                    if (view instanceof eh4) {
-                        ((eh4) view).setDragging(i == 2);
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // iu5
-    public final void r(f89 f89Var) {
-        byte b = this.e;
-    }
-
-    public eg4(fg4 fg4Var) {
-        this.g = fg4Var;
-    }
-
-    private final void u(f89 f89Var) {
-    }
-
-    private final void v(f89 f89Var) {
     }
 }

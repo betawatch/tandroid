@@ -1,62 +1,53 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class mn5 {
-    public String a;
-    public final boolean b;
-    public Bitmap c;
-    public Drawable d;
-    public int e;
+public final class mn5 implements wh7 {
+    public final byte[] a;
+    public final String b;
+    public final String c;
 
-    public mn5(Bitmap bitmap, String str, int i) {
-        this.c = bitmap;
-        this.a = str;
-        this.e = i;
+    public mn5(byte[] bArr, String str, String str2) {
+        this.a = bArr;
+        this.b = str;
+        this.c = str2;
+    }
+
+    @Override // wh7
+    public final np4 a() {
+        return null;
+    }
+
+    @Override // wh7
+    public final void b(jv6 jv6Var) {
+        String str = this.b;
         if (str != null) {
-            in5.z().D(this.a);
+            jv6Var.a = str;
         }
     }
 
-    public final void a() {
-        Bitmap bitmap;
-        if (this.a == null) {
-            if (this.b && (bitmap = this.c) != null) {
-                bitmap.recycle();
-            }
-            this.c = null;
-            this.d = null;
-            return;
-        }
-        boolean l = in5.z().l(this.a);
-        if (!in5.z().F(this.a, false) && l) {
-            Bitmap bitmap2 = this.c;
-            if (bitmap2 != null) {
-                bitmap2.recycle();
-            } else {
-                Drawable drawable = this.d;
-                if (drawable != null) {
-                    if (drawable instanceof b29) {
-                        ((b29) drawable).x(false);
-                    } else if (drawable instanceof lm) {
-                        ((lm) drawable).u();
-                    } else if (drawable instanceof BitmapDrawable) {
-                        ((BitmapDrawable) drawable).getBitmap().recycle();
-                    }
-                }
-            }
-        }
-        this.a = null;
-        this.c = null;
-        this.d = null;
+    @Override // wh7
+    public final byte[] c() {
+        return null;
     }
 
-    public mn5(Bitmap bitmap) {
-        this.c = bitmap;
-        this.b = true;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || mn5.class != obj.getClass()) {
+            return false;
+        }
+        return Arrays.equals(this.a, ((mn5) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return mk9.l(yqb.l("ICY: title=\"", this.b, "\", url=\"", this.c, "\", rawMetadata.length=\""), this.a.length, "\"");
     }
 }

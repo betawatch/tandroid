@@ -1,61 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class sa0 {
-    public final String a;
-    public final long b;
+    public static final sa0 f = new sa0(10485760, op7.d3, 10000, 81920, 604800000);
+    public final long a;
+    public final int b;
     public final int c;
+    public final long d;
+    public final int e;
 
-    public sa0(String str, long j, int i) {
-        this.a = str;
-        this.b = j;
-        this.c = i;
+    public sa0(long j, int i, int i2, int i3, long j2) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = j2;
+        this.e = i3;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof sa0)) {
-            return false;
-        }
-        sa0 sa0Var = (sa0) obj;
-        String str = sa0Var.a;
-        String str2 = this.a;
-        if (str2 == null) {
-            if (str != null) {
-                return false;
+        if (obj instanceof sa0) {
+            sa0 sa0Var = (sa0) obj;
+            if (this.a == sa0Var.a && this.b == sa0Var.b && this.c == sa0Var.c && this.d == sa0Var.d && this.e == sa0Var.e) {
+                return true;
             }
-        } else if (!str2.equals(str)) {
-            return false;
         }
-        if (this.b != sa0Var.b) {
-            return false;
-        }
-        int i = sa0Var.c;
-        int i2 = this.c;
-        return i2 == 0 ? i == 0 : ik8.c(i2, i);
+        return false;
     }
 
     public final int hashCode() {
-        String str = this.a;
-        int hashCode = str == null ? 0 : str.hashCode();
-        long j = this.b;
-        int i = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        int i2 = this.c;
-        return i ^ (i2 != 0 ? ik8.F(i2) : 0);
+        long j = this.a;
+        int i = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003;
+        long j2 = this.d;
+        return ((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("TokenResult{token=");
+        StringBuilder sb = new StringBuilder("EventStoreConfig{maxStorageSizeInBytes=");
         sb.append(this.a);
-        sb.append(", tokenExpirationTimestamp=");
+        sb.append(", loadBatchSize=");
         sb.append(this.b);
-        sb.append(", responseCode=");
-        int i = this.c;
-        sb.append(i != 1 ? i != 2 ? i != 3 ? "null" : "AUTH_ERROR" : "BAD_CONFIG" : "OK");
-        sb.append("}");
-        return sb.toString();
+        sb.append(", criticalSectionEnterTimeoutMs=");
+        sb.append(this.c);
+        sb.append(", eventCleanUpAge=");
+        sb.append(this.d);
+        sb.append(", maxBlobByteSizePerRow=");
+        return mk9.l(sb, this.e, "}");
     }
 }

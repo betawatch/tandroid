@@ -1,43 +1,96 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class hdf extends ljf {
-    private static final hdf zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private int zzi;
-    private int zzj;
-    private boolean zzk;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.StrictMode;
+import java.util.HashMap;
+import java.util.Iterator;
 
-    static {
-        hdf hdfVar = new hdf();
-        zzb = hdfVar;
-        ljf.e(hdf.class, hdfVar);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class hdf implements ServiceConnection {
+    public final HashMap a = new HashMap();
+    public byte b = 2;
+    public boolean c;
+    public IBinder d;
+    public final xaf e;
+    public ComponentName f;
+    public final /* synthetic */ jhf h;
+
+    public hdf(jhf jhfVar, xaf xafVar) {
+        this.h = jhfVar;
+        this.e = xafVar;
     }
 
-    @Override // ljf
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final cu2 a(String str) {
+        try {
+            Intent a = bfd.a(this.h.b, this.e);
+            this.b = (byte) 3;
+            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
+            if (Build.VERSION.SDK_INT >= 31) {
+                StrictMode.setVmPolicy(hpd.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
+            }
+            try {
+                jhf jhfVar = this.h;
+                p15 p15Var = jhfVar.d;
+                Context context = jhfVar.b;
+                xaf xafVar = this.e;
+                boolean L = p15Var.L(context, str, a, this, 4225);
+                this.c = L;
+                if (L) {
+                    jhfVar.c.sendMessageDelayed(jhfVar.c.obtainMessage(1, xafVar), jhfVar.f);
+                    return cu2.f;
+                }
+                this.b = (byte) 2;
+                try {
+                    jhfVar.d.K(jhfVar.b, this);
+                } catch (IllegalArgumentException unused) {
+                }
+                return new cu2(16, null, null);
+            } finally {
+                StrictMode.setVmPolicy(vmPolicy);
+            }
+        } catch (qed e) {
+            return e.a;
         }
-        if (i2 == 2) {
-            z3f z3fVar = z3f.w;
-            return new ilf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", z3fVar, "zzj", z3fVar, "zzk"});
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onBindingDied(ComponentName componentName) {
+        onServiceDisconnected(componentName);
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        jhf jhfVar = this.h;
+        synchronized (jhfVar.a) {
+            jhfVar.c.removeMessages(1, this.e);
+            this.d = iBinder;
+            this.f = componentName;
+            Iterator it = this.a.values().iterator();
+            while (it.hasNext()) {
+                ((ServiceConnection) it.next()).onServiceConnected(componentName, iBinder);
+            }
+            this.b = (byte) 1;
         }
-        if (i2 == 3) {
-            return new hdf();
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        jhf jhfVar = this.h;
+        synchronized (jhfVar.a) {
+            jhfVar.c.removeMessages(1, this.e);
+            this.d = null;
+            this.f = componentName;
+            Iterator it = this.a.values().iterator();
+            while (it.hasNext()) {
+                ((ServiceConnection) it.next()).onServiceDisconnected(componentName);
+            }
+            this.b = (byte) 2;
         }
-        if (i2 == 4) {
-            return new lde(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

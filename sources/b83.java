@@ -1,26 +1,36 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class b83 extends ax2 {
-    public o83 a;
-    public xj7 b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ o83 d;
-    public int e;
+public final class b83 {
+    public final a83 a;
+    public final a83 b;
+    public final double c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b83(o83 o83Var, ax2 ax2Var) {
-        super(ax2Var);
-        this.d = o83Var;
+    public b83(a83 a83Var, a83 a83Var2, double d) {
+        this.a = a83Var;
+        this.b = a83Var2;
+        this.c = d;
     }
 
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.b(this);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof b83)) {
+            return false;
+        }
+        b83 b83Var = (b83) obj;
+        return this.a == b83Var.a && this.b == b83Var.b && Double.compare(this.c, b83Var.c) == 0;
+    }
+
+    public final int hashCode() {
+        int hashCode = (this.b.hashCode() + (this.a.hashCode() * 31)) * 31;
+        long doubleToLongBits = Double.doubleToLongBits(this.c);
+        return hashCode + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
+    }
+
+    public final String toString() {
+        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
     }
 }

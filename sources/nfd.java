@@ -1,42 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class nfd {
-    public static final String[] a = {"audio/mpeg-L1", "audio/mpeg-L2", "audio/mpeg"};
-    public static final int[] b = {44100, 48000, 32000};
-    public static final int[] c = {32000, 64000, 96000, 128000, 160000, 192000, 224000, 256000, 288000, 320000, 352000, 384000, 416000, 448000};
-    public static final int[] d = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000, 176000, 192000, 224000, 256000};
-    public static final int[] e = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000, 384000};
-    public static final int[] f = {32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000};
-    public static final int[] g = {8000, oc1.AUDIO_CONTENT_SAMPLING_RATE, 24000, 32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000};
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public static int a(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
-            return -1;
-        }
-        int i6 = b[i5];
-        if (i2 == 2) {
-            i6 /= 2;
-        } else if (i2 == 0) {
-            i6 /= 4;
-        }
-        int i7 = (i >>> 9) & 1;
-        if (i3 == 3) {
-            return qu6.y(i2 == 3 ? c[i4 - 1] : d[i4 - 1], 12, i6, i7) << 2;
-        }
-        int i8 = i2 == 3 ? i3 == 2 ? e[i4 - 1] : f[i4 - 1] : g[i4 - 1];
-        int i9 = jn7.Z1;
-        if (i2 == 3) {
-            return qu6.y(i8, jn7.Z1, i6, i7);
-        }
-        if (i3 == 1) {
-            i9 = 72;
-        }
-        return qu6.y(i9, i8, i6, i7);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class nfd extends c4 {
+    public static final Parcelable.Creator<nfd> CREATOR = new vcd(20);
+    public final String a;
+    public final String b;
+    public final int c;
+    public final int d;
+
+    public nfd(int i, int i2, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = i2;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.l(parcel, 2, this.a);
+        m1f.l(parcel, 3, this.b);
+        m1f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        m1f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        m1f.s(parcel, r);
     }
 }

@@ -1,39 +1,93 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class qp4 implements Runnable {
-    public final /* synthetic */ FragmentContextView a;
+public final class qp4 extends URLSpan {
+    public static final /* synthetic */ int e = 0;
+    public final String a;
+    public final TLRPC.TL_messageEntityFormattedDate b;
+    public final spb c;
+    public final boolean d;
 
-    public qp4(FragmentContextView fragmentContextView) {
-        this.a = fragmentContextView;
+    public qp4(qp4 qp4Var, boolean z) {
+        super(qp4Var.a);
+        this.a = qp4Var.a;
+        this.b = qp4Var.b;
+        this.c = qp4Var.c;
+        this.d = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        FragmentContextView fragmentContextView = this.a;
-        e eVar = fragmentContextView.h;
-        if (fragmentContextView.g0 == null || !(eVar instanceof zu1)) {
-            fragmentContextView.l0 = false;
-            return;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r4v0 */
+    /* JADX WARN: Type inference failed for: r4v1 */
+    /* JADX WARN: Type inference failed for: r4v2 */
+    /* JADX WARN: Type inference failed for: r4v3, types: [android.text.SpannableStringBuilder] */
+    /* JADX WARN: Type inference failed for: r4v4 */
+    /* JADX WARN: Type inference failed for: r4v5 */
+    public static CharSequence a(CharSequence charSequence, boolean z) {
+        if (charSequence instanceof Spanned) {
+            Spanned spanned = (Spanned) charSequence;
+            qp4[] qp4VarArr = (qp4[]) spanned.getSpans(0, spanned.length(), qp4.class);
+            int length = qp4VarArr.length;
+            ?? r4 = 0;
+            int i = 0;
+            while (i < length) {
+                qp4 qp4Var = qp4VarArr[i];
+                TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = qp4Var.b;
+                if (tL_messageEntityFormattedDate.flags != 0 && (qp4Var.d != z || (z && tL_messageEntityFormattedDate.relative))) {
+                    if (r4 == 0) {
+                        charSequence = new SpannableStringBuilder(spanned);
+                        r4 = charSequence;
+                    }
+                    int spanStart = r4.getSpanStart(qp4Var);
+                    int spanEnd = r4.getSpanEnd(qp4Var);
+                    if (spanStart >= 0 && spanEnd >= spanStart) {
+                        String A = z ? nd6.A(qp4Var.b, System.currentTimeMillis(), Locale.getDefault(), false) : qp4Var.a;
+                        r4.removeSpan(qp4Var);
+                        r4.replace(spanStart, spanEnd, A);
+                        r4.setSpan(new qp4(qp4Var, z), spanStart, A.length() + spanStart, 33);
+                    }
+                }
+                i++;
+                r4 = r4;
+            }
         }
-        vc2 groupCall = fragmentContextView.n.getGroupCall();
-        if (groupCall == null || !groupCall.k()) {
-            fragmentContextView.h0 = false;
-            fragmentContextView.l0 = false;
-            return;
+        return charSequence;
+    }
+
+    public static CharSequence b(SpannableStringBuilder spannableStringBuilder) {
+        return a(spannableStringBuilder, false);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = textPaint.linkColor;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        spb spbVar = this.c;
+        if (spbVar != null) {
+            spbVar.a(textPaint);
         }
-        int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
-        String G = currentTime >= 86400 ? ob6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]) : hl.j0(currentTime);
-        hn hnVar = fragmentContextView.j0;
-        if (!fragmentContextView.i0) {
-            G = ob6.M0(2131743092, null);
-        }
-        hnVar.t(G, true, true);
-        hl.d3(fragmentContextView.m0, 1000L);
-        fragmentContextView.r.invalidate();
+        textPaint.setUnderlineText(i == color);
+    }
+
+    public qp4(String str, spb spbVar, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate) {
+        super(str);
+        this.a = str;
+        this.b = tL_messageEntityFormattedDate;
+        this.c = spbVar;
+        this.d = false;
+    }
+
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
     }
 }

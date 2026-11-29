@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class j70 implements zq7 {
+public final class j70 implements et7 {
     public static final j70 a = new j70();
+    public static final vb4 b = vb4.c("processName");
+    public static final vb4 c = vb4.c("pid");
+    public static final vb4 d = vb4.c("importance");
+    public static final vb4 e = vb4.c("defaultProcess");
 
-    static {
-        sa4.c("messagingClientEventExtension");
-    }
-
-    @Override // l34
+    @Override // q44
     public final void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        w03 w03Var = (w03) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, ((da0) w03Var).a);
+        da0 da0Var = (da0) w03Var;
+        ft7Var.e(c, da0Var.b);
+        ft7Var.e(d, da0Var.c);
+        ft7Var.d(e, da0Var.d);
     }
 }

@@ -1,50 +1,32 @@
 // default package
 
-import android.view.View;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.GroupCallMessage;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ba5 extends zb3 {
-    public final /* synthetic */ da5 F;
+public final class ba5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ db5 b;
 
-    public ba5(da5 da5Var) {
-        this.F = da5Var;
+    public /* synthetic */ ba5(db5 db5Var, byte b) {
+        this.a = b;
+        this.b = db5Var;
     }
 
-    @Override // zb3
-    public final float A(View view) {
-        return 0.6f;
-    }
-
-    @Override // cma
-    public final void w(f89 f89Var) {
-        w49 w49Var;
-        ca5 ca5Var;
-        da5 da5Var = this.F;
-        aa5 aa5Var = da5Var.T0;
-        int b = f89Var.b();
-        List list = aa5Var.c;
-        GroupCallMessage groupCallMessage = null;
-        if (list != null && b >= 0 && b < list.size()) {
-            groupCallMessage = (GroupCallMessage) aa5Var.c.get(b);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        db5 db5Var = this.b;
+        switch (b) {
+            case 0:
+                db5Var.O1.setVisibility(4);
+                db5Var.P1.setVisibility(4);
+                db5Var.N1.setVisibility(4);
+                break;
+            default:
+                db5Var.a2 = null;
+                break;
         }
-        if (groupCallMessage == null || (w49Var = groupCallMessage.visibleReaction) == null) {
-            return;
-        }
-        View view = f89Var.a;
-        if (!(view instanceof v95) || (ca5Var = da5Var.Y0) == null) {
-            return;
-        }
-        j95 j95Var = ((n75) ca5Var).a;
-        s49 s49Var = new s49(j95Var.getContext(), null, j95Var.D1, (v95) view, null, 0.0f, 0.0f, w49Var, j95Var.a, 1, false);
-        s49.B = s49Var;
-        p49 p49Var = s49Var.i;
-        p49Var.setTag(R.id.parent_tag, 1);
-        j95Var.c.addView(p49Var);
-        s49Var.s = true;
-        s49Var.y = System.currentTimeMillis();
     }
 }

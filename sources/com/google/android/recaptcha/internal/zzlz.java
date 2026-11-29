@@ -4,13 +4,13 @@ import android.os.Build;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class zzlz {
     public static final Map zza() {
-        rx7[] rx7VarArr = {new rx7(-4, zzcd.zzo), new rx7(-12, zzcd.zzp), new rx7(-6, zzcd.zzk), new rx7(-11, zzcd.zzm), new rx7(-13, zzcd.zzq), new rx7(-14, zzcd.zzr), new rx7(-2, zzcd.zzl), new rx7(-7, zzcd.zzs), new rx7(-5, zzcd.zzt), new rx7(-9, zzcd.zzu), new rx7(-8, zzcd.zzE), new rx7(-15, zzcd.zzn), new rx7(-1, zzcd.zzv), new rx7(-3, zzcd.zzx), new rx7(-10, zzcd.zzy)};
-        LinkedHashMap linkedHashMap = new LinkedHashMap(uk6.b(15));
-        uk6.d(linkedHashMap, rx7VarArr);
+        a08[] a08VarArr = {new a08(-4, zzcd.zzo), new a08(-12, zzcd.zzp), new a08(-6, zzcd.zzk), new a08(-11, zzcd.zzm), new a08(-13, zzcd.zzq), new a08(-14, zzcd.zzr), new a08(-2, zzcd.zzl), new a08(-7, zzcd.zzs), new a08(-5, zzcd.zzt), new a08(-9, zzcd.zzu), new a08(-8, zzcd.zzE), new a08(-15, zzcd.zzn), new a08(-1, zzcd.zzv), new a08(-3, zzcd.zzx), new a08(-10, zzcd.zzy)};
+        LinkedHashMap linkedHashMap = new LinkedHashMap(um6.b(15));
+        um6.d(linkedHashMap, a08VarArr);
         int i = Build.VERSION.SDK_INT;
         if (i >= 26) {
             linkedHashMap.put(-16, zzcd.zzw);

@@ -1,62 +1,12 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class mt3 {
+    public static final /* synthetic */ int a = 0;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class mt3 implements TextWatcher {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ xt3 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ ot3 d;
-
-    public mt3(ot3 ot3Var, int i, xt3 xt3Var, boolean z) {
-        this.d = ot3Var;
-        this.a = i;
-        this.b = xt3Var;
-        this.c = z;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        ot3 ot3Var = this.d;
-        boolean z = ot3Var.a;
-        int i = this.a;
-        if (!z) {
-            if (i > 0 && editable != null && editable.length() > i) {
-                ot3Var.a = true;
-                CharSequence subSequence = editable.subSequence(0, i);
-                xt3 xt3Var = this.b;
-                xt3Var.setText(subSequence);
-                xt3Var.setSelection(xt3Var.length());
-                ot3Var.a = false;
-            }
-            ot3Var.b(editable);
+    static {
+        for (int i = 0; i < 4; i++) {
         }
-        if (this.c) {
-            while (true) {
-                int indexOf = editable.toString().indexOf("\n");
-                if (indexOf < 0) {
-                    break;
-                } else {
-                    editable.delete(indexOf, indexOf + 1);
-                }
-            }
-        }
-        hn hnVar = ot3Var.y;
-        if (hnVar == null || i <= 0) {
-            return;
-        }
-        hnVar.a();
-        ot3Var.c();
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

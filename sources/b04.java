@@ -1,114 +1,70 @@
 // default package
 
 import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class b04 extends w04 {
-    public final /* synthetic */ e F0;
-    public final /* synthetic */ boolean G0;
-    public final /* synthetic */ o24 H0;
+public final class b04 extends ux9 {
+    public int h;
+    public boolean n;
+    public float r;
+    public final /* synthetic */ c04 s;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b04(o24 o24Var, Context context, vnb vnbVar, e eVar, boolean z) {
-        super(o24Var, context, vnbVar);
-        this.H0 = o24Var;
-        this.F0 = eVar;
-        this.G0 = z;
-    }
-
-    @Override // xu9
-    public final void j() {
-        c04 c04Var = this.H0.D0;
-        if (c04Var != null) {
-            c04Var.invalidate();
+    public b04(c04 c04Var, Context context) {
+        super(context);
+        this.s = c04Var;
+        boolean z = c04Var.h;
+        this.n = z;
+        this.r = z ? 1.0f : 0.0f;
+        setSmoothScrollingEnabled(true);
+        setHorizontalScrollBarEnabled(false);
+        setVerticalScrollBarEnabled(false);
+        setNestedScrollingEnabled(true);
+        qrb qrbVar = new qrb((byte) 5, context, this);
+        this.b = qrbVar;
+        qrbVar.setOrientation(0);
+        addView(this.b, new FrameLayout.LayoutParams(-2, -1));
+        for (int i = 0; i < 8; i++) {
+            int i2 = c04.e0[i];
+            a04 a04Var = new a04(this, context, c04.f0[i]);
+            a04Var.setContentDescription(c04.f(i));
+            this.b.addView(a04Var);
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // xu9
-    public final void o(int i, int i2) {
-        byte b;
-        o24 o24Var = this.H0;
-        zz3 zz3Var = o24Var.g2;
-        int i3 = o24Var.F1;
-        int i4 = i - i3;
-        int i5 = i2 - i3;
-        int i6 = o24Var.d1;
-        ls6 d0 = ls6.d0(i6);
-        ArrayList arrayList = o24Var.e1;
-        arrayList.add(i5, (TLRPC.TL_messages_stickerSet) arrayList.remove(i4));
-        byte b2 = 0;
-        Collections.sort(d0.t0(0), new jz0(this, (byte) 2));
-        ArrayList arrayList2 = o24Var.F2;
-        if (arrayList2 != null) {
-            arrayList2.clear();
-            o24Var.F2.addAll(arrayList);
+    public final void d(MotionEvent motionEvent) {
+        if (!this.n || this.d) {
+            return;
         }
-        o24Var.C();
-        hl.r(zz3Var);
-        hl.d3(zz3Var, 1500L);
-        ls6 d02 = ls6.d0(i6);
-        d02.Y[0] = ls6.s(d02.H[0]);
-        TLRPC.TL_messages_reorderStickerSets tL_messages_reorderStickerSets = new TLRPC.TL_messages_reorderStickerSets();
-        tL_messages_reorderStickerSets.masks = false;
-        tL_messages_reorderStickerSets.emojis = false;
-        int i7 = o24Var.f0;
-        while (true) {
-            b = 1;
-            if (i7 >= arrayList.size()) {
-                break;
-            } else {
-                i7 = dze.c(i7, 1, ((TLRPC.TL_messages_stickerSet) arrayList.get(i7)).set.id, tL_messages_reorderStickerSets.order);
-            }
-        }
-        ConnectionsManager.getInstance(i6).sendRequest(tL_messages_reorderStickerSets, new xe2(b2));
-        jn7.f(i6).k(jn7.x0, 0, Boolean.TRUE);
-        o24Var.X(true);
-        if (xea.W) {
-            xea.N();
-            e eVar = this.F0;
-            if (eVar != null) {
-                d31.b0(eVar).L(R.raw.filter_reorder, ob6.M0(2131751302, null), ob6.M0(2131751301, null), ob6.N0("Settings"), new yv1(eVar, b)).j();
+        int action = motionEvent.getAction();
+        if (action != 0) {
+            if (action == 1) {
+                this.a = false;
+                return;
+            } else if (action != 2) {
                 return;
             }
-            FrameLayout frameLayout = o24Var.r;
-            if (frameLayout != null) {
-                new d31(frameLayout, o24Var.a2).I(R.raw.filter_reorder, ob6.M0(2131751302, null), ob6.M0(2131751301, null)).j();
-            }
         }
+        this.a = true;
+        if (!this.d) {
+            this.e = -1;
+        }
+        this.s.requestDisallowInterceptTouchEvent(true);
     }
 
-    @Override // xu9
-    public final void p() {
-        o24 o24Var = this.H0;
-        o24Var.Y();
-        c04 c04Var = o24Var.D0;
-        if (c04Var != null) {
-            c04Var.invalidate();
-        }
-        invalidate();
-        p14 p14Var = o24Var.u1;
-        if (p14Var != null) {
-            p14Var.t();
-        }
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hm.U1(this.r, hm.L(30.0f), hm.L(Math.min(5.7f, this.b.getChildCount()) * 32.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(30.0f), TLObject.FLAG_30));
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            if (this.G0) {
-                return;
-            }
-            this.H0.y0.invalidate();
-        }
+    @Override // ux9, android.widget.HorizontalScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        d(motionEvent);
+        return super.onTouchEvent(motionEvent);
     }
 }

@@ -1,163 +1,185 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.media.MediaMetadataRetriever;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class isb {
-    public long a;
-    public volatile long b;
-    public int c;
-    public volatile int f;
-    public volatile int g;
-    public final boolean h;
-    public boolean i;
-    public long j;
-    public Path m;
-    public final /* synthetic */ ksb n;
-    public final ArrayList d = new ArrayList();
-    public boolean k = false;
-    public final Paint l = new Paint(3);
-    public MediaMetadataRetriever e = new MediaMetadataRetriever();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class isb implements jp5, j99, tyc, fe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ stb b;
 
-    public isb(ksb ksbVar, boolean z, final String str, final int i, final int i2, final Long l, final long j, final long j2, final long j3, final Runnable runnable) {
-        this.n = ksbVar;
-        this.h = z;
-        Utilities.i.c(new Runnable() { // from class: gsb
-            /* JADX WARN: Removed duplicated region for block: B:25:0x0087  */
-            /* JADX WARN: Removed duplicated region for block: B:36:0x00e3  */
-            @Override // java.lang.Runnable
-            /*
-                Code decompiled incorrectly, please refer to instructions dump.
-            */
-            public final void run() {
-                int i3;
-                int i4;
-                int i5;
-                isb isbVar = isb.this;
-                String str2 = str;
-                Long l2 = l;
-                long j4 = j2;
-                long j5 = j3;
-                int i6 = i2;
-                long j6 = j;
-                int i7 = i;
-                Runnable runnable2 = runnable;
-                long maxScrollDuration = isbVar.n.getMaxScrollDuration();
-                try {
-                    isbVar.e.setDataSource(str2);
-                    String extractMetadata = isbVar.e.extractMetadata(9);
-                    if (extractMetadata != null) {
-                        maxScrollDuration = Long.parseLong(extractMetadata);
-                        isbVar.a = maxScrollDuration;
-                    }
-                    String extractMetadata2 = isbVar.e.extractMetadata(18);
-                    i5 = extractMetadata2 != null ? Integer.parseInt(extractMetadata2) : 0;
-                    try {
-                        String extractMetadata3 = isbVar.e.extractMetadata(19);
-                        r16 = extractMetadata3 != null ? Integer.parseInt(extractMetadata3) : 0;
-                        String extractMetadata4 = isbVar.e.extractMetadata(24);
-                        if (extractMetadata4 != null) {
-                            int parseInt = Integer.parseInt(extractMetadata4);
-                            if (parseInt == 90 || parseInt == 270) {
-                                int i8 = r16;
-                                r16 = i5;
-                                i5 = i8;
+    public /* synthetic */ isb(stb stbVar, byte b) {
+        this.a = b;
+        this.b = stbVar;
+    }
+
+    @Override // tyc
+    public final void d(int i, int i2) {
+        stb stbVar = this.b;
+        if (stbVar.G1) {
+            stbVar.z0.getBackground();
+            float scaleX = stbVar.D0 != null ? (stbVar.z0.getScaleX() - 1.0f) / (stbVar.A1 - 1.0f) : 1.0f;
+            stbVar.z0.setTranslationX(i * scaleX);
+            stbVar.z0.setTranslationY(i2 * scaleX);
+        }
+    }
+
+    @Override // j99
+    public final void h(float f, float f2, int i, View view) {
+        if (view instanceof bd2) {
+            bd2 bd2Var = (bd2) view;
+            boolean E2 = bd2Var.E2(f);
+            stb stbVar = this.b;
+            if (!E2) {
+                stbVar.d1(2, true);
+            } else if (bd2Var.getMessageObject().O3()) {
+                stbVar.d1(3, true);
+            } else {
+                stbVar.d1(1, true);
+            }
+        }
+    }
+
+    @Override // j99
+    public final boolean u(View view) {
+        return false;
+    }
+
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        byte b = this.a;
+        stb stbVar = this.b;
+        switch (b) {
+            case 3:
+                stbVar.u0.getActionBarMenuOnItemClick().b(4);
+                break;
+            case 4:
+                stbVar.P0(false);
+                break;
+            case 5:
+                zqb zqbVar = stbVar.w;
+                if (zqbVar.j == 4294967296L) {
+                    zqbVar.j = 0L;
+                    zqbVar.k = 0L;
+                    zqbVar.l = 0L;
+                    zqbVar.m = 0L;
+                    stbVar.r1(false);
+                    brb.r1(false, false);
+                }
+                stbVar.x = true;
+                brb.t1(true);
+                stbVar.d1(2, false);
+                break;
+            case 6:
+                zqb zqbVar2 = stbVar.w;
+                if (brb.a1() && brb.I.j0.d != 0) {
+                    vqb vqbVar = zqbVar2.y;
+                    zqbVar2.j = vqbVar.d;
+                    zqbVar2.k = vqbVar.e;
+                    zqbVar2.l = vqbVar.f;
+                    zqbVar2.m = vqbVar.g;
+                    zqbVar2.n = vqbVar.h;
+                    String str = vqbVar.c;
+                    zqbVar2.o = str;
+                    float f = vqbVar.k;
+                    zqbVar2.p = f;
+                    stbVar.n1 = f;
+                    if (str == null || "c".equals(str)) {
+                        stbVar.Y0 = null;
+                    } else {
+                        int size = stbVar.W0.size();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < size) {
+                                TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) stbVar.W0.get(i2);
+                                if (tL_wallPaper.pattern && zqbVar2.o.equals(tL_wallPaper.slug)) {
+                                    stbVar.Y0 = tL_wallPaper;
+                                } else {
+                                    i2++;
+                                }
                             }
                         }
-                        i4 = r16;
-                    } catch (Exception e) {
-                        e = e;
-                        int i9 = r16;
-                        r16 = i5;
-                        i3 = i9;
-                        isbVar.e = null;
-                        cc4.g(e, true);
-                        i4 = i3;
-                        i5 = r16;
-                        if (l2 != null) {
-                        }
-                        if (j4 != -1) {
-                            maxScrollDuration = j5 - j4;
-                        }
-                        float i10 = Utilities.i((i5 != 0 || i4 == 0) ? 1.0f : i5 / i4, 1.3333334f, 0.5625f);
-                        isbVar.g = Math.max(1, i6);
-                        isbVar.f = Math.max(1, (int) Math.ceil(i6 * i10));
-                        int ceil = (int) Math.ceil(((Math.max(maxScrollDuration, j6) / j6) * i7) / isbVar.f);
-                        isbVar.c = ceil;
-                        isbVar.b = (long) (maxScrollDuration / ceil);
-                        isbVar.j = -isbVar.b;
-                        if (j4 != -1) {
-                        }
-                        isbVar.b();
-                        hl.c3(runnable2);
                     }
-                } catch (Exception e2) {
-                    e = e2;
-                    i3 = 0;
+                    stbVar.x = true;
+                    stbVar.L0[1].a(stbVar.Y0 != null, true);
+                    stbVar.r1(false);
+                    brb.r1(false, false);
                 }
-                if (l2 != null) {
-                    maxScrollDuration = l2.longValue();
-                    isbVar.a = maxScrollDuration;
+                Drawable background = stbVar.z0.getBackground();
+                if (background instanceof lj7) {
+                    lj7 lj7Var = (lj7) background;
+                    lj7Var.r(100, null);
+                    boolean o = brb.I.o();
+                    float f2 = stbVar.n1;
+                    if (o) {
+                        if (f2 < 0.0f) {
+                            stbVar.z0.getImageReceiver().W(lj7Var.k);
+                        }
+                        b01 b01Var = stbVar.V0;
+                        if (b01Var != null) {
+                            b01Var.setTwoSided(true);
+                        }
+                    } else if (f2 < 0.0f) {
+                        stbVar.n1 = -f2;
+                    }
                 }
-                if (j4 != -1 && j5 != -1) {
-                    maxScrollDuration = j5 - j4;
+                b01 b01Var2 = stbVar.V0;
+                if (b01Var2 != null) {
+                    b01Var2.setProgress(stbVar.n1);
                 }
-                float i102 = Utilities.i((i5 != 0 || i4 == 0) ? 1.0f : i5 / i4, 1.3333334f, 0.5625f);
-                isbVar.g = Math.max(1, i6);
-                isbVar.f = Math.max(1, (int) Math.ceil(i6 * i102));
-                int ceil2 = (int) Math.ceil(((Math.max(maxScrollDuration, j6) / j6) * i7) / isbVar.f);
-                isbVar.c = ceil2;
-                isbVar.b = (long) (maxScrollDuration / ceil2);
-                isbVar.j = -isbVar.b;
-                if (j4 != -1) {
-                    isbVar.j = j4 - isbVar.b;
+                brb.t1(true);
+                stbVar.d1(2, false);
+                break;
+            default:
+                zqb zqbVar3 = stbVar.w;
+                if (zqbVar3.j == 4294967296L) {
+                    zqbVar3.j = 0L;
+                    zqbVar3.k = 0L;
+                    zqbVar3.l = 0L;
+                    zqbVar3.m = 0L;
+                    stbVar.r1(false);
+                    brb.r1(false, false);
                 }
-                isbVar.b();
-                hl.c3(runnable2);
-            }
-        });
-    }
-
-    public final void a() {
-        this.i = true;
-        Utilities.i.a(new s8b(this, (byte) 26));
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Bitmap bitmap = ((hsb) obj).a;
-            if (bitmap != null) {
-                bitmap.recycle();
-            }
-        }
-        this.d.clear();
-        MediaMetadataRetriever mediaMetadataRetriever = this.e;
-        if (mediaMetadataRetriever != null) {
-            try {
-                mediaMetadataRetriever.release();
-            } catch (Exception e) {
-                this.e = null;
-                cc4.g(e, true);
-            }
+                stbVar.x = true;
+                brb.t1(true);
+                stbVar.d1(2, false);
+                break;
         }
     }
 
-    public final void b() {
-        if (this.k || this.e == null || this.d.size() >= this.c) {
+    @Override // jp5
+    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        stb stbVar = this.b;
+        if (stbVar.D1 instanceof ezc) {
             return;
         }
-        this.k = true;
-        this.j += this.b;
-        byte b = 26;
-        Utilities.i.a(new s8b(this, b));
-        Utilities.i.c(new s8b(this, b));
+        Drawable t = imageReceiver.t();
+        if (!z || t == null) {
+            return;
+        }
+        tsb tsbVar = stbVar.a;
+        hm.q(t);
+        tsbVar.k(stbVar.Q0(t), t, Float.valueOf(stbVar.n1));
+        if (!z2 && stbVar.H1 && stbVar.y1 == null) {
+            stbVar.z0.getImageReceiver().B0 = false;
+            stbVar.n1();
+            stbVar.z0.getImageReceiver().B0 = true;
+        }
+        stbVar.X0();
+    }
+
+    @Override // jp5
+    public final void t(ImageReceiver imageReceiver) {
+    }
+
+    @Override // jp5
+    public final void G(int i, Drawable drawable) {
+    }
+
+    @Override // j99
+    public final void r(View view, float f, float f2) {
     }
 }

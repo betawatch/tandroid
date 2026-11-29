@@ -1,67 +1,49 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d98 implements fd, hj, t69, l8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l98 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class d98 extends h59 {
+    public static final String c;
+    public final float b;
 
-    public /* synthetic */ d98(l98 l98Var, byte b) {
-        this.a = b;
-        this.b = l98Var;
+    static {
+        String str = ifc.a;
+        c = "1";
     }
 
-    @Override // t69
-    public final boolean e(int i, View view) {
-        l98 l98Var = this.b;
-        if (l98Var.Z) {
-            l98Var.e0(view, l98Var.K.e.get(i));
-            return true;
+    public d98(float f) {
+        kze.e("percent must be in the range of [0, 100]", f >= 0.0f && f <= 100.0f);
+        this.b = f;
+    }
+
+    @Override // h59
+    public final boolean b() {
+        return this.b != -1.0f;
+    }
+
+    @Override // h59
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(h59.a, 1);
+        bundle.putFloat(c, this.b);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof d98) {
+            return this.b == ((d98) obj).b;
         }
-        if (!(view instanceof d88)) {
-            return false;
-        }
-        j89 j89Var = l98Var.W;
-        boolean z = !((d88) view).a();
-        l98Var.Y = z;
-        j89Var.d(i, view, z);
         return false;
     }
 
-    @Override // l8
-    public final void o(KeyEvent keyEvent) {
-        l98 l98Var;
-        n8 n8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (n8Var = (l98Var = this.b).n0) != null && n8Var.isShowing()) {
-            l98Var.n0.d(true);
-        }
+    public final int hashCode() {
+        return Objects.hash(Float.valueOf(this.b));
     }
 
-    @Override // fd
-    public final void w(id idVar, int i) {
-        l98 l98Var = this.b;
-        k98 k98Var = l98Var.u0;
-        if (k98Var != null) {
-            k98Var.b();
-        } else {
-            l98Var.b0();
-        }
-    }
-
-    @Override // hj
-    public final void y(int i, int i2, boolean z) {
-        byte b = this.a;
-        l98 l98Var = this.b;
-        switch (b) {
-            case 1:
-                l98Var.i0(i, z);
-                break;
-            default:
-                l98Var.i0(i, z);
-                break;
-        }
+    public d98() {
+        this.b = -1.0f;
     }
 }

@@ -1,257 +1,162 @@
 // default package
 
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.os.BatteryManager;
-import android.os.Looper;
-import android.os.SystemClock;
-import android.text.style.ClickableSpan;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.view.View;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.CallReceiver;
-import org.telegram.messenger.KeepAliveJob;
-import org.telegram.messenger.LocationSharingService;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.support.JobIntentService;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.webrtc.EglBase10Impl;
-import org.webrtc.EglBase14Impl;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jm3 implements Runnable {
-    public final /* synthetic */ byte a;
+public abstract class jm3 extends LinearLayout implements kp7 {
+    public final int a;
+    public final df0 b;
+    public final TextView c;
+    public final TextView d;
+    public final TextView e;
 
-    public /* synthetic */ jm3(byte b) {
-        this.a = b;
+    public jm3(Context context) {
+        super(context);
+        this.a = aec.t0;
+        final byte b = 1;
+        setOrientation(1);
+        asb.h(brb.a7, null, this);
+        im3 im3Var = new im3(context);
+        im3Var.a = new Path();
+        Paint paint = new Paint(1);
+        im3Var.b = paint;
+        final byte b2 = 0;
+        paint.setColor(brb.w0(null, brb.d6, false));
+        paint.setShadowLayer(hm.L(1.33f), 0.0f, hm.L(0.33f), 503316480);
+        im3Var.setWillNotDraw(false);
+        im3Var.setOrientation(1);
+        im3Var.setPadding(hm.L(32.0f), hm.L(16.0f), hm.L(32.0f), hm.L(32.0f));
+        df0 df0Var = new df0(context);
+        this.b = df0Var;
+        final hl3 hl3Var = (hl3) this;
+        df0Var.setOnClickListener(new View.OnClickListener() { // from class: hm3
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                hl3 hl3Var2 = hl3Var;
+                switch (b3) {
+                    case 0:
+                        hl3Var2.b.getImageReceiver().w0(false);
+                        break;
+                    default:
+                        hl3Var2.f.L();
+                        break;
+                }
+            }
+        });
+        a();
+        im3Var.addView(df0Var, dve.r(op7.N1, op7.N1, 49));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setGravity(17);
+        textView.setTextSize(1, 18.0f);
+        asb.X(textView, brb.G6, null);
+        textView.setTypeface(hm.o());
+        im3Var.addView(textView, dve.t(-1, -2, 49, 0, 6, 0, 0));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setGravity(17);
+        textView2.setTextSize(1, 14.0f);
+        asb.X(textView2, brb.y6, null);
+        im3Var.addView(textView2, dve.t(-1, -2, 49, 0, 7, 0, 0));
+        TextView textView3 = new TextView(context);
+        this.e = textView3;
+        textView3.setGravity(17);
+        textView3.setBackground(sqb.f(brb.Fi, 8.0f));
+        textView3.setTextSize(1, 14.0f);
+        asb.X(textView3, brb.Ji, null);
+        textView3.setTypeface(hm.o());
+        textView3.setPadding(hm.L(14.0f), hm.L(14.0f), hm.L(14.0f), hm.L(14.0f));
+        textView3.setOnClickListener(new View.OnClickListener() { // from class: hm3
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                hl3 hl3Var2 = hl3Var;
+                switch (b3) {
+                    case 0:
+                        hl3Var2.b.getImageReceiver().w0(false);
+                        break;
+                    default:
+                        hl3Var2.f.L();
+                        break;
+                }
+            }
+        });
+        im3Var.addView(textView3, dve.t(-1, -2, 49, 0, 18, 0, 0));
+        addView(im3Var, dve.o(-1, -2));
+        set(null);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:133:0x01bb  */
-    /* JADX WARN: Removed duplicated region for block: B:136:0x01c0  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        byte b = 0;
-        switch (this.a) {
-            case 0:
-                nm3[] nm3VarArr = DictationAsr.a;
-                ArrayList arrayList = new ArrayList(DictationAsr.g);
-                int size = arrayList.size();
-                while (b < size) {
-                    ((Runnable) arrayList.get(b)).run();
-                    b++;
-                }
-                return;
-            case 1:
-                DictationAsr.c0(true);
-                return;
-            case 2:
-                DictationLid.c();
-                return;
-            case 3:
-                return;
-            case 4:
-                EglBase10Impl.EglConnection.lambda$new$1();
-                return;
-            case 5:
-                EglBase14Impl.EglConnection.lambda$new$1();
-                return;
-            case 6:
-                jn7.e().k(jn7.l4, new Object[0]);
-                return;
-            case 7:
-                xea.z1 = !xea.z1;
-                a.b.getSharedPreferences("mainconfig", 0).edit().putBoolean("drawActionBarShadow", xea.z1);
-                hl.c0(LaunchActivity.H1.y0.getRootView(), new bm0((byte) 12));
-                return;
-            case 8:
-                String str = "Dark Blue";
-                SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
-                String str2 = "Blue";
-                String string = sharedPreferences.getString("lastDayTheme", "Blue");
-                if (aob.O0(string) == null || aob.O0(string).o()) {
-                    string = "Blue";
-                }
-                String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-                if (aob.O0(string2) == null || !aob.O0(string2).o()) {
-                    string2 = "Dark Blue";
-                }
-                znb znbVar = aob.I;
-                if (!string.equals(string2)) {
-                    str = string2;
-                } else if (znbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
-                    str = string2;
-                    hl.d3(new fl4(aob.I.o() ? aob.O0(str) : aob.O0(str2), b), 200L);
-                    return;
-                }
-                str2 = string;
-                hl.d3(new fl4(aob.I.o() ? aob.O0(str) : aob.O0(str2), b), 200L);
-                return;
-            case 9:
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    bg0 bg0Var = new bg0();
-                    bg0Var.a = true;
-                    Q.showAsSheet(new PremiumPreviewFragment(0, "gifts"), bg0Var);
-                    return;
-                }
-                return;
-            case 10:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    v21 I = d31.b0(S).I(R.raw.contact_check, ob6.M0(2131742842, null), ob6.M0(2131742840, null));
-                    I.j = 5000;
-                    I.j();
-                    return;
-                }
-                return;
-            case 11:
-                CopyOnWriteArrayList copyOnWriteArrayList = k35.j;
-                Iterator it = copyOnWriteArrayList.iterator();
-                while (it.hasNext()) {
-                    WeakReference weakReference = (WeakReference) it.next();
-                    Runnable runnable = (Runnable) weakReference.get();
-                    if (runnable == null) {
-                        copyOnWriteArrayList.remove(weakReference);
-                    } else {
-                        runnable.run();
-                    }
-                }
-                return;
-            case 12:
-                j95 j95Var = j95.s5;
-                if (j95Var != null) {
-                    j95Var.show();
-                    return;
-                }
-                return;
-            case 13:
-                if (VoIPService.getSharedInstance() != null) {
-                    VoIPService.getSharedInstance().setMicMute(false, true, false);
-                    return;
-                }
-                return;
-            case 14:
-                jn7.e().k(jn7.F2, new Object[0]);
-                return;
-            case 15:
-                if (VoIPService.getSharedInstance() == null || !VoIPService.getSharedInstance().isMicMute()) {
-                    return;
-                }
-                VoIPService.getSharedInstance().setMicMute(false, true, false);
-                return;
-            case 16:
-                cb5.e();
-                return;
-            case 17:
-                return;
-            case 18:
-                KeepAliveJob.a();
-                return;
-            case 19:
-                if (KeepAliveJob.b || KeepAliveJob.a != null) {
-                    return;
-                }
-                try {
-                    if (f11.a) {
-                        cc4.b("starting keep-alive job");
-                    }
-                    synchronized (KeepAliveJob.c) {
-                        KeepAliveJob.b = true;
-                    }
-                    JobIntentService.enqueueWork(a.b, KeepAliveJob.class, 1000, new Intent());
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-            case 20:
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    return;
-                }
-                return;
-            case 21:
-                String str3 = LaunchActivity.C1;
-                a.F = false;
-                a.H = System.currentTimeMillis();
-                return;
-            case 22:
-                return;
-            case 23:
-                int i = -1;
-                try {
-                    BatteryManager batteryManager = (BatteryManager) a.b.getSystemService("batterymanager");
-                    if (batteryManager != null) {
-                        i = batteryManager.getIntProperty(4);
-                    }
-                } catch (Throwable th) {
-                    cc4.g(th, true);
-                }
-                i86.l = SystemClock.elapsedRealtime();
-                i86.m = false;
-                if (i < 0 || i > 100) {
-                    return;
-                }
-                i86.l = SystemClock.elapsedRealtime();
-                if (i86.k != i) {
-                    i86.k = i;
-                    hl.c3(new jm3((byte) 24));
-                    return;
-                }
-                return;
-            case 24:
-                i86.d(false);
-                return;
-            case 25:
-                jn7.e().k(jn7.A4, new Object[0]);
-                return;
-            case 26:
-                jn7.e().k(jn7.H4, new Object[0]);
-                return;
-            case 27:
-                int i2 = LocationSharingService.d;
-                for (int i3 = 0; i3 < 4; i3++) {
-                    id6.f(i3).t();
-                }
-                return;
-            case 28:
-                return;
-            default:
-                CallReceiver.a();
-                return;
+    public final void a() {
+        int i = this.a;
+        TLRPC.TL_messages_stickerSet q0 = iu6.d0(i).q0("tg_placeholders_android");
+        if (q0 == null) {
+            q0 = iu6.d0(i).o0("tg_placeholders_android");
+        }
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
+        TLRPC.Document document = (tL_messages_stickerSet == null || 1 >= tL_messages_stickerSet.documents.size()) ? null : tL_messages_stickerSet.documents.get(1);
+        df0 df0Var = this.b;
+        if (document == null) {
+            iu6.d0(i).e1("tg_placeholders_android", false, tL_messages_stickerSet == null);
+            df0Var.getImageReceiver().f();
+            return;
+        }
+        gjb d = sq3.d(document.thumbs, brb.a7, 0.2f, false);
+        if (d != null) {
+            d.e = 512;
+            d.f = 512;
+        }
+        this.b.o(ep5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
+        df0Var.getImageReceiver().M(2);
+    }
+
+    @Override // kp7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == op7.y0 && "tg_placeholders_android".equals((String) objArr[0]) && getVisibility() == 0) {
+            a();
         }
     }
 
-    public /* synthetic */ jm3(View view, q66 q66Var, ClickableSpan clickableSpan, byte b) {
-        this.a = b;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        op7.f(this.a).b(this, op7.y0);
     }
 
-    public /* synthetic */ jm3(Object obj, byte b) {
-        this.a = b;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        op7.f(this.a).n(this, op7.y0);
     }
 
-    private final void a() {
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
+    public void set(TLRPC.RequestPeerType requestPeerType) {
+        boolean z = requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast;
+        TextView textView = this.c;
+        TextView textView2 = this.d;
+        TextView textView3 = this.e;
+        if (z) {
+            textView.setText(nd6.M0(2131747843, null));
+            textView2.setText(nd6.M0(2131747842, null));
+            textView3.setVisibility(0);
+            textView3.setText(nd6.M0(2131751685, null));
+            return;
+        }
+        if (!(requestPeerType instanceof TLRPC.TL_requestPeerTypeChat)) {
+            textView.setText(nd6.M0(2131747839, null));
+            textView2.setText(nd6.M0(2131747838, null));
+            textView3.setVisibility(8);
+        } else {
+            textView.setText(nd6.M0(2131747841, null));
+            textView2.setText(nd6.M0(2131747840, null));
+            textView3.setVisibility(0);
+            textView3.setText(nd6.M0(2131751679, null));
+        }
     }
 }

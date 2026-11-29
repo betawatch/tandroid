@@ -1,49 +1,43 @@
 // default package
 
-import j$.util.function.Predicate$-CC;
-import java.util.HashSet;
-import java.util.function.Predicate;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class lt0 implements Predicate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ HashSet b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class lt0 extends s67 {
+    public TL_iv.RichMessage u3;
+    public final /* synthetic */ boolean v3;
+    public final /* synthetic */ TLRPC.BotInlineResult w3;
 
-    public /* synthetic */ lt0(HashSet hashSet, byte b) {
-        this.a = b;
-        this.b = hashSet;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lt0(int i, TLRPC.TL_message tL_message, boolean z, TLRPC.BotInlineResult botInlineResult) {
+        super(i, tL_message, true, true);
+        this.v3 = z;
+        this.w3 = botInlineResult;
     }
 
-    public final /* synthetic */ Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
-    }
-
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        boolean contains;
-        byte b = this.a;
-        HashSet hashSet = this.b;
-        nt0 nt0Var = (nt0) obj;
-        switch (b) {
-            case 0:
-                contains = hashSet.contains(Long.valueOf(nt0Var.b));
-                break;
-            default:
-                contains = hashSet.contains(Long.valueOf(nt0Var.b));
-                break;
+    @Override // s67
+    public final TL_iv.RichMessage E0() {
+        if (!this.v3) {
+            return super.E0();
         }
-        return !contains;
+        TL_iv.RichMessage richMessage = this.u3;
+        if (richMessage != null) {
+            return richMessage;
+        }
+        TL_iv.RichMessage n = r3d.n(r3d.w(this.K1, this.w3));
+        this.u3 = n;
+        return n;
+    }
+
+    @Override // s67
+    public final boolean N3() {
+        return false;
+    }
+
+    @Override // s67
+    public final boolean O3() {
+        return false;
     }
 }

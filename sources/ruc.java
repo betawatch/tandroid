@@ -1,20 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public abstract class ruc {
-    public static uo3 a;
-    public static final int[] b = new int[jn7.M1];
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    static {
-        int i = 0;
-        while (true) {
-            int[] iArr = b;
-            if (i >= 129) {
-                return;
-            }
-            iArr[i] = (int) (Math.max(0.0d, Math.min(1.0d, 7.5d - Math.sqrt(i))) * 255.0d);
-            i++;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class ruc extends AnimatorListenerAdapter {
+    public final /* synthetic */ o22 a;
+    public final /* synthetic */ evc b;
+    public final /* synthetic */ suc c;
+
+    public ruc(suc sucVar, o22 o22Var, evc evcVar) {
+        this.c = sucVar;
+        this.a = o22Var;
+        this.b = evcVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        this.c.a(false);
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.c.a(true);
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        if (this.a != null) {
+            hm.t1(this.b);
         }
     }
 }

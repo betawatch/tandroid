@@ -3,22 +3,22 @@ package com.google.android.gms.common.api.internal;
 import android.os.Looper;
 import android.util.Log;
 import android.util.Pair;
+import ch9;
 import com.google.android.gms.common.api.Status;
-import ie9;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class BasePendingResult<R extends ie9> {
-    public static final v84 n = new v84((byte) 3);
-    public final sg0 b;
+public abstract class BasePendingResult<R extends ch9> {
+    public static final y94 n = new y94((byte) 3);
+    public final th0 b;
     public final WeakReference c;
-    public baf f;
-    public ie9 h;
+    public kdf f;
+    public ch9 h;
     public Status i;
     public volatile boolean j;
     public boolean k;
@@ -29,28 +29,28 @@ public abstract class BasePendingResult<R extends ie9> {
     public final AtomicReference g = new AtomicReference();
     public boolean m = false;
 
-    public BasePendingResult(o6d o6dVar) {
-        this.b = new sg0(o6dVar != null ? o6dVar.b.g : Looper.getMainLooper(), (byte) 1);
-        this.c = new WeakReference(o6dVar);
+    public BasePendingResult(x9d x9dVar) {
+        this.b = new th0(x9dVar != null ? x9dVar.b.g : Looper.getMainLooper(), (byte) 1);
+        this.c = new WeakReference(x9dVar);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public static void m(ie9 ie9Var) {
-        if (ie9Var instanceof e2) {
+    public static void m(ch9 ch9Var) {
+        if (ch9Var instanceof e2) {
             try {
-                ((e2) ie9Var).h();
+                ((e2) ch9Var).h();
             } catch (RuntimeException e) {
-                Log.w("BasePendingResult", "Unable to release ".concat(String.valueOf(ie9Var)), e);
+                Log.w("BasePendingResult", "Unable to release ".concat(String.valueOf(ch9Var)), e);
             }
         }
     }
 
-    public final void b(r68 r68Var) {
+    public final void b(a98 a98Var) {
         synchronized (this.a) {
             if (g()) {
-                r68Var.a(this.i);
+                a98Var.a(this.i);
             } else {
-                this.e.add(r68Var);
+                this.e.add(a98Var);
             }
         }
     }
@@ -87,72 +87,72 @@ public abstract class BasePendingResult<R extends ie9> {
         return this.d.getCount() == 0;
     }
 
-    @Override // kg0
+    @Override // lh0
     /* renamed from: h, reason: merged with bridge method [inline-methods] */
-    public final void a(ie9 ie9Var) {
+    public final void a(ch9 ch9Var) {
         synchronized (this.a) {
             if (this.l || this.k) {
-                m(ie9Var);
+                m(ch9Var);
                 return;
             }
             g();
-            xve.j("Results have already been set", !g());
-            xve.j("Result has already been consumed", !this.j);
-            k(ie9Var);
+            hze.j("Results have already been set", !g());
+            hze.j("Result has already been consumed", !this.j);
+            k(ch9Var);
         }
     }
 
-    public final void i(baf bafVar) {
+    public final void i(kdf kdfVar) {
         synchronized (this.a) {
-            xve.j("Result has already been consumed.", !this.j);
+            hze.j("Result has already been consumed.", !this.j);
             if (f()) {
                 return;
             }
             if (g()) {
-                sg0 sg0Var = this.b;
-                sg0Var.sendMessage(sg0Var.obtainMessage(1, new Pair(bafVar, j())));
+                th0 th0Var = this.b;
+                th0Var.sendMessage(th0Var.obtainMessage(1, new Pair(kdfVar, j())));
             } else {
-                this.f = bafVar;
+                this.f = kdfVar;
             }
         }
     }
 
-    public final ie9 j() {
-        ie9 ie9Var;
+    public final ch9 j() {
+        ch9 ch9Var;
         synchronized (this.a) {
-            xve.j("Result has already been consumed.", !this.j);
-            xve.j("Result is not ready.", g());
-            ie9Var = this.h;
+            hze.j("Result has already been consumed.", !this.j);
+            hze.j("Result is not ready.", g());
+            ch9Var = this.h;
             this.h = null;
             this.f = null;
             this.j = true;
         }
-        b7d b7dVar = (b7d) this.g.getAndSet(null);
-        if (b7dVar != null) {
-            ((Set) b7dVar.a.b).remove(this);
+        kad kadVar = (kad) this.g.getAndSet(null);
+        if (kadVar != null) {
+            ((Set) kadVar.a.b).remove(this);
         }
-        xve.h(ie9Var);
-        return ie9Var;
+        hze.h(ch9Var);
+        return ch9Var;
     }
 
-    public final void k(ie9 ie9Var) {
-        this.h = ie9Var;
-        this.i = ie9Var.a();
+    public final void k(ch9 ch9Var) {
+        this.h = ch9Var;
+        this.i = ch9Var.a();
         this.d.countDown();
         if (this.k) {
             this.f = null;
         } else {
-            baf bafVar = this.f;
-            if (bafVar != null) {
-                sg0 sg0Var = this.b;
-                sg0Var.removeMessages(2);
-                sg0Var.sendMessage(sg0Var.obtainMessage(1, new Pair(bafVar, j())));
+            kdf kdfVar = this.f;
+            if (kdfVar != null) {
+                th0 th0Var = this.b;
+                th0Var.removeMessages(2);
+                th0Var.sendMessage(th0Var.obtainMessage(1, new Pair(kdfVar, j())));
             }
         }
         ArrayList arrayList = this.e;
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
-            ((r68) arrayList.get(i)).a(this.i);
+            ((a98) arrayList.get(i)).a(this.i);
         }
         arrayList.clear();
     }
@@ -165,7 +165,7 @@ public abstract class BasePendingResult<R extends ie9> {
         this.m = z;
     }
 
-    public /* synthetic */ ie9 d(Status status) {
+    public /* synthetic */ ch9 d(Status status) {
         return status;
     }
 }

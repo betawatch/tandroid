@@ -1,37 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ztd extends s6e {
-    private static final ztd zzb;
-    private int zzd;
-    private dvd zze;
-    private dvd zzf;
-    private int zzg;
+public final class ztd implements et7 {
+    public static final ztd a = new ztd();
 
     static {
-        ztd ztdVar = new ztd();
-        zzb = ztdVar;
-        s6e.k(ztd.class, ztdVar);
+        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    @Override // s6e
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new lfe(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", ovd.b});
-        }
-        if (i2 == 3) {
-            return new ztd();
-        }
-        if (i2 == 4) {
-            return new utd(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

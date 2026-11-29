@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class zzcq implements zzbt {
     private final Context zza;
@@ -35,7 +35,7 @@ public final class zzcq implements zzbt {
                 ArrayList arrayList = new ArrayList();
                 int i = 0;
                 for (File file : listFiles) {
-                    if (ldb.d(file.getName(), this.zzb)) {
+                    if (mgb.d(file.getName(), this.zzb)) {
                         arrayList.add(file);
                     }
                 }
@@ -52,16 +52,16 @@ public final class zzcq implements zzbt {
 
     @Override // com.google.android.recaptcha.internal.zzbt
     public final void zzc(String str, String str2) {
-        hk1 hk1Var = new hk1('A', 'z');
-        ArrayList arrayList = new ArrayList(ul2.c(hk1Var, 10));
-        Iterator it = hk1Var.iterator();
+        hl1 hl1Var = new hl1('A', 'z');
+        ArrayList arrayList = new ArrayList(bn2.c(hl1Var, 10));
+        Iterator it = hl1Var.iterator();
         while (true) {
-            gk1 gk1Var = (gk1) it;
-            boolean z = gk1Var.b;
+            gl1 gl1Var = (gl1) it;
+            boolean z = gl1Var.b;
             if (!z) {
                 ArrayList arrayList2 = new ArrayList(arrayList);
                 Collections.shuffle(arrayList2);
-                String f = sl2.f(arrayList2.subList(0, 8), "", null, null, null, 62);
+                String f = zm2.f(arrayList2.subList(0, 8), "", null, null, null, 62);
                 Context context = this.zza;
                 String str3 = this.zzb;
                 File file = new File(context.getCacheDir(), str3.concat(f));
@@ -69,15 +69,15 @@ public final class zzcq implements zzbt {
                 file.renameTo(new File(context.getCacheDir(), str3.concat(String.valueOf(str))));
                 return;
             }
-            int i = gk1Var.c;
-            if (i != gk1Var.a) {
-                gk1Var.c = i + 1;
+            int i = gl1Var.c;
+            if (i != gl1Var.a) {
+                gl1Var.c = i + 1;
             } else {
                 if (!z) {
-                    lq5.n();
+                    no5.n();
                     return;
                 }
-                gk1Var.b = false;
+                gl1Var.b = false;
             }
             arrayList.add(Character.valueOf((char) i));
         }
@@ -97,7 +97,7 @@ public final class zzcq implements zzbt {
                         break;
                     }
                     File file2 = listFiles[i];
-                    if (ur5.a(file2.getName(), this.zzb + str)) {
+                    if (pt5.a(file2.getName(), this.zzb + str)) {
                         file = file2;
                         break;
                     }

@@ -1,98 +1,60 @@
 // default package
 
-import android.util.Log;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class uja extends yfb implements is4 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ yja c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class uja extends yp {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ ViewGroup e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ uja(yja yjaVar, zw2 zw2Var, byte b) {
-        super(2, zw2Var);
-        this.a = b;
-        this.c = yjaVar;
+    public /* synthetic */ uja(ViewGroup viewGroup, Object obj, byte b) {
+        this.c = b;
+        this.e = viewGroup;
+        this.d = obj;
     }
 
-    @Override // qf0
-    public final zw2 create(Object obj, zw2 zw2Var) {
-        byte b = this.a;
-        yja yjaVar = this.c;
+    @Override // yp
+    public final int i(int i) {
+        int i2;
+        int i3;
+        byte b = this.c;
+        ViewGroup viewGroup = this.e;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                return new uja(yjaVar, zw2Var, (byte) 0);
-            default:
-                return new uja(yjaVar, zw2Var, (byte) 1);
-        }
-    }
-
-    @Override // is4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        g9c g9cVar = g9c.a;
-        ux2 ux2Var = (ux2) obj;
-        zw2 zw2Var = (zw2) obj2;
-        switch (b) {
-        }
-        return ((uja) create(ux2Var, zw2Var)).invokeSuspend(g9cVar);
-    }
-
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = g9c.a;
-        byte b2 = 0;
-        Object obj3 = vx2.a;
-        yja yjaVar = this.c;
-        zw2 zw2Var = null;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (z) {
-                    if (z) {
-                        ixe.b(obj);
-                        return obj2;
+                uka ukaVar = (uka) obj;
+                aa9 adapter = ukaVar.n.getAdapter();
+                zla zlaVar = (zla) viewGroup;
+                tla tlaVar = zlaVar.L;
+                if (adapter == tlaVar) {
+                    if (tlaVar.d(i) == 2) {
+                        return ukaVar.r.J;
                     }
-                    grb.i("call to 'resume' before 'invoke' with coroutine");
-                    return null;
+                    return 1;
                 }
-                ixe.b(obj);
-                um4 um4Var = new um4(yjaVar.e.getData(), new tja(yjaVar, null), b2);
-                z73 z73Var = new z73(yjaVar, (byte) 2);
-                this.b = true;
-                return um4Var.k(z73Var, this) == obj3 ? obj3 : obj2;
-            default:
-                boolean z2 = this.b;
-                try {
-                    if (!z2) {
-                        ixe.b(obj);
-                        o73 o73Var = yjaVar.e;
-                        wja wjaVar = new wja(yjaVar, zw2Var, b2);
-                        this.b = true;
-                        if (o73Var.a(wjaVar, this) == obj3) {
-                            obj2 = obj3;
-                        }
-                    } else {
-                        if (!z2) {
-                            grb.i("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        ixe.b(obj);
-                    }
-                    return obj2;
-                } catch (Exception e) {
-                    Log.d("FirebaseSessions", "App backgrounded, failed to update data. Message: " + e.getMessage());
-                    o9a o9aVar = yjaVar.h;
-                    if (o9aVar == null) {
-                        ur5.e("localSessionData");
-                        throw null;
-                    }
-                    yjaVar.d.getClass();
-                    yjaVar.h = o9a.a(o9aVar, null, srb.a(), null, 5);
-                    return obj2;
+                if (zlaVar.y1(adapter) == -1) {
+                    return 1;
                 }
+                ((wla) adapter).getClass();
+                return 1;
+            case 1:
+                qcc qccVar = (qcc) obj;
+                ncc nccVar = ((scc) viewGroup).g3;
+                if (nccVar == null) {
+                    return qccVar.J;
+                }
+                ebc G = nccVar.G(i);
+                return (G == null || (i2 = G.v) == -1) ? qccVar.J : i2;
+            default:
+                qcc qccVar2 = (qcc) obj;
+                ncc nccVar2 = ((scc) viewGroup).g3;
+                if (nccVar2 == null) {
+                    return qccVar2.J;
+                }
+                ebc G2 = nccVar2.G(i);
+                return (G2 == null || (i3 = G2.v) == -1) ? qccVar2.J : i3;
         }
     }
 }

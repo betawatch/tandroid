@@ -1,16 +1,31 @@
 // default package
 
-import android.os.Looper;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class g05 implements flc {
+    public int a;
+    public final /* synthetic */ i14 b;
+    public final /* synthetic */ o05 c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class g05 {
-    public static final g05 c = new g05(new uif(13), Looper.getMainLooper());
-    public final uif a;
-    public final Looper b;
+    public g05(o05 o05Var, i14 i14Var) {
+        this.c = o05Var;
+        this.b = i14Var;
+        this.a = i14Var.getScrollX();
+    }
 
-    public g05(uif uifVar, Looper looper) {
-        this.a = uifVar;
-        this.b = looper;
+    @Override // flc
+    public final void b(float f, int i, int i2) {
+        int scrollX = this.b.getScrollX();
+        this.c.h(scrollX - this.a, 0);
+        this.a = scrollX;
+    }
+
+    @Override // flc
+    public final void c(int i) {
+        this.c.g++;
+    }
+
+    @Override // flc
+    public final void a(int i) {
     }
 }

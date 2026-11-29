@@ -1,75 +1,69 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class scb implements Comparable, Parcelable {
-    public static final Parcelable.Creator<scb> CREATOR = new mx6((byte) 20);
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class scb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ s5a c;
 
-    static {
-        String str = gcc.a;
-        d = "0";
-        e = "1";
-        f = "2";
+    public /* synthetic */ scb(s5a s5aVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = s5aVar;
+        this.b = arrayList;
     }
 
-    public scb(Parcel parcel) {
-        this.a = parcel.readInt();
-        this.b = parcel.readInt();
-        this.c = parcel.readInt();
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        scb scbVar = (scb) obj;
-        int i = this.a - scbVar.a;
-        return (i == 0 && (i = this.b - scbVar.b) == 0) ? this.c - scbVar.c : i;
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        s5a s5aVar = this.c;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < arrayList.size(); i++) {
+                    s5aVar.removeView((View) arrayList.get(i));
+                }
+                s5aVar.getClass();
+                tcb tcbVar = (tcb) s5aVar.n;
+                s5aVar.h.clear();
+                s5aVar.b = null;
+                s5aVar.c = false;
+                tcbVar.b.setAllowDrawCursor(true);
+                hcb hcbVar = tcbVar.h;
+                if (hcbVar != null) {
+                    hcbVar.run();
+                }
+                if (tcbVar.M) {
+                    tcbVar.fullScroll(op7.N1);
+                    tcbVar.M = false;
+                    break;
+                }
+                break;
+            default:
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    s5aVar.removeView((View) arrayList.get(i2));
+                }
+                ArrayList arrayList2 = s5aVar.h;
+                tcb tcbVar2 = (tcb) s5aVar.n;
+                arrayList2.clear();
+                s5aVar.b = null;
+                s5aVar.c = false;
+                tcbVar2.b.setAllowDrawCursor(true);
+                hcb hcbVar2 = tcbVar2.h;
+                if (hcbVar2 != null) {
+                    hcbVar2.run();
+                }
+                if (tcbVar2.M) {
+                    tcbVar2.fullScroll(op7.N1);
+                    tcbVar2.M = false;
+                    break;
+                }
+                break;
         }
-        if (obj != null && scb.class == obj.getClass()) {
-            scb scbVar = (scb) obj;
-            if (this.a == scbVar.a && this.b == scbVar.b && this.c == scbVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((this.a * 31) + this.b) * 31) + this.c;
-    }
-
-    public final String toString() {
-        return this.a + "." + this.b + "." + this.c;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeInt(this.b);
-        parcel.writeInt(this.c);
-    }
-
-    public scb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
     }
 }

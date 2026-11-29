@@ -1,53 +1,42 @@
 // default package
 
-import java.lang.ref.WeakReference;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class kj0 extends v40 {
-    public final WeakReference a;
+public final class kj0 implements s1a {
+    public final mj0 a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final long f;
 
-    public kj0(mj0 mj0Var) {
-        this.a = new WeakReference(mj0Var);
+    public kj0(mj0 mj0Var, long j, long j2, long j3, long j4, long j5) {
+        this.a = mj0Var;
+        this.b = j;
+        this.c = j2;
+        this.d = j3;
+        this.e = j4;
+        this.f = j5;
     }
 
-    @Override // v40
-    public final void a(int i, CharSequence charSequence) {
-        WeakReference weakReference = this.a;
-        if (weakReference.get() == null || ((mj0) weakReference.get()).m || !((mj0) weakReference.get()).l) {
-            return;
-        }
-        mj0 mj0Var = (mj0) weakReference.get();
-        qi0 qi0Var = new qi0(i, charSequence);
-        rj7 rj7Var = mj0Var.q;
-        if (rj7Var == null) {
-            rj7Var = new rj7();
-            mj0Var.q = rj7Var;
-        }
-        mj0.f(rj7Var, qi0Var);
+    @Override // s1a
+    public final boolean c() {
+        return true;
     }
 
-    @Override // v40
-    public final void b(gj0 gj0Var) {
-        WeakReference weakReference = this.a;
-        if (weakReference.get() == null || !((mj0) weakReference.get()).l) {
-            return;
-        }
-        int i = -1;
-        if (gj0Var.b == -1) {
-            hj0 hj0Var = gj0Var.a;
-            int c = ((mj0) weakReference.get()).c();
-            if ((c & 32767) != 0 && !nrd.b(c)) {
-                i = 2;
-            }
-            gj0Var = new gj0(hj0Var, i);
-        }
-        mj0 mj0Var = (mj0) weakReference.get();
-        rj7 rj7Var = mj0Var.p;
-        if (rj7Var == null) {
-            rj7Var = new rj7();
-            mj0Var.p = rj7Var;
-        }
-        mj0.f(rj7Var, gj0Var);
+    @Override // s1a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // s1a
+    public final r1a e(long j) {
+        u1a u1aVar = new u1a(j, lj0.a(this.a.c(j), 0L, this.c, this.d, this.e, this.f));
+        return new r1a(u1aVar, u1aVar);
+    }
+
+    @Override // s1a
+    public final long h() {
+        return this.b;
     }
 }

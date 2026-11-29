@@ -1,208 +1,158 @@
 // default package
 
-import android.os.AsyncTask;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.Locale;
-import java.util.Scanner;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.ui.p;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class r28 extends AsyncTask {
-    public final /* synthetic */ zc1 a;
-    public final /* synthetic */ p b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class r28 {
+    public final /* synthetic */ TLRPC.SecureValueType a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ j38 d;
 
-    public r28(p pVar, zc1 zc1Var) {
-        this.b = pVar;
-        this.a = zc1Var;
+    public r28(j38 j38Var, TLRPC.SecureValueType secureValueType, boolean z, int i) {
+        this.d = j38Var;
+        this.a = secureValueType;
+        this.b = z;
+        this.c = i;
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(20:0|1|2|3|(15:52|53|(3:55|56|(1:58))|(1:7)(2:48|(1:50)(1:51))|8|9|10|11|12|13|14|15|(1:23)(1:19)|20|21)|5|(0)(0)|8|9|10|11|12|13|14|15|(1:17)|23|20|21|(1:(0))) */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0150, code lost:
-    
-        r15 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x013e, code lost:
-    
-        r15 = r14;
-        r14 = r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x0158, code lost:
-    
-        cc4.g(r14, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x015b, code lost:
-    
-        if (r15 != null) goto L50;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x015d, code lost:
-    
-        r15.disconnect();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x0161, code lost:
-    
-        r14 = th;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0162, code lost:
-    
-        r4 = r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x0163, code lost:
-    
-        if (r4 != null) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0165, code lost:
-    
-        r4.disconnect();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x0168, code lost:
-    
-        throw r14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x014e, code lost:
-    
-        r15 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x013b, code lost:
-    
-        r4 = r14;
-        r14 = r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x0079, code lost:
-    
-        if (r14.endsWith(".smart-glocal.com/cds/v1/tokenize/card") == false) goto L11;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0165  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0084 A[Catch: all -> 0x0154, Exception -> 0x0156, TryCatch #4 {all -> 0x0154, blocks: (B:3:0x000c, B:53:0x0058, B:56:0x006b, B:58:0x0073, B:7:0x007e, B:8:0x009b, B:48:0x0084, B:50:0x008c, B:51:0x0094), top: B:2:0x000c }] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x007e A[Catch: all -> 0x0154, Exception -> 0x0156, TRY_ENTER, TryCatch #4 {all -> 0x0154, blocks: (B:3:0x000c, B:53:0x0058, B:56:0x006b, B:58:0x0073, B:7:0x007e, B:8:0x009b, B:48:0x0084, B:50:0x008c, B:51:0x0094), top: B:2:0x000c }] */
-    @Override // android.os.AsyncTask
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object doInBackground(Object[] objArr) {
-        JSONObject jSONObject;
-        String string;
-        HttpURLConnection httpURLConnection;
-        OutputStream outputStream;
-        int responseCode;
-        p pVar = this.b;
-        zc1 zc1Var = this.a;
-        HttpURLConnection httpURLConnection2 = null;
-        r4 = null;
-        r4 = null;
-        String str = null;
-        try {
-            try {
-                jSONObject = new JSONObject();
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("number", (String) zc1Var.a);
-                jSONObject2.put("expiration_month", String.format(Locale.US, "%02d", (Integer) zc1Var.m));
-                jSONObject2.put("expiration_year", String.valueOf((Integer) zc1Var.n));
-                jSONObject2.put("security_code", String.valueOf((String) zc1Var.b));
-                jSONObject.put("card", jSONObject2);
-            } catch (Throwable th) {
-                th = th;
-            }
-        } catch (Exception e) {
-            e = e;
-            HttpURLConnection httpURLConnection3 = null;
+    public static TLRPC.InputSecureFile a(h1a h1aVar) {
+        if (h1aVar.d == null) {
+            TLRPC.TL_inputSecureFile tL_inputSecureFile = new TLRPC.TL_inputSecureFile();
+            TLRPC.TL_secureFile tL_secureFile = h1aVar.b;
+            tL_inputSecureFile.id = tL_secureFile.id;
+            tL_inputSecureFile.access_hash = tL_secureFile.access_hash;
+            return tL_inputSecureFile;
         }
-        try {
-            if (pVar.D0.native_params != null) {
-                try {
-                    string = new JSONObject(pVar.D0.native_params.data).getString("tokenize_url");
-                    if (string != null) {
-                        try {
-                            if (string.startsWith("https://")) {
-                            }
-                        } catch (Exception unused) {
-                        }
-                    }
-                } catch (Exception unused2) {
-                }
-                httpURLConnection = (HttpURLConnection) (string == null ? new URL(string) : pVar.D0.invoice.test ? new URL("https://tgb-playground.smart-glocal.com/cds/v1/tokenize/card") : new URL("https://tgb.smart-glocal.com/cds/v1/tokenize/card")).openConnection();
-                httpURLConnection.setConnectTimeout(30000);
-                httpURLConnection.setReadTimeout(80000);
-                httpURLConnection.setUseCaches(false);
-                httpURLConnection.setDoOutput(true);
-                httpURLConnection.setRequestMethod("POST");
-                httpURLConnection.setRequestProperty("Content-Type", "application/json");
-                httpURLConnection.setRequestProperty("X-PUBLIC-TOKEN", pVar.k0);
-                outputStream = httpURLConnection.getOutputStream();
-                outputStream.write(jSONObject.toString().getBytes("UTF-8"));
-                outputStream.close();
-                responseCode = httpURLConnection.getResponseCode();
-                if (responseCode >= 200 || responseCode >= 300) {
-                    boolean z = f11.a;
-                    InputStream errorStream = httpURLConnection.getErrorStream();
-                    String next = new Scanner(errorStream, "UTF-8").useDelimiter("\\A").next();
-                    errorStream.close();
-                    cc4.d(String.valueOf(next));
-                } else {
-                    JSONObject jSONObject3 = new JSONObject();
-                    InputStream inputStream = httpURLConnection.getInputStream();
-                    String next2 = new Scanner(inputStream, "UTF-8").useDelimiter("\\A").next();
-                    inputStream.close();
-                    jSONObject3.put("token", new JSONObject(next2).getJSONObject("data").getString("token"));
-                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "card");
-                    str = jSONObject3.toString();
-                }
-                httpURLConnection.disconnect();
-                return str;
-            }
-            outputStream.write(jSONObject.toString().getBytes("UTF-8"));
-            outputStream.close();
-            responseCode = httpURLConnection.getResponseCode();
-            if (responseCode >= 200) {
-            }
-            boolean z2 = f11.a;
-            InputStream errorStream2 = httpURLConnection.getErrorStream();
-            String next3 = new Scanner(errorStream2, "UTF-8").useDelimiter("\\A").next();
-            errorStream2.close();
-            cc4.d(String.valueOf(next3));
-            httpURLConnection.disconnect();
-            return str;
-        } catch (Throwable th2) {
-            if (outputStream != null) {
-                try {
-                    outputStream.close();
-                } catch (Throwable th3) {
-                    th2.addSuppressed(th3);
-                }
-            }
-            throw th2;
-        }
-        string = null;
-        httpURLConnection = (HttpURLConnection) (string == null ? new URL(string) : pVar.D0.invoice.test ? new URL("https://tgb-playground.smart-glocal.com/cds/v1/tokenize/card") : new URL("https://tgb.smart-glocal.com/cds/v1/tokenize/card")).openConnection();
-        httpURLConnection.setConnectTimeout(30000);
-        httpURLConnection.setReadTimeout(80000);
-        httpURLConnection.setUseCaches(false);
-        httpURLConnection.setDoOutput(true);
-        httpURLConnection.setRequestMethod("POST");
-        httpURLConnection.setRequestProperty("Content-Type", "application/json");
-        httpURLConnection.setRequestProperty("X-PUBLIC-TOKEN", pVar.k0);
-        outputStream = httpURLConnection.getOutputStream();
+        TLRPC.TL_inputSecureFileUploaded tL_inputSecureFileUploaded = new TLRPC.TL_inputSecureFileUploaded();
+        TLRPC.TL_inputFile tL_inputFile = h1aVar.d;
+        tL_inputSecureFileUploaded.id = tL_inputFile.id;
+        tL_inputSecureFileUploaded.parts = tL_inputFile.parts;
+        tL_inputSecureFileUploaded.md5_checksum = tL_inputFile.md5_checksum;
+        tL_inputSecureFileUploaded.file_hash = h1aVar.f;
+        tL_inputSecureFileUploaded.secret = h1aVar.e;
+        return tL_inputSecureFileUploaded;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        String str = (String) obj;
-        p pVar = this.b;
-        if (pVar.R0) {
+    public static void b(h1a h1aVar, TLRPC.TL_secureFile tL_secureFile) {
+        ad4.G(aec.t0);
+        File I = ad4.I(h1aVar);
+        String str = h1aVar.b.dc_id + "_" + h1aVar.b.id;
+        ad4.G(aec.t0);
+        File I2 = ad4.I(tL_secureFile);
+        String str2 = tL_secureFile.dc_id + "_" + tL_secureFile.id;
+        I.renameTo(I2);
+        dp5.z().O(str, str2, null);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void c(TLRPC.TL_secureRequiredType tL_secureRequiredType, String str, String str2, TLRPC.TL_secureRequiredType tL_secureRequiredType2, String str3, ArrayList arrayList, h1a h1aVar, ArrayList arrayList2, h1a h1aVar2, h1a h1aVar3, Runnable runnable, do4 do4Var) {
+        TLRPC.TL_inputSecureValue tL_inputSecureValue;
+        TLRPC.TL_securePlainPhone tL_securePlainPhone;
+        TLRPC.TL_inputSecureValue tL_inputSecureValue2;
+        int i;
+        boolean isEmpty = TextUtils.isEmpty(str2);
+        j38 j38Var = this.d;
+        if (!isEmpty) {
+            tL_inputSecureValue = new TLRPC.TL_inputSecureValue();
+            tL_inputSecureValue.type = tL_secureRequiredType.type;
+            tL_inputSecureValue.flags |= 1;
+            hn2 d1 = j38Var.d1(hm.g1(str2));
+            TLRPC.TL_secureData tL_secureData = new TLRPC.TL_secureData();
+            tL_inputSecureValue.data = tL_secureData;
+            tL_secureData.data = (byte[]) d1.d;
+            tL_secureData.data_hash = (byte[]) d1.e;
+            tL_secureData.secret = (byte[]) d1.b;
+        } else if (TextUtils.isEmpty(str)) {
+            tL_inputSecureValue = null;
+        } else {
+            TLRPC.SecureValueType secureValueType = this.a;
+            if (secureValueType instanceof TLRPC.TL_secureValueTypeEmail) {
+                TLRPC.TL_securePlainEmail tL_securePlainEmail = new TLRPC.TL_securePlainEmail();
+                tL_securePlainEmail.email = str;
+                tL_securePlainPhone = tL_securePlainEmail;
+            } else {
+                if (!(secureValueType instanceof TLRPC.TL_secureValueTypePhone)) {
+                    return;
+                }
+                TLRPC.TL_securePlainPhone tL_securePlainPhone2 = new TLRPC.TL_securePlainPhone();
+                tL_securePlainPhone2.phone = str;
+                tL_securePlainPhone = tL_securePlainPhone2;
+            }
+            TLRPC.TL_inputSecureValue tL_inputSecureValue3 = new TLRPC.TL_inputSecureValue();
+            tL_inputSecureValue3.type = tL_secureRequiredType.type;
+            tL_inputSecureValue3.flags |= 32;
+            tL_inputSecureValue3.plain_data = tL_securePlainPhone;
+            tL_inputSecureValue = tL_inputSecureValue3;
+        }
+        boolean z = this.b;
+        if (!z && tL_inputSecureValue == null) {
+            if (do4Var != null) {
+                do4Var.b0(null, null);
+                return;
+            }
             return;
         }
-        if (str == null) {
-            jj.t0(ob6.M0(2131747131, null), pVar);
-        } else {
-            pVar.x0 = str;
-            pVar.h0();
+        if (tL_secureRequiredType2 != null) {
+            TLRPC.TL_inputSecureValue tL_inputSecureValue4 = new TLRPC.TL_inputSecureValue();
+            tL_inputSecureValue4.type = tL_secureRequiredType2.type;
+            if (!TextUtils.isEmpty(str3)) {
+                tL_inputSecureValue4.flags |= 1;
+                hn2 d12 = j38Var.d1(hm.g1(str3));
+                TLRPC.TL_secureData tL_secureData2 = new TLRPC.TL_secureData();
+                tL_inputSecureValue4.data = tL_secureData2;
+                tL_secureData2.data = (byte[]) d12.d;
+                tL_secureData2.data_hash = (byte[]) d12.e;
+                tL_secureData2.secret = (byte[]) d12.b;
+            }
+            if (h1aVar2 != null) {
+                tL_inputSecureValue4.front_side = a(h1aVar2);
+                tL_inputSecureValue4.flags |= 2;
+            }
+            if (h1aVar3 != null) {
+                tL_inputSecureValue4.reverse_side = a(h1aVar3);
+                tL_inputSecureValue4.flags |= 4;
+            }
+            if (h1aVar != null) {
+                tL_inputSecureValue4.selfie = a(h1aVar);
+                tL_inputSecureValue4.flags |= 8;
+            }
+            if (arrayList2 != null && !arrayList2.isEmpty()) {
+                tL_inputSecureValue4.flags |= 64;
+                int size = arrayList2.size();
+                for (int i2 = 0; i2 < size; i2++) {
+                    tL_inputSecureValue4.translation.add(a((h1a) arrayList2.get(i2)));
+                }
+            }
+            if (arrayList != null && !arrayList.isEmpty()) {
+                tL_inputSecureValue4.flags |= 16;
+                int size2 = arrayList.size();
+                for (int i3 = 0; i3 < size2; i3++) {
+                    tL_inputSecureValue4.files.add(a((h1a) arrayList.get(i3)));
+                }
+            }
+            if (!z) {
+                tL_inputSecureValue2 = tL_inputSecureValue4;
+                TL_account.saveSecureValue savesecurevalue = new TL_account.saveSecureValue();
+                savesecurevalue.value = tL_inputSecureValue;
+                savesecurevalue.secure_secret_id = j38Var.c1;
+                i = ((e) j38Var).currentAccount;
+                ConnectionsManager.getInstance(i).sendRequest(savesecurevalue, new q28(this, do4Var, str, savesecurevalue, tL_secureRequiredType2, tL_secureRequiredType, arrayList, h1aVar, h1aVar2, h1aVar3, arrayList2, str2, str3, runnable, this, tL_inputSecureValue2));
+            }
+            tL_inputSecureValue = tL_inputSecureValue4;
         }
-        pVar.N0(true, false);
-        pVar.J0(false);
+        tL_inputSecureValue2 = null;
+        TL_account.saveSecureValue savesecurevalue2 = new TL_account.saveSecureValue();
+        savesecurevalue2.value = tL_inputSecureValue;
+        savesecurevalue2.secure_secret_id = j38Var.c1;
+        i = ((e) j38Var).currentAccount;
+        ConnectionsManager.getInstance(i).sendRequest(savesecurevalue2, new q28(this, do4Var, str, savesecurevalue2, tL_secureRequiredType2, tL_secureRequiredType, arrayList, h1aVar, h1aVar2, h1aVar3, arrayList2, str2, str3, runnable, this, tL_inputSecureValue2));
     }
 }

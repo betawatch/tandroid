@@ -1,46 +1,11 @@
 // default package
 
+import android.text.Editable;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class c82 implements a70 {
-    public final /* synthetic */ n8[] a;
-    public final /* synthetic */ f82 b;
-
-    public c82(f82 f82Var, n8[] n8VarArr) {
-        this.b = f82Var;
-        this.a = n8VarArr;
-    }
-
-    @Override // a70
-    public final void H(int i, int i2) {
-        zu1 zu1Var = this.b.H;
-        if (zu1Var != null) {
-            zu1Var.getMessagesController().V4(i, zu1Var.a());
-            TLRPC.ChatFull chatFull = zu1Var.r8;
-            TLRPC.UserFull userFull = zu1Var.s8;
-            if (userFull == null && chatFull == null) {
-                return;
-            }
-            zu1Var.i6();
-            UndoView undoView = zu1Var.N3;
-            if (undoView != null) {
-                undoView.k(zu1Var.a(), i2, zu1Var.h(), Integer.valueOf(userFull != null ? userFull.ttl_period : chatFull.ttl_period), null, null);
-            }
-        }
-    }
-
-    @Override // a70
-    public final void dismiss() {
-        n8 n8Var = this.a[0];
-        if (n8Var != null) {
-            n8Var.dismiss();
-        }
-    }
-
-    @Override // a70
-    public final void N() {
-    }
+public interface c82 {
+    void a(TLRPC.MessageMedia messageMedia, Editable editable, uj8 uj8Var, ArrayList arrayList, boolean z, int i, long j);
 }

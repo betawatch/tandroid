@@ -1,67 +1,120 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.p;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class w28 extends FrameLayout {
-    public final Paint a;
-    public float b;
-    public vpa c;
-    public final /* synthetic */ p d;
+public final /* synthetic */ class w28 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z28 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w28(p pVar, Context context) {
-        super(context);
-        this.d = pVar;
-        this.a = new Paint(1);
-        setWillNotDraw(false);
+    public /* synthetic */ w28(z28 z28Var, byte b) {
+        this.a = b;
+        this.b = z28Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        vpa vpaVar = this.c;
-        if (vpaVar != null) {
-            vpaVar.d();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 1;
+        final z28 z28Var = this.b;
+        switch (b) {
+            case 0:
+                hm.c3(new Runnable() { // from class: y28
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        int i;
+                        int i2;
+                        switch (b2) {
+                            case 0:
+                                z28 z28Var2 = z28Var;
+                                TLRPC.TL_error tL_error2 = tL_error;
+                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
+                                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                                    i = ((e) z28Var2.e).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new w28(z28Var2, (byte) 3), 8);
+                                    break;
+                                } else {
+                                    Utilities.e.c(new kf7((Object) z28Var2, (Object) z28Var2.b, (Object) z28Var2.d, (byte) 19));
+                                    break;
+                                }
+                                break;
+                            default:
+                                z28 z28Var3 = z28Var;
+                                TLRPC.TL_error tL_error3 = tL_error;
+                                j38 j38Var = z28Var3.e;
+                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
+                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
+                                    i2 = ((e) j38Var).currentAccount;
+                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new w28(z28Var3, (byte) 4), 8);
+                                    break;
+                                } else {
+                                    if (j38Var.E == null) {
+                                        j38Var.E = new TL_account.authorizationForm();
+                                    }
+                                    z28Var3.a();
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
+            case 1:
+                hm.c3(new x28(z28Var, tLObject, tL_error));
+                break;
+            case 2:
+                final byte b3 = 0;
+                hm.c3(new Runnable() { // from class: y28
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        int i;
+                        int i2;
+                        switch (b3) {
+                            case 0:
+                                z28 z28Var2 = z28Var;
+                                TLRPC.TL_error tL_error2 = tL_error;
+                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
+                                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                                    i = ((e) z28Var2.e).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new w28(z28Var2, (byte) 3), 8);
+                                    break;
+                                } else {
+                                    Utilities.e.c(new kf7((Object) z28Var2, (Object) z28Var2.b, (Object) z28Var2.d, (byte) 19));
+                                    break;
+                                }
+                                break;
+                            default:
+                                z28 z28Var3 = z28Var;
+                                TLRPC.TL_error tL_error3 = tL_error;
+                                j38 j38Var = z28Var3.e;
+                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
+                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
+                                    i2 = ((e) j38Var).currentAccount;
+                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new w28(z28Var3, (byte) 4), 8);
+                                    break;
+                                } else {
+                                    if (j38Var.E == null) {
+                                        j38Var.E = new TL_account.authorizationForm();
+                                    }
+                                    z28Var3.a();
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
+            case 3:
+                hm.c3(new x28(z28Var, tL_error, tLObject, b2));
+                break;
+            default:
+                hm.c3(new x28(z28Var, tL_error, tLObject, (byte) 2));
+                break;
         }
-        float f = z ? 1.0f : 0.0f;
-        if (!z2) {
-            this.b = f;
-            TextView textView = this.d.V;
-            if (textView != null) {
-                textView.setAlpha((f * 0.2f) + 0.8f);
-            }
-            invalidate();
-            return;
-        }
-        float f2 = this.b;
-        if (f2 == f) {
-            return;
-        }
-        vpa vpaVar2 = new vpa(new xk4(f2 * 100.0f));
-        wpa wpaVar = new wpa(f * 100.0f);
-        wpaVar.b(z ? 500.0f : 650.0f);
-        wpaVar.a(1.0f);
-        vpaVar2.m = wpaVar;
-        this.c = vpaVar2;
-        vpaVar2.b(new i10(this, (byte) 11));
-        this.c.a(new iw0(this, (byte) 6));
-        this.c.h();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int i = aob.O6;
-        p pVar = this.d;
-        canvas.drawColor(pVar.getThemedColor(i));
-        int themedColor = pVar.getThemedColor(aob.Vi);
-        Paint paint = this.a;
-        paint.setColor(themedColor);
-        canvas.drawCircle(ob6.a0 ? getWidth() - hl.L(28.0f) : hl.L(28.0f), -hl.L(28.0f), Math.max(getWidth(), getHeight()) * this.b, paint);
     }
 }

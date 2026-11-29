@@ -1,49 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nva implements icc {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ icc c;
-    public final /* synthetic */ pcc d;
+public final /* synthetic */ class nva implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sxa b;
 
-    public /* synthetic */ nva(pcc pccVar, boolean[] zArr, icc iccVar) {
-        this.d = pccVar;
-        this.b = zArr;
-        this.c = iccVar;
+    public /* synthetic */ nva(sxa sxaVar, byte b) {
+        this.a = b;
+        this.b = sxaVar;
     }
 
-    @Override // icc
-    public final void a(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        pcc pccVar = this.d;
-        icc iccVar = this.c;
-        boolean[] zArr = this.b;
-        Long l = (Long) obj;
-        Boolean bool = (Boolean) obj2;
+        sxa sxaVar = this.b;
         switch (b) {
             case 0:
-                if (pccVar != null) {
-                    pccVar.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                iccVar.a(bool.booleanValue() ? "paid" : "failed", l);
+                sxaVar.b2();
+                break;
+            case 1:
+                sxaVar.onBackPressed();
                 break;
             default:
-                zArr[0] = true;
-                iccVar.a(bool.booleanValue() ? "paid" : "failed", l);
-                if (pccVar != null) {
-                    pccVar.a(Boolean.TRUE);
-                    break;
-                }
+                new qf5(sxaVar.getContext()).show();
                 break;
         }
-    }
-
-    public /* synthetic */ nva(boolean[] zArr, icc iccVar, pcc pccVar) {
-        this.b = zArr;
-        this.c = iccVar;
-        this.d = pccVar;
     }
 }

@@ -1,63 +1,43 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class r58 implements h49 {
-    public final /* synthetic */ o68 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class r58 extends t58 {
+    public int H;
+    public final /* synthetic */ p68 I;
 
-    public r58(o68 o68Var) {
-        this.a = o68Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r58(p68 p68Var, Context context, wqb wqbVar) {
+        super(context, wqbVar);
+        this.I = p68Var;
+        this.H = 0;
     }
 
-    @Override // h49
-    public final void e(View view, w49 w49Var, boolean z, boolean z2) {
-        o68 o68Var = this.a;
-        if (z) {
-            jj.X(o68Var.m2, o68Var.l1, 1, new wv1(this, z, w49Var, view));
-        } else {
-            o68Var.d0(new lb7(this, view, w49Var, z, z2));
+    @Override // t58
+    public final void a() {
+        p68 p68Var = this.I;
+        if (p68Var.getParentActivity() != null) {
+            hm.k3(p68Var.getParentActivity(), p68Var.isLightStatusBar());
         }
-    }
-
-    @Override // h49
-    public final boolean j() {
-        return true;
-    }
-
-    @Override // h49
-    public final boolean k() {
-        return this.a.G0();
-    }
-
-    @Override // h49
-    public final void m(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        o68 o68Var = this.a;
-        Paint paint = o68Var.X1;
-        fp fpVar = o68Var.z1;
-        float f4 = -f2;
-        float f5 = -f3;
-        fpVar.i(f4, f5, o68Var.getMeasuredWidth() + f4, o68Var.getMeasuredHeight() + f5);
-        if (f > 0.0f) {
-            canvas.drawRoundRect(rectF, f, f, (Paint) fpVar.a);
-            canvas.drawRoundRect(rectF, f, f, paint);
-        } else {
-            canvas.drawRect(rectF, (Paint) fpVar.a);
-            canvas.drawRect(rectF, paint);
+        int actionBarButtonColor = getActionBarButtonColor();
+        if (this.H != actionBarButtonColor) {
+            ImageView imageView = p68Var.K;
+            if (imageView != null) {
+                this.H = actionBarButtonColor;
+                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+            ImageView imageView2 = p68Var.L;
+            if (imageView2 != null) {
+                this.H = actionBarButtonColor;
+                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
         }
-    }
-
-    @Override // h49
-    public final void n() {
-        ((ccb) this.a.A1).b(false);
-    }
-
-    @Override // h49
-    public final boolean p() {
-        return false;
+        p68Var.K0();
+        p68Var.D0();
     }
 }

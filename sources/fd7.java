@@ -1,130 +1,94 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
+import android.content.Context;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fd7 implements Runnable {
-    public final /* synthetic */ kf7 a;
-    public final /* synthetic */ int b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class fd7 implements RequestDelegate {
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ Object b;
     public final /* synthetic */ long c;
     public final /* synthetic */ int d;
-    public final /* synthetic */ ArrayList e;
-    public final /* synthetic */ int f;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ long f;
+    public final /* synthetic */ boolean g;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ fd7(kf7 kf7Var, int i, long j, int i2, ArrayList arrayList, int i3) {
-        this.a = kf7Var;
-        this.b = i;
+    public /* synthetic */ fd7(ye7 ye7Var, long j, int i, int i2, long j2, boolean z, go1 go1Var) {
+        this.b = ye7Var;
         this.c = j;
-        this.d = i2;
-        this.e = arrayList;
-        this.f = i3;
+        this.d = i;
+        this.e = i2;
+        this.f = j2;
+        this.g = z;
+        this.h = go1Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00b9  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        SQLiteCursor sQLiteCursor;
-        TLRPC.MessageReplies messageReplies;
-        NativeByteBuffer byteBufferValue;
-        kf7 kf7Var = this.a;
-        int i = this.b;
-        long j = this.c;
-        int i2 = this.d;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        try {
-            SQLitePreparedStatement executeFast = kf7Var.b.executeFast("UPDATE messages_v2 SET replies_data = ? WHERE mid = ? AND uid = ?");
-            try {
-                SQLiteDatabase sQLiteDatabase = kf7Var.b;
-                Locale locale = Locale.ENGLISH;
-                long j2 = -j;
-                sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT replies_data FROM messages_v2 WHERE mid = " + i + " AND uid = " + j2, new Object[0]);
-                try {
-                    if (!sQLiteCursor.next() || (byteBufferValue = sQLiteCursor.byteBufferValue(0)) == null) {
-                        messageReplies = null;
-                    } else {
-                        messageReplies = TLRPC.MessageReplies.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                        byteBufferValue.reuse();
-                    }
-                    sQLiteCursor.dispose();
-                    if (messageReplies != null) {
-                        int i3 = messageReplies.replies + i2;
-                        messageReplies.replies = i3;
-                        if (i3 < 0) {
-                            messageReplies.replies = 0;
-                        }
-                        ArrayList<TLRPC.Peer> arrayList = this.e;
-                        if (arrayList != null) {
-                            messageReplies.recent_repliers = arrayList;
-                            messageReplies.flags |= 2;
-                        }
-                        int i4 = this.f;
-                        if (i4 != 0) {
-                            messageReplies.max_id = i4;
-                        }
-                        executeFast.requery();
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(messageReplies.getObjectSize());
-                        messageReplies.serializeToStream(nativeByteBuffer);
-                        executeFast.bindByteBuffer(1, nativeByteBuffer);
-                        executeFast.bindInteger(2, i);
-                        executeFast.bindLong(3, j2);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                    }
-                    executeFast.dispose();
-                } catch (Exception e) {
-                    e = e;
-                    sQLitePreparedStatement = executeFast;
-                    try {
-                        kf7Var.p(e, true);
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                        }
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                    } catch (Throwable th) {
-                        th = th;
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                        }
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    sQLitePreparedStatement = executeFast;
-                    if (sQLitePreparedStatement != null) {
-                    }
-                    if (sQLiteCursor != null) {
-                    }
-                    throw th;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.h;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ye7 ye7Var = (ye7) obj2;
+                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
+                long j = this.c;
+                if (j != 0) {
+                    ye7Var.getMessagesStorage().r1(j);
                 }
-            } catch (Exception e2) {
-                e = e2;
-                sQLiteCursor = null;
-            } catch (Throwable th3) {
-                th = th3;
-                sQLiteCursor = null;
-            }
-        } catch (Exception e3) {
-            e = e3;
-            sQLiteCursor = null;
-        } catch (Throwable th4) {
-            th = th4;
-            sQLiteCursor = null;
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+                    int i = tL_messages_affectedHistory.offset;
+                    long j2 = this.f;
+                    if (i > 0) {
+                        ye7Var.W(j2, 0, this.d, this.e, this.g, inputPeer, 0L);
+                    }
+                    ye7Var.X3(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
+                    nh7 messagesStorage = ye7Var.getMessagesStorage();
+                    messagesStorage.a.c(new pg7(messagesStorage, j2, (byte) 4));
+                    break;
+                }
+                break;
+            case 1:
+                ye7 ye7Var2 = (ye7) obj2;
+                go1 go1Var = (go1) obj;
+                if (tL_error != null) {
+                    hm.c3(new c97(go1Var, (byte) 1));
+                    break;
+                } else {
+                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory2 = (TLRPC.TL_messages_affectedHistory) tLObject;
+                    ye7Var2.X3(tL_messages_affectedHistory2.pts, -1, tL_messages_affectedHistory2.pts_count);
+                    ye7Var2.getMessagesStorage().a.c(new nd7(ye7Var2, this.c, this.d, this.e, this.f, tL_messages_affectedHistory2, this.g, go1Var));
+                    break;
+                }
+            default:
+                VoIPGroupNotification.lambda$request$1(this.d, this.c, this.f, this.e, this.g, (Context) obj2, (String) obj, tLObject, tL_error);
+                break;
         }
+    }
+
+    public /* synthetic */ fd7(ye7 ye7Var, long j, long j2, int i, int i2, boolean z, TLRPC.InputPeer inputPeer) {
+        this.b = ye7Var;
+        this.c = j;
+        this.f = j2;
+        this.d = i;
+        this.e = i2;
+        this.g = z;
+        this.h = inputPeer;
+    }
+
+    public /* synthetic */ fd7(Context context, int i, long j, String str, long j2, int i2, boolean z) {
+        this.d = i;
+        this.c = j;
+        this.f = j2;
+        this.e = i2;
+        this.g = z;
+        this.b = context;
+        this.h = str;
     }
 }

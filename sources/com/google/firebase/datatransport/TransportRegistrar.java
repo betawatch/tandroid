@@ -5,43 +5,43 @@ import com.google.firebase.components.ComponentRegistrar;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public class TransportRegistrar implements ComponentRegistrar {
     private static final String LIBRARY_NAME = "fire-transport";
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ e5c lambda$getComponents$0(qq2 qq2Var) {
-        h5c.b((Context) qq2Var.a(Context.class));
-        return h5c.a().c(q51.f);
+    public static /* synthetic */ f8c lambda$getComponents$0(wr2 wr2Var) {
+        i8c.b((Context) wr2Var.a(Context.class));
+        return i8c.a().c(q61.f);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ e5c lambda$getComponents$1(qq2 qq2Var) {
-        h5c.b((Context) qq2Var.a(Context.class));
-        return h5c.a().c(q51.f);
+    public static /* synthetic */ f8c lambda$getComponents$1(wr2 wr2Var) {
+        i8c.b((Context) wr2Var.a(Context.class));
+        return i8c.a().c(q61.f);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ e5c lambda$getComponents$2(qq2 qq2Var) {
-        h5c.b((Context) qq2Var.a(Context.class));
-        return h5c.a().c(q51.e);
+    public static /* synthetic */ f8c lambda$getComponents$2(wr2 wr2Var) {
+        i8c.b((Context) wr2Var.a(Context.class));
+        return i8c.a().c(q61.e);
     }
 
     @Override // com.google.firebase.components.ComponentRegistrar
-    public List<fq2> getComponents() {
-        eq2 b = fq2.b(e5c.class);
+    public List<lr2> getComponents() {
+        kr2 b = lr2.b(f8c.class);
         b.a = LIBRARY_NAME;
-        b.a(qe3.b(Context.class));
-        b.f = new grb((byte) 11);
-        fq2 b2 = b.b();
-        eq2 a = fq2.a(new i09(p26.class, e5c.class));
-        a.a(qe3.b(Context.class));
-        a.f = new grb((byte) 12);
-        fq2 b3 = a.b();
-        eq2 a2 = fq2.a(new i09(c5c.class, e5c.class));
-        a2.a(qe3.b(Context.class));
-        a2.f = new grb((byte) 13);
-        return Arrays.asList(b2, b3, a2.b(), ise.a(LIBRARY_NAME, "19.0.0"));
+        b.a(zf3.b(Context.class));
+        b.f = new okb((byte) 20);
+        lr2 b2 = b.b();
+        kr2 a = lr2.a(new z29(m46.class, f8c.class));
+        a.a(zf3.b(Context.class));
+        a.f = new okb((byte) 21);
+        lr2 b3 = a.b();
+        kr2 a2 = lr2.a(new z29(d8c.class, f8c.class));
+        a2.a(zf3.b(Context.class));
+        a2.f = new okb((byte) 22);
+        return Arrays.asList(b2, b3, a2.b(), sve.a(LIBRARY_NAME, "19.0.0"));
     }
 }

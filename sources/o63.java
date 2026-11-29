@@ -1,54 +1,54 @@
 // default package
 
-import org.webrtc.DataChannel;
-import org.webrtc.NativeLifecycleLock;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class o63 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class o63 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ DataChannel b;
+    public final /* synthetic */ r63 b;
 
-    public /* synthetic */ o63(DataChannel dataChannel, byte b) {
+    public /* synthetic */ o63(r63 r63Var, byte b) {
         this.a = b;
-        this.b = dataChannel;
+        this.b = r63Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        DataChannel.State lambda$state$4;
-        String lambda$label$2;
-        Integer lambda$id$3;
-        Long lambda$bufferedAmount$5;
-        byte b = this.a;
-        DataChannel dataChannel = this.b;
-        switch (b) {
-            case 1:
-                lambda$state$4 = dataChannel.lambda$state$4();
-                return lambda$state$4;
-            case 2:
-            default:
-                lambda$bufferedAmount$5 = dataChannel.lambda$bufferedAmount$5();
-                return lambda$bufferedAmount$5;
-            case 3:
-                lambda$label$2 = dataChannel.lambda$label$2();
-                return lambda$label$2;
-            case 4:
-                lambda$id$3 = dataChannel.lambda$id$3();
-                return lambda$id$3;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    @Override // java.lang.Runnable
     public final void run() {
+        View view;
         byte b = this.a;
-        DataChannel dataChannel = this.b;
+        r63 r63Var = this.b;
         switch (b) {
             case 0:
-                dataChannel.lambda$close$6();
+                if (r63Var.b == null && (view = r63Var.d) != null) {
+                    View findFocus = view.findFocus();
+                    if (findFocus instanceof EditText) {
+                        r63Var.b = (EditText) findFocus;
+                    }
+                }
+                EditText editText = r63Var.b;
+                if (editText != null) {
+                    if (editText.length() != 0 || r63Var.e) {
+                        try {
+                            r63Var.performHapticFeedback(3, 2);
+                            r63Var.playSoundEffect(0);
+                        } catch (Exception unused) {
+                        }
+                        r63Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
+                        r63Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
+                        if (r63Var.f) {
+                            r63Var.postDelayed(r63Var.h, 50L);
+                            break;
+                        }
+                    }
+                }
                 break;
             default:
-                dataChannel.lambda$unregisterObserver$1();
+                r63Var.n = false;
+                r63Var.f = true;
+                r63Var.h.run();
                 break;
         }
     }

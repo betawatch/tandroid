@@ -1,51 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class imf extends zjf {
-    public static final imf r = new imf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+import android.content.Context;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.LaunchActivity;
 
-    public imf(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class imf {
+    public static WeakReference b;
+    public final tb4 a;
+
+    public imf(Context context) {
+        this.a = new tb4(context, d1e.a, xo.g, new dmf((byte) 19));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        j7f.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // zjf, qdd
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // qdd
-    public final int i() {
-        return this.n;
-    }
-
-    @Override // qdd
-    public final int j() {
-        return 0;
-    }
-
-    @Override // qdd
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public static synchronized imf a(LaunchActivity launchActivity) {
+        imf imfVar;
+        synchronized (imf.class) {
+            WeakReference weakReference = b;
+            imfVar = weakReference == null ? null : (imf) weakReference.get();
+            if (imfVar == null) {
+                imfVar = new imf(launchActivity.getApplicationContext());
+                b = new WeakReference(imfVar);
+            }
+        }
+        return imfVar;
     }
 }

@@ -1,31 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class yg2 extends iv5 implements xg2 {
-    public final ah2 e;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public yg2(ah2 ah2Var) {
-        this.e = ah2Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class yg2 implements fe5 {
+    public final /* synthetic */ le5 a;
+    public final /* synthetic */ hh2 b;
+
+    public yg2(hh2 hh2Var, le5 le5Var) {
+        this.b = hh2Var;
+        this.a = le5Var;
     }
 
-    @Override // xg2
-    public final boolean a(Throwable th) {
-        return j().m(th);
+    @Override // fe5
+    public final void f(TLRPC.User user) {
+        this.b.x0(user.id, null, null, null, "", true, 0, false);
     }
 
-    @Override // xg2
-    public final ev5 getParent() {
-        return j();
-    }
-
-    @Override // iv5
-    public final boolean k() {
-        return true;
-    }
-
-    @Override // iv5
-    public final void l(Throwable th) {
-        ((sv5) this.e).i(j());
+    @Override // fe5
+    public final void g(int i, ArrayList arrayList) {
+        if (this.a.getParentActivity() == null) {
+            return;
+        }
+        hh2 hh2Var = this.b;
+        hh2Var.getMessagesController().l(hh2Var.n, hh2Var, arrayList, i, new gx(this, (byte) 6), new u52((byte) 1), null);
     }
 }

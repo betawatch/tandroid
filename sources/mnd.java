@@ -1,100 +1,33 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
+import java.util.AbstractMap;
 
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class mnd extends zdd {
-    private static Map<Object, mnd> zzjr = new ConcurrentHashMap();
-    protected t2e zzjp;
-    private int zzjq;
+public final class mnd extends pkd {
+    public final /* synthetic */ rnd h;
 
-    public mnd() {
-        this.zzex = 0;
-        this.zzjp = t2e.e;
-        this.zzjq = -1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mnd(rnd rndVar) {
+        super((byte) 1);
+        this.h = rndVar;
     }
 
-    public static Object b(Method method, mnd mndVar, Object... objArr) {
-        Throwable e;
-        String str;
-        try {
-            return method.invoke(mndVar, objArr);
-        } catch (IllegalAccessException e2) {
-            e = e2;
-            str = "Couldn't use Java reflection to implement protocol message reflection.";
-            grb.j(str, e);
-            return null;
-        } catch (InvocationTargetException e3) {
-            e = e3.getCause();
-            if (e instanceof RuntimeException) {
-                throw ((RuntimeException) e);
-            }
-            if (e instanceof Error) {
-                throw ((Error) e);
-            }
-            str = "Unexpected exception thrown by generated accessor method.";
-            grb.j(str, e);
-            return null;
-        }
+    @Override // java.util.List
+    public final /* synthetic */ Object get(int i) {
+        rnd rndVar = this.h;
+        mcf.a(i, rndVar.r ? 1 : 0);
+        int i2 = i << 1;
+        Object[] objArr = rndVar.n;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    public static void c(Class cls, mnd mndVar) {
-        zzjr.put(cls, mndVar);
-    }
-
-    public static mnd d(Class cls) {
-        mnd mndVar = zzjr.get(cls);
-        if (mndVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                mndVar = zzjr.get(cls);
-            } catch (ClassNotFoundException e) {
-                su3.f("Class initialization cannot fail.", e);
-                return null;
-            }
-        }
-        if (mndVar != null) {
-            return mndVar;
-        }
-        String name = cls.getName();
-        throw new IllegalStateException(name.length() != 0 ? "Unable to get default instance for: ".concat(name) : new String("Unable to get default instance for: "));
-    }
-
-    public abstract Object a(int i);
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!((mnd) a(6)).getClass().isInstance(obj)) {
-            return false;
-        }
-        jyd jydVar = jyd.c;
-        jydVar.getClass();
-        return jydVar.a(getClass()).f(this, (mnd) obj);
-    }
-
-    public final int hashCode() {
-        int i = this.zzex;
-        if (i != 0) {
-            return i;
-        }
-        jyd jydVar = jyd.c;
-        jydVar.getClass();
-        int e = jydVar.a(getClass()).e(this);
-        this.zzex = e;
-        return e;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        bjd.b(this, sb, 0);
-        return sb.toString();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

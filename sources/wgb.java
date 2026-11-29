@@ -1,27 +1,62 @@
 // default package
 
-import android.os.Message;
-import java.util.ArrayList;
+import android.os.SystemClock;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class wgb {
-    public Message a;
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public long e;
+    public boolean f;
+    public long g;
+    public final /* synthetic */ qa0 h;
 
-    public final void a() {
-        this.a = null;
-        ArrayList arrayList = xgb.b;
-        synchronized (arrayList) {
-            if (arrayList.size() < 50) {
-                arrayList.add(this);
-            }
-        }
+    public wgb(qa0 qa0Var, int i) {
+        this.h = qa0Var;
+        this.a = i;
     }
 
-    public final void b() {
-        Message message = this.a;
-        message.getClass();
-        message.sendToTarget();
-        a();
+    public final void a() {
+        qa0 qa0Var = this.h;
+        xjb xjbVar = (xjb) qa0Var.f;
+        v74 v74Var = (v74) qa0Var.a;
+        if (!v74Var.i()) {
+            if (this.f) {
+                xjbVar.g(2);
+            }
+            this.f = false;
+            return;
+        }
+        cvb y0 = v74Var.y0();
+        Object l = y0.p() ? null : y0.l(v74Var.A());
+        int k0 = v74Var.k0();
+        int L = v74Var.L();
+        long k = v74Var.k();
+        if (l != null && k0 == -1) {
+            k -= ifc.i0(y0.g(l, (zub) qa0Var.e).e);
+        }
+        ((vjb) qa0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.f;
+        int i = this.a;
+        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d && k == this.e) {
+            if (elapsedRealtime - this.g >= i) {
+                ((q74) qa0Var.c).a.t1(new i74(2, new zgb(2, i), 1003));
+                return;
+            }
+            return;
+        }
+        this.f = true;
+        this.g = elapsedRealtime;
+        this.b = l;
+        this.c = k0;
+        this.d = L;
+        this.e = k;
+        xjbVar.g(2);
+        xjbVar.a.sendEmptyMessageDelayed(2, i);
     }
 }

@@ -1,33 +1,40 @@
 // default package
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraSession;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class aa1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ CameraController b;
-    public final /* synthetic */ CameraSession c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class aa1 extends FragmentContextView {
+    public final /* synthetic */ byte X0 = 0;
+    public final /* synthetic */ e Y0;
 
-    public /* synthetic */ aa1(CameraController cameraController, CameraSession cameraSession, byte b) {
-        this.a = b;
-        this.b = cameraController;
-        this.c = cameraSession;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public aa1(u2c u2cVar, Context context, u2c u2cVar2) {
+        super(context, u2cVar2, null, false, null);
+        this.Y0 = u2cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CameraSession cameraSession = this.c;
-        CameraController cameraController = this.b;
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.X0;
+        e eVar = this.Y0;
         switch (b) {
             case 0:
-                cameraController.lambda$stopPreview$8(cameraSession);
+                ka1 ka1Var = (ka1) eVar;
+                ka1Var.I.j(ka1Var.J, i == 0, true);
                 break;
             default:
-                cameraController.lambda$startPreview$7(cameraSession);
+                u2c u2cVar = (u2c) eVar;
+                u2cVar.V0.j(u2cVar.G0, i == 0, true);
                 break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public aa1(ka1 ka1Var, Context context, ka1 ka1Var2, y91 y91Var, wqb wqbVar) {
+        super(context, ka1Var2, y91Var, false, wqbVar);
+        this.Y0 = ka1Var;
     }
 }

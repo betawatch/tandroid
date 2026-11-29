@@ -9,7 +9,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public class ContentFrameLayout extends FrameLayout {
     public TypedValue a;
@@ -19,7 +19,7 @@ public class ContentFrameLayout extends FrameLayout {
     public TypedValue e;
     public TypedValue f;
     public final Rect h;
-    public uv2 n;
+    public ax2 n;
 
     public ContentFrameLayout(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 0);
@@ -89,48 +89,48 @@ public class ContentFrameLayout extends FrameLayout {
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        uv2 uv2Var = this.n;
-        if (uv2Var != null) {
-            uv2Var.getClass();
+        ax2 ax2Var = this.n;
+        if (ax2Var != null) {
+            ax2Var.getClass();
         }
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
-        c9 c9Var;
+        b9 b9Var;
         super.onDetachedFromWindow();
-        uv2 uv2Var = this.n;
-        if (uv2Var != null) {
-            cp cpVar = (cp) ((z8d) uv2Var).b;
-            ActionBarOverlayLayout actionBarOverlayLayout = cpVar.s;
+        ax2 ax2Var = this.n;
+        if (ax2Var != null) {
+            bq bqVar = (bq) ((jcd) ax2Var).b;
+            ActionBarOverlayLayout actionBarOverlayLayout = bqVar.s;
             if (actionBarOverlayLayout != null) {
                 actionBarOverlayLayout.e();
-                ActionMenuView actionMenuView = ((jxb) actionBarOverlayLayout.e).a.a;
-                if (actionMenuView != null && (c9Var = actionMenuView.K) != null) {
-                    c9Var.d();
-                    z8 z8Var = c9Var.K;
-                    if (z8Var != null && z8Var.b()) {
-                        z8Var.i.dismiss();
+                ActionMenuView actionMenuView = ((k0c) actionBarOverlayLayout.e).a.a;
+                if (actionMenuView != null && (b9Var = actionMenuView.K) != null) {
+                    b9Var.d();
+                    y8 y8Var = b9Var.K;
+                    if (y8Var != null && y8Var.b()) {
+                        y8Var.i.dismiss();
                     }
                 }
             }
-            if (cpVar.F != null) {
-                cpVar.f.getDecorView().removeCallbacks(cpVar.G);
-                if (cpVar.F.isShowing()) {
+            if (bqVar.F != null) {
+                bqVar.f.getDecorView().removeCallbacks(bqVar.G);
+                if (bqVar.F.isShowing()) {
                     try {
-                        cpVar.F.dismiss();
+                        bqVar.F.dismiss();
                     } catch (IllegalArgumentException unused) {
                     }
                 }
-                cpVar.F = null;
+                bqVar.F = null;
             }
-            zic zicVar = cpVar.H;
-            if (zicVar != null) {
-                zicVar.b();
+            bmc bmcVar = bqVar.H;
+            if (bmcVar != null) {
+                bmcVar.b();
             }
-            f27 f27Var = cpVar.o(0).h;
-            if (f27Var != null) {
-                f27Var.c(true);
+            d47 d47Var = bqVar.o(0).h;
+            if (d47Var != null) {
+                d47Var.c(true);
             }
         }
     }
@@ -281,8 +281,8 @@ public class ContentFrameLayout extends FrameLayout {
         }
     }
 
-    public void setAttachListener(uv2 uv2Var) {
-        this.n = uv2Var;
+    public void setAttachListener(ax2 ax2Var) {
+        this.n = ax2Var;
     }
 
     public ContentFrameLayout(Context context) {

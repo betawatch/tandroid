@@ -1,72 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.util.SparseIntArray;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class k0a extends p0a {
-    public final /* synthetic */ int n3;
-    public final /* synthetic */ n1a o3;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class k0a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p0a b;
+    public final /* synthetic */ TLRPC.TL_encryptedChatDiscarded c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k0a(n1a n1aVar, Context context, int i) {
-        super(n1aVar, context);
-        this.o3 = n1aVar;
-        this.n3 = i;
+    public /* synthetic */ k0a(p0a p0aVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
+        this.a = b;
+        this.b = p0aVar;
+        this.c = tL_encryptedChatDiscarded;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void m0(int i) {
-        n1a n1aVar = this.o3;
-        e0a e0aVar = n1aVar.g0;
-        if (i == 0) {
-            n1aVar.y1 = false;
-            if (n1aVar.a == -1 || e0aVar.getVisibility() != 0 || e0aVar.getTranslationY() <= (-hl.L(51.0f))) {
-                return;
-            }
-            n1aVar.u(e0aVar.getTranslationY() > ((float) (-hl.L(16.0f))) ? 0 : 1, 0);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
+        p0a p0aVar = this.b;
+        switch (b) {
+            case 0:
+                p0aVar.getMessagesController().g4(tL_encryptedChatDiscarded, false);
+                p0aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
+                break;
+            default:
+                p0aVar.getMessagesController().g4(tL_encryptedChatDiscarded, false);
+                p0aVar.getMessagesStorage().X1(tL_encryptedChatDiscarded);
+                p0aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
+                break;
         }
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void n0(int i) {
-        int i2;
-        n1a n1aVar = this.o3;
-        n1aVar.f();
-        if (!n1aVar.y1) {
-            int H0 = n1aVar.s0.H0();
-            ArrayList arrayList = n1aVar.E0;
-            SparseIntArray sparseIntArray = n1aVar.x0;
-            if (H0 != -1) {
-                if (H0 > ((arrayList.size() <= 40 || n1aVar.D0) ? arrayList.size() + (n1aVar.O0 ? 1 : 0) : 40) && H0 > n1aVar.J0.size()) {
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= sparseIntArray.size()) {
-                            break;
-                        }
-                        int keyAt = sparseIntArray.keyAt(i3);
-                        int valueAt = sparseIntArray.valueAt(i3);
-                        c14 c14Var = valueAt >= 0 ? (c14) n1aVar.N0.get(valueAt) : null;
-                        if (c14Var != null) {
-                            boolean z = c14Var.h;
-                            ArrayList arrayList2 = c14Var.c;
-                            int size = z ? arrayList2.size() : Math.min(24, arrayList2.size());
-                            if (H0 > keyAt && H0 <= keyAt + 1 + size) {
-                                xy3 xy3Var = n1aVar.e0;
-                                xy3Var.j(((xy3Var.E == null || !xy3Var.b0) ? 0 : 1) + (xy3Var.y != null ? 1 : 0) + valueAt, true);
-                            }
-                        }
-                        i3++;
-                    }
-                } else {
-                    n1aVar.e0.j(0, true);
-                }
-            }
-        }
-        n1aVar.C();
-        hl.T3(n1aVar.f0, n1aVar.i0.computeVerticalScrollOffset() != 0 || (i2 = this.n3) == 0 || i2 == 12 || i2 == 10 || i2 == 1 || i2 == 11 || i2 == 6, 1.0f, true, true);
-        n1aVar.l();
     }
 }

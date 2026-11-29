@@ -1,19 +1,72 @@
 // default package
 
-import java.util.Set;
+import j$.util.Objects;
+import java.util.Map;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public interface qq2 {
-    Object a(Class cls);
+public final class qq2 extends n3 {
+    public final Object b;
+    public int c;
+    public final /* synthetic */ rq2 d;
 
-    Set c(i09 i09Var);
+    public qq2(rq2 rq2Var, int i) {
+        super((byte) 0, false);
+        this.d = rq2Var;
+        Object obj = rq2.w;
+        this.b = rq2Var.g(i);
+        this.c = i;
+    }
 
-    vw8 d(Class cls);
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        rq2 rq2Var = this.d;
+        if (i == -1 || i >= rq2Var.size() || !eye.a(obj, rq2Var.g(this.c))) {
+            Object obj2 = rq2.w;
+            this.c = rq2Var.f(obj);
+        }
+    }
 
-    au7 f(i09 i09Var);
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
+    }
 
-    vw8 g(i09 i09Var);
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        rq2 rq2Var = this.d;
+        Map d = rq2Var.d();
+        if (d != null) {
+            return d.get(this.b);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
+        }
+        return rq2Var.l(i);
+    }
 
-    Object h(i09 i09Var);
+    @Override // n3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        rq2 rq2Var = this.d;
+        Map d = rq2Var.d();
+        Object obj2 = this.b;
+        if (d != null) {
+            return d.put(obj2, obj);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            rq2Var.put(obj2, obj);
+            return null;
+        }
+        Object l = rq2Var.l(i);
+        int i2 = this.c;
+        Object[] objArr = rq2Var.e;
+        Objects.requireNonNull(objArr);
+        objArr[i2] = obj;
+        return l;
+    }
 }

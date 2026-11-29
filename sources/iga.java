@@ -1,55 +1,91 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class iga extends zo {
-    public final /* synthetic */ gga c;
-    public final /* synthetic */ eja d;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
 
-    public iga(eja ejaVar, gga ggaVar) {
-        this.d = ejaVar;
-        this.c = ggaVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class iga extends qv3 {
+    public boolean W;
+    public int a0;
+    public int b0;
+    public ValueAnimator c0;
+    public final /* synthetic */ dha d0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iga(dha dhaVar, Context context, pga pgaVar, wqb wqbVar) {
+        super(context, pgaVar, null, 1, true, wqbVar);
+        this.d0 = dhaVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x003a, code lost:
-    
-        if (r4.getAdapter().d(r9) != 2) goto L11;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x0020, code lost:
-    
-        if (r4.d(r9) == 2) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:5:0x003c, code lost:
-    
-        r1 = 1;
-     */
-    @Override // zo
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int i(int i) {
-        eja ejaVar = this.d;
-        int[] iArr = ejaVar.p1;
-        uha uhaVar = ejaVar.R;
-        gga ggaVar = this.c;
-        int i2 = iArr[eja.j0(ggaVar.F) ? 1 : 0];
-        j79 adapter = ggaVar.h.getAdapter();
-        lha lhaVar = ejaVar.K;
-        if (adapter != lhaVar) {
-            int x1 = ejaVar.x1(ggaVar.h.getAdapter());
-            jga jgaVar = ggaVar.h;
-            if (x1 == -1) {
-                if (jgaVar.getAdapter() != uhaVar) {
-                    i2 = ggaVar.x.J;
-                } else if (ggaVar.h.getAdapter() == uhaVar && ejaVar.w1[5].a.isEmpty()) {
-                    i2 = ggaVar.x.J;
-                } else {
-                    hga hgaVar = ggaVar.x;
-                    hgaVar.z1();
-                    i2 = hgaVar.R.get(i);
-                }
+    @Override // qv3
+    public final void c(float f) {
+        this.d0.U0();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.W) {
+            gv3 editText = this.d0.n1.getEditText();
+            editText.setOffsetY(editText.getOffsetY() - ((this.b0 - editText.getScrollY()) + (this.a0 - editText.getMeasuredHeight())));
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
+            ofFloat.addUpdateListener(new o69(editText, (byte) 28));
+            ValueAnimator valueAnimator = this.c0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
             }
+            this.c0 = ofFloat;
+            ofFloat.setDuration(200L);
+            ofFloat.setInterpolator(r53.f);
+            ofFloat.start();
+            this.W = false;
         }
-        return Math.min(i2, ggaVar.x.J);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // qv3
+    public final void f() {
+        super.f();
+        t34 emojiView = getEmojiView();
+        dha dhaVar = this.d0;
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(dhaVar.B2.d);
+        }
+        FrameLayout frameLayout = dhaVar.X1;
+        if (frameLayout != null) {
+            frameLayout.bringToFront();
+        }
+        hga hgaVar = dhaVar.m1;
+        if (hgaVar != null) {
+            hgaVar.bringToFront();
+        }
+        hga hgaVar2 = dhaVar.p1;
+        if (hgaVar2 != null) {
+            hgaVar2.bringToFront();
+        }
+    }
+
+    @Override // qv3
+    public final void q(int i, int i2) {
+        dha dhaVar = this.d0;
+        hga hgaVar = dhaVar.m1;
+        if (TextUtils.isEmpty(getEditText().getText())) {
+            getEditText().animate().cancel();
+            getEditText().setOffsetY(0.0f);
+            this.W = false;
+        } else {
+            this.W = true;
+            this.a0 = getEditText().getMeasuredHeight();
+            this.b0 = getEditText().getScrollY();
+            invalidate();
+        }
+        dhaVar.q2 = hgaVar.getTop() + dhaVar.p2;
+        hgaVar.invalidate();
     }
 }

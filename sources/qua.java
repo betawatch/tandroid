@@ -1,44 +1,38 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class qua extends AnimatorListenerAdapter {
+public final /* synthetic */ class qua implements rfc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sua b;
+    public final /* synthetic */ sxa b;
+    public final /* synthetic */ ay4 c;
 
-    public /* synthetic */ qua(sua suaVar, byte b) {
+    public /* synthetic */ qua(sxa sxaVar, ay4 ay4Var, byte b) {
         this.a = b;
-        this.b = suaVar;
+        this.b = sxaVar;
+        this.c = ay4Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // rfc
+    public final void a(Object obj) {
         byte b = this.a;
-        sua suaVar = this.b;
+        ay4 ay4Var = this.c;
+        sxa sxaVar = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                suaVar.k0 = false;
-                break;
-            case 1:
-                suaVar.k0 = false;
-                break;
-            case 2:
-                suaVar.P.setVisibility(4);
-                break;
-            case 3:
-                suaVar.z0 = suaVar.y0;
-                suaVar.d(suaVar.b0);
+                sxaVar.f2.setLoading(bool.booleanValue());
+                if (ay4Var != null) {
+                    ay4Var.G0(bool.booleanValue());
+                    break;
+                }
                 break;
             default:
-                suaVar.A0 = 1.0f;
-                FrameLayout frameLayout = suaVar.b;
-                frameLayout.setScaleX(1.0f);
-                frameLayout.setScaleY(suaVar.A0);
-                suaVar.invalidate();
+                sxaVar.f2.setLoading(bool.booleanValue());
+                if (ay4Var != null) {
+                    ay4Var.G0(bool.booleanValue());
+                    break;
+                }
                 break;
         }
     }

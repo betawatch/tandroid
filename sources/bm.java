@@ -1,43 +1,36 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class bm extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hm b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class bm extends ClickableSpan {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ wqb c;
+    public final /* synthetic */ Runnable d;
 
-    public /* synthetic */ bm(hm hmVar, byte b) {
-        this.a = b;
-        this.b = hmVar;
+    public bm(boolean z, int i, wqb wqbVar, Runnable runnable) {
+        this.a = z;
+        this.b = i;
+        this.c = wqbVar;
+        this.d = runnable;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        Runnable runnable;
-        Runnable runnable2;
-        byte b = this.a;
-        hm hmVar = this.b;
-        switch (b) {
-            case 0:
-                hmVar.scaleAnimator = null;
-                hm.lockPositionChanging = false;
-                break;
-            case 1:
-                hmVar.scaleAnimator = null;
-                runnable = hmVar.removedAction;
-                if (runnable != null) {
-                    runnable2 = hmVar.removedAction;
-                    runnable2.run();
-                    hmVar.removedAction = null;
-                    break;
-                }
-                break;
-            default:
-                hmVar.moveAnimator = null;
-                break;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.d.run();
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(false);
+        if (this.a) {
+            textPaint.setTypeface(hm.o());
         }
+        textPaint.setColor(brb.v0(this.b, this.c));
     }
 }

@@ -1,68 +1,58 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class np1 implements View.OnClickListener {
-    public final /* synthetic */ a67 a;
-    public final /* synthetic */ d79 b;
-    public final /* synthetic */ LinearLayout c;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ zu1 f;
+public final /* synthetic */ class np1 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
 
-    public np1(zu1 zu1Var, a67 a67Var, d79 d79Var, LinearLayout linearLayout, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.f = zu1Var;
-        this.a = a67Var;
-        this.b = d79Var;
-        this.c = linearLayout;
-        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.e = iArr;
+    public /* synthetic */ np1(int i, int i2, String str, boolean z) {
+        this.e = str;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        a67 a67Var = this.a;
-        ArrayList arrayList = a67Var.b;
-        ArrayList arrayList2 = a67Var.c;
-        zu1 zu1Var = this.f;
-        if (zu1Var.g9 == null || arrayList2.isEmpty()) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                zv1 zv1Var = (zv1) obj;
+                zv1Var.getMessagesController().b0(zv1Var.l6, de2.T(zv1Var.e) ? zv1Var.l6 : 0L, this.b, this.d, this.c, new go1(zv1Var, (byte) 22));
+                break;
+            default:
+                final String str = (String) obj;
+                TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
+                getuniquestargift.slug = str;
+                final int i = this.b;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+                final int i2 = this.d;
+                final boolean z = this.c;
+                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() { // from class: dv7
+                    @Override // org.telegram.tgnet.RequestDelegate
+                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                        hm.c3(new e31(tLObject, i, z, i2, str));
+                    }
+                });
+                break;
         }
-        if (arrayList2.size() == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-            TLObject tLObject = (TLObject) arrayList2.get(0);
-            if (tLObject != null) {
-                Bundle bundle = new Bundle();
-                if (tLObject instanceof TLRPC.User) {
-                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-                } else if (tLObject instanceof TLRPC.Chat) {
-                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
-                }
-                zu1Var.presentFragment(new ProfileActivity(bundle, null));
-                zu1Var.M5(true);
-                return;
-            }
-            return;
-        }
-        if (xea.Y0 > 0 && zu1Var.m1.getKeyboardHeight() < hl.L(20.0f)) {
-            v21 t = new d31(o11.a(zu1Var.getParentActivity()), zu1Var.Ba).t(hl.S2(ob6.M0(2131748242, null)), null);
-            zu1Var.C1 = t;
-            t.j = 4000;
-            t.j();
-            xea.P(xea.Y0 - 1);
-        }
-        d79 d79Var = this.b;
-        d79Var.requestLayout();
-        this.c.requestLayout();
-        d79Var.getAdapter().f();
-        this.d.getSwipeBack().e(this.e[0]);
+    }
+
+    public /* synthetic */ np1(zv1 zv1Var, int i, int i2, boolean z) {
+        this.e = zv1Var;
+        this.b = i;
+        this.d = i2;
+        this.c = z;
     }
 }

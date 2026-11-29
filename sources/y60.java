@@ -1,35 +1,28 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class y60 implements et7 {
+    public static final y60 a = new y60();
+    public static final vb4 b = vb4.c("identifier");
+    public static final vb4 c = vb4.c("version");
+    public static final vb4 d = vb4.c("displayVersion");
+    public static final vb4 e = vb4.c("organization");
+    public static final vb4 f = vb4.c("installationUuid");
+    public static final vb4 g = vb4.c("developmentPlatform");
+    public static final vb4 h = vb4.c("developmentPlatformVersion");
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y60 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fj8 b;
-
-    public /* synthetic */ y60(fj8 fj8Var, byte b) {
-        this.a = b;
-        this.b = fj8Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        fj8 fj8Var = this.b;
-        switch (b) {
-            case 0:
-                fj8Var.b(true);
-                break;
-            case 1:
-                fj8Var.b(true);
-                break;
-            case 2:
-                fj8Var.b(true);
-                break;
-            default:
-                fj8Var.b(true);
-                break;
-        }
+    @Override // q44
+    public final void a(Object obj, Object obj2) {
+        o03 o03Var = (o03) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, ((o90) o03Var).a);
+        o90 o90Var = (o90) o03Var;
+        ft7Var.a(c, o90Var.b);
+        ft7Var.a(d, o90Var.c);
+        ft7Var.a(e, null);
+        ft7Var.a(f, o90Var.d);
+        ft7Var.a(g, o90Var.e);
+        ft7Var.a(h, o90Var.f);
     }
 }

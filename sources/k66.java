@@ -1,79 +1,79 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public abstract class k66 extends ema {
-    public final m66 N0;
-    public final Paint O0;
-    public q66 P0;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class k66 extends vy2 implements ff3 {
+    public static final /* synthetic */ AtomicIntegerFieldUpdater n = AtomicIntegerFieldUpdater.newUpdater(k66.class, "runningWorkers$volatile");
+    public static final /* synthetic */ long r = fy.a.objectFieldOffset(k66.class.getDeclaredField("runningWorkers$volatile"));
+    public final /* synthetic */ ff3 c;
+    public final vy2 d;
+    public final int e;
+    public final vf6 f;
+    public final Object h;
+    private volatile /* synthetic */ int runningWorkers$volatile;
 
-    public k66(Context context) {
-        super(context);
-        this.N0 = new m66(this);
-        this.O0 = new Paint(1);
+    /* JADX WARN: Multi-variable type inference failed */
+    public k66(vy2 vy2Var, int i) {
+        ff3 ff3Var = vy2Var instanceof ff3 ? (ff3) vy2Var : null;
+        this.c = ff3Var == null ? jc3.a : ff3Var;
+        this.d = vy2Var;
+        this.e = i;
+        this.f = new vf6();
+        this.h = new Object();
     }
 
-    private int getLinkColor() {
-        return vm2.o(getTextColor(), (int) (Color.alpha(getTextColor()) * 0.1175f));
+    @Override // ff3
+    public final lq3 a(long j, pvb pvbVar, sy2 sy2Var) {
+        return this.c.a(j, pvbVar, sy2Var);
     }
 
-    @Override // ema, android.view.View
-    public void onDraw(Canvas canvas) {
-        if (isClickable()) {
-            RectF rectF = hl.P;
-            rectF.set(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight());
-            int linkColor = getLinkColor();
-            Paint paint = this.O0;
-            paint.setColor(linkColor);
-            canvas.drawRoundRect(rectF, hl.L(4.0f), hl.L(4.0f), paint);
-        }
-        super.onDraw(canvas);
-        if (isClickable() && this.N0.g(canvas)) {
-            invalidate();
-        }
+    @Override // ff3
+    public final void b(long j, xb1 xb1Var) {
+        this.c.b(j, xb1Var);
     }
 
-    @Override // ema, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!isClickable()) {
-            return super.onTouchEvent(motionEvent);
-        }
-        m66 m66Var = this.N0;
-        if (m66Var != null) {
-            if (motionEvent.getAction() == 0) {
-                q66 q66Var = new q66(null, null, motionEvent.getX(), motionEvent.getY(), 0);
-                q66Var.d(getLinkColor());
-                this.P0 = q66Var;
-                m66Var.a(q66Var, null);
-                f66 b = this.P0.b();
-                b.e(null, 0, 0.0f, 0.0f);
-                b.addRect(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight(), Path.Direction.CW);
-                hl.d3(new z56(this, q66Var, (byte) 2), ViewConfiguration.getLongPressTimeout());
-                return true;
-            }
-            if (motionEvent.getAction() == 1) {
-                m66Var.e(true);
-                if (this.P0 != null) {
-                    performClick();
+    @Override // vy2
+    public final void c(sy2 sy2Var, Runnable runnable) {
+        this.f.a(runnable);
+        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
+        Unsafe unsafe = fy.a;
+        long j = r;
+        if (unsafe.getIntVolatile(this, j) < this.e) {
+            synchronized (this.h) {
+                if (unsafe.getIntVolatile(this, j) >= this.e) {
+                    return;
                 }
-                this.P0 = null;
-                return true;
-            }
-            if (motionEvent.getAction() == 3) {
-                m66Var.e(true);
-                this.P0 = null;
-                return true;
+                atomicIntegerFieldUpdater.incrementAndGet(this);
+                Runnable f = f();
+                if (f != null) {
+                    this.d.c(this, new ttd((Object) this, (Object) f, false, (byte) 6));
+                }
             }
         }
-        return this.P0 != null || super.onTouchEvent(motionEvent);
+    }
+
+    public final Runnable f() {
+        while (true) {
+            Runnable runnable = (Runnable) this.f.d();
+            if (runnable != null) {
+                return runnable;
+            }
+            synchronized (this.h) {
+                AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
+                atomicIntegerFieldUpdater.decrementAndGet(this);
+                if (this.f.c() == 0) {
+                    return null;
+                }
+                atomicIntegerFieldUpdater.incrementAndGet(this);
+            }
+        }
+    }
+
+    @Override // vy2
+    public final String toString() {
+        return this.d + ".limitedParallelism(" + this.e + ')';
     }
 }

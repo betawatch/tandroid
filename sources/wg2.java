@@ -1,58 +1,65 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class wg2 extends iv5 {
-    public final va1 e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class wg2 implements ah2 {
+    public final /* synthetic */ hh2 a;
 
-    public wg2(va1 va1Var) {
-        this.e = va1Var;
+    public wg2(hh2 hh2Var) {
+        this.a = hh2Var;
     }
 
-    @Override // iv5
-    public final boolean k() {
-        return true;
+    @Override // ah2
+    public final void c(long j, TLObject tLObject) {
+        hh2 hh2Var = this.a;
+        zj6 zj6Var = hh2Var.K;
+        ArrayList arrayList = hh2Var.F;
+        if (zj6Var.f(j) == null) {
+            bh2 A0 = hh2Var.A0();
+            arrayList.add(tLObject);
+            hh2Var.K.k(j, tLObject);
+            Collections.sort(arrayList, new ng2(hh2Var, hh2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
+            hh2Var.D0(A0);
+        }
     }
 
-    @Override // iv5
-    public final void l(Throwable th) {
-        Unsafe unsafe;
-        Unsafe unsafe2;
-        sv5 j = j();
-        va1 va1Var = this.e;
-        Throwable p = va1Var.p(j);
-        if (va1Var.w()) {
-            yo3 yo3Var = (yo3) va1Var.d;
-            long j2 = yo3.n;
-            loop0: while (true) {
-                Object objectVolatile = fx.a.getObjectVolatile(yo3Var, j2);
-                ow5 ow5Var = q7c.b;
-                if (ur5.a(objectVolatile, ow5Var)) {
-                    do {
-                        unsafe = fx.a;
-                        if (unsafe.compareAndSwapObject(yo3Var, yo3.n, ow5Var, p)) {
-                            return;
-                        }
-                    } while (unsafe.getObjectVolatile(yo3Var, j2) == ow5Var);
-                } else {
-                    if (objectVolatile instanceof Throwable) {
-                        return;
-                    }
-                    do {
-                        unsafe2 = fx.a;
-                        if (unsafe2.compareAndSwapObject(yo3Var, yo3.n, objectVolatile, (Object) null)) {
-                            break loop0;
-                        }
-                    } while (unsafe2.getObjectVolatile(yo3Var, j2) == objectVolatile);
-                }
+    @Override // ah2
+    public final void d(long j) {
+        hh2 hh2Var = this.a;
+        zj6 zj6Var = hh2Var.K;
+        ArrayList arrayList = hh2Var.F;
+        if (zj6Var.f(j) == null) {
+            bh2 A0 = hh2Var.A0();
+            TLRPC.TL_channelParticipantBanned tL_channelParticipantBanned = new TLRPC.TL_channelParticipantBanned();
+            if (j > 0) {
+                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                tL_channelParticipantBanned.peer = tL_peerUser;
+                tL_peerUser.user_id = j;
+            } else {
+                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
+                tL_channelParticipantBanned.peer = tL_peerChannel;
+                tL_peerChannel.channel_id = -j;
             }
+            tL_channelParticipantBanned.date = hh2Var.getConnectionsManager().getCurrentTime();
+            tL_channelParticipantBanned.kicked_by = aec.h(hh2Var.getAccountInstance().a).n;
+            hh2Var.r.kicked_count++;
+            arrayList.add(tL_channelParticipantBanned);
+            hh2Var.K.k(j, tL_channelParticipantBanned);
+            Collections.sort(arrayList, new ng2(hh2Var, hh2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
+            hh2Var.D0(A0);
         }
-        va1Var.m(p);
-        if (va1Var.w()) {
-            return;
-        }
-        va1Var.n();
+    }
+
+    @Override // ah2
+    public final void a(TLRPC.User user) {
+    }
+
+    @Override // ah2
+    public final void b(long j) {
     }
 }

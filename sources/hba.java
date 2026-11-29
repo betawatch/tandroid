@@ -1,21 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class hba {
-    public final h30 a;
-    public final k00 b;
-    public final long c;
-    public final double d;
-    public final double e;
-    public final int f;
+import java.util.List;
 
-    public hba(long j, h30 h30Var, k00 k00Var, double d, double d2, int i) {
-        this.c = j;
-        this.a = h30Var;
-        this.b = k00Var;
-        this.d = d;
-        this.e = d2;
-        this.f = i;
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public interface hba {
+    String a();
+
+    boolean c();
+
+    int d(String str);
+
+    y1f e();
+
+    int f();
+
+    String g(int i);
+
+    List getAnnotations();
+
+    List h(int i);
+
+    hba i(int i);
+
+    boolean isInline();
 }

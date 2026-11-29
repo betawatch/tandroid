@@ -1,65 +1,37 @@
 // default package
 
 import android.view.View;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fl9 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ gl9 b;
-    public final /* synthetic */ hl9 c;
-    public final /* synthetic */ View d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public interface fl9 {
+    void H(gl9 gl9Var, View view);
 
-    public /* synthetic */ fl9(gl9 gl9Var, hl9 hl9Var, View view) {
-        this.b = gl9Var;
-        this.c = hl9Var;
-        this.d = view;
-    }
+    void J();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        View view = this.d;
-        hl9 hl9Var = this.c;
-        gl9 gl9Var = this.b;
-        switch (b) {
-            case 0:
-                gl9Var.getClass();
-                if (view != null) {
-                    view.post(new fl9(gl9Var, hl9Var, view));
-                    break;
-                }
-                break;
-            default:
-                if (hl9Var != null) {
-                    gl9Var.getClass();
-                    r47 r47Var = hl9Var.b;
-                    if (r47Var != null) {
-                        r47Var.N0 = true;
-                    }
-                    ArrayList arrayList = hl9Var.n;
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        kmb kmbVar = (kmb) obj;
-                        if (kmbVar instanceof gl9) {
-                            ((gl9) kmbVar).x.clear();
-                        }
-                    }
-                } else {
-                    gl9Var.x.clear();
-                }
-                view.invalidate();
-                break;
-        }
-    }
+    bw5 L(View view);
 
-    public /* synthetic */ fl9(gl9 gl9Var, View view, hl9 hl9Var) {
-        this.b = gl9Var;
-        this.d = view;
-        this.c = hl9Var;
-    }
+    void N();
+
+    void R(el9 el9Var, View view);
+
+    boolean a(float f);
+
+    void b(cp9 cp9Var, String str);
+
+    void d(int i);
+
+    void f();
+
+    void i();
+
+    void k(vi9 vi9Var, boolean z);
+
+    void onContentChanged();
+
+    void u();
+
+    void y(ml0 ml0Var);
+
+    void z(int i);
 }

@@ -1,17 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class bp0 extends h27 {
-    public final /* synthetic */ ep0 p;
+import java.util.concurrent.CountDownLatch;
 
-    public bp0(ep0 ep0Var) {
-        this.p = ep0Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bp0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lp0 b;
+
+    public /* synthetic */ bp0(lp0 lp0Var, byte b) {
+        this.a = b;
+        this.b = lp0Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        this.p.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        lp0 lp0Var = this.b;
+        switch (b) {
+            case 0:
+                lp0Var.h0 = false;
+                lp0Var.J0(true);
+                break;
+            case 1:
+                CountDownLatch countDownLatch = new CountDownLatch(2);
+                lp0Var.F0(countDownLatch, null);
+                lp0Var.G0(countDownLatch, null);
+                try {
+                    countDownLatch.await();
+                } catch (InterruptedException unused) {
+                }
+                op7.f(lp0Var.T).d(new bp0(lp0Var, (byte) 4));
+                break;
+            case 2:
+                lp0Var.h0 = false;
+                lp0Var.J0(true);
+                break;
+            case 3:
+                lp0Var.h0 = false;
+                lp0Var.J0(true);
+                break;
+            default:
+                hm.c3(new bp0(lp0Var, b2));
+                break;
+        }
     }
 }

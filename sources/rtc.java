@@ -1,73 +1,60 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class rtc implements icc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ euc b;
+public final class rtc extends FrameLayout implements tqb {
+    public final wqb a;
+    public final ImageView b;
+    public final TextView c;
+    public final TextView d;
 
-    public /* synthetic */ rtc(euc eucVar, byte b) {
-        this.a = b;
-        this.b = eucVar;
+    public rtc(Context context, wqb wqbVar) {
+        super(context);
+        this.a = wqbVar;
+        setPadding(hm.L(36.0f), hm.L(8.0f), hm.L(36.0f), hm.L(8.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, dve.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, dve.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        ht2.t(textView, 1, 14.0f);
+        TextView m = um8.m(linearLayout, textView, dve.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.d = m;
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, dve.t(-1, -2, 55, 0, 0, 0, 2));
+        updateColors();
     }
 
-    @Override // icc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        euc eucVar = this.b;
-        switch (b) {
-            case 0:
-                eucVar.p0((TL_wallet.walletUserAddress) obj);
-                break;
-            case 1:
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                if (wallettransaction != null) {
-                    eucVar.f0 = wallettransaction.fee;
-                    eucVar.D0();
-                    break;
-                }
-                break;
-            case 2:
-                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
-                eucVar.r = false;
-                if (!TextUtils.equals((String) obj2, "WALLET_USER_UNAVAILABLE")) {
-                    eucVar.e = walletuseraddress;
-                    if (walletuseraddress != null) {
-                        eucVar.h = walletuseraddress.address;
-                    }
-                    wa waVar = eucVar.a;
-                    if (waVar != null) {
-                        waVar.g3.O(true);
-                    }
-                    eucVar.C0();
-                    eucVar.r0();
-                    ktc ktcVar = eucVar.w;
-                    if (ktcVar != null) {
-                        ktcVar.a(eucVar.h, eucVar.f);
-                        break;
-                    }
-                } else {
-                    eucVar.finishFragment();
-                    break;
-                }
-                break;
-            case 3:
-                eucVar.h0 = (String) obj;
-                eucVar.i0 = ((Boolean) obj2).booleanValue();
-                eucVar.Q.setText(eucVar.h0);
-                eucVar.Q.setVisibility(TextUtils.isEmpty(eucVar.h0) ? 8 : 0);
-                eucVar.E0();
-                break;
-            default:
-                eucVar.h0 = (String) obj;
-                eucVar.i0 = ((Boolean) obj2).booleanValue();
-                eucVar.Q.setText(eucVar.h0);
-                eucVar.Q.setVisibility(TextUtils.isEmpty(eucVar.h0) ? 8 : 0);
-                eucVar.E0();
-                break;
-        }
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.b.setImageResource(i);
+        this.c.setText(charSequence);
+        this.d.setText(charSequence2);
+    }
+
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(brb.G6));
+        hashSet.add(Integer.valueOf(brb.z6));
+    }
+
+    @Override // tqb
+    public final void updateColors() {
+        int i = brb.G6;
+        wqb wqbVar = this.a;
+        this.b.setColorFilter(new PorterDuffColorFilter(brb.v0(i, wqbVar), PorterDuff.Mode.SRC_IN));
+        this.c.setTextColor(brb.v0(i, wqbVar));
+        this.d.setTextColor(brb.v0(brb.z6, wqbVar));
     }
 }

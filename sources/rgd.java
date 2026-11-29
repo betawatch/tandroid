@@ -1,61 +1,61 @@
 // default package
 
 import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rgd implements s99 {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ rjd b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ v99 d;
+public final class rgd extends c4 {
+    public static final Parcelable.Creator<rgd> CREATOR = new vcd(26);
+    public final String a;
+    public final ArrayList b;
 
-    public /* synthetic */ rgd(rjd rjdVar, v99 v99Var, String str) {
-        this.b = rjdVar;
-        this.d = v99Var;
-        this.c = str;
+    public rgd(String str, ArrayList arrayList) {
+        this.a = str;
+        this.b = arrayList;
+        hze.h(str);
+        hze.h(arrayList);
     }
 
-    @Override // s99
-    public final void accept(Object obj, Object obj2) {
-        byte b = this.a;
-        v99 v99Var = this.d;
-        String str = this.c;
-        rjd rjdVar = this.b;
-        bmf bmfVar = (bmf) obj;
-        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-        switch (b) {
-            case 0:
-                xve.j("Not active connection", rjdVar.G != 1);
-                if (v99Var != null) {
-                    qbd qbdVar = (qbd) bmfVar.k();
-                    Parcel R = qbdVar.R();
-                    R.writeString(str);
-                    qbdVar.W(R, 12);
-                }
-                taskCompletionSource.setResult(null);
-                break;
-            default:
-                xve.j("Not active connection", rjdVar.G != 1);
-                qbd qbdVar2 = (qbd) bmfVar.k();
-                Parcel R2 = qbdVar2.R();
-                R2.writeString(str);
-                qbdVar2.W(R2, 12);
-                if (v99Var != null) {
-                    qbd qbdVar3 = (qbd) bmfVar.k();
-                    Parcel R3 = qbdVar3.R();
-                    R3.writeString(str);
-                    qbdVar3.W(R3, 11);
-                }
-                taskCompletionSource.setResult(null);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || rgd.class != obj.getClass()) {
+            return false;
+        }
+        rgd rgdVar = (rgd) obj;
+        String str = rgdVar.a;
+        String str2 = this.a;
+        if (str2 != null) {
+            if (!str2.equals(str)) {
+                return false;
+            }
+        } else if (str != null) {
+            return false;
+        }
+        ArrayList arrayList = rgdVar.b;
+        ArrayList arrayList2 = this.b;
+        return arrayList2 != null ? arrayList2.equals(arrayList) : arrayList == null;
     }
 
-    public /* synthetic */ rgd(rjd rjdVar, String str, v99 v99Var) {
-        this.b = rjdVar;
-        this.c = str;
-        this.d = v99Var;
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = ((str != null ? str.hashCode() : 0) + 31) * 31;
+        ArrayList arrayList = this.b;
+        return hashCode + (arrayList != null ? arrayList.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return b10.j("CapabilityInfo{", this.a, ", ", String.valueOf(this.b), "}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.l(parcel, 2, this.a);
+        m1f.p(parcel, 3, this.b);
+        m1f.s(parcel, r);
     }
 }

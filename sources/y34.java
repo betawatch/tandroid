@@ -1,67 +1,33 @@
 // default package
 
 import android.content.Context;
-import android.text.InputFilter;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class y34 extends LinearLayout {
-    public final xt3 a;
-    public final TextView b;
-    public x34 c;
+public final class y34 extends FrameLayout {
+    public int a;
 
-    public y34(Context context, vnb vnbVar) {
-        super(context);
-        setOrientation(0);
-        xt3 xt3Var = new xt3(context, vnbVar);
-        this.a = xt3Var;
-        xt3Var.setLines(1);
-        xt3Var.setSingleLine(true);
-        InputFilter[] inputFilterArr = {new w34(this)};
-        xt3Var.setInputType(TLObject.FLAG_14);
-        xt3Var.setFilters(inputFilterArr);
-        xt3Var.setTextSize(1, 16.0f);
-        yob.X(xt3Var, aob.Le, vnbVar);
-        yob.G(xt3Var, aob.Yc, vnbVar);
-        yob.C(xt3Var, aob.lg, vnbVar);
-        int i = aob.Me;
-        yob.l(xt3Var, 34, i, vnbVar);
-        yob.D(xt3Var, i, vnbVar);
-        yob.l(xt3Var, 30, aob.Ne, vnbVar);
-        yob.l(xt3Var, 36, aob.mg, vnbVar);
-        xt3Var.setBackground(null);
-        xt3Var.setHint(ob6.M0(2131753470, null));
-        xt3Var.addTextChangedListener(new c7(this, (byte) 22));
-        xt3Var.setImeOptions(6);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 16.0f);
-        yob.X(textView, aob.j5, vnbVar);
-        if (!ob6.a0) {
-            addView(textView, tre.t(-2, -2, 16, 20, 0, 0, 0));
-            addView(xt3Var, tre.t(-1, -2, 16, 36, 0, 20, 0));
-        } else {
-            LinearLayout.LayoutParams t = tre.t(-1, -2, 16, 20, 0, 36, 0);
-            t.weight = 1.0f;
-            addView(xt3Var, t);
-            addView(textView, tre.t(-2, -2, 16, 0, 0, 20, 0));
+    public y34(Context context) {
+        this(context, 8);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    }
+
+    public void setHeight(int i) {
+        if (this.a != i) {
+            this.a = i;
+            requestLayout();
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(50.0f), TLObject.FLAG_30));
-    }
-
-    public void setAfterTextChangedListener(x34 x34Var) {
-        this.c = x34Var;
-    }
-
-    public void setCount(int i) {
-        this.b.setText(String.valueOf(i));
+    public y34(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 }

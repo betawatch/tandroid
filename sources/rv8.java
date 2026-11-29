@@ -1,37 +1,8 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
 import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
 public final class rv8 extends View {
-    public final /* synthetic */ sv8 a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rv8(sv8 sv8Var, Context context) {
-        super(context);
-        this.a = sv8Var;
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        sv8 sv8Var = this.a;
-        RectF rectF = sv8Var.E;
-        Bitmap bitmap = sv8Var.H;
-        if (bitmap == null || bitmap.isRecycled()) {
-            return;
-        }
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawBitmap(sv8Var.H, (Rect) null, rectF, sv8Var.y);
-    }
 }

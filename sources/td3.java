@@ -1,108 +1,202 @@
 // default package
 
-import java.nio.ByteBuffer;
-import sun.misc.Unsafe;
+import java.io.EOFException;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class td3 {
-    public static final ow5 a = new ow5("CLOSED", (byte) 1);
+public final class td3 implements qt7 {
+    public final pt7 a;
+    public final long b;
+    public final long c;
+    public final vfb d;
+    public byte e;
+    public long f;
+    public long h;
+    public long n;
+    public long r;
+    public long s;
+    public long w;
+    public long x;
 
-    public static void a(ed edVar, ed edVar2) {
-        boolean i0;
-        int[] iArr = {0};
-        do {
-            i0 = edVar.i0(iArr[0]);
-            iArr[0] = iArr[0] + 1;
-            int o0 = edVar.o0(iArr, 2);
-            if (o0 == 0) {
-                int i = ((iArr[0] + 7) & (-8)) / 8;
-                int g0 = (edVar.g0(i) & 255) + ((edVar.g0(i + 1) & 255) << 8);
-                int i2 = i + 4;
-                edVar2.getClass();
-                byte[] array = ((ByteBuffer) edVar.c).array();
-                int capacity = ((ByteBuffer) edVar2.c).capacity();
-                int i3 = edVar2.b + g0;
-                if (capacity < i3) {
-                    edVar2.d0(i3 + 1024);
-                }
-                ((ByteBuffer) edVar2.c).put(array, i2, g0);
-                edVar2.b += g0;
-                iArr[0] = (i2 + g0) << 3;
-            } else if (o0 == 1) {
-                c(edVar, iArr, edVar2, bk4.e, wj4.e);
-            } else {
-                if (o0 != 2) {
-                    throw new w30(String.format("[%s] Bad compression type '11' at the bit index '%d'.", td3.class.getSimpleName(), Integer.valueOf(iArr[0])));
-                }
-                jq[] jqVarArr = new jq[2];
-                ud3.d(edVar, iArr, jqVarArr);
-                c(edVar, iArr, edVar2, jqVarArr[0], jqVarArr[1]);
-            }
-            if (edVar.b <= iArr[0] / 8) {
-                i0 = true;
-            }
-        } while (!i0);
+    public td3(vfb vfbVar, long j, long j2, long j3, long j4, boolean z) {
+        kze.f(j >= 0 && j2 > j);
+        this.d = vfbVar;
+        this.b = j;
+        this.c = j2;
+        if (j3 == j2 - j || z) {
+            this.f = j4;
+            this.e = (byte) 4;
+        } else {
+            this.e = (byte) 0;
+        }
+        this.a = new pt7();
     }
 
-    public static final Object b(hz9 hz9Var, long j, is4 is4Var) {
-        while (true) {
-            hz9 hz9Var2 = hz9Var;
-            while (true) {
-                if (hz9Var2.d >= j && !hz9Var2.d()) {
-                    return hz9Var2;
-                }
-                Object objectVolatile = fx.a.getObjectVolatile(hz9Var2, nr2.a);
-                ow5 ow5Var = a;
-                if (objectVolatile == ow5Var) {
-                    return ow5Var;
-                }
-                hz9Var = (hz9) ((nr2) objectVolatile);
-                if (hz9Var == null) {
-                    hz9 hz9Var3 = (hz9) is4Var.invoke(Long.valueOf(hz9Var2.d + 1), hz9Var2);
-                    while (true) {
-                        Unsafe unsafe = fx.a;
-                        long j2 = nr2.a;
-                        if (unsafe.compareAndSwapObject(hz9Var2, j2, (Object) null, hz9Var3)) {
-                            if (hz9Var2.d()) {
-                                hz9Var2.e();
+    @Override // qt7
+    public final s1a D() {
+        if (this.f != 0) {
+            return new sd3(this);
+        }
+        return null;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x00cd A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00ce  */
+    /* JADX WARN: Type inference failed for: r14v0 */
+    /* JADX WARN: Type inference failed for: r14v1, types: [boolean, int, short] */
+    /* JADX WARN: Type inference failed for: r14v3 */
+    @Override // qt7
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final long p(kc3 kc3Var) {
+        long j;
+        pt7 pt7Var;
+        ?? r14;
+        long j2;
+        long j3;
+        pt7 pt7Var2;
+        long j4;
+        long j5;
+        byte b = this.e;
+        long j6 = this.c;
+        pt7 pt7Var3 = this.a;
+        if (b == 0) {
+            j = 0;
+            pt7Var = pt7Var3;
+            long j7 = kc3Var.d;
+            this.h = j7;
+            this.e = (byte) 1;
+            long j8 = j6 - 65307;
+            if (j8 > j7) {
+                return j8;
+            }
+            r14 = 0;
+        } else if (b != 1) {
+            if (b == 2) {
+                long j9 = this.r;
+                long j10 = this.s;
+                if (j9 == j10) {
+                    pt7Var2 = pt7Var3;
+                    j5 = -1;
+                    j4 = -1;
+                } else {
+                    long j11 = kc3Var.d;
+                    if (pt7Var3.b(kc3Var, j10)) {
+                        pt7Var3.a(kc3Var, false);
+                        kc3Var.f = 0;
+                        long j12 = this.n;
+                        long j13 = pt7Var3.b;
+                        long j14 = j12 - j13;
+                        j3 = 2;
+                        int i = pt7Var3.d + pt7Var3.e;
+                        if (0 > j14 || j14 >= 72000) {
+                            if (j14 < 0) {
+                                this.s = j11;
+                                this.x = j13;
+                            } else {
+                                this.r = kc3Var.d + i;
+                                this.w = j13;
                             }
-                            hz9Var2 = hz9Var3;
-                        } else if (unsafe.getObjectVolatile(hz9Var2, j2) != null) {
-                            break;
+                            long j15 = this.s;
+                            long j16 = this.r;
+                            if (j15 - j16 < 100000) {
+                                this.s = j16;
+                                pt7Var2 = pt7Var3;
+                                j4 = -1;
+                                j5 = j16;
+                            } else {
+                                pt7Var2 = pt7Var3;
+                                j4 = -1;
+                                j5 = ifc.j((((j15 - j16) * j14) / (this.x - this.w)) + (kc3Var.d - (i * (j14 <= 0 ? 2L : 1L))), j16, j15 - 1);
+                            }
+                        } else {
+                            pt7Var2 = pt7Var3;
+                            j5 = -1;
+                            j4 = -1;
                         }
+                        if (j5 == j4) {
+                            return j5;
+                        }
+                        this.e = (byte) 3;
+                    } else {
+                        j5 = this.r;
+                        if (j5 == j11) {
+                            et3.d("No ogg page can be found.");
+                            return 0L;
+                        }
+                        pt7Var2 = pt7Var3;
+                        j4 = -1;
                     }
                 }
+                j3 = 2;
+                if (j5 == j4) {
+                }
+            } else {
+                if (b != 3) {
+                    if (b == 4) {
+                        return -1L;
+                    }
+                    okb.c();
+                    return 0L;
+                }
+                pt7Var2 = pt7Var3;
+                j4 = -1;
+                j3 = 2;
+            }
+            pt7 pt7Var4 = pt7Var2;
+            long j17 = j4;
+            while (true) {
+                pt7Var4.b(kc3Var, j17);
+                pt7Var4.a(kc3Var, false);
+                if (pt7Var4.b > this.n) {
+                    kc3Var.f = 0;
+                    this.e = (byte) 4;
+                    return -(this.w + j3);
+                }
+                kc3Var.m(pt7Var4.d + pt7Var4.e, false);
+                this.r = kc3Var.d;
+                this.w = pt7Var4.b;
+                j17 = -1;
+            }
+        } else {
+            j = 0;
+            pt7Var = pt7Var3;
+            r14 = 0;
+        }
+        pt7Var.a = r14;
+        pt7Var.b = j;
+        pt7Var.c = r14;
+        pt7Var.d = r14;
+        pt7Var.e = r14;
+        if (!pt7Var.b(kc3Var, -1L)) {
+            throw new EOFException();
+        }
+        pt7Var.a(kc3Var, r14);
+        kc3Var.m(pt7Var.d + pt7Var.e, r14);
+        while (true) {
+            j2 = pt7Var.b;
+            if ((pt7Var.a & 4) == 4 || !pt7Var.b(kc3Var, -1L) || kc3Var.d >= j6 || !pt7Var.a(kc3Var, true)) {
+                break;
+            }
+            try {
+                kc3Var.m(pt7Var.d + pt7Var.e, false);
+            } catch (EOFException unused) {
             }
         }
+        this.f = j2;
+        this.e = (byte) 4;
+        return this.h;
     }
 
-    public static void c(ed edVar, int[] iArr, ed edVar2, jq jqVar, jq jqVar2) {
-        while (true) {
-            int m = jqVar.m(edVar, iArr);
-            if (m == 256) {
-                return;
-            }
-            if (m < 0 || m > 255) {
-                int e = ud3.e(edVar, iArr, m);
-                int c = ud3.c(edVar, iArr, jqVar2);
-                int i = edVar2.b;
-                byte[] bArr = new byte[e];
-                int i2 = i - c;
-                int i3 = 0;
-                int i4 = i2;
-                while (i3 < e) {
-                    if (i <= i4) {
-                        i4 = i2;
-                    }
-                    bArr[i3] = edVar2.g0(i4);
-                    i3++;
-                    i4++;
-                }
-                edVar2.n0(bArr);
-            } else {
-                edVar2.m0(m);
-            }
-        }
+    @Override // qt7
+    public final void p0(long j) {
+        this.n = ifc.j(j, 0L, this.f - 1);
+        this.e = (byte) 2;
+        this.r = this.b;
+        this.s = this.c;
+        this.w = 0L;
+        this.x = this.f;
     }
 }

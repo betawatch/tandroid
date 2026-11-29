@@ -1,47 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class pee extends gfe {
-    public final int d;
-    public final int e;
+public final class pee implements et7 {
+    public static final pee a = new pee();
 
-    public pee(byte[] bArr, int i, int i2) {
-        super(bArr);
-        gfe.n(i, i + i2, bArr.length);
-        this.d = i;
-        this.e = i2;
+    static {
+        yqb.y(yqb.o(kgd.class, new dfd(1)));
     }
 
-    @Override // gfe
-    public final byte h(int i) {
-        int i2 = this.e;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.d + i];
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(uh9.k(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(c00.h(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // gfe
-    public final byte i(int i) {
-        return this.b[this.d + i];
-    }
-
-    @Override // gfe
-    public final int j() {
-        return this.d;
-    }
-
-    @Override // gfe
-    public final int k() {
-        return this.e;
-    }
-
-    @Override // gfe
-    public final void l(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.d, bArr, 0, i);
+        throw null;
     }
 }

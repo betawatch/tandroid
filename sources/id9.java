@@ -1,54 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class id9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ld9 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class id9 {
+    public static final id9 c = new id9(0, false);
+    public final byte a;
+    public final boolean b;
 
-    public /* synthetic */ id9(ld9 ld9Var, byte b) {
-        this.a = b;
-        this.b = ld9Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public id9(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ld9 ld9Var = this.b;
-        switch (b) {
-            case 0:
-                ed9 ed9Var = ld9Var.c;
-                if (!ed9Var.k.isEmpty()) {
-                    ed9Var.k.clear();
-                    ed9Var.p();
-                    break;
-                }
-                break;
-            case 1:
-                ed9 ed9Var2 = ld9Var.c;
-                if (!ed9Var2.l.isEmpty()) {
-                    ed9Var2.l.clear();
-                    ed9Var2.p();
-                    break;
-                }
-                break;
-            case 2:
-                ed9 ed9Var3 = ld9Var.c;
-                if (!ed9Var3.m.isEmpty()) {
-                    ed9Var3.m.clear();
-                    ed9Var3.p();
-                    break;
-                }
-                break;
-            case 3:
-                ld9Var.c.t(dd9.a);
-                break;
-            case 4:
-                ld9Var.c.t(dd9.b);
-                break;
-            default:
-                ld9Var.c.t(dd9.c);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || id9.class != obj.getClass()) {
+            return false;
+        }
+        id9 id9Var = (id9) obj;
+        return this.a == id9Var.a && this.b == id9Var.b;
+    }
+
+    public final int hashCode() {
+        return (this.a << 1) + (this.b ? 1 : 0);
     }
 }

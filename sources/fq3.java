@@ -1,162 +1,89 @@
 // default package
 
-import android.app.Activity;
-import android.net.Uri;
-import android.os.Build;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class fq3 extends hq3 implements cz2, fy2 {
+    public static final /* synthetic */ long n = fy.a.objectFieldOffset(fq3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
+    private volatile /* synthetic */ Object _reusableCancellableContinuation$volatile;
+    public final vy2 d;
+    public final gy2 e;
+    public Object f;
+    public final Object h;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class fq3 extends ImageView {
-    public int a;
-    public FrameLayout b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public di2 f;
-    public dab h;
-    public eq3 n;
-    public c8b r;
-    public cq3 s;
-    public Uri w;
-    public boolean x;
-    public boolean y;
+    public fq3(vy2 vy2Var, gy2 gy2Var) {
+        super(-1);
+        this.d = vy2Var;
+        this.e = gy2Var;
+        this.f = tac.a;
+        this.h = lld.b(gy2Var.getContext());
+    }
 
-    public final void a() {
-        dab dabVar = this.h;
-        int i = Build.VERSION.SDK_INT;
-        if ((i <= 28 || f11.b) && getContext().checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != 0) {
-            Activity W = hl.W(getContext());
-            if (W != null) {
-                W.requestPermissions(new String[]{"android.permission.WRITE_EXTERNAL_STORAGE"}, jn7.x1);
-                return;
+    @Override // cz2
+    public final cz2 getCallerFrame() {
+        return this.e;
+    }
+
+    @Override // fy2
+    public final sy2 getContext() {
+        return this.e.getContext();
+    }
+
+    @Override // hq3
+    public final Object i() {
+        Object obj = this.f;
+        this.f = tac.a;
+        return obj;
+    }
+
+    @Override // fy2
+    public final void resumeWith(Object obj) {
+        Throwable a = bh9.a(obj);
+        Object er2Var = a == null ? obj : new er2(a, false);
+        gy2 gy2Var = this.e;
+        sy2 context = gy2Var.getContext();
+        vy2 vy2Var = this.d;
+        if (vy2Var.d(context)) {
+            this.f = er2Var;
+            this.c = 0;
+            vy2Var.c(gy2Var.getContext(), this);
+            return;
+        }
+        d64 a2 = fub.a();
+        if (a2.c >= 4294967296L) {
+            this.f = er2Var;
+            this.c = 0;
+            lt ltVar = a2.e;
+            if (ltVar == null) {
+                ltVar = new lt();
+                a2.e = ltVar;
             }
+            ltVar.addLast(this);
             return;
         }
-        if (this.c || this.r == null) {
-            return;
-        }
-        if (this.w != null) {
-            if (i >= 30) {
-                getContext().getContentResolver().delete(this.w, null);
-                this.w = null;
-            } else if (i < 29) {
-                try {
-                    new File(this.w.toString()).delete();
-                } catch (Exception e) {
-                    cc4.g(e, true);
+        a2.g(true);
+        try {
+            sy2 context2 = gy2Var.getContext();
+            Object c = lld.c(context2, this.h);
+            try {
+                gy2Var.resumeWith(obj);
+                while (a2.i()) {
                 }
-                this.w = null;
+            } finally {
+                lld.a(context2, c);
             }
-        }
-        this.c = true;
-        eq3 eq3Var = this.n;
-        if (eq3Var != null) {
-            eq3Var.a();
-            this.n = null;
-        }
-        cq3 cq3Var = this.s;
-        if (cq3Var != null) {
-            cq3Var.a(true);
-            this.s = null;
-        }
-        if (dabVar != null) {
-            this.e = true;
-            dabVar.a(new zp3(this, (byte) 0));
-        }
-        d();
-        if (dabVar == null) {
-            b();
+        } finally {
+            try {
+            } finally {
+            }
         }
     }
 
-    public final void b() {
-        c8b c8bVar;
-        if (!this.e || (c8bVar = this.r) == null) {
-            return;
-        }
-        byte b = 0;
-        this.e = false;
-        byte b2 = 1;
-        if (c8bVar.D()) {
-            this.d = true;
-            eq3 eq3Var = new eq3(getContext());
-            this.n = eq3Var;
-            eq3Var.setOnCancelListener(new zp3(this, (byte) 1));
-            this.b.addView(this.n);
-            File s0 = hl.s0(false);
-            this.s = new cq3(this.a, this.r, s0, new aq3(this, s0, b), new bq3(this, (byte) 0), new zp3(this, (byte) 2));
-        } else {
-            this.d = false;
-            File q0 = hl.q0("png", false);
-            if (q0 == null) {
-                this.n.b(R.raw.error, 3500, ob6.N0("UnknownError"));
-                this.c = false;
-                d();
-                return;
-            }
-            Utilities.i.c(new aq3(this, q0, b2));
-        }
-        d();
+    public final String toString() {
+        return "DispatchedContinuation[" + this.d + ", " + ta3.d(this.e) + ']';
     }
 
-    public final void c(String str) {
-        eq3 eq3Var = this.n;
-        if (eq3Var != null) {
-            eq3Var.a();
-            this.n = null;
-        }
-        eq3 eq3Var2 = new eq3(getContext());
-        this.n = eq3Var2;
-        eq3Var2.b(R.raw.error, 3500, str);
-        this.b.addView(this.n);
-    }
-
-    public final void d() {
-        boolean z = this.x;
-        boolean z2 = this.c;
-        boolean z3 = false;
-        if (z != (z2 && !this.d)) {
-            boolean z4 = z2 && !this.d;
-            this.x = z4;
-            if (z4) {
-                hl.M3(this, this.f);
-            } else {
-                hl.L3(this, R.drawable.media_download);
-            }
-        }
-        if (this.y != (this.c && this.d)) {
-            clearAnimation();
-            ViewPropertyAnimator animate = animate();
-            if (this.c && this.d) {
-                z3 = true;
-            }
-            this.y = z3;
-            animate.alpha(z3 ? 0.4f : 1.0f).start();
-        }
-    }
-
-    public void setEntry(c8b c8bVar) {
-        this.w = null;
-        this.r = c8bVar;
-        cq3 cq3Var = this.s;
-        if (cq3Var != null) {
-            cq3Var.a(true);
-            this.s = null;
-        }
-        eq3 eq3Var = this.n;
-        if (eq3Var != null) {
-            eq3Var.a();
-            this.n = null;
-        }
-        if (c8bVar == null) {
-            this.c = false;
-            d();
-        }
+    @Override // hq3
+    public final fy2 d() {
+        return this;
     }
 }

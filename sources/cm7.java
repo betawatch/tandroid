@@ -1,29 +1,107 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class cm7 extends fg4 {
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onInterceptTouchEvent(motionEvent);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class cm7 extends c7a implements am7 {
+    public static final /* synthetic */ AtomicReferenceFieldUpdater h = AtomicReferenceFieldUpdater.newUpdater(cm7.class, Object.class, "owner$volatile");
+    public static final /* synthetic */ long i = fy.a.objectFieldOffset(cm7.class.getDeclaredField("owner$volatile"));
+    private volatile /* synthetic */ Object owner$volatile = ajd.a;
+
+    public final boolean c() {
+        return Math.max(fy.a.getIntVolatile(this, c7a.e), 0) == 0;
     }
 
-    @Override // fg4, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int paddingRight = getPaddingRight() + getPaddingLeft() + (hl.L(11.5f) << 1);
-        int i3 = 0;
-        int i4 = 0;
-        while (i3 < getTabsCount()) {
-            i4 = uh9.w(24.0f, ((i3 < 0 || i3 >= getTabsCount()) ? null : (bg4) this.h.get(i3)).a(false), i4);
-            i3++;
+    public final Object d(fy2 fy2Var) {
+        boolean e = e();
+        icc iccVar = icc.a;
+        if (!e) {
+            xb1 a = lyd.a(hte.a(fy2Var));
+            try {
+                a(new bm7(this, a));
+                Object q = a.q();
+                bz2 bz2Var = bz2.a;
+                if (q != bz2Var) {
+                    q = iccVar;
+                }
+                if (q == bz2Var) {
+                    return q;
+                }
+            } catch (Throwable th) {
+                a.z();
+                throw th;
+            }
         }
-        int round = getTabsCount() > 0 ? Math.round((i4 * 0.25f) / getTabsCount()) : 0;
-        setExtraTabWidth(round);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * round) + i4 + paddingRight, TLObject.FLAG_30), i2);
+        return iccVar;
+    }
+
+    public final boolean e() {
+        cm7 cm7Var;
+        while (true) {
+            Unsafe unsafe = fy.a;
+            long j = c7a.e;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile > 1) {
+                while (true) {
+                    Unsafe unsafe2 = fy.a;
+                    long j2 = c7a.e;
+                    int intVolatile2 = unsafe2.getIntVolatile(this, j2);
+                    if (intVolatile2 <= 1) {
+                        cm7Var = this;
+                        break;
+                    }
+                    cm7 cm7Var2 = this;
+                    cm7Var = cm7Var2;
+                    if (!unsafe2.compareAndSwapInt(cm7Var2, j2, intVolatile2, 1)) {
+                        this = cm7Var;
+                    }
+                }
+            } else {
+                cm7Var = this;
+                if (intVolatile <= 0) {
+                    return false;
+                }
+                if (unsafe.compareAndSwapInt(cm7Var, j, intVolatile, intVolatile - 1)) {
+                    unsafe.putObjectVolatile(cm7Var, i, (Object) null);
+                    return true;
+                }
+            }
+            this = cm7Var;
+        }
+    }
+
+    public final void f(Object obj) {
+        while (this.c()) {
+            Unsafe unsafe = fy.a;
+            long j = i;
+            Object objectVolatile = unsafe.getObjectVolatile(this, j);
+            ky5 ky5Var = ajd.a;
+            if (objectVolatile != ky5Var) {
+                if (objectVolatile != obj && obj != null) {
+                    throw new IllegalStateException(("This mutex is locked by " + objectVolatile + ", but " + obj + " is expected").toString());
+                }
+                while (true) {
+                    Unsafe unsafe2 = fy.a;
+                    cm7 cm7Var = this;
+                    if (unsafe2.compareAndSwapObject(cm7Var, i, objectVolatile, ky5Var)) {
+                        cm7Var.b();
+                        return;
+                    } else {
+                        if (unsafe2.getObjectVolatile(cm7Var, j) != objectVolatile) {
+                            this = cm7Var;
+                            break;
+                        }
+                        this = cm7Var;
+                    }
+                }
+            }
+        }
+        okb.g("This mutex is not locked");
+    }
+
+    public final String toString() {
+        return "Mutex@" + ta3.a(this) + "[isLocked=" + c() + ",owner=" + fy.a.getObjectVolatile(this, i) + ']';
     }
 }

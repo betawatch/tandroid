@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class l8e implements zq7 {
-    public static final l8e a = new l8e();
+import java.lang.ref.WeakReference;
 
-    static {
-        xnb.y(xnb.o(bdd.class, new ubd(1)));
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class l8e extends WeakReference {
+    public final int a;
+
+    public l8e(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == l8e.class) {
+            if (this == obj) {
+                return true;
+            }
+            l8e l8eVar = (l8e) obj;
+            if (this.a == l8eVar.a && get() == l8eVar.get()) {
+                return true;
+            }
         }
-        throw null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

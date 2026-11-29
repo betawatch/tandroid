@@ -1,32 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ke6 implements fd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qh6 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ ke6(qh6 qh6Var, byte b) {
-        this.a = b;
-        this.b = qh6Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ke6 extends View {
+    public final Drawable a;
+    public final ImageReceiver b;
+
+    public ke6(se6 se6Var, Context context) {
+        super(context);
+        this.a = getContext().getResources().getDrawable(R.drawable.map_pin_photo).mutate();
+        rc0 rc0Var = new rc0((wqb) null);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        rc0Var.q(se6Var.getUserConfig().f());
+        imageReceiver.U(se6Var.getUserConfig().f(), rc0Var, null);
     }
 
-    @Override // fd
-    public final void w(id idVar, int i) {
-        byte b = this.a;
-        qh6 qh6Var = this.b;
-        switch (b) {
-            case 0:
-                qh6Var.b[qh6Var.a].d();
-                qh6Var.y1(true, true);
-                break;
-            default:
-                qh6Var.m0 = true;
-                if (qh6Var.a != 0) {
-                    qh6Var.J1(0, true, null, true);
-                    break;
-                }
-                break;
-        }
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int L = hm.L(62.0f);
+        int L2 = hm.L(85.0f);
+        Drawable drawable = this.a;
+        drawable.setBounds(0, 0, L, L2);
+        drawable.draw(canvas);
+        int L3 = hm.L(62.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.q0(L3);
+        imageReceiver.i0(hm.L(6.0f), hm.L(6.0f), hm.L(50.0f), hm.L(50.0f));
+        imageReceiver.h(canvas, null);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hm.L(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(85.0f), TLObject.FLAG_30));
     }
 }

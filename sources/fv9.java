@@ -1,29 +1,48 @@
 // default package
 
-import j$.util.Objects;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class fv9 {
-    public static final fv9 b;
-    public final bp5 a;
+public final class fv9 extends gv9 implements Iterator {
+    public ev9 a;
+    public boolean b = true;
+    public final /* synthetic */ hv9 c;
 
-    static {
-        l09 l09Var = new l09((byte) 7);
-        l09Var.b = bp5.p(2, 1, 5);
-        b = new fv9(l09Var);
+    public fv9(hv9 hv9Var) {
+        this.c = hv9Var;
     }
 
-    public fv9(l09 l09Var) {
-        this.a = (bp5) l09Var.b;
+    @Override // gv9
+    public final void a(ev9 ev9Var) {
+        ev9 ev9Var2 = this.a;
+        if (ev9Var == ev9Var2) {
+            ev9 ev9Var3 = ev9Var2.d;
+            this.a = ev9Var3;
+            this.b = ev9Var3 == null;
+        }
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof fv9) && this.a.equals(((fv9) obj).a);
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        if (this.b) {
+            return this.c.a != null;
+        }
+        ev9 ev9Var = this.a;
+        return (ev9Var == null || ev9Var.c == null) ? false : true;
     }
 
-    public final int hashCode() {
-        Boolean bool = Boolean.TRUE;
-        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (this.b) {
+            this.b = false;
+            ev9 ev9Var = this.c.a;
+            this.a = ev9Var;
+            return ev9Var;
+        }
+        ev9 ev9Var2 = this.a;
+        ev9 ev9Var3 = ev9Var2 != null ? ev9Var2.c : null;
+        this.a = ev9Var3;
+        return ev9Var3;
     }
 }

@@ -1,54 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLObject;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class g46 extends FrameLayout {
-    public final ImageView a;
-    public final ema b;
-    public final jo0 c;
-    public final ema d;
-    public f46 e;
-    public e46 f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class g46 {
+    public final Object a;
+    public final Object b;
+    public volatile Object c;
 
-    public g46(l46 l46Var, Context context, vnb vnbVar) {
-        super(context);
-        int i = l46.R2;
-        int i2 = l46Var.u0;
-        setPadding(i2, 0, i2, 0);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        yob.s(imageView, aob.Ck, vnbVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView, tre.d(24, 24.0f, (ob6.a0 ? 5 : 3) | 16, 24.0f, 0.0f, 24.0f, 0.0f));
-        ema emaVar = new ema(context);
-        this.b = emaVar;
-        emaVar.setWidthWrapContent(true);
-        yob.W(emaVar, aob.j5, vnbVar);
-        emaVar.setTextSize(14);
-        boolean z = ob6.a0;
-        addView(emaVar, tre.d(-2, -2.0f, (z ? 5 : 3) | 16, z ? 30.0f : 60.0f, 0.0f, z ? 60.0f : 30.0f, 0.0f));
-        ema emaVar2 = new ema(context);
-        this.d = emaVar2;
-        emaVar2.setTextColor(-1);
-        emaVar2.setWidthWrapContent(true);
-        emaVar2.setTypeface(hl.o());
-        emaVar2.setTextSize(14);
-        jo0 jo0Var = new jo0(this, context, vnbVar);
-        this.c = jo0Var;
-        jo0Var.setWillNotDraw(false);
-        jo0Var.addView(emaVar2, tre.e(-2, -2, 17));
-        addView(jo0Var, tre.c(-1.0f, -1));
+    public g46(Class cls, byte b) {
+        switch (b) {
+            case 3:
+                this.b = new ta1();
+                this.a = cls.getName();
+                break;
+            default:
+                this.b = new Object();
+                this.a = cls.getName();
+                break;
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(this.f != null ? 49.0f : 36.0f), TLObject.FLAG_30));
+    public final Logger a() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
+        }
+        synchronized (this.b) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
+            }
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
+        }
+    }
+
+    public final synchronized int[] b() {
+        if (((int[]) this.c) == null) {
+            this.c = ((lp8) this.a).b(this);
+        }
+        return (int[]) this.c;
+    }
+
+    public final Logger c() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
+        }
+        synchronized (((ta1) this.b)) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
+            }
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
+        }
+    }
+
+    public g46(String str, ha9 ha9Var, ws4 ws4Var, az2 az2Var) {
+        this.a = str;
+        this.b = new Object();
+    }
+
+    public g46(int[] iArr, lp8 lp8Var) {
+        this.b = iArr;
+        this.a = lp8Var;
     }
 }

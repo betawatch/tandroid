@@ -1,12 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.content.Context;
+import java.util.concurrent.atomic.AtomicLong;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class z5f {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj != obj2) {
-            return obj != null && obj.equals(obj2);
+public final class z5f {
+    public final tb4 a;
+    public final AtomicLong b;
+
+    public z5f(Context context, byte b) {
+        switch (b) {
+            case 1:
+                this.b = new AtomicLong(-1L);
+                this.a = new tb4(context, tb4.o, new knb("mlkit:vision"), y15.c);
+                break;
+            default:
+                this.b = new AtomicLong(-1L);
+                this.a = new tb4(context, tb4.o, new knb("mlkit:natural_language"), y15.c);
+                break;
         }
-        return true;
     }
 }

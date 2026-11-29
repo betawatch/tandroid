@@ -1,76 +1,28 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.LinearLayout;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class p9b extends LinearLayout {
-    public float a;
-    public float b;
-    public ValueAnimator c;
-    public ValueAnimator d;
-    public final Paint e;
-    public final mm f;
-    public final /* synthetic */ r9b h;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class p9b {
+    public int a;
+    public View b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p9b(r9b r9bVar, Context context) {
-        super(context);
-        this.h = r9bVar;
-        this.e = new Paint(1);
-        this.f = new mm(this);
+    public p9b() {
+        ConnectionsManager.generateClassGuid();
     }
 
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (!z2) {
-            setVisibility(z ? 8 : 0);
-            float measuredHeight = z ? getMeasuredHeight() : 0.0f;
-            this.b = measuredHeight;
-            super.setTranslationY(measuredHeight + this.a);
-            return;
-        }
-        setVisibility(0);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, z ? getMeasuredHeight() : 0.0f);
-        this.c = ofFloat;
-        ofFloat.addUpdateListener(new o9b(this, (byte) 0));
-        this.c.addListener(new i1a((byte) 4, this, z));
-        this.c.setDuration(320L);
-        this.c.setInterpolator(k43.h);
-        this.c.start();
-    }
-
-    public final /* synthetic */ void b(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        this.b = floatValue;
-        super.setTranslationY(floatValue + this.a);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int i = aob.a7;
-        r9b r9bVar = this.h;
-        w9b w9bVar = r9bVar.a0;
-        int i2 = w9b.X1;
-        int v0 = aob.v0(i, w9bVar.J0);
-        Paint paint = this.e;
-        paint.setColor(v0);
-        paint.setAlpha((int) (this.f.e(false, r9bVar.f.canScrollVertically(1) ? 1.0f : 0.0f) * 255.0f));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), 1.0f, paint);
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        float f2 = this.b;
-        this.a = f;
-        super.setTranslationY(f2 + f);
+    public final void a(long j, View view, n9b n9bVar) {
+        int i = aec.t0;
+        this.a = i;
+        this.b = view;
+        ye7 t1 = ye7.t1(i);
+        t1.P1().g0(j, true);
+        view.invalidate();
+        TL_stories.TL_stories_getPeerStories tL_stories_getPeerStories = new TL_stories.TL_stories_getPeerStories();
+        tL_stories_getPeerStories.peer = ye7.t1(this.a).k1(j);
+        ConnectionsManager.getInstance(this.a).sendRequest(tL_stories_getPeerStories, new xs2(this, j, view, n9bVar, t1, (byte) 3));
     }
 }

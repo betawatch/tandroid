@@ -1,51 +1,61 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.os.Build;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import java.util.Collections;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class q1d implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ w1d a;
-    public final /* synthetic */ l2d b;
-    public final /* synthetic */ l2d c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ View e;
+public final /* synthetic */ class q1d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t1d b;
+    public final /* synthetic */ s1d c;
 
-    public q1d(w1d w1dVar, l2d l2dVar, l2d l2dVar2, int i, View view) {
-        this.a = w1dVar;
-        this.b = l2dVar;
-        this.c = l2dVar2;
-        this.d = i;
-        this.e = view;
+    public /* synthetic */ q1d(t1d t1dVar, s1d s1dVar, byte b) {
+        this.a = b;
+        this.b = t1dVar;
+        this.c = s1dVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float animatedFraction = valueAnimator.getAnimatedFraction();
-        w1d w1dVar = this.a;
-        v1d v1dVar = w1dVar.a;
-        v1dVar.d(animatedFraction);
-        float b = v1dVar.b();
-        PathInterpolator pathInterpolator = s1d.e;
-        int i = Build.VERSION.SDK_INT;
-        l2d l2dVar = this.b;
-        b2d a2dVar = i >= 34 ? new a2d(l2dVar) : i >= 30 ? new z1d(l2dVar) : i >= 29 ? new y1d(l2dVar) : new x1d(l2dVar);
-        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
-            int i3 = this.d & i2;
-            i2d i2dVar = l2dVar.a;
-            if (i3 == 0) {
-                a2dVar.c(i2, i2dVar.f(i2));
-            } else {
-                mq5 f = i2dVar.f(i2);
-                mq5 f2 = this.c.a.f(i2);
-                float f3 = 1.0f - b;
-                a2dVar.c(i2, l2d.e(f, (int) (((f.a - f2.a) * f3) + 0.5d), (int) (((f.b - f2.b) * f3) + 0.5d), (int) (((f.c - f2.c) * f3) + 0.5d), (int) (((f.d - f2.d) * f3) + 0.5d)));
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        s1d s1dVar = this.c;
+        t1d t1dVar = this.b;
+        switch (b) {
+            case 0:
+                if (((s1d) t1dVar.c) == s1dVar) {
+                    t1dVar.d = null;
+                    t1dVar.s(s1dVar);
+                    break;
+                }
+                break;
+            case 1:
+                if (((s1d) t1dVar.c) == s1dVar) {
+                    q1d q1dVar = (q1d) t1dVar.d;
+                    if (q1dVar != null) {
+                        hm.r(q1dVar);
+                        t1dVar.d = null;
+                    }
+                    int i = s1dVar.d;
+                    if (i != 0) {
+                        q1d q1dVar2 = new q1d(t1dVar, s1dVar, (byte) 2);
+                        t1dVar.e = q1dVar2;
+                        hm.d3(q1dVar2, 20000L);
+                        uh2 uh2Var = s1dVar.a;
+                        ((ConnectionsManager) uh2Var.b).checkWebProxyInternal(s1dVar.b, i, new r1d(t1dVar, s1dVar));
+                        break;
+                    } else {
+                        t1dVar.s(s1dVar);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (((s1d) t1dVar.c) == s1dVar) {
+                    t1dVar.e = null;
+                    t1dVar.s(s1dVar);
+                    break;
+                }
+                break;
         }
-        s1d.g(this.e, a2dVar.b(), Collections.singletonList(w1dVar));
     }
 }

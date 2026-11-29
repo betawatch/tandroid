@@ -1,23 +1,32 @@
 // default package
 
-import android.app.Dialog;
-import android.content.Context;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public enum fu3 implements kk {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(-260),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17(-261),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF26(-8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF35(-7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF45(-25),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF55(-35),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF65(-36);
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class fu3 extends Dialog {
-    public final /* synthetic */ qu0 a;
+    public final short a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fu3(qu0 qu0Var, Context context) {
-        super(context);
-        this.a = qu0Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    fu3(int i) {
+        this.a = i;
     }
 
-    @Override // android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        gu3 gu3Var = (gu3) this.a.b;
-        gu3Var.a.k(false);
-        gu3Var.a.e();
+    @Override // kk
+    public final int a() {
+        return this.a;
     }
 }

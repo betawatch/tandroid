@@ -1,21 +1,14 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class p79 {
-    public void d(Rect rect, View view, RecyclerView recyclerView, c89 c89Var) {
-        ((r79) view.getLayoutParams()).b();
-        rect.set(0, 0, 0, 0);
-    }
+public final class p79 extends c3b {
+    public final Throwable b;
 
-    public void e(Canvas canvas, RecyclerView recyclerView) {
-    }
-
-    public void f(Canvas canvas, RecyclerView recyclerView) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p79(int i, Throwable th) {
+        super(i);
+        th.getClass();
+        this.b = th;
     }
 }

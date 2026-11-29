@@ -1,45 +1,39 @@
 // default package
 
-import java.io.IOException;
-import java.io.InterruptedIOException;
-import java.net.SocketTimeoutException;
+import android.os.SystemClock;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public class li5 extends k73 {
-    public final byte b;
+public final class li5 extends wh0 {
+    public int h;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public li5(IOException iOException, int i, int i2) {
-        super(iOException, i);
-        if (i == 2000 && i2 == 1) {
-            i = 2001;
+    @Override // h84
+    public final void b(long j, long j2, long j3, List list, eo6[] eo6VarArr) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (a(this.h, elapsedRealtime)) {
+            for (int i = this.b - 1; i >= 0; i--) {
+                if (!a(i, elapsedRealtime)) {
+                    this.h = i;
+                    return;
+                }
+            }
+            okb.c();
         }
-        this.b = i2;
     }
 
-    public static li5 a(IOException iOException, int i) {
-        String message = iOException.getMessage();
-        int i2 = iOException instanceof SocketTimeoutException ? 2002 : iOException instanceof InterruptedIOException ? 1004 : (message == null || !jrd.c(message).matches("cleartext.*not permitted.*")) ? 2001 : 2007;
-        return i2 == 2007 ? new ki5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007) : new li5(iOException, i2, i);
+    @Override // h84
+    public final int d() {
+        return this.h;
     }
 
-    public li5(String str, int i) {
-        super(str, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
+    @Override // h84
+    public final int o() {
+        return 0;
     }
 
-    public li5() {
-        super(2008);
-        this.b = (byte) 1;
-    }
-
-    public li5(String str, IOException iOException, int i) {
-        super(str, iOException, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
+    @Override // h84
+    public final Object r() {
+        return null;
     }
 }

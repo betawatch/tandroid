@@ -1,32 +1,20 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class u80 {
-    public w80 a;
-    public List b;
-    public List c;
-    public Boolean d;
-    public rz2 e;
-    public List f;
-    public int g;
-    public byte h;
+public final class u80 implements et7 {
+    public static final u80 a = new u80();
+    public static final vb4 b = vb4.c("eventType");
+    public static final vb4 c = vb4.c("sessionData");
+    public static final vb4 d = vb4.c("applicationInfo");
 
-    public final v80 a() {
-        w80 w80Var;
-        if (this.h == 1 && (w80Var = this.a) != null) {
-            return new v80(w80Var, this.b, this.c, this.d, this.e, this.f, this.g);
-        }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" execution");
-        }
-        if ((this.h & 1) == 0) {
-            sb.append(" uiOrientation");
-        }
-        grb.i(bs2.o("Missing required properties:", sb));
-        return null;
+    @Override // q44
+    public final void a(Object obj, Object obj2) {
+        nca ncaVar = (nca) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ncaVar.getClass();
+        ft7Var.a(b, n64.b);
+        ft7Var.a(c, ncaVar.a);
+        ft7Var.a(d, ncaVar.b);
     }
 }

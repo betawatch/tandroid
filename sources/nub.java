@@ -1,19 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public enum nub extends rwb {
-    public nub() {
-        super("ScriptDataEscapeStart", 19);
+public final class nub implements wh7 {
+    public final long a;
+
+    public nub(long j) {
+        this.a = j;
     }
 
-    @Override // rwb
-    public final void c(bub bubVar, ik1 ik1Var) {
-        if (!ik1Var.m('-')) {
-            bubVar.c = rwb.f;
-        } else {
-            bubVar.f('-');
-            bubVar.a(rwb.K);
+    @Override // wh7
+    public final np4 a() {
+        return null;
+    }
+
+    @Override // wh7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        return obj != null && nub.class == obj.getClass() && this.a == ((nub) obj).a;
+    }
+
+    public final int hashCode() {
+        return dwe.b(this.a) + 527;
+    }
+
+    public final String toString() {
+        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
+    }
+
+    @Override // wh7
+    public final void b(jv6 jv6Var) {
     }
 }

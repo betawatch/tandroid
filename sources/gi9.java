@@ -1,60 +1,142 @@
 // default package
 
+import android.text.Editable;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class gi9 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ pi9 e;
+public final class gi9 implements ui9 {
+    public final /* synthetic */ ji9 a;
 
-    public gi9(pi9 pi9Var, int i, int i2, int i3, int i4) {
-        this.e = pi9Var;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public gi9(ji9 ji9Var) {
+        this.a = ji9Var;
     }
 
-    public final TL_iv.RichMessage a() {
-        pi9 pi9Var = this.e;
-        ArrayList arrayList = pi9Var.t3;
-        int i = this.a;
-        mk0 mk0Var = (mk0) arrayList.get(i);
-        ArrayList arrayList2 = pi9Var.t3;
-        int i2 = this.b;
-        mk0 mk0Var2 = (mk0) arrayList2.get(i2);
-        TL_iv.PageBlock pageBlock = mk0Var.b;
-        TL_iv.PageBlock pageBlock2 = mk0Var2.b;
-        int i3 = this.d;
-        TL_iv.PageBlock L4 = pi9Var.L4(mk0Var, this.c, i == i2 ? i3 : -1);
-        TL_iv.PageBlock L42 = i == i2 ? null : pi9Var.L4(mk0Var2, 0, i3);
-        if (L4 != null) {
-            mk0Var.b = L4;
+    @Override // ui9
+    public final boolean E(vi9 vi9Var) {
+        ji9 ji9Var = this.a;
+        if (ji9Var.h == null || ji9Var.f == null || vi9Var.length() != 0) {
+            return false;
         }
-        if (L42 != null) {
-            mk0Var2.b = L42;
+        ji9Var.h.a(ji9Var.f);
+        return true;
+    }
+
+    @Override // ui9
+    public final void F() {
+        ml0 ml0Var;
+        ji9 ji9Var = this.a;
+        qk9 qk9Var = ji9Var.h;
+        if (qk9Var == null || (ml0Var = ji9Var.f) == null) {
+            return;
         }
-        try {
-            ArrayList<TL_iv.PageBlock> V2 = pi9Var.V2(i, i2 + 1, 0, false);
-            ArrayList<TLRPC.Photo> x2 = pi9Var.x2(i, i2);
-            ArrayList<TLRPC.Document> w2 = pi9Var.w2(i, i2);
-            mk0Var.b = pageBlock;
-            mk0Var2.b = pageBlock2;
-            TL_iv.RichMessage richMessage = new TL_iv.RichMessage();
-            richMessage.blocks = V2;
-            richMessage.photos = x2;
-            richMessage.documents = w2;
-            return richMessage;
-        } catch (Throwable th) {
-            mk0Var.b = pageBlock;
-            mk0Var2.b = pageBlock2;
-            throw th;
+        qk9Var.a(ml0Var);
+    }
+
+    @Override // ui9
+    public final void K(CharSequence charSequence) {
+        qk9 qk9Var = this.a.h;
+        if (qk9Var == null || charSequence == null || charSequence.length() <= 0) {
+            return;
         }
+        qk9Var.a.w4(charSequence.toString());
+    }
+
+    @Override // ui9
+    public final void M(Editable editable) {
+        ji9 ji9Var = this.a;
+        ml0 ml0Var = ji9Var.f;
+        if (ml0Var != null) {
+            ml0Var.s = true;
+            ml0Var.r = ji9Var.d.r2;
+        }
+        if (ml0Var != null) {
+            TL_iv.PageBlock pageBlock = ml0Var.b;
+            if (pageBlock instanceof TL_iv.pageBlockDetails) {
+                ((TL_iv.pageBlockDetails) pageBlock).title = ep9.f(editable);
+            }
+        }
+        qk9 qk9Var = ji9Var.h;
+        if (qk9Var == null || ji9Var.f == null) {
+            return;
+        }
+        hl9 hl9Var = qk9Var.a;
+        uj9 uj9Var = hl9Var.R3;
+        if (uj9Var != null) {
+            uj9Var.g();
+        }
+        hl9Var.p3.onContentChanged();
+    }
+
+    @Override // ui9
+    public final void P(vi9 vi9Var) {
+        ml0 ml0Var;
+        hl9 hl9Var;
+        ArrayList arrayList;
+        int indexOf;
+        ji9 ji9Var = this.a;
+        qk9 qk9Var = ji9Var.h;
+        if (qk9Var == null || (ml0Var = ji9Var.f) == null || (indexOf = (arrayList = (hl9Var = qk9Var.a).t3).indexOf(ml0Var)) < 0) {
+            return;
+        }
+        TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) ml0Var.b;
+        if (!pageblockdetails.open) {
+            pageblockdetails.open = true;
+            hl9Var.g3.O(true);
+        }
+        int i = indexOf + 1;
+        if (i >= arrayList.size() || ((ml0) arrayList.get(i)).i || hl9.v3((ml0) arrayList.get(i))) {
+            return;
+        }
+        hl9Var.post(new bk9(hl9Var, (ml0) arrayList.get(i), (byte) 25));
+    }
+
+    @Override // ui9
+    public final boolean S(boolean z) {
+        return false;
+    }
+
+    @Override // ui9
+    public final void e(vi9 vi9Var) {
+        qk9 qk9Var = this.a.h;
+        if (qk9Var != null) {
+            hl9 hl9Var = qk9Var.a;
+            hl9Var.k4(vi9Var);
+            hl9Var.p3.k(vi9Var, true);
+        }
+    }
+
+    @Override // ui9
+    public final boolean h() {
+        ji9 ji9Var = this.a;
+        qk9 qk9Var = ji9Var.h;
+        if (qk9Var == null || ji9Var.f == null) {
+            return false;
+        }
+        return qk9Var.a.X4();
+    }
+
+    @Override // ui9
+    public final void q(vi9 vi9Var, int i, int i2) {
+        qk9 qk9Var;
+        cpb textSelectionHelper;
+        ji9 ji9Var = this.a;
+        if (ji9Var.n || i == i2 || (qk9Var = ji9Var.h) == null || (textSelectionHelper = qk9Var.a.getTextSelectionHelper()) == null) {
+            return;
+        }
+        if (textSelectionHelper.w() && textSelectionHelper.W == ji9Var) {
+            return;
+        }
+        ji9Var.post(new h01((Object) this, (Object) vi9Var, i2, (Object) textSelectionHelper, i, (byte) 3));
+    }
+
+    @Override // ui9
+    public final boolean v(vi9 vi9Var) {
+        return false;
+    }
+
+    @Override // ui9
+    public final void m(int i, int i2) {
     }
 }

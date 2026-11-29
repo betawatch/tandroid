@@ -1,33 +1,29 @@
 // default package
 
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class isc implements Runnable {
+public final /* synthetic */ class isc implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ FutureTask c;
+    public final /* synthetic */ ytc b;
 
-    public /* synthetic */ isc(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
+    public /* synthetic */ isc(ytc ytcVar, byte b) {
         this.a = b;
-        this.b = atomicBoolean;
-        this.c = futureTask;
+        this.b = ytcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        FutureTask futureTask = this.c;
-        AtomicBoolean atomicBoolean = this.b;
+        ytc ytcVar = this.b;
         switch (b) {
             case 0:
-                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
+                ytcVar.P0(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
+                ytcVar.L0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ytcVar.X0();
                 break;
         }
     }

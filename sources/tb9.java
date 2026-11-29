@@ -1,35 +1,31 @@
 // default package
 
-import android.net.Uri;
-import java.util.ArrayList;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class tb9 extends ub9 {
-    public final n29 f;
-    public final ve9 h;
-
-    public tb9(ko4 ko4Var, po5 po5Var, mz9 mz9Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(ko4Var, po5Var, mz9Var, arrayList, arrayList2, arrayList3);
-        Uri.parse(((xg0) po5Var.get(0)).a);
-        long j = mz9Var.e;
-        n29 n29Var = j <= 0 ? null : new n29(mz9Var.d, j, null);
-        this.f = n29Var;
-        this.h = n29Var == null ? new ve9(new n29(0L, -1L, null), (byte) 10) : null;
+public class tb9 extends Handler {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tb9(Looper looper, byte b) {
+        super(looper);
+        switch (b) {
+            case 3:
+                super(looper);
+                Looper.getMainLooper();
+                break;
+            case 4:
+                super(looper);
+                Looper.getMainLooper();
+                break;
+            default:
+                Looper.getMainLooper();
+                break;
+        }
     }
 
-    @Override // ub9
-    public final String a() {
-        return null;
-    }
-
-    @Override // ub9
-    public final j63 b() {
-        return this.h;
-    }
-
-    @Override // ub9
-    public final n29 c() {
-        return this.f;
+    public tb9(Looper looper, Handler.Callback callback) {
+        super(looper, callback);
+        Looper.getMainLooper();
     }
 }

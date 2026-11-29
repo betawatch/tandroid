@@ -1,51 +1,77 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class smd extends okd {
-    public final transient ybd c;
-    public final transient Object[] d;
-    public final transient int e;
+public final class smd extends xcc implements ListIterator {
+    public final int b;
+    public int c;
+    public final end d;
 
-    public smd(ybd ybdVar, Object[] objArr, int i) {
-        this.c = ybdVar;
-        this.d = objArr;
-        this.e = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public smd(end endVar, int i) {
+        super((byte) 9);
+        int size = endVar.size();
+        v7f.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = endVar;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.c.get(key))) {
-                return true;
-            }
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            no5.n();
+            return null;
         }
-        return false;
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
     }
 
-    @Override // ejd
-    public final int h(Object[] objArr) {
-        return k().h(objArr);
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return k().listIterator(0);
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            no5.n();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
     }
 
-    @Override // okd
-    public final vjd n() {
-        return new lmd(this);
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.e;
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

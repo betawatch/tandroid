@@ -1,39 +1,32 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.messenger.a;
+import org.telegram.messenger.voip.Instance;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class bpc implements fd, ncc, occ {
-    public final /* synthetic */ uqc a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class bpc implements NativeInstance.AudioLevelsCallback, NativeInstance.VideoSourcesCallback, Instance.OnStateUpdatedListener {
+    public final /* synthetic */ VoIPService a;
+    public final /* synthetic */ int b;
 
-    public /* synthetic */ bpc(uqc uqcVar) {
-        this.a = uqcVar;
+    public /* synthetic */ bpc(VoIPService voIPService, int i) {
+        this.a = voIPService;
+        this.b = i;
     }
 
-    @Override // occ
-    public final Boolean e(b8c b8cVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.b0(b8cVar, view));
+    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
+    public final void onStateUpdated(int i, boolean z) {
+        this.a.lambda$createGroupInstance$75(this.b, i, z);
     }
 
-    @Override // ncc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.a0((b8c) obj, (View) obj2);
+    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
+    public final void run(long j, int[] iArr) {
+        this.a.lambda$createGroupInstance$74(this.b, j, iArr);
     }
 
-    @Override // fd
-    public final void w(id idVar, int i) {
-        uqc uqcVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            uqcVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
+    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        this.a.lambda$createGroupInstance$72(this.b, iArr, fArr, zArr);
     }
 }

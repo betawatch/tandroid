@@ -1,41 +1,39 @@
 // default package
 
-import java.util.Collection;
-import java.util.Map;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class vo5 extends jo5 {
-    public final qo5 b;
+public final /* synthetic */ class vo5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yo5 b;
 
-    public vo5(qo5 qo5Var) {
-        this.b = qo5Var;
+    public /* synthetic */ vo5(yo5 yo5Var, byte b) {
+        this.a = b;
+        this.b = yo5Var;
     }
 
-    @Override // jo5, java.util.AbstractCollection, java.util.Collection
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            Collection collection = (Collection) this.b.a().get(key);
-            if (collection != null && collection.contains(value)) {
-                return true;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yo5 yo5Var = this.b;
+        switch (b) {
+            case 0:
+                dp5 dp5Var = yo5Var.h;
+                ThreadLocal threadLocal = dp5.I;
+                dp5Var.Q(true);
+                break;
+            case 1:
+                yo5Var.h.u.remove(yo5Var.a.e);
+                hm.c3(new vo5(yo5Var, (byte) 3));
+                break;
+            case 2:
+                dp5 dp5Var2 = yo5Var.h;
+                ThreadLocal threadLocal2 = dp5.I;
+                dp5Var2.Q(true);
+                break;
+            default:
+                ro5 ro5Var = yo5Var.a;
+                op7.f(ro5Var.o).k(op7.Z1, ro5Var.e, 1);
+                break;
         }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
-    /* renamed from: n */
-    public final v9c iterator() {
-        qo5 qo5Var = this.b;
-        qo5Var.getClass();
-        return new uo5(qo5Var);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final int size() {
-        return this.b.f;
     }
 }

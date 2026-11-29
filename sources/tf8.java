@@ -1,307 +1,63 @@
 // default package
 
 import android.content.Context;
-import android.os.Build;
-import android.os.Looper;
-import android.os.Trace;
-import android.util.Pair;
-import android.view.Surface;
-import java.util.List;
-import java.util.Locale;
-import java.util.concurrent.Executor;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class tf8 implements fgc {
-    public po5 a;
-    public ko4 b;
-    public long c;
-    public int d;
-    public Executor e;
-    public final /* synthetic */ xf8 f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class tf8 extends u99 {
+    public final Drawable f3;
+    public final Paint g3;
+    public final RectF h3;
 
-    public tf8(xf8 xf8Var, Context context) {
-        this.f = xf8Var;
-        gcc.O(context);
-        no5 no5Var = po5.b;
-        this.a = j99.e;
-        this.e = xf8.q;
+    public tf8(Context context) {
+        super(context, null);
+        Paint paint = new Paint(1);
+        this.g3 = paint;
+        this.h3 = new RectF();
+        setWillNotDraw(false);
+        setClipToPadding(false);
+        setTranslationY(-hm.L(10.0f));
+        sf8 sf8Var = new sf8(this);
+        setItemAnimator(sf8Var);
+        sf8Var.C = false;
+        sf8Var.m = false;
+        setPadding(hm.L(12.0f), hm.L(12.0f), hm.L(12.0f), hm.L(6.0f));
+        paint.setColor(2130706432);
+        this.f3 = context.getResources().getDrawable(R.drawable.photo_tooltip2).mutate();
     }
 
-    @Override // fgc
-    public final boolean a() {
-        return false;
-    }
-
-    @Override // fgc
-    public final Surface b() {
-        yve.p(false);
-        throw null;
-    }
-
-    @Override // fgc
-    public final void c(Surface surface, rma rmaVar) {
-        xf8 xf8Var = this.f;
-        Pair pair = xf8Var.l;
-        if (pair != null && ((Surface) pair.first).equals(surface) && ((rma) xf8Var.l.second).equals(rmaVar)) {
-            return;
-        }
-        xf8Var.l = Pair.create(surface, rmaVar);
-        int i = rmaVar.a;
-    }
-
-    @Override // fgc
-    public final void d(float f) {
-        xf8 xf8Var = this.f;
-        xf8Var.i.c(f);
-        xf8Var.e.d(f);
-    }
-
-    @Override // fgc
-    public final void e() {
-        xf8 xf8Var = this.f;
-        if (xf8Var.d) {
-            xf8Var.e.e();
-        }
-    }
-
-    @Override // fgc
-    public final void f() {
-        xf8 xf8Var = this.f;
-        if (xf8Var.d) {
-            xf8Var.e.f();
-        }
-    }
-
-    @Override // fgc
-    public final void g(ko4 ko4Var, long j, int i, List list) {
-        yve.p(false);
-        this.a = po5.q(list);
-        this.b = ko4Var;
-        jo4 a = ko4Var.a();
-        bm2 bm2Var = ko4Var.L;
-        if (bm2Var == null || !bm2Var.d()) {
-            bm2Var = bm2.h;
-        }
-        a.K = bm2Var;
-        new ko4(a);
-        throw null;
-    }
-
-    @Override // fgc
-    public final void h(long j) {
-        this.c = j;
-    }
-
-    @Override // fgc
-    public final void i(v34 v34Var) {
-        this.e = mo3.a;
-    }
-
-    @Override // fgc
-    public final void j() {
-        xf8 xf8Var = this.f;
-        if (xf8Var.o >= -9223372036854775807L) {
-            xf8Var.e.j();
-        }
-    }
-
-    @Override // fgc
-    public final void k(int i) {
-        this.f.e.k(i);
-    }
-
-    @Override // fgc
-    public final void l() {
-        int i = rma.c.a;
-        this.f.l = null;
-    }
-
-    @Override // fgc
-    public final boolean m(long j, ym6 ym6Var) {
-        int i;
-        yve.p(false);
-        long j2 = j + this.c;
-        xf8 xf8Var = this.f;
-        vec vecVar = xf8Var.i;
-        long j3 = vecVar.a == -9223372036854775807L ? -9223372036854775807L : (long) (((j2 - r3) * vecVar.c) + vecVar.b);
-        if (j3 != -9223372036854775807L) {
-            long j4 = xf8Var.h;
-            if (j4 != -9223372036854775807L && j3 < j4 && (i = this.d) < 2) {
-                this.d = i + 1;
-                bn6 bn6Var = ym6Var.c;
-                jm6 jm6Var = ym6Var.a;
-                int i2 = ym6Var.b;
-                Trace.beginSection("dropVideoBuffer");
-                jm6Var.c(i2);
-                Trace.endSection();
-                bn6Var.Y0(0, 1);
-                return true;
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int childCount = getChildCount();
+        if (childCount > 0) {
+            int measuredWidth = getMeasuredWidth() - hm.L(87.0f);
+            Drawable drawable = this.f3;
+            drawable.setBounds(measuredWidth, 0, drawable.getIntrinsicWidth() + measuredWidth, hm.L(6.0f));
+            drawable.draw(canvas);
+            int i = Integer.MIN_VALUE;
+            int i2 = Integer.MAX_VALUE;
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = getChildAt(i3);
+                i2 = (int) Math.min(i2, Math.floor(childAt.getX()));
+                i = (int) Math.max(i, Math.ceil(childAt.getX() + childAt.getMeasuredWidth()));
             }
-        }
-        int i3 = xf8Var.p;
-        if (i3 == -1 || i3 != 0) {
-            return false;
-        }
-        throw null;
-    }
-
-    @Override // fgc
-    public final boolean n(ko4 ko4Var) {
-        xf8 xf8Var = this.f;
-        boolean z = true;
-        yve.p(xf8Var.n == 0);
-        bm2 bm2Var = ko4Var.L;
-        if (bm2Var == null || !bm2Var.d()) {
-            bm2Var = bm2.h;
-        }
-        int i = bm2Var.c;
-        if (i == 7) {
-            try {
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 < 34) {
-                    if (i2 >= 33 && one.b("EGL_EXT_gl_colorspace_bt2020_pq")) {
-                        vgb vgbVar = xf8Var.f;
-                        Looper myLooper = Looper.myLooper();
-                        myLooper.getClass();
-                        xf8Var.k = vgbVar.a(myLooper, null);
-                        xf8Var.b.a();
-                        throw null;
-                    }
-                }
-            } catch (gy4 e) {
-                throw new egc(e, ko4Var);
+            if (i2 == Integer.MAX_VALUE || i == Integer.MIN_VALUE) {
+                return;
             }
+            float L = i2 - hm.L(6.0f);
+            float L2 = hm.L(6.0f);
+            float L3 = hm.L(6.0f) + i;
+            float L4 = hm.L(103.0f);
+            RectF rectF = this.h3;
+            rectF.set(L, L2, L3, L4);
+            canvas.drawRoundRect(rectF, hm.L(8.0f), hm.L(8.0f), this.g3);
         }
-        if (i == 6) {
-            if (Build.VERSION.SDK_INT < 33 || !one.b("EGL_EXT_gl_colorspace_bt2020_pq")) {
-                z = false;
-            }
-        } else if (i == 7) {
-            z = one.b("EGL_EXT_gl_colorspace_bt2020_hlg");
-        }
-        if (!z && Build.VERSION.SDK_INT >= 29) {
-            Locale locale = Locale.US;
-            efd.f("PlaybackVidGraphWrapper", "Color transfer " + i + " is not supported. Falling back to OpenGl tone mapping.");
-            bm2 bm2Var2 = bm2.h;
-        } else if (i == 2 || i == 10) {
-            bm2 bm2Var3 = bm2.h;
-        }
-        vgb vgbVar2 = xf8Var.f;
-        Looper myLooper2 = Looper.myLooper();
-        myLooper2.getClass();
-        xf8Var.k = vgbVar2.a(myLooper2, null);
-        xf8Var.b.a();
-        throw null;
-    }
-
-    @Override // fgc
-    public final void o(boolean z) {
-        jq jqVar;
-        xf8 xf8Var = this.f;
-        pd3 pd3Var = xf8Var.e;
-        if (xf8Var.n == 1) {
-            xf8Var.m++;
-            pd3Var.o(z);
-            while (true) {
-                int p = xf8Var.j.p();
-                jqVar = xf8Var.j;
-                if (p <= 1) {
-                    break;
-                } else {
-                    jqVar.i();
-                }
-            }
-            if (jqVar.p() == 1) {
-                ((wf8) xf8Var.j.i()).getClass();
-                throw null;
-            }
-            xf8Var.o = -9223372036854775807L;
-            xgb xgbVar = xf8Var.k;
-            xgbVar.getClass();
-            xgbVar.e(new x38(xf8Var, (byte) 26));
-        }
-    }
-
-    @Override // fgc
-    public final void p(List list) {
-        if (this.a.equals(list)) {
-            return;
-        }
-        this.a = po5.q(list);
-        ko4 ko4Var = this.b;
-        if (ko4Var == null) {
-            return;
-        }
-        jo4 a = ko4Var.a();
-        bm2 bm2Var = ko4Var.L;
-        if (bm2Var == null || !bm2Var.d()) {
-            bm2Var = bm2.h;
-        }
-        a.K = bm2Var;
-        new ko4(a);
-        throw null;
-    }
-
-    @Override // fgc
-    public final void q(long j, long j2) {
-        this.f.e.q(j + this.c, j2);
-    }
-
-    @Override // fgc
-    public final void r(boolean z) {
-        xf8 xf8Var = this.f;
-        if (xf8Var.d) {
-            xf8Var.e.r(z);
-        }
-    }
-
-    @Override // fgc
-    public final void release() {
-        xf8 xf8Var = this.f;
-        if (xf8Var.n == 2) {
-            return;
-        }
-        xgb xgbVar = xf8Var.k;
-        if (xgbVar != null) {
-            xgbVar.f();
-        }
-        xf8Var.l = null;
-        xf8Var.n = (byte) 2;
-    }
-
-    @Override // fgc
-    public final boolean s(boolean z) {
-        return this.f.e.a.b(false);
-    }
-
-    @Override // fgc
-    public final void t(sec secVar) {
-        this.f.e.k = secVar;
-    }
-
-    @Override // fgc
-    public final boolean v() {
-        return false;
-    }
-
-    @Override // fgc
-    public final void w() {
-        xf8 xf8Var = this.f;
-        if (xf8Var.j.p() == 0) {
-            xf8Var.e.w();
-            return;
-        }
-        jq jqVar = new jq();
-        if (xf8Var.j.p() <= 0) {
-            xf8Var.j = jqVar;
-        } else {
-            ((wf8) xf8Var.j.i()).getClass();
-            throw null;
-        }
-    }
-
-    @Override // fgc
-    public final void u() {
     }
 }

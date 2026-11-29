@@ -1,50 +1,17 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.widget.ArrayAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sd implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.User b;
-    public final /* synthetic */ e c;
-    public final /* synthetic */ AlertDialog$Builder d;
-
-    public /* synthetic */ sd(TLRPC.User user, e eVar, AlertDialog$Builder alertDialog$Builder, byte b) {
-        this.a = b;
-        this.b = user;
-        this.c = eVar;
-        this.d = alertDialog$Builder;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class sd extends ArrayAdapter {
+    @Override // android.widget.ArrayAdapter, android.widget.Adapter
+    public final long getItemId(int i) {
+        return i;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.d;
-        e eVar = this.c;
-        TLRPC.User user = this.b;
-        switch (b) {
-            case 0:
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", user.id);
-                if (eVar.getMessagesController().C(bundle, eVar, null, null)) {
-                    eVar.presentFragment(new ProfileActivity(bundle, null));
-                }
-                alertDialog$Builder.a.M0.run();
-                break;
-            default:
-                Bundle bundle2 = new Bundle();
-                bundle2.putLong("user_id", user.id);
-                if (eVar.getMessagesController().C(bundle2, eVar, null, null)) {
-                    eVar.presentFragment(new ProfileActivity(bundle2, null));
-                }
-                alertDialog$Builder.a.M0.run();
-                break;
-        }
+    @Override // android.widget.BaseAdapter, android.widget.Adapter
+    public final boolean hasStableIds() {
+        return true;
     }
 }

@@ -1,10 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class twb {
-    public int a;
-    public int b;
-    public byte[] c;
-    public int[] d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class twb extends ew5 {
+    public final StringBuilder e;
+    public final StringBuilder f;
+    public final StringBuilder g;
+
+    public twb() {
+        super(1, (byte) 2);
+        this.e = new StringBuilder();
+        this.f = new StringBuilder();
+        this.g = new StringBuilder();
+    }
+
+    @Override // ew5
+    public final ew5 s() {
+        ew5.t(this.e);
+        ew5.t(this.f);
+        ew5.t(this.g);
+        return this;
+    }
 }

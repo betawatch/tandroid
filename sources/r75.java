@@ -1,39 +1,91 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import android.graphics.Typeface;
+import android.provider.Settings;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class r75 implements TextWatcher {
-    public final /* synthetic */ j95 a;
+public final /* synthetic */ class r75 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ db5 b;
 
-    public r75(j95 j95Var) {
-        this.a = j95Var;
+    public /* synthetic */ r75(db5 db5Var, byte b) {
+        this.a = b;
+        this.b = db5Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        j95 j95Var = this.a;
-        in inVar = j95Var.F1;
-        j95Var.p5.a(TextUtils.isEmpty(editable), true);
-        int codePointCount = Character.codePointCount(editable, 0, editable.length());
-        int i = j95Var.W1;
-        String valueOf = codePointCount + 25 > i ? String.valueOf(i - codePointCount) : null;
-        inVar.a();
-        inVar.setText(valueOf);
-        inVar.setTextColor(codePointCount >= i ? -1280137 : -1);
-        if (codePointCount > i) {
-            yw0.E.a();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        db5 db5Var = this.b;
+        switch (b) {
+            case 0:
+                if (!db5Var.j1()) {
+                    LaunchActivity launchActivity = db5Var.b2;
+                    Typeface typeface = hm.a;
+                    if (Settings.canDrawOverlays(launchActivity)) {
+                        mc5.g0 = false;
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                db5Var.P0();
+                break;
+            case 2:
+                if (db5Var.T2 != null && db5Var.K3 && VoIPService.getSharedInstance() != null) {
+                    try {
+                        db5Var.v1.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    db5Var.I1(1, true);
+                    hm.d3(db5Var.p4, 80L);
+                    db5Var.K3 = false;
+                    db5Var.L3 = true;
+                    break;
+                }
+                break;
+            case 3:
+                int i = db5Var.M3;
+                if (i == 1 || i == 2 || i == 6 || i == 5) {
+                    db5Var.M1(true, false);
+                    break;
+                }
+            case 4:
+                db5Var.P0();
+                db5Var.M0();
+                db5Var.L0();
+                db5Var.y1.setTranslationY((-db5Var.w3.d()) + db5Var.b.getPaddingBottom());
+                db5Var.z1.invalidate();
+                db5Var.Q0();
+                db5Var.b.invalidate();
+                break;
+            case 5:
+                db5Var.dismiss();
+                break;
+            case 6:
+                db5Var.J1();
+                hm.d3(db5Var.x3, 1000L);
+                break;
+            case 7:
+                da5 da5Var = db5Var.k2;
+                if (da5Var != null) {
+                    da5Var.show();
+                    break;
+                }
+                break;
+            case 8:
+                db5Var.m5 = null;
+                db5Var.E1(true);
+                break;
+            case 9:
+                db5Var.q1();
+                break;
+            default:
+                ye7.t1(db5Var.n1.a).j0(null);
+                break;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

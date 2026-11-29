@@ -1,45 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class did {
-    public static final byte[] a = {0, 0, 0, 0, 16, 0, Byte.MIN_VALUE, 0, 0, -86, 0, 56, -101, 113};
-    public static final byte[] b = {0, 0, 33, 7, -45, 17, -122, 68, -56, -63, -54, 0, 0, 0};
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    public static boolean a(cb3 cb3Var) {
-        ey7 ey7Var = new ey7(8);
-        int i = hwc.a(cb3Var, ey7Var).a;
-        if (i != 1380533830 && i != 1380333108) {
-            return false;
-        }
-        cb3Var.d(ey7Var.a, 0, 4, false);
-        ey7Var.N(0);
-        int m = ey7Var.m();
-        if (m == 1463899717) {
-            return true;
-        }
-        efd.c("WavHeaderReader", "Unsupported form type: " + m);
-        return false;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class did extends c4 {
+    public static final Parcelable.Creator<did> CREATOR = new lhd(6);
+    public final ohd a;
+    public final ohd b;
+
+    public did(ohd ohdVar, ohd ohdVar2) {
+        this.a = ohdVar;
+        this.b = ohdVar2;
     }
 
-    public static hwc b(int i, cb3 cb3Var, ey7 ey7Var) {
-        hwc a2 = hwc.a(cb3Var, ey7Var);
-        while (true) {
-            int i2 = a2.a;
-            if (i2 == i) {
-                return a2;
-            }
-            c00.p(i2, "Ignoring unknown WAV chunk: ", "WavHeaderReader");
-            long j = a2.b;
-            long j2 = 8 + j;
-            if (j % 2 != 0) {
-                j2 = 9 + j;
-            }
-            if (j2 > 2147483647L) {
-                throw hy7.d("Chunk is too large (~2GB+) to skip; id: " + i2);
-            }
-            cb3Var.l((int) j2, false);
-            a2 = hwc.a(cb3Var, ey7Var);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof did)) {
+            return false;
+        }
+        did didVar = (did) obj;
+        return re1.d(this.a, didVar.a) && re1.d(this.b, didVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.k(parcel, 2, this.a, i);
+        m1f.k(parcel, 3, this.b, i);
+        m1f.s(parcel, r);
     }
 }

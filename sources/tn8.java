@@ -1,45 +1,21 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
 import java.util.ArrayList;
-import java.util.Iterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tn8 implements nu4, t69, mc5 {
-    public final /* synthetic */ vn8 a;
+public final class tn8 extends qz3 {
+    public final /* synthetic */ wn8 Q1;
 
-    public /* synthetic */ tn8(vn8 vn8Var) {
-        this.a = vn8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tn8(wn8 wn8Var, qv0 qv0Var, Context context, wqb wqbVar, ArrayList arrayList) {
+        super(qv0Var, context, wqbVar, arrayList);
+        this.Q1 = wn8Var;
     }
 
-    @Override // mc5
-    public final void a(ArrayList arrayList, boolean z, boolean z2) {
-        Iterator it = arrayList.iterator();
-        if (it.hasNext()) {
-            throw null;
-        }
-        this.a.Z();
-    }
-
-    @Override // t69
-    public final boolean e(int i, View view) {
-        vn8 vn8Var = this.a;
-        if (i < vn8Var.r || i >= vn8Var.s) {
-            return false;
-        }
-        if (!vn8Var.E) {
-            throw null;
-        }
-        vn8Var.Y(Long.valueOf(vn8Var.getMessagesController().x0.keyAt(i - vn8Var.r)), view);
-        return true;
-    }
-
-    @Override // nu4
-    public final Object h(Object obj) {
-        if (((Integer) obj).intValue() == this.a.x) {
-            return Integer.valueOf(aob.p1(0.12f, aob.w0(null, aob.p7, false)));
-        }
-        return null;
+    @Override // qz3
+    public final void H0() {
+        this.Q1.dismiss();
     }
 }

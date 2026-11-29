@@ -1,37 +1,25 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u22 implements z22 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.User b;
+public final class u22 extends FragmentContextView {
+    public final /* synthetic */ FrameLayout X0;
+    public final /* synthetic */ y22 Y0;
 
-    public /* synthetic */ u22(TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = user;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u22(y22 y22Var, Context context, e eVar, FrameLayout frameLayout, wqb wqbVar, FrameLayout frameLayout2) {
+        super(context, eVar, frameLayout, false, wqbVar);
+        this.Y0 = y22Var;
+        this.X0 = frameLayout2;
     }
 
-    @Override // z22
-    public final String run() {
-        f78 f;
-        StringBuilder sb;
-        String str;
-        byte b = this.a;
-        TLRPC.User user = this.b;
-        switch (b) {
-            case 0:
-                f = f78.f();
-                sb = new StringBuilder("+");
-                str = user.phone;
-                break;
-            default:
-                f = f78.f();
-                sb = new StringBuilder("+");
-                str = user.phone;
-                break;
-        }
-        return xnb.k(sb, str, f);
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        this.Y0.y.j(this.X0, i == 0, true);
     }
 }

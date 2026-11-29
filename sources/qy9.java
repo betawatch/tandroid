@@ -1,9 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public interface qy9 {
-    void g(float f);
+import org.telegram.messenger.MediaController;
 
-    void h(float f);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class qy9 extends pha {
+    @Override // pha
+    public final boolean d(s67 s67Var) {
+        return MediaController.z().V(s67Var);
+    }
 }

@@ -1,35 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ymc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dnc b;
-    public final /* synthetic */ int c;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 
-    public /* synthetic */ ymc(dnc dncVar, int i, byte b) {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ymc implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pnc b;
+    public final /* synthetic */ VoIPService c;
+
+    public /* synthetic */ ymc(pnc pncVar, VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = dncVar;
-        this.c = i;
+        this.b = pncVar;
+        this.c = voIPService;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        int i = this.c;
-        dnc dncVar = this.b;
+        VoIPService voIPService = this.c;
+        pnc pncVar = this.b;
         switch (b) {
             case 0:
-                hl.c3(new ymc(dncVar, i, (byte) 2));
-                break;
-            case 1:
-                hl.c3(new ymc(dncVar, i, (byte) 3));
-                break;
-            case 2:
-                dncVar.c(i);
+                hm.c3(new anc(pncVar, (byte) 8));
+                int i = pncVar.M;
+                if (i > 0) {
+                    voIPService.sendCallRating(i);
+                    break;
+                }
                 break;
             default:
-                dncVar.a(i);
+                hm.c3(new anc(pncVar, (byte) 10));
+                int i2 = pncVar.M;
+                if (i2 > 0) {
+                    voIPService.sendCallRating(i2);
+                    break;
+                }
                 break;
         }
     }

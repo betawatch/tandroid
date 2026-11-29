@@ -1,58 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ln8 implements pcc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mn8 b;
+public final class ln8 extends BitmapDrawable {
+    public int[] a;
+    public Drawable b;
 
-    public /* synthetic */ ln8(mn8 mn8Var, byte b) {
-        this.a = b;
-        this.b = mn8Var;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(int i, PorterDuff.Mode mode) {
     }
 
-    @Override // pcc
-    public final void a(Object obj) {
-        TL_account.TL_birthday tL_birthday;
-        int i;
-        int i2;
-        byte b = this.a;
-        mn8 mn8Var = this.b;
-        switch (b) {
-            case 0:
-                PrivacyControlActivity privacyControlActivity = mn8Var.d;
-                privacyControlActivity.N = ((Integer) obj).intValue();
-                hl.U3(privacyControlActivity.l0, privacyControlActivity.c);
-                privacyControlActivity.O0();
-                break;
-            default:
-                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
-                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
-                updatebirthday.flags |= 1;
-                updatebirthday.birthday = tL_birthday2;
-                PrivacyControlActivity privacyControlActivity2 = mn8Var.d;
-                TLRPC.UserFull Y1 = privacyControlActivity2.getMessagesController().Y1(privacyControlActivity2.getUserConfig().e());
-                if (Y1 != null) {
-                    tL_birthday = Y1.birthday;
-                    Y1.flags2 |= 32;
-                    Y1.birthday = tL_birthday2;
-                    privacyControlActivity2.getMessagesStorage().l2(Y1, false);
-                } else {
-                    tL_birthday = null;
-                }
-                privacyControlActivity2.getMessagesController().j2();
-                privacyControlActivity2.getConnectionsManager().sendRequest(updatebirthday, new m65(mn8Var, Y1, tL_birthday, (byte) 29), 1024);
-                i = ((e) privacyControlActivity2).currentAccount;
-                uc7.s1(i).v4(0L, "BIRTHDAY_SETUP");
-                i2 = ((e) privacyControlActivity2).currentAccount;
-                jn7.f(i2).k(jn7.j5, new Object[0]);
-                privacyControlActivity2.Q0(true);
-                break;
-        }
+    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

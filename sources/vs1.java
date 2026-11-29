@@ -1,48 +1,39 @@
 // default package
 
-import java.util.ArrayList;
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class vs1 extends yc8 {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ zu1 c;
+public final class vs1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zv1 b;
 
-    public vs1(zu1 zu1Var, ArrayList arrayList, boolean[] zArr) {
-        this.c = zu1Var;
-        this.a = arrayList;
-        this.b = zArr;
+    public /* synthetic */ vs1(zv1 zv1Var, byte b) {
+        this.a = b;
+        this.b = zv1Var;
     }
 
-    @Override // yc8, ed8
-    public final void L(int i, oec oecVar, boolean z, int i2, int i3, boolean z2) {
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (!this.b[size]) {
-                arrayList.remove(size);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        v02 v02Var;
+        FrameLayout frameLayout;
+        byte b = this.a;
+        zv1 zv1Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = zv1Var.ta;
+                if (animatorSet != null && !animatorSet.isRunning()) {
+                    zv1Var.ta.start();
+                    break;
+                }
+                break;
+            default:
+                if (zv1Var.d3 == this && (v02Var = zv1Var.b1) != null && (frameLayout = zv1Var.c3) != null) {
+                    v02Var.j(frameLayout, false, true);
+                    break;
+                }
+                break;
         }
-        this.c.Cb(i2, arrayList, z, z2);
-    }
-
-    @Override // yc8, ed8
-    public final boolean T() {
-        return false;
-    }
-
-    @Override // yc8, ed8
-    public final mn5 k(int i) {
-        return null;
-    }
-
-    @Override // yc8, ed8
-    public final boolean w(int i) {
-        return this.b[i];
-    }
-
-    @Override // yc8, ed8
-    public final int D(int i, oec oecVar) {
-        return i;
     }
 }

@@ -1,28 +1,40 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ezb extends rzb {
-    public final /* synthetic */ tzb p3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ezb(tzb tzbVar, Context context) {
-        super(tzbVar, context);
-        this.p3 = tzbVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public enum ezb extends szb {
+    public ezb() {
+        super("AfterDoctypePublicIdentifier", 58);
     }
 
-    @Override // d79
-    public final boolean T0() {
-        ArrayList arrayList = this.p3.b;
-        return (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((kzb) arrayList.get(0)).c == null || ((kzb) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) ? false : true;
-    }
-
-    @Override // d79, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.p3.z0();
+    @Override // szb
+    public final void c(cxb cxbVar, il1 il1Var) {
+        char d = il1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            cxbVar.c = szb.x0;
+            return;
+        }
+        if (d == '\"') {
+            cxbVar.m(this);
+            cxbVar.c = szb.A0;
+            return;
+        }
+        if (d == '\'') {
+            cxbVar.m(this);
+            cxbVar.c = szb.B0;
+            return;
+        }
+        nxb nxbVar = szb.a;
+        if (d == '>') {
+            cxbVar.j();
+            cxbVar.c = nxbVar;
+        } else if (d != 65535) {
+            cxbVar.m(this);
+            cxbVar.c = szb.D0;
+        } else {
+            cxbVar.l(this);
+            cxbVar.j();
+            cxbVar.c = nxbVar;
+        }
     }
 }

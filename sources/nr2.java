@@ -1,81 +1,45 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class nr2 {
-    public static final /* synthetic */ long a;
-    public static final /* synthetic */ long b;
-    public static final /* synthetic */ int c = 0;
-    private volatile /* synthetic */ Object _next$volatile;
-    private volatile /* synthetic */ Object _prev$volatile;
+public final /* synthetic */ class nr2 implements nw9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    static {
-        Unsafe unsafe = fx.a;
-        a = unsafe.objectFieldOffset(nr2.class.getDeclaredField("_next$volatile"));
-        b = unsafe.objectFieldOffset(nr2.class.getDeclaredField("_prev$volatile"));
+    public /* synthetic */ nr2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public nr2(hz9 hz9Var) {
-        this._prev$volatile = hz9Var;
-    }
-
-    public final void b() {
-        fx.a.putObjectVolatile(this, b, (Object) null);
-    }
-
-    public final nr2 c() {
-        Object objectVolatile = fx.a.getObjectVolatile(this, a);
-        if (objectVolatile == td3.a) {
-            return null;
-        }
-        return (nr2) objectVolatile;
-    }
-
-    public abstract boolean d();
-
-    public final void e() {
-        nr2 nr2Var;
-        Unsafe unsafe;
-        if (c() == null) {
-            return;
-        }
-        while (true) {
-            Unsafe unsafe2 = fx.a;
-            long j = b;
-            nr2 nr2Var2 = (nr2) unsafe2.getObjectVolatile(this, j);
-            while (nr2Var2 != null && nr2Var2.d()) {
-                nr2Var2 = (nr2) fx.a.getObjectVolatile(nr2Var2, j);
-            }
-            nr2 c2 = c();
-            c2.getClass();
-            do {
-                nr2Var = c2;
-                if (!nr2Var.d()) {
-                    break;
-                } else {
-                    c2 = nr2Var.c();
+    @Override // nw9
+    public final Bundle c() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Bundle bundle = new Bundle();
+                pr2 pr2Var = ((vr2) obj).x;
+                pr2Var.getClass();
+                HashMap hashMap = pr2Var.b;
+                bundle.putIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS", new ArrayList<>(hashMap.values()));
+                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS", new ArrayList<>(hashMap.keySet()));
+                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS", new ArrayList<>(pr2Var.d));
+                bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) pr2Var.g.clone());
+                return bundle;
+            case 1:
+                mq4 mq4Var = (mq4) obj;
+                while (mq4.v(mq4Var.u())) {
                 }
-            } while (c2 != null);
-            while (true) {
-                Object objectVolatile = fx.a.getObjectVolatile(nr2Var, j);
-                nr2 nr2Var3 = ((nr2) objectVolatile) == null ? null : nr2Var2;
-                do {
-                    unsafe = fx.a;
-                    if (unsafe.compareAndSwapObject(nr2Var, b, objectVolatile, nr2Var3)) {
-                        break;
-                    }
-                } while (unsafe.getObjectVolatile(nr2Var, j) == objectVolatile);
-            }
-            if (nr2Var2 != null) {
-                unsafe.putObjectVolatile(nr2Var2, a, nr2Var);
-            }
-            if (!nr2Var.d() || nr2Var.c() == null) {
-                if (nr2Var2 == null || !nr2Var2.d()) {
-                    return;
-                }
-            }
+                mq4Var.L.e(v46.ON_STOP);
+                return new Bundle();
+            case 2:
+                return ((mr4) obj).Y();
+            default:
+                return hw9.a((hw9) obj);
         }
     }
 }

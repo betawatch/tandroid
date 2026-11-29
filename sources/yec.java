@@ -1,61 +1,29 @@
 // default package
 
-import android.hardware.display.DisplayManager;
-import android.os.Handler;
-import android.view.Choreographer;
-import android.view.Choreographer$VsyncCallback;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class yec extends wec implements Choreographer$VsyncCallback {
-    public final Handler e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class yec extends tr4 {
+    public final l7 L;
+    public final /* synthetic */ zec M;
 
-    public yec(Choreographer choreographer, DisplayManager displayManager) {
-        super(choreographer, displayManager);
-        this.e = gcc.q(null);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yec(zec zecVar, Context context, wqb wqbVar) {
+        super(context, wqbVar);
+        this.M = zecVar;
+        l7 l7Var = this.r;
+        this.L = l7Var;
+        l7Var.setImeOptions(268435459);
+        l7Var.setHint(nd6.M0(2131742959, null));
+        l7Var.addTextChangedListener(new ti6(this, (byte) 23));
+        l7Var.setOnEditorActionListener(new j(this, (byte) 29));
     }
 
-    @Override // wec
-    public final void a() {
-        this.b.registerDisplayListener(this, gcc.q(null));
-        Choreographer choreographer = this.a;
-        choreographer.removeVsyncCallback(this);
-        choreographer.postVsyncCallback(this);
-    }
-
-    @Override // wec
-    public final void b() {
-        this.b.unregisterDisplayListener(this);
-        this.e.removeCallbacksAndMessages(null);
-        this.a.removeVsyncCallback(this);
-        this.c = -9223372036854775807L;
-        this.d = -9223372036854775807L;
-    }
-
-    public final /* synthetic */ void c() {
-        this.a.postVsyncCallback(this);
-    }
-
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayChanged(int i) {
-        if (i == 0) {
-            this.e.removeCallbacksAndMessages(null);
-            Choreographer choreographer = this.a;
-            choreographer.removeVsyncCallback(this);
-            choreographer.postVsyncCallback(this);
-        }
-    }
-
-    public final void onVsync(Choreographer.FrameData frameData) {
-        this.c = frameData.getFrameTimeNanos();
-        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
-        if (frameTimelines.length >= 2) {
-            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
-            this.d = expectedPresentationTimeNanos != 0 ? expectedPresentationTimeNanos : -9223372036854775807L;
-        } else {
-            this.d = -9223372036854775807L;
-        }
-        this.e.removeCallbacksAndMessages(null);
-        this.e.postDelayed(new azb(this, (byte) 14), 500L);
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        this.M.F0(motionEvent, this.L);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

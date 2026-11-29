@@ -1,435 +1,372 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Dialog;
+import android.content.Context;
+import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.view.animation.LinearInterpolator;
-import android.widget.TextView;
-import java.math.BigDecimal;
-import java.util.Locale;
-import java.util.WeakHashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Wallet.c;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class sv8 extends Dialog {
-    public final RectF E;
-    public final nz4 F;
-    public final ll0 G;
-    public Bitmap H;
-    public mq5 I;
-    public float J;
-    public float K;
-    public boolean L;
-    public final pm3 M;
-    public final RectF N;
-    public final RectF O;
-    public ValueAnimator P;
-    public ValueAnimator Q;
-    public float R;
-    public boolean S;
-    public boolean T;
-    public boolean U;
-    public Runnable V;
-    public final int[] W;
-    public final e a;
-    public final js8 b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final RectF f;
-    public final qv8 h;
-    public final rv8 n;
-    public final frc r;
-    public final wsc s;
-    public final ir8 w;
-    public final TextView x;
-    public final Paint y;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class sv8 extends nj2 {
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public final Context e;
+    public final Paint f;
+    public df0 g;
+    public final /* synthetic */ tv8 h;
 
-    public sv8(final e eVar, js8 js8Var, TLRPC.User user, final TL_wallet.card cardVar) {
-        super(eVar.getParentActivity(), R.style.TransparentDialog);
-        RectF rectF = new RectF();
-        this.f = rectF;
-        this.y = new Paint(3);
-        this.E = new RectF();
-        nz4 nz4Var = new nz4();
-        this.F = nz4Var;
-        this.I = mq5.e;
-        this.M = new pm3((byte) 7);
-        this.N = new RectF();
-        this.O = new RectF();
-        this.W = new int[2];
-        this.a = eVar;
-        this.b = js8Var;
-        final byte b = 1;
-        boolean z = user != null && user.id == yac.h(eVar.getCurrentAccount()).e();
-        this.e = z;
-        boolean z2 = (user == null || z || !uc7.s1(eVar.getCurrentAccount()).l4.v0.f) ? false : true;
-        this.c = z2;
-        this.d = (user == null || z || z2) ? false : true;
-        js8Var.getLocationOnScreen(new int[2]);
-        rectF.set(js8Var.w);
-        rectF.offset(r12[0], r12[1]);
-        hl.S(getWindow());
-        qv8 qv8Var = new qv8(this, getContext());
-        this.h = qv8Var;
-        rv8 rv8Var = new rv8(this, getContext());
-        this.n = rv8Var;
-        rv8Var.setAlpha(0.0f);
-        qv8Var.addView(rv8Var, tre.c(-1.0f, -1));
-        qv8Var.setClipChildren(false);
-        qv8Var.setClipToPadding(false);
-        qv8Var.setOnClickListener(new jn8(this, (byte) 4));
-        jz7 jz7Var = new jz7((Object) this, (byte) 20);
-        WeakHashMap weakHashMap = ihc.a;
-        ahc.i(qv8Var, jz7Var);
-        frc frcVar = new frc(getContext());
-        this.r = frcVar;
-        frcVar.setDiamondOnCard(true);
-        int currentAccount = eVar.getCurrentAccount();
-        String r = lbc.r(user);
-        Locale locale = Locale.ROOT;
-        frcVar.setCardHolder(r.toUpperCase(locale));
-        if (!TextUtils.isEmpty(cardVar.address)) {
-            frcVar.setCardNumber(frc.d(cardVar.address.toUpperCase(locale)));
-        }
-        frcVar.j(currentAccount, cardVar.balance);
-        CharSequence q = c.C(currentAccount).q(cardVar.balance, false);
-        if (!TextUtils.isEmpty(q)) {
-            frcVar.P.c(q, false, true);
-        }
-        frcVar.setCardOnClickListener(new View.OnClickListener(this) { // from class: pv8
-            public final /* synthetic */ sv8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b2 = r4;
-                TL_wallet.card cardVar2 = cardVar;
-                e eVar2 = eVar;
-                sv8 sv8Var = this.b;
-                switch (b2) {
-                    case 0:
-                        if (!sv8Var.S) {
-                            if (!sv8Var.e) {
-                                if (!TextUtils.isEmpty(cardVar2.address)) {
-                                    uqc.M0(sv8Var.getContext(), eVar2.getCurrentAccount(), cardVar2.address, false, !sv8Var.c ? null : new sa8(sv8Var, eVar2, cardVar2, (byte) 13), eVar2.getResourceProvider());
-                                    break;
-                                }
-                            } else {
-                                uqc.L0(eVar2.getCurrentAccount(), eVar2.getResourceProvider(), sv8Var.getContext());
-                                break;
-                            }
-                        }
-                        break;
-                    default:
-                        if (!sv8Var.S) {
-                            if (sv8Var.e) {
-                                sv8Var.V = new ds8(eVar2, (byte) 22);
-                            } else if (sv8Var.d) {
-                                sv8Var.V = new ds8(eVar2, (byte) 23);
-                            } else if (sv8Var.c && !TextUtils.isEmpty(cardVar2.address)) {
-                                sv8Var.V = new mv8(eVar2, cardVar2, (byte) 1);
-                            }
-                            sv8Var.dismiss();
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        frcVar.setOnClickListener(new y00(b));
-        frcVar.setAlpha(0.0f);
-        qv8Var.addView(frcVar, tre.c(-2.0f, -2));
-        wsc wscVar = new wsc(eVar, frcVar, null, cardVar);
-        this.s = wscVar;
-        qv8Var.addView(wscVar, tre.c(-1.0f, -1));
-        ll0 ll0Var = new ll0(nz4Var, nz4Var, nz4Var);
-        this.G = ll0Var;
-        ll0Var.h = new yic(qv8Var);
-        ll0Var.i = qv8Var;
-        ir8 ir8Var = new ir8(getContext());
-        this.w = ir8Var;
-        jl0 c = ll0Var.c(ir8Var, new cl0(aob.d6, eVar.getResourceProvider()), false);
-        c.q(hl.L(8.0f));
-        c.r(hl.L(22.0f));
-        ir8Var.setBackground(c);
-        iye.b(ir8Var, 0.02f, 1.2f);
-        c51 c51Var = new c51(eVar.getResourceProvider(), getContext(), true);
-        c51Var.setUseWrapContent(true);
-        c51Var.setPadding(hl.L(16.0f), 0, hl.L(16.0f), 0);
-        c51Var.setRoundRadius(19);
-        CharSequence M0 = ob6.M0(z ? 2131742692 : z2 ? 2131742648 : 2131749030, null);
-        if (z2) {
-            SpannableStringBuilder append = new SpannableStringBuilder("G  ").append(M0);
-            wm2 wm2Var = new wm2(R.drawable.mini_gram_24, 0);
-            wm2Var.c(hl.L(20.0f));
-            wm2Var.y = -1;
-            append.setSpan(wm2Var, 0, 1, 33);
-            c51Var.i(append, false, true);
-        } else {
-            c51Var.i(M0, false, true);
-        }
-        c51Var.setStateListAnimator(null);
-        ir8Var.addView(c51Var, tre.e(-2, -1, 17));
-        ir8Var.setContentDescription(M0);
-        ir8Var.setOnClickListener(new View.OnClickListener(this) { // from class: pv8
-            public final /* synthetic */ sv8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b2 = b;
-                TL_wallet.card cardVar2 = cardVar;
-                e eVar2 = eVar;
-                sv8 sv8Var = this.b;
-                switch (b2) {
-                    case 0:
-                        if (!sv8Var.S) {
-                            if (!sv8Var.e) {
-                                if (!TextUtils.isEmpty(cardVar2.address)) {
-                                    uqc.M0(sv8Var.getContext(), eVar2.getCurrentAccount(), cardVar2.address, false, !sv8Var.c ? null : new sa8(sv8Var, eVar2, cardVar2, (byte) 13), eVar2.getResourceProvider());
-                                    break;
-                                }
-                            } else {
-                                uqc.L0(eVar2.getCurrentAccount(), eVar2.getResourceProvider(), sv8Var.getContext());
-                                break;
-                            }
-                        }
-                        break;
-                    default:
-                        if (!sv8Var.S) {
-                            if (sv8Var.e) {
-                                sv8Var.V = new ds8(eVar2, (byte) 22);
-                            } else if (sv8Var.d) {
-                                sv8Var.V = new ds8(eVar2, (byte) 23);
-                            } else if (sv8Var.c && !TextUtils.isEmpty(cardVar2.address)) {
-                                sv8Var.V = new mv8(eVar2, cardVar2, (byte) 1);
-                            }
-                            sv8Var.dismiss();
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        ir8Var.setAlpha(0.0f);
-        ir8Var.setVisibility(c() ? 0 : 8);
-        qv8Var.addView(ir8Var, tre.e(-2, 60, 81));
-        TextView textView = new TextView(getContext());
-        this.x = textView;
-        textView.setTextSize(14.0f);
-        textView.setTypeface(hl.o());
-        textView.setGravity(17);
-        textView.setLineSpacing(hl.L(18.0f) - textView.getPaint().getFontMetricsInt(null), 1.0f);
-        d();
-        textView.setAlpha(0.0f);
-        if (z) {
-            textView.setText(ob6.M0(2131742674, null));
-        } else if (user != null) {
-            String k = lbc.k(user, true);
-            textView.setText(kg5.b(new BigDecimal(c.t(cardVar.balance, false)).signum() == 0 ? ob6.a0(null, null, 2131742676, k) : ob6.a0(null, null, 2131742677, k, c.p("Grams", frc.e(cardVar.balance).toString(), 2131749261).toString().replace(' ', (char) 160)), textView.getPaint()));
-        }
-        textView.setVisibility(user == null ? (byte) 8 : (byte) 0);
-        qv8Var.addView(textView, tre.e(-2, -2, 49));
+    public sv8(tv8 tv8Var, Context context, xs8 xs8Var) {
+        this.h = tv8Var;
+        this.e = context;
+        this.g = xs8Var;
+        Paint paint = new Paint(1);
+        this.f = paint;
+        paint.setColor(-16777216);
     }
 
-    public final void a(float f) {
+    @Override // bx7
+    public final void a(hlc hlcVar, Object obj) {
+        qv8 qv8Var = (qv8) obj;
+        View view = qv8Var.b;
+        if (view != null) {
+            hlcVar.removeView(view);
+        }
+        if (qv8Var.a) {
+            return;
+        }
+        ov8 ov8Var = qv8Var.c;
+        if (ov8Var.getImageReceiver().n0 != null) {
+            Drawable t = ov8Var.getImageReceiver().t();
+            if (t instanceof ln) {
+                ((ln) t).w(ov8Var);
+            }
+        }
+        ov8Var.setRoundRadius(0);
+        hlcVar.removeView(ov8Var);
+        ov8Var.getImageReceiver().c();
+    }
+
+    @Override // bx7
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override // bx7
+    public final int c(Object obj) {
+        int indexOf = this.c.indexOf((qv8) obj);
+        if (indexOf == -1) {
+            return -2;
+        }
+        return indexOf;
+    }
+
+    @Override // bx7
+    public final CharSequence d(int i) {
+        return (k(i) + 1) + "/" + this.h.getRealCount();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:39:0x028c  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x029d  */
+    /* JADX WARN: Removed duplicated region for block: B:83:0x0168  */
+    /* JADX WARN: Removed duplicated region for block: B:88:0x01ac  */
+    @Override // bx7
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object e(hlc hlcVar, int i) {
+        int i2;
+        SparseArray sparseArray;
         boolean z;
-        ValueAnimator valueAnimator = this.P;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+        boolean z2;
+        String str;
+        Bitmap n;
+        qv8 qv8Var = (qv8) this.c.get(i);
+        int k = k(i);
+        tv8 tv8Var = this.h;
+        boolean z3 = tv8Var.j1;
+        SparseArray sparseArray2 = tv8Var.e1;
+        ArrayList arrayList = tv8Var.c1;
+        ArrayList arrayList2 = tv8Var.b1;
+        ArrayList arrayList3 = tv8Var.Y0;
+        ArrayList arrayList4 = tv8Var.Z0;
+        ArrayList arrayList5 = tv8Var.a1;
+        ArrayList arrayList6 = tv8Var.X0;
+        Context context = this.e;
+        if (z3 && k == 0) {
+            qv8Var.a = true;
+            rv8 rv8Var = qv8Var.b;
+            if (rv8Var == null) {
+                rv8Var = new rv8(context);
+                qv8Var.b = rv8Var;
+            }
+            if (rv8Var.getParent() == null) {
+                hlcVar.addView(qv8Var.b);
+            }
+            return qv8Var;
         }
-        if (f != 1.0f) {
+        qv8Var.a = false;
+        rv8 rv8Var2 = qv8Var.b;
+        if (rv8Var2 != null && rv8Var2.getParent() != null) {
+            hlcVar.removeView(qv8Var.b);
+        }
+        if (qv8Var.c == null) {
+            ov8 ov8Var = new ov8(tv8Var, context, i, this.f);
+            qv8Var.c = ov8Var;
+            this.d.set(i, ov8Var);
+        }
+        if (qv8Var.c.getParent() == null) {
+            hlcVar.addView(qv8Var.c);
+        }
+        qv8Var.c.getImageReceiver().x0 = true;
+        int i3 = tv8Var.j1 ? k - 1 : k;
+        if (i3 != 0) {
+            i2 = k;
+            sparseArray = sparseArray2;
+            if (i3 >= 0 && i3 < arrayList6.size()) {
+                ep5 ep5Var = (ep5) arrayList6.get(i3);
+                qv8Var.c.M = ep5Var != null;
+                z = arrayList5.get(i3) == null;
+                ep5 ep5Var2 = (ep5) arrayList4.get(i3);
+                String str2 = (ep5Var2 == null || !(ep5Var2.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
+                String str3 = "avatar_" + tv8Var.F0;
+                ov8 ov8Var2 = qv8Var.c;
+                kgc kgcVar = (kgc) arrayList5.get(i3);
+                ep5 ep5Var3 = (ep5) arrayList3.get(i3);
+                ep5 ep5Var4 = (ep5) arrayList4.get(i3);
+                int intValue = ((Integer) arrayList2.get(i3)).intValue();
+                ImageReceiver imageReceiver = ov8Var2.a;
+                if (kgcVar != null) {
+                    imageReceiver.g0(kgcVar);
+                } else {
+                    imageReceiver.Y(ep5Var, null, ep5Var3, null, ep5Var4, str2, null, intValue, null, str3, 1);
+                }
+                ov8Var2.f();
+                if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
+                }
+                qv8Var.c.getImageReceiver().h1 = new ci4((Object) this, (byte) 29);
+                qv8Var.c.getImageReceiver().l1 = (byte) 2;
+                ov8 ov8Var3 = qv8Var.c;
+                int i4 = tv8Var.n1;
+                int i5 = tv8Var.o1;
+                ov8Var3.t(i4, i4, i5, i5);
+                qv8Var.c.setTag(Integer.valueOf(i2));
+                return qv8Var;
+            }
             z = false;
-        } else {
-            if (this.U) {
-                return;
+            if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
             }
-            this.U = true;
-            z = true;
+            qv8Var.c.getImageReceiver().h1 = new ci4((Object) this, (byte) 29);
+            qv8Var.c.getImageReceiver().l1 = (byte) 2;
+            ov8 ov8Var32 = qv8Var.c;
+            int i42 = tv8Var.n1;
+            int i52 = tv8Var.o1;
+            ov8Var32.t(i42, i42, i52, i52);
+            qv8Var.c.setTag(Integer.valueOf(i2));
+            return qv8Var;
         }
-        this.L = z;
-        frc frcVar = this.r;
-        frcVar.getClass();
-        frcVar.setLayerType(2, null);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.J, f);
-        this.P = ofFloat;
-        ofFloat.setDuration(f == 1.0f ? 650L : 380L);
-        this.P.setInterpolator(new LinearInterpolator());
-        this.P.addUpdateListener(new nv8(this, (byte) 1));
-        this.P.addListener(new u7(this, f, (byte) 5));
-        this.P.start();
-    }
-
-    public final void b() {
-        if (this.T) {
-            return;
-        }
-        this.T = true;
-        this.r.setLayerType(0, null);
-        this.b.setEjectProgress(0.0f);
-        super.dismiss();
-        this.s.p();
-        this.F.a(null);
-        this.H = null;
-        if (this.V == null || this.a.getParentActivity() == null) {
-            return;
-        }
-        Runnable runnable = this.V;
-        this.V = null;
-        hl.c3(runnable);
-    }
-
-    public final boolean c() {
-        return this.c || this.d || this.e;
-    }
-
-    public final void d() {
-        boolean o = aob.I.o();
-        Bitmap bitmap = this.H;
-        TextView textView = this.x;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            qv8 qv8Var = this.h;
-            if (qv8Var.getWidth() > 0 && qv8Var.getHeight() > 0) {
-                o = hl.B(this.H.getPixel(Utilities.j((int) (((((float) (textView.getRight() + textView.getLeft())) / 2.0f) / ((float) qv8Var.getWidth())) * ((float) this.H.getWidth())), this.H.getWidth() - 1, 0), Utilities.j((int) (((((float) (textView.getBottom() + textView.getTop())) / 2.0f) / ((float) qv8Var.getHeight())) * ((float) this.H.getHeight())), this.H.getHeight() - 1, 0))) < 0.5f;
+        df0 df0Var = this.g;
+        Drawable t = df0Var == null ? null : df0Var.getImageReceiver().t();
+        if (t instanceof ln) {
+            ln lnVar = (ln) t;
+            if (lnVar.s()) {
+                qv8Var.c.setImageDrawable(t);
+                lnVar.f(qv8Var.c);
+                lnVar.S = true;
+                i2 = k;
+                sparseArray = sparseArray2;
+                z = false;
+                if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
+                    SparseArray sparseArray3 = sparseArray;
+                    qv8Var.c.I = (RadialProgress2) sparseArray3.get(i3);
+                    ov8 ov8Var4 = qv8Var.c;
+                    if (ov8Var4.I == null) {
+                        ov8Var4.I = new RadialProgress2(ov8Var4, null);
+                        RadialProgress2 radialProgress2 = qv8Var.c.I;
+                        radialProgress2.E = 0.0f;
+                        radialProgress2.setIcon(10, false, false);
+                        qv8Var.c.I.setColors(1107296256, 1107296256, -1, -1);
+                        sparseArray3.append(i3, qv8Var.c.I);
+                    }
+                    if (tv8Var.h1) {
+                        tv8Var.invalidate();
+                    } else {
+                        tv8Var.postInvalidateOnAnimation();
+                    }
+                }
+                qv8Var.c.getImageReceiver().h1 = new ci4((Object) this, (byte) 29);
+                qv8Var.c.getImageReceiver().l1 = (byte) 2;
+                ov8 ov8Var322 = qv8Var.c;
+                int i422 = tv8Var.n1;
+                int i522 = tv8Var.o1;
+                ov8Var322.t(i422, i422, i522, i522);
+                qv8Var.c.setTag(Integer.valueOf(i2));
+                return qv8Var;
             }
         }
-        textView.setTextColor(aob.p1(0.41f, o ? -1 : -16777216));
+        if (i3 >= 0 && i3 < arrayList6.size()) {
+            ep5 ep5Var5 = (ep5) arrayList6.get(i3);
+            qv8Var.c.M = ep5Var5 != null;
+            boolean z4 = arrayList5.get(i3) == null;
+            if (!tv8Var.K0 || ep5Var5 == null) {
+                z2 = z4;
+            } else {
+                z2 = z4;
+                if (ep5Var5.p == 2) {
+                    str = "avatar";
+                    ep5 ep5Var6 = (ep5) arrayList4.get(i3);
+                    df0 df0Var2 = this.g;
+                    i2 = k;
+                    n = (df0Var2 == null && tv8Var.f1) ? df0Var2.getImageReceiver().n() : null;
+                    StringBuilder sb = new StringBuilder("avatar_");
+                    sparseArray = sparseArray2;
+                    sb.append(tv8Var.F0);
+                    String sb2 = sb.toString();
+                    if (n == null && arrayList5.get(i3) == null) {
+                        ov8 ov8Var5 = qv8Var.c;
+                        ep5 ep5Var7 = (ep5) arrayList6.get(i3);
+                        ep5 ep5Var8 = (ep5) arrayList3.get(i3);
+                        int intValue2 = ((Integer) arrayList2.get(i3)).intValue();
+                        ov8Var5.getClass();
+                        ov8Var5.a.Y(ep5Var7, str, ep5Var8, null, null, null, new BitmapDrawable((Resources) null, n), intValue2, null, sb2, 1);
+                        ov8Var5.f();
+                    } else if (tv8Var.L0 == null) {
+                        ov8 ov8Var6 = qv8Var.c;
+                        kgc kgcVar2 = (kgc) arrayList5.get(i3);
+                        ep5 ep5Var9 = (ep5) arrayList6.get(i3);
+                        ep5 ep5Var10 = (ep5) arrayList3.get(i3);
+                        ep5 ep5Var11 = tv8Var.L0;
+                        int intValue3 = ((Integer) arrayList2.get(i3)).intValue();
+                        ImageReceiver imageReceiver2 = ov8Var6.a;
+                        if (kgcVar2 != null) {
+                            imageReceiver2.g0(kgcVar2);
+                        } else {
+                            imageReceiver2.Y(ep5Var9, str, ep5Var10, null, ep5Var11, null, null, intValue3, null, sb2, 1);
+                        }
+                        ov8Var6.f();
+                    } else {
+                        String str4 = (ep5Var6 == null || !(ep5Var6.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
+                        ov8 ov8Var7 = qv8Var.c;
+                        kgc kgcVar3 = (kgc) arrayList5.get(i3);
+                        ep5 ep5Var12 = (ep5) arrayList3.get(i3);
+                        ep5 ep5Var13 = (ep5) arrayList4.get(i3);
+                        int intValue4 = ((Integer) arrayList2.get(i3)).intValue();
+                        ImageReceiver imageReceiver3 = ov8Var7.a;
+                        if (kgcVar3 != null) {
+                            imageReceiver3.g0(kgcVar3);
+                        } else {
+                            imageReceiver3.Y(ep5Var5, null, ep5Var12, null, ep5Var13, str4, null, intValue4, null, sb2, 1);
+                        }
+                        ov8Var7.f();
+                    }
+                    z = z2;
+                    if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
+                    }
+                    qv8Var.c.getImageReceiver().h1 = new ci4((Object) this, (byte) 29);
+                    qv8Var.c.getImageReceiver().l1 = (byte) 2;
+                    ov8 ov8Var3222 = qv8Var.c;
+                    int i4222 = tv8Var.n1;
+                    int i5222 = tv8Var.o1;
+                    ov8Var3222.t(i4222, i4222, i5222, i5222);
+                    qv8Var.c.setTag(Integer.valueOf(i2));
+                    return qv8Var;
+                }
+            }
+            str = null;
+            ep5 ep5Var62 = (ep5) arrayList4.get(i3);
+            df0 df0Var22 = this.g;
+            i2 = k;
+            if (df0Var22 == null) {
+            }
+            StringBuilder sb3 = new StringBuilder("avatar_");
+            sparseArray = sparseArray2;
+            sb3.append(tv8Var.F0);
+            String sb22 = sb3.toString();
+            if (n == null) {
+            }
+            if (tv8Var.L0 == null) {
+            }
+            z = z2;
+            if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
+            }
+            qv8Var.c.getImageReceiver().h1 = new ci4((Object) this, (byte) 29);
+            qv8Var.c.getImageReceiver().l1 = (byte) 2;
+            ov8 ov8Var32222 = qv8Var.c;
+            int i42222 = tv8Var.n1;
+            int i52222 = tv8Var.o1;
+            ov8Var32222.t(i42222, i42222, i52222, i52222);
+            qv8Var.c.setTag(Integer.valueOf(i2));
+            return qv8Var;
+        }
+        i2 = k;
+        sparseArray = sparseArray2;
+        z = false;
+        if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
+        }
+        qv8Var.c.getImageReceiver().h1 = new ci4((Object) this, (byte) 29);
+        qv8Var.c.getImageReceiver().l1 = (byte) 2;
+        ov8 ov8Var322222 = qv8Var.c;
+        int i422222 = tv8Var.n1;
+        int i522222 = tv8Var.o1;
+        ov8Var322222.t(i422222, i422222, i522222, i522222);
+        qv8Var.c.setTag(Integer.valueOf(i2));
+        return qv8Var;
     }
 
-    @Override // android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        if (this.T || this.S) {
-            return;
-        }
-        this.S = true;
-        ValueAnimator valueAnimator = this.Q;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.w.setEnabled(false);
-        if (!this.h.isAttachedToWindow() || this.J == 0.0f) {
-            b();
-        } else {
-            a(0.0f);
-        }
+    @Override // bx7
+    public final boolean f(View view, Object obj) {
+        qv8 qv8Var = (qv8) obj;
+        return qv8Var.a ? view == qv8Var.b : view == qv8Var.c;
     }
 
-    public final void e() {
-        float f;
-        float interpolation = k43.g.getInterpolation(Math.max(0.0f, Math.min(1.0f, this.J / 0.4f)));
-        float max = Math.max(0.0f, Math.min(1.0f, (this.J - 0.3f) / 0.7f));
-        float interpolation2 = k43.h.getInterpolation(max);
-        if (this.L) {
-            double d = 6.614378f * max;
-            f = 1.0f - (((1.1338935f * ((float) Math.sin(d))) + ((float) Math.cos(d))) * ((float) Math.exp((-7.5f) * max)));
-        } else {
-            f = interpolation2;
+    @Override // bx7
+    public final void g() {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.d;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            if (arrayList.get(i) != null) {
+                ((df0) arrayList.get(i)).getImageReceiver().c();
+            }
+            i++;
         }
-        frc frcVar = this.r;
-        float width = frcVar.getWidth();
-        float height = frcVar.getHeight();
-        RectF rectF = this.f;
-        float max2 = Math.max(0.2f, Math.min(1.0f, rectF.width() / Math.max(1.0f, height)));
-        float R1 = hl.R1(max2, 1.0f, f);
-        float centerY = rectF.centerY();
-        int[] iArr = this.W;
-        float f2 = centerY - iArr[1];
-        float f3 = max2 * width;
-        float centerX = rectF.centerX() - iArr[0];
-        float f4 = width / 2.0f;
-        float f5 = height / 2.0f;
-        float R12 = hl.R1(centerX, frcVar.getLeft() + f4, f);
-        float R13 = hl.R1((f3 * interpolation) + (f2 - (f3 / 2.0f)), frcVar.getTop() + f5, f);
-        float f6 = 1.0f - f;
-        float f7 = (-90.0f) * f6;
-        double d2 = f7;
-        float cos = (float) Math.cos(Math.toRadians(d2));
-        float sin = (float) Math.sin(Math.toRadians(d2));
-        float f8 = centerX - R12;
-        float f9 = f2 - R13;
-        float f10 = (((sin * f9) + (cos * f8)) / R1) + f4;
-        float f11 = (((cos * f9) + ((-sin) * f8)) / R1) + f5;
-        float R14 = hl.R1(f10, f4, interpolation2);
-        float R15 = hl.R1(f11, f5, interpolation2);
-        float f12 = R14 - f4;
-        float f13 = R15 - f5;
-        frcVar.setPivotX(R14);
-        frcVar.setPivotY(R15);
-        frcVar.setScaleX(R1);
-        frcVar.setScaleY(R1);
-        frcVar.setRotation(f7);
-        frcVar.setRotationX(35.0f * f6);
-        frcVar.setTranslationX((((cos * f12) - (sin * f13)) * R1) + ((R12 - frcVar.getLeft()) - R14));
-        frcVar.setTranslationY(bp1.g(cos, f13, sin * f12, R1, (R13 - frcVar.getTop()) - R15));
-        frcVar.setAlpha(this.J > 0.0f ? 1.0f : 0.0f);
-        frcVar.setUseGyroscope(this.R * interpolation2);
-        float f14 = 1.0f - interpolation2;
-        this.K = Math.max(0.0f, f2 * f14);
-        this.b.setEjectProgress(interpolation);
-        this.n.setAlpha(this.J);
-        this.s.setAlpha(interpolation2);
-        ir8 ir8Var = this.w;
-        ir8Var.setAlpha(interpolation2);
-        TextView textView = this.x;
-        textView.setAlpha(interpolation2);
-        textView.setTranslationY((-hl.L(8.0f)) * f14);
-        ir8Var.setTranslationY(hl.L(16.0f) * f14);
-        ir8Var.setScaleX(hl.R1(0.8f, 1.0f, interpolation2));
-        ir8Var.setScaleY(hl.R1(0.8f, 1.0f, interpolation2));
-        this.h.invalidate();
+        ArrayList arrayList2 = this.c;
+        arrayList2.clear();
+        arrayList.clear();
+        tv8 tv8Var = this.h;
+        int size = tv8Var.Y0.size();
+        if (tv8Var.j1) {
+            size++;
+        }
+        he7 he7Var = tv8Var.T0;
+        int max = Math.max(he7Var == null ? 0 : he7Var.b.size(), size) + (j() << 1);
+        for (int i2 = 0; i2 < max; i2++) {
+            arrayList2.add(new qv8());
+            arrayList.add(null);
+        }
+        super.g();
     }
 
-    @Override // android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        window.setWindowAnimations(R.style.DialogNoAnimation);
-        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
-        qv8 qv8Var = this.h;
-        setContentView(qv8Var, layoutParams);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.height = -1;
-        attributes.width = -1;
-        attributes.gravity = jn7.D1;
-        attributes.dimAmount = 0.0f;
-        attributes.flags = (attributes.flags & (-3)) | (-2147286784);
-        window.setAttributes(attributes);
-        window.setStatusBarColor(0);
-        window.setNavigationBarColor(0);
-        qv8Var.setSystemUiVisibility(1792);
-        hl.j3(qv8Var, !aob.I.o());
-        hl.n3(window, !aob.I.o());
-    }
-
-    @Override // android.app.Dialog
-    public final void show() {
-        if (hl.K1(getContext())) {
-            mu9.d(new hj8(this, (byte) 5));
-            super.show();
-            WeakHashMap weakHashMap = ihc.a;
-            ygc.c(this.h);
+    @Override // nj2
+    public final int j() {
+        tv8 tv8Var = this.h;
+        int size = tv8Var.Y0.size();
+        if (tv8Var.j1) {
+            size++;
         }
+        if (size >= 2) {
+            return tv8Var.getOffscreenPageLimit();
+        }
+        return 0;
     }
 }

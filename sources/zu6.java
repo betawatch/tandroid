@@ -1,37 +1,53 @@
 // default package
 
-import android.widget.SeekBar;
+import android.net.Uri;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class zu6 implements SeekBar.OnSeekBarChangeListener {
-    public final zz3 a = new zz3(this, 27);
-    public final /* synthetic */ bv6 b;
+public final class zu6 {
+    public static final zu6 d = new zu6(new wn3((byte) 17, false));
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final Uri a;
+    public final String b;
+    public final Bundle c;
 
-    public zu6(bv6 bv6Var) {
-        this.b = bv6Var;
+    static {
+        String str = ifc.a;
+        e = "0";
+        f = "1";
+        g = "2";
     }
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        if (z) {
-            jw6 jw6Var = (jw6) seekBar.getTag();
-            short s = bv6.G0;
-            jw6Var.j(i);
+    public zu6(wn3 wn3Var) {
+        this.a = (Uri) wn3Var.b;
+        this.b = (String) wn3Var.c;
+        this.c = (Bundle) wn3Var.d;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        bv6 bv6Var = this.b;
-        if (bv6Var.d0 != null) {
-            bv6Var.b0.removeCallbacks(this.a);
+        if (!(obj instanceof zu6)) {
+            return false;
         }
-        bv6Var.d0 = (jw6) seekBar.getTag();
+        zu6 zu6Var = (zu6) obj;
+        if (Objects.equals(this.a, zu6Var.a) && Objects.equals(this.b, zu6Var.b)) {
+            if ((this.c == null) == (zu6Var.c == null)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.b.b0.postDelayed(this.a, 500L);
+    public final int hashCode() {
+        Uri uri = this.a;
+        int hashCode = (uri == null ? 0 : uri.hashCode()) * 31;
+        String str = this.b;
+        return ((hashCode + (str == null ? 0 : str.hashCode())) * 31) + (this.c != null ? 1 : 0);
     }
 }

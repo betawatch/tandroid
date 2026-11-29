@@ -1,60 +1,34 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class gea extends ol3 {
-    public final /* synthetic */ hea n;
+public final class gea extends dbc {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gea(hea heaVar, Context context, int i, vnb vnbVar) {
-        super(i, vnbVar, context, true, true);
-        this.n = heaVar;
+    static {
+        dbc.h(new gea());
     }
 
-    @Override // ol3, j79
-    public final void t(f89 f89Var, int i) {
-        TLRPC.Chat chat;
-        fg5 fg5Var = (fg5) f89Var.a;
-        kea keaVar = this.n.L;
-        TLRPC.User user = null;
-        if (keaVar.c2 || keaVar.d2) {
-            int i2 = aob.eh;
-            int i3 = aob.Wg;
-            yob.X(fg5Var.b, i2, null);
-            fg5Var.I = i3;
-            fg5Var.w.b(aob.B5, i3, aob.C5);
-        }
-        TLRPC.TL_topPeer tL_topPeer = (TLRPC.TL_topPeer) ls6.d0(keaVar.a).j1.get(i);
-        TLRPC.Peer peer = tL_topPeer.peer;
-        long j = peer.user_id;
-        if (j != 0) {
-            user = uc7.s1(keaVar.a).X1(Long.valueOf(tL_topPeer.peer.user_id));
-            chat = null;
-        } else {
-            long j2 = peer.channel_id;
-            if (j2 != 0) {
-                j = -j2;
-                chat = uc7.s1(keaVar.a).M0(Long.valueOf(tL_topPeer.peer.channel_id));
-            } else {
-                long j3 = peer.chat_id;
-                if (j3 != 0) {
-                    j = -j3;
-                    chat = uc7.s1(keaVar.a).M0(Long.valueOf(tL_topPeer.peer.chat_id));
-                } else {
-                    chat = null;
-                    j = 0;
-                }
-            }
-        }
-        boolean z = j == fg5Var.getDialogId();
-        fg5Var.setTag(Long.valueOf(j));
-        fg5Var.a(j, true, user != null ? lbc.k(user, true) : chat != null ? chat.title : "");
-        boolean z2 = keaVar.P1.h(j) >= 0;
-        if (fg5Var.x) {
-            fg5Var.w.a(z2, z);
-        }
+    @Override // dbc
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        ((hea) view).set(ebcVar.A);
+    }
+
+    @Override // dbc
+    public final boolean c(ebc ebcVar, ebc ebcVar2) {
+        return ebcVar.A == ebcVar2.A;
+    }
+
+    @Override // dbc
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new hea(context, wqbVar);
+    }
+
+    @Override // dbc
+    public final boolean e(ebc ebcVar, ebc ebcVar2) {
+        return ebcVar.d == ebcVar2.d;
     }
 }

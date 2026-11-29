@@ -1,32 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.location.Location;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class o52 extends y46 {
-    public final /* synthetic */ ar0 r;
+public final /* synthetic */ class o52 implements uu2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t52 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o52(ar0 ar0Var, Context context) {
-        super(context);
-        this.r = ar0Var;
+    public /* synthetic */ o52(t52 t52Var, byte b) {
+        this.a = b;
+        this.b = t52Var;
     }
 
-    @Override // y46
-    public final int k(int i, View view) {
-        int topScrollOffset;
-        int k = super.k(i, view);
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.r.R;
-        int paddingTop = chatAttachAlertPhotoLayout.F.getPaddingTop();
-        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
-        return k - (paddingTop - topScrollOffset);
-    }
-
-    @Override // y46
-    public final int m(int i) {
-        return super.m(i) << 1;
+    @Override // uu2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        t52 t52Var = this.b;
+        switch (b) {
+            case 0:
+                t52Var.S((p25) obj);
+                break;
+            default:
+                t52Var.a0((Location) obj);
+                break;
+        }
     }
 }

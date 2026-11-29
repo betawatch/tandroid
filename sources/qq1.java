@@ -1,58 +1,83 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class qq1 extends f82 {
-    public final /* synthetic */ zu1 B0;
+public final class qq1 implements l99 {
+    public final /* synthetic */ zv1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qq1(zu1 zu1Var, Context context, zu1 zu1Var2, boolean z, vnb vnbVar) {
-        super(context, zu1Var2, z, vnbVar);
-        this.B0 = zu1Var;
+    public qq1(zv1 zv1Var) {
+        this.a = zv1Var;
     }
 
-    @Override // f82
-    public final boolean a() {
+    /* JADX WARN: Removed duplicated region for block: B:34:0x008c  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x007b  */
+    @Override // l99
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean h(float f, float f2, int i, View view) {
         boolean z;
-        zu1 zu1Var = this.B0;
-        if (zu1Var.mb || zu1Var.isInPreviewMode()) {
-            return false;
+        boolean z2;
+        a aVar;
+        View view2;
+        boolean z3;
+        zv1 zv1Var = this.a;
+        ou1 ou1Var = zv1Var.v9;
+        if ((ou1Var == null || !ou1Var.z) && !zv1Var.B7()) {
+            z = ((e) zv1Var).inPreviewMode;
+            if (!z && !zv1Var.nb) {
+                zv1Var.R4 = true;
+                if (view instanceof dm1) {
+                    dm1 dm1Var = (dm1) view;
+                    s67 messageObject = dm1Var.getMessageObject();
+                    if (messageObject != null) {
+                        if (!(messageObject.k.action instanceof TLRPC.TL_messageActionSetMessagesTTL) && dm1Var.getMessageObject().D != 21 && !dm1Var.getMessageObject().W4() && dm1Var.getMessageObject().D != 30) {
+                            z2 = false;
+                            aVar = ((e) zv1Var).actionBar;
+                            if (!aVar.z() || (zv1Var.c8() && !z2)) {
+                                view2 = view;
+                                zv1Var.Sa(view2, f, f2, view2 instanceof bd2 ? !((bd2) view2).E2(f) : false);
+                                z3 = true;
+                            } else {
+                                z3 = zv1Var.Y5(view, false, true, f, f2, true, true, false);
+                                view2 = view;
+                            }
+                            if (view2 instanceof bd2) {
+                                bd2 bd2Var = (bd2) view2;
+                                if (bd2Var.getMessageObject() != null && bd2Var.getMessageObject().D != 27) {
+                                    zv1Var.Gc(i);
+                                    return true;
+                                }
+                            }
+                            return z3;
+                        }
+                    }
+                }
+                z2 = true;
+                aVar = ((e) zv1Var).actionBar;
+                if (aVar.z()) {
+                }
+                view2 = view;
+                zv1Var.Sa(view2, f, f2, view2 instanceof bd2 ? !((bd2) view2).E2(f) : false);
+                z3 = true;
+                if (view2 instanceof bd2) {
+                }
+                return z3;
+            }
         }
-        z = ((e) zu1Var).inBubbleMode;
-        if (z || zu1Var.k0 == null || zu1Var.H3) {
-            return false;
-        }
-        return !zu1Var.k8() || zu1Var.x4;
+        return false;
     }
 
-    @Override // f82
-    public final boolean d() {
-        zu1 zu1Var = this.B0;
-        TLRPC.User user = zu1Var.f;
-        if (user != null && user.linked_community_id != 0) {
-            zu1Var.showDialog(new xo2(zu1Var, zu1Var.f.linked_community_id, null, null));
-            return true;
-        }
-        TLRPC.Chat chat = zu1Var.e;
-        if (chat == null || chat.linked_community_id == 0) {
-            return false;
-        }
-        zu1Var.showDialog(new xo2(zu1Var, zu1Var.e.linked_community_id, null, null));
-        return true;
+    @Override // l99
+    public final void g() {
     }
 
-    @Override // f82
-    public final void f() {
-        zu1 zu1Var = this.B0;
-        zu1Var.Ca(zu1Var.j8() ? "" : null);
-    }
-
-    @Override // f82
-    public final boolean o() {
-        return this.B0.g4 == 3;
+    @Override // l99
+    public final void i(float f) {
     }
 }

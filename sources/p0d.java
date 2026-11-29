@@ -1,37 +1,87 @@
 // default package
 
-import org.telegram.utils.twidget.z;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class p0d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q0d b;
+public final class p0d extends FrameLayout implements tqb {
+    public final ImageView a;
+    public final TextView b;
+    public final ey0 c;
+    public wm d;
+    public String e;
+    public boolean f;
+    public ShapeDrawable h;
 
-    public /* synthetic */ p0d(q0d q0dVar, byte b) {
-        this.a = b;
-        this.b = q0dVar;
+    public p0d(Context context) {
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        addView(imageView, dve.d(32, 32.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        asb.X(textView, brb.G6, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setMaxLines(1);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        addView(textView, dve.d(-1, -2.0f, 55, 68.0f, 7.0f, 54.0f, 0.0f));
+        ey0 ey0Var = new ey0((byte) 11, context, this);
+        this.c = ey0Var;
+        asb.X(ey0Var, brb.y6, null);
+        ey0Var.setTextSize(1, 13.0f);
+        ey0Var.setMaxLines(1);
+        ey0Var.setEllipsize(truncateAt);
+        ey0Var.setPivotX(0.0f);
+        addView(ey0Var, dve.d(-1, -2.0f, 55, 68.0f, 30.0f, 54.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        imageView2.setImageResource(R.drawable.ic_ab_other);
+        asb.s(imageView2, brb.A6, null, PorterDuff.Mode.SRC_IN);
+        addView(imageView2, dve.d(32, 32.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        q0d q0dVar = this.b;
-        switch (b) {
-            case 0:
-                z zVar = q0dVar.e;
-                if (zVar != null) {
-                    zVar.f(q0dVar.w);
-                    break;
-                }
-                break;
-            default:
-                z zVar2 = q0dVar.e;
-                if (zVar2 != null) {
-                    zVar2.f(q0dVar.w);
-                    break;
-                }
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            canvas.drawRect(hm.L(64.0f), getHeight() - 1, getWidth(), getHeight(), brb.j0);
         }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(56.0f), TLObject.FLAG_30));
+    }
+
+    @Override // tqb
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.h;
+            if (shapeDrawable != null) {
+                brb.A1(brb.p1(0.1f, brb.w0(null, brb.G6, false)), shapeDrawable);
+                ImageView imageView = this.a;
+                if (imageView != null) {
+                    imageView.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
+    }
+
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

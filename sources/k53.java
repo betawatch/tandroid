@@ -1,175 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
-import android.widget.EditText;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class k53 extends ViewGroup {
-    public final i53 a;
-    public EditText b;
-    public final View[] c;
-    public View d;
-    public boolean e;
-    public boolean f;
-    public final h53 h;
-    public boolean n;
-    public final h53 r;
-    public int s;
-    public int w;
+public final class k53 implements Drawable.Callback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l53 b;
 
-    public k53(Context context) {
-        super(context);
-        String str;
-        this.c = new View[12];
-        int i = 0;
-        this.h = new h53(this, (byte) 0);
-        byte b = 1;
-        this.r = new h53(this, (byte) 1);
-        int i2 = 0;
-        while (i2 < 11) {
-            if (i2 != 9) {
-                switch (i2) {
-                    case 1:
-                        str = "ABC";
-                        break;
-                    case 2:
-                        str = "DEF";
-                        break;
-                    case 3:
-                        str = "GHI";
-                        break;
-                    case 4:
-                        str = "JKL";
-                        break;
-                    case 5:
-                        str = "MNO";
-                        break;
-                    case 6:
-                        str = "PQRS";
-                        break;
-                    case 7:
-                        str = "TUV";
-                        break;
-                    case 8:
-                        str = "WXYZ";
-                        break;
-                    case 9:
-                    default:
-                        str = "";
-                        break;
-                    case 10:
-                        str = "+";
-                        break;
+    public /* synthetic */ k53(l53 l53Var, byte b) {
+        this.a = b;
+        this.b = l53Var;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        byte b = this.a;
+        l53 l53Var = this.b;
+        switch (b) {
+            case 0:
+                if (l53Var.c < 1.0f) {
+                    l53Var.invalidateSelf();
+                    break;
                 }
-                String valueOf = String.valueOf(i2 != 10 ? i2 + 1 : 0);
-                this.c[i2] = new j53(context, valueOf, str);
-                this.c[i2].setOnClickListener(new sb1((Object) this, (Object) valueOf, (byte) 28));
-                addView(this.c[i2]);
-            }
-            i2++;
-        }
-        i53 i53Var = new i53(this, context, new kj4(context, new g22(this, ViewConfiguration.get(context).getScaledTouchSlop(), b)));
-        this.a = i53Var;
-        i53Var.setImageResource(R.drawable.msg_clear_input);
-        yob.s(i53Var, aob.G6, null, PorterDuff.Mode.SRC_ATOP);
-        int L = hl.L(11.0f);
-        i53Var.setPadding(L, L, L, L);
-        i53Var.setOnClickListener(new y00(b));
-        this.c[11] = i53Var;
-        addView(i53Var);
-        while (true) {
-            View[] viewArr = this.c;
-            if (i >= viewArr.length) {
-                return;
-            }
-            View view = viewArr[i];
-            if (view != null) {
-                iye.b(view, 0.02f, 1.2f);
-                a(i, view);
-            }
-            i++;
+                break;
+            default:
+                if (l53Var.c > 0.0f) {
+                    l53Var.invalidateSelf();
+                    break;
+                }
+                break;
         }
     }
 
-    public static void a(int i, View view) {
-        boolean z = i < 3;
-        int i2 = i % 3;
-        boolean z2 = i2 == 0;
-        boolean z3 = i2 == 2;
-        boolean z4 = i > 8;
-        int i3 = aob.i6;
-        int w0 = aob.w0(null, i3, false);
-        int o = vm2.o(aob.w0(null, i3, false), 30);
-        float f = 12.0f;
-        int L = hl.L((z2 && z) ? 24.0f : 12.0f);
-        int L2 = hl.L((z3 && z) ? 24.0f : 12.0f);
-        int L3 = hl.L((z3 && z4) ? 24.0f : 12.0f);
-        if (z2 && z4) {
-            f = 24.0f;
-        }
-        hf0 i0 = aob.i0(L, L2, L3, hl.L(f), w0, o, o);
-        uob M = yob.M(i3);
-        uob g = yob.g(i3, 30);
-        view.setBackground(i0);
-        yob.j(view, i0, M, g, null);
-    }
-
-    @Override // android.view.View
-    public final boolean canScrollHorizontally(int i) {
-        return true;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int D = ik8.D(32.0f, getWidth(), 3);
-        int D2 = ik8.D(42.0f, getHeight(), 4);
-        int i5 = 0;
-        while (true) {
-            View[] viewArr = this.c;
-            if (i5 >= viewArr.length) {
-                return;
-            }
-            int L = hl.L(6.0f) + D;
-            int L2 = hl.L(10.0f) + (L * (i5 % 3));
-            int L3 = hl.L(6.0f) + D2;
-            int L4 = hl.L(10.0f) + (L3 * (i5 / 3));
-            View view = viewArr[i5];
-            if (view != null) {
-                view.layout(L2, L4, L2 + D, L4 + D2);
-            }
-            i5++;
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        byte b = this.a;
+        l53 l53Var = this.b;
+        switch (b) {
+            case 0:
+                if (l53Var.c < 1.0f) {
+                    l53Var.scheduleSelf(runnable, j);
+                    break;
+                }
+                break;
+            default:
+                if (l53Var.c > 0.0f) {
+                    l53Var.scheduleSelf(runnable, j);
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        int D = ik8.D(32.0f, getWidth(), 3);
-        int D2 = ik8.D(42.0f, getHeight(), 4);
-        for (View view : this.c) {
-            if (view != null) {
-                view.measure(View.MeasureSpec.makeMeasureSpec(D, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(D2, TLObject.FLAG_30));
-            }
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        byte b = this.a;
+        l53 l53Var = this.b;
+        switch (b) {
+            case 0:
+                if (l53Var.c < 1.0f) {
+                    l53Var.unscheduleSelf(runnable);
+                    break;
+                }
+                break;
+            default:
+                if (l53Var.c > 0.0f) {
+                    l53Var.unscheduleSelf(runnable);
+                    break;
+                }
+                break;
         }
-    }
-
-    public void setDispatchBackWhenEmpty(boolean z) {
-        this.e = z;
-    }
-
-    public void setEditText(EditText editText) {
-        this.b = editText;
-        this.e = false;
-    }
-
-    public void setViewToFindFocus(View view) {
-        this.d = view;
     }
 }

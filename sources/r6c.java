@@ -1,97 +1,40 @@
 // default package
 
-import android.text.Layout;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class r6c {
-    public String a;
-    public int b;
-    public boolean c;
-    public int d;
-    public boolean e;
-    public float k;
-    public String l;
-    public Layout.Alignment o;
-    public Layout.Alignment p;
-    public flb r;
-    public String t;
-    public String u;
-    public String v;
-    public int f = -1;
-    public int g = -1;
-    public int h = -1;
-    public int i = -1;
-    public int j = -1;
-    public int m = -1;
-    public int n = -1;
-    public int q = -1;
-    public float s = Float.MAX_VALUE;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class r6c extends aa9 {
+    public Context c;
+    public View d;
+    public int e;
 
-    public final void a(r6c r6cVar) {
-        int i;
-        Layout.Alignment alignment;
-        Layout.Alignment alignment2;
-        String str;
-        if (r6cVar != null) {
-            if (!this.c && r6cVar.c) {
-                this.b = r6cVar.b;
-                this.c = true;
-            }
-            if (this.h == -1) {
-                this.h = r6cVar.h;
-            }
-            if (this.i == -1) {
-                this.i = r6cVar.i;
-            }
-            if (this.a == null && (str = r6cVar.a) != null) {
-                this.a = str;
-            }
-            if (this.f == -1) {
-                this.f = r6cVar.f;
-            }
-            if (this.g == -1) {
-                this.g = r6cVar.g;
-            }
-            if (this.n == -1) {
-                this.n = r6cVar.n;
-            }
-            if (this.o == null && (alignment2 = r6cVar.o) != null) {
-                this.o = alignment2;
-            }
-            if (this.p == null && (alignment = r6cVar.p) != null) {
-                this.p = alignment;
-            }
-            if (this.q == -1) {
-                this.q = r6cVar.q;
-            }
-            if (this.j == -1) {
-                this.j = r6cVar.j;
-                this.k = r6cVar.k;
-            }
-            if (this.r == null) {
-                this.r = r6cVar.r;
-            }
-            if (this.s == Float.MAX_VALUE) {
-                this.s = r6cVar.s;
-            }
-            if (this.t == null) {
-                this.t = r6cVar.t;
-            }
-            if (this.u == null) {
-                this.u = r6cVar.u;
-            }
-            if (this.v == null) {
-                this.v = r6cVar.v;
-            }
-            if (!this.e && r6cVar.e) {
-                this.d = r6cVar.d;
-                this.e = true;
-            }
-            if (this.m != -1 || (i = r6cVar.m) == -1) {
-                return;
-            }
-            this.m = i;
+    public final void D(View view) {
+        if (this.d == view) {
+            return;
         }
+        this.e++;
+        this.d = view;
+        g(1);
+    }
+
+    @Override // aa9
+    public final int b() {
+        return 2;
+    }
+
+    @Override // aa9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        return this.e;
+    }
+
+    @Override // aa9
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        return i == 0 ? new e99(new q6c(this.c, (byte) 0)) : new e99(this.d);
     }
 }

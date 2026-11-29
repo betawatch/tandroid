@@ -1,73 +1,138 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.ActionBar.e;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class b82 extends de0 {
-    public final a82 H;
-    public final /* synthetic */ e I;
-    public final /* synthetic */ boolean J;
-    public final /* synthetic */ vnb K;
-    public final /* synthetic */ f82 L;
+public final class b82 extends lk8 {
+    public final /* synthetic */ s30 G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b82(f82 f82Var, Context context, e eVar, boolean z, vnb vnbVar) {
-        super(context);
-        this.L = f82Var;
-        this.I = eVar;
-        this.J = z;
-        this.K = vnbVar;
-        this.H = new a82(this);
+    public b82(s30 s30Var, Context context, int i, x72 x72Var, wqb wqbVar) {
+        super(context, i, x72Var, wqbVar);
+        this.G = s30Var;
+        ((d82) s30Var.e).s.getChildCount();
     }
 
-    @Override // de0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        long j;
-        f82 f82Var = this.L;
-        if (!f82Var.b || this.e != null) {
-            super.onDraw(canvas);
-            return;
+    @Override // lk8
+    public final boolean f() {
+        d82 d82Var = (d82) this.G.e;
+        srb srbVar = d82Var.s;
+        View G = srbVar.G(this);
+        xa9 U = G == null ? null : srbVar.U(G);
+        if (U != null) {
+            int b = U.b();
+            int i = d82Var.N;
+            if (i == d82Var.K && b == (d82Var.u0 + i) - 1) {
+                return false;
+            }
         }
-        a82 a82Var = this.H;
-        a82Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        a82Var.a = true;
-        a82Var.v = true;
-        a82Var.J = this.K;
-        Integer num = f82Var.c;
-        if (num != null) {
-            a82Var.z = num.intValue();
-        }
-        zu1 zu1Var = f82Var.H;
-        if (zu1Var != null) {
-            j = zu1Var.a();
-        } else {
-            e eVar = this.I;
-            j = eVar instanceof tzb ? -((tzb) eVar).a : 0L;
-        }
-        t6b.h(j, canvas, this.a, a82Var);
+        return true;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (!this.J || !getImageReceiver().E()) {
-            accessibilityNodeInfo.setVisibleToUser(false);
-        } else {
-            accessibilityNodeInfo.setText(ob6.M0(2131754793, null));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ob6.M0(2131747544, null)));
+    @Override // lk8
+    public final boolean g(lk8 lk8Var) {
+        int b;
+        d82 d82Var = (d82) this.G.e;
+        srb srbVar = d82Var.s;
+        View G = srbVar.G(lk8Var);
+        xa9 U = G == null ? null : srbVar.U(G);
+        if (U == null || (b = U.b()) == -1) {
+            return false;
+        }
+        return d82Var.M[b - d82Var.u0];
+    }
+
+    @Override // lk8
+    public final void h(pz pzVar, ActionMode actionMode) {
+        d82 d82Var = (d82) this.G.e;
+        if (d82Var.n && pzVar.isFocused() && pzVar.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(R.id.copy) != null) {
+                zv1.E6(menu, ((zv1) d82Var.b.Z1).h, false, true, true, true);
+            }
         }
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.L.b && this.H.a(this, motionEvent)) {
-            return true;
+    @Override // lk8
+    public final void i(lk8 lk8Var, boolean z) {
+        int b;
+        d82 d82Var = (d82) this.G.e;
+        if (z && d82Var.d0 && !d82Var.c0) {
+            Arrays.fill(d82Var.M, false);
+            for (int i = d82Var.u0; i < d82Var.u0 + d82Var.N; i++) {
+                xa9 L = d82Var.s.L(i);
+                if (L != null) {
+                    View view = L.a;
+                    if (view instanceof lk8) {
+                        ((lk8) view).r.a(false, true);
+                    }
+                }
+            }
         }
-        return super.onTouchEvent(motionEvent);
+        super.i(lk8Var, z);
+        srb srbVar = d82Var.s;
+        View G = srbVar.G(lk8Var);
+        xa9 U = G == null ? null : srbVar.U(G);
+        if (U != null && (b = U.b()) != -1) {
+            d82Var.M[b - d82Var.u0] = z;
+        }
+        d82Var.S();
+    }
+
+    @Override // lk8
+    public final void j(boolean z) {
+        ((d82) this.G.e).b0(this, z);
+    }
+
+    @Override // lk8
+    public final void k(lk8 lk8Var) {
+        ((d82) this.G.e).c0(lk8Var);
+    }
+
+    @Override // lk8
+    public final void l(pz pzVar) {
+        ((d82) this.G.e).b.d1(pzVar, true);
+    }
+
+    @Override // lk8
+    public final boolean m(ArrayList arrayList) {
+        d82 d82Var = (d82) this.G.e;
+        if (!arrayList.isEmpty()) {
+            d82Var.s.getClass();
+            int S = RecyclerView.S(this) - d82Var.u0;
+            if (S >= 0) {
+                pz pzVar = this.d;
+                pzVar.getText().replace(pzVar.getSelectionStart(), pzVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+                int i = S + 1;
+                while (!arrayList.isEmpty() && i < d82Var.K) {
+                    for (int length = d82Var.L.length - 1; length > i; length--) {
+                        CharSequence[] charSequenceArr = d82Var.L;
+                        charSequenceArr[length] = charSequenceArr[length - 1];
+                    }
+                    d82Var.L[i] = (CharSequence) arrayList.remove(0);
+                    d82Var.N++;
+                    i++;
+                }
+                d82Var.n0();
+                d82Var.l0 = (d82Var.u0 + i) - 1;
+                d82Var.s.setItemAnimator(d82Var.w);
+                d82Var.r.f();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // lk8
+    public final boolean p() {
+        return ((d82) this.G.e).d0;
     }
 }

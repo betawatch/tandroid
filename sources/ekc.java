@@ -1,23 +1,24 @@
 // default package
 
-import org.webrtc.RendererCommon;
+import android.view.View;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ekc implements RendererCommon.RendererEvents {
-    public final /* synthetic */ mkc a;
-
-    public ekc(mkc mkcVar) {
-        this.a = mkcVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class ekc {
+    public static t5d a(View view) {
+        WindowInsets rootWindowInsets = view.getRootWindowInsets();
+        if (rootWindowInsets == null) {
+            return null;
+        }
+        t5d h = t5d.h(null, rootWindowInsets);
+        q5d q5dVar = h.a;
+        q5dVar.r(h);
+        q5dVar.d(view.getRootView());
+        return h;
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        hl.c3(new azb(this, (byte) 24));
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        hl.c3(new osa((byte) 11));
+    public static void b(View view, int i, int i2) {
+        view.setScrollIndicators(i, i2);
     }
 }

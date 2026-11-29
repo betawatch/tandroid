@@ -1,46 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class gbd extends d05 {
-    public final Context F;
+public final class gbd implements a98 {
+    public final /* synthetic */ BasePendingResult a;
+    public final /* synthetic */ TaskCompletionSource b;
+    public final /* synthetic */ b98 c;
 
-    public gbd(k05 k05Var, l05 l05Var, oxb oxbVar, Context context, Looper looper) {
-        super(45, k05Var, l05Var, oxbVar, context, looper);
-        this.F = context;
+    public gbd(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, b98 b98Var) {
+        this.a = basePendingResult;
+        this.b = taskCompletionSource;
+        this.c = b98Var;
     }
 
-    @Override // hg0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    @Override // a98
+    public final void a(Status status) {
+        if (!status.b()) {
+            this.b.setException(gud.a(status));
+            return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
-        return queryLocalInterface instanceof xge ? (xge) queryLocalInterface : new xge(iBinder);
-    }
-
-    @Override // hg0
-    public final int i() {
-        return 12200000;
-    }
-
-    @Override // hg0
-    public final String l() {
-        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
-    }
-
-    @Override // hg0
-    public final String n() {
-        return "com.google.android.gms.safetynet.service.START";
-    }
-
-    @Override // hg0
-    public final boolean x() {
-        return true;
+        BasePendingResult basePendingResult = this.a;
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        hze.j("Result has already been consumed.", !basePendingResult.j);
+        try {
+            if (!basePendingResult.d.await(0L, timeUnit)) {
+                basePendingResult.e(Status.n);
+            }
+        } catch (InterruptedException unused) {
+            basePendingResult.e(Status.f);
+        }
+        hze.j("Result is not ready.", basePendingResult.g());
+        this.b.setResult(this.c.V(basePendingResult.j()));
     }
 }

@@ -1,29 +1,53 @@
 // default package
 
-import java.util.concurrent.ThreadFactory;
+import j$.util.DesugarCollections;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lr2 implements ThreadFactory {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+public final class lr2 {
+    public final String a;
+    public final Set b;
+    public final Set c;
+    public final byte d;
+    public final boolean e;
+    public final zr2 f;
+    public final Set g;
 
-    public /* synthetic */ lr2(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    /* JADX WARN: Multi-variable type inference failed */
+    public lr2(String str, Set set, Set set2, int i, int i2, zr2 zr2Var, Set set3) {
+        this.a = str;
+        this.b = DesugarCollections.unmodifiableSet(set);
+        this.c = DesugarCollections.unmodifiableSet(set2);
+        this.d = i;
+        this.e = i2;
+        this.f = zr2Var;
+        this.g = DesugarCollections.unmodifiableSet(set3);
     }
 
-    @Override // java.util.concurrent.ThreadFactory
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                Thread thread = new Thread(runnable, str);
-                thread.setPriority(10);
-                return thread;
-            default:
-                return new Thread(runnable, str);
+    public static kr2 a(z29 z29Var) {
+        return new kr2(z29Var, new z29[0]);
+    }
+
+    public static kr2 b(Class cls) {
+        return new kr2(cls, new Class[0]);
+    }
+
+    public static lr2 c(Object obj, Class cls, Class... clsArr) {
+        HashSet hashSet = new HashSet();
+        HashSet hashSet2 = new HashSet();
+        HashSet hashSet3 = new HashSet();
+        hashSet.add(z29.a(cls));
+        for (Class cls2 : clsArr) {
+            nze.a(cls2, "Null interface");
+            hashSet.add(z29.a(cls2));
         }
+        return new lr2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new jr2(obj, (byte) 0), hashSet3);
+    }
+
+    public final String toString() {
+        return "Component<" + Arrays.toString(this.b.toArray()) + ">{" + ((int) this.d) + ", type=" + (this.e ? 1 : 0) + ", deps=" + Arrays.toString(this.c.toArray()) + "}";
     }
 }

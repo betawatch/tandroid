@@ -1,19 +1,38 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class rhc {
-    public final LinkedHashMap a = new LinkedHashMap();
+public final /* synthetic */ class rhc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoEncodingService b;
 
-    public final void a() {
-        LinkedHashMap linkedHashMap = this.a;
-        Iterator it = linkedHashMap.values().iterator();
-        while (it.hasNext()) {
-            ((nhc) it.next()).a();
+    public /* synthetic */ rhc(VideoEncodingService videoEncodingService, byte b) {
+        this.a = b;
+        this.b = videoEncodingService;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VideoEncodingService videoEncodingService = this.b;
+        switch (b) {
+            case 0:
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                videoEncodingService.b();
+                break;
+            default:
+                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
+                qq6 qq6Var = MediaController.z().b0;
+                if (qq6Var == null) {
+                    videoEncodingService.stopSelf();
+                    break;
+                } else {
+                    videoEncodingService.a(qq6Var);
+                    break;
+                }
         }
-        linkedHashMap.clear();
     }
 }

@@ -1,97 +1,83 @@
 // default package
 
-import android.util.Pair;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class b71 {
-    public final long a;
-    public HashMap b;
-    public HashMap c;
-    public HashMap d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class b71 extends la {
+    public final /* synthetic */ d71 d;
 
-    public b71() {
-        this(240000);
+    public b71(d71 d71Var) {
+        this.d = d71Var;
     }
 
-    public final void a(Pair pair, Object obj) {
-        if (j(pair.second)) {
-            HashMap hashMap = this.b;
-            if (hashMap == null) {
-                hashMap = new HashMap();
-                this.b = hashMap;
+    @Override // t99
+    public final boolean D(xa9 xa9Var) {
+        int i = xa9Var.f;
+        return i == 1 || i == 2 || i == 4;
+    }
+
+    @Override // aa9
+    public final int b() {
+        return this.d.c.size();
+    }
+
+    @Override // aa9
+    public final int d(int i) {
+        return ((c71) this.d.c.get(i)).a;
+    }
+
+    @Override // aa9
+    public final void t(xa9 xa9Var, int i) {
+        d71 d71Var = this.d;
+        ArrayList arrayList = d71Var.c;
+        if (((c71) arrayList.get(i)).a == 2) {
+            xdc xdcVar = (xdc) xa9Var.a;
+            u61 u61Var = ((c71) arrayList.get(i)).c;
+            TLObject c2 = d71Var.getMessagesController().c2(u61Var.a);
+            String str = null;
+            if (c2 instanceof TLRPC.User) {
+                TLRPC.User user = (TLRPC.User) c2;
+                str = user.self ? nd6.M0(2131745597, null) : rw2.m(0, user.first_name, user.last_name);
+            } else if (c2 instanceof TLRPC.Chat) {
+                str = ((TLRPC.Chat) c2).title;
             }
-            hashMap.put(pair, obj);
+            xdcVar.setSelfAsSavedMessages(true);
+            xdcVar.d(c2, str, w61.f(u61Var.b), i == arrayList.size() - 1 || ((c71) arrayList.get(i + 1)).a == 2);
         }
     }
 
-    public boolean b(Object obj) {
-        return false;
-    }
-
-    public final void c(int i, Object obj, pcc pccVar) {
-        Pair pair = new Pair(Integer.valueOf(i), obj);
-        HashMap hashMap = this.c;
-        byte b = 10;
-        if (hashMap != null && hashMap.get(pair) != null) {
-            hl.c3(new tu0(this, pair, pccVar, b));
-            return;
-        }
-        HashMap hashMap2 = this.b;
-        Object obj2 = hashMap2 == null ? null : hashMap2.get(pair);
-        if (obj2 != null && !i(pair)) {
-            pccVar.a(obj2);
-        } else {
-            hl.c3(new tu0(this, pair, pccVar, b));
-            e(i, obj, new f((Object) this, (Object) pair, obj, i, (byte) 4));
-        }
-    }
-
-    public final void d(int i, Integer num) {
-        if (this.d != null) {
-            Pair pair = new Pair(Integer.valueOf(i), num);
-            this.d.remove(pair);
-            if (this instanceof ub7) {
-                h(pair.hashCode(), 0L);
+    @Override // aa9
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        View view;
+        View view2 = null;
+        if (i != 1) {
+            if (i == 2) {
+                View xdcVar = new xdc(4, 0, null, viewGroup.getContext(), false, false);
+                asb.h(brb.d6, null, xdcVar);
+                view2 = xdcVar;
+            } else if (i == 3) {
+                view = new kfa(viewGroup.getContext(), (mk9) null);
+            } else if (i == 4) {
+                tnb tnbVar = new tnb(viewGroup.getContext());
+                tnbVar.k(nd6.M0(2131747610, null), false);
+                tnbVar.g(-1, brb.p7);
+                asb.h(brb.d6, null, tnbVar);
+                view = tnbVar;
             }
+            return ow6.h(view2, view2, -1, -2);
         }
-    }
-
-    public void e(int i, Object obj, icc iccVar) {
-        ((f) iccVar).a(0L, null);
-    }
-
-    public void f(int i, Object obj, long j, a71 a71Var) {
-        TLRPC.TL_messages_searchCustomEmoji tL_messages_searchCustomEmoji = new TLRPC.TL_messages_searchCustomEmoji();
-        tL_messages_searchCustomEmoji.emoticon = (String) obj;
-        tL_messages_searchCustomEmoji.hash = j;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_searchCustomEmoji, new rb7(a71Var, (byte) 3));
-    }
-
-    public final boolean i(Pair pair) {
-        HashMap hashMap = this.d;
-        Long l = hashMap != null ? (Long) hashMap.get(pair) : null;
-        if ((this instanceof ub7) && l == null) {
-            int hashCode = pair.hashCode();
-            l = Long.valueOf(((ub7) this).e.Y3.getLong("effects_last_" + hashCode, 0L));
-        }
-        return l == null || System.currentTimeMillis() - l.longValue() >= this.a;
-    }
-
-    public boolean j(Object obj) {
-        return true;
-    }
-
-    public b71(int i) {
-        this.a = i;
-    }
-
-    public void h(int i, long j) {
-    }
-
-    public void g(int i, Object obj, Object obj2) {
+        tnb tnbVar2 = new tnb(viewGroup.getContext());
+        tnbVar2.o(R.drawable.msg_contact_add, nd6.M0(2131747618, null), true);
+        tnbVar2.g(brb.v6, brb.u6);
+        asb.h(brb.d6, null, tnbVar2);
+        view = tnbVar2;
+        view2 = view;
+        return ow6.h(view2, view2, -1, -2);
     }
 }

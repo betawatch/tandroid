@@ -1,63 +1,30 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t0c implements s84, ncc, occ {
-    public final /* synthetic */ l1c a;
+public final /* synthetic */ class t0c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y0c b;
 
-    public /* synthetic */ t0c(l1c l1cVar) {
-        this.a = l1cVar;
+    public /* synthetic */ t0c(y0c y0cVar, byte b) {
+        this.a = b;
+        this.b = y0cVar;
     }
 
-    @Override // occ
-    public final Boolean e(b8c b8cVar, View view, Integer num, Float f, Float f2) {
-        l1c l1cVar = this.a;
-        boolean z = false;
-        if (!l1cVar.K.k3 && !l1cVar.y.k3) {
-            Object obj = b8cVar.H;
-            if (obj instanceof TLRPC.TL_forumTopic) {
-                z = l1cVar.l((TLRPC.TL_forumTopic) obj, view, false);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        y0c y0cVar = this.b;
+        switch (b) {
+            case 0:
+                new jn8((e) y0cVar, 11, false).show();
+                break;
+            default:
+                y0cVar.e.requestFocus();
+                hm.E3(y0cVar.e);
+                break;
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // ncc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        b8c b8cVar = (b8c) obj;
-        l1c l1cVar = this.a;
-        if (l1cVar.n) {
-            icc iccVar = l1cVar.j0;
-            if (iccVar != null) {
-                iccVar.a(Long.valueOf(b8cVar.C), Boolean.FALSE);
-                return;
-            }
-            return;
-        }
-        if (b8cVar.C == -2) {
-            Runnable runnable = l1cVar.i0;
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
-        }
-        icc iccVar2 = l1cVar.h0;
-        if (iccVar2 != null) {
-            iccVar2.a(Integer.valueOf(b8cVar.d), Boolean.FALSE);
-        }
-    }
-
-    @Override // s84
-    public final void t(int i, float f, float f2, t84 t84Var) {
-        this.a.e();
-    }
-
-    @Override // s84
-    public final void v0(float f, int i) {
     }
 }

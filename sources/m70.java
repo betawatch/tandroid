@@ -1,17 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class m70 implements zq7 {
+public final class m70 implements et7 {
     public static final m70 a = new m70();
-    public static final sa4 b = new sa4("startMs", c00.n(c00.m(nw8.class, new wx(1))));
-    public static final sa4 c = new sa4("endMs", c00.n(c00.m(nw8.class, new wx(2))));
+    public static final vb4 b = vb4.c("content");
 
-    @Override // l34
+    @Override // q44
     public final void a(Object obj, Object obj2) {
-        vrb vrbVar = (vrb) obj;
-        ar7 ar7Var = (ar7) obj2;
-        ar7Var.g(b, vrbVar.a);
-        ar7Var.g(c, vrbVar.b);
+        ((ft7) obj2).a(b, ((ga0) ((z03) obj)).a);
     }
 }

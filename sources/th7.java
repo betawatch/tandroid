@@ -1,51 +1,35 @@
 // default package
 
-import j$.util.Objects;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class th7 implements tf7 {
-    public final float a;
-    public final sh7 b;
-    public final sh7 c;
-
-    public th7(float f, sh7 sh7Var, sh7 sh7Var2) {
-        this.a = f;
-        this.b = sh7Var;
-        this.c = sh7Var2;
-    }
-
-    @Override // tf7
-    public final ko4 a() {
-        return null;
-    }
-
-    @Override // tf7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof th7)) {
-            return false;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class th7 extends JSONObject {
+    public th7(p pVar, byte b) {
+        switch (b) {
+            case 4:
+                put(TeXSymbolParser.TYPE_ATTR, "PAYMENT_GATEWAY");
+                Object obj = pVar.N0;
+                if (obj == null) {
+                    th7 th7Var = new th7();
+                    th7Var.put("gateway", "stripe");
+                    th7Var.put("stripe:publishableKey", pVar.k0);
+                    th7Var.put("stripe:version", "3.5.0");
+                    put("parameters", th7Var);
+                    break;
+                } else {
+                    put("parameters", obj);
+                    break;
+                }
+            default:
+                put(TeXSymbolParser.TYPE_ATTR, "DIRECT");
+                th7 th7Var2 = new th7();
+                th7Var2.put("protocolVersion", "ECv2");
+                th7Var2.put("publicKey", pVar.L0);
+                put("parameters", th7Var2);
+                break;
         }
-        th7 th7Var = (th7) obj;
-        return Float.compare(this.a, th7Var.a) == 0 && Objects.equals(this.b, th7Var.b) && Objects.equals(this.c, th7Var.c);
-    }
-
-    public final int hashCode() {
-        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
-        sh7 sh7Var = this.b;
-        int hashCode = (floatToIntBits + (sh7Var != null ? sh7Var.hashCode() : 0)) * 31;
-        sh7 sh7Var2 = this.c;
-        return hashCode + (sh7Var2 != null ? sh7Var2.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
-    }
-
-    @Override // tf7
-    public final void b(lt6 lt6Var) {
     }
 }

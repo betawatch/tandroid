@@ -1,45 +1,19 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class vnd {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+public final class vnd implements et7 {
+    public static final vnd a = new vnd();
 
     static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw new mpd("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-            }
-            if ((0 - 0) + length > Integer.MAX_VALUE) {
-                throw mpd.a();
-            }
-        } catch (mpd e) {
-            throw new IllegalArgumentException(e);
-        }
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static mnd a(Object obj, Object obj2) {
-        mnd mndVar = (mnd) ((zdd) obj);
-        knd kndVar = (knd) mndVar.a(5);
-        kndVar.a(mndVar);
-        zdd zddVar = (zdd) obj2;
-        if (kndVar.a.getClass().isInstance(zddVar)) {
-            kndVar.a((mnd) zddVar);
-            return kndVar.c();
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        lq5.j("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
-    }
-
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+        throw null;
     }
 }

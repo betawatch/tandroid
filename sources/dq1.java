@@ -1,67 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
+import android.view.View;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class dq1 extends l01 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ wb2 f;
-    public final /* synthetic */ zu1 g;
+public final class dq1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ df0 c;
+    public final /* synthetic */ yv1 d;
+    public final /* synthetic */ yoa e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ nv1 h;
+    public final /* synthetic */ zv1 n;
 
-    public /* synthetic */ dq1(zu1 zu1Var, int i, wb2 wb2Var, byte b) {
-        this.d = b;
-        this.g = zu1Var;
-        this.e = i;
-        this.f = wb2Var;
+    public dq1(zv1 zv1Var, boolean z, boolean z2, df0 df0Var, yv1 yv1Var, yoa yoaVar, boolean z3, nv1 nv1Var) {
+        this.n = zv1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = df0Var;
+        this.d = yv1Var;
+        this.e = yoaVar;
+        this.f = z3;
+        this.h = nv1Var;
     }
 
-    @Override // l01
-    public final void c(boolean z) {
-        switch (this.d) {
-            case 0:
-                if (!z) {
-                    hl.d3(new zd((Object) this, this.e, (byte) 16), 240L);
-                    break;
-                }
-                break;
-            case 1:
-                if (!z) {
-                    hl.d3(new zd((Object) this, this.e, (byte) 18), 240L);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    hl.d3(new zd((Object) this, this.e, (byte) 19), 240L);
-                    break;
-                }
-                break;
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        zv1 zv1Var = this.n;
+        zv1Var.W2[1] = null;
+        zv1Var.Q2[1].setTranslationY(0.0f);
     }
 
-    @Override // l01
-    public final void d() {
-        byte b = this.d;
-        wb2 wb2Var = this.f;
-        int i = this.e;
-        zu1 zu1Var = this.g;
-        switch (b) {
-            case 0:
-                zu1Var.lc = i;
-                zu1Var.mc = 6;
-                wb2Var.invalidate();
-                break;
-            case 1:
-                zu1Var.lc = i;
-                zu1Var.mc = 5;
-                zu1Var.oc = null;
-                wb2Var.invalidate();
-                break;
-            default:
-                zu1Var.lc = i;
-                zu1Var.mc = 7;
-                wb2Var.invalidate();
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        AnimatorSet[] animatorSetArr = this.n.W2;
+        if (animator.equals(animatorSetArr[1])) {
+            df0 df0Var = this.c;
+            boolean z = this.b;
+            boolean z2 = this.a;
+            if (!z2 && !z && df0Var == null) {
+                animatorSetArr[1] = null;
+                return;
+            }
+            animatorSetArr[1] = new AnimatorSet();
+            animatorSetArr[1].setInterpolator(r53.h);
+            animatorSetArr[1].setDuration(360L);
+            ArrayList arrayList = new ArrayList();
+            if (z2) {
+                arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<yv1, Float>) View.TRANSLATION_Y, 0.0f));
+            }
+            if (z) {
+                arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<yoa, Float>) View.TRANSLATION_Y, 0.0f));
+            }
+            if (this.f) {
+                arrayList.add(ObjectAnimator.ofFloat(this.h, (Property<nv1, Float>) View.TRANSLATION_Y, 0.0f));
+            }
+            if (df0Var != null) {
+                arrayList.add(ObjectAnimator.ofFloat(df0Var, (Property<df0, Float>) View.TRANSLATION_Y, 0.0f));
+            }
+            animatorSetArr[1].addListener(new c91((Object) this, (byte) 7));
+            animatorSetArr[1].playTogether(arrayList);
+            animatorSetArr[1].start();
         }
     }
 }

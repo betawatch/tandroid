@@ -1,37 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class y1 {
-    public boolean b(hk0 hk0Var) {
-        return this instanceof lk0;
+    public boolean b(hl0 hl0Var) {
+        return this instanceof ll0;
     }
 
     public boolean c() {
-        return this instanceof bib;
+        return this instanceof blb;
     }
 
-    public abstract hk0 e();
+    public abstract hl0 e();
 
     public boolean f() {
-        return this instanceof lk0;
+        return this instanceof ll0;
     }
 
-    public qk2 h(mp3 mp3Var) {
+    public xl2 h(tq3 tq3Var) {
         char charAt;
-        int i = mp3Var.e;
-        String str = mp3Var.a;
-        if (mp3Var.g >= 4 || i >= str.length() || str.charAt(i) != '>') {
+        int i = tq3Var.e;
+        String str = tq3Var.a;
+        if (tq3Var.g >= 4 || i >= str.length() || str.charAt(i) != '>') {
             return null;
         }
-        int i2 = mp3Var.c + mp3Var.g;
+        int i2 = tq3Var.c + tq3Var.g;
         int i3 = i2 + 1;
-        String str2 = mp3Var.a;
+        String str2 = tq3Var.a;
         int i4 = i + 1;
         if (i4 < str2.length() && ((charAt = str2.charAt(i4)) == '\t' || charAt == ' ')) {
             i3 = i2 + 2;
         }
-        return new qk2(-1, i3, false);
+        return new xl2(-1, i3, false);
     }
 
     public void d() {
@@ -40,6 +40,6 @@ public abstract class y1 {
     public void a(CharSequence charSequence) {
     }
 
-    public void g(tp5 tp5Var) {
+    public void g(or5 or5Var) {
     }
 }

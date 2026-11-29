@@ -1,36 +1,33 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.app.Activity;
+import android.content.Intent;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class xnc extends AnimatorListenerAdapter {
-    public final /* synthetic */ wb2 a;
-    public final /* synthetic */ m12 b;
-    public final /* synthetic */ ync c;
+public final /* synthetic */ class xnc implements fe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Activity b;
+    public final /* synthetic */ Intent c;
 
-    public xnc(ync yncVar, wb2 wb2Var, m12 m12Var) {
-        this.c = yncVar;
-        this.a = wb2Var;
-        this.b = m12Var;
+    public /* synthetic */ xnc(Activity activity, Intent intent, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = intent;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.a.setEnterTransitionInProgress(false);
-        m12 m12Var = this.b;
-        ArrayList arrayList = (ArrayList) m12Var.c;
-        ync yncVar = this.c;
-        arrayList.remove(yncVar);
-        m12Var.a();
-        ((ViewGroup) m12Var.d).invalidate();
-        ChatActivityEnterView.RecordCircle recordCircle = yncVar.g;
-        if (recordCircle != null) {
-            recordCircle.O = false;
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        byte b = this.a;
+        Intent intent = this.c;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                activity.startActivity(intent);
+                break;
+            default:
+                activity.startActivity(intent);
+                break;
         }
     }
 }

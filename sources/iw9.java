@@ -1,61 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class iw9 extends EditTextBoldCursor {
-    public final ll N1;
-    public int O1;
-    public final hn P1;
-    public final /* synthetic */ vnb Q1;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class iw9 implements c56, Closeable {
+    public final String a;
+    public final hw9 b;
+    public boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iw9(Context context, vnb vnbVar) {
-        super(context);
-        this.Q1 = vnbVar;
-        this.N1 = new ll(this);
-        hn hnVar = new hn(false, true, true);
-        this.P1 = hnVar;
-        hnVar.n(0.2f, 160L, k43.h);
-        hnVar.w(hl.L(15.33f));
-        hnVar.setCallback(this);
-        hnVar.b = 5;
+    public iw9(String str, hw9 hw9Var) {
+        this.a = str;
+        this.b = hw9Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.N1.a(aob.v0(this.O1 < 0 ? aob.p7 : aob.P5, this.Q1), false);
-        hn hnVar = this.P1;
-        hnVar.u(a);
-        hnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        hnVar.draw(canvas);
+    public final void a(op opVar, x46 x46Var) {
+        opVar.getClass();
+        x46Var.getClass();
+        if (this.c) {
+            okb.g("Already attached to lifecycleOwner");
+            return;
+        }
+        this.c = true;
+        x46Var.a(this);
+        opVar.f(this.a, this.b.e);
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(36.0f), TLObject.FLAG_30));
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, cu3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        hn hnVar = this.P1;
-        if (hnVar != null) {
-            this.O1 = 12 - charSequence.length();
-            hnVar.a();
-            hnVar.t(this.O1 > 4 ? "" : String.valueOf(this.O1), true, true);
+    @Override // c56
+    public final void b(f56 f56Var, v46 v46Var) {
+        if (v46Var == v46.ON_DESTROY) {
+            this.c = false;
+            f56Var.m().b(this);
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.P1 || super.verifyDrawable(drawable);
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

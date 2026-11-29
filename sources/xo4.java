@@ -1,61 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.util.Base64;
+import java.util.List;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class xo4 extends asb {
-    public final asb e;
+public final class xo4 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final List d;
+    public final String e;
 
-    public xo4(asb asbVar) {
-        this.e = asbVar;
+    public xo4(String str, String str2, String str3, List list) {
+        str.getClass();
+        this.a = str;
+        str2.getClass();
+        this.b = str2;
+        this.c = str3;
+        list.getClass();
+        this.d = list;
+        this.e = b10.j(str, "-", str2, "-", str3);
     }
 
-    @Override // asb
-    public final int a(boolean z) {
-        return this.e.a(z);
-    }
-
-    @Override // asb
-    public int b(Object obj) {
-        return this.e.b(obj);
-    }
-
-    @Override // asb
-    public final int c(boolean z) {
-        return this.e.c(z);
-    }
-
-    @Override // asb
-    public int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
-    }
-
-    @Override // asb
-    public xrb f(int i, xrb xrbVar, boolean z) {
-        return this.e.f(i, xrbVar, z);
-    }
-
-    @Override // asb
-    public final int h() {
-        return this.e.h();
-    }
-
-    @Override // asb
-    public int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
-    }
-
-    @Override // asb
-    public Object l(int i) {
-        return this.e.l(i);
-    }
-
-    @Override // asb
-    public zrb m(int i, zrb zrbVar, long j) {
-        return this.e.m(i, zrbVar, j);
-    }
-
-    @Override // asb
-    public final int o() {
-        return this.e.o();
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FontRequest {mProviderAuthority: ");
+        sb.append(this.a);
+        sb.append(", mProviderPackage: ");
+        sb.append(this.b);
+        sb.append(", mQuery: ");
+        StringBuilder sb2 = new StringBuilder(b10.k(sb, this.c, ", mCertificates:"));
+        int i = 0;
+        while (true) {
+            List list = this.d;
+            if (i >= list.size()) {
+                sb2.append("}mCertificatesArray: 0");
+                return sb2.toString();
+            }
+            sb2.append(" [");
+            List list2 = (List) list.get(i);
+            for (int i2 = 0; i2 < list2.size(); i2++) {
+                sb2.append(" \"");
+                sb2.append(Base64.encodeToString((byte[]) list2.get(i2), 0));
+                sb2.append("\"");
+            }
+            sb2.append(" ]");
+            i++;
+        }
     }
 }

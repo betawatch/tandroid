@@ -1,112 +1,81 @@
 // default package
 
 import android.app.Activity;
-import android.content.DialogInterface;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.json.JSONObject;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cf implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class cf implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ rfc e;
+    public final /* synthetic */ long f;
 
-    public /* synthetic */ cf(Object obj, Object obj2, Object obj3, byte b) {
+    public /* synthetic */ cf(int i, long j, long j2, rfc rfcVar, long j3, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = rfcVar;
+        this.f = j3;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0070  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        wqb f73Var;
+        switch (this.a) {
             case 0:
-                e eVar = (e) obj2;
-                Activity activity = (Activity) obj;
-                hl.t1((ij) obj3);
-                if (eVar != null) {
-                    hl.V2(activity, eVar.getClassGuid());
+                int i = this.b;
+                long j = e0b.v(i, false).m().amount;
+                long j2 = this.c;
+                rfc rfcVar = this.e;
+                long j3 = this.f;
+                if (j >= j2) {
+                    rfcVar.a(Long.valueOf(j3));
                     break;
-                }
-                break;
-            case 1:
-                ((pcc) obj3).a(Integer.valueOf(((bi) obj).getValue() + (((zh) obj2).getValue() * 60)));
-                break;
-            case 2:
-                e eVar2 = (e) obj2;
-                Activity activity2 = (Activity) obj;
-                hl.t1((qy) obj3);
-                if (eVar2 != null) {
-                    hl.V2(activity2, eVar2.getClassGuid());
-                    break;
-                }
-                break;
-            case 3:
-                tq0 tq0Var = (tq0) obj3;
-                boolean[] zArr = (boolean[]) obj2;
-                yt0 yt0Var = (yt0) obj;
-                tq0Var.getClass();
-                if (!zArr[0]) {
-                    tq0Var.d = true;
-                    tq0Var.e = false;
-                    tq0Var.j();
-                    Iterator it = tq0Var.f.iterator();
-                    while (it.hasNext()) {
-                        ((Runnable) it.next()).run();
+                } else {
+                    Activity u0 = hm.u0();
+                    e S = LaunchActivity.S();
+                    if (!PhotoViewer.r0().V0()) {
+                        if (S == null) {
+                            f73Var = null;
+                        } else if (!S.hasShownSheet()) {
+                            f73Var = S.getResourceProvider();
+                        }
+                        wqb wqbVar = f73Var;
+                        if (u0 == null) {
+                            long j4 = this.d;
+                            new x1b(u0, wqbVar, j2, 13, fh3.r(i, j4), new wf(rfcVar, j3, (byte) 0), j4).show();
+                            break;
+                        }
                     }
-                    zArr[0] = true;
-                    yt0Var.a(Boolean.TRUE, Boolean.FALSE);
-                    break;
+                    f73Var = new f73();
+                    wqb wqbVar2 = f73Var;
+                    if (u0 == null) {
+                    }
                 }
-                break;
-            case 4:
-                rv0 rv0Var = (rv0) obj3;
-                pv0 pv0Var = (pv0) obj;
-                if (!((AtomicBoolean) obj2).get()) {
-                    rv0Var.u(pv0Var, "popup_closed", new JSONObject());
-                }
-                rv0Var.d0 = null;
-                rv0Var.f0 = System.currentTimeMillis();
-                break;
-            case 5:
-                int i = ChatActivityEnterView.X7;
-                ((dc) obj2).Q.remove((bz1) obj);
-                ((ChatActivityEnterView) obj3).M0 = null;
-                break;
-            case 6:
-                ph6 ph6Var = (ph6) obj3;
-                boolean[] zArr2 = (boolean[]) obj;
-                if (ph6Var.d0 == ((id) obj2)) {
-                    ph6Var.d0 = null;
-                }
-                if (!zArr2[0] && ph6Var.o()) {
-                    ph6Var.t(false);
-                    break;
-                }
-                break;
-            case 7:
-                hl.t1((pt8) obj2);
-                hl.V2((Activity) obj, ((eu8) obj3).a.getClassGuid());
                 break;
             default:
-                boolean[] zArr3 = (boolean[]) obj2;
-                pcc pccVar = (pcc) obj;
-                if (!((boolean[]) obj3)[0] && !zArr3[0]) {
-                    zArr3[0] = true;
-                    pccVar.a("USER_DECLINED");
+                int i2 = this.b;
+                cf cfVar = new cf(i2, this.c, this.d, this.e, this.f, (byte) 0);
+                if (!e0b.v(i2, false).e) {
+                    e0b v = e0b.v(i2, false);
+                    v.e = false;
+                    v.n(cfVar, false, true);
+                    v.e = true;
+                    break;
+                } else {
+                    cfVar.run();
                     break;
                 }
-                break;
         }
     }
 }

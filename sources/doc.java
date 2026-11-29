@@ -1,48 +1,82 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.transition.TransitionSet;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class doc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ foc b;
+public final class doc extends LinearLayout {
+    public HashMap a;
+    public ArrayList b;
+    public ArrayList c;
+    public TransitionSet d;
+    public boolean e;
+    public boolean f;
+    public Runnable h;
+    public mmc n;
+    public TextPaint r;
 
-    public /* synthetic */ doc(foc focVar, byte b) {
-        this.a = b;
-        this.b = focVar;
+    public final void a(int i, String str, String str2) {
+        HashMap hashMap = this.a;
+        if (hashMap.get(str2) != null) {
+            return;
+        }
+        coc cocVar = new coc(getContext(), this.n, i);
+        cocVar.a = str2;
+        int L = hm.q.x - hm.L(120.0f);
+        TextView textView = cocVar.c;
+        StaticLayout c = i3b.c(str, textView.getPaint(), L, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, L, 10, true);
+        if (c != null) {
+            L = 0;
+            for (int i2 = 0; i2 < c.getLineCount(); i2++) {
+                L = (int) Math.max(L, Math.ceil(c.getLineWidth(i2)));
+            }
+        }
+        textView.setMaxWidth(L);
+        textView.setText(str);
+        cocVar.b.setImageResource(i);
+        hashMap.put(str2, cocVar);
+        if (this.e) {
+            this.b.add(cocVar);
+        } else {
+            this.f = true;
+            addView(cocVar, dve.t(-2, -2, 1, 4, 0, 0, 4));
+        }
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        byte b2 = 2;
-        foc focVar = this.b;
-        switch (b) {
-            case 0:
-                focVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                focVar.k.invalidate();
-                if (focVar.n > 1.0f && focVar.r == null) {
-                    ValueAnimator ofInt = ValueAnimator.ofInt(hl.L(12.0f), 0);
-                    focVar.r = ofInt;
-                    ofInt.addUpdateListener(new doc(focVar, b2));
-                    focVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
-                    focVar.r.start();
-                    break;
+    public final CharSequence b(String str) {
+        return str == null ? "" : TextUtils.ellipsize(str, this.r, hm.L(300.0f), TextUtils.TruncateAt.END);
+    }
+
+    public final void c(String str) {
+        coc cocVar = (coc) this.a.remove(str);
+        this.n.m.remove(cocVar);
+        if (cocVar != null) {
+            if (!this.e) {
+                this.f = true;
+                removeView(cocVar);
+            } else {
+                if (this.b.remove(cocVar)) {
+                    return;
                 }
-                break;
-            case 1:
-                focVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                focVar.k.invalidate();
-                break;
-            default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                if (focVar.i <= focVar.o / 2) {
-                    intValue = -intValue;
-                }
-                focVar.p = intValue;
-                focVar.k.invalidate();
-                break;
+                this.c.add(cocVar);
+            }
         }
+    }
+
+    public int getChildsHight() {
+        int childCount = getChildCount();
+        return mk9.y(32.0f, childCount, childCount > 0 ? hm.L(16.0f) : 0);
+    }
+
+    public void setOnViewsUpdated(Runnable runnable) {
+        this.h = runnable;
     }
 }

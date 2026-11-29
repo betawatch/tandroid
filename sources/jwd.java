@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.nio.charset.Charset;
+
 /* loaded from: classes.dex */
-public final class jwd implements zq7 {
-    public static final jwd a = new jwd();
+public final class jwd {
+    public static final sqd b = new sqd((byte) 1);
+    public final xwd a;
 
-    static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public jwd() {
+        pyd pydVar;
+        try {
+            pydVar = (pyd) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            pydVar = b;
         }
-        throw null;
+        pyd[] pydVarArr = {sqd.b, pydVar};
+        xwd xwdVar = new xwd();
+        xwdVar.a = pydVarArr;
+        Charset charset = erd.a;
+        this.a = xwdVar;
     }
 }

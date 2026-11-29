@@ -1,28 +1,35 @@
 // default package
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class it3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jt3 b;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class it3 extends n79 {
-    public final ht3[] a = new ht3[4];
-    public final ArrayList b = new ArrayList();
-
-    @Override // n79
-    public final EdgeEffect a(RecyclerView recyclerView, int i) {
-        ht3 ht3Var = new ht3(recyclerView, i, new gt3(this, (byte) 0));
-        this.a[i] = ht3Var;
-        return ht3Var;
+    public /* synthetic */ it3(jt3 jt3Var, byte b) {
+        this.a = b;
+        this.b = jt3Var;
     }
 
-    public final float b(int i) {
-        ht3 ht3Var = this.a[i];
-        if (Build.VERSION.SDK_INT < 31 || ht3Var == null || ht3Var.isFinished()) {
-            return 0.0f;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jt3 jt3Var = this.b;
+        switch (b) {
+            case 0:
+                if (jt3Var.L > 0) {
+                    jt3Var.dualToggleShape();
+                    try {
+                        jt3Var.performHapticFeedback(0, 1);
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
+            default:
+                jt3Var.focusToPoint((int) jt3Var.J, (int) jt3Var.K);
+                break;
         }
-        return ht3Var.getDistance();
     }
 }

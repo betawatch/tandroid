@@ -1,28 +1,35 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public interface xeb {
-    boolean a();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class xeb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zeb b;
 
-    void d(TextWatcher textWatcher);
+    public /* synthetic */ xeb(zeb zebVar, byte b) {
+        this.a = b;
+        this.b = zebVar;
+    }
 
-    EditTextBoldCursor getEditField();
-
-    float getEditFieldBottomOffset();
-
-    Editable getEditText();
-
-    CharSequence getFieldText();
-
-    e getParentFragment();
-
-    int getVisibility();
-
-    void setFieldText(CharSequence charSequence);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        zeb zebVar = this.b;
+        switch (b) {
+            case 0:
+                lfb lfbVar = zebVar.y0;
+                lfbVar.Y = 0.0f;
+                lfbVar.V();
+                break;
+            default:
+                lfb lfbVar2 = zebVar.y0;
+                lfbVar2.X = 0.0f;
+                lfbVar2.a0 = 0.0f;
+                lfbVar2.V();
+                break;
+        }
+    }
 }

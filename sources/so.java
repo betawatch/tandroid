@@ -1,76 +1,41 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.PopupWindow;
-import java.util.WeakHashMap;
+import android.util.Property;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class so extends djc {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public abstract class so extends Property {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
 
-    public /* synthetic */ so(Object obj, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public so(String str, byte b) {
+        super(Float.class, str);
         this.a = b;
-        this.b = obj;
-    }
-
-    @Override // djc, cjc
-    public final void b() {
-        byte b = this.a;
-        Object obj = this.b;
         switch (b) {
-            case 0:
-                ((ro) obj).b.E.setVisibility(0);
-                break;
             case 1:
-                cp cpVar = (cp) obj;
-                cpVar.E.setVisibility(0);
-                if (cpVar.E.getParent() instanceof View) {
-                    View view = (View) cpVar.E.getParent();
-                    WeakHashMap weakHashMap = ihc.a;
-                    ygc.c(view);
-                    break;
-                }
+                super(Integer.class, str);
+                break;
+            default:
                 break;
         }
     }
 
-    @Override // cjc
-    public final void c() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    public final void a(Object obj, Float f) {
+        c(obj, f.floatValue());
+    }
+
+    public abstract void b(int i, Object obj);
+
+    public abstract void c(Object obj, float f);
+
+    @Override // android.util.Property
+    public final void set(Object obj, Object obj2) {
+        switch (this.a) {
             case 0:
-                cp cpVar = ((ro) obj).b;
-                cpVar.E.setAlpha(1.0f);
-                cpVar.H.d(null);
-                cpVar.H = null;
-                break;
-            case 1:
-                cp cpVar2 = (cp) obj;
-                cpVar2.E.setAlpha(1.0f);
-                cpVar2.H.d(null);
-                cpVar2.H = null;
+                c(obj, ((Float) obj2).floatValue());
                 break;
             default:
-                cp cpVar3 = (cp) ((lh2) obj).c;
-                cpVar3.E.setVisibility(8);
-                PopupWindow popupWindow = cpVar3.F;
-                if (popupWindow != null) {
-                    popupWindow.dismiss();
-                } else if (cpVar3.E.getParent() instanceof View) {
-                    View view = (View) cpVar3.E.getParent();
-                    WeakHashMap weakHashMap = ihc.a;
-                    ygc.c(view);
-                }
-                cpVar3.E.e();
-                cpVar3.H.d(null);
-                cpVar3.H = null;
-                ViewGroup viewGroup = cpVar3.K;
-                WeakHashMap weakHashMap2 = ihc.a;
-                ygc.c(viewGroup);
+                b(((Integer) obj2).intValue(), obj);
                 break;
         }
     }

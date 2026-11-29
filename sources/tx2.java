@@ -1,427 +1,721 @@
 // default package
 
-import java.io.Closeable;
-import java.lang.Thread;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import java.util.ArrayList;
-import java.util.concurrent.Executor;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import java.util.concurrent.atomic.AtomicLongFieldUpdater;
-import java.util.concurrent.atomic.AtomicReferenceArray;
-import java.util.concurrent.locks.LockSupport;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class tx2 implements Executor, Closeable {
-    public static final /* synthetic */ AtomicLongFieldUpdater n = AtomicLongFieldUpdater.newUpdater(tx2.class, "parkedWorkersStack$volatile");
-    public static final /* synthetic */ AtomicLongFieldUpdater r = AtomicLongFieldUpdater.newUpdater(tx2.class, "controlState$volatile");
-    public static final /* synthetic */ AtomicIntegerFieldUpdater s = AtomicIntegerFieldUpdater.newUpdater(tx2.class, "_isTerminated$volatile");
-    public static final ow5 w = new ow5("NOT_IN_STACK", (byte) 1);
-    private volatile /* synthetic */ int _isTerminated$volatile;
-    public final int a;
-    public final int b;
-    public final long c;
-    private volatile /* synthetic */ long controlState$volatile;
-    public final String d;
-    public final c05 e;
-    public final c05 f;
-    public final qd9 h;
-    private volatile /* synthetic */ long parkedWorkersStack$volatile;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class tx2 implements Runnable {
+    public final /* synthetic */ xx2 a;
 
-    public tx2(int i, long j, String str, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = str;
-        if (i < 1) {
-            bya.a(qd4.n(i, "Core pool size ", " should be at least 1"));
-            throw null;
-        }
-        if (i2 < i) {
-            bya.a(c00.h(i2, i, "Max pool size ", " should be greater than or equals to core pool size "));
-            throw null;
-        }
-        if (i2 > 2097150) {
-            bya.a(qd4.n(i2, "Max pool size ", " should not exceed maximal supported number of threads 2097150"));
-            throw null;
-        }
-        if (j <= 0) {
-            bya.a(ik8.n(j, "Idle worker keep alive time ", " must be positive"));
-            throw null;
-        }
-        this.e = new c05();
-        this.f = new c05();
-        this.h = new qd9((i + 1) << 1);
-        this.controlState$volatile = i << 42;
-        this._isTerminated$volatile = 0;
+    public tx2(xx2 xx2Var) {
+        this.a = xx2Var;
     }
 
-    public final int a() {
-        synchronized (this.h) {
-            if (s.get(this) != 0) {
-                return -1;
-            }
-            AtomicLongFieldUpdater atomicLongFieldUpdater = r;
-            long j = atomicLongFieldUpdater.get(this);
-            int i = (int) (j & 2097151);
-            int i2 = i - ((int) ((j & 4398044413952L) >> 21));
-            if (i2 < 0) {
-                i2 = 0;
-            }
-            if (i2 >= this.a) {
-                return 0;
-            }
-            if (i >= this.b) {
-                return 0;
-            }
-            int i3 = ((int) (atomicLongFieldUpdater.get(this) & 2097151)) + 1;
-            if (i3 <= 0 || this.h.b(i3) != null) {
-                throw new IllegalArgumentException("Failed requirement.");
-            }
-            rx2 rx2Var = new rx2(this, i3);
-            this.h.c(i3, rx2Var);
-            if (i3 != ((int) (atomicLongFieldUpdater.incrementAndGet(this) & 2097151))) {
-                throw new IllegalArgumentException("Failed requirement.");
-            }
-            int i4 = i2 + 1;
-            rx2Var.start();
-            return i4;
-        }
-    }
-
-    public final void b(Runnable runnable, boolean z) {
-        vjb yjbVar;
-        sx2 sx2Var;
-        zjb.f.getClass();
-        long nanoTime = System.nanoTime();
-        if (runnable instanceof vjb) {
-            yjbVar = (vjb) runnable;
-            yjbVar.a = nanoTime;
-            yjbVar.b = z;
-        } else {
-            yjbVar = new yjb(nanoTime, z, runnable);
-        }
-        boolean z2 = yjbVar.b;
-        AtomicLongFieldUpdater atomicLongFieldUpdater = r;
-        long addAndGet = z2 ? atomicLongFieldUpdater.addAndGet(this, 2097152L) : 0L;
-        Thread currentThread = Thread.currentThread();
-        rx2 rx2Var = currentThread instanceof rx2 ? (rx2) currentThread : null;
-        if (rx2Var == null || rx2Var.n != this) {
-            rx2Var = null;
-        }
-        if (rx2Var != null && (sx2Var = rx2Var.c) != sx2.e && (yjbVar.b || sx2Var != sx2.b)) {
-            rx2Var.h = true;
-            f3d f3dVar = rx2Var.a;
-            f3dVar.getClass();
-            yjbVar = (vjb) fx.a(f3d.f, f3dVar, yjbVar);
-            if (yjbVar != null) {
-                AtomicReferenceArray atomicReferenceArray = f3dVar.a;
-                if (f3dVar.a() != 127) {
-                    if (yjbVar.b) {
-                        f3d.c.incrementAndGet(f3dVar);
-                    }
-                    int intVolatile = fx.a.getIntVolatile(f3dVar, f3d.g) & jn7.K1;
-                    while (atomicReferenceArray.get(intVolatile) != null) {
-                        Thread.yield();
-                    }
-                    atomicReferenceArray.lazySet(intVolatile, yjbVar);
-                    f3d.b.incrementAndGet(f3dVar);
-                }
-            }
-            yjbVar = null;
-        }
-        if (yjbVar != null) {
-            if (!(yjbVar.b ? this.f.a(yjbVar) : this.e.a(yjbVar))) {
-                throw new RejectedExecutionException(c00.k(new StringBuilder(), this.d, " was terminated"));
-            }
-        }
-        if (z2) {
-            if (e() || d(addAndGet)) {
-                return;
-            }
-            e();
-            return;
-        }
-        if (e() || d(atomicLongFieldUpdater.get(this))) {
-            return;
-        }
-        e();
-    }
-
-    public final void c(rx2 rx2Var, int i, int i2) {
-        while (true) {
-            AtomicLongFieldUpdater atomicLongFieldUpdater = n;
-            long j = atomicLongFieldUpdater.get(this);
-            int i3 = (int) (2097151 & j);
-            long j2 = (2097152 + j) & (-2097152);
-            if (i3 == i) {
-                if (i2 == 0) {
-                    Object c = rx2Var.c();
-                    while (true) {
-                        if (c == w) {
-                            i3 = -1;
-                            break;
-                        }
-                        if (c == null) {
-                            i3 = 0;
-                            break;
-                        }
-                        rx2 rx2Var2 = (rx2) c;
-                        int b = rx2Var2.b();
-                        if (b != 0) {
-                            i3 = b;
-                            break;
-                        }
-                        c = rx2Var2.c();
-                    }
-                } else {
-                    i3 = i2;
-                }
-            }
-            if (i3 >= 0) {
-                long j3 = j2 | i3;
-                tx2 tx2Var = this;
-                if (atomicLongFieldUpdater.compareAndSet(tx2Var, j, j3)) {
-                    return;
-                } else {
-                    this = tx2Var;
-                }
-            }
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x0082, code lost:
-    
-        if (r1 == null) goto L37;
-     */
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:108:0x052c  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x01da  */
+    /* JADX WARN: Removed duplicated region for block: B:77:0x0d09  */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void close() {
+    public final void run() {
         int i;
-        vjb vjbVar;
-        if (s.compareAndSet(this, 0, 1)) {
-            Thread currentThread = Thread.currentThread();
-            rx2 rx2Var = currentThread instanceof rx2 ? (rx2) currentThread : null;
-            if (rx2Var == null || rx2Var.n != this) {
-                rx2Var = null;
+        int i2;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout;
+        int i3;
+        boolean z;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2;
+        int i4;
+        String L0;
+        int min;
+        vx2 vx2Var;
+        vx2 vx2Var2;
+        TLRPC.InputStickerSet inputStickerSet;
+        int i5;
+        String str;
+        boolean z2;
+        int i6;
+        srb srbVar;
+        byte b;
+        bw5 J;
+        Integer valueOf = Integer.valueOf(R.drawable.msg_smile_status);
+        Integer valueOf2 = Integer.valueOf(R.drawable.msg_autodelete);
+        Integer valueOf3 = Integer.valueOf(R.drawable.input_notify_off);
+        Integer valueOf4 = Integer.valueOf(R.drawable.msg_send);
+        Integer valueOf5 = Integer.valueOf(R.drawable.msg_delete);
+        xx2 xx2Var = this.a;
+        lm0 lm0Var = xx2Var.t;
+        if (xx2Var.w == null || xx2Var.m) {
+            return;
+        }
+        xx2Var.R = true;
+        vx2 vx2Var3 = xx2Var.l;
+        if (vx2Var3 != null && (J = vx2Var3.J(xx2Var.z)) != null) {
+            J.R(lm0Var, swd.k(xx2Var.c0), true);
+            J.t = false;
+            J.Z();
+            J.p = new rd2(this, (byte) 18);
+            ViewGroup viewGroup = J.A;
+            ox2 ox2Var = new ox2(this, viewGroup);
+            xx2Var.k = ox2Var;
+            ox2Var.e = true;
+            ox2Var.c = (short) 150;
+            ox2Var.g = true;
+            ox2Var.setOutsideTouchable(true);
+            xx2Var.k.setClippingEnabled(true);
+            xx2Var.k.setAnimationStyle(R.style.PopupContextAnimation);
+            xx2Var.k.setFocusable(true);
+            viewGroup.measure(View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), TLObject.FLAG_31));
+            xx2Var.k.setInputMethodMode(2);
+            xx2Var.k.getContentView().setFocusableInTouchMode(true);
+            gs5 gs5Var = xx2Var.q;
+            int min2 = (Math.min(xx2Var.z.getWidth(), xx2Var.z.getHeight() - (gs5Var.d + gs5Var.b)) - hm.L(40.0f)) / 2;
+            int L = (int) ((hm.L(24.0f) - xx2Var.e) + ((int) (xx2Var.e + Math.max(r2 + min2 + (xx2Var.G != null ? hm.L(40.0f) : 0), ((xx2Var.z.getHeight() - r3) - xx2Var.I) / 2) + min2)));
+            xx2Var.k.showAtLocation(xx2Var.z, 0, (int) ((r4.getMeasuredWidth() - viewGroup.getMeasuredWidth()) / 2.0f), L);
+            try {
+                xx2Var.z.performHapticFeedback(0);
+            } catch (Exception unused) {
             }
-            synchronized (this.h) {
-                i = (int) (r.get(this) & 2097151);
-            }
-            if (1 <= i) {
-                int i2 = 1;
-                while (true) {
-                    Object b = this.h.b(i2);
-                    b.getClass();
-                    rx2 rx2Var2 = (rx2) b;
-                    if (rx2Var2 != rx2Var) {
-                        while (rx2Var2.getState() != Thread.State.TERMINATED) {
-                            LockSupport.unpark(rx2Var2);
-                            rx2Var2.join(10000L);
-                        }
-                        f3d f3dVar = rx2Var2.a;
-                        c05 c05Var = this.f;
-                        f3dVar.getClass();
-                        vjb vjbVar2 = (vjb) fx.a(f3d.f, f3dVar, null);
-                        if (vjbVar2 != null) {
-                            c05Var.a(vjbVar2);
-                        }
-                        while (true) {
-                            vjb b2 = f3dVar.b();
-                            if (b2 == null) {
+            float f = xx2Var.e;
+            if (f != 0.0f) {
+                xx2Var.f = f;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                final byte b2 = 0;
+                ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: mx2
+                    public final /* synthetic */ tx2 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                        byte b3 = b2;
+                        tx2 tx2Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                xx2 xx2Var2 = tx2Var.a;
+                                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                                xx2Var2.g = floatValue;
+                                float f2 = xx2Var2.f;
+                                xx2Var2.e = te4.A(0.0f, f2, floatValue, f2);
+                                xx2Var2.z.invalidate();
                                 break;
+                            case 1:
+                                xx2 xx2Var3 = tx2Var.a;
+                                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                                xx2Var3.g = floatValue2;
+                                float f3 = xx2Var3.f;
+                                xx2Var3.e = te4.A(0.0f, f3, floatValue2, f3);
+                                xx2Var3.z.invalidate();
+                                break;
+                            default:
+                                xx2 xx2Var4 = tx2Var.a;
+                                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                                xx2Var4.g = floatValue3;
+                                float f4 = xx2Var4.f;
+                                xx2Var4.e = te4.A(0.0f, f4, floatValue3, f4);
+                                xx2Var4.z.invalidate();
+                                break;
+                        }
+                    }
+                });
+                ofFloat.setDuration(350L);
+                ofFloat.setInterpolator(r53.f);
+                ofFloat.start();
+            }
+            xx2Var.K = true;
+            return;
+        }
+        byte b3 = 0;
+        if (xx2Var.V != 3) {
+            vx2 vx2Var4 = xx2Var.l;
+            if (vx2Var4 != null) {
+                TLRPC.TL_messageMediaPoll d = vx2Var4.d();
+                TLRPC.PollAnswer g = xx2Var.l.g();
+                if (d != null && d.poll != null && g != null) {
+                    TLRPC.PollAnswerVoters E1 = s67.E1(d, g.option);
+                    if (E1 != null && E1.voters > 0) {
+                        s67.A(d);
+                    }
+                }
+            }
+            i = 0;
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout3 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert4, i, xx2Var.c0, xx2Var.z.getContext());
+            wqb wqbVar = null;
+            jm0 c = lm0Var.c(actionBarPopupWindow$ActionBarPopupWindowLayout3, null, true);
+            c.q(swd.k(xx2Var.c0));
+            um8.r(c, hm.L(12.0f), 8.0f);
+            c.S.e = true;
+            actionBarPopupWindow$ActionBarPopupWindowLayout3.setBackground(c);
+            i2 = xx2Var.V;
+            if (i2 != 3) {
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = xx2Var.T;
+                int i7 = R.drawable.menu_sticker_add;
+                if (tL_messages_stickerSet == null) {
+                    vx2 vx2Var5 = xx2Var.l;
+                    if (vx2Var5 == null || !vx2Var5.z()) {
+                        if (xx2Var.l.v()) {
+                            b10.t(null, 2131745284, arrayList, arrayList3, valueOf4);
+                            arrayList2.add(0);
+                        }
+                        b10.s(null, 2131754367, arrayList, R.drawable.msg_fave, arrayList3);
+                        arrayList2.add(1);
+                    } else {
+                        b10.s(null, 2131745220, arrayList, R.drawable.menu_sticker_add, arrayList3);
+                        arrayList2.add(0);
+                    }
+                }
+                vx2 vx2Var6 = xx2Var.l;
+                if (vx2Var6 == null || !vx2Var6.z()) {
+                    vx2 vx2Var7 = xx2Var.l;
+                    arrayList.add(nd6.M0((vx2Var7 == null || !vx2Var7.M()) ? 2131754363 : 2131744474, null));
+                    vx2 vx2Var8 = xx2Var.l;
+                    if (vx2Var8 != null && vx2Var8.M()) {
+                        i7 = R.drawable.msg_replace;
+                    }
+                    arrayList3.add(Integer.valueOf(i7));
+                    arrayList2.add(2);
+                }
+                a8 a8Var = new a8(0, xx2Var.c0, xx2Var.w, true, false);
+                a8Var.setItemHeight(44);
+                a8Var.j(nd6.M0(2131753717, null), R.drawable.msg_arrow_back, null);
+                a8Var.getTextView().setPadding(nd6.a0 ? 0 : hm.L(40.0f), 0, nd6.a0 ? hm.L(40.0f) : 0, 0);
+                FrameLayout frameLayout = new FrameLayout(xx2Var.z.getContext());
+                LinearLayout linearLayout = new LinearLayout(xx2Var.z.getContext());
+                asb.h(brb.G8, xx2Var.c0, linearLayout);
+                linearLayout.setOrientation(1);
+                if (xx2Var.w == null) {
+                    srbVar = null;
+                    b = 1;
+                } else {
+                    ArrayList arrayList4 = new ArrayList();
+                    arrayList4.add(new TLRPC.TL_stickerSetNoCovered());
+                    TLRPC.TL_messages_getMyStickers tL_messages_getMyStickers = new TLRPC.TL_messages_getMyStickers();
+                    tL_messages_getMyStickers.limit = 100;
+                    ConnectionsManager.getInstance(xx2Var.r).sendRequest(tL_messages_getMyStickers, new fo0((Object) xx2Var, (Object) arrayList4, (Object) tL_messages_getMyStickers, (byte) 20));
+                    srbVar = new srb(xx2Var.w, wqbVar, (byte) 4);
+                    srbVar.setLayoutManager(new v66());
+                    b = 1;
+                    srbVar.i(new ks(arrayList4, b));
+                    srbVar.setAdapter(new ux2(xx2Var, arrayList4));
+                }
+                srbVar.setOnItemClickListener(new u(this, (byte) 17));
+                frameLayout.addView(a8Var);
+                linearLayout.addView(frameLayout);
+                linearLayout.addView(new j8(xx2Var.z.getContext(), xx2Var.c0), dve.o(-1, 8));
+                boolean z3 = b;
+                ni niVar = new ni(this, arrayList2, srbVar, linearLayout, actionBarPopupWindow$ActionBarPopupWindowLayout3, (byte) 7);
+                for (int i8 = 0; i8 < arrayList.size(); i8++) {
+                    a8 c2 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout3, ((Integer) arrayList3.get(i8)).intValue(), (CharSequence) arrayList.get(i8), false, xx2Var.c0);
+                    c2.setTag(Integer.valueOf(i8));
+                    c2.setOnClickListener(niVar);
+                }
+                actionBarPopupWindow$ActionBarPopupWindowLayout3.measure(View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), TLObject.FLAG_31));
+                linearLayout.addView(srbVar, new LinearLayout.LayoutParams(actionBarPopupWindow$ActionBarPopupWindowLayout3.getMeasuredWidth() - hm.L(16.0f), (int) (actionBarPopupWindow$ActionBarPopupWindowLayout3.getMeasuredHeight() * 1.5f)));
+                actionBarPopupWindow$ActionBarPopupWindowLayout3.b(linearLayout);
+                frameLayout.setOnClickListener(new dp1(actionBarPopupWindow$ActionBarPopupWindowLayout3, (byte) 2));
+                gs5 gs5Var2 = xx2Var.q;
+                int i9 = gs5Var2.d + gs5Var2.b;
+                int min3 = ((int) (Math.min(xx2Var.z.getWidth(), xx2Var.z.getHeight() - i9) / 1.8f)) / 2;
+                xx2Var.z.addView(actionBarPopupWindow$ActionBarPopupWindowLayout3, dve.d(-2, -2.0f, 49, 0.0f, (hm.L(84.0f) + ((int) ((xx2Var.e + Math.max(r0 + min3, ((xx2Var.z.getHeight() - i9) - xx2Var.I) / 2)) + min3))) / hm.p, 0.0f, 0.0f));
+                xx2Var.L = actionBarPopupWindow$ActionBarPopupWindowLayout3;
+                actionBarPopupWindow$ActionBarPopupWindowLayout3.setTranslationY(-hm.L(12.0f));
+                xx2Var.L.setAlpha(0.0f);
+                xx2Var.L.setScaleX(0.8f);
+                xx2Var.L.setScaleY(0.8f);
+                xx2Var.L.setPivotY(0.0f);
+                xx2Var.L.setPivotX(r0.getMeasuredWidth() / 2.0f);
+                xx2Var.L.animate().translationY(0.0f).alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(r53.h).start();
+                if (xx2Var.P == null) {
+                    d31 d31Var = new d31(xx2Var, xx2Var.z.getContext(), aec.t0, xx2Var.c0);
+                    xx2Var.P = d31Var;
+                    d31Var.O0 = z3;
+                    d31Var.setPadding(0, hm.L(22.0f), 0, hm.L(22.0f));
+                    xx2Var.P.setClipChildren(false);
+                    xx2Var.P.setClipToPadding(false);
+                    xx2Var.P.setVisibility(0);
+                    xx2Var.P.setHint(nd6.M0(2131744473, null));
+                    xx2Var.P.setBubbleOffset(-hm.L(105.0f));
+                    xx2Var.P.setMiniBubblesOffset(-hm.L(14.0f));
+                    FrameLayout frameLayout2 = new FrameLayout(xx2Var.z.getContext());
+                    xx2Var.Q = frameLayout2;
+                    frameLayout2.addView(xx2Var.P, dve.d(-2, 116.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
+                    xx2Var.z.addView(xx2Var.Q, dve.d(-2, -2.0f, 1, 0.0f, 100.0f, 0.0f, 0.0f));
+                }
+                xx2Var.P.setSelectedEmojis(xx2Var.o);
+                xx2Var.P.setDelegate(new jx2(xx2Var));
+                xx2Var.P.m(null, null, false);
+                xx2Var.Q.setScaleY(0.6f);
+                xx2Var.Q.setScaleX(0.6f);
+                xx2Var.Q.setAlpha(0.0f);
+                hm.d3(new ix2(xx2Var, (byte) 2), 10L);
+                xx2Var.K = true;
+                xx2Var.z.invalidate();
+                actionBarPopupWindow$ActionBarPopupWindowLayout2 = actionBarPopupWindow$ActionBarPopupWindowLayout3;
+                i4 = 0;
+            } else {
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout4 = actionBarPopupWindow$ActionBarPopupWindowLayout3;
+                if (i2 != 0) {
+                    if (i2 != 2 || xx2Var.l == null) {
+                        actionBarPopupWindow$ActionBarPopupWindowLayout = actionBarPopupWindow$ActionBarPopupWindowLayout4;
+                        i3 = 0;
+                        if (xx2Var.l != null) {
+                            ArrayList arrayList5 = new ArrayList();
+                            ArrayList arrayList6 = new ArrayList();
+                            ArrayList arrayList7 = new ArrayList();
+                            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout5 = actionBarPopupWindow$ActionBarPopupWindowLayout;
+                            if (xx2Var.l.j(xx2Var.V) && !xx2Var.l.c()) {
+                                bq1.p(2131745319, arrayList5, arrayList7, valueOf4);
+                                arrayList6.add(0);
+                            }
+                            if (xx2Var.l.j(xx2Var.V) && !xx2Var.l.c()) {
+                                bq1.p(2131745279, arrayList5, arrayList7, valueOf3);
+                                arrayList6.add(4);
+                            }
+                            if (xx2Var.l.b()) {
+                                bq1.p(2131745556, arrayList5, arrayList7, valueOf2);
+                                arrayList6.add(3);
+                            }
+                            TLRPC.Document document = xx2Var.W;
+                            if (document != null && xx2Var.l.e(document)) {
+                                arrayList6.add(bq1.l(2131754478, arrayList5, R.drawable.outline_caption_24, arrayList7, 11));
+                            }
+                            if (xx2Var.W != null) {
+                                iu6 d0 = iu6.d0(xx2Var.r);
+                                TLRPC.Document document2 = xx2Var.W;
+                                int i10 = 0;
+                                while (true) {
+                                    if (i10 >= d0.j0.size()) {
+                                        z = false;
+                                        break;
+                                    }
+                                    TLRPC.Document document3 = (TLRPC.Document) d0.j0.get(i10);
+                                    if (document3.id == document2.id) {
+                                        d0.j0.remove(i10);
+                                        d0.j0.add(0, document3);
+                                        z = true;
+                                        break;
+                                    }
+                                    i10++;
+                                }
+                                if (z) {
+                                    arrayList5.add(nd6.Y(2131751531, "Delete", new Object[0]));
+                                    arrayList7.add(valueOf5);
+                                    arrayList6.add(1);
+                                } else {
+                                    arrayList5.add(nd6.Y(2131745626, "SaveToGIFs", new Object[0]));
+                                    arrayList7.add(Integer.valueOf(R.drawable.msg_gif_add));
+                                    arrayList6.add(2);
+                                }
                             } else {
-                                c05Var.a(b2);
+                                z = false;
+                            }
+                            if (arrayList5.isEmpty()) {
+                                return;
+                            }
+                            xx2Var.K = true;
+                            xx2Var.z.invalidate();
+                            int[] iArr = new int[arrayList7.size()];
+                            for (int i11 = 0; i11 < arrayList7.size(); i11++) {
+                                iArr[i11] = ((Integer) arrayList7.get(i11)).intValue();
+                            }
+                            tc1 tc1Var = new tc1((Object) this, (Object) arrayList6, (byte) 25);
+                            int i12 = 0;
+                            while (i12 < arrayList5.size()) {
+                                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout6 = actionBarPopupWindow$ActionBarPopupWindowLayout5;
+                                a8 c3 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout6, ((Integer) arrayList7.get(i12)).intValue(), (CharSequence) arrayList5.get(i12), false, xx2Var.c0);
+                                c3.setTag(Integer.valueOf(i12));
+                                c3.setOnClickListener(tc1Var);
+                                if (z && i12 == arrayList5.size() - 1) {
+                                    c3.c(brb.q7, brb.p7);
+                                }
+                                i12++;
+                                actionBarPopupWindow$ActionBarPopupWindowLayout5 = actionBarPopupWindow$ActionBarPopupWindowLayout6;
+                            }
+                            actionBarPopupWindow$ActionBarPopupWindowLayout2 = actionBarPopupWindow$ActionBarPopupWindowLayout5;
+                            sx2 sx2Var = new sx2(this, actionBarPopupWindow$ActionBarPopupWindowLayout2);
+                            xx2Var.k = sx2Var;
+                            sx2Var.e = true;
+                            sx2Var.c = (short) 150;
+                            sx2Var.g = true;
+                            sx2Var.setOutsideTouchable(true);
+                            xx2Var.k.setClippingEnabled(true);
+                            xx2Var.k.setAnimationStyle(R.style.PopupContextAnimation);
+                            xx2Var.k.setFocusable(true);
+                            actionBarPopupWindow$ActionBarPopupWindowLayout2.measure(View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), TLObject.FLAG_31));
+                            xx2Var.k.setInputMethodMode(2);
+                            xx2Var.k.getContentView().setFocusableInTouchMode(true);
+                            gs5 gs5Var3 = xx2Var.q;
+                            int min4 = (Math.min(xx2Var.z.getWidth(), xx2Var.z.getHeight() - (gs5Var3.d + gs5Var3.b)) - hm.L(40.0f)) / 2;
+                            int L2 = (int) ((hm.L(24.0f) - xx2Var.e) + ((int) (xx2Var.e + Math.max(r0 + min4 + (xx2Var.G != null ? hm.L(40.0f) : 0), ((xx2Var.z.getHeight() - r2) - xx2Var.I) / 2) + min4)));
+                            i4 = 0;
+                            xx2Var.k.showAtLocation(xx2Var.z, 0, (int) ((r3.getMeasuredWidth() - actionBarPopupWindow$ActionBarPopupWindowLayout2.getMeasuredWidth()) / 2.0f), L2);
+                            try {
+                                xx2Var.z.performHapticFeedback(0);
+                            } catch (Exception unused2) {
+                            }
+                            float f2 = xx2Var.e;
+                            if (f2 != 0.0f) {
+                                xx2Var.f = f2;
+                                final byte b4 = 2;
+                                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                                ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: mx2
+                                    public final /* synthetic */ tx2 b;
+
+                                    {
+                                        this.b = this;
+                                    }
+
+                                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                                        byte b32 = b4;
+                                        tx2 tx2Var = this.b;
+                                        switch (b32) {
+                                            case 0:
+                                                xx2 xx2Var2 = tx2Var.a;
+                                                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                                                xx2Var2.g = floatValue;
+                                                float f22 = xx2Var2.f;
+                                                xx2Var2.e = te4.A(0.0f, f22, floatValue, f22);
+                                                xx2Var2.z.invalidate();
+                                                break;
+                                            case 1:
+                                                xx2 xx2Var3 = tx2Var.a;
+                                                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                                                xx2Var3.g = floatValue2;
+                                                float f3 = xx2Var3.f;
+                                                xx2Var3.e = te4.A(0.0f, f3, floatValue2, f3);
+                                                xx2Var3.z.invalidate();
+                                                break;
+                                            default:
+                                                xx2 xx2Var4 = tx2Var.a;
+                                                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                                                xx2Var4.g = floatValue3;
+                                                float f4 = xx2Var4.f;
+                                                xx2Var4.e = te4.A(0.0f, f4, floatValue3, f4);
+                                                xx2Var4.z.invalidate();
+                                                break;
+                                        }
+                                    }
+                                });
+                                ofFloat2.setDuration(350L);
+                                ofFloat2.setInterpolator(r53.f);
+                                ofFloat2.start();
                             }
                         }
-                    }
-                    if (i2 == i) {
-                        break;
                     } else {
-                        i2++;
-                    }
-                }
-            }
-            this.f.b();
-            this.e.b();
-            while (true) {
-                if (rx2Var != null) {
-                    vjbVar = rx2Var.a(true);
-                }
-                vjbVar = (vjb) this.e.d();
-                if (vjbVar == null && (vjbVar = (vjb) this.f.d()) == null) {
-                    break;
-                }
-                try {
-                    vjbVar.run();
-                } catch (Throwable th) {
-                    Thread currentThread2 = Thread.currentThread();
-                    currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
-                }
-            }
-            if (rx2Var != null) {
-                rx2Var.h(sx2.e);
-            }
-            n.set(this, 0L);
-            r.set(this, 0L);
-        }
-    }
+                        ArrayList arrayList8 = new ArrayList();
+                        ArrayList arrayList9 = new ArrayList();
+                        ArrayList arrayList10 = new ArrayList();
+                        if (xx2Var.l.j(xx2Var.V)) {
+                            bq1.p(2131745322, arrayList8, arrayList10, valueOf4);
+                            arrayList9.add(0);
+                        }
+                        Boolean T = xx2Var.l.T(xx2Var.W);
+                        if (T != null) {
+                            if (T.booleanValue()) {
+                                bq1.p(2131745242, arrayList8, arrayList10, valueOf);
+                                arrayList9.add(1);
+                            } else {
+                                bq1.p(2131745983, arrayList8, arrayList10, valueOf);
+                                arrayList9.add(2);
+                            }
+                        }
+                        if (xx2Var.l.D(xx2Var.W)) {
+                            arrayList8.add(nd6.L0(2131751697));
+                            arrayList10.add(Integer.valueOf(R.drawable.msg_copy));
+                            arrayList9.add(3);
+                        }
+                        if (xx2Var.l.R(xx2Var.W)) {
+                            bq1.p(2131746006, arrayList8, arrayList10, valueOf5);
+                            arrayList9.add(4);
+                        }
+                        boolean C0 = iu6.d0(xx2Var.r).C0(xx2Var.W);
+                        if (!s67.H2(xx2Var.W) && !s67.E3(xx2Var.W)) {
+                            if (C0) {
+                                L0 = nd6.L0(2131751471);
+                            } else if (iu6.d0(xx2Var.r).u() && s67.u4(xx2Var.W)) {
+                                L0 = nd6.L0(2131754367);
+                            }
+                            arrayList8.add(L0);
+                            arrayList10.add(Integer.valueOf(C0 ? R.drawable.msg_unfave : R.drawable.msg_fave));
+                            arrayList9.add(5);
+                        }
+                        if (arrayList8.isEmpty()) {
+                            return;
+                        }
+                        xx2Var.K = true;
+                        xx2Var.z.invalidate();
+                        int[] iArr2 = new int[arrayList10.size()];
+                        for (int i13 = 0; i13 < arrayList10.size(); i13++) {
+                            iArr2[i13] = ((Integer) arrayList10.get(i13)).intValue();
+                        }
+                        nx2 nx2Var = new nx2(this, arrayList9, C0);
+                        boolean a = xx2Var.a(actionBarPopupWindow$ActionBarPopupWindowLayout4);
+                        int i14 = 0;
+                        while (i14 < arrayList8.size()) {
+                            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout7 = actionBarPopupWindow$ActionBarPopupWindowLayout4;
+                            a8 c4 = r7.c(!a && i14 == 0, i14 == arrayList8.size() + (-1), actionBarPopupWindow$ActionBarPopupWindowLayout7, ((Integer) arrayList10.get(i14)).intValue(), (CharSequence) arrayList8.get(i14), false, xx2Var.c0);
+                            if (((Integer) arrayList9.get(i14)).intValue() == 4) {
+                                c4.c(brb.q7, brb.p7);
+                            }
+                            c4.setTag(Integer.valueOf(i14));
+                            c4.setOnClickListener(nx2Var);
+                            i14++;
+                            actionBarPopupWindow$ActionBarPopupWindowLayout4 = actionBarPopupWindow$ActionBarPopupWindowLayout7;
+                        }
+                        actionBarPopupWindow$ActionBarPopupWindowLayout = actionBarPopupWindow$ActionBarPopupWindowLayout4;
+                        rx2 rx2Var = new rx2(this, actionBarPopupWindow$ActionBarPopupWindowLayout);
+                        xx2Var.k = rx2Var;
+                        rx2Var.e = true;
+                        rx2Var.c = (short) 150;
+                        rx2Var.g = true;
+                        rx2Var.setOutsideTouchable(true);
+                        xx2Var.k.setClippingEnabled(true);
+                        xx2Var.k.setAnimationStyle(R.style.PopupContextAnimation);
+                        xx2Var.k.setFocusable(true);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), TLObject.FLAG_31));
+                        xx2Var.k.setInputMethodMode(2);
+                        xx2Var.k.getContentView().setFocusableInTouchMode(true);
+                        gs5 gs5Var4 = xx2Var.q;
+                        int min5 = (Math.min(xx2Var.z.getWidth(), xx2Var.z.getHeight() - (gs5Var4.d + gs5Var4.b)) - hm.L(40.0f)) / 2;
+                        int L3 = (int) ((hm.L(24.0f) - xx2Var.e) + ((int) (xx2Var.e + Math.max(r0 + min5 + (xx2Var.G != null ? hm.L(40.0f) : 0), ((xx2Var.z.getHeight() - r2) - xx2Var.I) / 2) + min5)));
+                        m8 m8Var = xx2Var.k;
+                        su suVar = xx2Var.z;
+                        i3 = 0;
+                        m8Var.showAtLocation(suVar, 0, (int) ((suVar.getMeasuredWidth() - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) / 2.0f), L3);
+                        m8.i(actionBarPopupWindow$ActionBarPopupWindowLayout);
+                        try {
+                            xx2Var.z.performHapticFeedback(0);
+                        } catch (Exception unused3) {
+                        }
+                        float f3 = xx2Var.e;
+                        if (f3 != 0.0f) {
+                            xx2Var.f = f3;
+                            ValueAnimator ofFloat3 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                            final byte b5 = 1;
+                            ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: mx2
+                                public final /* synthetic */ tx2 b;
 
-    public final boolean d(long j) {
-        int i = ((int) (2097151 & j)) - ((int) ((j & 4398044413952L) >> 21));
-        if (i < 0) {
-            i = 0;
-        }
-        int i2 = this.a;
-        if (i < i2) {
-            int a = a();
-            if (a == 1 && i2 > 1) {
-                a();
-            }
-            if (a > 0) {
-                return true;
-            }
-        }
-        return false;
-    }
+                                {
+                                    this.b = this;
+                                }
 
-    public final boolean e() {
-        tx2 tx2Var;
-        ow5 ow5Var;
-        int i;
-        while (true) {
-            AtomicLongFieldUpdater atomicLongFieldUpdater = n;
-            long j = atomicLongFieldUpdater.get(this);
-            rx2 rx2Var = (rx2) this.h.b((int) (2097151 & j));
-            if (rx2Var == null) {
-                rx2Var = null;
-                tx2Var = this;
-            } else {
-                long j2 = (2097152 + j) & (-2097152);
-                Object c = rx2Var.c();
-                while (true) {
-                    ow5Var = w;
-                    if (c == ow5Var) {
-                        i = -1;
-                        break;
+                                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                                    byte b32 = b5;
+                                    tx2 tx2Var = this.b;
+                                    switch (b32) {
+                                        case 0:
+                                            xx2 xx2Var2 = tx2Var.a;
+                                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                                            xx2Var2.g = floatValue;
+                                            float f22 = xx2Var2.f;
+                                            xx2Var2.e = te4.A(0.0f, f22, floatValue, f22);
+                                            xx2Var2.z.invalidate();
+                                            break;
+                                        case 1:
+                                            xx2 xx2Var3 = tx2Var.a;
+                                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                                            xx2Var3.g = floatValue2;
+                                            float f32 = xx2Var3.f;
+                                            xx2Var3.e = te4.A(0.0f, f32, floatValue2, f32);
+                                            xx2Var3.z.invalidate();
+                                            break;
+                                        default:
+                                            xx2 xx2Var4 = tx2Var.a;
+                                            float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                                            xx2Var4.g = floatValue3;
+                                            float f4 = xx2Var4.f;
+                                            xx2Var4.e = te4.A(0.0f, f4, floatValue3, f4);
+                                            xx2Var4.z.invalidate();
+                                            break;
+                                    }
+                                }
+                            });
+                            ofFloat3.setDuration(350L);
+                            ofFloat3.setInterpolator(r53.f);
+                            ofFloat3.start();
+                        }
                     }
-                    if (c == null) {
-                        i = 0;
-                        break;
-                    }
-                    rx2 rx2Var2 = (rx2) c;
-                    i = rx2Var2.b();
-                    if (i != 0) {
-                        break;
-                    }
-                    c = rx2Var2.c();
-                    atomicLongFieldUpdater = atomicLongFieldUpdater;
-                    this = this;
-                }
-                if (i >= 0) {
-                    tx2 tx2Var2 = this;
-                    boolean compareAndSet = atomicLongFieldUpdater.compareAndSet(tx2Var2, j, j2 | i);
-                    tx2Var = tx2Var2;
-                    if (compareAndSet) {
-                        rx2Var.g(ow5Var);
-                    }
-                    this = tx2Var;
+                    i4 = i3;
+                    actionBarPopupWindow$ActionBarPopupWindowLayout2 = actionBarPopupWindow$ActionBarPopupWindowLayout;
                 } else {
-                    continue;
-                }
-            }
-            if (rx2Var == null) {
-                return false;
-            }
-            if (rx2.r.compareAndSet(rx2Var, -1, 0)) {
-                LockSupport.unpark(rx2Var);
-                return true;
-            }
-            this = tx2Var;
-        }
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        b(runnable, false);
-    }
-
-    public final String toString() {
-        ArrayList arrayList = new ArrayList();
-        qd9 qd9Var = this.h;
-        int a = qd9Var.a();
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        int i5 = 0;
-        for (int i6 = 1; i6 < a; i6++) {
-            rx2 rx2Var = (rx2) qd9Var.b(i6);
-            if (rx2Var != null) {
-                f3d f3dVar = rx2Var.a;
-                f3dVar.getClass();
-                Object objectVolatile = fx.a.getObjectVolatile(f3dVar, f3d.f);
-                int a2 = f3dVar.a();
-                if (objectVolatile != null) {
-                    a2++;
-                }
-                int ordinal = rx2Var.c.ordinal();
-                if (ordinal == 0) {
-                    i++;
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(a2);
-                    sb.append('c');
-                    arrayList.add(sb.toString());
-                } else if (ordinal == 1) {
-                    i2++;
-                    StringBuilder sb2 = new StringBuilder();
-                    sb2.append(a2);
-                    sb2.append('b');
-                    arrayList.add(sb2.toString());
-                } else if (ordinal == 2) {
-                    i3++;
-                } else if (ordinal == 3) {
-                    i4++;
-                    if (a2 > 0) {
-                        StringBuilder sb3 = new StringBuilder();
-                        sb3.append(a2);
-                        sb3.append('d');
-                        arrayList.add(sb3.toString());
+                    if (s67.W3(xx2Var.W) && !aec.h(k5.a(xx2Var.r).a).p()) {
+                        if (xx2Var.O == null) {
+                            zm8 zm8Var = new zm8(xx2Var.z.getContext(), xx2Var.c0);
+                            xx2Var.O = zm8Var;
+                            xx2Var.z.addView(zm8Var, dve.c(-1.0f, -1));
+                            xx2Var.O.setOnClickListener(new kx2(xx2Var, b3));
+                            z2 = true;
+                            xx2Var.O.b.w.setOnClickListener(new kx2(xx2Var, 1 == true ? 1 : 0));
+                        } else {
+                            z2 = true;
+                        }
+                        hm.T3(xx2Var.O, false, 1.0f, z2, false);
+                        hm.R3(xx2Var.O, z2);
+                        xx2Var.O.setTranslationY(0.0f);
+                        xx2Var.K = true;
+                        xx2Var.z.invalidate();
+                        try {
+                            xx2Var.z.performHapticFeedback(0);
+                            return;
+                        } catch (Exception unused4) {
+                            return;
+                        }
                     }
-                } else {
-                    if (ordinal != 4) {
-                        throw new zp2();
+                    boolean C02 = iu6.d0(xx2Var.r).C0(xx2Var.W);
+                    ArrayList arrayList11 = new ArrayList();
+                    ArrayList arrayList12 = new ArrayList();
+                    ArrayList arrayList13 = new ArrayList();
+                    vx2 vx2Var9 = xx2Var.l;
+                    if (vx2Var9 != null) {
+                        if (vx2Var9.j(xx2Var.V) && !xx2Var.l.c()) {
+                            b10.t(null, 2131745284, arrayList11, arrayList13, valueOf4);
+                            arrayList12.add(0);
+                        }
+                        if (!xx2Var.l.j(xx2Var.V) || xx2Var.l.c()) {
+                            str = null;
+                        } else {
+                            str = null;
+                            b10.t(null, 2131745279, arrayList11, arrayList13, valueOf3);
+                            arrayList12.add(6);
+                        }
+                        if (xx2Var.l.b()) {
+                            b10.t(str, 2131745556, arrayList11, arrayList13, valueOf2);
+                            arrayList12.add(3);
+                        }
+                        if (xx2Var.l.f()) {
+                            b10.t(str, 2131748949, arrayList11, arrayList13, valueOf5);
+                            arrayList12.add(5);
+                        }
                     }
-                    i5++;
+                    if (!s67.E3(xx2Var.W)) {
+                        if (!C02) {
+                            i5 = (iu6.d0(xx2Var.r).u() && s67.u4(xx2Var.W)) ? 2131754367 : 2131751471;
+                        }
+                        arrayList11.add(nd6.M0(i5, null));
+                        arrayList13.add(Integer.valueOf(C02 ? R.drawable.msg_unfave : R.drawable.msg_fave));
+                        arrayList12.add(2);
+                    }
+                    vx2 vx2Var10 = xx2Var.l;
+                    if (vx2Var10 != null && (inputStickerSet = xx2Var.a0) != null && !(inputStickerSet instanceof TLRPC.TL_inputStickerSetEmpty) && vx2Var10.U()) {
+                        arrayList11.add(nd6.a0(null, null, 2131743168, new Object[0]));
+                        arrayList13.add(Integer.valueOf(R.drawable.msg_media));
+                        arrayList12.add(1);
+                    }
+                    if (xx2Var.p) {
+                        b10.t(null, 2131751470, arrayList11, arrayList13, valueOf5);
+                        arrayList12.add(4);
+                    }
+                    if (xx2Var.a0 != null && xx2Var.W != null) {
+                        TLRPC.TL_messages_stickerSet n0 = iu6.d0(xx2Var.r).n0(xx2Var.a0, true);
+                        if (n0 != null && (vx2Var2 = xx2Var.l) != null && vx2Var2.B()) {
+                            TLRPC.StickerSet stickerSet = n0.set;
+                            if (!stickerSet.emojis && !stickerSet.masks) {
+                                b10.s(null, 2131751156, arrayList11, R.drawable.msg_edit, arrayList13);
+                                arrayList12.add(7);
+                            }
+                        }
+                        if (n0 != null && n0.set.creator && (vx2Var = xx2Var.l) != null && vx2Var.I()) {
+                            b10.t(null, 2131751428, arrayList11, arrayList13, valueOf5);
+                            arrayList12.add(8);
+                        }
+                    }
+                    if (arrayList11.isEmpty()) {
+                        return;
+                    }
+                    xx2Var.K = true;
+                    xx2Var.z.invalidate();
+                    px2 px2Var = new px2(this, arrayList12, C02);
+                    ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout8 = actionBarPopupWindow$ActionBarPopupWindowLayout4;
+                    xx2Var.a(actionBarPopupWindow$ActionBarPopupWindowLayout8);
+                    int i15 = 0;
+                    while (i15 < arrayList11.size()) {
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout9 = actionBarPopupWindow$ActionBarPopupWindowLayout8;
+                        a8 c5 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout9, ((Integer) arrayList13.get(i15)).intValue(), (CharSequence) arrayList11.get(i15), false, xx2Var.c0);
+                        c5.setTag(Integer.valueOf(i15));
+                        c5.setOnClickListener(px2Var);
+                        if (((Integer) arrayList12.get(i15)).intValue() == 8) {
+                            int i16 = brb.q7;
+                            c5.c(i16, i16);
+                            c5.h(0.1f, i16);
+                        }
+                        i15++;
+                        actionBarPopupWindow$ActionBarPopupWindowLayout8 = actionBarPopupWindow$ActionBarPopupWindowLayout9;
+                    }
+                    ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout10 = actionBarPopupWindow$ActionBarPopupWindowLayout8;
+                    qx2 qx2Var = new qx2(this, actionBarPopupWindow$ActionBarPopupWindowLayout10);
+                    xx2Var.k = qx2Var;
+                    qx2Var.e = true;
+                    qx2Var.c = (short) 100;
+                    qx2Var.g = true;
+                    qx2Var.setOutsideTouchable(true);
+                    xx2Var.k.setClippingEnabled(true);
+                    xx2Var.k.setAnimationStyle(R.style.PopupContextAnimation);
+                    xx2Var.k.setFocusable(true);
+                    actionBarPopupWindow$ActionBarPopupWindowLayout10.measure(View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), TLObject.FLAG_31));
+                    xx2Var.k.setInputMethodMode(2);
+                    xx2Var.k.getContentView().setFocusableInTouchMode(true);
+                    gs5 gs5Var5 = xx2Var.q;
+                    int i17 = gs5Var5.d + gs5Var5.b;
+                    if (xx2Var.V == 1) {
+                        min = Math.min(xx2Var.z.getWidth(), xx2Var.z.getHeight() - i17) - hm.L(40.0f);
+                    } else {
+                        boolean z4 = xx2Var.S;
+                        su suVar2 = xx2Var.z;
+                        min = (int) (z4 ? Math.min(suVar2.getWidth(), xx2Var.z.getHeight() - i17) - hm.N(40.0f) : Math.min(suVar2.getWidth(), xx2Var.z.getHeight() - i17) / 1.8f);
+                    }
+                    int L4 = hm.L(24.0f) + ((int) (xx2Var.e + Math.max(r0 + r2 + (xx2Var.G != null ? hm.L(40.0f) : 0), ((xx2Var.z.getHeight() - i17) - xx2Var.I) / 2) + (min / 2)));
+                    if (xx2Var.S) {
+                        L4 += hm.L(24.0f);
+                    }
+                    i4 = 0;
+                    xx2Var.k.showAtLocation(xx2Var.z, 0, (int) ((r2.getMeasuredWidth() - actionBarPopupWindow$ActionBarPopupWindowLayout10.getMeasuredWidth()) / 2.0f), L4);
+                    try {
+                        xx2Var.z.performHapticFeedback(0);
+                    } catch (Exception unused5) {
+                    }
+                    actionBarPopupWindow$ActionBarPopupWindowLayout2 = actionBarPopupWindow$ActionBarPopupWindowLayout10;
                 }
             }
+            i6 = i4;
+            while (i6 < actionBarPopupWindow$ActionBarPopupWindowLayout2.getItemsCount()) {
+                View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout2.M.getChildAt(i6);
+                if (childAt instanceof a8) {
+                    ((a8) childAt).n(i6 == 0 ? 1 : i4, i6 == actionBarPopupWindow$ActionBarPopupWindowLayout2.getItemsCount() + (-1) ? 1 : i4);
+                }
+                i6++;
+            }
         }
-        long j = r.get(this);
-        StringBuilder sb4 = new StringBuilder();
-        sb4.append(this.d);
-        sb4.append('@');
-        sb4.append(l93.a(this));
-        sb4.append("[Pool Size {core = ");
-        int i7 = this.a;
-        sb4.append(i7);
-        sb4.append(", max = ");
-        bs2.w(sb4, this.b, "}, Worker States {CPU = ", i, ", blocking = ");
-        bs2.w(sb4, i2, ", parked = ", i3, ", dormant = ");
-        bs2.w(sb4, i4, ", terminated = ", i5, "}, running workers queues = ");
-        sb4.append(arrayList);
-        sb4.append(", global CPU queue size = ");
-        sb4.append(this.e.c());
-        sb4.append(", global blocking queue size = ");
-        sb4.append(this.f.c());
-        sb4.append(", Control State {created workers= ");
-        sb4.append((int) (2097151 & j));
-        sb4.append(", blocking tasks = ");
-        sb4.append((int) ((4398044413952L & j) >> 21));
-        sb4.append(", CPUs acquired = ");
-        sb4.append(i7 - ((int) ((j & 9223367638808264704L) >> 42)));
-        sb4.append("}]");
-        return sb4.toString();
+        i = 1;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout32 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert4, i, xx2Var.c0, xx2Var.z.getContext());
+        wqb wqbVar2 = null;
+        jm0 c6 = lm0Var.c(actionBarPopupWindow$ActionBarPopupWindowLayout32, null, true);
+        c6.q(swd.k(xx2Var.c0));
+        um8.r(c6, hm.L(12.0f), 8.0f);
+        c6.S.e = true;
+        actionBarPopupWindow$ActionBarPopupWindowLayout32.setBackground(c6);
+        i2 = xx2Var.V;
+        if (i2 != 3) {
+        }
+        i6 = i4;
+        while (i6 < actionBarPopupWindow$ActionBarPopupWindowLayout2.getItemsCount()) {
+        }
     }
 }

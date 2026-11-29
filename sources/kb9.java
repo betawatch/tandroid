@@ -1,34 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kb9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mb9 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class kb9 {
+    public static final lb9 a;
 
-    public /* synthetic */ kb9(mb9 mb9Var, byte b) {
-        this.a = b;
-        this.b = mb9Var;
+    static {
+        lb9 lb9Var = null;
+        try {
+            lb9Var = (lb9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
+        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+        }
+        if (lb9Var == null) {
+            lb9Var = new lb9();
+        }
+        a = lb9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mb9 mb9Var = this.b;
-        switch (b) {
-            case 0:
-                int i = mb9Var.a;
-                nb9 nb9Var = mb9Var.w;
-                if (i != 0) {
-                    nb9Var.onBackPressed();
-                    break;
-                } else {
-                    nb9Var.dismiss();
-                    break;
-                }
-            default:
-                hl.E3(mb9Var.n.d);
-                break;
-        }
+    public static rj2 a(Class cls) {
+        a.getClass();
+        return new rj2(cls);
     }
 }

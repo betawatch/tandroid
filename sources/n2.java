@@ -1,14 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class n2 implements Runnable {
     public final u2 a;
-    public final x76 b;
+    public final v96 b;
 
-    public n2(u2 u2Var, x76 x76Var) {
+    public n2(u2 u2Var, v96 v96Var) {
         this.a = u2Var;
-        this.b = x76Var;
+        this.b = v96Var;
     }
 
     @Override // java.lang.Runnable

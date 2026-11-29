@@ -1,67 +1,11 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ykc extends FrameLayout {
-    public String a;
-    public final ImageView b;
-    public final TextView c;
-    public boolean d;
-    public final kjc e;
-    public final RectF f;
-
-    public ykc(Context context, kjc kjcVar, int i) {
-        super(context);
-        this.f = new RectF();
-        setFocusable(true);
-        setFocusableInTouchMode(true);
-        this.e = kjcVar;
-        kjcVar.a(this);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, tre.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 14.0f);
-        addView(textView, tre.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.f;
-        rectF.set(0.0f, 0.0f, width, height);
-        float x = ((View) getParent()).getX() + getX();
-        float y = ((View) getParent()).getY() + getY();
-        kjc kjcVar = this.e;
-        kjcVar.d(x, y);
-        Paint paint = kjcVar.l;
-        int alpha = (this.d ? paint : kjcVar.b()).getAlpha();
-        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
-        (this.d ? paint : kjcVar.b()).setAlpha(jn7.d4);
-        canvas.drawRoundRect(rectF, hl.L(16.0f), hl.L(16.0f), this.d ? paint : kjcVar.b());
-        if (!this.d) {
-            paint = kjcVar.b();
-        }
-        paint.setAlpha(alpha);
-        if (kjcVar.e) {
-            int alpha2 = ((Paint) kjcVar.d.a).getAlpha();
-            ((Paint) kjcVar.d.a).setAlpha(jn7.d4);
-            canvas.drawRoundRect(rectF, hl.L(16.0f), hl.L(16.0f), (Paint) kjcVar.d.a);
-            ((Paint) kjcVar.d.a).setAlpha(alpha2);
-        }
-        canvas.restore();
-        super.dispatchDraw(canvas);
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class ykc {
+    public wkc b;
+    public final ArrayList a = new ArrayList();
+    public final xkc c = new xkc();
 }

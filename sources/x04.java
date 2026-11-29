@@ -1,48 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x04 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public /* synthetic */ x04(Object obj, float f, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = i;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class x04 extends ga9 {
+    public final /* synthetic */ t34 a;
+
+    public x04(t34 t34Var) {
+        this.a = t34Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        float f = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                o24 o24Var = ((y04) obj).G;
-                try {
-                    z46 z46Var = new z46(o24Var.Q.getContext(), 0, f);
-                    z46Var.a = i;
-                    o24Var.R.v0(z46Var);
-                    break;
-                } catch (Exception e) {
-                    cc4.g(e, true);
-                    return;
-                }
-            default:
-                n1a n1aVar = (n1a) obj;
-                try {
-                    z46 z46Var2 = new z46(n1aVar.i0.getContext(), 0, f);
-                    z46Var2.a = i;
-                    n1aVar.s0.v0(z46Var2);
-                    break;
-                } catch (Exception e2) {
-                    cc4.g(e2, true);
-                }
+    @Override // ga9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, ua9 ua9Var) {
+        int S = RecyclerView.S(view);
+        t34 t34Var = this.a;
+        aa9 adapter = t34Var.i0.getAdapter();
+        y24 y24Var = t34Var.o0;
+        if (adapter == y24Var && S == y24Var.J) {
+            rect.set(0, 0, 0, 0);
+            return;
         }
+        if (S == 0) {
+            y24Var.getClass();
+        }
+        rect.left = 0;
+        rect.bottom = 0;
+        rect.top = hm.L(2.0f);
+        z24 z24Var = t34Var.j0;
+        y24Var.getClass();
+        rect.right = z24Var.C1(S) ? 0 : hm.L(2.0f);
     }
 }

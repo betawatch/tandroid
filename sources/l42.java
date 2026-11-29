@@ -1,34 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l42 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s42 b;
-    public final /* synthetic */ xj5 c;
+public interface l42 {
+    void S();
 
-    public /* synthetic */ l42(s42 s42Var, xj5 xj5Var, byte b) {
-        this.a = b;
-        this.b = s42Var;
-        this.c = xj5Var;
-    }
+    void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xj5 xj5Var = this.c;
-        s42 s42Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    ((am2) xj5Var).F();
-                } catch (Exception unused) {
-                }
-                hl.c3(new l42(s42Var, xj5Var, (byte) 1));
-                break;
-            default:
-                s42Var.T(xj5Var);
-                break;
-        }
-    }
+    void m(ArrayList arrayList, boolean z, int i, long j);
+
+    void y();
 }

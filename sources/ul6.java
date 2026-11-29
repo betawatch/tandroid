@@ -1,72 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ul6 {
-    public int A;
-    public int B;
-    public int C;
-    public int D;
-    public int E;
-    public float F;
-    public float G;
-    public float H;
-    public float I;
-    public float J;
-    public float K;
-    public float L;
-    public float M;
-    public float N;
-    public float O;
-    public byte[] P;
-    public int Q;
-    public int R;
-    public int S;
-    public int T;
-    public long U;
-    public long V;
-    public g6c W;
-    public boolean X;
-    public boolean Y;
-    public boolean Z;
-    public boolean a;
-    public boolean a0;
-    public String b;
-    public boolean b0;
-    public String c;
-    public String c0;
-    public int d;
-    public x1c d0;
-    public long e;
-    public ko4 e0;
-    public int f;
-    public int f0;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public byte[] k;
-    public w1c l;
-    public byte[] m;
-    public hr3 n;
-    public int o;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
-    public float v;
-    public float w;
-    public float x;
-    public byte[] y;
-    public int z;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public final byte[] a(String str) {
-        byte[] bArr = this.m;
-        if (bArr != null) {
-            return bArr;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ul6 extends eme {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public final SparseIntArray h = new SparseIntArray();
+    public final SparseIntArray i = new SparseIntArray();
+    public final ArrayList j = new ArrayList();
+    public final ArrayList k = new ArrayList();
+    public final /* synthetic */ cm6 l;
+
+    public ul6(cm6 cm6Var) {
+        this.l = cm6Var;
+    }
+
+    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
+        if (i2 >= 0) {
+            sparseIntArray.put(i2, i);
         }
-        throw hy7.a("Missing CodecPrivate for codec " + str, null);
+    }
+
+    @Override // eme
+    public final boolean a(int i, int i2) {
+        return b(i, i2);
+    }
+
+    @Override // eme
+    public final boolean b(int i, int i2) {
+        int i3;
+        int i4;
+        int i5 = this.b;
+        cm6 cm6Var = this.l;
+        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = cm6Var.E) && i2 < cm6Var.F) || (i2 >= cm6Var.I && i2 < cm6Var.J))) {
+            TLRPC.TL_chatInviteExported tL_chatInviteExported = (i2 < i4 || i2 >= cm6Var.F) ? (TLRPC.TL_chatInviteExported) cm6Var.k0.get(i2 - cm6Var.I) : (TLRPC.TL_chatInviteExported) cm6Var.j0.get(i2 - i4);
+            int i6 = this.b;
+            return ((i < i6 || i >= this.c) ? (TLRPC.TL_chatInviteExported) this.k.get(i - this.d) : (TLRPC.TL_chatInviteExported) this.j.get(i - i6)).link.equals(tL_chatInviteExported.link);
+        }
+        int i7 = this.f;
+        if (i >= i7 && i < this.g && i2 >= (i3 = cm6Var.V) && i2 < cm6Var.W) {
+            return i - i7 == i2 - i3;
+        }
+        int i8 = this.h.get(i, -1);
+        return i8 >= 0 && i8 == this.i.get(i2, -1);
+    }
+
+    @Override // eme
+    public final int c() {
+        return this.l.Y;
+    }
+
+    @Override // eme
+    public final int d() {
+        return this.a;
+    }
+
+    public final void e(SparseIntArray sparseIntArray) {
+        sparseIntArray.clear();
+        cm6 cm6Var = this.l;
+        f(1, cm6Var.r, sparseIntArray);
+        f(2, cm6Var.s, sparseIntArray);
+        f(3, cm6Var.w, sparseIntArray);
+        f(4, cm6Var.x, sparseIntArray);
+        f(5, cm6Var.y, sparseIntArray);
+        f(6, cm6Var.M, sparseIntArray);
+        f(7, cm6Var.O, sparseIntArray);
+        f(8, cm6Var.P, sparseIntArray);
+        f(9, cm6Var.R, sparseIntArray);
+        f(10, cm6Var.S, sparseIntArray);
+        f(11, cm6Var.T, sparseIntArray);
+        f(12, cm6Var.Q, sparseIntArray);
+        f(13, cm6Var.G, sparseIntArray);
     }
 }

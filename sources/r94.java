@@ -1,103 +1,60 @@
 // default package
 
-import android.net.Uri;
-import android.text.style.ClickableSpan;
-import android.text.style.URLSpan;
-import android.view.KeyEvent;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r94 implements o66 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class r94 implements TextWatcher {
+    public boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ p94 c;
+    public final /* synthetic */ TextView[] d;
+    public final /* synthetic */ TLRPC.TL_factCheck e;
 
-    public /* synthetic */ r94(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    public r94(int i, p94 p94Var, TextView[] textViewArr, TLRPC.TL_factCheck tL_factCheck) {
+        this.b = i;
+        this.c = p94Var;
+        this.d = textViewArr;
+        this.e = tL_factCheck;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x00ab, code lost:
-    
-        if ((android.os.SystemClock.uptimeMillis() - r5.c) < 1000) goto L47;
-     */
-    @Override // o66
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(ClickableSpan clickableSpan) {
-        r47 r47Var;
-        String url;
-        TLRPC.User user;
-        String str;
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                v94 v94Var = (v94) callback;
-                t94 t94Var = v94Var.I;
-                if (t94Var != null && (r47Var = v94Var.J) != null) {
-                    im7 im7Var = (im7) t94Var;
-                    lm7 lm7Var = im7Var.z3;
-                    na4 na4Var = lm7Var.a0;
-                    boolean z = clickableSpan instanceof i8c;
-                    TLRPC.User X1 = z ? lm7Var.getMessagesController().X1(Utilities.A(((i8c) clickableSpan).getURL())) : null;
-                    if (!z) {
-                        url = (!(clickableSpan instanceof URLSpan) || (clickableSpan instanceof no4)) ? null : ((URLSpan) clickableSpan).getURL();
-                    } else if (X1 != null) {
-                        url = "@";
-                    }
-                    boolean z2 = true;
-                    String b2 = vke.b(url, url != null && m01.h(url));
-                    if (b2 != null && na4Var.b != null && url.equals(lm7Var.b0)) {
-                        user = X1;
-                        break;
-                    } else {
-                        user = X1;
-                    }
-                    z2 = false;
-                    if (b2 != null && !z2) {
-                        boolean equals = b2.equals("iv");
-                        int i = im7Var.n3;
-                        if (equals) {
-                            str = "open_iv";
-                            b2 = null;
-                        } else {
-                            str = "open_link";
-                        }
-                        lm7Var.g0(lm7Var.m0(i, r47Var, str, b2), false, equals ? m01.C(Uri.parse(url)).toString() : null);
-                        lm7Var.b0 = url;
-                    }
-                    if (z) {
-                        if (!z2) {
-                            lm7Var.getMessagesController().I3(user, null, lm7Var, 0);
-                            break;
-                        }
-                    }
-                }
-                clickableSpan.onClick(v94Var.x);
-                break;
-            case 1:
-                kl8 kl8Var = (kl8) callback;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(kl8Var.x2);
-                qu0 qu0Var = new qu0(kl8Var, (byte) 10);
-                e eVar = kl8Var.o2;
-                if (eVar != null) {
-                    qu0Var.setParentFragment(eVar);
-                }
-                new hl8(kl8Var, qu0Var, kl8Var.getContext(), kl8Var.J0, arrayList).show();
-                break;
-            default:
-                b4c b4cVar = (b4c) callback;
-                if (clickableSpan != null) {
-                    clickableSpan.onClick(b4cVar.b);
-                    break;
-                }
-                break;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        if (this.a) {
+            return;
         }
+        int length = editable.length();
+        boolean z = true;
+        int i = this.b;
+        if (length > i) {
+            this.a = true;
+            editable.delete(i, editable.length());
+            p94 p94Var = this.c;
+            hm.z3(p94Var);
+            try {
+                p94Var.performHapticFeedback(3, 2);
+            } catch (Exception unused) {
+            }
+            this.a = false;
+        }
+        TextView[] textViewArr = this.d;
+        if (textViewArr[0] != null) {
+            if (editable.length() <= 0 && this.e != null) {
+                z = false;
+            }
+            textViewArr[0].setText(nd6.M0(z ? 2131751287 : 2131746016, null));
+            textViewArr[0].setTextColor(brb.w0(null, z ? brb.H5 : brb.q7, false));
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

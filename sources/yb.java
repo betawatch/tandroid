@@ -4,15 +4,15 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class yb extends a8c {
+public final class yb extends dbc {
     static {
-        a8c.h(new yb());
+        dbc.h(new yb());
     }
 
-    public static b8c i(int i, int i2, CharSequence charSequence, String str) {
-        b8c K = b8c.K(yb.class);
+    public static ebc i(int i, int i2, CharSequence charSequence, String str) {
+        ebc K = ebc.K(yb.class);
         K.d = i;
         K.A = i2;
         K.k = R.drawable.filled_earn_stars;
@@ -21,13 +21,13 @@ public final class yb extends a8c {
         return K;
     }
 
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        ((zb) view).a(b8cVar.A, b8cVar.k, b8cVar.m, b8cVar.n);
+    @Override // dbc
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        ((zb) view).a(ebcVar.A, ebcVar.k, ebcVar.m, ebcVar.n);
     }
 
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new zb(context, vnbVar);
+    @Override // dbc
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new zb(context, wqbVar);
     }
 }

@@ -1,36 +1,26 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class q32 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ r32 b;
+public final class q32 extends w66 {
+    public final /* synthetic */ r32 r;
 
-    public q32(r32 r32Var) {
-        this.b = r32Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q32(r32 r32Var, Context context) {
+        super(context);
+        this.r = r32Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        r32 r32Var = this.b;
-        switch (b) {
-            case 0:
-                ((t32) r32Var.d).V.e();
-                break;
-            default:
-                tk4 tk4Var = r32Var.b;
-                tk4Var.setAlpha(1.0f);
-                q79.w0(tk4Var);
-                ((t32) r32Var.d).Y.r.removeView(tk4Var);
-                break;
-        }
+    @Override // w66
+    public final int k(int i, View view) {
+        return mk9.f(8.0f, ((c42) this.r.V).s.getPaddingTop() - hm.m, super.k(i, view));
     }
 
-    public q32(r32 r32Var, q79 q79Var) {
-        this.b = r32Var;
+    @Override // w66
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

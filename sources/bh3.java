@@ -1,83 +1,45 @@
 // default package
 
+import android.app.Dialog;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bh3 implements View.OnLongClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uj3 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class bh3 extends oqe {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ jq4 b;
 
-    public /* synthetic */ bh3(uj3 uj3Var, byte b) {
-        this.a = b;
-        this.b = uj3Var;
+    public bh3(ch3 ch3Var, bh3 bh3Var) {
+        this.b = ch3Var;
     }
 
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
+    @Override // oqe
+    public final View b(int i) {
         byte b = this.a;
-        uj3 uj3Var = this.b;
+        jq4 jq4Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = uj3Var.K2;
-                if (uj3Var.getParentActivity() == null) {
-                    break;
-                } else {
-                    boolean z = !arrayList.isEmpty();
-                    boolean z2 = true;
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        long longValue = ((Long) arrayList.get(i)).longValue();
-                        if (z && longValue != uj3Var.getUserConfig().e()) {
-                            z = false;
-                        }
-                        if (wf3.B(longValue)) {
-                            z2 = false;
-                        }
-                        TLRPC.Chat M0 = uj3Var.getMessagesController().M0(Long.valueOf(-longValue));
-                        if (M0 != null && !xc2.B(M0)) {
-                            z2 = false;
-                        }
-                    }
-                    boolean z3 = uj3Var.z3() && uj3Var.G2();
-                    if (z3) {
-                        ArrayList arrayList2 = uj3Var.F2;
-                        int size = arrayList2.size();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < size) {
-                                Object obj = arrayList2.get(i2);
-                                i2++;
-                                if (((no6) obj).b()) {
-                                    z3 = false;
-                                }
-                            }
-                        }
-                    }
-                    ArrayList arrayList3 = uj3Var.F2;
-                    boolean z4 = arrayList3 != null && arrayList3.size() > 1;
-                    fu5 I = fu5.I(uj3Var, view);
-                    I.k(R.drawable.msg_sendfile, ob6.M0(z4 ? 2131745363 : 2131745364, null), new rg3(uj3Var, (byte) 22), z3);
-                    I.b(R.drawable.input_notify_off, ob6.M0(2131745311, null), new rg3(uj3Var, (byte) 23), false);
-                    I.k(R.drawable.msg_calendar2, ob6.M0(z ? 2131745242 : 2131745587, null), new xac((byte) 15, uj3Var, z), z2);
-                    I.a0();
-                    break;
+                Dialog dialog = ((ch3) jq4Var).w0;
+                if (dialog != null) {
+                    return dialog.findViewById(i);
                 }
-                break;
-            case 1:
-                uj3 uj3Var2 = this.b;
-                uj3Var2.K4(uj3Var2.K2, jn7.o1, true, true, null);
-                break;
-            case 2:
-                uj3Var.E4(view);
-                break;
+                return null;
             default:
-                uj3Var.getContactsController().B();
-                uj3Var.f5();
-                break;
+                throw new IllegalStateException("Fragment " + jq4Var + " does not have a view");
         }
-        return true;
+    }
+
+    @Override // oqe
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
+                return ((ch3) this.b).A0;
+            default:
+                return false;
+        }
+    }
+
+    public bh3(jq4 jq4Var) {
+        this.b = jq4Var;
     }
 }

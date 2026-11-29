@@ -1,80 +1,76 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.tl.TL_stories;
+import android.graphics.Paint;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class pcb extends mcb {
-    public final ocb a;
-    public final TL_stories.TL_mediaAreaWeather b;
-    public View c;
-    public final /* synthetic */ qcb d;
+public final class pcb extends LinearLayout {
+    public float a;
+    public float b;
+    public ValueAnimator c;
+    public ValueAnimator d;
+    public final Paint e;
+    public final mn f;
+    public final /* synthetic */ rcb h;
 
-    public pcb(qcb qcbVar, TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather) {
-        this.d = qcbVar;
-        this.b = tL_mediaAreaWeather;
-        vwc vwcVar = new vwc();
-        vwcVar.c = tL_mediaAreaWeather.emoji;
-        vwcVar.d = (float) tL_mediaAreaWeather.temperature_c;
-        ocb ocbVar = new ocb(this, a.b, hl.p);
-        this.a = ocbVar;
-        ocbVar.setMaxWidth(hl.q.x);
-        ocbVar.setIsVideo(false);
-        ocbVar.d(yac.t0, vwcVar.c);
-        ocbVar.setText(vwcVar.a());
-        ocbVar.e(3, tL_mediaAreaWeather.color);
-        ocbVar.f();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pcb(rcb rcbVar, Context context) {
+        super(context);
+        this.h = rcbVar;
+        this.e = new Paint(1);
+        this.f = new mn(this);
     }
 
-    @Override // mcb
-    public final void a(Canvas canvas, float f) {
-        qcb qcbVar = this.d;
-        double d = qcbVar.b;
-        double d2 = qcbVar.d;
-        TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather = this.b;
-        TL_stories.MediaAreaCoordinates mediaAreaCoordinates = tL_mediaAreaWeather.coordinates;
-        float f2 = (float) (((mediaAreaCoordinates.x * d2) / 100.0d) + d);
-        double d3 = qcbVar.c;
-        double d4 = qcbVar.e;
-        float f3 = (float) (((mediaAreaCoordinates.y * d4) / 100.0d) + d3);
-        float f4 = (float) ((d2 * mediaAreaCoordinates.w) / 100.0d);
-        float f5 = (float) ((d4 * mediaAreaCoordinates.h) / 100.0d);
-        canvas.save();
-        canvas.translate(f2, f3);
-        ocb ocbVar = this.a;
-        float min = Math.min(f4 / ((ocbVar.getWidthInternal() - ocbVar.getPaddingLeft()) - ocbVar.getPaddingRight()), f5 / ((ocbVar.getHeightInternal() - ocbVar.getPaddingTop()) - ocbVar.getPaddingBottom()));
-        canvas.scale(min, min);
-        double d5 = tL_mediaAreaWeather.coordinates.rotation;
-        if (d5 != 0.0d) {
-            canvas.rotate((float) d5);
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.c;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        canvas.translate(((-r2) / 2.0f) - ocbVar.getPaddingLeft(), ((-r3) / 2.0f) - ocbVar.getPaddingTop());
-        ocbVar.a(canvas);
-        canvas.restore();
-    }
-
-    @Override // mcb
-    public final void b(boolean z) {
-        ocb ocbVar = this.a;
-        if (!z) {
-            ocbVar.L = false;
-            ocbVar.r.K();
-            ocbVar.s.K();
-        } else {
-            ocbVar.L = true;
-            if (ocbVar.M) {
-                ocbVar.s.I();
-            } else {
-                ocbVar.r.I();
-            }
+        if (!z2) {
+            setVisibility(z ? 8 : 0);
+            float measuredHeight = z ? getMeasuredHeight() : 0.0f;
+            this.b = measuredHeight;
+            super.setTranslationY(measuredHeight + this.a);
+            return;
         }
+        setVisibility(0);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, z ? getMeasuredHeight() : 0.0f);
+        this.c = ofFloat;
+        ofFloat.addUpdateListener(new ncb(this, (byte) 0));
+        this.c.addListener(new b4a((byte) 4, this, z));
+        this.c.setDuration(320L);
+        this.c.setInterpolator(r53.h);
+        this.c.start();
     }
 
-    @Override // mcb
-    public final void c(View view) {
-        this.c = view;
+    public final /* synthetic */ void b(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.b = floatValue;
+        super.setTranslationY(floatValue + this.a);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int i = brb.a7;
+        rcb rcbVar = this.h;
+        wcb wcbVar = rcbVar.a0;
+        int i2 = wcb.X1;
+        int v0 = brb.v0(i, wcbVar.J0);
+        Paint paint = this.e;
+        paint.setColor(v0);
+        paint.setAlpha((int) (this.f.e(false, rcbVar.f.canScrollVertically(1) ? 1.0f : 0.0f) * 255.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), 1.0f, paint);
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        float f2 = this.b;
+        this.a = f;
+        super.setTranslationY(f2 + f);
     }
 }

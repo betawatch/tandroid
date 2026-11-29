@@ -2,21 +2,18 @@
 
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ded extends v9c implements ListIterator {
+public final class ded extends xcc implements ListIterator {
     public final int b;
     public int c;
     public final ted d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ded(ted tedVar, int i) {
-        super((byte) 7);
+        super((byte) 6);
         int size = tedVar.size();
-        if (i < 0 || i > size) {
-            su3.g(d7f.c(i, size, "index"));
-            throw null;
-        }
+        ocf.b(i, size);
         this.b = size;
         this.c = i;
         this.d = tedVar;
@@ -44,7 +41,7 @@ public final class ded extends v9c implements ListIterator {
     @Override // java.util.Iterator, java.util.ListIterator
     public final Object next() {
         if (!hasNext()) {
-            lq5.n();
+            no5.n();
             return null;
         }
         int i = this.c;
@@ -60,7 +57,7 @@ public final class ded extends v9c implements ListIterator {
     @Override // java.util.ListIterator
     public final Object previous() {
         if (!hasPrevious()) {
-            lq5.n();
+            no5.n();
             return null;
         }
         int i = this.c - 1;

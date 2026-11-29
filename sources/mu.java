@@ -1,25 +1,46 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class mu {
-    public final ArrayList a = new ArrayList();
-    public final HashMap b = new HashMap();
-    public final /* synthetic */ nu c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mu implements RequestDelegate {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ kp7 d;
 
-    public mu(nu nuVar) {
-        this.c = nuVar;
+    public /* synthetic */ mu(ye7 ye7Var, long j, int i) {
+        this.d = ye7Var;
+        this.b = j;
+        this.c = i;
     }
 
-    public final float a(int i, int i2, float[] fArr) {
-        float f = 0.0f;
-        while (i < i2) {
-            f += fArr[i];
-            i++;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        kp7 kp7Var = this.d;
+        switch (b) {
+            case 0:
+                hm.c3(new u97((o) kp7Var, tLObject, this.c, this.b, (byte) 2));
+                break;
+            default:
+                ye7 ye7Var = (ye7) kp7Var;
+                ye7Var.j5.remove(this.b + "_" + this.c);
+                if (tL_error == null && tLObject != null) {
+                    ye7Var.Z3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
         }
-        return 1000.0f / f;
+    }
+
+    public /* synthetic */ mu(o oVar, int i, long j) {
+        this.d = oVar;
+        this.c = i;
+        this.b = j;
     }
 }

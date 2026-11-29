@@ -1,61 +1,12 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class yy4 extends rne {
-    public final RenderNode a = vk1.o();
-    public final Paint b = new Paint(1);
-    public final /* synthetic */ bz4 c;
-
-    public yy4(bz4 bz4Var) {
-        this.c = bz4Var;
-    }
-
-    @Override // rne
-    public final void a(Rect rect, RectF rectF) {
-        bz4 bz4Var = this.c;
-        if (bz4Var.x || !this.a.hasDisplayList()) {
-            int width = rect.width();
-            int height = rect.height();
-            int i = bz4Var.y;
-            float f = (i == 1 || i == 4) ? height : width;
-            cz4 cz4Var = bz4Var.G;
-            cz4Var.getClass();
-            LinearGradient l = bz4Var.l(cz4Var, f, 0.0f, bz4Var.K, 1);
-            Paint paint = this.b;
-            paint.setShader(l);
-            this.a.setPosition(0, 0, width, height);
-            this.a.beginRecording().drawRect(0.0f, 0.0f, width, height, paint);
-            this.a.endRecording();
-            paint.setShader(null);
-            bz4Var.x = false;
-        }
-    }
-
-    @Override // rne
-    public final void b() {
-        this.a.discardDisplayList();
-    }
-
-    @Override // rne
-    public final void c(Canvas canvas) {
-        canvas.drawRenderNode(this.a);
-    }
-
-    @Override // rne
-    public final boolean d() {
-        return this.a.hasDisplayList();
-    }
-
-    @Override // rne
-    public final void e(float f) {
-        this.a.setAlpha(f);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yy4 implements ViewTreeObserver.OnPreDrawListener {
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        return false;
     }
 }

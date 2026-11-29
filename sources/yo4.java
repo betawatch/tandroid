@@ -1,46 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Handler;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.concurrent.LinkedBlockingDeque;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class yo4 implements x1c {
-    public final x1c a;
+public final class yo4 implements ly3 {
+    public final Context a;
+    public final xo4 b;
+    public final Object c = new Object();
+    public Handler d;
+    public ThreadPoolExecutor e;
+    public ThreadPoolExecutor f;
+    public ene h;
 
-    public yo4(x1c x1cVar) {
-        this.a = x1cVar;
+    public yo4(Context context, xo4 xo4Var) {
+        oze.a(context, "Context cannot be null");
+        this.a = context.getApplicationContext();
+        this.b = xo4Var;
     }
 
-    @Override // x1c
-    public void a(long j, int i, int i2, int i3, w1c w1cVar) {
-        this.a.a(j, i, i2, i3, w1cVar);
+    public final void a() {
+        synchronized (this.c) {
+            this.h = null;
+            Handler handler = this.d;
+            if (handler != null) {
+                handler.removeCallbacks(null);
+            }
+            this.d = null;
+            ThreadPoolExecutor threadPoolExecutor = this.f;
+            if (threadPoolExecutor != null) {
+                threadPoolExecutor.shutdown();
+            }
+            this.e = null;
+            this.f = null;
+        }
     }
 
-    @Override // x1c
-    public void b(ey7 ey7Var, int i, int i2) {
-        this.a.b(ey7Var, i, i2);
+    @Override // ly3
+    public final void b(ene eneVar) {
+        synchronized (this.c) {
+            this.h = eneVar;
+        }
+        c();
     }
 
-    @Override // x1c
-    public int c(z63 z63Var, int i, boolean z) {
-        return this.a.c(z63Var, i, z);
+    public final void c() {
+        synchronized (this.c) {
+            if (this.h == null) {
+                return;
+            }
+            ThreadPoolExecutor threadPoolExecutor = this.e;
+            if (threadPoolExecutor == null) {
+                ThreadPoolExecutor threadPoolExecutor2 = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), new rs2("emojiCompat", (byte) 0));
+                threadPoolExecutor2.allowCoreThreadTimeOut(true);
+                this.f = threadPoolExecutor2;
+                this.e = threadPoolExecutor2;
+                threadPoolExecutor = threadPoolExecutor2;
+            }
+            threadPoolExecutor.execute(new qi4(this, (byte) 9));
+        }
     }
 
-    @Override // x1c
-    public final void d(long j) {
-        this.a.d(j);
-    }
-
-    @Override // x1c
-    public void e(int i, ey7 ey7Var) {
-        this.a.e(i, ey7Var);
-    }
-
-    @Override // x1c
-    public int f(z63 z63Var, int i, boolean z) {
-        return this.a.f(z63Var, i, z);
-    }
-
-    @Override // x1c
-    public void g(ko4 ko4Var) {
-        this.a.g(ko4Var);
+    public final jp4 d() {
+        try {
+            Context context = this.a;
+            Object[] objArr = {this.b};
+            ArrayList arrayList = new ArrayList(1);
+            Object obj = objArr[0];
+            Objects.requireNonNull(obj);
+            arrayList.add(obj);
+            ip4 a = wo4.a(context, DesugarCollections.unmodifiableList(arrayList));
+            boolean z = a.c;
+            if (z) {
+                qj4.k(te4.n(z ? 1 : 0, "fetchFonts failed (", ")"));
+                return null;
+            }
+            jp4[] jp4VarArr = (jp4[]) a.b.get(0);
+            if (jp4VarArr != null && jp4VarArr.length != 0) {
+                return jp4VarArr[0];
+            }
+            qj4.k("fetchFonts failed (empty result)");
+            return null;
+        } catch (PackageManager.NameNotFoundException e) {
+            okb.h("provider not found", e);
+            return null;
+        }
     }
 }

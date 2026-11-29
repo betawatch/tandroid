@@ -1,56 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class sba extends a8c {
-    static {
-        a8c.h(new sba());
+public final class sba implements View.OnLongClickListener {
+    public final /* synthetic */ TLRPC.TL_authorization a;
+    public final /* synthetic */ yba b;
+
+    public sba(yba ybaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = ybaVar;
+        this.a = tL_authorization;
     }
 
-    public static b8c i(String str, CharSequence charSequence, String str2, View.OnClickListener onClickListener, CharSequence charSequence2, View.OnClickListener onClickListener2) {
-        b8c K = b8c.K(sba.class);
-        K.m = str;
-        K.n = charSequence;
-        K.o = str2;
-        K.E = onClickListener;
-        K.p = charSequence2;
-        K.F = onClickListener2;
-        return K;
-    }
-
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        tba tbaVar = (tba) view;
-        CharSequence charSequence = b8cVar.m;
-        CharSequence charSequence2 = b8cVar.n;
-        CharSequence charSequence3 = b8cVar.o;
-        View.OnClickListener onClickListener = b8cVar.E;
-        CharSequence charSequence4 = b8cVar.p;
-        View.OnClickListener onClickListener2 = b8cVar.F;
-        c51 c51Var = tbaVar.e;
-        p66 p66Var = tbaVar.b;
-        p66Var.setText(pv3.m(charSequence, p66Var.getPaint().getFontMetricsInt(), false, null, 0));
-        p66 p66Var2 = tbaVar.c;
-        p66Var2.setText(pv3.m(charSequence2, p66Var2.getPaint().getFontMetricsInt(), false, null, 0));
-        c51 c51Var2 = tbaVar.d;
-        c51Var2.setVisibility(TextUtils.isEmpty(charSequence3) ? 8 : 0);
-        c51Var2.setText(charSequence3);
-        c51Var2.setOnClickListener(onClickListener);
-        c51Var.setText(charSequence4);
-        c51Var.setOnClickListener(onClickListener2);
-    }
-
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new tba(context, vnbVar);
-    }
-
-    @Override // a8c
-    public final boolean f() {
-        return false;
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        this.b.E0(this.a.country);
+        return true;
     }
 }

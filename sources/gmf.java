@@ -1,140 +1,269 @@
 // default package
 
-import android.content.ContentResolver;
-import android.database.Cursor;
-import android.net.Uri;
-import java.util.HashMap;
-import java.util.TreeMap;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.regex.Pattern;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class gmf {
-    public static HashMap f;
-    public static Object k;
-    public static boolean l;
-    public static final Uri a = Uri.parse("content://com.google.android.gsf.gservices");
-    public static final Uri b = Uri.parse("content://com.google.android.gsf.gservices/prefix");
-    public static final Pattern c = Pattern.compile("^(1|true|t|on|yes|y)$", 2);
-    public static final Pattern d = Pattern.compile("^(0|false|f|off|no|n)$", 2);
-    public static final AtomicBoolean e = new AtomicBoolean();
-    public static final HashMap g = new HashMap();
-    public static final HashMap h = new HashMap();
-    public static final HashMap i = new HashMap();
-    public static final HashMap j = new HashMap();
-    public static final String[] m = new String[0];
+public final class gmf {
+    public static final Logger e = Logger.getLogger(gmf.class.getName());
+    public static final boolean f = fpf.e;
+    public zee a;
+    public final byte[] b;
+    public final int c;
+    public int d;
 
-    public static Object a(HashMap hashMap, String str, Object obj) {
-        synchronized (gmf.class) {
-            if (!hashMap.containsKey(str)) {
-                return null;
-            }
-            Object obj2 = hashMap.get(str);
-            if (obj2 != null) {
-                obj = obj2;
-            }
-            return obj;
+    public gmf(int i, byte[] bArr) {
+        int length = bArr.length;
+        if (((length - i) | i) < 0) {
+            throw new IllegalArgumentException(String.format("Array range is invalid. Buffer.length=%d, offset=%d, length=%d", Integer.valueOf(length), 0, Integer.valueOf(i)));
+        }
+        this.b = bArr;
+        this.d = 0;
+        this.c = i;
+    }
+
+    public static int m(int i) {
+        if (i >= 0) {
+            return o(i);
+        }
+        return 10;
+    }
+
+    public static int n(String str) {
+        int length;
+        try {
+            length = hpf.c(str);
+        } catch (gpf unused) {
+            length = str.getBytes(dnf.a).length;
+        }
+        return o(length) + length;
+    }
+
+    public static int o(int i) {
+        if ((i & (-128)) == 0) {
+            return 1;
+        }
+        if ((i & (-16384)) == 0) {
+            return 2;
+        }
+        if (((-2097152) & i) == 0) {
+            return 3;
+        }
+        return (i & (-268435456)) == 0 ? 4 : 5;
+    }
+
+    public static int p(long j) {
+        int i;
+        if (((-128) & j) == 0) {
+            return 1;
+        }
+        if (j < 0) {
+            return 10;
+        }
+        if (((-34359738368L) & j) != 0) {
+            j >>>= 28;
+            i = 6;
+        } else {
+            i = 2;
+        }
+        if (((-2097152) & j) != 0) {
+            j >>>= 14;
+            i += 2;
+        }
+        return (j & (-16384)) != 0 ? i + 1 : i;
+    }
+
+    public final void a(byte b) {
+        try {
+            byte[] bArr = this.b;
+            int i = this.d;
+            this.d = i + 1;
+            bArr[i] = b;
+        } catch (IndexOutOfBoundsException e2) {
+            throw new dm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x00b5, code lost:
-    
-        if (r14 != null) goto L54;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static String b(ContentResolver contentResolver, String str) {
-        Cursor query;
-        String str2;
-        synchronized (gmf.class) {
-            c(contentResolver);
-            Object obj = k;
-            if (f.containsKey(str)) {
-                String str3 = (String) f.get(str);
-                return str3 != null ? str3 : null;
+    public final void b(int i, byte[] bArr) {
+        try {
+            System.arraycopy(bArr, 0, this.b, this.d, i);
+            this.d += i;
+        } catch (IndexOutOfBoundsException e2) {
+            throw new dm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), Integer.valueOf(i)), e2);
+        }
+    }
+
+    public final void c(int i, wlf wlfVar) {
+        j((i << 3) | 2);
+        j(wlfVar.j());
+        b(wlfVar.j(), wlfVar.b);
+    }
+
+    public final void d(int i, int i2) {
+        j((i << 3) | 5);
+        e(i2);
+    }
+
+    public final void e(int i) {
+        try {
+            byte[] bArr = this.b;
+            int i2 = this.d;
+            int i3 = i2 + 1;
+            this.d = i3;
+            bArr[i2] = (byte) (i & op7.d4);
+            int i4 = i2 + 2;
+            this.d = i4;
+            bArr[i3] = (byte) ((i >> 8) & op7.d4);
+            int i5 = i2 + 3;
+            this.d = i5;
+            bArr[i4] = (byte) ((i >> 16) & op7.d4);
+            this.d = i2 + 4;
+            bArr[i5] = (byte) ((i >> 24) & op7.d4);
+        } catch (IndexOutOfBoundsException e2) {
+            throw new dm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+        }
+    }
+
+    public final void f(int i, long j) {
+        j((i << 3) | 1);
+        g(j);
+    }
+
+    public final void g(long j) {
+        try {
+            byte[] bArr = this.b;
+            int i = this.d;
+            int i2 = i + 1;
+            this.d = i2;
+            bArr[i] = (byte) (((int) j) & op7.d4);
+            int i3 = i + 2;
+            this.d = i3;
+            bArr[i2] = (byte) (((int) (j >> 8)) & op7.d4);
+            int i4 = i + 3;
+            this.d = i4;
+            bArr[i3] = (byte) (((int) (j >> 16)) & op7.d4);
+            int i5 = i + 4;
+            this.d = i5;
+            bArr[i4] = (byte) (((int) (j >> 24)) & op7.d4);
+            int i6 = i + 5;
+            this.d = i6;
+            bArr[i5] = (byte) (((int) (j >> 32)) & op7.d4);
+            int i7 = i + 6;
+            this.d = i7;
+            bArr[i6] = (byte) (((int) (j >> 40)) & op7.d4);
+            int i8 = i + 7;
+            this.d = i8;
+            bArr[i7] = (byte) (((int) (j >> 48)) & op7.d4);
+            this.d = i + 8;
+            bArr[i8] = (byte) (((int) (j >> 56)) & op7.d4);
+        } catch (IndexOutOfBoundsException e2) {
+            throw new dm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+        }
+    }
+
+    public final void h(int i, String str) {
+        j((i << 3) | 2);
+        int i2 = this.d;
+        try {
+            int o = o(str.length() * 3);
+            int o2 = o(str.length());
+            int i3 = this.c;
+            byte[] bArr = this.b;
+            if (o2 != o) {
+                j(hpf.c(str));
+                int i4 = this.d;
+                this.d = hpf.b(str, bArr, i4, i3 - i4);
+            } else {
+                int i5 = i2 + o2;
+                this.d = i5;
+                int b = hpf.b(str, bArr, i5, i3 - i5);
+                this.d = i2;
+                j((b - i2) - o2);
+                this.d = b;
             }
-            for (String str4 : m) {
-                if (str.startsWith(str4)) {
-                    if (!l || f.isEmpty()) {
-                        String[] strArr = m;
-                        HashMap hashMap = f;
-                        query = contentResolver.query(b, null, null, strArr, null);
-                        TreeMap treeMap = new TreeMap();
-                        if (query != null) {
-                            while (query.moveToNext()) {
-                                try {
-                                    treeMap.put(query.getString(0), query.getString(1));
-                                } finally {
-                                    query.close();
-                                }
-                            }
-                        }
-                        hashMap.putAll(treeMap);
-                        l = true;
-                        if (f.containsKey(str) && (str2 = (String) f.get(str)) != null) {
-                            r3 = str2;
-                        }
-                    }
-                    return r3;
+        } catch (gpf e2) {
+            this.d = i2;
+            e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e2);
+            byte[] bytes = str.getBytes(dnf.a);
+            try {
+                int length = bytes.length;
+                j(length);
+                b(length, bytes);
+            } catch (IndexOutOfBoundsException e3) {
+                throw new dm2(e3);
+            }
+        } catch (IndexOutOfBoundsException e4) {
+            throw new dm2(e4);
+        }
+    }
+
+    public final void i(int i, int i2) {
+        j((i << 3) | i2);
+    }
+
+    public final void j(int i) {
+        while (true) {
+            int i2 = i & (-128);
+            try {
+                byte[] bArr = this.b;
+                int i3 = this.d;
+                if (i2 == 0) {
+                    this.d = i3 + 1;
+                    bArr[i3] = (byte) i;
+                    return;
+                } else {
+                    this.d = i3 + 1;
+                    bArr[i3] = (byte) ((i & op7.K1) | 128);
+                    i >>>= 7;
                 }
+            } catch (IndexOutOfBoundsException e2) {
+                throw new dm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
             }
-            query = contentResolver.query(a, null, null, new String[]{str}, null);
-            if (query != null) {
+        }
+    }
+
+    public final void k(int i, long j) {
+        j(i << 3);
+        l(j);
+    }
+
+    public final void l(long j) {
+        boolean z = f;
+        byte[] bArr = this.b;
+        int i = this.c;
+        if (!z || i - this.d < 10) {
+            while (true) {
+                long j2 = j & (-128);
                 try {
-                    if (query.moveToFirst()) {
-                        String string = query.getString(1);
-                        if (string != null && string.equals(null)) {
-                            string = null;
-                        }
-                        d(obj, str, string);
-                        if (string != null) {
-                            r3 = string;
-                        }
-                        return r3;
+                    int i2 = this.d;
+                    if (j2 == 0) {
+                        this.d = i2 + 1;
+                        bArr[i2] = (byte) j;
+                        return;
+                    } else {
+                        this.d = i2 + 1;
+                        bArr[i2] = (byte) ((((int) j) & op7.K1) | 128);
+                        j >>>= 7;
                     }
-                } finally {
+                } catch (IndexOutOfBoundsException e2) {
+                    throw new dm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(i), 1), e2);
                 }
             }
-            d(obj, str, null);
-        }
-    }
-
-    public static void c(ContentResolver contentResolver) {
-        HashMap hashMap = f;
-        AtomicBoolean atomicBoolean = e;
-        if (hashMap == null) {
-            atomicBoolean.set(false);
-            f = new HashMap();
-            k = new Object();
-            l = false;
-            contentResolver.registerContentObserver(a, true, new pd1(null, (byte) 3));
-            return;
-        }
-        if (atomicBoolean.getAndSet(false)) {
-            f.clear();
-            g.clear();
-            h.clear();
-            i.clear();
-            j.clear();
-            k = new Object();
-            l = false;
-        }
-    }
-
-    public static void d(Object obj, String str, String str2) {
-        synchronized (gmf.class) {
-            if (obj == k) {
-                f.put(str, str2);
-            }
-        }
-    }
-
-    public static void e(Object obj, HashMap hashMap, String str, Object obj2) {
-        synchronized (gmf.class) {
-            if (obj == k) {
-                hashMap.put(str, obj2);
-                f.remove(str);
+        } else {
+            while (true) {
+                long j3 = j & (-128);
+                int i3 = (int) j;
+                int i4 = this.d;
+                if (j3 == 0) {
+                    this.d = i4 + 1;
+                    fpf.c.u(bArr, fpf.f + i4, (byte) i3);
+                    return;
+                } else {
+                    this.d = i4 + 1;
+                    fpf.c.u(bArr, fpf.f + i4, (byte) ((i3 & op7.K1) | 128));
+                    j >>>= 7;
+                }
             }
         }
     }

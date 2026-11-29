@@ -1,51 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class htd {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public Object c;
-    public Object d;
+public final class htd implements et7 {
+    public static final htd a = new htd();
 
-    public /* synthetic */ htd(String str) {
-        this.a = (byte) 4;
-        ko9 ko9Var = new ko9((byte) 28, false);
-        this.c = ko9Var;
-        this.d = ko9Var;
-        this.b = str;
+    static {
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)));
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 4:
-                StringBuilder sb = new StringBuilder(32);
-                sb.append((String) this.b);
-                sb.append('{');
-                ko9 ko9Var = (ko9) ((ko9) this.c).d;
-                String str = "";
-                while (ko9Var != null) {
-                    Object obj = ko9Var.c;
-                    sb.append(str);
-                    String str2 = (String) ko9Var.b;
-                    if (str2 != null) {
-                        sb.append(str2);
-                        sb.append('=');
-                    }
-                    if (obj == null || !obj.getClass().isArray()) {
-                        sb.append(obj);
-                    } else {
-                        sb.append((CharSequence) Arrays.deepToString(new Object[]{obj}), 1, r2.length() - 1);
-                    }
-                    ko9Var = (ko9) ko9Var.d;
-                    str = ", ";
-                }
-                sb.append('}');
-                return sb.toString();
-            default:
-                return super.toString();
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

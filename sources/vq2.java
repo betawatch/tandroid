@@ -1,39 +1,31 @@
 // default package
 
-import android.os.StrictMode;
-import com.google.firebase.concurrent.ExecutorsRegistrar;
-import java.util.Collections;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vq2 implements vw8 {
-    public final /* synthetic */ byte a;
+public abstract class vq2 {
+    public static final tq2 a = new tq2();
+    public static final uq2 b = new uq2(-1);
+    public static final uq2 c = new uq2(1);
 
-    public /* synthetic */ vq2(byte b) {
-        this.a = b;
+    public vq2 a(int i, int i2) {
+        return tq2.f(Integer.compare(i, i2));
     }
 
-    @Override // vw8
-    public final Object get() {
-        switch (this.a) {
-            case 0:
-                return Collections.EMPTY_SET;
-            case 1:
-                return ExecutorsRegistrar.a();
-            case 2:
-                i26 i26Var = ExecutorsRegistrar.a;
-                return new be3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new q53("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 3:
-                i26 i26Var2 = ExecutorsRegistrar.a;
-                return new be3(Executors.newCachedThreadPool(new q53("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 4:
-                i26 i26Var3 = ExecutorsRegistrar.a;
-                return Executors.newSingleThreadScheduledExecutor(new q53("Firebase Scheduler", 0, null));
-            case 5:
-            default:
-                return null;
-        }
+    public vq2 b(Object obj, Object obj2, Comparator comparator) {
+        return tq2.f(comparator.compare(obj, obj2));
+    }
+
+    public vq2 c(boolean z, boolean z2) {
+        return tq2.f(Boolean.compare(z, z2));
+    }
+
+    public vq2 d(boolean z, boolean z2) {
+        return tq2.f(Boolean.compare(z2, z));
+    }
+
+    public int e() {
+        return 0;
     }
 }

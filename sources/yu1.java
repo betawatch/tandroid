@@ -1,32 +1,66 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.Components.NumberTextView;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class yu1 extends ema {
-    public boolean N0;
-    public final /* synthetic */ zu1 O0;
+public final /* synthetic */ class yu1 implements ofc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ seb b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ my0 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yu1(zu1 zu1Var, Activity activity) {
-        super(activity);
-        this.O0 = zu1Var;
-        this.N0 = true;
+    public /* synthetic */ yu1(my0 my0Var, seb sebVar, View view, byte b) {
+        this.a = b;
+        this.d = my0Var;
+        this.b = sebVar;
+        this.c = view;
     }
 
-    @Override // ema
-    public final void d(int i) {
-        super.d(i);
-        if (this.N0 && getVisibility() == 0) {
-            int L = hl.L(4.0f) + getTextWidth();
-            zu1 zu1Var = this.O0;
-            zu1Var.V2 = L;
-            NumberTextView numberTextView = zu1Var.U2;
-            if (numberTextView != null) {
-                numberTextView.setTranslationX(L);
-            }
+    @Override // ofc
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        leb lebVar = null;
+        View view = this.c;
+        seb sebVar = this.b;
+        my0 my0Var = this.d;
+        switch (b) {
+            case 0:
+                dv1 dv1Var = (dv1) my0Var;
+                Runnable runnable = (Runnable) obj2;
+                Long l = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    hm.c3(new vj1(dv1Var, l, (byte) 24));
+                    dv1Var.dismiss();
+                    sebVar.Y(null);
+                } else {
+                    if ((view instanceof hha) && view.isAttachedToWindow()) {
+                        lebVar = neb.b((hha) view);
+                    }
+                    sebVar.Y(lebVar);
+                }
+                hm.c3(runnable);
+                break;
+            default:
+                sxa sxaVar = (sxa) my0Var;
+                Runnable runnable2 = (Runnable) obj2;
+                Long l2 = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    hm.c3(new naa(sxaVar, l2, (byte) 14));
+                    sebVar.Y(null);
+                    uva uvaVar = sxaVar.U2;
+                    if (uvaVar != null) {
+                        uvaVar.dismiss();
+                        sxaVar.U2 = null;
+                    }
+                } else {
+                    if ((view instanceof hha) && view.isAttachedToWindow()) {
+                        lebVar = neb.b((hha) view);
+                    }
+                    sebVar.Y(lebVar);
+                }
+                hm.c3(runnable2);
+                break;
         }
     }
 }

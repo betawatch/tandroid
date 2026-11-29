@@ -1,190 +1,147 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Outline;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class pj9 {
-    public static ColorMatrixColorFilter f;
-    public final ImageReceiver a;
-    public final ImageReceiver b;
-    public Bitmap c;
-    public final RadialProgress2 d;
-    public p07 e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class pj9 extends Drawable implements Drawable.Callback {
+    public final Drawable a;
+    public final Paint b;
+    private final Path c;
+    public final RectF d;
+    public final Outline e;
+    public boolean f;
+    public final boolean h;
+    public boolean n;
 
-    public pj9(mj9 mj9Var, vnb vnbVar) {
-        this.a = new ImageReceiver(mj9Var);
-        this.b = new ImageReceiver(mj9Var);
-        RadialProgress2 radialProgress2 = new RadialProgress2(mj9Var, vnbVar);
-        this.d = radialProgress2;
-        radialProgress2.d = -1;
-        radialProgress2.setColors(1711276032, 2130706432, -1, -2500135);
-        radialProgress2.setIcon(3, false, false);
+    public pj9(Drawable drawable) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Path();
+        this.d = new RectF();
+        this.e = new Outline();
+        this.f = true;
+        this.a = drawable;
+        drawable.setCallback(this);
+        paint.setColor(0);
+        this.h = true;
+        a(brb.I.o());
     }
 
-    public final void a() {
-        String sb;
-        TLRPC.Photo photo;
-        TLRPC.Document document;
-        TLRPC.PhotoSize photoSize;
-        int abs;
-        p07 p07Var = this.e;
-        TLRPC.PhotoSize photoSize2 = null;
-        ImageReceiver imageReceiver = this.a;
-        if (p07Var == null) {
-            imageReceiver.g0(null);
-            return;
-        }
-        int i = hl.q.x;
-        String m = qd4.m(i, i, "_");
-        StringBuilder sb2 = new StringBuilder();
-        p07 p07Var2 = this.e;
-        if (p07Var2 == null) {
-            sb = "null";
-        } else {
-            String str = p07Var2.b ? "v" : p07Var2.c ? "a" : "p";
-            if (p07Var2.e != null) {
-                StringBuilder l = c00.l(str, ":local:");
-                l.append(this.e.e);
-                sb = l.toString();
-            } else {
-                long j = 0;
-                if (p07Var2.b()) {
-                    p07 p07Var3 = this.e;
-                    TLRPC.Document document2 = p07Var3.h;
-                    if (document2 != null) {
-                        j = document2.id;
-                    } else {
-                        TLRPC.Photo photo2 = p07Var3.g;
-                        if (photo2 != null) {
-                            j = photo2.id;
-                        }
-                    }
-                }
-                StringBuilder l2 = c00.l(str, ":");
-                l2.append((int) this.e.a);
-                l2.append(":");
-                l2.append(j);
-                sb = l2.toString();
-            }
-        }
-        sb2.append(sb);
-        sb2.append("@");
-        sb2.append(m);
-        if (sb2.toString().equals(null)) {
-            return;
-        }
-        this.e.getClass();
-        p07 p07Var4 = this.e;
-        boolean z = p07Var4.b;
-        String str2 = p07Var4.e;
-        if (!z) {
-            if (str2 != null) {
-                imageReceiver.o0(p07Var4.l, p07Var4.m, true);
-                imageReceiver.d0(jn5.g(this.e.e), m, null, null, null, 0);
-                return;
-            } else {
-                if (!p07Var4.b() || (photo = this.e.g) == null) {
-                    imageReceiver.g0(null);
-                    return;
-                }
-                TLRPC.PhotoSize w = xb4.w(photo.sizes, hl.Y0(false), false, null, false);
-                TLRPC.PhotoSize w2 = xb4.w(this.e.g.sizes, 100, false, null, false);
-                imageReceiver.o0(0, 0, false);
-                imageReceiver.Z(jn5.i(w, this.e.g), m, jn5.i(w2, this.e.g), m, null, 0L, null, this.e.g, 0);
-                return;
-            }
-        }
-        if (str2 != null) {
-            imageReceiver.o0(0, 0, false);
-            imageReceiver.Y(jn5.o(this.e.e), "g", null, m, null, m, null, 0L, null, null, 0);
-            return;
-        }
-        if (!p07Var4.b() || (document = this.e.h) == null) {
-            imageReceiver.g0(null);
-            return;
-        }
-        ArrayList<TLRPC.PhotoSize> arrayList = document.thumbs;
-        int Y0 = hl.Y0(false);
-        if (arrayList == null) {
-            photoSize = null;
-        } else {
-            int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            photoSize = null;
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                TLRPC.PhotoSize photoSize3 = arrayList.get(i3);
-                if (!(photoSize3 instanceof TLRPC.TL_photoStrippedSize) && !(photoSize3 instanceof TLRPC.TL_photoPathSize) && (abs = Math.abs(Math.max(photoSize3.w, photoSize3.h) - Y0)) < i2) {
-                    photoSize = photoSize3;
-                    i2 = abs;
-                }
-            }
-        }
-        ArrayList<TLRPC.PhotoSize> arrayList2 = this.e.h.thumbs;
-        if (arrayList2 != null) {
-            int i4 = 0;
-            while (true) {
-                if (i4 >= arrayList2.size()) {
-                    break;
-                }
-                if (arrayList2.get(i4) instanceof TLRPC.TL_photoStrippedSize) {
-                    photoSize2 = arrayList2.get(i4);
-                    break;
-                }
-                i4++;
-            }
-        }
-        imageReceiver.o0(0, 0, false);
-        imageReceiver.Y(jn5.b(this.e.h), "g", jn5.c(photoSize, this.e.h), m, jn5.c(photoSize2, this.e.h), m, null, 0L, null, this.e.h, 0);
+    public final void a(boolean z) {
+        this.n = z;
+        this.b.setShadowLayer(hm.L(12.0f), 0.0f, hm.L(4.0f), brb.p1(z ? 0.3f : 0.1f, -16777216));
     }
 
-    public final boolean b() {
-        ImageReceiver imageReceiver;
-        Bitmap n;
-        if (c() && (n = (imageReceiver = this.a).n()) != null && !n.isRecycled()) {
-            ImageReceiver imageReceiver2 = this.b;
-            if ((imageReceiver2.n() == null || imageReceiver.m() == null) && (n != this.c || imageReceiver2.n() == null)) {
-                this.c = n;
-                imageReceiver2.f0(Utilities.D(n, false));
-                ColorMatrixColorFilter colorMatrixColorFilter = f;
-                if (colorMatrixColorFilter == null) {
-                    ColorMatrix colorMatrix = new ColorMatrix();
-                    hl.l2(colorMatrix, 0.9f);
-                    hl.i(colorMatrix, 0.6f);
-                    ColorMatrixColorFilter colorMatrixColorFilter2 = new ColorMatrixColorFilter(colorMatrix);
-                    f = colorMatrixColorFilter2;
-                    colorMatrixColorFilter = colorMatrixColorFilter2;
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0042  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0048  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        float radius;
+        if (this.h && this.n != brb.I.o()) {
+            a(!this.n);
+        }
+        boolean z = this.f;
+        Drawable drawable = this.a;
+        if (z) {
+            Outline outline = this.e;
+            this.c.reset();
+            Rect bounds = getBounds();
+            RectF rectF = this.d;
+            rectF.set(bounds);
+            if (Build.VERSION.SDK_INT >= 24) {
+                try {
+                    drawable.getOutline(outline);
+                    radius = outline.getRadius();
+                } catch (Throwable unused) {
                 }
-                imageReceiver2.p1 = colorMatrixColorFilter;
+                Path path = this.c;
+                if (radius <= 0.0f) {
+                    path.addRoundRect(rectF, radius, radius, Path.Direction.CW);
+                } else {
+                    path.addRect(rectF, Path.Direction.CW);
+                }
+                this.f = false;
             }
-            if (imageReceiver2.n() != null) {
-                return true;
+            radius = -1.0f;
+            Path path2 = this.c;
+            if (radius <= 0.0f) {
             }
+            this.f = false;
         }
-        return false;
+        canvas.drawPath(this.c, this.b);
+        drawable.draw(canvas);
     }
 
-    public final boolean c() {
-        p07 p07Var = this.e;
-        if (p07Var != null) {
-            return p07Var.e != null || p07Var.b();
-        }
-        return false;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
     }
 
-    public final boolean d() {
-        p07 p07Var = this.e;
-        if (p07Var == null || p07Var.b || p07Var.b()) {
-            return false;
-        }
-        int i = this.e.l;
-        return i == 90 || i == 270;
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean isStateful() {
+        return this.a.isStateful();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void jumpToCurrentState() {
+        this.a.jumpToCurrentState();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        this.a.setBounds(rect);
+        this.f = true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean onStateChange(int[] iArr) {
+        return this.a.setState(iArr);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setHotspot(float f, float f2) {
+        this.a.setHotspot(f, f2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
+        this.a.setHotspotBounds(i, i2, i3, i4);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
     }
 }

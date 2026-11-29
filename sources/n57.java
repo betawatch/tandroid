@@ -1,136 +1,45 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class n57 extends Drawable {
+public final class n57 extends CharacterStyle {
     public final /* synthetic */ byte a;
-    public boolean b;
-    public Object c;
-    public Object d;
-    public Object e;
 
-    public n57(byte b) {
-        this.a = b;
-        switch (b) {
+    public n57(o57 o57Var) {
+        this.a = (byte) 0;
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setTypeface(hm.o());
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(brb.w0(null, brb.n6, false));
+                textPaint.setAlpha(alpha);
+                break;
             case 1:
-                this.c = new Paint(1);
-                Paint paint = new Paint(1);
-                this.d = paint;
-                this.e = new Matrix();
-                paint.setStyle(Paint.Style.STROKE);
-                paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, hl.L(28.0f), new int[]{1308622847, 0, 452984831}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP));
+                textPaint.setTextSize(textPaint.getTextSize() * 0.8f);
+                textPaint.setColor(brb.T2.getColor());
                 break;
-        }
-    }
-
-    public final void b(int i, int i2) {
-        ((Paint) this.c).setShader(new LinearGradient(0.0f, 0.0f, 0.0f, hl.L(28.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                b29 b29Var = (b29) this.d;
-                b29 b29Var2 = (b29) this.c;
-                Rect rect = hl.Q;
-                rect.set(getBounds().centerX() - hl.L(12.0f), getBounds().centerY() - hl.L(12.0f), hl.L(12.0f) + getBounds().centerX(), hl.L(12.0f) + getBounds().centerY());
-                if (((b29) this.e).v()) {
-                    b29 b29Var3 = (b29) this.e;
-                    boolean z = this.b;
-                    if (b29Var3 != (z ? b29Var2 : b29Var)) {
-                        if (z) {
-                            b29Var = b29Var2;
-                        }
-                        this.e = b29Var;
-                        b29Var.H(b29Var.e[0] - 1);
-                    }
-                }
-                ((b29) this.e).setBounds(rect);
-                ((b29) this.e).draw(canvas);
+            case 2:
+                textPaint.setColor(brb.o2.linkColor);
+                break;
+            case 3:
                 break;
             default:
-                Paint paint = (Paint) this.d;
-                float L = hl.L(10.0f);
-                RectF rectF = hl.P;
-                rectF.set(getBounds());
-                Matrix matrix = (Matrix) this.e;
-                matrix.reset();
-                matrix.postTranslate(rectF.left, rectF.top);
-                canvas.drawRoundRect(rectF, L, L, (Paint) this.c);
-                if (this.b) {
-                    float L2 = hl.L(1.0f);
-                    paint.setStrokeWidth(L2);
-                    matrix.reset();
-                    matrix.postTranslate(rectF.left, rectF.top);
-                    float f = L2 / 2.0f;
-                    rectF.inset(f, f);
-                    canvas.drawRoundRect(rectF, L, L, paint);
-                    break;
-                }
+                textPaint.setAlpha(128);
                 break;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return hl.L(24.0f);
-            default:
-                return super.getIntrinsicHeight();
-        }
+    public /* synthetic */ n57(byte b) {
+        this.a = b;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return hl.L(24.0f);
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                ((b29) this.c).setAlpha(i);
-                ((b29) this.d).setAlpha(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-                ((b29) this.c).setColorFilter(colorFilter);
-                ((b29) this.d).setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
+    private final void a(TextPaint textPaint) {
     }
 }

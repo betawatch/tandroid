@@ -1,84 +1,90 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class mj2 extends xo4 {
-    public final long f;
-    public final long g;
-    public final long h;
-    public final boolean i;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-    public mj2(asb asbVar, long j, long j2, boolean z) {
-        super(asbVar);
-        if (j2 != Long.MIN_VALUE && j2 < j) {
-            throw new nj2(j, 2, j2);
-        }
-        boolean z2 = false;
-        if (asbVar.h() != 1) {
-            throw new nj2(0);
-        }
-        zrb m = asbVar.m(0, new zrb(), 0L);
-        long max = Math.max(0L, j);
-        if (!z && !m.j && max != 0 && !m.g) {
-            throw new nj2(1);
-        }
-        long max2 = j2 == Long.MIN_VALUE ? m.l : Math.max(0L, j2);
-        long j3 = m.l;
-        if (j3 != -9223372036854775807L) {
-            max2 = max2 > j3 ? j3 : max2;
-            if (max > max2) {
-                max = max2;
-            }
-        }
-        this.f = max;
-        this.g = max2;
-        this.h = max2 != -9223372036854775807L ? max2 - max : -9223372036854775807L;
-        if (m.h && (max2 == -9223372036854775807L || (j3 != -9223372036854775807L && max2 == j3))) {
-            z2 = true;
-        }
-        this.i = z2;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class mj2 implements flc {
+    public final /* synthetic */ byte a;
+    public int b;
+    public final /* synthetic */ View c;
+
+    public /* synthetic */ mj2(View view, byte b) {
+        this.a = b;
+        this.c = view;
     }
 
-    @Override // xo4, asb
-    public final xrb f(int i, xrb xrbVar, boolean z) {
-        this.e.f(0, xrbVar, z);
-        long j = xrbVar.e - this.f;
-        long j2 = this.h;
-        long j3 = j2 != -9223372036854775807L ? j2 - j : -9223372036854775807L;
-        Object obj = xrbVar.a;
-        Object obj2 = xrbVar.b;
-        ea eaVar = ea.c;
-        xrbVar.h(obj, obj2, 0, j3, j, xrbVar.f);
-        return xrbVar;
+    @Override // flc
+    public final void a(int i) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                nu8 nu8Var = (nu8) this.c;
+                ProfileActivity profileActivity = nu8Var.n;
+                int k = profileActivity.o0.E0.k(i);
+                nu8Var.a(this.b != k);
+                this.b = k;
+                if (profileActivity.r0 != null) {
+                    if (!profileActivity.T0.y()) {
+                        nu8Var.c();
+                        break;
+                    } else {
+                        hm.d3(new aj8(nu8Var, (byte) 12), 500L);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 
-    @Override // xo4, asb
-    public final zrb m(int i, zrb zrbVar, long j) {
-        this.e.m(0, zrbVar, 0L);
-        long j2 = zrbVar.o;
-        long j3 = this.f;
-        zrbVar.o = j2 + j3;
-        zrbVar.l = this.h;
-        zrbVar.h = this.i;
-        long j4 = zrbVar.k;
-        if (j4 != -9223372036854775807L) {
-            long max = Math.max(j4, j3);
-            zrbVar.k = max;
-            long j5 = this.g;
-            if (j5 != -9223372036854775807L) {
-                max = Math.min(max, j5);
+    @Override // flc
+    public final void b(float f, int i, int i2) {
+        o05 o05Var;
+        byte b = this.a;
+        View view = this.c;
+        switch (b) {
+            case 0:
+                if (i == ((tv8) view).getCurrentItem() && f == 0.0f && this.b == 1) {
+                    d();
+                    break;
+                }
+                break;
+            default:
+                o05Var = ((e) ((nu8) view).n).glassEngine;
+                o05Var.g();
+                break;
+        }
+    }
+
+    @Override // flc
+    public final void c(int i) {
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    d();
+                }
+                this.b = i;
+                break;
+        }
+    }
+
+    public final void d() {
+        tv8 tv8Var = (tv8) this.c;
+        if (tv8Var.x0 != null) {
+            int currentItem = tv8Var.getCurrentItem();
+            int k = tv8Var.x0.k(currentItem) + tv8Var.x0.j();
+            if (currentItem != k) {
+                tv8Var.x(k, false);
             }
-            zrbVar.k = max - j3;
         }
-        long i0 = gcc.i0(j3);
-        long j6 = zrbVar.d;
-        if (j6 != -9223372036854775807L) {
-            zrbVar.d = j6 + i0;
-        }
-        long j7 = zrbVar.e;
-        if (j7 != -9223372036854775807L) {
-            zrbVar.e = j7 + i0;
-        }
-        return zrbVar;
+    }
+
+    private final void e(int i) {
+    }
+
+    private final void f(int i) {
     }
 }

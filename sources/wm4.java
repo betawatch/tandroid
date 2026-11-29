@@ -1,25 +1,29 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class wm4 extends ax2 {
-    public xm4 a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ xm4 c;
-    public int d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class wm4 implements yt3 {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ t43 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wm4(xm4 xm4Var, zw2 zw2Var) {
-        super(zw2Var);
-        this.c = xm4Var;
+    public wm4(t43 t43Var, ArrayList arrayList) {
+        this.b = t43Var;
+        this.a = arrayList;
     }
 
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.c(null, this);
+    @Override // yt3
+    public final void a(qsa qsaVar, boolean z, float f, float f2) {
+        ArrayList arrayList = qsaVar.k;
+        int indexOf = arrayList.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList.set(indexOf, null);
+        }
+        ArrayList arrayList2 = this.a;
+        arrayList2.add(qsaVar);
+        if (arrayList2.size() == 2) {
+            this.b.b();
+        }
     }
 }

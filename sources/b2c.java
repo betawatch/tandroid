@@ -1,133 +1,97 @@
 // default package
 
-import java.util.HashMap;
-import java.util.HashSet;
+import android.content.SharedPreferences;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public class b2c {
-    public boolean A;
-    public j99 B;
-    public int C;
-    public boolean D;
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public HashMap H;
-    public HashSet I;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public j99 m;
-    public j99 n;
-    public j99 o;
-    public int p;
-    public j99 q;
-    public j99 r;
-    public int s;
-    public int t;
-    public int u;
-    public j99 v;
-    public a2c w;
-    public boolean x;
-    public j99 y;
-    public int z;
-    public int a = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int b = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int c = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int d = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public boolean k = true;
-    public boolean l = true;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class b2c implements td2 {
+    public final /* synthetic */ TLRPC.TL_forumTopic a;
+    public final /* synthetic */ u2c b;
 
-    public b2c() {
-        no5 no5Var = po5.b;
-        j99 j99Var = j99.e;
-        this.m = j99Var;
-        this.n = j99Var;
-        this.o = j99Var;
-        this.p = 0;
-        this.q = j99Var;
-        this.r = j99Var;
-        this.s = 0;
-        this.t = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        this.u = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        this.v = j99Var;
-        this.w = a2c.d;
-        this.x = false;
-        this.y = j99Var;
-        this.z = 0;
-        this.A = true;
-        this.B = j99Var;
-        this.C = 0;
-        this.D = false;
-        this.E = false;
-        this.F = false;
-        this.G = false;
-        this.H = new HashMap();
-        this.I = new HashSet();
+    public b2c(u2c u2cVar, TLRPC.TL_forumTopic tL_forumTopic) {
+        this.b = u2cVar;
+        this.a = tL_forumTopic;
     }
 
-    public static j99 e(String[] strArr) {
-        mo5 p = po5.p();
-        for (String str : strArr) {
-            str.getClass();
-            p.c(gcc.U(str));
+    @Override // td2
+    public final void dismiss() {
+        this.b.finishPreviewFragment();
+    }
+
+    @Override // td2
+    public final void m() {
+        int i;
+        int i2;
+        u2c u2cVar = this.b;
+        u2cVar.finishPreviewFragment();
+        ye7 messagesController = u2cVar.getMessagesController();
+        long j = u2cVar.a;
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        boolean q2 = messagesController.q2(-j, tL_forumTopic.id, null);
+        u2cVar.getNotificationsController().G(-j, tL_forumTopic.id, !q2);
+        if (d41.a(u2cVar)) {
+            if (q2) {
+                i = 4;
+                i2 = 0;
+            } else {
+                i = 3;
+                i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+            }
+            d41.z(u2cVar, i, i2, u2cVar.getResourceProvider()).j();
         }
-        return p.f();
     }
 
-    public void a(z1c z1cVar) {
-        this.H.put(z1cVar.a, z1cVar);
+    @Override // td2
+    public final void n() {
+        this.b.finishPreviewFragment();
+        hm.d3(new wbb(this, this.a, (byte) 17), 500L);
     }
 
-    public c2c b() {
-        return new c2c(this);
+    @Override // td2
+    public final void r() {
+        int i;
+        u2c u2cVar = this.b;
+        i = ((e) u2cVar).currentAccount;
+        SharedPreferences sharedPreferences = ye7.t1(i).X3;
+        StringBuilder sb = new StringBuilder("sound_enabled_");
+        long j = u2cVar.a;
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        sb.append(nr7.p(-j, tL_forumTopic.id, false));
+        boolean z = sharedPreferences.getBoolean(sb.toString(), true);
+        boolean z2 = !z;
+        sharedPreferences.edit().putBoolean("sound_enabled_" + nr7.p(-j, tL_forumTopic.id, false), z2).apply();
+        u2cVar.finishPreviewFragment();
+        if (d41.a(u2cVar)) {
+            d41.S(z ? 1 : 0, u2cVar.getResourceProvider(), u2cVar).j();
+        }
     }
 
-    public b2c c() {
-        this.H.clear();
-        return this;
+    @Override // td2
+    public final void t(int i) {
+        u2c u2cVar = this.b;
+        long j = u2cVar.a;
+        u2cVar.finishPreviewFragment();
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        if (i != 0) {
+            u2cVar.getNotificationsController().H(-j, i, tL_forumTopic.id);
+            if (d41.a(u2cVar)) {
+                d41.z(u2cVar, 5, i, u2cVar.getResourceProvider()).j();
+                return;
+            }
+            return;
+        }
+        if (u2cVar.getMessagesController().q2(-j, tL_forumTopic.id, null)) {
+            u2cVar.getNotificationsController().G(-j, tL_forumTopic.id, false);
+        }
+        if (d41.a(u2cVar)) {
+            d41.z(u2cVar, 4, i, u2cVar.getResourceProvider()).j();
+        }
     }
 
-    public final void d(c2c c2cVar) {
-        this.a = c2cVar.a;
-        this.b = c2cVar.b;
-        this.c = c2cVar.c;
-        this.d = c2cVar.d;
-        this.e = c2cVar.e;
-        this.f = c2cVar.f;
-        this.g = c2cVar.g;
-        this.h = c2cVar.h;
-        this.i = c2cVar.i;
-        this.j = c2cVar.j;
-        this.k = c2cVar.k;
-        this.l = c2cVar.l;
-        this.n = c2cVar.n;
-        this.m = c2cVar.m;
-        this.o = c2cVar.o;
-        this.p = c2cVar.p;
-        this.q = c2cVar.q;
-        this.s = c2cVar.s;
-        this.r = c2cVar.r;
-        this.t = c2cVar.t;
-        this.u = c2cVar.u;
-        this.v = c2cVar.v;
-        this.w = c2cVar.w;
-        this.x = c2cVar.x;
-        this.y = c2cVar.y;
-        this.z = c2cVar.A;
-        this.A = c2cVar.B;
-        this.B = c2cVar.z;
-        this.C = c2cVar.C;
-        this.D = c2cVar.D;
-        this.E = c2cVar.E;
-        this.F = c2cVar.F;
-        this.G = c2cVar.G;
-        this.I = new HashSet(c2cVar.I);
-        this.H = new HashMap(c2cVar.H);
+    @Override // td2
+    public final void l() {
     }
 }

@@ -1,38 +1,31 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class v12 extends a8c {
-    static {
-        a8c.h(new v12());
+public final class v12 extends a02 {
+    public final /* synthetic */ o22 z0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v12(o22 o22Var, wqb wqbVar, Context context) {
+        super(R.drawable.send_plane_24, wqbVar, context, false);
+        this.z0 = o22Var;
     }
 
-    public static b8c i(CharSequence charSequence, String str) {
-        b8c K = b8c.K(v12.class);
-        K.m = str;
-        K.n = charSequence;
-        return K;
-    }
-
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        w12 w12Var = (w12) view;
-        CharSequence charSequence = b8cVar.m;
-        CharSequence charSequence2 = b8cVar.n;
-        w12Var.b.setText(charSequence);
-        w12Var.c.setText(charSequence2);
-    }
-
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new w12(context, vnbVar);
-    }
-
-    @Override // a8c
-    public final boolean f() {
+    @Override // a02
+    public final boolean b() {
         return false;
+    }
+
+    @Override // a02
+    public final boolean c() {
+        return !this.z0.R2;
+    }
+
+    @Override // a02
+    public final int getFillColor() {
+        return brb.v0(brb.S5, this.z0.J0);
     }
 }

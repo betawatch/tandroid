@@ -1,18 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class rq1 extends v2d {
-    public final /* synthetic */ zu1 I;
+public final class rq1 implements ql8 {
+    public boolean a = true;
+    public final /* synthetic */ x69 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rq1(zu1 zu1Var, hm1 hm1Var) {
-        super(hm1Var);
-        this.I = zu1Var;
+    public rq1(x69 x69Var) {
+        this.b = x69Var;
     }
 
-    @Override // v2d
-    public final l2d b(l2d l2dVar) {
-        return this.I.Q6(l2dVar);
+    @Override // ql8
+    public final void a(float f, float f2) {
+        x69 x69Var = this.b;
+        if (f == 0.0f && !this.a) {
+            x69Var.p(false);
+            this.a = true;
+        } else if (f == 1.0f && this.a) {
+            x69Var.setAlpha(1.0f - f2);
+            if (f2 == 1.0f) {
+                this.a = false;
+            }
+        }
     }
 }

@@ -1,214 +1,158 @@
 // default package
 
 import android.content.Context;
-import android.graphics.DashPathEffect;
-import android.graphics.Paint;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public abstract class g44 extends FrameLayout {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public int d;
-    public final mm e;
-    public boolean f;
-    public final /* synthetic */ h44 h;
+public final class g44 extends FrameLayout {
+    public final wqb a;
+    public final TextView b;
+    public final RadialProgressView c;
+    public final t49 d;
+    public boolean e;
+    public int f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g44(h44 h44Var, Context context) {
+    public g44(Context context, wqb wqbVar) {
         super(context);
-        this.h = h44Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        Paint paint3 = new Paint(1);
-        this.c = paint3;
-        this.e = new mm(this, 0L, 250L, k43.h);
-        this.f = true;
-        setWillNotDraw(false);
-        paint.setColor(-1);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(hl.L(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setPathEffect(new DashPathEffect(new float[]{hl.L(10.0f), hl.L(10.0f)}, 0.5f));
-        paint.setShadowLayer(hl.N(0.75f), 0.0f, 0.0f, 1342177280);
-        paint2.setColor(-15033089);
-        paint3.setColor(-1);
-        paint3.setStyle(style);
-        paint3.setStrokeWidth(hl.N(2.66f));
-        paint3.setShadowLayer(hl.N(0.75f), 0.0f, 0.0f, 1342177280);
+        this.a = wqbVar;
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        addView(radialProgressView, dve.c(-2.0f, -2));
+        this.c = radialProgressView;
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setPadding(hm.L(20.0f), 0, hm.L(20.0f), 0);
+        linearLayout.setGravity(1);
+        linearLayout.setClipChildren(false);
+        linearLayout.setClipToPadding(false);
+        linearLayout.setOrientation(1);
+        t49 t49Var = new t49(context);
+        this.d = t49Var;
+        t49Var.setScaleType(ImageView.ScaleType.FIT_XY);
+        t49Var.setImportantForAccessibility(2);
+        t49Var.setVisibility(8);
+        linearLayout.addView(t49Var, dve.t(op7.f2, op7.f2, 17, 0, 0, 0, 20));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 20.0f);
+        asb.X(textView, brb.c7, wqbVar);
+        mk9.q(textView, 1, null, 2131747866);
+        linearLayout.addView(textView, dve.r(-2, -2, 17));
+        addView(linearLayout, dve.c(-2.0f, -2));
+        hm.T3(textView, false, 2.0f, true, false);
+        hm.T3(radialProgressView, false, 1.0f, true, false);
+        setOnTouchListener(new a12((byte) 9));
     }
 
-    public abstract int a(float f, float f2);
+    public final void a(int i, int i2, int i3) {
+        int i4 = i != 0 ? 0 : 8;
+        t49 t49Var = this.d;
+        t49Var.setVisibility(i4);
+        if (i != 0) {
+            t49Var.f(i, i2, i3, null);
+            t49Var.d();
+        }
+    }
 
     public final void b() {
-        h44 h44Var = this.h;
-        a69 selectionBounds = h44Var.getSelectionBounds();
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
-        layoutParams.leftMargin = (int) selectionBounds.a;
-        layoutParams.topMargin = (int) selectionBounds.b;
-        layoutParams.width = (int) selectionBounds.c;
-        layoutParams.height = (int) selectionBounds.d;
-        setLayoutParams(layoutParams);
-        setRotation(h44Var.getRotation());
+        hm.T3(this.b, false, 0.9f, true, true);
+        hm.T3(this.c, true, 1.0f, true, true);
     }
 
-    public float getShowAlpha() {
-        return this.e.d(this.f);
+    public final void c() {
+        hm.T3(this.b, true, 0.9f, true, true);
+        hm.T3(this.c, false, 1.0f, true, true);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x0093, code lost:
-    
-        if (r0 != 3) goto L67;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0048  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0065  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x008e  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0152  */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x0059  */
     @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        boolean z2;
-        double atan2;
-        f44 f44Var;
-        int actionMasked = motionEvent.getActionMasked();
-        float rawX = motionEvent.getRawX();
-        float rawY = motionEvent.getRawY();
-        h44 h44Var = this.h;
-        f44 f44Var2 = h44Var.H;
-        c44 c44Var = h44Var.K;
-        float[] fArr = h44Var.h0;
-        float[] fArr2 = h44Var.g0;
-        f44Var2.u(rawX, rawY, fArr2);
-        boolean z3 = motionEvent.getPointerCount() > 1 && this.d == 3;
-        if (z3) {
-            if (Build.VERSION.SDK_INT < 29) {
-                z = false;
-                float[] fArr3 = h44Var.i0;
-                if (z) {
-                    fArr3[0] = fArr2[0];
-                    fArr3[1] = fArr2[1];
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int measuredHeight;
+        int paddingTop;
+        this.e = true;
+        int i5 = i3 - i;
+        int i6 = i4 - i2;
+        int childCount = getChildCount();
+        for (int i7 = 0; i7 < childCount; i7++) {
+            View childAt = getChildAt(i7);
+            if (childAt.getVisibility() != 8) {
+                int measuredWidth = (i5 - childAt.getMeasuredWidth()) / 2;
+                int i8 = this.f;
+                if (i8 == 2) {
+                    measuredHeight = (hm.L(100.0f) - childAt.getMeasuredHeight()) / 2;
+                    paddingTop = getPaddingTop();
+                } else if (i8 == 1) {
+                    measuredHeight = ((i6 / 2) - childAt.getMeasuredHeight()) / 2;
+                    paddingTop = getPaddingTop();
                 } else {
-                    fArr3[0] = (fArr2[0] + fArr[0]) / 2.0f;
-                    fArr3[1] = (fArr2[1] + fArr[1]) / 2.0f;
+                    measuredHeight = (i6 - childAt.getMeasuredHeight()) / 2;
+                    paddingTop = getPaddingTop();
                 }
-                if (h44Var.e0 != z) {
-                    h44Var.b = fArr2[0];
-                    h44Var.c = fArr2[1];
-                    h44Var.d = fArr[0];
-                    h44Var.e = fArr[1];
-                    h44Var.f = fArr3[0];
-                    h44Var.h = fArr3[1];
-                    this.f = !z;
-                    invalidate();
-                }
-                h44Var.e0 = z;
-                float[] fArr4 = h44Var.i0;
-                float f = fArr4[0];
-                float f2 = fArr4[1];
-                if (actionMasked == 0) {
-                    if (actionMasked != 1) {
-                        if (actionMasked == 2) {
-                            int i = this.d;
-                            if (i == 3) {
-                                float[] fArr5 = h44Var.g0;
-                                float f3 = fArr5[0];
-                                float f4 = fArr5[1];
-                                float[] fArr6 = h44Var.h0;
-                                z2 = h44Var.c(f3, f4, fArr6[0], fArr6[1], z);
-                            } else if (i != 0) {
-                                float f5 = f - h44Var.b;
-                                float f6 = f2 - h44Var.c;
-                                if (h44Var.w || Math.abs(f5) > hl.L(2.0f) || Math.abs(f6) > hl.L(2.0f)) {
-                                    if (!h44Var.w && (f44Var = h44Var.H) != null) {
-                                        f44Var.x();
-                                    }
-                                    h44Var.w = true;
-                                    hl.r(c44Var);
-                                    int[] v = h44Var.H.v(h44Var);
-                                    float a = dte.a(v[0], v[1], h44Var.b, h44Var.c);
-                                    float a2 = dte.a(v[0], v[1], f, f2);
-                                    float f7 = 0.0f;
-                                    if (a > 0.0f) {
-                                        h44Var.j(a2 / a);
-                                    }
-                                    int i2 = this.d;
-                                    if (i2 == 1) {
-                                        atan2 = Math.atan2(v[1] - f2, v[0] - f);
-                                    } else {
-                                        if (i2 == 2) {
-                                            atan2 = Math.atan2(f2 - v[1], f - v[0]);
-                                        }
-                                        h44Var.f((float) Math.toDegrees(f7));
-                                        h44Var.b = f;
-                                        h44Var.c = f2;
-                                    }
-                                    f7 = (float) atan2;
-                                    h44Var.f((float) Math.toDegrees(f7));
-                                    h44Var.b = f;
-                                    h44Var.c = f2;
-                                }
-                                z2 = true;
-                            }
-                        }
-                        z2 = false;
-                    }
-                    h44Var.d(actionMasked == 3);
-                    this.d = 0;
-                    this.f = true;
-                    invalidate();
-                    z2 = true;
-                } else {
-                    h44Var.f0 = false;
-                    int a3 = a(motionEvent.getX(), motionEvent.getY());
-                    if (a3 != 0) {
-                        this.d = a3;
-                        h44Var.b = fArr2[0];
-                        h44Var.c = fArr2[1];
-                        h44Var.f = f;
-                        h44Var.h = f2;
-                        h44Var.r = false;
-                        h44Var.s = true;
-                        if (getParent() instanceof a44) {
-                            ((a44) getParent()).invalidate();
-                        }
-                        if (a3 == 3 && (h44Var instanceof s39)) {
-                            hl.d3(c44Var, ViewConfiguration.getLongPressTimeout());
-                        }
-                        z2 = true;
-                    }
-                    z2 = false;
-                }
-                h44Var.f0 = z;
-                return !super.onTouchEvent(motionEvent) || z2;
+                int i9 = paddingTop + measuredHeight;
+                childAt.layout(measuredWidth, i9, childAt.getMeasuredWidth() + measuredWidth, childAt.getMeasuredHeight() + i9);
             }
-            h44Var.H.u(motionEvent.getRawX(1), motionEvent.getRawY(1), fArr);
         }
-        z = z3;
-        float[] fArr32 = h44Var.i0;
-        if (z) {
+        this.e = false;
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.e) {
+            return;
         }
-        if (h44Var.e0 != z) {
+        super.requestLayout();
+    }
+
+    public void setProgressBarColor(int i) {
+        RadialProgressView radialProgressView = this.c;
+        if (um8.A(radialProgressView)) {
+            radialProgressView.setProgressColor(i);
         }
-        h44Var.e0 = z;
-        float[] fArr42 = h44Var.i0;
-        float f8 = fArr42[0];
-        float f22 = fArr42[1];
-        if (actionMasked == 0) {
+    }
+
+    public void setShowAtCenter(boolean z) {
+        this.f = z ? 1 : 0;
+    }
+
+    public void setShowAtTop(boolean z) {
+        this.f = z ? 2 : 0;
+    }
+
+    public void setText(String str) {
+        this.b.setText(str);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        asb.q(textView);
+        textView.setTextColor(i);
+    }
+
+    public void setTextSize(int i) {
+        this.b.setTextSize(1, i);
+    }
+
+    public void setTopImage(int i) {
+        TextView textView = this.b;
+        if (i == 0) {
+            textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
+            return;
         }
-        h44Var.f0 = z;
-        if (super.onTouchEvent(motionEvent)) {
+        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
+        if (mutate != null) {
+            asb.x(this, mutate, brb.c7, this.a, PorterDuff.Mode.MULTIPLY);
         }
+        textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, mutate, (Drawable) null, (Drawable) null);
+        textView.setCompoundDrawablePadding(hm.L(1.0f));
     }
 }

@@ -1,72 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.view.ContextThemeWrapper;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ei1 extends RadialProgressView {
-    public final /* synthetic */ byte O;
-    public final /* synthetic */ Object P;
+public final class ei1 extends g4a {
+    public final /* synthetic */ zh1 f2;
+    public final /* synthetic */ w3a[] g2;
+    public final /* synthetic */ wi1 h2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ei1(yn5 yn5Var, Context context, byte b) {
-        super(context, null);
-        this.O = b;
-        this.P = yn5Var;
+    public ei1(wi1 wi1Var, wi1 wi1Var2, Activity activity, Integer num, int i, wqb wqbVar, int i2, int i3, zh1 zh1Var, w3a[] w3aVarArr) {
+        super(wi1Var2, activity, true, num, i, true, wqbVar, i2, i3);
+        this.h2 = wi1Var;
+        this.f2 = zh1Var;
+        this.g2 = w3aVarArr;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.O) {
-            case 3:
-                super.invalidate();
-                ad8 ad8Var = ((PhotoViewer) this.P).f0;
-                if (ad8Var != null) {
-                    ad8Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate();
-                break;
+    @Override // g4a
+    public final long getDialogId() {
+        return this.h2.a;
+    }
+
+    @Override // g4a
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
+    }
+
+    @Override // g4a
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        this.f2.a(Long.valueOf(l == null ? 0L : l.longValue()), num, tL_starGiftUnique);
+        w3a w3aVar = this.g2[0];
+        if (w3aVar != null) {
+            this.h2.R = null;
+            w3aVar.dismiss();
         }
-    }
-
-    @Override // org.telegram.ui.Components.RadialProgressView, android.view.View
-    public final void setAlpha(float f) {
-        byte b = this.O;
-        Object obj = this.P;
-        switch (b) {
-            case 0:
-                super.setAlpha(f);
-                ((gi1) obj).h.invalidate();
-                break;
-            case 1:
-                super.setAlpha(f);
-                ((xc5) obj).e.invalidate();
-                break;
-            case 2:
-                super.setAlpha(f);
-                ((cg6) obj).h.invalidate();
-                break;
-            default:
-                super.setAlpha(f);
-                ad8 ad8Var = ((PhotoViewer) obj).f0;
-                if (ad8Var != null) {
-                    ad8Var.invalidate();
-                    break;
-                }
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ei1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, vnb vnbVar) {
-        super(contextThemeWrapper, vnbVar);
-        this.O = (byte) 3;
-        this.P = photoViewer;
     }
 }

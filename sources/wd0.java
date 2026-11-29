@@ -1,42 +1,47 @@
 // default package
 
-import android.graphics.drawable.GradientDrawable;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public abstract /* synthetic */ class wd0 {
-    public static final /* synthetic */ int[] a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class wd0 extends ex5 {
+    public static final /* synthetic */ long n = fy.a.objectFieldOffset(wd0.class.getDeclaredField("_disposer$volatile"));
+    private volatile /* synthetic */ Object _disposer$volatile;
+    public final xb1 e;
+    public lq3 f;
+    public final /* synthetic */ yd0 h;
 
-    static {
-        int[] iArr = new int[GradientDrawable.Orientation.values().length];
-        a = iArr;
-        try {
-            iArr[GradientDrawable.Orientation.TOP_BOTTOM.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    public wd0(yd0 yd0Var, xb1 xb1Var) {
+        this.h = yd0Var;
+        this.e = xb1Var;
+    }
+
+    @Override // ex5
+    public final void l(Throwable th) {
+        xb1 xb1Var = this.e;
+        if (th != null) {
+            ky5 E = xb1Var.E(new er2(th, false), null);
+            if (E != null) {
+                xb1Var.e(E);
+                xd0 xd0Var = (xd0) fy.a.getObjectVolatile(this, n);
+                if (xd0Var != null) {
+                    xd0Var.b();
+                    return;
+                }
+                return;
+            }
+            return;
         }
-        try {
-            a[GradientDrawable.Orientation.TR_BL.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[GradientDrawable.Orientation.RIGHT_LEFT.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[GradientDrawable.Orientation.BR_TL.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[GradientDrawable.Orientation.BOTTOM_TOP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[GradientDrawable.Orientation.BL_TR.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[GradientDrawable.Orientation.LEFT_RIGHT.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
+        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = yd0.b;
+        yd0 yd0Var = this.h;
+        if (atomicIntegerFieldUpdater.decrementAndGet(yd0Var) == 0) {
+            bf3[] bf3VarArr = yd0Var.a;
+            ArrayList arrayList = new ArrayList(bf3VarArr.length);
+            for (bf3 bf3Var : bf3VarArr) {
+                arrayList.add(bf3Var.getCompleted());
+            }
+            xb1Var.resumeWith(arrayList);
         }
     }
 }

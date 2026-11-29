@@ -1,108 +1,70 @@
 // default package
 
+import android.view.View;
 import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class t66 implements o8a {
-    public final o8a a;
-    public final o8a b;
+public final class t66 {
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public List k;
+    public boolean l;
 
-    public t66(o8a o8aVar, o8a o8aVar2) {
-        o8aVar.getClass();
-        o8aVar2.getClass();
-        this.a = o8aVar;
-        this.b = o8aVar2;
-    }
-
-    @Override // o8a
-    public final String a() {
-        return "kotlin.collections.LinkedHashMap";
-    }
-
-    @Override // o8a
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // o8a
-    public final int d(String str) {
-        str.getClass();
-        Integer b = kdb.b(str);
-        if (b != null) {
-            return b.intValue();
+    public final void a(View view) {
+        int b;
+        int size = this.k.size();
+        View view2 = null;
+        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        for (int i2 = 0; i2 < size; i2++) {
+            View view3 = ((xa9) this.k.get(i2)).a;
+            ja9 ja9Var = (ja9) view3.getLayoutParams();
+            if (view3 != view && !ja9Var.a.j() && (b = (ja9Var.b() - this.d) * this.e) >= 0 && b < i) {
+                view2 = view3;
+                if (b == 0) {
+                    break;
+                } else {
+                    i = b;
+                }
+            }
         }
-        lq5.j(str.concat(" is not a valid map index"));
-        return 0;
-    }
-
-    @Override // o8a
-    public final nye e() {
-        return tdb.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (view2 == null) {
+            this.d = -1;
+        } else {
+            this.d = ((ja9) view2.getLayoutParams()).b();
         }
-        if (!(obj instanceof t66)) {
-            return false;
+    }
+
+    public final boolean b(ua9 ua9Var) {
+        int i = this.d;
+        return i >= 0 && i < ua9Var.b();
+    }
+
+    public final View c(vi2 vi2Var) {
+        List list = this.k;
+        if (list == null) {
+            View view = vi2Var.k(this.d, Long.MAX_VALUE).a;
+            this.d += this.e;
+            return view;
         }
-        t66 t66Var = (t66) obj;
-        return ur5.a(this.a, t66Var.a) && ur5.a(this.b, t66Var.b);
-    }
-
-    @Override // o8a
-    public final int f() {
-        return 2;
-    }
-
-    @Override // o8a
-    public final String g(int i) {
-        return String.valueOf(i);
-    }
-
-    @Override // o8a
-    public final List getAnnotations() {
-        return x24.a;
-    }
-
-    @Override // o8a
-    public final List h(int i) {
-        if (i >= 0) {
-            return x24.a;
+        int size = list.size();
+        for (int i = 0; i < size; i++) {
+            View view2 = ((xa9) this.k.get(i)).a;
+            ja9 ja9Var = (ja9) view2.getLayoutParams();
+            if (!ja9Var.a.j() && this.d == ja9Var.b()) {
+                a(view2);
+                return view2;
+            }
         }
-        bya.a(qd4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
         return null;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + 710441009) * 31);
-    }
-
-    @Override // o8a
-    public final o8a i(int i) {
-        if (i < 0) {
-            bya.a(qd4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
-            return null;
-        }
-        int i2 = i % 2;
-        if (i2 == 0) {
-            return this.a;
-        }
-        if (i2 == 1) {
-            return this.b;
-        }
-        grb.i("Unreached");
-        return null;
-    }
-
-    @Override // o8a
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final String toString() {
-        return "kotlin.collections.LinkedHashMap(" + this.a + ", " + this.b + ')';
     }
 }

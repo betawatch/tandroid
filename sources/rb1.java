@@ -1,35 +1,41 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.camera.CameraView;
+import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rb1 implements Runnable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class rb1 implements SurfaceTexture.OnFrameAvailableListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ub1 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ rb1(ub1 ub1Var, byte b) {
+    public /* synthetic */ rb1(Object obj, byte b) {
         this.a = b;
-        this.b = ub1Var;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
+    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
         byte b = this.a;
-        ub1 ub1Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                if (ub1Var.o1) {
-                    ub1Var.o1 = false;
-                    ub1Var.invalidate();
-                    break;
+                ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
+                return;
+            case 1:
+                ((vg4) obj).b(false, true, true);
+                return;
+            case 2:
+                fs9 fs9Var = (fs9) obj;
+                synchronized (fs9Var.b) {
+                    fs9Var.m = true;
+                    fs9Var.b.notifyAll();
                 }
-                break;
+                return;
             default:
-                Drawable[] drawableArr = PhotoViewer.d9;
-                ub1Var.setVisibility(8);
-                break;
+                ((SurfaceTextureHelper) obj).lambda$new$0(surfaceTexture);
+                return;
         }
     }
 }

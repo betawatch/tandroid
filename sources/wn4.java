@@ -1,13 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class wn4 {
-    public final fx3 a;
-    public boolean b = false;
-    public final eb3 c = new eb3();
+import org.telegram.tgnet.TLObject;
 
-    public wn4(fx3 fx3Var) {
-        this.a = fx3Var;
+/* loaded from: classes.dex */
+public final class wn4 extends gy2 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ nz6 c;
+    public nz6 d;
+    public qn4 e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wn4(nz6 nz6Var, fy2 fy2Var) {
+        super(fy2Var);
+        this.c = nz6Var;
+    }
+
+    @Override // qg0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.j(null, this);
     }
 }

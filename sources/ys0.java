@@ -1,48 +1,147 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.view.View;
+import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ys0 extends nic {
-    public final zs0[] a = new zs0[3];
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ h79 c;
-    public final /* synthetic */ at0 d;
+public final /* synthetic */ class ys0 implements RequestDelegate {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-    public ys0(at0 at0Var, Context context, h79 h79Var) {
-        this.d = at0Var;
-        this.b = context;
-        this.c = h79Var;
+    public /* synthetic */ ys0(int i, ie ieVar, Context context, long j, wqb wqbVar, bv0 bv0Var, p pVar) {
+        this.b = i;
+        this.d = ieVar;
+        this.e = context;
+        this.c = j;
+        this.f = wqbVar;
+        this.g = bv0Var;
+        this.h = pVar;
     }
 
-    @Override // nic
-    public final void b(View view, int i, int i2) {
-        this.c.M(view);
-    }
-
-    @Override // nic
-    public final View d(int i) {
-        zs0[] zs0VarArr = this.a;
-        if (zs0VarArr[i] == null) {
-            zs0VarArr[i] = new zs0(this.d, this.b, i);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.h;
+        Object obj2 = this.g;
+        Object obj3 = this.e;
+        Object obj4 = this.f;
+        Object obj5 = this.d;
+        switch (b) {
+            case 0:
+                hm.c3(new bt0(tLObject, this.b, (ie) obj5, (Context) obj3, this.c, (wqb) obj4, (bv0) obj2, (p) obj));
+                break;
+            case 1:
+                hm.c3(new bt0(this.b, tL_error, (rt0) obj5, (TLRPC.TL_inputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj4, (vz) obj2, (e) obj, this.c));
+                break;
+            case 2:
+                db5 db5Var = (db5) obj5;
+                HashSet hashSet = (HashSet) obj3;
+                AtomicInteger atomicInteger = (AtomicInteger) obj4;
+                be2 be2Var = (be2) obj2;
+                String str = (String) obj;
+                boolean z = tLObject instanceof TLRPC.Updates;
+                long j = this.c;
+                if (z) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    ye7.t1(db5Var.a).Z3(updates, false);
+                    hm.c3(new ag2(db5Var, updates, j, (byte) 24));
+                } else {
+                    db5Var.getClass();
+                    if (tL_error != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(tL_error.text)) {
+                        hashSet.add(Long.valueOf(j));
+                    }
+                }
+                if (atomicInteger.incrementAndGet() == i && !hashSet.isEmpty()) {
+                    hm.c3(new y75(db5Var, hashSet, be2Var, str, (byte) 1));
+                    break;
+                }
+                break;
+            case 3:
+                String str2 = LaunchActivity.C1;
+                hm.c3(new bt0((LaunchActivity) obj5, tLObject, this.b, (String) obj3, (String) obj4, (TLRPC.User) obj2, (String) obj, this.c));
+                break;
+            default:
+                Activity activity = (Activity) obj5;
+                wqb wqbVar = (wqb) obj4;
+                byte[] bArr = (byte[]) obj3;
+                zv1 zv1Var = (zv1) obj2;
+                s67 s67Var = (s67) obj;
+                if (tLObject == null) {
+                    if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                        hm.d3(new xd9(zv1Var, activity, wqbVar, s67Var, (byte) 1), 200L);
+                        break;
+                    }
+                } else if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption)) {
+                    if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported)) {
+                        if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
+                            hm.d3(new tm1(zv1Var, i, s67Var), 200L);
+                            break;
+                        }
+                    } else {
+                        hm.d3(new xd9(zv1Var, activity, wqbVar, s67Var, (byte) 0), 200L);
+                        break;
+                    }
+                } else {
+                    hm.c3(new qr6(tLObject, (Object) activity, (Object) wqbVar, this.c, (Object) bArr, (Object) zv1Var, (Object) s67Var, (byte) 4));
+                    break;
+                }
+                break;
         }
-        return zs0VarArr[i];
     }
 
-    @Override // nic
-    public final int e() {
-        return this.a.length;
+    public /* synthetic */ ys0(int i, rt0 rt0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, vz vzVar, e eVar, long j) {
+        this.b = i;
+        this.d = rt0Var;
+        this.e = tL_inputCheckPasswordSRP;
+        this.f = twoStepVerificationActivity;
+        this.g = vzVar;
+        this.h = eVar;
+        this.c = j;
     }
 
-    @Override // nic
-    public final CharSequence g(int i) {
-        return ob6.M0(i == 1 ? 2131744576 : i == 2 ? 2131744575 : 2131744577, null);
+    public /* synthetic */ ys0(db5 db5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, be2 be2Var, String str) {
+        this.d = db5Var;
+        this.c = j;
+        this.e = hashSet;
+        this.f = atomicInteger;
+        this.b = i;
+        this.g = be2Var;
+        this.h = str;
     }
 
-    @Override // nic
-    public final int h(int i) {
-        return i;
+    public /* synthetic */ ys0(Activity activity, wqb wqbVar, long j, byte[] bArr, zv1 zv1Var, s67 s67Var, int i) {
+        this.d = activity;
+        this.f = wqbVar;
+        this.c = j;
+        this.e = bArr;
+        this.g = zv1Var;
+        this.h = s67Var;
+        this.b = i;
+    }
+
+    public /* synthetic */ ys0(LaunchActivity launchActivity, int i, String str, String str2, TLRPC.User user, String str3, long j) {
+        this.d = launchActivity;
+        this.b = i;
+        this.e = str;
+        this.f = str2;
+        this.g = user;
+        this.h = str3;
+        this.c = j;
     }
 }

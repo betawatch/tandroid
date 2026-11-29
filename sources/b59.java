@@ -1,18 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class b59 extends Exception {
-    public static final boolean a;
-    public static final StackTraceElement[] b;
+import java.io.InputStream;
 
-    static {
-        a = System.getProperty("surefire.test.class.path") != null;
-        b = new StackTraceElement[0];
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class b59 extends i61 {
+    public final long d;
+
+    public b59(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
     }
 
-    @Override // java.lang.Throwable
-    public final synchronized Throwable fillInStackTrace() {
-        return null;
+    public final long e() {
+        return this.d - this.b;
+    }
+
+    @Override // i61, java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = i2 + j;
+        long j3 = this.d;
+        if (j2 <= j3 || (i2 = (int) (j3 - j)) != 0) {
+            return super.read(bArr, i, i2);
+        }
+        return -1;
+    }
+
+    @Override // i61, java.io.FilterInputStream, java.io.InputStream
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = j2 + j;
+        long j4 = this.d;
+        if (j3 > j4) {
+            j = (int) (j4 - j2);
+        }
+        return super.skip(j);
+    }
+
+    @Override // i61, java.io.FilterInputStream, java.io.InputStream
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
+        }
+        return super.read();
     }
 }

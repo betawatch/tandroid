@@ -1,37 +1,49 @@
 // default package
 
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.widget.TextView;
+import j$.util.Objects;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class jp {
-    public final TextView a;
-    public final aj3 b;
+public final class jp extends qn5 {
+    public final String b;
+    public final String c;
+    public final short d;
+    public final byte[] e;
 
-    public jp(TextView textView) {
-        this.a = textView;
-        this.b = new aj3(textView);
+    /* JADX WARN: Multi-variable type inference failed */
+    public jp(int i, String str, String str2, byte[] bArr) {
+        super("APIC");
+        this.b = str;
+        this.c = str2;
+        this.d = i;
+        this.e = bArr;
     }
 
-    public final void a(AttributeSet attributeSet, int i) {
-        TypedArray obtainStyledAttributes = this.a.getContext().obtainStyledAttributes(attributeSet, w19.i, i, 0);
-        try {
-            boolean z = obtainStyledAttributes.hasValue(14) ? obtainStyledAttributes.getBoolean(14, true) : true;
-            obtainStyledAttributes.recycle();
-            c(z);
-        } catch (Throwable th) {
-            obtainStyledAttributes.recycle();
-            throw th;
+    @Override // qn5, wh7
+    public final void b(jv6 jv6Var) {
+        jv6Var.a(this.d, this.e);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || jp.class != obj.getClass()) {
+            return false;
+        }
+        jp jpVar = (jp) obj;
+        return this.d == jpVar.d && this.b.equals(jpVar.b) && Objects.equals(this.c, jpVar.c) && Arrays.equals(this.e, jpVar.e);
     }
 
-    public final void b(boolean z) {
-        ((vje) this.b.b).b(z);
+    public final int hashCode() {
+        int j = ht2.j((527 + this.d) * 31, 31, this.b);
+        String str = this.c;
+        return Arrays.hashCode(this.e) + ((j + (str != null ? str.hashCode() : 0)) * 31);
     }
 
-    public final void c(boolean z) {
-        ((vje) this.b.b).c(z);
+    @Override // qn5
+    public final String toString() {
+        return this.a + ": mimeType=" + this.b + ", description=" + this.c;
     }
 }

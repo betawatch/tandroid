@@ -1,48 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class jvc implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ lvc b;
-    public final /* synthetic */ kvc c;
-    public final /* synthetic */ avc d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ kfc c;
+    public final /* synthetic */ TL_wallet.walletTransaction d;
+    public final /* synthetic */ String e;
 
-    public /* synthetic */ jvc(lvc lvcVar, avc avcVar, kvc kvcVar) {
-        this.b = lvcVar;
-        this.d = avcVar;
-        this.c = kvcVar;
+    public /* synthetic */ jvc(WalletEngine2 walletEngine2, kfc kfcVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = kfcVar;
+        this.d = wallettransaction;
+        this.e = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        avc avcVar = this.d;
-        kvc kvcVar = this.c;
-        lvc lvcVar = this.b;
+        String str = this.e;
+        TL_wallet.walletTransaction wallettransaction = this.d;
+        kfc kfcVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                if (avcVar == null) {
-                    if (kvcVar.e == null) {
-                        lvcVar.e(kvcVar);
-                        break;
-                    } else {
-                        lvcVar.c(kvcVar);
-                        break;
-                    }
-                } else {
-                    lvcVar.a(kvcVar, avcVar);
-                    break;
-                }
+                walletEngine2.lambda$emulateRotateKey$32(kfcVar, wallettransaction, str);
+                break;
             default:
-                lvcVar.a(kvcVar, avcVar);
+                walletEngine2.lambda$previewTonConnect$1(kfcVar, wallettransaction, str);
                 break;
         }
-    }
-
-    public /* synthetic */ jvc(lvc lvcVar, kvc kvcVar, avc avcVar) {
-        this.b = lvcVar;
-        this.c = kvcVar;
-        this.d = avcVar;
     }
 }

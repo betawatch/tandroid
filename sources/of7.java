@@ -1,32 +1,148 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class of7 {
-    public final long a;
-    public final String b;
-    public final String c;
-    public final mf7 d;
-    public final String e;
-    public final String f;
-    public final byte g;
-    public final int h;
-    public final String i;
-    public final String j;
-    public final String k;
+import android.graphics.Typeface;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public of7(long j, String str, String str2, mf7 mf7Var, String str3, String str4, int i, int i2, String str5, String str6, String str7) {
-        this.a = j;
-        this.b = str;
-        this.c = str2;
-        this.d = mf7Var;
-        this.e = str3;
-        this.f = str4;
-        this.g = i;
-        this.h = i2;
-        this.i = str5;
-        this.j = str6;
-        this.k = str7;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class of7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nh7 b;
+    public final /* synthetic */ TLRPC.EncryptedChat c;
+
+    public /* synthetic */ of7(nh7 nh7Var, TLRPC.EncryptedChat encryptedChat, byte b) {
+        this.a = b;
+        this.b = nh7Var;
+        this.c = encryptedChat;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte[] bArr;
+        byte b = this.a;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        TLRPC.EncryptedChat encryptedChat = this.c;
+        nh7 nh7Var = this.b;
+        try {
+            try {
+                switch (b) {
+                    case 0:
+                        try {
+                            try {
+                                sQLitePreparedStatement = nh7Var.b.executeFast("UPDATE enc_chats SET ttl = ? WHERE uid = ?");
+                                sQLitePreparedStatement.bindInteger(1, encryptedChat.ttl);
+                                sQLitePreparedStatement.bindInteger(2, encryptedChat.id);
+                                sQLitePreparedStatement.step();
+                            } catch (Exception e) {
+                                nh7Var.p(e, true);
+                                if (sQLitePreparedStatement == null) {
+                                    return;
+                                }
+                            }
+                            sQLitePreparedStatement.dispose();
+                            return;
+                        } catch (Throwable th) {
+                            if (sQLitePreparedStatement != null) {
+                                sQLitePreparedStatement.dispose();
+                            }
+                            throw th;
+                        }
+                    case 1:
+                        try {
+                            byte[] bArr2 = encryptedChat.key_hash;
+                            if ((bArr2 == null || bArr2.length < 16) && (bArr = encryptedChat.auth_key) != null) {
+                                Typeface typeface = hm.a;
+                                byte[] bArr3 = new byte[16];
+                                System.arraycopy(Utilities.n(bArr), 0, bArr3, 0, 16);
+                                encryptedChat.key_hash = bArr3;
+                            }
+                            sQLitePreparedStatement = nh7Var.b.executeFast("UPDATE enc_chats SET data = ?, g = ?, authkey = ?, ttl = ?, layer = ?, seq_in = ?, seq_out = ?, use_count = ?, exchange_id = ?, key_date = ?, fprint = ?, fauthkey = ?, khash = ?, in_seq_no = ?, admin_id = ?, mtproto_seq = ? WHERE uid = ?");
+                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(encryptedChat.getObjectSize());
+                            byte[] bArr4 = encryptedChat.a_or_b;
+                            NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(bArr4 != null ? bArr4.length : 1);
+                            byte[] bArr5 = encryptedChat.auth_key;
+                            NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(bArr5 != null ? bArr5.length : 1);
+                            byte[] bArr6 = encryptedChat.future_auth_key;
+                            NativeByteBuffer nativeByteBuffer4 = new NativeByteBuffer(bArr6 != null ? bArr6.length : 1);
+                            byte[] bArr7 = encryptedChat.key_hash;
+                            NativeByteBuffer nativeByteBuffer5 = new NativeByteBuffer(bArr7 != null ? bArr7.length : 1);
+                            encryptedChat.serializeToStream(nativeByteBuffer);
+                            sQLitePreparedStatement.bindByteBuffer(1, nativeByteBuffer);
+                            byte[] bArr8 = encryptedChat.a_or_b;
+                            if (bArr8 != null) {
+                                nativeByteBuffer2.writeBytes(bArr8);
+                            }
+                            byte[] bArr9 = encryptedChat.auth_key;
+                            if (bArr9 != null) {
+                                nativeByteBuffer3.writeBytes(bArr9);
+                            }
+                            byte[] bArr10 = encryptedChat.future_auth_key;
+                            if (bArr10 != null) {
+                                nativeByteBuffer4.writeBytes(bArr10);
+                            }
+                            byte[] bArr11 = encryptedChat.key_hash;
+                            if (bArr11 != null) {
+                                nativeByteBuffer5.writeBytes(bArr11);
+                            }
+                            sQLitePreparedStatement.bindByteBuffer(2, nativeByteBuffer2);
+                            sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer3);
+                            sQLitePreparedStatement.bindInteger(4, encryptedChat.ttl);
+                            sQLitePreparedStatement.bindInteger(5, encryptedChat.layer);
+                            sQLitePreparedStatement.bindInteger(6, encryptedChat.seq_in);
+                            sQLitePreparedStatement.bindInteger(7, encryptedChat.seq_out);
+                            sQLitePreparedStatement.bindInteger(8, (encryptedChat.key_use_count_in << 16) | encryptedChat.key_use_count_out);
+                            sQLitePreparedStatement.bindLong(9, encryptedChat.exchange_id);
+                            sQLitePreparedStatement.bindInteger(10, encryptedChat.key_create_date);
+                            sQLitePreparedStatement.bindLong(11, encryptedChat.future_key_fingerprint);
+                            sQLitePreparedStatement.bindByteBuffer(12, nativeByteBuffer4);
+                            sQLitePreparedStatement.bindByteBuffer(13, nativeByteBuffer5);
+                            sQLitePreparedStatement.bindInteger(14, encryptedChat.in_seq_no);
+                            sQLitePreparedStatement.bindLong(15, encryptedChat.admin_id);
+                            sQLitePreparedStatement.bindInteger(16, encryptedChat.mtproto_seq);
+                            sQLitePreparedStatement.bindInteger(17, encryptedChat.id);
+                            sQLitePreparedStatement.step();
+                            nativeByteBuffer.reuse();
+                            nativeByteBuffer2.reuse();
+                            nativeByteBuffer3.reuse();
+                            nativeByteBuffer4.reuse();
+                            nativeByteBuffer5.reuse();
+                        } catch (Exception e2) {
+                            nh7Var.p(e2, true);
+                            if (sQLitePreparedStatement == null) {
+                                return;
+                            }
+                        }
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    default:
+                        try {
+                            sQLitePreparedStatement = nh7Var.b.executeFast("UPDATE enc_chats SET layer = ? WHERE uid = ?");
+                            sQLitePreparedStatement.bindInteger(1, encryptedChat.layer);
+                            sQLitePreparedStatement.bindInteger(2, encryptedChat.id);
+                            sQLitePreparedStatement.step();
+                        } catch (Exception e3) {
+                            nh7Var.p(e3, true);
+                            if (sQLitePreparedStatement == null) {
+                                return;
+                            }
+                        }
+                        sQLitePreparedStatement.dispose();
+                        return;
+                }
+            } catch (Throwable th2) {
+                if (sQLitePreparedStatement != null) {
+                    sQLitePreparedStatement.dispose();
+                }
+                throw th2;
+            }
+        } catch (Throwable th3) {
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th3;
+        }
     }
 }

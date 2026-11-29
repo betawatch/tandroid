@@ -1,56 +1,236 @@
 // default package
 
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import android.view.MenuItem;
+import java.io.File;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class k13 implements Runnable {
+public final /* synthetic */ class k13 implements Comparator {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ h23 b;
 
-    public /* synthetic */ k13(h23 h23Var, byte b) {
+    public /* synthetic */ k13(byte b) {
         this.a = b;
-        this.b = h23Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        h23 h23Var = this.b;
-        switch (b) {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        long[] jArr;
+        long[] jArr2;
+        jw7 jw7Var;
+        jw7 a;
+        int i;
+        int i2;
+        switch (this.a) {
             case 0:
-                h23Var.B(new v03((CharSequence) null, (byte) 2));
-                break;
+                return ((File) obj2).getName().compareTo(((File) obj).getName());
             case 1:
-                h23Var.B(new v03((CharSequence) null, (byte) 2));
-                break;
+                String name = ((File) obj).getName();
+                byte b = l13.f;
+                return name.substring(0, b).compareTo(((File) obj2).getName().substring(0, b));
             case 2:
-                h23Var.onResult(null);
-                break;
+                rr3 rr3Var = (rr3) obj;
+                rr3 rr3Var2 = (rr3) obj2;
+                int x = sr3.x(8);
+                int i3 = 0;
+                boolean z = false;
+                boolean z2 = false;
+                while (true) {
+                    int[] iArr = rr3Var.a;
+                    jArr = rr3Var.b;
+                    if (i3 < iArr.length) {
+                        int i4 = iArr[i3];
+                        z = z;
+                        if ((i4 & 4) != 0) {
+                            z = true;
+                        }
+                        z2 = z2;
+                        if ((i4 & 8) != 0) {
+                            z2 = true;
+                        }
+                        if (!z || !z2) {
+                            i3++;
+                            z = z;
+                            z2 = z2;
+                        }
+                    }
+                }
+                int i5 = 0;
+                boolean z3 = false;
+                boolean z4 = false;
+                while (true) {
+                    int[] iArr2 = rr3Var2.a;
+                    jArr2 = rr3Var2.b;
+                    if (i5 < iArr2.length) {
+                        int i6 = iArr2[i5];
+                        z3 = z3;
+                        if ((i6 & 4) != 0) {
+                            z3 = true;
+                        }
+                        z4 = z4;
+                        if ((i6 & 8) != 0) {
+                            z4 = true;
+                        }
+                        if (!z3 || !z4) {
+                            i5++;
+                            z3 = z3;
+                            z4 = z4;
+                        }
+                    }
+                }
+                long j = (z ? jArr[1] : 0L) + (z2 ? jArr[x] : 0L) + (rr3Var.e ? 1L : 0L);
+                long j2 = (z3 ? jArr2[1] : 0L) + (z4 ? jArr2[x] : 0L) + (rr3Var2.e ? 1L : 0L);
+                if (j > j2) {
+                    return 1;
+                }
+                return j < j2 ? -1 : 0;
             case 3:
-                CredentialProviderPlayServicesImpl.onCreateCredential$lambda$5$lambda$4(h23Var);
-                break;
+                return Long.compare(((ea3) obj2).c, ((ea3) obj).c);
             case 4:
-                CredentialProviderPlayServicesImpl.onGetCredential$lambda$3$lambda$2(h23Var);
-                break;
+                Integer num = (Integer) obj;
+                Integer num2 = (Integer) obj2;
+                if (num.intValue() == -1) {
+                    return num2.intValue() == -1 ? 0 : -1;
+                }
+                if (num2.intValue() != -1) {
+                    return num.intValue() - num2.intValue();
+                }
+                return 1;
             case 5:
-                CredentialProviderPlayServicesImpl.onGetCredential$lambda$1$lambda$0(h23Var);
-                break;
+                return Integer.compare(((me3) ((List) obj).get(0)).f, ((me3) ((List) obj2).get(0)).f);
             case 6:
-                h23Var.onResult(null);
-                break;
+                List list = (List) obj;
+                List list2 = (List) obj2;
+                byte b2 = 9;
+                byte b3 = 10;
+                return tq2.f(te3.c((te3) Collections.max(list, new k13(b2)), (te3) Collections.max(list2, new k13(b2)))).a(list.size(), list2.size()).b((te3) Collections.max(list, new k13(b3)), (te3) Collections.max(list2, new k13(b3)), new k13(b3)).e();
             case 7:
-                CredentialProviderPlayServicesImpl.onClearCredential$lambda$7$lambda$6(h23Var);
-                break;
+                return ((le3) Collections.max((List) obj)).compareTo((le3) Collections.max((List) obj2));
             case 8:
-                h23Var.onResult(null);
-                break;
+                return ((qe3) ((List) obj).get(0)).compareTo((qe3) ((List) obj2).get(0));
             case 9:
-                h23Var.B(new xu4("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                return te3.c((te3) obj, (te3) obj2);
+            case 10:
+                te3 te3Var = (te3) obj;
+                te3 te3Var2 = (te3) obj2;
+                boolean z5 = te3Var.e;
+                int i7 = te3Var.s;
+                if (z5 && te3Var.n) {
+                    a = ue3.l;
+                    jw7Var = a;
+                } else {
+                    jw7 jw7Var2 = ue3.l;
+                    jw7Var = jw7Var2;
+                    a = jw7Var2.a();
+                }
+                boolean z6 = te3Var.f.F;
+                vq2 vq2Var = vq2.a;
+                if (z6) {
+                    vq2Var = vq2Var.b(Integer.valueOf(i7), Integer.valueOf(te3Var2.s), jw7Var.a());
+                }
+                vq2 b4 = vq2Var.c(te3Var.P, te3Var2.P).b(Integer.valueOf(te3Var.w), Integer.valueOf(te3Var2.w), a);
+                if (te3Var.L && te3Var.N) {
+                    b4 = b4.a(te3Var.O, te3Var2.O);
+                }
+                return b4.c(te3Var.M, te3Var2.M).b(Integer.valueOf(i7), Integer.valueOf(te3Var2.s), a).e();
+            case 11:
+                i = ((xh3) obj2).b;
+                i2 = ((xh3) obj).b;
                 break;
+            case 12:
+                long j3 = aec.h(((Integer) obj).intValue()).Z;
+                long j4 = aec.h(((Integer) obj2).intValue()).Z;
+                if (j3 <= j4) {
+                    return j3 < j4 ? -1 : 0;
+                }
+                return 1;
+            case 13:
+                int i8 = ((zm3) obj).b;
+                int i9 = ((zm3) obj2).b;
+                if (i8 >= i9) {
+                    return i8 > i9 ? -1 : 0;
+                }
+                return 1;
+            case 14:
+                HashMap hashMap = uw3.h;
+                Integer num3 = (Integer) hashMap.get((String) obj);
+                Integer num4 = (Integer) hashMap.get((String) obj2);
+                if (num3 == null) {
+                    num3 = r5;
+                }
+                r5 = num4 != null ? num4 : 0;
+                if (num3.intValue() > r5.intValue()) {
+                    return -1;
+                }
+                return num3.intValue() >= r5.intValue() ? 0 : 1;
+            case 15:
+                l79 l79Var = (l79) obj2;
+                String str = ((l79) obj).f;
+                int i10 = (str == null || !str.equals("❤")) ? 0 : -1;
+                String str2 = l79Var.f;
+                return i10 - ((str2 == null || !str2.equals("❤")) ? 0 : -1);
+            case 16:
+                return Float.compare(((float[]) obj)[0], ((float[]) obj2)[0]);
+            case 17:
+                long j5 = ((ic4) obj).a;
+                long j6 = ((ic4) obj2).a;
+                if (j5 <= j6) {
+                    return j5 < j6 ? -1 : 0;
+                }
+                return 1;
+            case 18:
+                return ((MenuItem) obj).getOrder() - ((MenuItem) obj2).getOrder();
+            case 19:
+                List list3 = on4.r;
+                return (list3.contains(Integer.valueOf(((MenuItem) obj).getItemId())) ? 1 : 0) - (list3.contains(Integer.valueOf(((MenuItem) obj2).getItemId())) ? 1 : 0);
+            case 20:
+                byte[] bArr = (byte[]) obj;
+                byte[] bArr2 = (byte[]) obj2;
+                if (bArr.length != bArr2.length) {
+                    return bArr.length - bArr2.length;
+                }
+                for (int i11 = 0; i11 < bArr.length; i11++) {
+                    byte b5 = bArr[i11];
+                    byte b6 = bArr2[i11];
+                    if (b5 != b6) {
+                        return b5 - b6;
+                    }
+                }
+                return 0;
+            case 21:
+                return ou4.a((ou4) obj, (ou4) obj2);
+            case 22:
+                return Long.compare(((ou4) obj).b(), ((ou4) obj2).b());
+            case 23:
+                return Integer.compare(((u45) obj2).b, ((u45) obj).b);
+            case 24:
+                return Integer.compare(((TL_wallet.walletTransaction) obj2).date, ((TL_wallet.walletTransaction) obj).date);
+            case 25:
+                return ((ri5) obj).a.compareTo(((ri5) obj2).a);
+            case 26:
+                int i12 = ((ow2) obj).l;
+                int i13 = ((ow2) obj2).l;
+                if (i12 > i13) {
+                    return -1;
+                }
+                return i12 >= i13 ? 0 : 1;
+            case 27:
             default:
-                h23Var.B(new xu4("No provider data returned.", (byte) 2));
+                i = ((nb6) obj2).c;
+                i2 = ((nb6) obj).c;
                 break;
+            case 28:
+                return (int) (((TL_phone.groupCallDonor) obj2).stars - ((TL_phone.groupCallDonor) obj).stars);
         }
+        return i - i2;
+    }
+
+    public /* synthetic */ k13(ob6 ob6Var, byte b) {
+        this.a = b;
     }
 }

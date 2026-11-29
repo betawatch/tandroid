@@ -1,31 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class fu1 extends l01 {
-    public final /* synthetic */ wb2 d;
-    public final /* synthetic */ ju1 e;
+public final class fu1 extends op0 {
+    public final /* synthetic */ iu1 f;
 
-    public fu1(ju1 ju1Var, wb2 wb2Var) {
-        this.e = ju1Var;
-        this.d = wb2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fu1(iu1 iu1Var, Context context, int i, wqb wqbVar) {
+        super(i, wqbVar, context);
+        this.f = iu1Var;
     }
 
-    @Override // l01
-    public final void c(boolean z) {
-        if (z) {
-            return;
-        }
-        hl.d3(new zo1(this.e.a, (byte) 7), 250L);
-    }
-
-    @Override // l01
-    public final void d() {
-        zu1 zu1Var = this.e.a;
-        wb2 wb2Var = this.d;
-        zu1Var.lc = wb2Var.getMessageObject().e1();
-        zu1Var.mc = 2;
-        zu1Var.nc = null;
-        wb2Var.invalidate();
+    @Override // op0
+    public final int getSideMenuWidth() {
+        zv1 zv1Var = this.f.R;
+        int i = zv1.Dd;
+        return zv1Var.o7();
     }
 }

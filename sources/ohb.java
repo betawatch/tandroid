@@ -1,49 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ohb implements ska, s84 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ thb b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public class ohb extends ab3 {
+    public long r;
 
-    public /* synthetic */ ohb(thb thbVar, byte b) {
-        this.a = b;
-        this.b = thbVar;
-    }
-
-    @Override // ska
-    public final int c() {
-        return this.b.b0;
-    }
-
-    @Override // s84
-    public final void t(int i, float f, float f2, t84 t84Var) {
-        byte b = this.a;
-        thb thbVar = this.b;
-        switch (b) {
-            case 1:
-                thbVar.H0();
-                break;
-            case 2:
-                thbVar.H0();
-                break;
-            default:
-                thbVar.X.setAlpha(f);
-                break;
-        }
-    }
-
-    @Override // s84
-    public final void v0(float f, int i) {
-        byte b = this.a;
-    }
-
-    private final void a(float f, int i) {
-    }
-
-    private final void b(float f, int i) {
-    }
-
-    private final void d(float f, int i) {
+    public ohb() {
+        super(1, 0);
     }
 }

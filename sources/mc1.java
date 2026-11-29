@@ -1,8 +1,94 @@
 // default package
 
-import android.app.Service;
+import android.animation.ObjectAnimator;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class mc1 extends Service {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class mc1 implements TextWatcher {
+    public int a;
+    public boolean b;
+    public final /* synthetic */ rc1 c;
+
+    public mc1(rc1 rc1Var) {
+        this.c = rc1Var;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        rc1 rc1Var = this.c;
+        jc1 jc1Var = rc1Var.d0;
+        jo joVar = rc1Var.w;
+        rc1Var.x = Character.codePointCount(editable, 0, editable.length());
+        int captionLimit = rc1Var.getCaptionLimit();
+        int i = rc1Var.x;
+        String valueOf = i + 25 > captionLimit ? String.valueOf(captionLimit - i) : null;
+        joVar.a();
+        joVar.setText(valueOf);
+        joVar.setTextColor(rc1Var.x >= captionLimit ? -1280137 : -1);
+        if (rc1Var.x > captionLimit && !aec.h(rc1Var.V).p() && rc1Var.x < rc1Var.getCaptionPremiumLimit() && rc1Var.x > this.a && (rc1Var.e() || ye7.t1(rc1Var.V).N3())) {
+            int i2 = -rc1Var.O;
+            rc1Var.O = i2;
+            hm.A3(i2, joVar, null);
+            xx0.E.a();
+        }
+        int i3 = rc1Var.x;
+        this.a = i3;
+        boolean z = i3 > captionLimit;
+        if (z != this.b) {
+            rc1Var.q(z);
+        }
+        this.b = z;
+        if (!rc1Var.W) {
+            hm.r(jc1Var);
+            hm.d3(jc1Var, 1500L);
+        }
+        rc1Var.W = false;
+        hm.c3(new vs0(this, (byte) 20));
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        rc1 rc1Var = this.c;
+        ObjectAnimator objectAnimator = rc1Var.g0;
+        if (objectAnimator == null || !objectAnimator.isRunning()) {
+            rc1Var.b0 = rc1Var.f.getEditText().getScrollY();
+            rc1Var.a0 = true;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        rc1 rc1Var = this.c;
+        lc1 lc1Var = rc1Var.f;
+        if (lc1Var.getEditText().h) {
+            return;
+        }
+        if (rc1Var.N == null) {
+            nc1 nc1Var = new nc1(rc1Var, rc1Var.getContext(), rc1Var.y, LaunchActivity.Q(), new f73(), (byte) 0);
+            rc1Var.N = nc1Var;
+            rc1Var.U = new xm0(rc1Var.P, nc1Var, 0, false);
+            rc1Var.N.p(new rk6(rc1Var, (byte) 13));
+            lm0 lm0Var = rc1Var.h0;
+            if (lm0Var != null) {
+                nc1 nc1Var2 = rc1Var.N;
+                jm0 c = lm0Var.c(nc1Var2, null, false);
+                c.q(swd.i(rc1Var.a));
+                nc1Var2.setBackgroundDrawable(c);
+            }
+            rc1Var.b.addView(rc1Var.N, dve.e(-1, -1, 83));
+            rc1Var.w();
+        }
+        if (rc1Var.N.getAdapter() != null) {
+            p37 adapter = rc1Var.N.getAdapter();
+            ye7.t1(rc1Var.V).Y1(Long.valueOf(rc1Var.y));
+            TLRPC.Chat N0 = ye7.t1(rc1Var.V).N0(Long.valueOf(-rc1Var.y));
+            adapter.getClass();
+            adapter.m0 = N0;
+            rc1Var.N.getAdapter().U(charSequence, lc1Var.getEditText().getSelectionStart(), null, false, false);
+        }
+    }
 }

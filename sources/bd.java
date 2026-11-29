@@ -1,69 +1,110 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_agent;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class bd extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
+public final class bd extends ec {
+    public final xc E;
+    public String F;
+    public final ArrayList G;
+    public String H;
+    public String I;
+    public boolean J;
+    public boolean K;
+    public int L;
+    public String M;
+    public final ArrayList N;
+    public String O;
+    public boolean P;
+    public final ArrayList Q;
+    public final c1 R;
+    public final ArrayList S;
+    public final nc y;
 
-    public bd(Context context, vnb vnbVar) {
-        super(context);
-        int i = aob.I5;
-        Drawable f0 = aob.f0(aob.v0(i, vnbVar), 2, -1);
-        uob M = yob.M(i);
-        setBackground(f0);
-        yob.j(this, f0, null, M, vnbVar);
-        setPadding(hl.L(23.0f), 0, hl.L(23.0f), 0);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        yob.s(imageView, aob.J5, vnbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, tre.e(-2, 40, (ob6.a0 ? 5 : 3) | 16));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        yob.X(textView, aob.j5, vnbVar);
-        textView.setTextSize(1, 16.0f);
-        addView(textView, tre.e(-2, -2, (ob6.a0 ? 5 : 3) | 16));
+    public bd(int i, View view, hn2 hn2Var, wqb wqbVar) {
+        super(i, view, hn2Var, wqbVar);
+        this.G = new ArrayList();
+        this.H = "";
+        this.L = -1;
+        this.N = new ArrayList();
+        this.Q = new ArrayList();
+        this.R = new c1(this, (byte) 8);
+        this.S = new ArrayList();
+        this.y = nc.c(i);
+        xc xcVar = new xc(this, view.getContext());
+        this.E = xcVar;
+        this.f.a(xcVar, dve.o(op7.m4, -2));
     }
 
-    public final void a(int i, CharSequence charSequence) {
-        TextView textView = this.a;
-        textView.setText(charSequence);
-        ImageView imageView = this.b;
-        if (i == 0) {
-            imageView.setVisibility(4);
-            textView.setPadding(0, 0, 0, 0);
-        } else {
-            imageView.setImageResource(i);
-            imageView.setVisibility(0);
-            textView.setPadding(ob6.a0 ? 0 : hl.L(56.0f), 0, ob6.a0 ? hl.L(56.0f) : 0, 0);
+    public static TL_agent.agentModel f(String str, ArrayList arrayList) {
+        for (int i = 0; i < arrayList.size(); i++) {
+            if (TextUtils.equals(((TL_agent.agentModel) arrayList.get(i)).id, str)) {
+                return (TL_agent.agentModel) arrayList.get(i);
+            }
         }
+        return null;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(48.0f), TLObject.FLAG_30));
+    @Override // m47
+    public final int getMenuAnchorTint() {
+        int i = uc.h;
+        return brb.p1(0.06f, brb.v0(brb.Le, this.d));
     }
 
-    public void setGravity(int i) {
-        this.a.setGravity(i);
+    @Override // m47
+    public final int getMenuDimAlpha() {
+        return 51;
     }
 
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
+    public final void k(boolean z) {
+        String str;
+        xc xcVar = this.E;
+        byte b = 0;
+        if (z) {
+            hm.r(this.R);
+            if (this.L >= 0) {
+                ConnectionsManager.getInstance(this.a).cancelRequest(this.L, true);
+                this.L = -1;
+            }
+            ArrayList arrayList = this.G;
+            arrayList.clear();
+            this.I = null;
+            this.J = false;
+            this.K = false;
+            if (TextUtils.isEmpty(this.H)) {
+                ArrayList arrayList2 = this.N;
+                if (!arrayList2.isEmpty()) {
+                    arrayList.addAll(arrayList2);
+                    this.I = this.O;
+                    this.J = this.P;
+                    xcVar.c();
+                    return;
+                }
+            }
+        }
+        if (this.K || this.J || (str = this.F) == null) {
+            return;
+        }
+        this.K = true;
+        String str2 = this.H;
+        String str3 = this.I;
+        wf2 wf2Var = new wf2((Object) this, (Object) str2, (byte) 2);
+        nc ncVar = this.y;
+        ncVar.getClass();
+        TL_agent.getModels getmodels = new TL_agent.getModels();
+        getmodels.provider = str;
+        if (TextUtils.isEmpty(str2)) {
+            str2 = null;
+        }
+        getmodels.query = str2;
+        getmodels.offset = TextUtils.isEmpty(str3) ? null : str3;
+        getmodels.limit = 20;
+        this.L = ConnectionsManager.getInstance(ncVar.a).sendRequestTyped(getmodels, new lc(b), wf2Var);
+        xcVar.c();
     }
 }

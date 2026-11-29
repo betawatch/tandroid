@@ -1,59 +1,81 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.util.Property;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class k52 implements CameraView.CameraViewDelegate {
-    public final /* synthetic */ ChatAttachAlertPhotoLayout a;
+public final /* synthetic */ class k52 implements m7, tl5, vl5, fe, oh0 {
+    public final /* synthetic */ t52 a;
 
-    public k52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
-        this.a = chatAttachAlertPhotoLayout;
+    public /* synthetic */ k52(t52 t52Var) {
+        this.a = t52Var;
     }
 
-    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
-    public final void onCameraInit() {
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
-        ImageView imageView = chatAttachAlertPhotoLayout.s0;
-        ImageView[] imageViewArr = chatAttachAlertPhotoLayout.T;
-        String currentFlashMode = chatAttachAlertPhotoLayout.Q.getCameraSession().getCurrentFlashMode();
-        String nextFlashMode = chatAttachAlertPhotoLayout.Q.getCameraSession().getNextFlashMode();
-        if (currentFlashMode == null || nextFlashMode == null) {
-            return;
-        }
-        if (currentFlashMode.equals(nextFlashMode)) {
-            for (int i = 0; i < 2; i++) {
-                imageViewArr[i].setVisibility(4);
-                imageViewArr[i].setAlpha(0.0f);
-                imageViewArr[i].setTranslationY(0.0f);
-            }
+    @Override // tl5
+    public final boolean a(MotionEvent motionEvent, s25 s25Var) {
+        MotionEvent motionEvent2;
+        t52 t52Var = this.a;
+        if (t52Var.H != 0.0f) {
+            motionEvent = MotionEvent.obtain(motionEvent);
+            motionEvent.offsetLocation(0.0f, (-t52Var.H) / 2.0f);
+            motionEvent2 = motionEvent;
         } else {
-            ChatAttachAlertPhotoLayout.q0(imageViewArr[0], chatAttachAlertPhotoLayout.Q.getCameraSession().getCurrentFlashMode());
-            int i2 = 0;
-            while (i2 < 2) {
-                imageViewArr[i2].setVisibility(i2 == 0 ? 0 : 4);
-                imageViewArr[i2].setAlpha((i2 == 0 && chatAttachAlertPhotoLayout.c0) ? 1.0f : 0.0f);
-                imageViewArr[i2].setTranslationY(0.0f);
-                i2++;
-            }
+            motionEvent2 = null;
         }
-        imageView.setImageResource(chatAttachAlertPhotoLayout.Q.isFrontface() ? R.drawable.camera_revert1 : R.drawable.camera_revert2);
-        imageView.setVisibility(chatAttachAlertPhotoLayout.Q.hasFrontFaceCamera() ? 0 : 4);
-        if (chatAttachAlertPhotoLayout.c0) {
+        boolean booleanValue = s25Var.a(motionEvent).booleanValue();
+        if (motionEvent2 != null) {
+            motionEvent2.recycle();
+        }
+        return booleanValue;
+    }
+
+    @Override // oh0
+    public final void b() {
+        t52 t52Var = this.a;
+        t52Var.f0 = false;
+        t52Var.i0();
+    }
+
+    @Override // vl5
+    public final void c(int i) {
+        View childAt;
+        t52 t52Var = this.a;
+        fv fvVar = t52Var.M;
+        if (i != 1 || t52Var.I || fvVar.getChildCount() <= 0 || (childAt = fvVar.getChildAt(0)) == null) {
             return;
         }
-        AnimatorSet animatorSet = new AnimatorSet();
-        chatAttachAlertPhotoLayout.P = animatorSet;
-        animatorSet.playTogether(ObjectAnimator.ofFloat(chatAttachAlertPhotoLayout.Q, (Property<r52, Float>) View.ALPHA, 0.0f, 1.0f));
-        chatAttachAlertPhotoLayout.P.setDuration(180L);
-        chatAttachAlertPhotoLayout.P.addListener(new jb1((Object) this, (byte) 17));
-        chatAttachAlertPhotoLayout.P.start();
+        View G = fvVar.G(childAt);
+        xa9 U = G == null ? null : fvVar.U(G);
+        if (U == null || U.b() != 0) {
+            return;
+        }
+        int L = t52Var.p0 == 0 ? 0 : hm.L(66.0f);
+        int top = childAt.getTop();
+        if (top < (-L)) {
+            g06 d = t52Var.E.d();
+            t52Var.G = ((i7f) a.j()).newCameraUpdateLatLngZoom((ul5) d.b, d.c);
+            fvVar.y0(0, top + L, null);
+        }
+    }
+
+    @Override // m7
+    public final void j(int i) {
+        p25 p25Var = this.a.E;
+        if (p25Var != null) {
+            if (i == 2) {
+                p25Var.j(0);
+            } else if (i == 3) {
+                p25Var.j(1);
+            } else if (i == 4) {
+                p25Var.j(2);
+            }
+        }
+    }
+
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        this.a.b0();
     }
 }

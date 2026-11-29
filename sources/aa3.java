@@ -1,116 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class aa3 implements b86 {
-    public final /* synthetic */ byte a;
+import android.text.TextUtils;
 
-    @Override // b86
-    public final void invoke(Object obj) {
-        vj vjVar = (vj) obj;
-        switch (this.a) {
-            case 0:
-                vjVar.getClass();
-                break;
-            case 1:
-                vjVar.getClass();
-                break;
-            case 2:
-                vjVar.getClass();
-                break;
-            case 3:
-                vjVar.getClass();
-                break;
-            case 4:
-                vjVar.getClass();
-                break;
-            case 5:
-                vjVar.getClass();
-                break;
-            case 6:
-                vjVar.getClass();
-                break;
-            case 7:
-                vjVar.getClass();
-                break;
-            case 8:
-                vjVar.getClass();
-                break;
-            case 9:
-                vjVar.getClass();
-                break;
-            case 10:
-                vjVar.getClass();
-                break;
-            case 11:
-                vjVar.getClass();
-                break;
-            case 12:
-                vjVar.getClass();
-                break;
-            case 13:
-                vjVar.getClass();
-                break;
-            case 14:
-                vjVar.getClass();
-                break;
-            case 15:
-                vjVar.getClass();
-                break;
-            case 16:
-                vjVar.getClass();
-                break;
-            case 17:
-                vjVar.getClass();
-                break;
-            case 18:
-                vjVar.getClass();
-                break;
-            case 19:
-                vjVar.getClass();
-                break;
-            case 20:
-                vjVar.getClass();
-                break;
-            case 21:
-                vjVar.getClass();
-                break;
-            case 22:
-                vjVar.getClass();
-                break;
-            case 23:
-                vjVar.getClass();
-                break;
-            case 24:
-                vjVar.getClass();
-                break;
-            case 25:
-                vjVar.getClass();
-                break;
-            case 26:
-                vjVar.getClass();
-                break;
-            case 27:
-                vjVar.getClass();
-                break;
-            case 28:
-                vjVar.getClass();
-                break;
-            default:
-                vjVar.getClass();
-                break;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class aa3 extends ka {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final CharSequence f;
+    public final String g;
+    public final int h;
+
+    public aa3(int i, int i2, int i3, int i4, CharSequence charSequence, String str) {
+        super(2, false);
+        this.h = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = charSequence;
+        this.g = str;
+    }
+
+    public static aa3 b(CharSequence charSequence, String str) {
+        return new aa3(-1, 0, 0, 0, charSequence, str);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof aa3)) {
+            return false;
         }
+        aa3 aa3Var = (aa3) obj;
+        CharSequence charSequence = aa3Var.f;
+        int i = aa3Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
+        }
+        CharSequence charSequence2 = this.f;
+        if (i2 == 1 || i2 == 4 || i2 == 3 || i2 == 5) {
+            return TextUtils.equals(charSequence2, charSequence);
+        }
+        if (i2 == 2) {
+            return aa3Var.h == this.h && TextUtils.equals(charSequence2, charSequence) && aa3Var.d == this.d && aa3Var.e == this.e && aa3Var.c == this.c;
+        }
+        return true;
     }
 
-    public /* synthetic */ aa3(uj ujVar, byte b) {
-        this.a = b;
-    }
-
-    public /* synthetic */ aa3(uj ujVar, Object obj, Object obj2, byte b) {
-        this.a = b;
-    }
-
-    public /* synthetic */ aa3(uj ujVar, String str, long j, long j2) {
-        this.a = (byte) 4;
+    public aa3(int i, String str) {
+        super(i, false);
+        this.f = str;
     }
 }

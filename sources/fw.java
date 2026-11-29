@@ -1,273 +1,103 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Build;
-import android.view.Surface;
-import android.view.SurfaceView;
-import android.view.TextureView;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.List;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class fw extends yc8 {
-    public final int[] a = new int[2];
-    public final List b;
-    public final /* synthetic */ o c;
+public final class fw extends View {
+    public final /* synthetic */ rk5 a;
+    public final /* synthetic */ ey b;
+    public final /* synthetic */ gw c;
 
-    public fw(o oVar, List list) {
-        this.c = oVar;
-        this.b = list;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fw(gw gwVar, Activity activity, rk5 rk5Var, ey eyVar) {
+        super(activity);
+        this.c = gwVar;
+        this.a = rk5Var;
+        this.b = eyVar;
     }
 
-    @Override // yc8, ed8
-    public final void C() {
-        this.c.k();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        gw gwVar = this.c;
+        if (gwVar.c != null) {
+            canvas.save();
+            o.s(this.a, canvas, gwVar, 0);
+            gwVar.c.d(canvas, this);
+            canvas.restore();
+            gwVar.c.s = (int) getX();
+            gwVar.c.w = (int) getY();
+        }
     }
 
-    @Override // yc8, ed8
-    public final fd8 M(r47 r47Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        if (i < 0) {
-            return null;
-        }
-        List list = this.b;
-        if (i >= list.size()) {
-            return null;
-        }
-        o oVar = this.c;
-        iw iwVar = oVar.v0[0].b;
-        TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) list.get(i);
-        int[] iArr = this.a;
-        ImageReceiver e0 = e0(iwVar, pageBlock, iArr);
-        if (e0 == null) {
-            return null;
-        }
-        fd8 fd8Var = new fd8();
-        fd8Var.b = iArr[0];
-        fd8Var.c = iArr[1];
-        fd8Var.d = oVar.v0[0].b;
-        fd8Var.a = e0;
-        fd8Var.e = e0.p();
-        fd8Var.h = e0.z();
-        fd8Var.j = oVar.K0;
-        return fd8Var;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00c2  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0049 A[EDGE_INSN: B:46:0x0049->B:14:0x0049 BREAK  A[LOOP:0: B:7:0x0034->B:44:0x0046], SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0036  */
-    @Override // yc8, ed8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void Z(int i) {
-        TL_iv.PageBlock pageBlock;
-        kfc kfcVar;
-        TextureView textureView;
-        zh6 zh6Var;
-        int i2;
-        int childCount;
-        zv zvVar;
-        Bitmap bitmap;
-        zv zvVar2;
-        Bitmap bitmap2;
-        yv yvVar = null;
-        if (i >= 0) {
-            List list = this.b;
-            if (i < list.size()) {
-                pageBlock = (TL_iv.PageBlock) list.get(i);
-                kfcVar = PhotoViewer.q0().G2;
-                textureView = PhotoViewer.q0().C2;
-                SurfaceView surfaceView = PhotoViewer.q0().D2;
-                o oVar = this.c;
-                m[] mVarArr = oVar.v0;
-                zh6Var = oVar.E;
-                i2 = 0;
-                iw iwVar = mVarArr[0].b;
-                childCount = iwVar.getChildCount();
-                while (true) {
-                    if (i2 < childCount) {
-                        break;
-                    }
-                    View childAt = iwVar.getChildAt(i2);
-                    if (childAt instanceof yv) {
-                        yv yvVar2 = (yv) childAt;
-                        if (yvVar2.M == pageBlock) {
-                            yvVar = yvVar2;
-                            break;
-                        }
-                    }
-                    i2++;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        StaticLayout staticLayout;
+        StaticLayout staticLayout2;
+        gw gwVar = this.c;
+        TL_iv.pageBlockPreformatted pageblockpreformatted = gwVar.f;
+        int i4 = 1;
+        if (pageblockpreformatted != null) {
+            CharSequence charSequence = gwVar.h;
+            ey eyVar = this.b;
+            rk5 rk5Var = this.a;
+            if (charSequence == null) {
+                TL_iv.RichText richText = pageblockpreformatted.text;
+                int L = hm.L(5000.0f);
+                HashSet hashSet = o.d1;
+                CharSequence z = o.z(rk5Var, eyVar.F, this, richText, richText, pageblockpreformatted, L);
+                gwVar.h = z;
+                TL_iv.pageBlockPreformatted pageblockpreformatted2 = gwVar.f;
+                boolean z2 = pageblockpreformatted2.diff;
+                String str = pageblockpreformatted2.language;
+                if (z2) {
+                    gwVar.h = gwVar.a(z, str);
+                } else if (!TextUtils.isEmpty(str)) {
+                    gwVar.h = tl2.b(gwVar.h, gwVar.f.language);
                 }
-                if (yvVar != null && kfcVar != null && textureView != null) {
-                    long j = yvVar.M.video_id;
-                    zv zvVar3 = new zv();
-                    zvVar3.a = kfcVar.S();
-                    if (textureView.getSurfaceTexture() != null) {
-                        if (Build.VERSION.SDK_INT >= 24) {
-                            Surface surface = new Surface(textureView.getSurfaceTexture());
-                            Bitmap createBitmap = Bitmap.createBitmap(textureView.getMeasuredWidth(), textureView.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                            hl.x0(surface, createBitmap);
-                            surface.release();
-                            zvVar3.b = createBitmap;
-                        } else {
-                            zvVar3.b = textureView.getBitmap();
-                        }
-                    }
-                    yvVar.c(zvVar3);
-                    zh6Var.k(j, zvVar3);
-                    yvVar.n.setAlpha(0.0f);
-                    zvVar2 = yvVar.N;
-                    if (zvVar2 != null && (bitmap2 = zvVar2.b) != null) {
-                        yvVar.e.f0(bitmap2);
-                    }
+            }
+            bx m = o.m(rk5Var, this, gwVar.h, null, hm.L(5000.0f), 0, gwVar.f, eyVar);
+            gwVar.c = m;
+            if (m != null) {
+                i3 = m.d.getHeight();
+                int lineCount = gwVar.c.d.getLineCount();
+                int i5 = 1;
+                for (int i6 = 0; i6 < lineCount; i6++) {
+                    i5 = Math.max((int) Math.ceil(gwVar.c.d.getLineWidth(i6)), i5);
                 }
-                if (yvVar != null && kfcVar != null && surfaceView != null) {
-                    long j2 = yvVar.M.video_id;
-                    zv zvVar4 = new zv();
-                    zvVar4.a = kfcVar.S();
-                    if (Build.VERSION.SDK_INT >= 24) {
-                        Bitmap createBitmap2 = Bitmap.createBitmap(surfaceView.getMeasuredWidth(), surfaceView.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                        hl.y0(surfaceView, createBitmap2);
-                        zvVar4.b = createBitmap2;
-                    }
-                    yvVar.c(zvVar4);
-                    zh6Var.k(j2, zvVar4);
-                    yvVar.n.setAlpha(0.0f);
-                    zvVar = yvVar.N;
-                    if (zvVar != null && (bitmap = zvVar.b) != null) {
-                        yvVar.e.f0(bitmap);
-                    }
+                if (gwVar.f.diff && (staticLayout2 = gwVar.c.d) != null) {
+                    i5 = Math.max((int) Math.ceil(staticLayout2.getPaint().measureText("m") * gwVar.f.diffColumns), i5);
                 }
-                oVar.k();
+                gwVar.r = 0;
+                if (gwVar.f.continuesNext && (staticLayout = gwVar.c.d) != null && staticLayout.getLineCount() > 1) {
+                    StaticLayout staticLayout3 = gwVar.c.d;
+                    int lineCount2 = staticLayout3.getLineCount() - 1;
+                    int max = Math.max(0, (staticLayout3.getLineBottom(0) - staticLayout3.getLineTop(0)) - (staticLayout3.getLineBottom(lineCount2) - staticLayout3.getLineTop(lineCount2)));
+                    gwVar.r = max;
+                    i3 += max;
+                }
+                i4 = i5;
+            } else {
+                i3 = 0;
             }
+        } else {
+            i3 = 1;
         }
-        pageBlock = null;
-        kfcVar = PhotoViewer.q0().G2;
-        textureView = PhotoViewer.q0().C2;
-        SurfaceView surfaceView2 = PhotoViewer.q0().D2;
-        o oVar2 = this.c;
-        m[] mVarArr2 = oVar2.v0;
-        zh6Var = oVar2.E;
-        i2 = 0;
-        iw iwVar2 = mVarArr2[0].b;
-        childCount = iwVar2.getChildCount();
-        while (true) {
-            if (i2 < childCount) {
-            }
-            i2++;
-        }
-        if (yvVar != null) {
-            long j3 = yvVar.M.video_id;
-            zv zvVar32 = new zv();
-            zvVar32.a = kfcVar.S();
-            if (textureView.getSurfaceTexture() != null) {
-            }
-            yvVar.c(zvVar32);
-            zh6Var.k(j3, zvVar32);
-            yvVar.n.setAlpha(0.0f);
-            zvVar2 = yvVar.N;
-            if (zvVar2 != null) {
-                yvVar.e.f0(bitmap2);
-            }
-        }
-        if (yvVar != null) {
-            long j22 = yvVar.M.video_id;
-            zv zvVar42 = new zv();
-            zvVar42.a = kfcVar.S();
-            if (Build.VERSION.SDK_INT >= 24) {
-            }
-            yvVar.c(zvVar42);
-            zh6Var.k(j22, zvVar42);
-            yvVar.n.setAlpha(0.0f);
-            zvVar = yvVar.N;
-            if (zvVar != null) {
-                yvVar.e.f0(bitmap);
-            }
-        }
-        oVar2.k();
+        setMeasuredDimension(hm.L(32.0f) + i4, i3);
     }
 
-    public final ImageReceiver e0(ViewGroup viewGroup, TL_iv.PageBlock pageBlock, int[] iArr) {
-        int childCount = viewGroup.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            ImageReceiver f0 = f0(viewGroup.getChildAt(i), pageBlock, iArr);
-            if (f0 != null) {
-                return f0;
-            }
-        }
-        return null;
-    }
-
-    public final ImageReceiver f0(View view, TL_iv.PageBlock pageBlock, int[] iArr) {
-        n69 n69Var;
-        ImageReceiver f0;
-        ImageReceiver f02;
-        VideoPlayerHolderBase videoPlayerHolderBase;
-        if (view instanceof dv) {
-            dv dvVar = (dv) view;
-            if (dvVar.O != pageBlock) {
-                return null;
-            }
-            view.getLocationInWindow(iArr);
-            return dvVar.e;
-        }
-        if (view instanceof yv) {
-            yv yvVar = (yv) view;
-            ImageReceiver imageReceiver = yvVar.e;
-            TextureView textureView = yvVar.n;
-            if (yvVar.M != pageBlock) {
-                return null;
-            }
-            view.getLocationInWindow(iArr);
-            o oVar = this.c;
-            if (yvVar == oVar.y && (videoPlayerHolderBase = oVar.x) != null && videoPlayerHolderBase.firstFrameRendered && textureView.getSurfaceTexture() != null) {
-                if (Build.VERSION.SDK_INT >= 24) {
-                    Surface surface = new Surface(textureView.getSurfaceTexture());
-                    Bitmap createBitmap = Bitmap.createBitmap(textureView.getMeasuredWidth(), textureView.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                    hl.x0(surface, createBitmap);
-                    surface.release();
-                    imageReceiver.f0(createBitmap);
-                } else {
-                    imageReceiver.f0(textureView.getBitmap());
-                }
-                textureView.setAlpha(0.0f);
-            }
-            return imageReceiver;
-        }
-        if (view instanceof nu) {
-            ImageReceiver e0 = e0(((nu) view).a, pageBlock, iArr);
-            if (e0 != null) {
-                return e0;
-            }
-            return null;
-        }
-        if (view instanceof qv) {
-            ImageReceiver e02 = e0(((qv) view).b, pageBlock, iArr);
-            if (e02 != null) {
-                return e02;
-            }
-            return null;
-        }
-        if (view instanceof yu) {
-            n69 n69Var2 = ((yu) view).d;
-            if (n69Var2 == null || (f02 = f0(n69Var2.a, pageBlock, iArr)) == null) {
-                return null;
-            }
-            return f02;
-        }
-        if (!(view instanceof bv) || (n69Var = ((bv) view).d) == null || (f0 = f0(n69Var.a, pageBlock, iArr)) == null) {
-            return null;
-        }
-        return f0;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        gw gwVar = this.c;
+        return o.i(this.a, this.b, motionEvent, gwVar, gwVar.c, 0, 0) || super.onTouchEvent(motionEvent);
     }
 }

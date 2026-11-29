@@ -1,36 +1,22 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ng4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ r32 b;
+public final class ng4 extends lg4 {
+    public final /* synthetic */ og4 F;
 
-    public ng4(r32 r32Var) {
-        this.b = r32Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ng4(og4 og4Var, Context context, e eVar, int i, int i2) {
+        super(context, eVar, i, i2);
+        this.F = og4Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        r32 r32Var = this.b;
-        switch (b) {
-            case 0:
-                ((yg4) r32Var.d).m0.e();
-                break;
-            default:
-                tk4 tk4Var = r32Var.b;
-                tk4Var.setAlpha(1.0f);
-                q79.w0(tk4Var);
-                ((yg4) r32Var.d).b.removeView(tk4Var);
-                break;
-        }
-    }
-
-    public ng4(r32 r32Var, q79 q79Var) {
-        this.b = r32Var;
+    @Override // lg4
+    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
+        this.F.e.r0(tL_exportedChatlistInvite);
     }
 }

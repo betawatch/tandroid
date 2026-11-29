@@ -1,28 +1,39 @@
 // default package
 
 import android.view.View;
-import org.telegram.ui.LanguageSelectActivity;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class mz5 extends zb3 {
-    public final /* synthetic */ LanguageSelectActivity F;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class mz5 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ nz5 c;
 
-    public mz5(LanguageSelectActivity languageSelectActivity) {
-        this.F = languageSelectActivity;
+    public mz5(nz5 nz5Var, boolean z, View view) {
+        this.c = nz5Var;
+        this.a = z;
+        this.b = view;
     }
 
-    @Override // zb3
-    public final void P(f89 f89Var) {
-        View view;
-        LanguageSelectActivity languageSelectActivity = this.F;
-        languageSelectActivity.b.invalidate();
-        d79 d79Var = languageSelectActivity.b;
-        int i = d79Var.D1;
-        if (i == -1 || (view = d79Var.E1) == null) {
-            return;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        boolean z = this.a;
+        nz5 nz5Var = this.c;
+        if (z) {
+            nz5Var.b = view.getRootView();
         }
-        d79Var.m1(i, view);
-        d79Var.invalidate();
+        View view2 = this.b;
+        view2.getViewTreeObserver().addOnGlobalLayoutListener(nz5Var.j);
+        view2.addOnLayoutChangeListener(nz5Var.i);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        View view2 = this.b;
+        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
+        nz5 nz5Var = this.c;
+        viewTreeObserver.removeOnGlobalLayoutListener(nz5Var.j);
+        view2.removeOnLayoutChangeListener(nz5Var.i);
     }
 }

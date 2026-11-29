@@ -1,21 +1,36 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
+import java.util.Arrays;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class zk8 extends BitmapDrawable {
-    public int[] a;
-    public Drawable b;
+public final class zk8 implements Comparator {
+    public final /* synthetic */ gl8 a;
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(int i, PorterDuff.Mode mode) {
+    public zk8(gl8 gl8Var) {
+        this.a = gl8Var;
     }
 
-    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final int a(fl8 fl8Var) {
+        TLRPC.Poll poll = this.a.s1;
+        int size = poll.answers.size();
+        for (int i = 0; i < size; i++) {
+            if (Arrays.equals(poll.answers.get(i).option, fl8Var.d)) {
+                return i;
+            }
+        }
+        return 0;
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int a = a((fl8) obj);
+        int a2 = a((fl8) obj2);
+        if (a > a2) {
+            return 1;
+        }
+        return a < a2 ? -1 : 0;
     }
 }

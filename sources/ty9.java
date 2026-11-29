@@ -1,13 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public interface ty9 {
-    CharSequence getContentDescription();
+public final class ty9 {
+    public static ArrayList d;
+    public final String a;
+    public final String b;
+    public final String c;
 
-    int i0();
+    public ty9(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+    }
 
-    void o(boolean z, float f);
+    public static ty9 a() {
+        ArrayList b = b();
+        return b.isEmpty() ? new ty9("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=") : (ty9) b.get(Utilities.j(rha.m0, b.size() - 1, 0));
+    }
 
-    void x();
+    public static ArrayList b() {
+        if (d == null) {
+            d = new ArrayList();
+            int i = 1;
+            while (true) {
+                String c = c(nd6.N0("SearchEngine" + i + "Name"));
+                if (c == null) {
+                    break;
+                }
+                String c2 = c(nd6.N0("SearchEngine" + i + "SearchURL"));
+                String c3 = c(nd6.N0("SearchEngine" + i + "AutocompleteURL"));
+                c(nd6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
+                d.add(new ty9(c, c2, c3));
+                i++;
+            }
+        }
+        return d;
+    }
+
+    public static String c(String str) {
+        if (str.startsWith("LOC_ERR") || "reserved".equals(str)) {
+            return null;
+        }
+        return str;
+    }
 }

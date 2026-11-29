@@ -1,38 +1,61 @@
 // default package
 
 import android.content.Context;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class oia extends of3 {
-    public final /* synthetic */ pia b5;
+public final /* synthetic */ class oia implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ zla b;
+    public final /* synthetic */ wqb c;
+    public final /* synthetic */ s67 d;
+    public final /* synthetic */ int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oia(pia piaVar, Context context) {
-        super(context, true);
-        this.b5 = piaVar;
+    public /* synthetic */ oia(zla zlaVar, wqb wqbVar, int i, s67 s67Var) {
+        this.b = zlaVar;
+        this.c = wqbVar;
+        this.e = i;
+        this.d = s67Var;
     }
 
-    @Override // of3
-    public final boolean Y() {
-        return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ie[] ieVarArr = {new ie(3, this.c, this.b.getContext())};
+                int i = this.e;
+                int v0 = jaa.B(i).v0(this.d, null, new xi0(ieVarArr, (byte) 10));
+                if (v0 != 0) {
+                    hm.d3(new sia(ieVarArr, i, v0, (byte) 0), 500L);
+                    break;
+                }
+                break;
+            default:
+                zla zlaVar = this.b;
+                Context context = zlaVar.getContext();
+                wqb wqbVar = this.c;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wqbVar, context);
+                ie ieVar = alertDialog$Builder.a;
+                ieVar.Q0 = false;
+                s67 s67Var = this.d;
+                if (s67Var.b4()) {
+                    ieVar.S = nd6.M0(2131744449, null);
+                    ieVar.U = nd6.M0(2131744450, null);
+                } else {
+                    ieVar.S = nd6.M0(2131744454, null);
+                    ieVar.U = nd6.M0(2131744455, null);
+                }
+                alertDialog$Builder.j(nd6.M0(2131744466, null), new ao(zlaVar, wqbVar, s67Var, this.e, (byte) 10));
+                um8.y(null, 2131752538, alertDialog$Builder, null);
+                break;
+        }
     }
 
-    @Override // of3
-    public final boolean getIsPinned() {
-        pia piaVar = this.b5;
-        ArrayList arrayList = piaVar.f;
-        jga jgaVar = piaVar.s;
-        if (jgaVar == null || jgaVar.getAdapter() != piaVar) {
-            return false;
-        }
-        piaVar.s.getClass();
-        int S = RecyclerView.S(this);
-        if (S < 0 || S >= arrayList.size()) {
-            return false;
-        }
-        return ((mt9) arrayList.get(S)).b;
+    public /* synthetic */ oia(zla zlaVar, wqb wqbVar, s67 s67Var, int i) {
+        this.b = zlaVar;
+        this.c = wqbVar;
+        this.d = s67Var;
+        this.e = i;
     }
 }

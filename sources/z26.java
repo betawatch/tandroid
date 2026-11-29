@@ -1,36 +1,38 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class z26 {
-    public static final z26 a;
-    public static final z26 b;
-    public static final z26 c;
-    public static final z26 d;
-    public static final z26 e;
-    public static final /* synthetic */ z26[] f;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.LaunchActivity;
 
-    static {
-        z26 z26Var = new z26("DESTROYED", 0);
-        a = z26Var;
-        z26 z26Var2 = new z26("INITIALIZED", 1);
-        b = z26Var2;
-        z26 z26Var3 = new z26("CREATED", 2);
-        c = z26Var3;
-        z26 z26Var4 = new z26("STARTED", 3);
-        d = z26Var4;
-        z26 z26Var5 = new z26("RESUMED", 4);
-        e = z26Var5;
-        f = new z26[]{z26Var, z26Var2, z26Var3, z26Var4, z26Var5};
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z26 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
+
+    public /* synthetic */ z26(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    public static z26 valueOf(String str) {
-        return (z26) Enum.valueOf(z26.class, str);
-    }
-
-    public static z26[] values() {
-        return (z26[]) f.clone();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.C1;
+                if (tLObject != null) {
+                    hm.c3(new hi5(launchActivity, (TL_account.Password) tLObject, (byte) 22));
+                    break;
+                }
+                break;
+            default:
+                String str2 = LaunchActivity.C1;
+                hm.c3(new hi5(launchActivity, tLObject, (byte) 28));
+                break;
+        }
     }
 }

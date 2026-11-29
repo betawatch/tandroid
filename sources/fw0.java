@@ -1,58 +1,46 @@
 // default package
 
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.messenger.voip.VoIPGroupNotification;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.webkit.JsResult;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fw0 implements RequestDelegate {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fw0 implements fe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ JsResult c;
 
-    public /* synthetic */ fw0(int i, byte b) {
+    public /* synthetic */ fw0(boolean[] zArr, JsResult jsResult, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = zArr;
+        this.c = jsResult;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // fe
+    public final void v(ie ieVar, int i) {
         byte b = this.a;
-        byte b2 = 0;
-        int i = this.b;
+        JsResult jsResult = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                hl.c3(new gw0(i, b2));
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
+                    break;
+                }
                 break;
             case 1:
-                String str = LaunchActivity.C1;
-                hl.c3(new b16(tLObject, i, (byte) 1));
-                break;
-            case 2:
-                String str2 = LaunchActivity.C1;
-                hl.c3(new b16(tLObject, i, b2));
-                break;
-            case 3:
-                OpusDred.lambda$download$8(i, tLObject, tL_error);
-                break;
-            case 4:
-                hl.c3(new b16(i, tLObject));
-                break;
-            case 5:
-                VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
-                break;
-            case 6:
-                if (tLObject instanceof TLRPC.TL_updates) {
-                    uc7.s1(i).Y3((TLRPC.TL_updates) tLObject, false);
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
                     break;
                 }
                 break;
             default:
-                VoIPPreNotificationService.lambda$decline$4(i, tLObject, tL_error);
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
+                    break;
+                }
                 break;
         }
     }

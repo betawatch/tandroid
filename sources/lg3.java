@@ -1,51 +1,57 @@
 // default package
 
-import android.view.ViewGroup;
+import android.content.Context;
+import android.graphics.RectF;
+import android.os.Bundle;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class lg3 extends la {
-    public final boolean d;
-    public final /* synthetic */ ii3 e;
+public final class lg3 extends y7b {
+    public final /* synthetic */ si2 J;
 
-    public lg3(ii3 ii3Var, boolean z) {
-        this.e = ii3Var;
-        this.d = z;
-    }
-
-    @Override // c79
-    public final boolean D(f89 f89Var) {
-        return false;
-    }
-
-    @Override // j79
-    public final int b() {
-        boolean z = this.d;
-        ii3 ii3Var = this.e;
-        return (z ? ii3Var.E : ii3Var.y).size();
-    }
-
-    @Override // j79
-    public final void t(f89 f89Var, int i) {
-        og3 og3Var = (og3) f89Var.a;
-        og3Var.b = i;
-        boolean z = this.d;
-        ii3 ii3Var = this.e;
-        if (z) {
-            og3Var.setDialogId(((mg3) ii3Var.E.get(i)).c);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lg3(Context context, long j, si2 si2Var) {
+        super(context);
+        this.J = si2Var;
+        this.a = new RectF();
+        this.f = 0.0f;
+        io ioVar = new io(false, true, true);
+        this.r = ioVar;
+        io ioVar2 = new io(false, true, false);
+        this.s = ioVar2;
+        ioVar.setCallback(this);
+        ioVar2.setCallback(this);
+        this.n = Long.valueOf(j);
+        rc0 rc0Var = new rc0((wqb) null);
+        rc0Var.p = 1.5f;
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.h = imageReceiver;
+        imageReceiver.p0(this);
+        if (j == Long.MAX_VALUE) {
+            this.w = nd6.M0(2131752596, null);
+            rc0Var.f(14);
+            imageReceiver.U(null, rc0Var, null);
         } else {
-            og3Var.setDialogId(((mg3) ii3Var.y.get(i)).c);
+            String G = fh3.G(imageReceiver, rc0Var, ye7.t1(aec.t0).c2(j));
+            this.w = G;
+            this.w = uw3.m(G, null, false, null, 0);
         }
     }
 
-    @Override // j79
-    public final f89 x(ViewGroup viewGroup, int i) {
-        og3 og3Var = new og3(this.e, viewGroup.getContext());
-        boolean z = this.d;
-        og3Var.O = z;
-        if (z) {
-            og3Var.d(1.0f, 1.0f, 0.0f, false);
+    @Override // y7b
+    public final void b() {
+        si2 si2Var = this.J;
+        z71 z71Var = (z71) si2Var.c;
+        z71Var.a0.dismiss();
+        Bundle bundle = new Bundle();
+        long j = ((t71) si2Var.b).a;
+        if (j > 0) {
+            bundle.putLong("user_id", j);
+        } else {
+            bundle.putLong("chat_id", -j);
         }
-        return new n69(og3Var);
+        z71Var.presentFragment(new ProfileActivity(bundle, null));
     }
 }

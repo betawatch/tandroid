@@ -1,32 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vrc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yrc b;
+import java.util.Arrays;
 
-    public /* synthetic */ vrc(yrc yrcVar, byte b) {
-        this.a = b;
-        this.b = yrcVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class vrc implements xo {
+    public final byte a;
+
+    public vrc(d10 d10Var) {
+        this.a = d10Var.a;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yrc yrcVar = this.b;
-        switch (b) {
-            case 0:
-                yrcVar.i();
-                break;
-            default:
-                Runnable runnable = yrcVar.d0;
-                yrcVar.d0 = null;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vrc) || !fye.a(Integer.valueOf(this.a), Integer.valueOf(((vrc) obj).a)) || !fye.a(1, 1) || !fye.a(null, null)) {
+            return false;
         }
+        Boolean bool = Boolean.TRUE;
+        return fye.a(bool, bool);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

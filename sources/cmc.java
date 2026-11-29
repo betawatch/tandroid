@@ -1,63 +1,43 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cmc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class cmc extends fmc {
+    public boolean a = false;
+    public int b = 0;
+    public final /* synthetic */ dmc c;
 
-    public /* synthetic */ cmc(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public cmc(dmc dmcVar) {
+        this.c = dmcVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                View view = (View) obj2;
-                View view2 = (View) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = 1.0f - floatValue;
-                view.setTranslationY(hl.L(8.0f) * f);
-                view.setAlpha(floatValue);
-                view2.setTranslationY((-hl.L(6.0f)) * floatValue);
-                view2.setAlpha(f);
-                break;
-            case 1:
-                wmc wmcVar = (wmc) obj2;
-                kjc kjcVar = (kjc) obj;
-                kjcVar.h = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                kjcVar.c();
-                int i = kjcVar.h;
-                if (((i >= 0 && i <= 2) || (i >= 180 && i <= 182)) && wmcVar.S) {
-                    wmcVar.R.pause();
-                    AnimatorSet animatorSet = wmcVar.Q;
-                    if (animatorSet != null) {
-                        animatorSet.pause();
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                ((ync) obj2).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((m12) obj).invalidate();
-                break;
-            default:
-                foc focVar = (foc) obj2;
-                focVar.g = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (focVar.c - r0)) + focVar.e);
-                focVar.h = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (focVar.d - r0)) + focVar.f);
-                ((tmc) obj).invalidate();
-                break;
+    @Override // fmc, emc
+    public final void b() {
+        if (this.a) {
+            return;
+        }
+        this.a = true;
+        fmc fmcVar = (fmc) this.c.e;
+        if (fmcVar != null) {
+            fmcVar.b();
+        }
+    }
+
+    @Override // emc
+    public final void c() {
+        int i = this.b + 1;
+        this.b = i;
+        dmc dmcVar = this.c;
+        if (i == ((ArrayList) dmcVar.c).size()) {
+            fmc fmcVar = (fmc) dmcVar.e;
+            if (fmcVar != null) {
+                fmcVar.c();
+            }
+            this.b = 0;
+            this.a = false;
+            dmcVar.b = false;
         }
     }
 }

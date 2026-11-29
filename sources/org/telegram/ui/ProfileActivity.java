@@ -12,8 +12,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Point;
@@ -22,7 +20,6 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.RadialGradient;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
@@ -72,6 +69,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_agent;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_fragment;
 import org.telegram.tgnet.tl.TL_payments;
@@ -83,423 +81,428 @@ import org.telegram.ui.Components.Premium.LimitPreviewView;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7, oj3, xia, yn5, tha, ej6 {
-    public static final RectF Z6 = new RectF();
-    public static final int a7 = hl.L(16.0f);
-    public vnb A0;
+public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kp7, vk3, sla, tp5, oka, el6 {
+    public static final RectF e7 = new RectF();
+    public static final int f7 = hm.L(16.0f);
+    public wqb A0;
     public boolean A1;
     public String A2;
     public int A3;
     public int A4;
-    public SpannableStringBuilder A5;
-    public boolean A6;
+    public boolean A5;
+    public t49 A6;
     public byte B0;
     public boolean B1;
     public long B2;
     public int B3;
     public int B4;
-    public SpannableStringBuilder B5;
-    public float B6;
-    public jn5 C0;
-    public zh6 C1;
+    public boolean B5;
+    public final int[] B6;
+    public ep5 C0;
+    public zj6 C1;
     public int C2;
     public int C3;
     public int C4;
-    public c51[] C5;
+    public ImageReceiver C5;
     public float C6;
     public int D0;
     public boolean D1;
     public ArrayList D2;
     public int D3;
     public int D4;
-    public j61 D5;
-    public float D6;
+    public FrameLayout D5;
+    public CharSequence D6;
     public Drawable E;
     public int E0;
     public long E1;
     public TLRPC.EncryptedChat E2;
     public int E3;
     public int E4;
-    public FrameLayout E5;
-    public float E6;
+    public FrameLayout[] E5;
+    public CharSequence E6;
     public Long F;
     public int F0;
     public float F1;
     public TLRPC.Chat F2;
     public int F3;
     public int F4;
-    public c51 F5;
-    public gs8 F6;
-    public ul G;
+    public SpannableStringBuilder F5;
+    public boolean F6;
+    public um G;
     public boolean G0;
     public boolean G1;
     public TL_bots.BotInfo G2;
     public int G3;
     public int G4;
-    public float G5;
-    public ns8 G6;
-    public ul H;
+    public SpannableStringBuilder G5;
+    public float G6;
+    public um H;
     public boolean H0;
     public boolean H1;
     public TLRPC.ChannelParticipant H2;
     public int H3;
     public int H4;
-    public View H5;
-    public kg5 H6;
+    public c61[] H5;
+    public float H6;
     public Drawable I;
     public boolean I0;
     public boolean I1;
     public TL_account.TL_password I2;
     public int I3;
     public int I4;
-    public int I5;
-    public int I6;
-    public e43 J;
+    public j71 I5;
+    public float I6;
+    public l53 J;
     public boolean J0;
     public byte J1;
     public TLRPC.FileLocation J2;
     public int J3;
     public int J4;
-    public int J5;
-    public Boolean J6;
-    public e43 K;
+    public FrameLayout J5;
+    public float J6;
+    public l53 K;
     public final boolean[] K0;
     public boolean K1;
     public TLRPC.FileLocation K2;
     public int K3;
     public int K4;
-    public int K5;
-    public TLRPC.TL_emojiStatusCollectible K6;
-    public yt9 L;
+    public c61 K5;
+    public vu8 K6;
+    public rw9 L;
     public boolean L0;
     public boolean L1;
-    public jn5 L2;
+    public ep5 L2;
     public int L3;
-    public boolean L4;
-    public int L5;
-    public int L6;
+    public int L4;
+    public float L5;
+    public cv8 L6;
     public UndoView M;
     public boolean M0;
     public boolean M1;
     public final Rect M2;
     public int M3;
-    public boolean M4;
-    public ol0 M5;
-    public boolean M6;
-    public xr8 N;
+    public int M4;
+    public View M5;
+    public ei5 M6;
+    public mu8 N;
     public boolean N0;
     public boolean N1;
-    public skb N2;
+    public tnb N2;
     public int N3;
     public int N4;
-    public final xh4 N5;
+    public int N5;
     public int N6;
-    public gr8 O;
+    public vt8 O;
     public boolean O0;
     public boolean O1;
     public int O2;
     public int O3;
     public int O4;
-    public qs8 O5;
-    public int O6;
-    public z2b P;
+    public int O5;
+    public Boolean O6;
+    public v5b P;
     public ImageView P0;
     public boolean P1;
     public int P2;
     public int P3;
     public int P4;
-    public float P5;
-    public int P6;
+    public int P5;
+    public TLRPC.TL_emojiStatusCollectible P6;
     public boolean Q;
-    public sla Q0;
+    public moa Q0;
     public float Q1;
     public int Q2;
     public int Q3;
-    public int Q4;
+    public boolean Q4;
     public int Q5;
-    public final nz4 Q6;
-    public wia R;
-    public sla R0;
+    public int Q6;
+    public rla R;
+    public moa R0;
     public float R1;
     public int R2;
     public int R3;
     public boolean R4;
-    public float R5;
-    public final ll0 R6;
+    public om0 R5;
+    public boolean R6;
     public boolean S;
-    public sla S0;
+    public moa S0;
     public float S1;
     public int S2;
     public int S3;
-    public boolean S4;
-    public final fm0 S5;
-    public dg0 S6;
-    public jva T;
-    public sla T0;
+    public int S4;
+    public final dr8 S5;
+    public int S6;
+    public eya T;
+    public moa T0;
     public float T1;
     public int T2;
     public int T3;
     public int T4;
-    public rq8 T5;
-    public final Paint T6;
+    public fv8 T5;
+    public int T6;
     public tb U;
-    public sla U0;
+    public moa U0;
     public int U1;
     public int U2;
     public int U3;
-    public final ArrayList U4;
-    public AnimatorSet U5;
-    public Drawable U6;
-    public b29 V;
-    public b8 V0;
+    public int U4;
+    public float U5;
+    public int U6;
+    public q49 V;
+    public a8 V0;
     public float V1;
     public int V2;
     public int V3;
-    public final ArrayList V4;
-    public AnimatorSet V5;
-    public Drawable V6;
-    public b29 W;
-    public b8 W0;
+    public int V4;
+    public int V5;
+    public final g15 V6;
+    public q49 W;
+    public a8 W0;
     public ValueAnimator W1;
     public int W2;
     public int W3;
-    public byte W4;
+    public boolean W4;
     public float W5;
-    public Drawable W6;
-    public kg5 X;
-    public b8 X0;
+    public final lm0 W6;
+    public ei5 X;
+    public a8 X0;
     public boolean X1;
     public int X2;
     public int X3;
     public boolean X4;
-    public boolean X5;
-    public wm2 X6;
-    public d26 Y;
+    public final fn0 X5;
+    public eh0 X6;
+    public a46 Y;
     public ImageView Y0;
-    public c34 Y1;
+    public h44 Y1;
     public int Y2;
     public int Y3;
-    public boolean Y4;
-    public final oq8 Y5;
-    public final int[] Y6;
-    public tt Z;
-    public b8 Z0;
+    public int Y4;
+    public gt8 Y5;
+    public final Paint Y6;
+    public su Z;
+    public a8 Z0;
     public final HashMap Z1;
     public int Z2;
     public int Z3;
-    public nq8 Z4;
-    public View Z5;
-    public zp8 a;
-    public ap8 a0;
-    public guc a1;
+    public final ArrayList Z4;
+    public AnimatorSet Z5;
+    public Drawable Z6;
+    public os8 a;
+    public pr8 a0;
+    public a80 a1;
     public float a2;
     public int a3;
     public int a4;
-    public View a5;
-    public int a6;
-    public d79 b;
-    public pc7 b0;
+    public final ArrayList a5;
+    public AnimatorSet a6;
+    public Drawable a7;
+    public u99 b;
+    public te7 b0;
     public float b1;
     public float b2;
     public int b3;
     public int b4;
-    public float b5;
-    public int b6;
+    public byte b5;
+    public float b6;
+    public Drawable b7;
     private int botPermissionBiometry;
     private int botPermissionEmojiStatus;
     private int botPermissionLocation;
-    public bq8 c;
-    public tu8 c0;
+    public qs8 c;
+    public jx8 c0;
     public int c1;
     public float c2;
     public int c3;
     public int c4;
-    public int c5;
-    public CharSequence c6;
-    public wr8 d;
-    public js8 d0;
-    public is8 d1;
+    public boolean c5;
+    public boolean c6;
+    public do2 c7;
+    public lu8 d;
+    public yu8 d0;
+    public xu8 d1;
     public float d2;
     public int d3;
     public int d4;
-    public int d5;
-    public boolean d6;
-    public fs8 e;
-    public zm e0;
+    public boolean d5;
+    public final dt8 d6;
+    public final int[] d7;
+    public uu8 e;
+    public zn e0;
     public long e1;
     public float e2;
     public int e3;
     public int e4;
-    public int e5;
-    public final mq8 e6;
-    public ns1 f;
-    public iq8 f0;
+    public ct8 e5;
+    public View e6;
+    public nt1 f;
+    public xs8 f0;
     public long f1;
     public float f2;
     public int f3;
     public int f4;
-    public long f5;
-    public float[] f6;
+    public View f5;
+    public int f6;
     public AnimatorSet g0;
     public long g1;
     public float g2;
     public int g3;
     public int g4;
-    public boolean g5;
-    public float g6;
+    public float g5;
+    public int g6;
     public String h;
-    public vb5 h0;
+    public pd5 h0;
     public boolean h1;
     public float h2;
     public int h3;
     public int h4;
-    public boolean h5;
-    public float h6;
+    public int h5;
+    public CharSequence h6;
     public ImageView i0;
     public long i1;
     public float i2;
     public int i3;
     public int i4;
-    public String i5;
+    public int i5;
     public boolean i6;
     public ImageView j0;
     public boolean j1;
     public float j2;
     public int j3;
     public int j4;
-    public String j5;
-    public qr8 j6;
+    public int j5;
+    public final bt8 j6;
     public ImageView k0;
     public boolean k1;
     public ValueAnimator k2;
     public int k3;
     public int k4;
-    public String k5;
-    public float k6;
+    public long k5;
+    public float[] k6;
     public ImageView l0;
     public boolean l1;
     public float l2;
     public int l3;
     public int l4;
-    public uj3 l5;
-    public final RectF l6;
-    public rsb m0;
+    public boolean l5;
+    public float l6;
+    public tvb m0;
     public long m1;
     public float m2;
     public int m3;
     public int m4;
-    public kz1 m5;
+    public boolean m5;
     public float m6;
     public String n;
-    public ws8 n0;
+    public lv8 n0;
     public boolean n1;
     public final float[] n2;
     public int n3;
     public int n4;
-    public final HashSet n5;
-    public kc7 n6;
-    public jq8 o0;
+    public String n5;
+    public boolean n6;
+    public ys8 o0;
     public boolean o1;
     public boolean o2;
     public int o3;
     public int o4;
-    public or8 o5;
-    public final SparseIntArray o6;
-    public yr8 p0;
+    public String o5;
+    public fu8 o6;
+    public nu8 p0;
     public boolean p1;
     public boolean p2;
     public int p3;
     public int p4;
-    public final oq8 p5;
-    public int p6;
-    public rb0 q0;
+    public String p5;
+    public float p6;
+    public rc0 q0;
     public boolean q1;
     public boolean q2;
     public int q3;
     public int q4;
-    public final vq8 q5;
-    public AnimatorSet q6;
-    public kq8 r;
-    public zn5 r0;
+    public bl3 q5;
+    public final RectF q6;
+    public zs8 r;
+    public up5 r0;
     public boolean r1;
     public final Paint r2;
     public int r3;
     public int r4;
-    public boolean r5;
-    public int r6;
-    public e29 s;
+    public j02 r5;
+    public float r6;
+    public t49 s;
     public int s0;
     public boolean s1;
     public boolean s2;
     public int s3;
     public int s4;
-    public er8 s5;
-    public int s6;
-    public rsb t0;
+    public final HashSet s5;
+    public oe7 s6;
+    public tvb t0;
     public boolean t1;
-    public tq0 t2;
+    public tr0 t2;
     public int t3;
     public int t4;
-    public float t5;
-    public boolean t6;
-    public ku8 u0;
+    public du8 t5;
+    public final SparseIntArray t6;
+    public ax8 u0;
     public int u1;
-    public uo0 u2;
+    public up0 u2;
     public int u3;
     public int u4;
-    public float u5;
-    public boolean u6;
-    public lq8 v0;
+    public final dt8 u5;
+    public int u6;
+    public at8 v0;
     public boolean v1;
     public TLRPC.ChatFull v2;
     public int v3;
     public int v4;
-    public boolean v5;
-    public e29 v6;
+    public final kt8 v5;
+    public AnimatorSet v6;
     public AnimatorSet w;
-    public gu8 w0;
+    public ww8 w0;
     public boolean w1;
     public TLRPC.UserFull w2;
     public int w3;
     public int w4;
     public boolean w5;
-    public final int[] w6;
+    public int w6;
     public Drawable x;
     public View x0;
     public boolean x1;
-    public ts8 x2;
+    public iv8 x2;
     public int x3;
     public int x4;
-    public ImageReceiver x5;
-    public float x6;
+    public tt8 x5;
+    public int x6;
     public Drawable y;
-    public final hq8 y0;
+    public final ws8 y0;
     public int y1;
     public boolean y2;
     public int y3;
     public int y4;
-    public FrameLayout y5;
-    public CharSequence y6;
+    public float y5;
+    public boolean y6;
     public final Paint z0;
     public boolean z1;
-    public ks8 z2;
+    public zu8 z2;
     public int z3;
     public int z4;
-    public FrameLayout[] z5;
-    public CharSequence z6;
+    public float z5;
+    public boolean z6;
 
-    public ProfileActivity(Bundle bundle, wia wiaVar) {
+    public ProfileActivity(Bundle bundle, rla rlaVar) {
         super(bundle);
         this.h = null;
         this.n = null;
         this.x0 = null;
-        this.y0 = new hq8(this, (byte) 0);
+        this.y0 = new ws8(this, (byte) 0);
         this.z0 = new Paint(1);
         this.K0 = new boolean[1];
         this.b1 = 1.0f;
-        this.C1 = new zh6();
+        this.C1 = new zj6();
         this.M1 = true;
         this.N1 = false;
         this.O1 = false;
@@ -510,51 +513,51 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         this.r2 = new Paint();
         this.C2 = -1;
         this.M2 = new Rect();
-        this.U4 = new ArrayList();
-        this.V4 = new ArrayList();
-        this.W4 = (byte) 0;
-        this.X4 = true;
-        this.Y4 = true;
-        this.c5 = 0;
-        this.d5 = 0;
-        this.e5 = 0;
-        this.f5 = 0L;
-        this.n5 = new HashSet();
-        this.p5 = new oq8(this, (byte) 0);
-        this.q5 = new vq8(this);
-        this.N5 = new xh4((Object) this, (byte) 24);
-        this.R5 = 1.0f;
-        this.S5 = new fm0(0, new bp8(this, (byte) 6), k43.h, 380L, true);
-        this.Y5 = new oq8(this, (byte) 1);
-        this.e6 = new mq8(this, (byte) 2);
-        this.f6 = null;
-        this.l6 = new RectF();
-        this.o6 = new SparseIntArray();
-        this.q6 = null;
-        this.r6 = -1;
-        this.w6 = new int[3];
-        this.x6 = -1.0f;
-        nz4 nz4Var = new nz4();
-        this.Q6 = nz4Var;
-        ll0 ll0Var = new ll0(nz4Var, nz4Var, nz4Var);
-        this.R6 = ll0Var;
-        this.T6 = new Paint();
-        this.Y6 = new int[7];
-        this.R = wiaVar;
-        ll0Var.g = new r89(0, false);
+        this.Z4 = new ArrayList();
+        this.a5 = new ArrayList();
+        this.b5 = (byte) 0;
+        this.c5 = true;
+        this.d5 = true;
+        this.h5 = 0;
+        this.i5 = 0;
+        this.j5 = 0;
+        this.k5 = 0L;
+        this.s5 = new HashSet();
+        this.u5 = new dt8(this, (byte) 0);
+        this.v5 = new kt8(this);
+        this.S5 = new dr8(this, (byte) 1);
+        this.W5 = 1.0f;
+        this.X5 = new fn0(0, new qr8(this, (byte) 6), r53.h, 380L, true);
+        this.d6 = new dt8(this, (byte) 1);
+        this.j6 = new bt8(this, (byte) 2);
+        this.k6 = null;
+        this.q6 = new RectF();
+        this.t6 = new SparseIntArray();
+        this.v6 = null;
+        this.w6 = -1;
+        this.B6 = new int[3];
+        this.C6 = -1.0f;
+        g15 g15Var = new g15();
+        this.V6 = g15Var;
+        lm0 lm0Var = new lm0(g15Var, g15Var, g15Var);
+        this.W6 = lm0Var;
+        this.Y6 = new Paint();
+        this.d7 = new int[7];
+        this.R = rlaVar;
+        lm0Var.g = new jb9(0, false);
     }
 
-    public static void F1(View view, Canvas canvas, RectF rectF, ViewGroup viewGroup) {
+    public static void G1(View view, Canvas canvas, RectF rectF, ViewGroup viewGroup) {
         if (view == null || view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
             return;
         }
-        RectF rectF2 = Z6;
-        if (yic.c(view, viewGroup, rectF2) && RectF.intersects(rectF2, rectF)) {
-            uk0.b(new mr0(view, (byte) 7), canvas, rectF, view, viewGroup, (int) (view.getAlpha() * 255.0f));
+        RectF rectF2 = e7;
+        if (amc.c(view, viewGroup, rectF2) && RectF.intersects(rectF2, rectF)) {
+            ul0.b(new ms0(view, (byte) 7), canvas, rectF, view, viewGroup, (int) (view.getAlpha() * 255.0f));
         }
     }
 
-    public static void M2(String str, StringBuilder sb) {
+    public static void O2(String str, StringBuilder sb) {
         String[] supportedTypes;
         try {
             int codecCount = MediaCodecList.getCodecCount();
@@ -638,32 +641,32 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         }
     }
 
-    public static SpannableStringBuilder P1(String str, int i, vnb vnbVar) {
-        int v0 = aob.v0(i, vnbVar);
+    public static SpannableStringBuilder Q1(String str, int i, wqb wqbVar) {
+        int v0 = brb.v0(i, wqbVar);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-        zq8 zq8Var = new zq8(9);
-        zq8Var.w = str;
-        if (zq8Var.c != null) {
-            zq8Var.c = null;
-            zq8Var.a();
+        ot8 ot8Var = new ot8(9);
+        ot8Var.w = str;
+        if (ot8Var.c != null) {
+            ot8Var.c = null;
+            ot8Var.a();
         }
-        zq8Var.f = v0;
-        zq8Var.n = false;
-        spannableStringBuilder.setSpan(zq8Var, 0, spannableStringBuilder.length(), 0);
-        lf4[] lf4VarArr = (lf4[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), lf4.class);
-        if (lf4VarArr != null) {
-            for (lf4 lf4Var : lf4VarArr) {
-                lf4Var.getClass();
-                lf4Var.f = aob.v0(i, vnbVar);
-                lf4Var.r = i;
-                lf4Var.s = vnbVar;
-                lf4Var.n = true;
+        ot8Var.f = v0;
+        ot8Var.n = false;
+        spannableStringBuilder.setSpan(ot8Var, 0, spannableStringBuilder.length(), 0);
+        pg4[] pg4VarArr = (pg4[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), pg4.class);
+        if (pg4VarArr != null) {
+            for (pg4 pg4Var : pg4VarArr) {
+                pg4Var.getClass();
+                pg4Var.f = brb.v0(i, wqbVar);
+                pg4Var.r = i;
+                pg4Var.s = wqbVar;
+                pg4Var.n = true;
             }
         }
         return spannableStringBuilder;
     }
 
-    public static ProfileActivity Q2(long j) {
+    public static ProfileActivity S2(long j) {
         Bundle bundle = new Bundle();
         if (j >= 0) {
             bundle.putLong("user_id", j);
@@ -673,24 +676,24 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         return new ProfileActivity(bundle, null);
     }
 
-    public static void m3(Activity activity, boolean z) {
+    public static void p3(Activity activity, boolean z) {
         if (activity == null) {
             return;
         }
-        id idVar = new id(3, null, activity);
-        idVar.j0 = false;
-        idVar.show();
-        Utilities.e.c(new yn6((Object) idVar, z, (Object) activity, (byte) 16));
+        ie ieVar = new ie(3, null, activity);
+        ieVar.j0 = false;
+        ieVar.show();
+        Utilities.e.c(new tt6((Object) ieVar, z, (Object) activity, (byte) 16));
     }
 
-    public static void p3(FrameLayout frameLayout, float f) {
+    public static void s3(FrameLayout frameLayout, float f) {
         frameLayout.animate().cancel();
-        frameLayout.setTranslationY(a7 * f);
+        frameLayout.setTranslationY(f7 * f);
         frameLayout.setAlpha(1.0f - f);
         frameLayout.setVisibility(f < 1.0f ? 0 : 4);
     }
 
-    public static void u3(int i, View view) {
+    public static void x3(int i, View view) {
         if (view == null || view.getLayoutParams() == null || view.getLayoutParams().height == i) {
             return;
         }
@@ -702,41 +705,601 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         }
     }
 
-    public static void v3(sla slaVar, boolean z, boolean z2) {
-        if (ik8.A(slaVar)) {
-            slaVar.Y(z, z2);
-        } else if (slaVar != null) {
-            slaVar.setVisibility(z ? 0 : 8);
+    public static void y3(moa moaVar, boolean z, boolean z2) {
+        if (um8.A(moaVar)) {
+            moaVar.Y(z, z2);
+        } else if (moaVar != null) {
+            moaVar.setVisibility(z ? 0 : 8);
         }
     }
 
-    @Override // ej6
-    public final rz4 A() {
-        return getBaseSimpleGlass().d();
+    public final void A1() {
+        org.telegram.ui.ActionBar.a aVar;
+        if (this.O == null || (aVar = this.actionBar) == null) {
+            return;
+        }
+        int i = aVar.getOccupyStatusBar() ? hm.m : 0;
+        int currentActionBarHeight = org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + i;
+        int[] iArr = zla.t2;
+        int x = ow6.x(6.666f, fh0.f(currentActionBarHeight - org.telegram.ui.ActionBar.a.getCurrentActionBarHeight()), currentActionBarHeight);
+        int e = fh0.e(i) + currentActionBarHeight + x;
+        this.f6 = e;
+        this.O.i1(x, e, fh0.e(this.U6), this.U6 + this.S6);
+        this.g6 = hm.L(44.0f) + currentActionBarHeight;
+        X3();
+        I1();
     }
 
-    public final int A1(int i, Boolean bool) {
-        if (this.n6 == null) {
-            return i;
-        }
-        int v0 = aob.v0(aob.s8, this.A0);
-        int f = vm2.f(0.5f, this.n6.m(aob.I.o()), this.n6.n(aob.I.o()));
-        if (aob.c1(v0)) {
-            return aob.C(aob.I.o(), v0, f, i, (bool == null || bool.booleanValue()) ? f : aob.p1(0.7f, f));
-        }
-        return (bool == null || bool.booleanValue()) ? f : aob.a(-0.2f, 0.2f, aob.p1(0.7f, f));
-    }
-
-    public final void A2() {
-        TLRPC.Document e;
-        v21 h;
-        if (this.K2 == null) {
-            int i = 0;
-            if (!this.q1 || getMessagesController().M3()) {
-                if (T1()) {
+    public final void A2(Context context, long j, View view, int i, float f, float f2) {
+        TLRPC.User Y1;
+        lu8 lu8Var;
+        if (getParentActivity() != null) {
+            this.a.E0();
+            byte b = 2;
+            byte b2 = 0;
+            if (i >= this.n4 && i < this.o4) {
+                nc D0 = getMessagesController().D0();
+                int i2 = i - this.n4;
+                TL_agent.settings settingsVar = D0.d;
+                if (settingsVar == null || i2 >= settingsVar.keys.size()) {
                     return;
                 }
-                a3(false);
+                String str = D0.d.keys.get(i2).provider;
+                if (TextUtils.equals(str, D0.d.active_provider)) {
+                    return;
+                }
+                TL_agent.settings settingsVar2 = D0.d;
+                if (settingsVar2 != null) {
+                    settingsVar2.active_provider = str;
+                    D0.i();
+                }
+                TL_agent.setActiveProvider setactiveprovider = new TL_agent.setActiveProvider();
+                setactiveprovider.provider = str;
+                ConnectionsManager.getInstance(D0.a).sendRequestTyped(setactiveprovider, new lc(b2), new mc(D0, b));
+                return;
+            }
+            if (i == this.p4) {
+                c3();
+                return;
+            }
+            if (i == this.T3) {
+                TLRPC.User Y12 = getMessagesController().Y1(Long.valueOf(this.e1));
+                TLRPC.UserFull userFull = this.w2;
+                if (userFull != null && userFull.starref_program != null) {
+                    long e = getUserConfig().e();
+                    ku0.g(this.currentAccount).f(getParentActivity(), e, this.e1, new q7c((Object) this, (Object) context, e, (byte) 7));
+                    return;
+                } else {
+                    if (Y12 == null || !Y12.bot_can_edit) {
+                        return;
+                    }
+                    presentFragment(new cc(this.e1));
+                    return;
+                }
+            }
+            if (i == this.R3) {
+                boolean z = !getMessagesController().q2(j, this.g1, null);
+                getNotificationsController().G(j, this.g1, z);
+                d41.A(this, z, null).j();
+                S3();
+                int i3 = this.R3;
+                if (i3 < 0 || (lu8Var = this.d) == null) {
+                    return;
+                }
+                lu8Var.g(i3);
+                return;
+            }
+            if (i == this.a4) {
+                TLRPC.User Y13 = getMessagesController().Y1(Long.valueOf(this.e1));
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", Y13.id);
+                bundle.putBoolean("addContact", true);
+                bundle.putString("phone", this.n5);
+                bundle.putString("first_name_card", this.o5);
+                bundle.putString("last_name_card", this.p5);
+                hv2 hv2Var = new hv2(bundle, this.A0);
+                hv2Var.P = new ls8(this, Y13);
+                presentFragment(hv2Var);
+                return;
+            }
+            if (i == this.X3) {
+                TextView textView = (TextView) jk.f0(getParentActivity(), nd6.M0(2131751441, null), nd6.M0(2131751525, null), nd6.M0(2131751524, null), nd6.M0(2131751531, null), new tr8(this, b), this.A0, false).c(-1);
+                if (textView != null) {
+                    asb.X(textView, brb.q7, null);
+                    return;
+                }
+                return;
+            }
+            if (i == this.Y3) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.A0, getParentActivity());
+                String M0 = nd6.M0(2131745906, null);
+                ie ieVar = alertDialog$Builder.a;
+                ieVar.S = M0;
+                ieVar.U = nd6.M0(2131745927, null);
+                TLRPC.Chat N0 = getMessagesController().N0(Long.valueOf(-this.k5));
+                ai2[] ai2VarArr = new ai2[1];
+                if (N0 != null && de2.w(2, N0)) {
+                    LinearLayout linearLayout = new LinearLayout(getParentActivity());
+                    linearLayout.setOrientation(1);
+                    ai2 ai2Var = new ai2(1, this.A0, getParentActivity());
+                    ai2VarArr[0] = ai2Var;
+                    ai2Var.setBackgroundDrawable(brb.L0(false));
+                    ai2VarArr[0].e(nd6.M0(2131753688, null), "", true, false, false);
+                    ai2VarArr[0].setPadding(nd6.a0 ? hm.L(16.0f) : hm.L(8.0f), 0, nd6.a0 ? hm.L(8.0f) : hm.L(16.0f), 0);
+                    linearLayout.addView(ai2VarArr[0], dve.o(-1, -2));
+                    ai2VarArr[0].setOnClickListener(new kf(ai2VarArr, (byte) 4));
+                    alertDialog$Builder.n(linearLayout);
+                }
+                alertDialog$Builder.j(nd6.M0(2131745925, null), new va8((Object) this, (Object) ai2VarArr, (byte) 12));
+                alertDialog$Builder.g(nd6.M0(2131752538, null), new vr8(b2));
+                TextView textView2 = (TextView) alertDialog$Builder.o().c(-1);
+                if (textView2 != null) {
+                    asb.X(textView2, brb.q7, null);
+                    return;
+                }
+                return;
+            }
+            if (i == this.z4) {
+                Bundle bundle2 = new Bundle();
+                bundle2.putInt("chat_id", (int) (this.i1 & 4294967295L));
+                presentFragment(new un5(bundle2));
+                return;
+            }
+            if (i == this.y4) {
+                showDialog(jk.S(getParentActivity(), this.E2, this.A0).a);
+                return;
+            }
+            if (i == this.O3) {
+                X2(view, f, f2, false);
+                return;
+            }
+            if (i == this.T4) {
+                getMessagesController().u5(null, this.e1);
+                if (d41.a(this)) {
+                    d41.d(this, false).j();
+                    return;
+                }
+                return;
+            }
+            if (i == this.b4) {
+                kr0.a(this, this.currentAccount, getMessagesController().Y1(Long.valueOf(this.e1)));
+                return;
+            }
+            if (i == this.d4) {
+                try {
+                    this.actionBar.getActionBarMenuOnItemClick().b(9);
+                    return;
+                } catch (Exception e2) {
+                    fd4.g(e2, true);
+                    return;
+                }
+            }
+            if (i == this.V3) {
+                a3();
+                return;
+            }
+            if (i == this.W3) {
+                he9.G0(a(), this);
+                return;
+            }
+            if (i >= this.C4 && i < this.D4) {
+                boolean isEmpty = this.D2.isEmpty();
+                TLRPC.ChatFull chatFull = this.v2;
+                g(!isEmpty ? chatFull.participants.participants.get(((Integer) this.D2.get(i - this.C4)).intValue()) : chatFull.participants.participants.get(i - this.C4), false, false, view);
+                return;
+            }
+            if (i == this.E4) {
+                b3();
+                return;
+            }
+            if (i == this.M3) {
+                j3(f, f2, i, view);
+                return;
+            }
+            if (i == this.t4) {
+                if (this.F2 != null) {
+                    showDialog(new dq2(this, this.F2.linked_community_id, null, null));
+                    return;
+                } else {
+                    if (this.e1 == 0 || (Y1 = getMessagesController().Y1(Long.valueOf(this.e1))) == null) {
+                        return;
+                    }
+                    showDialog(new dq2(this, Y1.linked_community_id, null, null));
+                    return;
+                }
+            }
+            if (i == this.J3) {
+                if (this.v2.location instanceof TLRPC.TL_channelLocation) {
+                    te6 te6Var = new te6(5);
+                    long j2 = this.f1;
+                    TLRPC.TL_channelLocation tL_channelLocation = (TLRPC.TL_channelLocation) this.v2.location;
+                    te6Var.m0 = -j2;
+                    te6Var.H0 = tL_channelLocation;
+                    presentFragment(te6Var);
+                    return;
+                }
+                return;
+            }
+            if (i == this.U4) {
+                W2(false);
+                return;
+            }
+            if (i == this.F4) {
+                Bundle bundle3 = new Bundle();
+                bundle3.putLong("chat_id", this.f1);
+                bundle3.putInt(TeXSymbolParser.TYPE_ATTR, 2);
+                hh2 hh2Var = new hh2(bundle3);
+                hh2Var.B0(this.v2);
+                presentFragment(hh2Var);
+                return;
+            }
+            if (i == this.G4) {
+                presentFragment(new qv0(this.f1));
+                return;
+            }
+            if (i == this.H4) {
+                Bundle bundle4 = new Bundle();
+                bundle4.putLong("chat_id", this.f1);
+                bundle4.putInt(TeXSymbolParser.TYPE_ATTR, 1);
+                hh2 hh2Var2 = new hh2(bundle4);
+                hh2Var2.B0(this.v2);
+                presentFragment(hh2Var2);
+                return;
+            }
+            if (i == this.I4) {
+                this.S0.performClick();
+                return;
+            }
+            if (i == this.J4) {
+                presentFragment(new au0(0, this.e1));
+                return;
+            }
+            if (i == this.K4) {
+                presentFragment(new au0(1, this.e1));
+                return;
+            }
+            if (i == this.L4) {
+                Bundle bundle5 = new Bundle();
+                bundle5.putLong("chat_id", this.f1);
+                bundle5.putBoolean("start_from_monetization", true);
+                presentFragment(new q4b(bundle5));
+                return;
+            }
+            if (i == this.O4) {
+                Bundle bundle6 = new Bundle();
+                bundle6.putLong("chat_id", this.f1);
+                bundle6.putInt(TeXSymbolParser.TYPE_ATTR, 0);
+                hh2 hh2Var3 = new hh2(bundle6);
+                hh2Var3.B0(this.v2);
+                presentFragment(hh2Var3);
+                return;
+            }
+            if (i == this.g3) {
+                presentFragment(new NotificationsSettingsActivity());
+                return;
+            }
+            if (i == this.i3) {
+                PrivacySettingsActivity privacySettingsActivity = new PrivacySettingsActivity();
+                TL_account.TL_password tL_password = this.I2;
+                privacySettingsActivity.d = tL_password;
+                if (tL_password != null) {
+                    privacySettingsActivity.B0();
+                }
+                presentFragment(privacySettingsActivity);
+                return;
+            }
+            if (i == this.j3) {
+                presentFragment(new DataSettingsActivity());
+                return;
+            }
+            if (i == this.k3) {
+                presentFragment(new ThemeActivity(0));
+                return;
+            }
+            if (i == this.l3) {
+                presentFragment(new FiltersSetupActivity());
+                return;
+            }
+            if (i == this.n3) {
+                presentFragment(new StickersActivity(0, null));
+                return;
+            }
+            if (i == this.m3) {
+                presentFragment(new oa6());
+                return;
+            }
+            if (i == this.o3) {
+                presentFragment(new SessionsActivity(0));
+                return;
+            }
+            if (i == this.r3) {
+                showDialog(jk.R(this, this.A0));
+                return;
+            }
+            if (i == this.s3) {
+                m11.u(getParentActivity(), nd6.M0(2131743861, null));
+                return;
+            }
+            if (i == this.t3) {
+                m11.u(getParentActivity(), nd6.M0(2131746478, null));
+                return;
+            }
+            if (i == this.w3) {
+                p3(getParentActivity(), false);
+                return;
+            }
+            if (i == this.x3) {
+                p3(getParentActivity(), true);
+                return;
+            }
+            if (i == this.y3) {
+                fd4.a();
+                return;
+            }
+            if (i == this.z3) {
+                if (getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, this.A0, getParentActivity());
+                    String M02 = nd6.M0(2131754081, null);
+                    ie ieVar2 = alertDialog$Builder2.a;
+                    ieVar2.U = M02;
+                    ieVar2.S = nd6.M0(R.string.AppName, null);
+                    alertDialog$Builder2.j(nd6.M0(2131747526, null), new qr8(this, b));
+                    alertDialog$Builder2.g(nd6.M0(2131752538, null), null);
+                    showDialog(ieVar2);
+                    return;
+                }
+                return;
+            }
+            if (i == this.h3) {
+                presentFragment(new LanguageSelectActivity());
+                return;
+            }
+            if (i == this.W2) {
+                presentFragment(new vf1(null));
+                return;
+            }
+            if (i == this.X2) {
+                presentFragment(new UserInfoActivity());
+                return;
+            }
+            byte b3 = 3;
+            if (i == this.U2) {
+                presentFragment(new u8(3));
+                return;
+            }
+            if (i == this.P2) {
+                a3();
+                return;
+            }
+            if (i == this.f4) {
+                presentFragment(new PremiumPreviewFragment(0, "settings"));
+                return;
+            }
+            if (i == this.g4) {
+                presentFragment(new h2b());
+                return;
+            }
+            if (i == this.h4) {
+                presentFragment(new tkb());
+                return;
+            }
+            if (i == this.i4) {
+                presentFragment(new PremiumPreviewFragment(1, "settings"));
+                return;
+            }
+            if (i == this.j4) {
+                uy4.g1(false, pk0.a(this.currentAccount).b());
+                return;
+            }
+            if (i == this.botPermissionLocation) {
+                tr0 tr0Var = this.t2;
+                if (tr0Var != null) {
+                    tr0Var.k(!tr0Var.f(), new lr8(this, view, b3));
+                    return;
+                }
+                return;
+            }
+            if (i == this.botPermissionBiometry) {
+                up0 up0Var = this.u2;
+                if (up0Var != null) {
+                    boolean z2 = !up0Var.e;
+                    up0Var.f = true;
+                    up0Var.e = z2;
+                    up0Var.i();
+                    ((tnb) view).setChecked(this.u2.e);
+                    return;
+                }
+                return;
+            }
+            if (i == this.botPermissionEmojiStatus) {
+                tnb tnbVar = (tnb) view;
+                tnbVar.setChecked(!tnbVar.d());
+                if (this.w4 > 0) {
+                    getConnectionsManager().cancelRequest(this.w4, true);
+                }
+                TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
+                toggleuseremojistatuspermission.bot = getMessagesController().p1(this.e1);
+                boolean d = tnbVar.d();
+                toggleuseremojistatuspermission.enabled = d;
+                TLRPC.UserFull userFull2 = this.w2;
+                if (userFull2 != null) {
+                    userFull2.bot_can_manage_emoji_status = d;
+                }
+                int sendRequest = getConnectionsManager().sendRequest(toggleuseremojistatuspermission, new un7(this, r1, (byte) 13));
+                this.w4 = sendRequest;
+                int[] iArr = {sendRequest};
+                return;
+            }
+            if (i == this.P3) {
+                this.W4 = !this.W4;
+                m3();
+                view.requestLayout();
+                this.d.g(this.P3);
+                int i4 = this.w6;
+                if (i4 >= 0) {
+                    this.c.g1(i4, this.x6 - this.a.getPaddingTop());
+                    return;
+                }
+                return;
+            }
+            if (i == this.Q3) {
+                g3(false);
+                return;
+            }
+            if (i == this.R2) {
+                if (this.w2 != null) {
+                    Bundle bundle7 = new Bundle();
+                    bundle7.putLong("chat_id", this.w2.personal_channel_id);
+                    presentFragment(new zv1(bundle7));
+                    return;
+                }
+                return;
+            }
+            if (i != this.V2) {
+                if (i == this.I3) {
+                    S1(i, view);
+                    return;
+                } else {
+                    j3(f, f2, i, view);
+                    return;
+                }
+            }
+            cv8 cv8Var = this.L6;
+            if ((cv8Var == null || !cv8Var.a()) && !T1(i, view)) {
+                dob dobVar = (dob) view;
+                if (dobVar.d.getDrawable() != null) {
+                    Z2(dobVar.getImageView());
+                }
+            }
+        }
+    }
+
+    public final void A3(CharSequence charSequence) {
+        this.h6 = charSequence;
+        g4();
+    }
+
+    public final int B1(int i, Boolean bool) {
+        if (this.s6 == null) {
+            return i;
+        }
+        int v0 = brb.v0(brb.s8, this.A0);
+        int f = co2.f(0.5f, this.s6.m(brb.I.o()), this.s6.n(brb.I.o()));
+        if (brb.c1(v0)) {
+            return brb.C(brb.I.o(), v0, f, i, (bool == null || bool.booleanValue()) ? f : brb.p1(0.7f, f));
+        }
+        return (bool == null || bool.booleanValue()) ? f : brb.a(-0.2f, 0.2f, brb.p1(0.7f, f));
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x007d  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x008f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void B2(int i) {
+        boolean z;
+        if (i >= 0) {
+            Object valueOf = Integer.valueOf(this.U2);
+            uu8 uu8Var = this.e;
+            if (uu8Var.x) {
+                int size = uu8Var.r.size();
+                uu8 uu8Var2 = this.e;
+                if (i < size) {
+                    valueOf = uu8Var2.r.get(i);
+                } else {
+                    int k = ht2.k(1, i, uu8Var2.r);
+                    if (k >= 0 && k < this.e.s.size()) {
+                        valueOf = this.e.s.get(k);
+                    }
+                }
+            } else {
+                if (!uu8Var.w.isEmpty()) {
+                    i--;
+                }
+                if (i < 0 || i >= this.e.w.size()) {
+                    int k2 = ht2.k(1, i, this.e.w);
+                    if (k2 >= 0 && k2 < this.e.d.size()) {
+                        valueOf = this.e.d.get(k2);
+                        z = false;
+                        if (!(valueOf instanceof tu8)) {
+                            tu8 tu8Var = (tu8) valueOf;
+                            qm5 parentLayout = getParentLayout();
+                            tu8Var.b.run();
+                            hm.f3(parentLayout, tu8Var.c);
+                        } else if (valueOf instanceof le7) {
+                            op7.f(this.currentAccount).k(op7.c1, this.e.F, ((le7) valueOf).c);
+                        }
+                        if (z || valueOf == null) {
+                        }
+                        this.e.E(valueOf);
+                        return;
+                    }
+                } else {
+                    valueOf = this.e.w.get(i);
+                }
+            }
+            z = true;
+            if (!(valueOf instanceof tu8)) {
+            }
+            if (z) {
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void B3(int i) {
+        SharedPreferences f1 = ye7.f1();
+        if (hm.O1()) {
+            return;
+        }
+        this.K1 = i != 0;
+        this.L1 = i != 0;
+        k4();
+        if (f1.getBoolean("view_animations", true)) {
+            this.J1 = i;
+        } else if (i == 2) {
+            this.n1 = true;
+        }
+    }
+
+    public final void C1() {
+        int f;
+        org.telegram.ui.ActionBar.a aVar = this.actionBar;
+        if (aVar == null || this.f == null || this.d1 == null || this.T0 == null || this.Q0 == null || this.R0 == null || this.S0 == null || this.p0 == null) {
+            return;
+        }
+        Float valueOf = Float.valueOf(this.b6);
+        dt8 dt8Var = this.d6;
+        dt8Var.getClass();
+        dt8Var.a(aVar, valueOf);
+        if (this.b6 > 0.0f || this.l2 <= 0.0f) {
+            return;
+        }
+        nt1 nt1Var = this.f;
+        int i = -1;
+        if (this.s6 != null) {
+            f = -1;
+        } else {
+            f = co2.f(this.l2, brb.v0(brb.mi, this.A0), -1);
+        }
+        nt1Var.setTextColor(f);
+        org.telegram.ui.ActionBar.a aVar2 = this.actionBar;
+        if (this.s6 == null) {
+            i = co2.f(this.l2, brb.v0(brb.v8, this.A0), -1);
+        }
+        aVar2.I(i, false);
+    }
+
+    public final void C2() {
+        TLRPC.Document e;
+        v31 h;
+        if (this.K2 == null) {
+            int i = 0;
+            if (!this.q1 || getMessagesController().N3()) {
+                if (U1()) {
+                    return;
+                }
+                d3(false);
                 return;
             }
             ArrayList l = getMessagesController().h4.l(this.f1);
@@ -753,7 +1316,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                     i++;
                 }
                 long j = tL_forumTopic.icon_emoji_id;
-                if (j == 0 || (e = wl.e(this.currentAccount, j)) == null || (h = d31.b0(this).h(e, 1, new hp8(this, (byte) 3))) == null) {
+                if (j == 0 || (e = wm.e(this.currentAccount, j)) == null || (h = d41.b0(this).h(e, 1, new tr8(this, (byte) 4))) == null) {
                     return;
                 }
                 h.j();
@@ -761,91 +1324,182 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         }
     }
 
-    public final void A3(View view, float f) {
-        if (this.p2) {
-            if (this.q2) {
-                this.a.y0(0, ((view.getTop() - this.a.getMeasuredWidth()) - X1()) + org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hl.m : 0), k43.h);
-                return;
-            } else {
-                this.a.y0(0, view.getTop() - d2(), k43.h);
-                return;
-            }
+    public final void C3(TLRPC.UserFull userFull, iv8 iv8Var, zu8 zu8Var) {
+        this.w2 = userFull;
+        eya eyaVar = this.T;
+        if (eyaVar != null) {
+            eyaVar.set(userFull.stars_rating);
         }
-        boolean z = X1() > 0;
-        if (z) {
-            float f2 = this.Q1;
-            if (f2 > 0.0f && ((f2 < d2() * 0.6f || f < -1000.0f) && this.Q1 > X1() * 0.6f)) {
-                this.a.y0(0, (int) (this.Q1 - X1()), k43.h);
-                return;
-            }
+        at8 at8Var = this.v0;
+        if (at8Var != null) {
+            at8Var.setStories(this.w2.stories);
         }
-        if (z) {
-            float f3 = this.Q1;
-            if (f3 > 0.0f && f3 < X1() * 0.6f) {
-                this.a.y0(0, (int) this.Q1, k43.h);
-                return;
-            }
+        ww8 ww8Var = this.w0;
+        if (ww8Var != null) {
+            ww8Var.a();
         }
-        if (!z) {
-            float f4 = this.Q1;
-            if (f4 > 0.0f && f < -1000.0f) {
-                this.a.y0(0, (int) f4, k43.h);
-                return;
-            }
+        xs8 xs8Var = this.f0;
+        if (xs8Var != null) {
+            xs8Var.setHasStories(P2());
         }
-        if (this.Q1 > 0.0f) {
-            this.a.y0(0, view.getTop() - d2(), k43.h);
+        vt8 vt8Var = this.O;
+        if (vt8Var != null) {
+            vt8Var.setUserInfo(this.w2);
         }
-    }
-
-    public final void B1() {
-        int f;
-        org.telegram.ui.ActionBar.a aVar = this.actionBar;
-        if (aVar == null || this.f == null || this.d1 == null || this.T0 == null || this.Q0 == null || this.R0 == null || this.S0 == null || this.p0 == null) {
-            return;
-        }
-        Float valueOf = Float.valueOf(this.W5);
-        oq8 oq8Var = this.Y5;
-        oq8Var.getClass();
-        oq8Var.a(aVar, valueOf);
-        if (this.W5 > 0.0f || this.l2 <= 0.0f) {
-            return;
-        }
-        ns1 ns1Var = this.f;
-        int i = -1;
-        if (this.n6 != null) {
-            f = -1;
+        iv8 iv8Var2 = this.x2;
+        if (iv8Var2 == null) {
+            this.x2 = iv8Var;
         } else {
-            f = vm2.f(this.l2, aob.v0(aob.mi, this.A0), -1);
+            iv8Var = iv8Var2;
         }
-        ns1Var.setTextColor(f);
-        org.telegram.ui.ActionBar.a aVar2 = this.actionBar;
-        if (this.n6 == null) {
-            i = vm2.f(this.l2, aob.v0(aob.v8, this.A0), -1);
+        if (iv8Var == null) {
+            iv8Var = new iv8(this.currentAccount);
+            this.x2 = iv8Var;
         }
-        aVar2.H(i, false);
+        w76 w76Var = new w76(this, (byte) 24);
+        if (iv8Var.c) {
+            w76Var.run();
+        } else {
+            iv8Var.h.add(w76Var);
+        }
+        this.x2.b(this.w2);
+        zu8 zu8Var2 = this.z2;
+        if (zu8Var2 == null) {
+            this.z2 = zu8Var;
+        } else {
+            zu8Var = zu8Var2;
+        }
+        boolean z = true;
+        if (zu8Var == null) {
+            zu8Var = zu8.c(this.currentAccount, this.w2, zu8Var);
+            this.z2 = zu8Var;
+            this.y2 = zu8Var != null;
+        }
+        byte b = 20;
+        if (zu8Var != null) {
+            w76 w76Var2 = new w76(this, b);
+            if (zu8Var.b) {
+                w76Var2.run();
+            } else {
+                zu8Var.h.add(w76Var2);
+            }
+        }
+        moa moaVar = this.T0;
+        if (moaVar != null) {
+            TL_account.RequirementToContact Q2 = getMessagesController().Q2(this.e1);
+            if (Q2 != null && !(Q2 instanceof TL_account.requirementToContactEmpty)) {
+                z = false;
+            }
+            moaVar.Q(20, z);
+            boolean p2 = p2();
+            moa moaVar2 = this.T0;
+            if (p2) {
+                moaVar2.S(44);
+            } else {
+                moaVar2.u(44);
+            }
+        }
     }
 
-    public final void B2(TLRPC.TL_error tL_error, TLObject tLObject, String str) {
+    public final void D1() {
+        if (this.k6 != null) {
+            ValueAnimator valueAnimator = this.k2;
+            if (valueAnimator != null && valueAnimator.isRunning()) {
+                this.k2.cancel();
+            }
+            float l = Utilities.l(this.Q1 / this.F1);
+            if (l > 0.0f) {
+                float f = (l - 0.5f) / 0.5f;
+                float translationY = this.actionBar.getTranslationY() + (((org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() / 2.0f) + (this.actionBar.getOccupyStatusBar() ? hm.m : 0)) - hm.L(21.0f));
+                this.c2 = hm.R1(0.42f, this.k6[0], l);
+                this.a2 = hm.R1(this.p6, this.k6[1], l);
+                this.b2 = hm.R1(translationY, this.k6[2], l);
+                this.d2 = hm.R1(this.k6[11], 0.0f, l);
+                this.Y.setScaleX(this.c2);
+                this.Y.setScaleY(this.c2);
+                this.Y.setTranslationX(this.a2);
+                this.Y.setTranslationY(this.b2);
+                eya eyaVar = this.T;
+                if (eyaVar != null) {
+                    eyaVar.setAlpha(l);
+                }
+                this.f0.setAlpha(1.0f);
+                this.Y.setAlpha(1.0f);
+                at8 at8Var = this.v0;
+                if (at8Var != null) {
+                    at8Var.invalidate();
+                }
+                ww8 ww8Var = this.w0;
+                if (ww8Var != null) {
+                    ww8Var.e = hm.R1(0.0f, this.k6[4], f);
+                    this.w0.f = hm.R1(0.0f, this.k6[5], l);
+                    ww8 ww8Var2 = this.w0;
+                    ww8Var2.h = true;
+                    ww8Var2.invalidate();
+                }
+                vu8 vu8Var = this.K6;
+                if (vu8Var != null) {
+                    vu8Var.setAlpha((int) hm.R1(0.0f, this.k6[6], l));
+                }
+                float L = (((this.c2 * 100.0f) / 42.0f) * hm.L(42.0f)) - hm.L(42.0f);
+                this.i0.setTranslationX(this.Y.getX() + hm.L(16.0f) + L);
+                this.i0.setTranslationY(this.Y.getY() + hm.L(-10.0f) + L);
+                this.j0.setTranslationX(this.Y.getX() + hm.L(28.0f) + L);
+                this.j0.setTranslationY(this.Y.getY() + hm.L(26.5f) + L);
+                this.k0.setTranslationX(this.Y.getX() + hm.L(28.0f) + L);
+                this.k0.setTranslationY(this.Y.getY() + hm.L(24.0f) + L);
+                this.l0.setTranslationX(this.Y.getX() + hm.L(28.0f) + L);
+                this.l0.setTranslationY(this.Y.getY() + hm.L(24.0f) + L);
+                float R1 = hm.R1(k2(0), this.k6[7], l);
+                float floor = ((float) Math.floor(this.actionBar.getTranslationY() + (((org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() / 2.0f) + (this.actionBar.getOccupyStatusBar() ? hm.m : 0)) - (hm.p * 21.0f)))) + hm.L(1.3f);
+                float N = hm.N(22.7f) + floor;
+                this.f2 = hm.R1(floor, this.k6[8], l);
+                this.h2 = hm.R1(N, this.k6[9], l);
+                float L2 = (this.p6 - hm.L(109.0f)) + hm.L(48.0f);
+                float R12 = hm.R1(l2(L2, 0, this.f), this.k6[12], l);
+                float R13 = hm.R1(l2(L2 + this.z5, 1, this.r) - this.z5, this.k6[13], l);
+                this.f.setTranslationX(R12);
+                this.f.setTranslationY(this.f2);
+                this.r.setTranslationX(this.z5 + R13);
+                this.r.setTranslationY(this.h2);
+                this.e2 = R12;
+                this.g2 = R13;
+                this.f.setScaleX(R1);
+                this.f.setScaleY(R1);
+                float R14 = hm.R1(k2(1), 1.0f, l);
+                this.r.setScaleX(R14);
+                this.r.setScaleY(R14);
+                N3();
+                T3(org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hm.m : 0));
+                R2((int) this.k6[10], l, true);
+                pr8 pr8Var = this.a0;
+                if (pr8Var != null) {
+                    pr8Var.setAlpha(hm.R1(0.0f, this.k6[3], f));
+                }
+            }
+        }
+    }
+
+    public final void D2(TLRPC.TL_error tL_error, TLObject tLObject, String str) {
         if (tL_error == null) {
-            TLRPC.User X1 = getMessagesController().X1(Long.valueOf(getUserConfig().e()));
-            if (X1 == null) {
-                X1 = getUserConfig().f();
-                if (X1 == null) {
+            TLRPC.User Y1 = getMessagesController().Y1(Long.valueOf(getUserConfig().e()));
+            if (Y1 == null) {
+                Y1 = getUserConfig().f();
+                if (Y1 == null) {
                     return;
                 } else {
-                    getMessagesController().i4(X1, false, false);
+                    getMessagesController().j4(Y1, false, false);
                 }
             } else {
-                getUserConfig().v(X1);
+                getUserConfig().v(Y1);
             }
             TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
             ArrayList<TLRPC.PhotoSize> arrayList = tL_photos_photo.photo.sizes;
-            TLRPC.PhotoSize w = xb4.w(arrayList, jn7.f2, false, null, false);
-            TLRPC.PhotoSize w2 = xb4.w(arrayList, 800, false, null, false);
-            TLRPC.VideoSize x = tL_photos_photo.photo.video_sizes.isEmpty() ? null : xb4.x(1000, tL_photos_photo.photo.video_sizes);
+            TLRPC.PhotoSize w = ad4.w(arrayList, op7.f2, false, null, false);
+            TLRPC.PhotoSize w2 = ad4.w(arrayList, 800, false, null, false);
+            TLRPC.VideoSize x = tL_photos_photo.photo.video_sizes.isEmpty() ? null : ad4.x(1000, tL_photos_photo.photo.video_sizes);
             TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
-            X1.photo = tL_userProfilePhoto;
+            Y1.photo = tL_userProfilePhoto;
             tL_userProfilePhoto.photo_id = tL_photos_photo.photo.id;
             if (w != null) {
                 tL_userProfilePhoto.photo_small = w.location;
@@ -854,208 +1508,119 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                 tL_userProfilePhoto.photo_big = w2.location;
             }
             if (w != null && this.J2 != null) {
-                xb4.G(this.currentAccount);
-                File J = xb4.J(w, null, true, true);
-                xb4.G(this.currentAccount);
-                xb4.J(this.J2, null, true, true).renameTo(J);
+                ad4.G(this.currentAccount);
+                File J = ad4.J(w, null, true, true);
+                ad4.G(this.currentAccount);
+                ad4.J(this.J2, null, true, true).renameTo(J);
                 StringBuilder sb = new StringBuilder();
                 sb.append(this.J2.volume_id);
                 sb.append("_");
-                String l = uh9.l(sb, this.J2.local_id, "@50_50");
+                String l = mk9.l(sb, this.J2.local_id, "@50_50");
                 StringBuilder sb2 = new StringBuilder();
                 sb2.append(w.location.volume_id);
                 sb2.append("_");
-                in5.z().O(l, uh9.l(sb2, w.location.local_id, "@50_50"), jn5.m(this.currentAccount, 1, X1));
+                dp5.z().O(l, mk9.l(sb2, w.location.local_id, "@50_50"), ep5.m(this.currentAccount, 1, Y1));
             }
             if (x != null && str != null) {
-                xb4.G(this.currentAccount);
-                new File(str).renameTo(xb4.J(x, "mp4", true, true));
+                ad4.G(this.currentAccount);
+                new File(str).renameTo(ad4.J(x, "mp4", true, true));
             } else if (w2 != null && this.K2 != null) {
-                xb4.G(this.currentAccount);
-                File J2 = xb4.J(w2, null, true, true);
-                xb4.G(this.currentAccount);
-                xb4.J(this.K2, null, true, true).renameTo(J2);
+                ad4.G(this.currentAccount);
+                File J2 = ad4.J(w2, null, true, true);
+                ad4.G(this.currentAccount);
+                ad4.J(this.K2, null, true, true).renameTo(J2);
             }
-            getMessagesController().U0(X1.id);
+            getMessagesController().V0(Y1.id);
             ArrayList arrayList2 = new ArrayList();
-            arrayList2.add(X1);
+            arrayList2.add(Y1);
             getMessagesStorage().n1(arrayList2, null, false, true);
-            TLRPC.UserFull Y1 = getMessagesController().Y1(this.e1);
-            if (Y1 != null) {
-                Y1.profile_photo = tL_photos_photo.photo;
-                getMessagesStorage().l2(Y1, false);
+            TLRPC.UserFull Z1 = getMessagesController().Z1(this.e1);
+            if (Z1 != null) {
+                Z1.profile_photo = tL_photos_photo.photo;
+                getMessagesStorage().l2(Z1, false);
             }
         }
-        this.p2 = (hl.O1() || this.o2 || !this.f0.getImageReceiver().E() || hl.A1()) ? false : true;
+        this.p2 = (hm.O1() || this.o2 || !this.f0.getImageReceiver().E() || hm.A1()) ? false : true;
         this.J2 = null;
         this.K2 = null;
-        jq8 jq8Var = this.o0;
-        jq8Var.I0 = true;
-        jq8Var.L0 = this.L2;
-        jq8Var.r1 = null;
-        jq8Var.s1 = null;
-        jq8Var.setCreateThumbFromParent(false);
-        e4(true);
-        C3(false, true);
-        getNotificationCenter().k(2, Integer.valueOf(uc7.s5));
-        getNotificationCenter().k(jn7.j0, new Object[0]);
+        ys8 ys8Var = this.o0;
+        ys8Var.I0 = true;
+        ys8Var.L0 = this.L2;
+        ys8Var.r1 = null;
+        ys8Var.s1 = null;
+        ys8Var.setCreateThumbFromParent(false);
+        h4(true);
+        F3(false, true);
+        getNotificationCenter().k(2, Integer.valueOf(ye7.t5));
+        getNotificationCenter().k(op7.j0, new Object[0]);
         getUserConfig().u(true);
     }
 
-    public final void B3() {
-        eg0 baseSimpleGlass = getBaseSimpleGlass();
-        qs8 qs8Var = new qs8(this.glassEngine, baseSimpleGlass);
-        this.O5 = qs8Var;
-        is8 is8Var = this.d1;
-        if (is8Var != null) {
-            int i = is8Var.I;
-            boolean z = is8Var.c;
-            if (qs8Var.i != i || qs8Var.j != z) {
-                qs8Var.i = i;
-                qs8Var.j = z;
-                qs8Var.a();
+    public final void D3(View view, float f) {
+        if (this.p2) {
+            if (this.q2) {
+                this.a.y0(0, ((view.getTop() - this.a.getMeasuredWidth()) - Y1()) + org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hm.m : 0), r53.h);
+                return;
+            } else {
+                this.a.y0(0, view.getTop() - e2(), r53.h);
+                return;
             }
         }
-        this.O5.b(this.P5);
-        ap8 ap8Var = this.a0;
-        if (ap8Var != null) {
-            ap8Var.setGlassFactory(this.O5.c);
-        }
-        tu8 tu8Var = this.c0;
-        if (tu8Var != null) {
-            tu8Var.setGlassFactory(this.O5.c);
-        }
-        this.simpleActionBar.setButtonsGlass(this.O5.d);
-        this.simpleActionBar.setMenuGlassStroke(false);
-        baseSimpleGlass.i(this.s5, this.simpleActionBar, this.A0);
-        jla jlaVar = this.simpleActionBar;
-        qs8 qs8Var2 = this.O5;
-        ll0 ll0Var = qs8Var2.e;
-        pz4 pz4Var = qs8Var2.f;
-        jlaVar.v0 = ll0Var;
-        jlaVar.w0 = pz4Var;
-        jlaVar.setBackground(null);
-        this.M5 = dtd.l(this.A0);
-        this.simpleActionBar.setButtonsGlassColorProvider(this.N5);
-        W3();
-        baseSimpleGlass.o = this.S6;
-        View view = new View(getParentActivity());
-        this.Z5 = view;
-        view.setAlpha(0.0f);
-        this.s5.getViewTreeObserver().addOnPreDrawListener(new es1(this, (byte) 4));
-        this.O.e(this.Z5);
-        View view2 = this.Z5;
-        view2.setBackground(baseSimpleGlass.a(view2));
-        View view3 = new View(getParentActivity());
-        this.H5 = view3;
-        view3.setBackground(baseSimpleGlass.a(view3));
-        er8 er8Var = this.s5;
-        er8Var.addView(this.H5, er8Var.indexOfChild(this.Z), tre.e(-1, 0, 48));
-        this.glassEngine.b(this.a);
-        this.O.setPagesGlassEngine(this.glassEngine);
-        this.O.setOnTopPanelShiftChanged(new y56(this, (byte) 21));
-        z1();
-        T3();
-    }
-
-    public final void C1() {
-        if (this.f6 != null) {
-            ValueAnimator valueAnimator = this.k2;
-            if (valueAnimator != null && valueAnimator.isRunning()) {
-                this.k2.cancel();
+        boolean z = Y1() > 0;
+        if (z) {
+            float f2 = this.Q1;
+            if (f2 > 0.0f && ((f2 < e2() * 0.6f || f < -1000.0f) && this.Q1 > Y1() * 0.6f)) {
+                this.a.y0(0, (int) (this.Q1 - Y1()), r53.h);
+                return;
             }
-            float l = Utilities.l(this.Q1 / this.F1);
-            if (l > 0.0f) {
-                float f = (l - 0.5f) / 0.5f;
-                float translationY = this.actionBar.getTranslationY() + (((org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() / 2.0f) + (this.actionBar.getOccupyStatusBar() ? hl.m : 0)) - hl.L(21.0f));
-                this.c2 = hl.R1(0.42f, this.f6[0], l);
-                this.a2 = hl.R1(this.k6, this.f6[1], l);
-                this.b2 = hl.R1(translationY, this.f6[2], l);
-                this.d2 = hl.R1(this.f6[11], 0.0f, l);
-                this.Y.setScaleX(this.c2);
-                this.Y.setScaleY(this.c2);
-                this.Y.setTranslationX(this.a2);
-                this.Y.setTranslationY(this.b2);
-                jva jvaVar = this.T;
-                if (jvaVar != null) {
-                    jvaVar.setAlpha(l);
-                }
-                this.f0.setAlpha(1.0f);
-                this.Y.setAlpha(1.0f);
-                lq8 lq8Var = this.v0;
-                if (lq8Var != null) {
-                    lq8Var.invalidate();
-                }
-                gu8 gu8Var = this.w0;
-                if (gu8Var != null) {
-                    gu8Var.e = hl.R1(0.0f, this.f6[4], f);
-                    this.w0.f = hl.R1(0.0f, this.f6[5], l);
-                    gu8 gu8Var2 = this.w0;
-                    gu8Var2.h = true;
-                    gu8Var2.invalidate();
-                }
-                gs8 gs8Var = this.F6;
-                if (gs8Var != null) {
-                    gs8Var.setAlpha((int) hl.R1(0.0f, this.f6[6], l));
-                }
-                float L = (((this.c2 * 100.0f) / 42.0f) * hl.L(42.0f)) - hl.L(42.0f);
-                this.i0.setTranslationX(this.Y.getX() + hl.L(16.0f) + L);
-                this.i0.setTranslationY(this.Y.getY() + hl.L(-10.0f) + L);
-                this.j0.setTranslationX(this.Y.getX() + hl.L(28.0f) + L);
-                this.j0.setTranslationY(this.Y.getY() + hl.L(26.5f) + L);
-                this.k0.setTranslationX(this.Y.getX() + hl.L(28.0f) + L);
-                this.k0.setTranslationY(this.Y.getY() + hl.L(24.0f) + L);
-                this.l0.setTranslationX(this.Y.getX() + hl.L(28.0f) + L);
-                this.l0.setTranslationY(this.Y.getY() + hl.L(24.0f) + L);
-                float R1 = hl.R1(j2(0), this.f6[7], l);
-                float floor = ((float) Math.floor(this.actionBar.getTranslationY() + (((org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() / 2.0f) + (this.actionBar.getOccupyStatusBar() ? hl.m : 0)) - (hl.p * 21.0f)))) + hl.L(1.3f);
-                float N = hl.N(22.7f) + floor;
-                this.f2 = hl.R1(floor, this.f6[8], l);
-                this.h2 = hl.R1(N, this.f6[9], l);
-                float L2 = (this.k6 - hl.L(109.0f)) + hl.L(48.0f);
-                float R12 = hl.R1(k2(L2, 0, this.f), this.f6[12], l);
-                float R13 = hl.R1(k2(L2 + this.u5, 1, this.r) - this.u5, this.f6[13], l);
-                this.f.setTranslationX(R12);
-                this.f.setTranslationY(this.f2);
-                this.r.setTranslationX(this.u5 + R13);
-                this.r.setTranslationY(this.h2);
-                this.e2 = R12;
-                this.g2 = R13;
-                this.f.setScaleX(R1);
-                this.f.setScaleY(R1);
-                float R14 = hl.R1(j2(1), 1.0f, l);
-                this.r.setScaleX(R14);
-                this.r.setScaleY(R14);
-                K3();
-                Q3(org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hl.m : 0));
-                P2((int) this.f6[10], l, true);
-                ap8 ap8Var = this.a0;
-                if (ap8Var != null) {
-                    ap8Var.setAlpha(hl.R1(0.0f, this.f6[3], f));
-                }
+        }
+        if (z) {
+            float f3 = this.Q1;
+            if (f3 > 0.0f && f3 < Y1() * 0.6f) {
+                this.a.y0(0, (int) this.Q1, r53.h);
+                return;
             }
+        }
+        if (!z) {
+            float f4 = this.Q1;
+            if (f4 > 0.0f && f < -1000.0f) {
+                this.a.y0(0, (int) f4, r53.h);
+                return;
+            }
+        }
+        if (this.Q1 > 0.0f) {
+            this.a.y0(0, view.getTop() - e2(), r53.h);
         }
     }
 
-    public final /* synthetic */ void C2(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2) {
+    @Override // vk3
+    public final boolean E() {
+        return false;
+    }
+
+    public final float E1() {
+        return Utilities.l((this.Q1 - Y1()) / f2());
+    }
+
+    public final /* synthetic */ void E2(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2) {
         if (inputFile == null && inputFile2 == null && videoSize == null) {
             TLRPC.FileLocation fileLocation = photoSize.location;
             this.J2 = fileLocation;
             this.K2 = photoSize2.location;
-            this.f0.m(jn5.e(fileLocation), "50_50", this.q0, null);
+            this.f0.n(ep5.e(fileLocation), "50_50", this.q0, null);
             if (this.P2 != -1) {
-                f4();
-                wr8 wr8Var = this.d;
-                if (wr8Var != null) {
-                    wr8Var.f();
+                i4();
+                lu8 lu8Var = this.d;
+                if (lu8Var != null) {
+                    lu8Var.f();
                 }
-                O2(true);
+                Q2(true);
             }
-            jq8 jq8Var = this.o0;
-            jn5 e = jn5.e(this.K2);
+            ys8 ys8Var = this.o0;
+            ep5 e = ep5.e(this.K2);
             this.L2 = e;
-            jq8Var.A(e, jn5.e(this.J2));
-            C3(true, false);
+            ys8Var.A(e, ep5.e(this.J2));
+            F3(true, false);
         } else {
             if (this.J2 == null) {
                 return;
@@ -1075,55 +1640,88 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                 tL_photos_uploadProfilePhoto.video_emoji_markup = videoSize;
                 tL_photos_uploadProfilePhoto.flags |= 16;
             }
-            this.p6 = getConnectionsManager().sendRequest(tL_photos_uploadProfilePhoto, new pl7(this, str, (byte) 14));
+            this.u6 = getConnectionsManager().sendRequest(tL_photos_uploadProfilePhoto, new un7(this, str, (byte) 14));
         }
         this.actionBar.u().requestLayout();
     }
 
-    public final void C3(boolean z, boolean z2) {
-        if (this.h0 == null) {
-            return;
-        }
-        AnimatorSet animatorSet = this.g0;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.g0 = null;
-        }
-        if (!z2) {
-            vb5 vb5Var = this.h0;
-            if (z) {
-                vb5Var.setAlpha(1.0f);
-                this.h0.setVisibility(0);
-                return;
-            } else {
-                vb5Var.setAlpha(0.0f);
-                this.h0.setVisibility(4);
-                return;
+    public final void E3() {
+        fh0 baseSimpleGlass = getBaseSimpleGlass();
+        fv8 fv8Var = new fv8(this.glassEngine, baseSimpleGlass);
+        this.T5 = fv8Var;
+        xu8 xu8Var = this.d1;
+        if (xu8Var != null) {
+            int i = xu8Var.I;
+            boolean z = xu8Var.c;
+            if (fv8Var.i != i || fv8Var.j != z) {
+                fv8Var.i = i;
+                fv8Var.j = z;
+                fv8Var.a();
             }
         }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.g0 = animatorSet2;
-        vb5 vb5Var2 = this.h0;
-        byte b = 1;
-        if (z) {
-            vb5Var2.setVisibility(0);
-            this.g0.playTogether(ObjectAnimator.ofFloat(this.h0, (Property<vb5, Float>) View.ALPHA, 1.0f));
-        } else {
-            animatorSet2.playTogether(ObjectAnimator.ofFloat(vb5Var2, (Property<vb5, Float>) View.ALPHA, 0.0f));
+        this.T5.b(this.U5);
+        pr8 pr8Var = this.a0;
+        if (pr8Var != null) {
+            pr8Var.setGlassFactory(this.T5.c);
         }
-        this.g0.setDuration(180L);
-        this.g0.addListener(new xq8(this, z, b));
-        this.g0.start();
+        jx8 jx8Var = this.c0;
+        if (jx8Var != null) {
+            jx8Var.setGlassFactory(this.T5.c);
+        }
+        this.simpleActionBar.setButtonsGlass(this.T5.d);
+        this.simpleActionBar.setMenuGlassStroke(false);
+        baseSimpleGlass.i(this.x5, this.simpleActionBar, this.A0);
+        eoa eoaVar = this.simpleActionBar;
+        fv8 fv8Var2 = this.T5;
+        lm0 lm0Var = fv8Var2.e;
+        i15 i15Var = fv8Var2.f;
+        eoaVar.v0 = lm0Var;
+        eoaVar.w0 = i15Var;
+        eoaVar.setBackground(null);
+        this.R5 = swd.l(this.A0);
+        this.simpleActionBar.setButtonsGlassColorProvider(this.S5);
+        Z3();
+        baseSimpleGlass.o = this.X6;
+        View view = new View(getParentActivity());
+        this.e6 = view;
+        view.setAlpha(0.0f);
+        this.x5.getViewTreeObserver().addOnPreDrawListener(new dc(this, (byte) 6));
+        this.O.e(this.e6);
+        View view2 = this.e6;
+        view2.setBackground(baseSimpleGlass.a(view2));
+        View view3 = new View(getParentActivity());
+        this.M5 = view3;
+        view3.setBackground(baseSimpleGlass.a(view3));
+        tt8 tt8Var = this.x5;
+        tt8Var.addView(this.M5, tt8Var.indexOfChild(this.Z), dve.e(-1, 0, 48));
+        this.glassEngine.b(this.a);
+        this.O.setPagesGlassEngine(this.glassEngine);
+        this.O.setOnTopPanelShiftChanged(new w76(this, (byte) 23));
+        A1();
+        W3();
     }
 
-    public final float D1() {
-        return Utilities.l((this.Q1 - X1()) / e2());
+    public final void F1() {
+        this.b2 = this.actionBar.getTranslationY() + ((org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hm.m : 0)) - hm.L(21.0f));
+        this.c2 = 1.38f;
+        this.d2 = 0.0f;
+        X1();
+        k3();
+        R2(0, 1.0f, true);
+        this.e2 = (this.a.getMeasuredWidth() / 2.0f) - (((this.f.getExactWidth() * 1.12f) * 0.5f) + ((FrameLayout.LayoutParams) this.f.getLayoutParams()).leftMargin);
+        this.g2 = (this.a.getMeasuredWidth() / 2.0f) - ((this.r.getExactWidth() * 0.5f) + (((FrameLayout.LayoutParams) this.r.getLayoutParams()).leftMargin + (this.A5 ? 0 : this.r.getPaddingLeft())));
+        this.H6 = this.A5 ? 0.0f : this.r.getPaddingLeft();
+        if (this.J1 != 2) {
+            this.v0.setAlpha(1.0f);
+        }
+        this.Y.setAlpha(1.0f);
+        this.f0.setAlpha(1.0f);
     }
 
-    public final void D2(TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
+    public final void F2(TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
         String str;
         if (tLObject instanceof TLRPC.TL_boolTrue) {
-            v21 Q = d31.b0(this).Q(R.raw.contact_check, 36, ob6.M0(2131746585, null));
+            v31 Q = d41.b0(this).Q(R.raw.contact_check, 36, nd6.M0(2131746553, null));
             Q.j = 5000;
             Q.j();
             return;
@@ -1137,23 +1735,82 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         userFull.birthday = tL_birthday;
         getMessagesStorage().l2(userFull, false);
         if (tL_error == null || (str = tL_error.text) == null || !str.startsWith("FLOOD_WAIT_")) {
-            bs2.v(null, 2131743534, d31.b0(this), R.raw.error, 36);
+            ht2.v(null, 2131743502, d41.b0(this), R.raw.error, 36);
             return;
         }
         if (getParentActivity() != null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, getParentActivity());
-            String M0 = ob6.M0(2131746581, null);
-            id idVar = alertDialog$Builder.a;
-            idVar.S = M0;
-            idVar.U = ob6.M0(2131746582, null);
-            alertDialog$Builder.j(ob6.M0(2131747558, null), null);
-            showDialog(idVar);
+            String M0 = nd6.M0(2131746549, null);
+            ie ieVar = alertDialog$Builder.a;
+            ieVar.S = M0;
+            ieVar.U = nd6.M0(2131746550, null);
+            alertDialog$Builder.j(nd6.M0(2131747526, null), null);
+            showDialog(ieVar);
         }
     }
 
-    public final void D3() {
-        nx0 nx0Var;
-        ax0 ax0Var;
+    public final void F3(boolean z, boolean z2) {
+        if (this.h0 == null) {
+            return;
+        }
+        AnimatorSet animatorSet = this.g0;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.g0 = null;
+        }
+        if (!z2) {
+            pd5 pd5Var = this.h0;
+            if (z) {
+                pd5Var.setAlpha(1.0f);
+                this.h0.setVisibility(0);
+                return;
+            } else {
+                pd5Var.setAlpha(0.0f);
+                this.h0.setVisibility(4);
+                return;
+            }
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.g0 = animatorSet2;
+        pd5 pd5Var2 = this.h0;
+        byte b = 1;
+        if (z) {
+            pd5Var2.setVisibility(0);
+            this.g0.playTogether(ObjectAnimator.ofFloat(this.h0, (Property<pd5, Float>) View.ALPHA, 1.0f));
+        } else {
+            animatorSet2.playTogether(ObjectAnimator.ofFloat(pd5Var2, (Property<pd5, Float>) View.ALPHA, 0.0f));
+        }
+        this.g0.setDuration(180L);
+        this.g0.addListener(new mt8(this, z, b));
+        this.g0.start();
+    }
+
+    public final boolean G2(boolean[] zArr, boolean z, org.telegram.ui.ActionBar.e eVar, TLRPC.TL_error tL_error) {
+        zArr[0] = false;
+        if (tL_error == null || !"INVITE_REQUEST_SENT".equals(tL_error.text)) {
+            return true;
+        }
+        ye7.t1(this.currentAccount).X3.edit().putLong("dialog_join_requested_time_" + this.i1, System.currentTimeMillis()).commit();
+        Activity parentActivity = getParentActivity();
+        boolean z2 = de2.T(this.F2) && !this.F2.megagroup;
+        int i = fy5.t1;
+        fy5.F0(parentActivity, this, d41.b0(this), z2);
+        if (!z || this.U4 != -1) {
+            i4();
+            lu8 lu8Var = this.d;
+            if (lu8Var != null) {
+                lu8Var.f();
+            }
+        }
+        if (eVar instanceof zv1) {
+            ((zv1) eVar).Xb(false, true);
+        }
+        return false;
+    }
+
+    public final void G3() {
+        my0 my0Var;
+        zx0 zx0Var;
         int i;
         TextView[] textViewArr;
         final byte b;
@@ -1163,45 +1820,45 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             return;
         }
         byte b2 = 0;
-        vnb vnbVar = null;
-        nx0 i2 = ik8.i(getParentActivity(), false, 1, null);
-        ax0 ax0Var2 = i2.y0;
+        wqb wqbVar = null;
+        my0 i2 = um8.i(getParentActivity(), false, 1, null);
+        zx0 zx0Var2 = i2.y0;
         LinearLayout linearLayout = new LinearLayout(parentActivity);
         linearLayout.setOrientation(1);
         linearLayout.setClipChildren(false);
         linearLayout.setClipToPadding(false);
         final LimitPreviewView limitPreviewView = new LimitPreviewView(getParentActivity(), R.drawable.filled_rating_crown, 0, 0, this.A0);
-        limitPreviewView.setHideNegativeValues(a() != yac.h(this.currentAccount).e());
+        limitPreviewView.setHideNegativeValues(a() != aec.h(this.currentAccount).e());
         limitPreviewView.setStarRating(userFull.stars_rating);
-        limitPreviewView.setTranslationY(-hl.L(14.0f));
-        linearLayout.addView(limitPreviewView, tre.t(-1, -2, 17, 0, 20, 0, 10));
+        limitPreviewView.setTranslationY(-hm.L(14.0f));
+        linearLayout.addView(limitPreviewView, dve.t(-1, -2, 17, 0, 20, 0, 10));
         if (userFull.stars_my_pending_rating != null) {
             FrameLayout frameLayout = new FrameLayout(parentActivity);
-            linearLayout.addView(frameLayout, tre.t(-1, -2, 17, 40, -12, 40, 20));
+            linearLayout.addView(frameLayout, dve.t(-1, -2, 17, 40, -12, 40, 20));
             int i3 = 2;
-            p66[] p66VarArr = new p66[2];
+            n86[] n86VarArr = new n86[2];
             int i4 = 0;
             while (i4 < i3) {
                 int i5 = i3;
                 byte b3 = b2;
-                b21 b21Var = new b21(parentActivity, vnbVar, (byte) 7);
-                p66VarArr[i4] = b21Var;
-                b21Var.setGravity(17);
-                p66VarArr[i4].setTextSize(1, 12.0f);
-                yob.X(p66VarArr[i4], aob.y6, null);
-                yob.G(p66VarArr[i4], aob.Xc, null);
-                frameLayout.addView(p66VarArr[i4], tre.e(-1, -1, jn7.D1));
-                p66VarArr[i4].setAlpha(i4 == 0 ? 1.0f : 0.0f);
-                p66VarArr[i4].setScaleX(i4 == 0 ? 1.0f : 0.8f);
-                p66VarArr[i4].setScaleY(i4 == 0 ? 1.0f : 0.8f);
+                b31 b31Var = new b31(parentActivity, wqbVar, (byte) 7);
+                n86VarArr[i4] = b31Var;
+                b31Var.setGravity(17);
+                n86VarArr[i4].setTextSize(1, 12.0f);
+                asb.X(n86VarArr[i4], brb.y6, null);
+                asb.G(n86VarArr[i4], brb.Xc, null);
+                frameLayout.addView(n86VarArr[i4], dve.e(-1, -1, op7.D1));
+                n86VarArr[i4].setAlpha(i4 == 0 ? 1.0f : 0.0f);
+                n86VarArr[i4].setScaleX(i4 == 0 ? 1.0f : 0.8f);
+                n86VarArr[i4].setScaleY(i4 == 0 ? 1.0f : 0.8f);
                 i4++;
                 i3 = i5;
                 b2 = b3;
             }
             final byte b4 = b2;
             int i6 = i3;
-            final ji7 ji7Var = new ji7(p66VarArr, (byte) 20);
-            byte b5 = a() == yac.h(this.currentAccount).e() ? (byte) 1 : b4;
+            final nk7 nk7Var = new nk7(n86VarArr, (byte) 20);
+            byte b5 = a() == aec.h(this.currentAccount).e() ? (byte) 1 : b4;
             long j = userFull.stars_rating.stars;
             TL_stars.Tl_starsRating tl_starsRating = userFull.stars_my_pending_rating;
             byte b6 = b5;
@@ -1211,80 +1868,80 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             long j4 = userFull.stars_rating.stars;
             long j5 = j3 - j4;
             if ((j4 >= 0 || b6 != 0) && (b6 == 0 || j2 <= 0)) {
-                nx0Var = i2;
-                textViewArr = p66VarArr;
+                my0Var = i2;
+                textViewArr = n86VarArr;
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                String H = ob6.H(',', "StarRatingFuture", max);
-                String H2 = ob6.H(',', "StarRatingFuturePendingPoints", (int) j5);
+                String H = nd6.H(',', "StarRatingFuture", max);
+                String H2 = nd6.H(',', "StarRatingFuturePendingPoints", (int) j5);
                 CharSequence[] charSequenceArr = new CharSequence[3];
                 charSequenceArr[b4] = H;
                 charSequenceArr[1] = "\n";
                 charSequenceArr[i6] = H2;
                 spannableStringBuilder.append(TextUtils.concat(charSequenceArr));
                 spannableStringBuilder.append((CharSequence) " ");
-                ax0Var = ax0Var2;
-                spannableStringBuilder.append((CharSequence) hl.D2(hl.N2(ob6.M0(2131744843, null), -1, i6, new Runnable() { // from class: rp8
+                zx0Var = zx0Var2;
+                spannableStringBuilder.append((CharSequence) hm.D2(hm.N2(nd6.M0(2131744811, null), -1, i6, new Runnable() { // from class: gs8
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b7 = b4;
-                        ji7 ji7Var2 = ji7Var;
+                        nk7 nk7Var2 = nk7Var;
                         TLRPC.UserFull userFull2 = userFull;
                         LimitPreviewView limitPreviewView2 = limitPreviewView;
                         switch (b7) {
                             case 0:
-                                RectF rectF = ProfileActivity.Z6;
+                                RectF rectF = ProfileActivity.e7;
                                 limitPreviewView2.d(userFull2.stars_rating, userFull2.stars_my_pending_rating);
-                                ji7Var2.a(Boolean.TRUE);
+                                nk7Var2.a(Boolean.TRUE);
                                 break;
                             default:
-                                RectF rectF2 = ProfileActivity.Z6;
+                                RectF rectF2 = ProfileActivity.e7;
                                 limitPreviewView2.d(userFull2.stars_my_pending_rating, userFull2.stars_rating);
-                                ji7Var2.a(Boolean.FALSE);
+                                nk7Var2.a(Boolean.FALSE);
                                 break;
                         }
                     }
                 }, null), true));
                 b = b4;
-                textViewArr[b4].setOnClickListener(new View.OnClickListener() { // from class: sp8
+                textViewArr[b4].setOnClickListener(new View.OnClickListener() { // from class: hs8
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view) {
                         byte b7 = b;
-                        ji7 ji7Var2 = ji7Var;
+                        nk7 nk7Var2 = nk7Var;
                         TLRPC.UserFull userFull2 = userFull;
                         LimitPreviewView limitPreviewView2 = limitPreviewView;
                         switch (b7) {
                             case 0:
-                                RectF rectF = ProfileActivity.Z6;
+                                RectF rectF = ProfileActivity.e7;
                                 limitPreviewView2.d(userFull2.stars_rating, userFull2.stars_my_pending_rating);
-                                ji7Var2.a(Boolean.TRUE);
+                                nk7Var2.a(Boolean.TRUE);
                                 break;
                             default:
-                                RectF rectF2 = ProfileActivity.Z6;
+                                RectF rectF2 = ProfileActivity.e7;
                                 limitPreviewView2.d(userFull2.stars_my_pending_rating, userFull2.stars_rating);
-                                ji7Var2.a(Boolean.FALSE);
+                                nk7Var2.a(Boolean.FALSE);
                                 break;
                         }
                     }
                 });
                 textViewArr[b].setText(spannableStringBuilder);
             } else {
-                textViewArr = p66VarArr;
-                nx0Var = i2;
-                yob.X(p66VarArr[b4], aob.q7, null);
+                textViewArr = n86VarArr;
+                my0Var = i2;
+                asb.X(n86VarArr[b4], brb.q7, null);
                 if (b6 != 0) {
-                    textViewArr[b4].setText(hl.S2(ob6.H(',', "StarRatingLevelNegativeYou", (int) j2)));
+                    textViewArr[b4].setText(hm.S2(nd6.H(',', "StarRatingLevelNegativeYou", (int) j2)));
                 } else {
                     TextView textView = textViewArr[b4];
                     Object[] objArr = new Object[1];
-                    objArr[b4] = wf3.k(yac.t0, a());
-                    textView.setText(hl.S2(ob6.a0(null, null, 2131744829, objArr)));
+                    objArr[b4] = fh3.k(aec.t0, a());
+                    textView.setText(hm.S2(nd6.a0(null, null, 2131744797, objArr)));
                 }
-                ax0Var = ax0Var2;
+                zx0Var = zx0Var2;
                 b = b4;
             }
             SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-            String H3 = ob6.H(',', "StarRatingFuturePreview1", max);
-            String H4 = ob6.H(',', "StarRatingFuturePreview2", (int) j5);
+            String H3 = nd6.H(',', "StarRatingFuturePreview1", max);
+            String H4 = nd6.H(',', "StarRatingFuturePreview2", (int) j5);
             CharSequence[] charSequenceArr2 = new CharSequence[3];
             charSequenceArr2[b] = H3;
             final byte b7 = 1;
@@ -1292,257 +1949,134 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             charSequenceArr2[2] = H4;
             spannableStringBuilder2.append(TextUtils.concat(charSequenceArr2));
             spannableStringBuilder2.append((CharSequence) " ");
-            spannableStringBuilder2.append((CharSequence) hl.D2(hl.N2(ob6.M0(2131744842, null), -1, 2, new Runnable() { // from class: rp8
+            spannableStringBuilder2.append((CharSequence) hm.D2(hm.N2(nd6.M0(2131744810, null), -1, 2, new Runnable() { // from class: gs8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b72 = b7;
-                    ji7 ji7Var2 = ji7Var;
+                    nk7 nk7Var2 = nk7Var;
                     TLRPC.UserFull userFull2 = userFull;
                     LimitPreviewView limitPreviewView2 = limitPreviewView;
                     switch (b72) {
                         case 0:
-                            RectF rectF = ProfileActivity.Z6;
+                            RectF rectF = ProfileActivity.e7;
                             limitPreviewView2.d(userFull2.stars_rating, userFull2.stars_my_pending_rating);
-                            ji7Var2.a(Boolean.TRUE);
+                            nk7Var2.a(Boolean.TRUE);
                             break;
                         default:
-                            RectF rectF2 = ProfileActivity.Z6;
+                            RectF rectF2 = ProfileActivity.e7;
                             limitPreviewView2.d(userFull2.stars_my_pending_rating, userFull2.stars_rating);
-                            ji7Var2.a(Boolean.FALSE);
+                            nk7Var2.a(Boolean.FALSE);
                             break;
                     }
                 }
             }, null), true));
-            textViewArr[1].setOnClickListener(new View.OnClickListener() { // from class: sp8
+            textViewArr[1].setOnClickListener(new View.OnClickListener() { // from class: hs8
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     byte b72 = b7;
-                    ji7 ji7Var2 = ji7Var;
+                    nk7 nk7Var2 = nk7Var;
                     TLRPC.UserFull userFull2 = userFull;
                     LimitPreviewView limitPreviewView2 = limitPreviewView;
                     switch (b72) {
                         case 0:
-                            RectF rectF = ProfileActivity.Z6;
+                            RectF rectF = ProfileActivity.e7;
                             limitPreviewView2.d(userFull2.stars_rating, userFull2.stars_my_pending_rating);
-                            ji7Var2.a(Boolean.TRUE);
+                            nk7Var2.a(Boolean.TRUE);
                             break;
                         default:
-                            RectF rectF2 = ProfileActivity.Z6;
+                            RectF rectF2 = ProfileActivity.e7;
                             limitPreviewView2.d(userFull2.stars_my_pending_rating, userFull2.stars_rating);
-                            ji7Var2.a(Boolean.FALSE);
+                            nk7Var2.a(Boolean.FALSE);
                             break;
                     }
                 }
             });
             textViewArr[1].setText(spannableStringBuilder2);
         } else {
-            nx0Var = i2;
-            ax0Var = ax0Var2;
+            my0Var = i2;
+            zx0Var = zx0Var2;
         }
         TextView textView2 = new TextView(parentActivity);
-        textView2.setTypeface(hl.o());
+        textView2.setTypeface(hm.o());
         textView2.setGravity(17);
-        textView2.setText(ob6.M0(2131744824, null));
+        textView2.setText(nd6.M0(2131744792, null));
         textView2.setTextSize(1, 20.0f);
-        int i7 = aob.G6;
-        yob.X(textView2, i7, this.A0);
-        linearLayout.addView(textView2, tre.t(-1, -2, 17, 20, 0, 20, 6));
+        int i7 = brb.G6;
+        asb.X(textView2, i7, this.A0);
+        linearLayout.addView(textView2, dve.t(-1, -2, 17, 20, 0, 20, 6));
         TextView textView3 = new TextView(parentActivity);
         textView3.setGravity(17);
-        if (userFull.id == yac.h(this.currentAccount).e()) {
-            textView3.setText(hl.S2(ob6.M0(2131744825, null)));
+        if (userFull.id == aec.h(this.currentAccount).e()) {
+            textView3.setText(hm.S2(nd6.M0(2131744793, null)));
             i = 1;
         } else {
             i = 1;
-            uh9.r(null, null, 2131744855, new Object[]{wf3.k(yac.t0, a())}, textView3);
+            mk9.r(null, null, 2131744823, new Object[]{fh3.k(aec.t0, a())}, textView3);
         }
         textView3.setTextSize(i, 14.0f);
-        yob.X(textView3, i7, this.A0);
-        linearLayout.addView(textView3, tre.t(-1, -2, 17, 20, 0, 20, 12));
-        yk8 yk8Var = new yk8(parentActivity, this.A0);
-        yk8Var.a.l(ob6.M0(2131744823, null), false);
-        String M0 = ob6.M0(2131744858, null);
-        int i8 = aob.Fi;
-        yk8Var.b.setText(ob6.V(null, null, 2131744854, P1(M0, i8, this.A0)));
-        yk8Var.d.setVisibility(8);
-        ImageView imageView = yk8Var.c;
+        asb.X(textView3, i7, this.A0);
+        linearLayout.addView(textView3, dve.t(-1, -2, 17, 20, 0, 20, 12));
+        kn8 kn8Var = new kn8(parentActivity, this.A0);
+        kn8Var.a.l(nd6.M0(2131744791, null), false);
+        String M0 = nd6.M0(2131744826, null);
+        int i8 = brb.Fi;
+        kn8Var.b.setText(nd6.V(null, null, 2131744822, Q1(M0, i8, this.A0)));
+        kn8Var.d.setVisibility(8);
+        ImageView imageView = kn8Var.c;
         imageView.setImageResource(R.drawable.menu_gift);
-        vnb vnbVar2 = this.A0;
+        wqb wqbVar2 = this.A0;
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
-        yob.s(imageView, i7, vnbVar2, mode);
-        linearLayout.addView(yk8Var, tre.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
-        yk8 yk8Var2 = new yk8(parentActivity, this.A0);
-        yk8Var2.a.l(ob6.M0(2131744822, null), false);
-        yk8Var2.b.setText(ob6.V(null, null, 2131744853, P1(ob6.M0(2131744858, null), i8, this.A0)));
-        yk8Var2.d.setVisibility(8);
-        ImageView imageView2 = yk8Var2.c;
+        asb.s(imageView, i7, wqbVar2, mode);
+        linearLayout.addView(kn8Var, dve.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+        kn8 kn8Var2 = new kn8(parentActivity, this.A0);
+        kn8Var2.a.l(nd6.M0(2131744790, null), false);
+        kn8Var2.b.setText(nd6.V(null, null, 2131744821, Q1(nd6.M0(2131744826, null), i8, this.A0)));
+        kn8Var2.d.setVisibility(8);
+        ImageView imageView2 = kn8Var2.c;
         imageView2.setImageResource(R.drawable.menu_stars_gift);
-        yob.s(imageView2, i7, this.A0, mode);
-        linearLayout.addView(yk8Var2, tre.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
-        yk8 yk8Var3 = new yk8(parentActivity, this.A0);
-        yk8Var3.a.l(ob6.M0(2131744821, null), false);
-        String M02 = ob6.M0(2131744856, null);
-        int f = aob.I.o() ? vm2.f(0.25f, aob.v0(aob.m6, this.A0), -16777216) : aob.v0(aob.y6, this.A0);
+        asb.s(imageView2, i7, this.A0, mode);
+        linearLayout.addView(kn8Var2, dve.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+        kn8 kn8Var3 = new kn8(parentActivity, this.A0);
+        kn8Var3.a.l(nd6.M0(2131744789, null), false);
+        String M02 = nd6.M0(2131744824, null);
+        int f = brb.I.o() ? co2.f(0.25f, brb.v0(brb.m6, this.A0), -16777216) : brb.v0(brb.y6, this.A0);
         SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(M02);
-        zq8 zq8Var = new zq8(9);
-        zq8Var.w = M02;
-        if (zq8Var.c != null) {
-            zq8Var.c = null;
-            zq8Var.a();
+        ot8 ot8Var = new ot8(9);
+        ot8Var.w = M02;
+        if (ot8Var.c != null) {
+            ot8Var.c = null;
+            ot8Var.a();
         }
-        zq8Var.f = f;
-        zq8Var.n = false;
-        spannableStringBuilder3.setSpan(zq8Var, 0, spannableStringBuilder3.length(), 0);
-        yk8Var3.b.setText(ob6.V(null, null, 2131744852, spannableStringBuilder3));
-        yk8Var3.d.setVisibility(8);
-        ImageView imageView3 = yk8Var3.c;
+        ot8Var.f = f;
+        ot8Var.n = false;
+        spannableStringBuilder3.setSpan(ot8Var, 0, spannableStringBuilder3.length(), 0);
+        kn8Var3.b.setText(nd6.V(null, null, 2131744820, spannableStringBuilder3));
+        kn8Var3.d.setVisibility(8);
+        ImageView imageView3 = kn8Var3.c;
         imageView3.setImageResource(R.drawable.menu_refund);
-        yob.s(imageView3, i7, this.A0, mode);
-        linearLayout.addView(yk8Var3, tre.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
-        c51 c51Var = new c51(this.A0, parentActivity, true);
-        c51Var.setOnClickListener(new xy(ax0Var, (byte) 1));
-        c51Var.i(wua.l2(ob6.M0(2131743543, null)), false, true);
-        linearLayout.addView(c51Var, tre.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
-        nx0 nx0Var2 = nx0Var;
-        nx0Var2.O = linearLayout;
-        nx0Var2.show();
+        asb.s(imageView3, i7, this.A0, mode);
+        linearLayout.addView(kn8Var3, dve.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
+        c61 c61Var = new c61(this.A0, parentActivity, true);
+        c61Var.setOnClickListener(new wz(zx0Var, (byte) 1));
+        c61Var.i(sxa.l2(nd6.M0(2131743511, null)), false, true);
+        linearLayout.addView(c61Var, dve.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
+        my0 my0Var2 = my0Var;
+        my0Var2.O = linearLayout;
+        my0Var2.show();
     }
 
-    @Override // oj3
-    public final boolean E() {
-        return false;
-    }
-
-    public final void E1() {
-        this.b2 = this.actionBar.getTranslationY() + ((org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hl.m : 0)) - hl.L(21.0f));
-        this.c2 = 1.38f;
-        this.d2 = 0.0f;
-        W1();
-        h3();
-        P2(0, 1.0f, true);
-        this.e2 = (this.a.getMeasuredWidth() / 2.0f) - (((this.f.getExactWidth() * 1.12f) * 0.5f) + ((FrameLayout.LayoutParams) this.f.getLayoutParams()).leftMargin);
-        this.g2 = (this.a.getMeasuredWidth() / 2.0f) - ((this.r.getExactWidth() * 0.5f) + (((FrameLayout.LayoutParams) this.r.getLayoutParams()).leftMargin + (this.v5 ? 0 : this.r.getPaddingLeft())));
-        this.C6 = this.v5 ? 0.0f : this.r.getPaddingLeft();
-        if (this.J1 != 2) {
-            this.v0.setAlpha(1.0f);
-        }
-        this.Y.setAlpha(1.0f);
-        this.f0.setAlpha(1.0f);
-    }
-
-    public final boolean E2(boolean[] zArr, boolean z, org.telegram.ui.ActionBar.e eVar, TLRPC.TL_error tL_error) {
-        zArr[0] = false;
-        if (tL_error == null || !"INVITE_REQUEST_SENT".equals(tL_error.text)) {
-            return true;
-        }
-        uc7.s1(this.currentAccount).X3.edit().putLong("dialog_join_requested_time_" + this.i1, System.currentTimeMillis()).commit();
-        Activity parentActivity = getParentActivity();
-        boolean z2 = xc2.T(this.F2) && !this.F2.megagroup;
-        int i = jw5.t1;
-        jw5.F0(parentActivity, this, d31.b0(this), z2);
-        if (!z || this.P4 != -1) {
-            f4();
-            wr8 wr8Var = this.d;
-            if (wr8Var != null) {
-                wr8Var.f();
-            }
-        }
-        if (eVar instanceof zu1) {
-            ((zu1) eVar).Wb(false, true);
-        }
-        return false;
-    }
-
-    public final void E3() {
-        Long l;
-        if (this.T5 != null) {
+    @Override // tp5
+    public final void H(float f) {
+        pd5 pd5Var = this.h0;
+        if (pd5Var == null) {
             return;
         }
-        d1a[] d1aVarArr = new d1a[1];
-        Rect rect = hl.Q;
-        ns1 ns1Var = this.f;
-        if (ns1Var != null) {
-            Drawable rightDrawable = ns1Var.getRightDrawable();
-            ns1 ns1Var2 = this.f;
-            if (rightDrawable == null) {
-                rect.set(ns1Var2.getWidth() - 1, (this.f.getHeight() / 2) - 1, this.f.getWidth() + 1, (this.f.getHeight() / 2) + 1);
-            } else {
-                rect.set(ns1Var2.getRightDrawable().getBounds());
-                rect.offset((int) ((this.f.getScaleX() - 1.0f) * rect.centerX()), 0);
-                rect.offset((int) this.f.getX(), (int) this.f.getY());
-            }
-        }
-        int i = this.f.getScaleX() < 1.5f ? 16 : 32;
-        int L = (-(this.Z.getHeight() - rect.centerY())) - hl.L(i);
-        float L2 = hl.L(324.0f);
-        Point point = hl.q;
-        int min = (int) Math.min(L2, point.x * 0.95f);
-        int centerX = rect.centerX();
-        int b = ete.b(centerX - (min / 2), 0, point.x - min);
-        qq8 qq8Var = new qq8(this, this, getParentActivity(), Integer.valueOf(Math.max(0, centerX - b)), this.F2 == null ? 0 : 9, this.A0, i, d1aVarArr);
-        TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.e1));
-        if (X1 != null) {
-            qq8Var.setExpireDateHint(wf3.g(X1.emoji_status));
-        }
-        Long l2 = this.F;
-        if (l2 != null) {
-            qq8Var.setSelected(l2);
-        } else {
-            ul ulVar = this.G;
-            if (ulVar != null) {
-                Drawable drawable = ulVar.f[0];
-                if (drawable instanceof wl) {
-                    l = Long.valueOf(((wl) drawable).h());
-                    qq8Var.setSelected(l);
-                }
-            }
-            l = null;
-            qq8Var.setSelected(l);
-        }
-        qq8Var.setSaveState(3);
-        qq8Var.y(this.G, this.f);
-        rq8 rq8Var = new rq8(this, qq8Var);
-        this.T5 = rq8Var;
-        d1aVarArr[0] = rq8Var;
-        int[] iArr = new int[2];
-        ns1 ns1Var3 = this.f;
-        if (ns1Var3 != null) {
-            ns1Var3.getLocationOnScreen(iArr);
-        }
-        d1aVarArr[0].showAsDropDown(this.fragmentView, b, L, 51);
-        d1aVarArr[0].a();
+        pd5Var.setProgress(f);
+        this.o0.O(this.L2, f);
     }
 
-    public final void F2(TLRPC.User user, String str, boolean z, boolean z2) {
-        sjb.c(getParentActivity(), this.currentAccount, a(), user, str, z, z2, this.A0);
-    }
-
-    public final void F3() {
-        int i = 0;
-        this.O.L0.setReordering(false);
-        gr8 gr8Var = this.O;
-        bha bhaVar = gr8Var.L0;
-        if (gr8Var.y1 != null && bhaVar != null) {
-            boolean m0 = gr8Var.m0();
-            ArrayList arrayList = new ArrayList();
-            ArrayList<Integer> tabIds = bhaVar.getTabIds();
-            int size = tabIds.size();
-            while (i < size) {
-                Integer num = tabIds.get(i);
-                i++;
-                TLRPC.ProfileTab Y = eja.Y(num.intValue(), m0);
-                if (Y != null) {
-                    arrayList.add(Y);
-                }
-            }
-        }
-        this.O.N1(true);
-        this.E5.animate().translationY(hl.L(69.0f)).setDuration(180L).setInterpolator(k43.h).withEndAction(new y56(this, (byte) 16)).start();
-        d31.b0(this).Q(R.raw.contact_check, 36, "Tab order changed.").j();
-    }
-
-    public final void G1() {
-        f89 f89Var;
+    public final void H1() {
+        xa9 xa9Var;
         View view;
         if (this.a.getVisibility() == 0) {
             if (this.Q) {
@@ -1565,58 +2099,58 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                 }
             }
             if (view != null) {
-                zp8 zp8Var = this.a;
-                View G = zp8Var.G(view);
-                f89Var = (n69) (G != null ? zp8Var.U(G) : null);
+                os8 os8Var = this.a;
+                View G = os8Var.G(view);
+                xa9Var = (e99) (G != null ? os8Var.U(G) : null);
             }
             int top = view == null ? 0 : view.getTop();
-            int i2 = (top < 0 || (f89Var != null ? f89Var.b() : -1) != 0) ? 0 : top;
-            float a = view == null ? 1.0f : ete.a((-top) / hl.L(12.0f), 0.0f, 1.0f);
-            if (this.R5 != a) {
-                this.R5 = a;
-                V3();
+            int i2 = (top < 0 || (xa9Var != null ? xa9Var.b() : -1) != 0) ? 0 : top;
+            float a = view == null ? 1.0f : owe.a((-top) / hm.L(12.0f), 0.0f, 1.0f);
+            if (this.W5 != a) {
+                this.W5 = a;
+                Y3();
             }
             byte b = 1;
             boolean z = this.r0 == null && this.actionBar.o0;
-            int i3 = this.N4;
+            int i3 = this.S4;
             if (i3 != -1 && !z) {
-                n69 n69Var = (n69) this.a.L(i3);
-                z = n69Var != null && n69Var.a.getTop() <= 0;
+                e99 e99Var = (e99) this.a.L(i3);
+                z = e99Var != null && e99Var.a.getTop() <= 0;
             }
-            if (this.X5 != z) {
-                this.X5 = z;
-                H1();
-                AnimatorSet animatorSet = this.U5;
+            if (this.c6 != z) {
+                this.c6 = z;
+                I1();
+                AnimatorSet animatorSet = this.Z5;
                 if (animatorSet != null) {
                     animatorSet.cancel();
                 }
-                AnimatorSet animatorSet2 = this.V5;
+                AnimatorSet animatorSet2 = this.a6;
                 if (animatorSet2 != null) {
                     animatorSet2.cancel();
                 }
-                X3(true);
-                d4();
-                i4(false);
+                a4(true);
+                g4();
+                l4(false);
                 ArrayList arrayList = new ArrayList();
-                arrayList.add(ObjectAnimator.ofFloat(this.actionBar, this.Y5, z ? 1.0f : 0.0f));
+                arrayList.add(ObjectAnimator.ofFloat(this.actionBar, this.d6, z ? 1.0f : 0.0f));
                 this.O.L0.setOpen(z);
                 if (z) {
-                    arrayList.add(ObjectAnimator.ofFloat(this, this.p5, 0.0f));
+                    arrayList.add(ObjectAnimator.ofFloat(this, this.u5, 0.0f));
                 }
                 if (this.v0 != null || this.w0 != null) {
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    ofFloat.addUpdateListener(new op8(this, b));
+                    ofFloat.addUpdateListener(new ds8(this, b));
                     arrayList.add(ofFloat);
                 }
-                J1();
+                K1();
                 AnimatorSet animatorSet3 = new AnimatorSet();
-                this.U5 = animatorSet3;
+                this.Z5 = animatorSet3;
                 animatorSet3.playTogether(arrayList);
-                this.U5.setInterpolator(k43.f);
-                this.U5.addListener(new mq8(this, b));
-                this.U5.setDuration(150L);
-                this.U5.start();
-                jn7.e().k(jn7.u4, Boolean.TRUE);
+                this.Z5.setInterpolator(r53.f);
+                this.Z5.addListener(new bt8(this, b));
+                this.Z5.setDuration(150L);
+                this.Z5.start();
+                op7.e().k(op7.u4, Boolean.TRUE);
             }
             float f = i2;
             if (this.Q1 == f || this.H1) {
@@ -1625,204 +2159,249 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             this.Q1 = f;
             this.d1.invalidate();
             if (this.J1 != 0) {
-                this.M1 = this.Q1 > ((float) X1());
+                this.M1 = this.Q1 > ((float) Y1());
             }
-            O2(true);
+            Q2(true);
         }
     }
 
-    public final /* synthetic */ void G2() {
-        uc7.s1(this.currentAccount).j0(null);
+    public final void H2(TLRPC.User user, String str, boolean z, boolean z2) {
+        tmb.c(getParentActivity(), this.currentAccount, a(), user, str, z, z2, this.A0);
+    }
+
+    public final void H3() {
+        Long l;
+        if (this.Y5 != null) {
+            return;
+        }
+        w3a[] w3aVarArr = new w3a[1];
+        Rect rect = hm.Q;
+        nt1 nt1Var = this.f;
+        if (nt1Var != null) {
+            Drawable rightDrawable = nt1Var.getRightDrawable();
+            nt1 nt1Var2 = this.f;
+            if (rightDrawable == null) {
+                rect.set(nt1Var2.getWidth() - 1, (this.f.getHeight() / 2) - 1, this.f.getWidth() + 1, (this.f.getHeight() / 2) + 1);
+            } else {
+                rect.set(nt1Var2.getRightDrawable().getBounds());
+                rect.offset((int) ((this.f.getScaleX() - 1.0f) * rect.centerX()), 0);
+                rect.offset((int) this.f.getX(), (int) this.f.getY());
+            }
+        }
+        int i = this.f.getScaleX() < 1.5f ? 16 : 32;
+        int L = (-(this.Z.getHeight() - rect.centerY())) - hm.L(i);
+        float L2 = hm.L(324.0f);
+        Point point = hm.q;
+        int min = (int) Math.min(L2, point.x * 0.95f);
+        int centerX = rect.centerX();
+        int b = owe.b(centerX - (min / 2), 0, point.x - min);
+        ft8 ft8Var = new ft8(this, this, getParentActivity(), Integer.valueOf(Math.max(0, centerX - b)), this.F2 == null ? 0 : 9, this.A0, i, w3aVarArr);
+        TLRPC.User Y1 = getMessagesController().Y1(Long.valueOf(this.e1));
+        if (Y1 != null) {
+            ft8Var.setExpireDateHint(fh3.g(Y1.emoji_status));
+        }
+        Long l2 = this.F;
+        if (l2 != null) {
+            ft8Var.setSelected(l2);
+        } else {
+            um umVar = this.G;
+            if (umVar != null) {
+                Drawable drawable = umVar.f[0];
+                if (drawable instanceof wm) {
+                    l = Long.valueOf(((wm) drawable).h());
+                    ft8Var.setSelected(l);
+                }
+            }
+            l = null;
+            ft8Var.setSelected(l);
+        }
+        ft8Var.setSaveState(3);
+        ft8Var.y(this.G, this.f);
+        gt8 gt8Var = new gt8(this, ft8Var);
+        this.Y5 = gt8Var;
+        w3aVarArr[0] = gt8Var;
+        int[] iArr = new int[2];
+        nt1 nt1Var3 = this.f;
+        if (nt1Var3 != null) {
+            nt1Var3.getLocationOnScreen(iArr);
+        }
+        w3aVarArr[0].showAsDropDown(this.fragmentView, b, L, 51);
+        w3aVarArr[0].a();
+    }
+
+    @Override // oka
+    public final void I() {
+        n3(false);
+    }
+
+    public final void I1() {
+        vt8 vt8Var = this.O;
+        if (vt8Var != null) {
+            vt8Var.setPagesVisibleOverscanTop((this.c6 || this.b6 > 0.0f) ? ConnectionsManager.DEFAULT_DATACENTER_ID : 0);
+        }
+    }
+
+    public final /* synthetic */ void I2() {
+        ye7.t1(this.currentAccount).j0(null);
         this.V.H(0);
         this.W.H(0);
     }
 
-    public final void G3() {
-        if (!this.q2) {
-            kq8 kq8Var = this.r;
-            if (kq8Var != null) {
-                Object tag = kq8Var.getTag();
-                boolean z = tag instanceof Integer;
-                kq8 kq8Var2 = this.r;
-                if (z) {
-                    kq8Var2.setTextColor(A1(aob.v0(((Integer) tag).intValue(), this.A0), Boolean.valueOf(this.K0[0])));
-                } else {
-                    kq8Var2.setTextColor(A1(aob.v0(aob.B8, this.A0), Boolean.TRUE));
+    public final void I3() {
+        int i = 0;
+        this.O.L0.setReordering(false);
+        vt8 vt8Var = this.O;
+        wja wjaVar = vt8Var.L0;
+        if (vt8Var.y1 != null && wjaVar != null) {
+            boolean m0 = vt8Var.m0();
+            ArrayList arrayList = new ArrayList();
+            ArrayList<Integer> tabIds = wjaVar.getTabIds();
+            int size = tabIds.size();
+            while (i < size) {
+                Integer num = tabIds.get(i);
+                i++;
+                TLRPC.ProfileTab Y = zla.Y(num.intValue(), m0);
+                if (Y != null) {
+                    arrayList.add(Y);
                 }
             }
-            Drawable drawable = this.x;
-            if (drawable != null) {
-                drawable.setColorFilter(this.n6 != null ? -1 : aob.v0(aob.gd, this.A0), PorterDuff.Mode.MULTIPLY);
-            }
-            yt9 yt9Var = this.L;
-            if (yt9Var != null) {
-                yt9Var.b(aob.v0(aob.h8, this.A0));
-            }
-            ns1 ns1Var = this.f;
-            if (ns1Var != null) {
-                ns1Var.setTextColor(aob.v0(aob.mi, this.A0));
-            }
-            org.telegram.ui.ActionBar.a aVar = this.actionBar;
-            if (aVar != null) {
-                aVar.H(this.n6 == null ? aob.v0(aob.v8, this.A0) : -1, false);
-                this.actionBar.G(this.n6 != null ? 553648127 : aob.v0(aob.f8, this.A0), false);
-            }
         }
-        M3();
-        m4();
+        this.O.N1(true);
+        this.J5.animate().translationY(hm.L(69.0f)).setDuration(180L).setInterpolator(r53.h).withEndAction(new w76(this, (byte) 17)).start();
+        d41.b0(this).Q(R.raw.contact_check, 36, "Tab order changed.").j();
     }
 
-    @Override // yn5
-    public final void H(float f) {
-        vb5 vb5Var = this.h0;
-        if (vb5Var == null) {
-            return;
+    public final void J1() {
+        byte b = this.J1;
+        float f = 0.0f;
+        if (b == 1 && (!this.w5 || this.G1)) {
+            this.C6 = 0.0f;
+        } else if (b != 2 || (this.w5 && !this.G1)) {
+            long j = this.e1;
+            long j2 = aec.h(this.currentAccount).n;
+            float f2 = this.l2;
+            float f3 = this.y5;
+            if (j == j2) {
+                this.C6 = (1.0f - f3) * f2;
+            } else {
+                this.C6 = f2 * f3;
+            }
+        } else {
+            zs8 zs8Var = this.r;
+            this.C6 = zs8Var == null ? 0.0f : zs8Var.getAlpha();
         }
-        vb5Var.setProgress(f);
-        this.o0.O(this.L2, f);
+        boolean z = this.e1 == aec.h(this.currentAccount).n;
+        if (z && this.A5) {
+            this.z5 = hm.L(28.0f) * this.C6;
+            zs8 zs8Var2 = this.r;
+            if (zs8Var2 != null) {
+                zs8Var2.setTranslationX(h2(this.G6, this.I6));
+                this.Z.invalidate();
+            }
+        }
+        if (z) {
+            if (this.A5) {
+                f = this.l2;
+            }
+        } else if (this.B5) {
+            f = this.C6;
+        }
+        vu8 vu8Var = this.K6;
+        if (vu8Var != null) {
+            vu8Var.e = 1.0f - f;
+            vu8Var.invalidateSelf();
+        }
+        this.F6 = f > 0.5f;
+        g4();
     }
 
-    public final void H1() {
-        gr8 gr8Var = this.O;
-        if (gr8Var != null) {
-            gr8Var.setPagesVisibleOverscanTop((this.X5 || this.W5 > 0.0f) ? ConnectionsManager.DEFAULT_DATACENTER_ID : 0);
-        }
-    }
-
-    public final void H2(TLRPC.User user) {
+    public final void J2(TLRPC.User user) {
         if (this.a4 >= 0) {
-            if (this.N4 == -1) {
-                f4();
+            if (this.S4 == -1) {
+                i4();
                 this.d.f();
             } else {
-                Z3(false, false);
+                c4(false, false);
             }
         }
-        if (this.N4 == -1) {
-            if (this.o2 || hl.O1()) {
-                this.a.setPadding(0, d2(), 0, 0);
+        if (this.S4 == -1) {
+            if (this.o2 || hm.O1()) {
+                this.a.setPadding(0, e2(), 0, 0);
                 this.k2.cancel();
                 float[] fArr = this.n2;
                 fArr[0] = 1.0f;
                 fArr[1] = 0.0f;
-                o3(1.0f);
-                this.Q1 = d2();
+                r3(1.0f);
+                this.Q1 = e2();
             } else {
-                int currentActionBarHeight = org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hl.m : 0);
+                int currentActionBarHeight = org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hm.m : 0);
                 int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(this.a.getMeasuredWidth(), TLObject.FLAG_30);
                 int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(this.a.getMeasuredHeight(), 0);
                 int i = 0;
                 int i2 = 0;
                 while (true) {
-                    wr8 wr8Var = this.d;
-                    if (i >= wr8Var.e.O2) {
+                    lu8 lu8Var = this.d;
+                    if (i >= lu8Var.e.O2) {
                         break;
                     }
-                    f89 a = wr8Var.a(null, wr8Var.d(i));
+                    xa9 a = lu8Var.a(null, lu8Var.d(i));
                     View view = a.a;
                     this.d.t(a, i);
                     view.measure(makeMeasureSpec, makeMeasureSpec2);
                     i2 += view.getMeasuredHeight();
                     i++;
                 }
-                int max = Math.max(0, this.fragmentView.getMeasuredHeight() - ((d2() + i2) + currentActionBarHeight));
-                zp8 zp8Var = this.a;
-                zp8Var.setPadding(0, zp8Var.getPaddingTop(), 0, max);
+                int max = Math.max(0, this.fragmentView.getMeasuredHeight() - ((e2() + i2) + currentActionBarHeight));
+                os8 os8Var = this.a;
+                os8Var.setPadding(0, os8Var.getPaddingTop(), 0, max);
             }
         }
         this.M.m(this.i1, user, 8);
     }
 
-    public final void H3() {
-        d26 d26Var;
-        if (this.a0 == null || this.r == null) {
-            return;
+    public final void J3() {
+        if (!this.q2) {
+            zs8 zs8Var = this.r;
+            if (zs8Var != null) {
+                Object tag = zs8Var.getTag();
+                boolean z = tag instanceof Integer;
+                zs8 zs8Var2 = this.r;
+                if (z) {
+                    zs8Var2.setTextColor(B1(brb.v0(((Integer) tag).intValue(), this.A0), Boolean.valueOf(this.K0[0])));
+                } else {
+                    zs8Var2.setTextColor(B1(brb.v0(brb.B8, this.A0), Boolean.TRUE));
+                }
+            }
+            Drawable drawable = this.x;
+            if (drawable != null) {
+                drawable.setColorFilter(this.s6 != null ? -1 : brb.v0(brb.gd, this.A0), PorterDuff.Mode.MULTIPLY);
+            }
+            rw9 rw9Var = this.L;
+            if (rw9Var != null) {
+                rw9Var.b(brb.v0(brb.h8, this.A0));
+            }
+            nt1 nt1Var = this.f;
+            if (nt1Var != null) {
+                nt1Var.setTextColor(brb.v0(brb.mi, this.A0));
+            }
+            org.telegram.ui.ActionBar.a aVar = this.actionBar;
+            if (aVar != null) {
+                aVar.I(this.s6 == null ? brb.v0(brb.v8, this.A0) : -1, false);
+                this.actionBar.H(this.s6 != null ? 553648127 : brb.v0(brb.f8, this.A0), false);
+            }
         }
-        int currentActionBarHeight = org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hl.m : 0);
-        ap8 ap8Var = this.a0;
-        boolean z = this.G1;
-        ap8Var.e = z;
-        if (z && this.J1 == 2 && (d26Var = this.Y) != null) {
-            this.a0.f = this.Y.getY() + (this.Y.getScaleY() * d26Var.getHeight());
-            this.a0.setAlpha(this.T1);
-            ap8 ap8Var2 = this.a0;
-            float measuredWidth = this.a.getMeasuredWidth();
-            ap8Var2.x = hl.L(74.0f);
-            ap8Var2.setTranslationY(measuredWidth);
-            ap8Var2.invalidate();
-        } else {
-            ap8Var.f = -1.0f;
-            float f = currentActionBarHeight;
-            float L = (this.Q1 + f) - hl.L((this.L4 || this.M4) ? 25.0f : 0.0f);
-            float min = Math.min(hl.L(74.0f), L - f);
-            ap8 ap8Var3 = this.a0;
-            ap8Var3.x = min;
-            ap8Var3.setTranslationY(L - min);
-            ap8Var3.invalidate();
-        }
-        ImageView imageView = this.P0;
-        if (imageView == null || imageView.getTag() == null) {
-            return;
-        }
-        this.a0.getClass();
-        if (this.P0.getVisibility() == 0) {
-            this.P0.setVisibility(8);
-        }
-        if (this.P0.getTag() instanceof s7) {
-            ((s7) this.P0.getTag()).setAlpha(1.0f);
+        P3();
+        p4();
+    }
+
+    public final void K1() {
+        eya eyaVar = this.T;
+        if (eyaVar != null) {
+            eyaVar.setVisibility(!this.c6 && this.i6);
         }
     }
 
-    @Override // tha
-    public final void I() {
-        k3(false);
-    }
-
-    public final void I1() {
-        byte b = this.J1;
-        float f = 0.0f;
-        if (b == 1 && (!this.r5 || this.G1)) {
-            this.x6 = 0.0f;
-        } else if (b != 2 || (this.r5 && !this.G1)) {
-            long j = this.e1;
-            long j2 = yac.h(this.currentAccount).n;
-            float f2 = this.l2;
-            float f3 = this.t5;
-            if (j == j2) {
-                this.x6 = (1.0f - f3) * f2;
-            } else {
-                this.x6 = f2 * f3;
-            }
-        } else {
-            kq8 kq8Var = this.r;
-            this.x6 = kq8Var == null ? 0.0f : kq8Var.getAlpha();
-        }
-        boolean z = this.e1 == yac.h(this.currentAccount).n;
-        if (z && this.v5) {
-            this.u5 = hl.L(28.0f) * this.x6;
-            kq8 kq8Var2 = this.r;
-            if (kq8Var2 != null) {
-                kq8Var2.setTranslationX(g2(this.B6, this.D6));
-                this.Z.invalidate();
-            }
-        }
-        if (z) {
-            if (this.v5) {
-                f = this.l2;
-            }
-        } else if (this.w5) {
-            f = this.x6;
-        }
-        gs8 gs8Var = this.F6;
-        if (gs8Var != null) {
-            gs8Var.e = 1.0f - f;
-            gs8Var.invalidateSelf();
-        }
-        this.A6 = f > 0.5f;
-        d4();
-    }
-
-    public final void I2(ValueAnimator valueAnimator, float f, boolean z) {
+    public final void K2(ValueAnimator valueAnimator, float f, boolean z) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.V1 = floatValue;
         float f2 = (floatValue - 0.5f) / 0.5f;
@@ -1841,7 +2420,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         this.a.setScaleX(1.0f - ((1.0f - this.V1) * 0.01f));
         this.a.setScaleY(1.0f - ((1.0f - this.V1) * 0.01f));
         this.a.setAlpha(this.V1);
-        O2(true);
+        Q2(true);
         this.a.setAlpha(f2);
         this.b.setAlpha(1.0f - this.V1);
         this.b.setScaleX((this.V1 * 0.05f) + 1.0f);
@@ -1849,180 +2428,119 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         this.P.setAlpha(1.0f - f2);
         this.Y.setAlpha(f2);
         this.f0.setAlpha(f2);
-        lq8 lq8Var = this.v0;
-        if (lq8Var != null) {
-            lq8Var.setAlpha(f2);
+        at8 at8Var = this.v0;
+        if (at8Var != null) {
+            at8Var.setAlpha(f2);
         }
         this.f.setAlpha(f2);
-        this.r.setAlpha(this.X5 ? 0.0f : f2);
+        this.r.setAlpha(this.c6 ? 0.0f : f2);
         this.U0.getSearchField().setAlpha(f3);
         if (z && this.V1 < 0.7f) {
-            sla slaVar = this.U0;
-            if (slaVar.G.getWidth() != 0 && !slaVar.e.isFocused()) {
-                slaVar.e.requestFocus();
-                hl.E3(slaVar.e);
+            moa moaVar = this.U0;
+            if (moaVar.G.getWidth() != 0 && !moaVar.e.isFocused()) {
+                moaVar.e.requestFocus();
+                hm.E3(moaVar.e);
             }
         }
         this.U0.getSearchContainer().setVisibility(this.V1 < 0.5f ? 0 : 8);
         int i = this.V1 > 0.5f ? 0 : 8;
-        sla slaVar2 = this.T0;
-        if (slaVar2 != null) {
-            slaVar2.setVisibility(i);
+        moa moaVar2 = this.T0;
+        if (moaVar2 != null) {
+            moaVar2.setVisibility(i);
             this.T0.setAlpha(f2);
         }
         this.U0.setVisibility(i);
-        this.actionBar.C(this.V1 < 0.5f);
-        sla slaVar3 = this.T0;
-        if (slaVar3 != null) {
-            slaVar3.setAlpha(f2);
+        this.actionBar.D(this.V1 < 0.5f);
+        moa moaVar3 = this.T0;
+        if (moaVar3 != null) {
+            moaVar3.setAlpha(f2);
         }
         this.U0.setAlpha(f2);
         this.d1.invalidate();
         this.fragmentView.invalidate();
     }
 
-    public final void I3() {
+    public final void K3() {
+        a46 a46Var;
+        if (this.a0 == null || this.r == null) {
+            return;
+        }
+        int currentActionBarHeight = org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hm.m : 0);
+        pr8 pr8Var = this.a0;
+        boolean z = this.G1;
+        pr8Var.e = z;
+        if (z && this.J1 == 2 && (a46Var = this.Y) != null) {
+            this.a0.f = this.Y.getY() + (this.Y.getScaleY() * a46Var.getHeight());
+            this.a0.setAlpha(this.T1);
+            pr8 pr8Var2 = this.a0;
+            float measuredWidth = this.a.getMeasuredWidth();
+            pr8Var2.x = hm.L(74.0f);
+            pr8Var2.setTranslationY(measuredWidth);
+            pr8Var2.invalidate();
+        } else {
+            pr8Var.f = -1.0f;
+            float f = currentActionBarHeight;
+            float L = (this.Q1 + f) - hm.L((this.Q4 || this.R4) ? 25.0f : 0.0f);
+            float min = Math.min(hm.L(74.0f), L - f);
+            pr8 pr8Var3 = this.a0;
+            pr8Var3.x = min;
+            pr8Var3.setTranslationY(L - min);
+            pr8Var3.invalidate();
+        }
+        ImageView imageView = this.P0;
+        if (imageView == null || imageView.getTag() == null) {
+            return;
+        }
+        this.a0.getClass();
+        if (this.P0.getVisibility() == 0) {
+            this.P0.setVisibility(8);
+        }
+        if (this.P0.getTag() instanceof r7) {
+            ((r7) this.P0.getTag()).setAlpha(1.0f);
+        }
+    }
+
+    public final void L1(int i) {
+        boolean t0 = zla.t0(this.O.getClosestTab());
+        if (i == this.Q6 && t0 == this.R6) {
+            return;
+        }
+        this.Q6 = i;
+        this.R6 = t0;
+        if (t0) {
+            c61[] c61VarArr = this.H5;
+            if (i > 0) {
+                c61VarArr[0].i(nd6.G(i, "HideStoriesFromAlbum", new Object[0]), true, true);
+                return;
+            } else {
+                c61VarArr[0].i(this.G5, true, true);
+                return;
+            }
+        }
+        if (i > 0 || !ye7.t1(this.currentAccount).l5()) {
+            this.H5[0].i(nd6.G(i, "ArchiveStories", new Object[0]), true, true);
+        } else {
+            this.H5[0].i(this.F5, true, true);
+        }
+    }
+
+    public final void L2() {
+        v77.b(getParentActivity(), this.currentAccount, a(), true, null, new w76(this, (byte) 18), this.A0);
+    }
+
+    public final void L3() {
         if (this.Z0 == null || this.a1 == null) {
             return;
         }
         TLRPC.UserFull userFull = this.w2;
         int i = (userFull == null && this.v2 == null) ? 0 : userFull != null ? userFull.ttl_period : this.v2.ttl_period;
         this.t0.b(i);
-        this.a1.B(i);
-    }
-
-    public final void J1() {
-        jva jvaVar = this.T;
-        if (jvaVar != null) {
-            jvaVar.setVisibility(!this.X5 && this.d6);
-        }
-    }
-
-    public final void J2() {
-        u57.b(getParentActivity(), this.currentAccount, a(), true, null, new y56(this, (byte) 23), this.A0);
-    }
-
-    public final void J3() {
-        if (this.y5 != null) {
-            gr8 gr8Var = this.O;
-            boolean z = ((gr8Var == null || !gr8Var.isAttachedToWindow()) ? (float) hl.L(72.0f) : ((float) hl.L(232.0f)) - (((float) this.a.getMeasuredHeight()) - this.O.getY())) <= 0.0f;
-            fm0 fm0Var = this.S5;
-            fm0Var.a(z, true);
-            float f = fm0Var.e;
-            this.y5.setTranslationY(hl.U1(f, hl.L(60.0f), 0));
-            this.y5.setAlpha(f);
-            this.y5.setVisibility(f <= 0.0f ? 4 : 0);
-            v21 v21Var = v21.x;
-            if (v21Var != null) {
-                v21Var.l();
-            }
-        }
-    }
-
-    public final void K1(int i) {
-        boolean t0 = eja.t0(this.O.getClosestTab());
-        if (i == this.L6 && t0 == this.M6) {
-            return;
-        }
-        this.L6 = i;
-        this.M6 = t0;
-        if (t0) {
-            c51[] c51VarArr = this.C5;
-            if (i > 0) {
-                c51VarArr[0].i(ob6.G(i, "HideStoriesFromAlbum", new Object[0]), true, true);
-                return;
-            } else {
-                c51VarArr[0].i(this.B5, true, true);
-                return;
-            }
-        }
-        if (i > 0 || !uc7.s1(this.currentAccount).k5()) {
-            this.C5[0].i(ob6.G(i, "ArchiveStories", new Object[0]), true, true);
-        } else {
-            this.C5[0].i(this.A5, true, true);
-        }
-    }
-
-    public final void K2(TLRPC.EmojiStatus emojiStatus, TLRPC.User user, ns1 ns1Var) {
-        jn5 b;
-        String str;
-        if (emojiStatus instanceof TLRPC.TL_emojiStatusCollectible) {
-            m01.u(getParentActivity(), "https://" + getMessagesController().N2 + "/nft/" + ((TLRPC.TL_emojiStatusCollectible) emojiStatus).slug);
-            return;
-        }
-        kl8 kl8Var = new kl8(this, this.currentAccount, user, null, null, this.A0);
-        ns1Var.getLocationOnScreen(new int[2]);
-        kl8Var.q2 = ns1Var.i0;
-        kl8Var.r2 = ns1Var.j0;
-        kl8Var.u2 = ns1Var.getScaleX();
-        kl8Var.s2 = ns1Var.getLeft();
-        kl8Var.t2 = ns1Var.getTop();
-        kl8Var.v2 = ns1Var;
-        Drawable rightDrawable = ns1Var.getRightDrawable();
-        ul ulVar = this.G;
-        if (rightDrawable == ulVar && ulVar != null) {
-            Drawable drawable = ulVar.f[0];
-            if (drawable instanceof wl) {
-                kl8Var.u2 *= 0.98f;
-                TLRPC.Document document = ((wl) drawable).e;
-                if (document != null) {
-                    de0 de0Var = new de0(getParentActivity());
-                    ggb d = lp3.d(document.thumbs, aob.m6, 0.2f, false);
-                    TLRPC.PhotoSize w = xb4.w(document.thumbs, 90, false, null, false);
-                    if ("video/webm".equals(document.mime_type)) {
-                        b = jn5.b(document);
-                        if (d != null) {
-                            d.e = 512;
-                            d.f = 512;
-                        }
-                        str = "160_160_g";
-                    } else {
-                        if (d != null && r47.K2(document, false)) {
-                            d.e = 512;
-                            d.f = 512;
-                        }
-                        b = jn5.b(document);
-                        str = "160_160";
-                    }
-                    jn5 jn5Var = b;
-                    String str2 = str;
-                    de0Var.setLayerNum(7);
-                    de0Var.setRoundRadius(hl.L(4.0f));
-                    de0Var.j(jn5Var, str2, jn5.c(w, document), "140_140", d, document);
-                    if (((wl) this.G.f[0]).c()) {
-                        de0Var.setColorFilter(new PorterDuffColorFilter(aob.v0(aob.v6, this.A0), PorterDuff.Mode.SRC_IN));
-                        kl8Var.x2 = r47.i1(document);
-                    } else {
-                        kl8Var.x2 = r47.i1(document);
-                    }
-                    kl8Var.w2 = de0Var;
-                    kl8Var.z2 = true;
-                }
-            }
-        }
-        showDialog(kl8Var);
-    }
-
-    public final void K3() {
-        kg5 kg5Var = this.H6;
-        if (kg5Var != null) {
-            kg5Var.o(0.0f, (this.f.getScaleX() * this.f.getRightDrawableX()) + this.f.getX() + (-kg5Var.getPaddingLeft()));
-            float S1 = hl.S1(this.m2, this.n2);
-            this.H6.setTranslationY(((this.f.getY() + (-r2.getPaddingBottom())) - hl.L(24.0f)) + hl.U1(S1, hl.L(6.0f), -hl.L(12.0f)));
-            this.H6.i(vm2.f(S1, this.I6, 1342177280));
-            boolean z = this.Q1 >= ((float) hl.L(82.0f));
-            Boolean bool = this.J6;
-            if (bool == null || bool.booleanValue() != z) {
-                ViewPropertyAnimator animate = this.H6.animate();
-                this.J6 = Boolean.valueOf(z);
-                ik8.t(animate.alpha(z ? 1.0f : 0.0f), k43.g, 200L);
-            }
-        }
+        this.a1.u(i);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:211:0x03cd, code lost:
     
-        if (xc2.q0(r1, uc7.s1(r1).h4.f(r2.id, r13)) != false) goto L166;
+        if (de2.q0(r1, ye7.t1(r1).h4.f(r2.id, r13)) != false) goto L166;
      */
     /* JADX WARN: Removed duplicated region for block: B:143:0x02ff  */
     /* JADX WARN: Removed duplicated region for block: B:152:0x0342  */
@@ -2041,7 +2559,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void L1(boolean z) {
+    public final void M1(boolean z) {
         boolean z2;
         boolean z3;
         boolean z4;
@@ -2060,8 +2578,8 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         TLRPC.TL_chatAdminRights tL_chatAdminRights2;
         boolean z15;
         TLRPC.ChatFull chatFull2;
-        zn5 zn5Var;
-        ap8 ap8Var;
+        up5 up5Var;
+        pr8 pr8Var;
         boolean z16;
         boolean z17;
         boolean z18;
@@ -2083,37 +2601,37 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         boolean z19 = true;
         if (this.e1 == 0) {
             if (this.f1 != 0) {
-                TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(this.f1));
+                TLRPC.Chat N0 = getMessagesController().N0(Long.valueOf(this.f1));
                 this.p1 = false;
-                if (this.g1 == 0 && xc2.w(1, M0)) {
-                    M1(context);
+                if (this.g1 == 0 && de2.w(1, N0)) {
+                    N1(context);
                 }
-                if (xc2.T(M0)) {
+                if (de2.T(N0)) {
                     if (this.q1) {
                         int i = this.currentAccount;
                         long j2 = this.g1;
-                        if (!xc2.y(15, M0)) {
-                            if (M0 != null && M0.forum) {
+                        if (!de2.y(15, N0)) {
+                            if (N0 != null && N0.forum) {
                             }
                         }
                         this.O0 = true;
-                    } else if (xc2.N(M0) || (M0.megagroup && xc2.w(1, M0))) {
+                    } else if (de2.N(N0) || (N0.megagroup && de2.w(1, N0))) {
                         this.O0 = true;
                     }
                     if (this.v2 != null) {
-                        if (xc2.w(14, M0) && this.v2.call == null) {
-                            this.T0.e(15, R.drawable.msg_voicechat, (!M0.megagroup || M0.gigagroup) ? ob6.M0(2131744561, null) : ob6.M0(2131744559, null));
+                        if (de2.w(14, N0) && this.v2.call == null) {
+                            this.T0.e(15, R.drawable.msg_voicechat, (!N0.megagroup || N0.gigagroup) ? nd6.M0(2131744529, null) : nd6.M0(2131744527, null));
                             this.p1 = true;
-                            if (!M0.megagroup || M0.gigagroup) {
+                            if (!N0.megagroup || N0.gigagroup) {
                                 z15 = false;
                                 z12 = true;
                                 chatFull2 = this.v2;
-                                if ((!chatFull2.can_view_stats || chatFull2.can_view_revenue || chatFull2.can_view_stars_revenue || getMessagesController().O1().i(a())) && this.g1 == 0) {
-                                    this.T0.e(19, R.drawable.msg_stats, ob6.M0(2131744549, null));
+                                if ((!chatFull2.can_view_stats || chatFull2.can_view_revenue || chatFull2.can_view_stars_revenue || getMessagesController().P1().i(a())) && this.g1 == 0) {
+                                    this.T0.e(19, R.drawable.msg_stats, nd6.M0(2131744517, null));
                                 }
-                                vc2 g1 = getMessagesController().g1(this.f1, false, null);
-                                this.M0 = g1 == null;
-                                z11 = g1 == null || z15;
+                                be2 h1 = getMessagesController().h1(this.f1, false, null);
+                                this.M0 = h1 == null;
+                                z11 = h1 == null || z15;
                             } else {
                                 z15 = true;
                             }
@@ -2124,59 +2642,59 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                         chatFull2 = this.v2;
                         if (!chatFull2.can_view_stats) {
                         }
-                        this.T0.e(19, R.drawable.msg_stats, ob6.M0(2131744549, null));
-                        vc2 g12 = getMessagesController().g1(this.f1, false, null);
-                        this.M0 = g12 == null;
-                        if (g12 == null) {
+                        this.T0.e(19, R.drawable.msg_stats, nd6.M0(2131744517, null));
+                        be2 h12 = getMessagesController().h1(this.f1, false, null);
+                        this.M0 = h12 == null;
+                        if (h12 == null) {
                         }
                     } else {
                         z11 = false;
                         z12 = false;
                     }
-                    getMessagesController().O1();
-                    if (M0 == null || !xc2.R(M0) || (!M0.creator && ((tL_chatAdminRights2 = M0.admin_rights) == null || !tL_chatAdminRights2.post_stories))) {
-                        getMessagesController().O1();
-                        if (M0 != null && xc2.R(M0) && (M0.creator || ((tL_chatAdminRights = M0.admin_rights) != null && tL_chatAdminRights.edit_stories))) {
-                            this.T0.e(39, R.drawable.msg_archive, ob6.M0(2131747537, null));
+                    getMessagesController().P1();
+                    if (N0 == null || !de2.R(N0) || (!N0.creator && ((tL_chatAdminRights2 = N0.admin_rights) == null || !tL_chatAdminRights2.post_stories))) {
+                        getMessagesController().P1();
+                        if (N0 != null && de2.R(N0) && (N0.creator || ((tL_chatAdminRights = N0.admin_rights) != null && tL_chatAdminRights.edit_stories))) {
+                            this.T0.e(39, R.drawable.msg_archive, nd6.M0(2131747505, null));
                         }
                         z13 = false;
                     } else {
-                        this.T0.e(39, R.drawable.msg_archive, ob6.M0(2131747537, null));
+                        this.T0.e(39, R.drawable.msg_archive, nd6.M0(2131747505, null));
                         z13 = true;
                     }
-                    if (!M0.megagroup) {
-                        if (xc2.t0(M0)) {
-                            this.T0.e(10, R.drawable.msg_share, ob6.M0(2131752963, null));
-                            z3 = !M0.creator;
+                    if (!N0.megagroup) {
+                        if (de2.t0(N0)) {
+                            this.T0.e(10, R.drawable.msg_share, nd6.M0(2131752931, null));
+                            z3 = !N0.creator;
                         } else {
                             z3 = false;
                         }
-                        boolean z20 = f11.a;
-                        if (getMessagesController().N3()) {
+                        boolean z20 = f21.a;
+                        if (getMessagesController().O3()) {
                             z14 = false;
                         } else {
-                            jxa.v(this.currentAccount, false).U();
-                            this.T0.e(38, R.drawable.msg_gift_premium, ob6.M0(2131746363, null));
-                            sla slaVar = this.T0;
+                            e0b.v(this.currentAccount, false).U();
+                            this.T0.e(38, R.drawable.msg_gift_premium, nd6.M0(2131746331, null));
+                            moa moaVar = this.T0;
                             TLRPC.ChatFull chatFull3 = this.v2;
-                            slaVar.Q(38, chatFull3 != null && chatFull3.stargifts_available);
+                            moaVar.Q(38, chatFull3 != null && chatFull3.stargifts_available);
                             z14 = true;
                         }
                         TLRPC.ChatFull chatFull4 = this.v2;
                         if (chatFull4 == null || chatFull4.linked_chat_id == 0) {
                             z6 = false;
                         } else {
-                            this.T0.e(22, R.drawable.msg_discussion, ob6.M0(2131743207, null));
+                            this.T0.e(22, R.drawable.msg_discussion, nd6.M0(2131743175, null));
                             z6 = true;
                         }
                         if (this.g1 == 0) {
-                            this.T0.e(14, R.drawable.msg_home, ob6.M0(2131754383, null));
+                            this.T0.e(14, R.drawable.msg_home, nd6.M0(2131754383, null));
                         }
                         TLRPC.Chat chat = this.F2;
                         if (chat.creator) {
                             this.T0.a(-1);
-                            this.T0.e(7, R.drawable.msg_leave, ob6.M0(2131748758, null));
-                            this.T0.e(45, R.drawable.msg_delete, ob6.M0(2131752396, null)).c(aob.q7, aob.p7);
+                            this.T0.e(7, R.drawable.msg_leave, nd6.M0(2131748726, null));
+                            this.T0.e(45, R.drawable.msg_delete, nd6.M0(2131752364, null)).c(brb.q7, brb.p7);
                         } else if (chat.left || chat.kicked) {
                             z8 = z14;
                             z7 = z12;
@@ -2184,7 +2702,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                             z19 = false;
                             z5 = z11;
                         } else {
-                            this.T0.e(7, R.drawable.msg_leave, ob6.M0(2131748758, null));
+                            this.T0.e(7, R.drawable.msg_leave, nd6.M0(2131748726, null));
                         }
                         z8 = z14;
                         z7 = z12;
@@ -2192,49 +2710,49 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                         z19 = false;
                         z5 = z11;
                         z2 = true;
-                        zn5Var = this.r0;
-                        sla slaVar2 = this.T0;
-                        if (zn5Var == null) {
+                        up5Var = this.r0;
+                        moa moaVar2 = this.T0;
+                        if (up5Var == null) {
                         }
-                        if (q2()) {
+                        if (s2()) {
                         }
                         if (this.e1 != 0) {
-                            b8 e = this.T0.e(24, R.drawable.msg_report, ob6.M0(2131745958, null));
-                            int i2 = aob.p7;
+                            a8 e = this.T0.e(24, R.drawable.msg_report, nd6.M0(2131745926, null));
+                            int i2 = brb.p7;
                             e.c(i2, i2);
                         }
                         if (z19) {
-                            this.T0.e(31, R.drawable.msg_leave, ob6.M0(2131748497, null));
+                            this.T0.e(31, R.drawable.msg_leave, nd6.M0(2131748465, null));
                         }
                         if (!this.q2) {
                         }
                         this.L0 = this.M0;
-                        ap8Var = this.a0;
-                        if (ap8Var == null) {
+                        pr8Var = this.a0;
+                        if (pr8Var == null) {
                         }
-                        X3(z);
-                        i4(z16);
+                        a4(z);
+                        l4(z16);
                     }
                     TLRPC.ChatFull chatFull5 = this.v2;
-                    if (chatFull5 == null || !chatFull5.participants_hidden || xc2.N(M0)) {
+                    if (chatFull5 == null || !chatFull5.participants_hidden || de2.N(N0)) {
                         this.A1 = true;
-                        this.T0.e(17, R.drawable.msg_search, ob6.M0(2131745485, null));
+                        this.T0.e(17, R.drawable.msg_search, nd6.M0(2131745453, null));
                     }
                     if (this.q1) {
                         int i3 = this.currentAccount;
                         long j3 = this.g1;
-                        if (j3 != 1 && xc2.e(i3, M0, uc7.s1(i3).h4.f(M0.id, j3))) {
-                            this.T0.e(23, R.drawable.msg_delete, ob6.J0(1, "DeleteTopics"));
+                        if (j3 != 1 && de2.e(i3, N0, ye7.t1(i3).h4.f(N0.id, j3))) {
+                            this.T0.e(23, R.drawable.msg_delete, nd6.J0(1, "DeleteTopics"));
                         }
                     }
                     if (this.g1 == 0) {
-                        this.T0.e(14, R.drawable.msg_home, ob6.M0(2131754383, null));
+                        this.T0.e(14, R.drawable.msg_home, nd6.M0(2131754383, null));
                     }
-                    if (M0.creator) {
+                    if (N0.creator) {
                         this.T0.a(-1);
-                        this.T0.e(7, R.drawable.msg_leave, ob6.M0(2131748745, null));
-                        this.T0.e(45, R.drawable.msg_delete, ob6.M0(2131751495, null)).c(aob.q7, aob.p7);
-                    } else if (M0.left || M0.kicked || this.q1) {
+                        this.T0.e(7, R.drawable.msg_leave, nd6.M0(2131748713, null));
+                        this.T0.e(45, R.drawable.msg_delete, nd6.M0(2131751463, null)).c(brb.q7, brb.p7);
+                    } else if (N0.left || N0.kicked || this.q1) {
                         z7 = z12;
                         z4 = z13;
                         z3 = false;
@@ -2243,7 +2761,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                         z8 = false;
                         z5 = z11;
                     } else {
-                        this.T0.e(7, R.drawable.msg_leave, ob6.M0(2131748745, null));
+                        this.T0.e(7, R.drawable.msg_leave, nd6.M0(2131748713, null));
                     }
                     z7 = z12;
                     z4 = z13;
@@ -2253,25 +2771,25 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                     z8 = false;
                     z5 = z11;
                     z2 = true;
-                    zn5Var = this.r0;
-                    sla slaVar22 = this.T0;
-                    if (zn5Var == null) {
-                        slaVar22.e(33, R.drawable.msg_openprofile, ob6.M0(2131745270, null));
-                        this.T0.e(21, R.drawable.msg_gallery, ob6.M0(2131745657, null));
-                        this.T0.e(35, R.drawable.msg_delete, ob6.M0(2131751563, null));
+                    up5Var = this.r0;
+                    moa moaVar22 = this.T0;
+                    if (up5Var == null) {
+                        moaVar22.e(33, R.drawable.msg_openprofile, nd6.M0(2131745238, null));
+                        this.T0.e(21, R.drawable.msg_gallery, nd6.M0(2131745625, null));
+                        this.T0.e(35, R.drawable.msg_delete, nd6.M0(2131751531, null));
                     } else {
-                        slaVar22.e(21, R.drawable.msg_gallery, ob6.M0(2131745657, null));
+                        moaVar22.e(21, R.drawable.msg_gallery, nd6.M0(2131745625, null));
                     }
-                    if (q2()) {
+                    if (s2()) {
                         this.T0.u(21);
                     }
                     if (this.e1 != 0 && !this.s2 && !this.s1) {
-                        b8 e2 = this.T0.e(24, R.drawable.msg_report, ob6.M0(2131745958, null));
-                        int i22 = aob.p7;
+                        a8 e2 = this.T0.e(24, R.drawable.msg_report, nd6.M0(2131745926, null));
+                        int i22 = brb.p7;
                         e2.c(i22, i22);
                     }
                     if (z19 && !this.s1) {
-                        this.T0.e(31, R.drawable.msg_leave, ob6.M0(2131748497, null));
+                        this.T0.e(31, R.drawable.msg_leave, nd6.M0(2131748465, null));
                     }
                     if (!this.q2) {
                         this.T0.u(21);
@@ -2281,10 +2799,10 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                         this.T0.u(35);
                     }
                     this.L0 = this.M0;
-                    ap8Var = this.a0;
-                    if (ap8Var == null) {
-                        ap8Var.G = true;
-                        ap8Var.o(4, z3);
+                    pr8Var = this.a0;
+                    if (pr8Var == null) {
+                        pr8Var.G = true;
+                        pr8Var.o(4, z3);
                         this.a0.o(5, this.M0);
                         this.a0.o(6, this.N0);
                         this.a0.o(2, z6);
@@ -2301,11 +2819,11 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                                 this.a0.o(0, true);
                             } else {
                                 if (this.f1 != 0) {
-                                    TLRPC.Chat M02 = getMessagesController().M0(Long.valueOf(this.f1));
-                                    if (xc2.c0(M02) || xc2.n0(M02)) {
+                                    TLRPC.Chat N02 = getMessagesController().N0(Long.valueOf(this.f1));
+                                    if (de2.c0(N02) || de2.n0(N02)) {
                                         z16 = false;
                                         this.a0.o(0, true);
-                                    } else if (!xc2.T(M02)) {
+                                    } else if (!de2.T(N02)) {
                                         z16 = false;
                                         this.a0.o(0, true);
                                     }
@@ -2313,40 +2831,40 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                                 z16 = false;
                             }
                         }
-                        ap8 ap8Var2 = this.a0;
-                        if (ap8Var2.G) {
-                            ap8Var2.G = z16;
-                            ap8Var2.d();
+                        pr8 pr8Var2 = this.a0;
+                        if (pr8Var2.G) {
+                            pr8Var2.G = z16;
+                            pr8Var2.d();
                         }
                     } else {
                         z16 = false;
                     }
-                    X3(z);
-                    i4(z16);
+                    a4(z);
+                    l4(z16);
                 }
                 if (this.v2 != null) {
-                    if (xc2.w(14, M0) && this.v2.call == null) {
-                        this.T0.e(15, R.drawable.msg_voicechat, ob6.M0(2131744559, null));
+                    if (de2.w(14, N0) && this.v2.call == null) {
+                        this.T0.e(15, R.drawable.msg_voicechat, nd6.M0(2131744527, null));
                         this.p1 = true;
                         z10 = true;
                     } else {
                         z10 = false;
                     }
-                    vc2 g13 = getMessagesController().g1(this.f1, false, null);
-                    this.M0 = g13 != null;
-                    if (g13 != null || z10) {
+                    be2 h13 = getMessagesController().h1(this.f1, false, null);
+                    this.M0 = h13 != null;
+                    if (h13 != null || z10) {
                         z9 = true;
-                        if (xc2.w(1, M0)) {
+                        if (de2.w(1, N0)) {
                             this.O0 = true;
                         }
-                        if (!xc2.k0(M0) && !xc2.l0(M0) && ((chatFull = this.v2) == null || !chatFull.participants_hidden || xc2.N(M0))) {
+                        if (!de2.k0(N0) && !de2.l0(N0) && ((chatFull = this.v2) == null || !chatFull.participants_hidden || de2.N(N0))) {
                             this.A1 = true;
-                            this.T0.e(17, R.drawable.msg_search, ob6.M0(2131745485, null));
+                            this.T0.e(17, R.drawable.msg_search, nd6.M0(2131745453, null));
                         }
                         if (this.g1 == 0) {
-                            this.T0.e(14, R.drawable.msg_home, ob6.M0(2131754383, null));
+                            this.T0.e(14, R.drawable.msg_home, nd6.M0(2131754383, null));
                         }
-                        this.T0.e(7, R.drawable.msg_leave, ob6.M0(2131751538, null));
+                        this.T0.e(7, R.drawable.msg_leave, nd6.M0(2131751506, null));
                         z5 = z9;
                         z2 = true;
                         z3 = false;
@@ -2354,15 +2872,15 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                     }
                 }
                 z9 = false;
-                if (xc2.w(1, M0)) {
+                if (de2.w(1, N0)) {
                 }
-                if (!xc2.k0(M0)) {
+                if (!de2.k0(N0)) {
                     this.A1 = true;
-                    this.T0.e(17, R.drawable.msg_search, ob6.M0(2131745485, null));
+                    this.T0.e(17, R.drawable.msg_search, nd6.M0(2131745453, null));
                 }
                 if (this.g1 == 0) {
                 }
-                this.T0.e(7, R.drawable.msg_leave, ob6.M0(2131751538, null));
+                this.T0.e(7, R.drawable.msg_leave, nd6.M0(2131751506, null));
                 z5 = z9;
                 z2 = true;
                 z3 = false;
@@ -2377,11 +2895,11 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             z6 = false;
             z7 = false;
             z8 = false;
-            zn5Var = this.r0;
-            sla slaVar222 = this.T0;
-            if (zn5Var == null) {
+            up5Var = this.r0;
+            moa moaVar222 = this.T0;
+            if (up5Var == null) {
             }
-            if (q2()) {
+            if (s2()) {
             }
             if (this.e1 != 0) {
             }
@@ -2390,42 +2908,42 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             if (!this.q2) {
             }
             this.L0 = this.M0;
-            ap8Var = this.a0;
-            if (ap8Var == null) {
+            pr8Var = this.a0;
+            if (pr8Var == null) {
             }
-            X3(z);
-            i4(z16);
+            a4(z);
+            l4(z16);
         }
-        TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.e1));
-        if (X1 == null) {
+        TLRPC.User Y1 = getMessagesController().Y1(Long.valueOf(this.e1));
+        if (Y1 == null) {
             return;
         }
-        if (lbc.D(X1)) {
+        if (nec.D(Y1)) {
             if (this.s1) {
-                ap8 ap8Var3 = this.a0;
-                if (ap8Var3 != null) {
-                    this.O0 = !(ap8Var3.F == 6);
+                pr8 pr8Var3 = this.a0;
+                if (pr8Var3 != null) {
+                    this.O0 = !(pr8Var3.F == 6);
                 } else {
                     this.O0 = true;
                 }
             }
             if (!this.J0) {
-                this.T0.e(30, R.drawable.msg_edit, ob6.M0(2131751243, null));
+                this.T0.e(30, R.drawable.msg_edit, nd6.M0(2131751211, null));
                 if (this.r0 != null) {
-                    this.T0.e(36, R.drawable.msg_addphoto, ob6.M0(2131754385, null));
+                    this.T0.e(36, R.drawable.msg_addphoto, nd6.M0(2131754385, null));
                 }
             }
-            this.V0 = this.T0.e(40, R.drawable.menu_profile_colors, ob6.M0(2131746407, null));
-            L3();
+            this.V0 = this.T0.e(40, R.drawable.menu_profile_colors, nd6.M0(2131746375, null));
+            O3();
             if (this.s1) {
-                this.X0 = this.T0.e(43, R.drawable.menu_username_change, ob6.M0(2131746347, null));
-                this.W0 = this.T0.e(42, R.drawable.msg_link2, ob6.M0(2131746406, null));
-                Y3();
+                this.X0 = this.T0.e(43, R.drawable.menu_username_change, nd6.M0(2131746315, null));
+                this.W0 = this.T0.e(42, R.drawable.msg_link2, nd6.M0(2131746374, null));
+                b4();
             }
             z17 = false;
             z18 = false;
         } else {
-            if (X1.bot && X1.bot_can_edit) {
+            if (Y1.bot && Y1.bot_can_edit) {
                 this.O0 = true;
             }
             TLRPC.UserFull userFull = this.w2;
@@ -2435,113 +2953,113 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             }
             if (!this.s2 && getContactsController().g0.get(Long.valueOf(this.e1)) != null) {
                 if (this.E2 == null) {
-                    M1(context);
+                    N1(context);
                 }
-                if (!TextUtils.isEmpty(X1.phone)) {
-                    this.T0.e(3, R.drawable.msg_share, ob6.M0(2131745189, null));
+                if (!TextUtils.isEmpty(Y1.phone)) {
+                    this.T0.e(3, R.drawable.msg_share, nd6.M0(2131745157, null));
                 }
-                this.T0.e(2, R.drawable.msg_block, !this.k1 ? ob6.M0(2131753686, null) : ob6.M0(2131743566, null));
-                this.T0.e(4, R.drawable.msg_edit, ob6.M0(2131751247, null));
-                this.T0.e(5, R.drawable.msg_delete, ob6.M0(2131751517, null));
-            } else if (uc7.K2(X1)) {
+                this.T0.e(2, R.drawable.msg_block, !this.k1 ? nd6.M0(2131753654, null) : nd6.M0(2131743534, null));
+                this.T0.e(4, R.drawable.msg_edit, nd6.M0(2131751215, null));
+                this.T0.e(5, R.drawable.msg_delete, nd6.M0(2131751485, null));
+            } else if (ye7.L2(Y1)) {
                 if (this.k1) {
-                    this.T0.e(2, R.drawable.msg_block, ob6.M0(2131743566, null));
+                    this.T0.e(2, R.drawable.msg_block, nd6.M0(2131743534, null));
                 }
-                this.T0.e(14, R.drawable.msg_home, ob6.M0(2131754383, null));
+                this.T0.e(14, R.drawable.msg_home, nd6.M0(2131754383, null));
             } else if (a() != 489000) {
                 if (this.E2 == null) {
-                    M1(context);
+                    N1(context);
                 }
-                this.T0.e(14, R.drawable.msg_home, ob6.M0(2131754383, null));
+                this.T0.e(14, R.drawable.msg_home, nd6.M0(2131754383, null));
                 boolean z21 = this.s2;
-                sla slaVar3 = this.T0;
+                moa moaVar3 = this.T0;
                 if (z21) {
-                    slaVar3.e(10, R.drawable.msg_share, ob6.M0(2131752963, null));
+                    moaVar3.e(10, R.drawable.msg_share, nd6.M0(2131752931, null));
                     z17 = true;
                 } else {
-                    slaVar3.e(1, R.drawable.msg_addcontact, ob6.M0(2131754446, null));
+                    moaVar3.e(1, R.drawable.msg_addcontact, nd6.M0(2131754446, null));
                     z17 = false;
                 }
-                if (!TextUtils.isEmpty(X1.phone)) {
-                    this.T0.e(3, R.drawable.msg_share, ob6.M0(2131745189, null));
+                if (!TextUtils.isEmpty(Y1.phone)) {
+                    this.T0.e(3, R.drawable.msg_share, nd6.M0(2131745157, null));
                 }
                 boolean z22 = this.s2;
-                sla slaVar4 = this.T0;
+                moa moaVar4 = this.T0;
                 if (z22) {
-                    slaVar4.e(44, R.drawable.menu_privacy_policy, ob6.M0(2131752994, null));
-                    boolean o2 = o2();
-                    sla slaVar5 = this.T0;
-                    if (o2) {
-                        slaVar5.S(44);
+                    moaVar4.e(44, R.drawable.menu_privacy_policy, nd6.M0(2131752962, null));
+                    boolean p2 = p2();
+                    moa moaVar5 = this.T0;
+                    if (p2) {
+                        moaVar5.S(44);
                     } else {
-                        slaVar5.u(44);
+                        moaVar5.u(44);
                     }
-                    b8 e3 = this.T0.e(24, R.drawable.msg_report, ob6.M0(2131745958, null));
-                    int i4 = aob.p7;
+                    a8 e3 = this.T0.e(24, R.drawable.msg_report, nd6.M0(2131745926, null));
+                    int i4 = brb.p7;
                     e3.c(i4, i4);
                     boolean z23 = this.k1;
-                    sla slaVar6 = this.T0;
+                    moa moaVar6 = this.T0;
                     if (z23) {
-                        slaVar6.e(2, R.drawable.msg_retry, ob6.M0(2131752976, null));
+                        moaVar6.e(2, R.drawable.msg_retry, nd6.M0(2131752944, null));
                     } else {
-                        slaVar6.e(2, R.drawable.msg_block2, ob6.M0(2131751539, null)).c(i4, i4);
+                        moaVar6.e(2, R.drawable.msg_block2, nd6.M0(2131751507, null)).c(i4, i4);
                     }
                 } else {
-                    slaVar4.e(2, R.drawable.msg_block, !this.k1 ? ob6.M0(2131753686, null) : ob6.M0(2131743566, null));
+                    moaVar4.e(2, R.drawable.msg_block, !this.k1 ? nd6.M0(2131753654, null) : nd6.M0(2131743534, null));
                 }
-                if (!lbc.z(X1) && !this.s2 && this.E2 == null && !this.k1) {
+                if (!nec.z(Y1) && !this.s2 && this.E2 == null && !this.k1) {
                     j = this.e1;
                     if (j != 333000 && j != 777000 && j != 42777) {
-                        boolean z24 = f11.a;
-                        if (!X1.self || X1.bot || uc7.K2(X1) || getMessagesController().N3()) {
+                        boolean z24 = f21.a;
+                        if (!Y1.self || Y1.bot || ye7.L2(Y1) || getMessagesController().O3()) {
                             z18 = false;
                         } else {
-                            jxa.v(this.currentAccount, false).U();
-                            this.T0.e(38, R.drawable.msg_gift_premium, ob6.M0(2131746364, null));
+                            e0b.v(this.currentAccount, false).U();
+                            this.T0.e(38, R.drawable.msg_gift_premium, nd6.M0(2131746332, null));
                             z18 = true;
                         }
-                        if (getMessagesController().l4.v0.f && !uc7.K2(X1) && !lbc.C(X1.id)) {
-                            this.T0.e(48, R.drawable.ic_gram, ob6.M0(2131742648, null));
+                        if (getMessagesController().m4.v0.f && !ye7.L2(Y1) && !nec.C(Y1.id)) {
+                            this.T0.e(48, R.drawable.ic_gram, nd6.M0(2131742616, null));
                         }
-                        this.T0.e(20, R.drawable.msg_secret, ob6.M0(2131744569, null));
-                        sla slaVar7 = this.T0;
-                        TL_account.RequirementToContact P2 = getMessagesController().P2(this.e1);
-                        slaVar7.Q(20, P2 != null || (P2 instanceof TL_account.requirementToContactEmpty));
+                        this.T0.e(20, R.drawable.msg_secret, nd6.M0(2131744537, null));
+                        moa moaVar7 = this.T0;
+                        TL_account.RequirementToContact Q2 = getMessagesController().Q2(this.e1);
+                        moaVar7.Q(20, Q2 != null || (Q2 instanceof TL_account.requirementToContactEmpty));
                         if (this.w2 != null) {
-                            this.T0.e(46, R.drawable.menu_share_off_24, ob6.M0(2131751393, null));
-                            this.T0.e(47, R.drawable.menu_share_on_24, ob6.M0(2131751115, null));
+                            this.T0.e(46, R.drawable.menu_share_off_24, nd6.M0(2131751361, null));
+                            this.T0.e(47, R.drawable.menu_share_on_24, nd6.M0(2131751083, null));
                             TLRPC.UserFull userFull2 = this.w2;
                             boolean z25 = (userFull2.noforwards_my_enabled || userFull2.noforwards_peer_enabled) ? false : true;
                             this.T0.Q(46, z25);
                             this.T0.Q(47, !z25);
                         }
                         if (!this.s2 && getContactsController().g0.get(Long.valueOf(this.e1)) != null) {
-                            this.T0.e(14, R.drawable.msg_home, ob6.M0(2131754383, null));
+                            this.T0.e(14, R.drawable.msg_home, nd6.M0(2131754383, null));
                         }
                         z19 = false;
                     }
                 }
                 z18 = false;
                 if (!this.s2) {
-                    this.T0.e(14, R.drawable.msg_home, ob6.M0(2131754383, null));
+                    this.T0.e(14, R.drawable.msg_home, nd6.M0(2131754383, null));
                 }
                 z19 = false;
             }
             z17 = false;
-            if (!lbc.z(X1)) {
+            if (!nec.z(Y1)) {
                 j = this.e1;
                 if (j != 333000) {
-                    boolean z242 = f11.a;
-                    if (X1.self) {
+                    boolean z242 = f21.a;
+                    if (Y1.self) {
                     }
                     z18 = false;
-                    if (getMessagesController().l4.v0.f) {
-                        this.T0.e(48, R.drawable.ic_gram, ob6.M0(2131742648, null));
+                    if (getMessagesController().m4.v0.f) {
+                        this.T0.e(48, R.drawable.ic_gram, nd6.M0(2131742616, null));
                     }
-                    this.T0.e(20, R.drawable.msg_secret, ob6.M0(2131744569, null));
-                    sla slaVar72 = this.T0;
-                    TL_account.RequirementToContact P22 = getMessagesController().P2(this.e1);
-                    slaVar72.Q(20, P22 != null || (P22 instanceof TL_account.requirementToContactEmpty));
+                    this.T0.e(20, R.drawable.msg_secret, nd6.M0(2131744537, null));
+                    moa moaVar72 = this.T0;
+                    TL_account.RequirementToContact Q22 = getMessagesController().Q2(this.e1);
+                    moaVar72.Q(20, Q22 != null || (Q22 instanceof TL_account.requirementToContactEmpty));
                     if (this.w2 != null) {
                     }
                     if (!this.s2) {
@@ -2561,11 +3079,11 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         z7 = false;
         z3 = z17;
         z2 = false;
-        zn5Var = this.r0;
-        sla slaVar2222 = this.T0;
-        if (zn5Var == null) {
+        up5Var = this.r0;
+        moa moaVar2222 = this.T0;
+        if (up5Var == null) {
         }
-        if (q2()) {
+        if (s2()) {
         }
         if (this.e1 != 0) {
         }
@@ -2574,48 +3092,103 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         if (!this.q2) {
         }
         this.L0 = this.M0;
-        ap8Var = this.a0;
-        if (ap8Var == null) {
+        pr8Var = this.a0;
+        if (pr8Var == null) {
         }
-        X3(z);
-        i4(z16);
+        a4(z);
+        l4(z16);
     }
 
-    public final void L2(boolean z) {
-        boolean c0 = xc2.c0(this.F2);
-        TLRPC.Chat chat = this.F2;
-        jj.r(this, false, chat, null, false, c0 || z || (chat != null && chat.creator), z, !c0, new bp8(this, (byte) 10));
-    }
-
-    public final void L3() {
-        if (getParentActivity() == null || this.V0 == null) {
+    public final void M2(TLRPC.EmojiStatus emojiStatus, TLRPC.User user, nt1 nt1Var) {
+        ep5 b;
+        String str;
+        if (emojiStatus instanceof TLRPC.TL_emojiStatusCollectible) {
+            m11.u(getParentActivity(), "https://" + getMessagesController().N2 + "/nft/" + ((TLRPC.TL_emojiStatusCollectible) emojiStatus).slug);
             return;
         }
-        if (getUserConfig().p()) {
-            this.V0.setIcon(R.drawable.menu_profile_colors);
-            return;
+        wn8 wn8Var = new wn8(this, this.currentAccount, user, null, null, this.A0);
+        nt1Var.getLocationOnScreen(new int[2]);
+        wn8Var.q2 = nt1Var.i0;
+        wn8Var.r2 = nt1Var.j0;
+        wn8Var.u2 = nt1Var.getScaleX();
+        wn8Var.s2 = nt1Var.getLeft();
+        wn8Var.t2 = nt1Var.getTop();
+        wn8Var.v2 = nt1Var;
+        Drawable rightDrawable = nt1Var.getRightDrawable();
+        um umVar = this.G;
+        if (rightDrawable == umVar && umVar != null) {
+            Drawable drawable = umVar.f[0];
+            if (drawable instanceof wm) {
+                wn8Var.u2 *= 0.98f;
+                TLRPC.Document document = ((wm) drawable).e;
+                if (document != null) {
+                    df0 df0Var = new df0(getParentActivity());
+                    gjb d = sq3.d(document.thumbs, brb.m6, 0.2f, false);
+                    TLRPC.PhotoSize w = ad4.w(document.thumbs, 90, false, null, false);
+                    if ("video/webm".equals(document.mime_type)) {
+                        b = ep5.b(document);
+                        if (d != null) {
+                            d.e = 512;
+                            d.f = 512;
+                        }
+                        str = "160_160_g";
+                    } else {
+                        if (d != null && s67.K2(document, false)) {
+                            d.e = 512;
+                            d.f = 512;
+                        }
+                        b = ep5.b(document);
+                        str = "160_160";
+                    }
+                    ep5 ep5Var = b;
+                    String str2 = str;
+                    df0Var.setLayerNum(7);
+                    df0Var.setRoundRadius(hm.L(4.0f));
+                    df0Var.k(ep5Var, str2, ep5.c(w, document), "140_140", d, document);
+                    if (((wm) this.G.f[0]).c()) {
+                        df0Var.setColorFilter(new PorterDuffColorFilter(brb.v0(brb.v6, this.A0), PorterDuff.Mode.SRC_IN));
+                        wn8Var.x2 = s67.i1(document);
+                    } else {
+                        wn8Var.x2 = s67.i1(document);
+                    }
+                    wn8Var.w2 = df0Var;
+                    wn8Var.z2 = true;
+                }
+            }
         }
-        Drawable drawable = getParentActivity().getDrawable(R.drawable.menu_profile_colors_locked);
-        drawable.setColorFilter(new PorterDuffColorFilter(aob.v0(aob.F8, this.A0), PorterDuff.Mode.SRC_IN));
-        this.W6 = drawable;
-        Drawable drawable2 = getParentActivity().getDrawable(R.drawable.msg_gallery_locked2);
-        drawable2.setColorFilter(new PorterDuffColorFilter(vm2.f(0.5f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
-        this.V0.setIcon(new d58(drawable, drawable2, hl.L(1.0f), -hl.L(1.0f)));
+        showDialog(wn8Var);
     }
 
-    public final void M1(Context context) {
+    public final void M3() {
+        if (this.D5 != null) {
+            vt8 vt8Var = this.O;
+            boolean z = ((vt8Var == null || !vt8Var.isAttachedToWindow()) ? (float) hm.L(72.0f) : ((float) hm.L(232.0f)) - (((float) this.a.getMeasuredHeight()) - this.O.getY())) <= 0.0f;
+            fn0 fn0Var = this.X5;
+            fn0Var.a(z, true);
+            float f = fn0Var.e;
+            this.D5.setTranslationY(hm.U1(f, hm.L(60.0f), 0));
+            this.D5.setAlpha(f);
+            this.D5.setVisibility(f <= 0.0f ? 4 : 0);
+            v31 v31Var = v31.x;
+            if (v31Var != null) {
+                v31Var.l();
+            }
+        }
+    }
+
+    public final void N1(Context context) {
         int i;
-        this.a1 = new guc(context, this.T0.getPopupLayout().getSwipeBack(), new aj3((Object) this, (byte) 28), false, 0, this.A0);
+        this.a1 = new a80(context, this.T0.getPopupLayout().getSwipeBack(), new a54((Object) this, (byte) 26), false, 0, this.A0);
         if (this.i1 > 0 || this.e1 > 0) {
-            int v0 = aob.v0(aob.n6, this.A0);
-            guc gucVar = this.a1;
-            p66 p66Var = (p66) gucVar.e;
-            if (p66Var != null) {
+            int v0 = brb.v0(brb.n6, this.A0);
+            a80 a80Var = this.a1;
+            n86 n86Var = (n86) a80Var.e;
+            if (n86Var != null) {
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                spannableStringBuilder.append((CharSequence) ob6.M0(2131753841, null));
+                spannableStringBuilder.append((CharSequence) nd6.M0(2131753809, null));
                 spannableStringBuilder.append((CharSequence) "\n\n");
-                spannableStringBuilder.append((CharSequence) hl.K2(ob6.M0(2131753840, null), v0, new pz(gucVar, (byte) 4)));
-                p66Var.setText(spannableStringBuilder);
+                spannableStringBuilder.append((CharSequence) hm.K2(nd6.M0(2131753808, null), v0, new f00(a80Var, (byte) 6)));
+                n86Var.setText(spannableStringBuilder);
             }
         }
         TLRPC.UserFull userFull = this.w2;
@@ -2625,91 +3198,99 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         } else {
             i = userFull.ttl_period;
         }
-        rsb a = rsb.a(i);
+        tvb a = tvb.a(i);
         this.t0 = a;
-        this.Z0 = this.T0.i(0, a, ob6.M0(2131753839, null), (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.a1.b);
+        this.Z0 = this.T0.i(0, a, nd6.M0(2131753807, null), (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.a1.b);
         this.T0.a(-1);
-        I3();
+        L3();
     }
 
-    public final void M3() {
-        N3(this.m6);
+    public final void N2(boolean z) {
+        boolean c0 = de2.c0(this.F2);
+        TLRPC.Chat chat = this.F2;
+        jk.r(this, false, chat, null, false, c0 || z || (chat != null && chat.creator), z, !c0, new qr8(this, (byte) 10));
     }
 
-    public final void N1() {
-        if (this.fragmentView == null || !this.u6 || this.z2 == null || getParentActivity() == null) {
-            return;
-        }
-        ns8 ns8Var = this.G6;
-        if (ns8Var != null) {
-            ns8Var.b(this.z2);
-            this.G6.invalidate();
-        } else {
-            ns8 ns8Var2 = new ns8(this, this.z2);
-            this.G6 = ns8Var2;
-            ((FrameLayout) this.fragmentView).addView(ns8Var2, tre.e(-1, -1, 55));
+    public final void N3() {
+        ei5 ei5Var = this.M6;
+        if (ei5Var != null) {
+            ei5Var.p(0.0f, (this.f.getScaleX() * this.f.getRightDrawableX()) + this.f.getX() + (-ei5Var.getPaddingLeft()));
+            float S1 = hm.S1(this.m2, this.n2);
+            this.M6.setTranslationY(((this.f.getY() + (-r2.getPaddingBottom())) - hm.L(24.0f)) + hm.U1(S1, hm.L(6.0f), -hm.L(12.0f)));
+            this.M6.i(co2.f(S1, this.N6, 1342177280));
+            boolean z = this.Q1 >= ((float) hm.L(82.0f));
+            Boolean bool = this.O6;
+            if (bool == null || bool.booleanValue() != z) {
+                ViewPropertyAnimator animate = this.M6.animate();
+                this.O6 = Boolean.valueOf(z);
+                um8.t(animate.alpha(z ? 1.0f : 0.0f), r53.g, 200L);
+            }
         }
     }
 
-    public final boolean N2() {
-        return getMessagesController().O1().J(a()) && !this.q1;
-    }
-
-    public final void N3(float f) {
-        int R0;
-        kc7 kc7Var = this.n6;
-        if (kc7Var != null) {
-            R0 = vm2.f(0.25f, kc7Var.m(aob.I.o()), -1);
-        } else {
-            R0 = hl.R0(this.W5, 1.0f, aob.v0(aob.qi, this.A0), aob.v0(aob.Fj, this.A0));
-        }
-        int f2 = vm2.f(f, R0, -1);
-        int i = aob.Fj;
-        int f3 = vm2.f(Math.max(this.W5, this.G5), f2, aob.v0(i, this.A0));
-        ul ulVar = this.G;
-        if (ulVar != null) {
-            ulVar.k(Integer.valueOf(f3));
-        }
-        ul ulVar2 = this.H;
-        if (ulVar2 != null) {
-            ulVar2.k(Integer.valueOf(vm2.f(this.W5, vm2.f(f, R0, -1711276033), aob.v0(i, this.A0))));
-        }
-        this.e0.setColor(f3);
-        this.m6 = f;
-    }
-
-    @Override // yn5
+    @Override // tp5
     public final void O(boolean z, boolean z2) {
-        vb5 vb5Var = this.h0;
-        if (vb5Var == null) {
+        pd5 pd5Var = this.h0;
+        if (pd5Var == null) {
             return;
         }
-        vb5Var.setProgress(0.0f);
+        pd5Var.setProgress(0.0f);
     }
 
-    public final void O1(Context context) {
-        jla jlaVar = this.simpleActionBar;
-        if (jlaVar != null) {
-            hl.B2(jlaVar);
+    public final void O1() {
+        if (this.fragmentView == null || !this.z6 || this.z2 == null || getParentActivity() == null) {
+            return;
         }
-        wq8 wq8Var = new wq8(this, context, this.A0);
-        this.simpleActionBar = wq8Var;
-        wq8Var.setTitlesAlpha(0.0f);
-        if (!this.r5 && !this.J0 && this.J1 != 0 && this.M1 && !this.N1) {
+        cv8 cv8Var = this.L6;
+        if (cv8Var != null) {
+            cv8Var.b(this.z2);
+            this.L6.invalidate();
+        } else {
+            cv8 cv8Var2 = new cv8(this, this.z2);
+            this.L6 = cv8Var2;
+            ((FrameLayout) this.fragmentView).addView(cv8Var2, dve.e(-1, -1, 55));
+        }
+    }
+
+    public final void O3() {
+        if (getParentActivity() == null || this.V0 == null) {
+            return;
+        }
+        if (getUserConfig().p()) {
+            this.V0.setIcon(R.drawable.menu_profile_colors);
+            return;
+        }
+        Drawable drawable = getParentActivity().getDrawable(R.drawable.menu_profile_colors_locked);
+        drawable.setColorFilter(new PorterDuffColorFilter(brb.v0(brb.F8, this.A0), PorterDuff.Mode.SRC_IN));
+        this.b7 = drawable;
+        Drawable drawable2 = getParentActivity().getDrawable(R.drawable.msg_gallery_locked2);
+        drawable2.setColorFilter(new PorterDuffColorFilter(co2.f(0.5f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+        this.V0.setIcon(new l78(drawable, drawable2, hm.L(1.0f), -hm.L(1.0f)));
+    }
+
+    public final void P1(Context context) {
+        eoa eoaVar = this.simpleActionBar;
+        if (eoaVar != null) {
+            hm.B2(eoaVar);
+        }
+        lt8 lt8Var = new lt8(this, context, this.A0);
+        this.simpleActionBar = lt8Var;
+        lt8Var.setTitlesAlpha(0.0f);
+        if (!this.w5 && !this.J0 && this.J1 != 0 && this.M1 && !this.N1) {
             this.simpleActionBar.setAlpha(0.0f);
         }
         this.simpleActionBar.setOccupyStatusBar(this.actionBar.getOccupyStatusBar());
         byte b = 4;
-        this.simpleActionBar.setMenuOverlayProvider(new yf0(this, b));
+        this.simpleActionBar.setMenuOverlayProvider(new yg0(this, b));
         boolean z = this.J0;
-        jla jlaVar2 = this.simpleActionBar;
+        eoa eoaVar2 = this.simpleActionBar;
         if (z) {
-            jlaVar2.setBackButtonImage(R.drawable.outline_header_qr_24);
-            this.simpleActionBar.setBackButtonContentDescription(ob6.M0(2131746227, null));
+            eoaVar2.setBackButtonImage(R.drawable.outline_header_qr_24);
+            this.simpleActionBar.setBackButtonContentDescription(nd6.M0(2131746195, null));
         } else {
-            jlaVar2.setBackButtonImage(R.drawable.ic_ab_back);
+            eoaVar2.setBackButtonImage(R.drawable.ic_ab_back);
         }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new rn8(this, b));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new eq8(this, b));
         if (this.J0) {
             return;
         }
@@ -2717,85 +3298,109 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         backButton.setOnLongClickListener(new v0(this, backButton, (byte) 6));
     }
 
-    public final void O2(boolean z) {
+    public final boolean P2() {
+        return getMessagesController().P1().J(a()) && !this.q1;
+    }
+
+    public final void P3() {
+        Q3(this.r6);
+    }
+
+    @Override // sla
+    public final void Q() {
+        rla rlaVar;
+        vt8 vt8Var = this.O;
+        if (vt8Var != null && (rlaVar = this.R) != null) {
+            vt8Var.setNewMediaCounts(rlaVar.c);
+        }
+        if (this.d != null) {
+            c4(false, false);
+        }
+        V();
+        if (this.w2 != null) {
+            resumeDelayedFragmentAnimation();
+        }
+    }
+
+    public final void Q2(boolean z) {
         float f;
         float f2;
-        de0 currentItemView;
+        df0 currentItemView;
         float f3;
         float f4;
         TLRPC.ChatFull chatFull;
         this.glassEngine.g();
-        int currentActionBarHeight = org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hl.m : 0);
-        float D1 = D1();
-        S3();
-        zp8 zp8Var = this.a;
-        if (zp8Var != null && !this.G1) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) zp8Var.getLayoutParams();
+        int currentActionBarHeight = org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hm.m : 0);
+        float E1 = E1();
+        V3();
+        os8 os8Var = this.a;
+        if (os8Var != null && !this.G1) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) os8Var.getLayoutParams();
             if (layoutParams.topMargin != currentActionBarHeight) {
                 layoutParams.topMargin = currentActionBarHeight;
                 this.a.setLayoutParams(layoutParams);
             }
         }
-        l4(z);
+        o4(z);
         if (this.Y != null) {
             this.a.setTopGlowOffset((int) this.Q1);
-            this.a.setOverScrollMode((this.Q1 <= ((float) d2()) || this.Q1 >= ((float) ((X1() + this.a.getMeasuredWidth()) - currentActionBarHeight))) ? 0 : 2);
+            this.a.setOverScrollMode((this.Q1 <= ((float) e2()) || this.Q1 >= ((float) ((Y1() + this.a.getMeasuredWidth()) - currentActionBarHeight))) ? 0 : 2);
         }
-        if (this.Y != null && !this.i6 && this.G1) {
-            C1();
+        if (this.Y != null && !this.n6 && this.G1) {
+            D1();
             return;
         }
-        int d2 = d2();
+        int e2 = e2();
         if (this.Y != null) {
             if (this.a0 != null && this.f1 != 0) {
-                this.a0.o(2, (!xc2.T(this.F2) || this.F2.megagroup || (chatFull = this.v2) == null || chatFull.linked_chat_id == 0) ? false : true);
+                this.a0.o(2, (!de2.T(this.F2) || this.F2.megagroup || (chatFull = this.v2) == null || chatFull.linked_chat_id == 0) ? false : true);
             }
-            l4(z);
-            float translationY = this.actionBar.getTranslationY() + (uh9.v(D1, 1.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() / 2.0f, this.actionBar.getOccupyStatusBar() ? hl.m : 0) - hl.L(21.0f));
+            o4(z);
+            float translationY = this.actionBar.getTranslationY() + (mk9.v(E1, 1.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() / 2.0f, this.actionBar.getOccupyStatusBar() ? hm.m : 0) - hm.L(21.0f));
             if (this.G1) {
                 this.b2 = translationY;
             } else {
-                ku8 ku8Var = this.u0;
-                if (ku8Var != null) {
-                    f4 = -hl.L(29.0f);
-                    um7 um7Var = ku8Var.n;
-                    if (um7Var != null && um7Var.c) {
-                        f4 = um7Var.e.centerY();
+                ax8 ax8Var = this.u0;
+                if (ax8Var != null) {
+                    f4 = -hm.L(29.0f);
+                    zo7 zo7Var = ax8Var.n;
+                    if (zo7Var != null && zo7Var.c) {
+                        f4 = zo7Var.e.centerY();
                     }
                 } else {
-                    f4 = -hl.L(29.0f);
+                    f4 = -hm.L(29.0f);
                 }
-                this.b2 = hl.R1(f4, this.actionBar.getTranslationY() + ((org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hl.m : 0)) - hl.L(21.0f)), D1);
+                this.b2 = hm.R1(f4, this.actionBar.getTranslationY() + ((org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hm.m : 0)) - hm.L(21.0f)), E1);
             }
             float f5 = this.G1 ? this.S1 : this.Q1;
-            float f6 = d2;
+            float f6 = e2;
             if (f5 > f6 || this.q2) {
                 f = 2.0f;
-                float w = qu6.w(f5 - f6, (this.a.getMeasuredWidth() - currentActionBarHeight) - e2(), 1.0f, 0.0f);
+                float w = ow6.w(f5 - f6, (this.a.getMeasuredWidth() - currentActionBarHeight) - f2(), 1.0f, 0.0f);
                 this.i2 = w;
                 f2 = 18.0f;
-                this.c2 = (hl.R1(2.2857144f, 3.2857144f, Math.min(1.0f, w * 3.0f)) / 100.0f) * 42.0f;
+                this.c2 = (hm.R1(2.2857144f, 3.2857144f, Math.min(1.0f, w * 3.0f)) / 100.0f) * 42.0f;
                 this.d2 = 0.0f;
-                lq8 lq8Var = this.v0;
-                if (lq8Var != null) {
-                    lq8Var.invalidate();
+                at8 at8Var = this.v0;
+                if (at8Var != null) {
+                    at8Var.invalidate();
                 }
-                gu8 gu8Var = this.w0;
-                if (gu8Var != null) {
-                    gu8Var.invalidate();
+                ww8 ww8Var = this.w0;
+                if (ww8Var != null) {
+                    ww8Var.invalidate();
                 }
-                float min = Math.min(hl.N(2000.0f), Math.max(hl.N(1100.0f), Math.abs(this.j2))) / hl.N(1100.0f);
-                X1();
+                float min = Math.min(hm.N(2000.0f), Math.max(hm.N(1100.0f), Math.abs(this.j2))) / hm.N(1100.0f);
+                Y1();
                 boolean z2 = this.p2;
-                int i = jn7.u4;
+                int i = op7.u4;
                 float[] fArr = this.n2;
                 if (!z2 || (!this.G0 && this.i2 < 0.33f)) {
                     if (this.q2) {
                         this.q2 = false;
-                        jn7.e().k(i, Boolean.TRUE);
-                        sla slaVar = this.T0;
-                        if (slaVar != null) {
-                            slaVar.u(21);
+                        op7.e().k(i, Boolean.TRUE);
+                        moa moaVar = this.T0;
+                        if (moaVar != null) {
+                            moaVar.u(21);
                             if (this.r0 != null) {
                                 this.T0.u(33);
                                 this.T0.u(34);
@@ -2804,19 +3409,19 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                                 this.T0.S(31);
                             }
                         }
-                        sla slaVar2 = this.U0;
-                        if (slaVar2 != null) {
-                            slaVar2.setEnabled(!this.z1);
+                        moa moaVar2 = this.U0;
+                        if (moaVar2 != null) {
+                            moaVar2.setEnabled(!this.z1);
                         }
                         this.N.f(false, min);
                         this.p0.b(min);
                         this.k2.cancel();
                         this.f0.getImageReceiver().u0 = true;
                         this.f0.getImageReceiver().w0(false);
-                        float S1 = hl.S1(this.m2, fArr);
+                        float S1 = hm.S1(this.m2, fArr);
                         fArr[0] = S1;
                         fArr[1] = 0.0f;
-                        this.k2.setInterpolator(k43.j);
+                        this.k2.setInterpolator(r53.j);
                         boolean z3 = this.o2;
                         ValueAnimator valueAnimator = this.k2;
                         if (z3) {
@@ -2824,18 +3429,18 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                         } else {
                             valueAnimator.setDuration((long) ((S1 * 250.0f) / min));
                         }
-                        this.d1.setBackgroundColor(aob.v0(aob.a7, this.A0));
+                        this.d1.setBackgroundColor(brb.v0(brb.a7, this.A0));
                         if (!this.I0 && (currentItemView = this.o0.getCurrentItemView()) != null) {
-                            boolean z4 = currentItemView.getImageReceiver().t() instanceof idc;
-                            iq8 iq8Var = this.f0;
+                            boolean z4 = currentItemView.getImageReceiver().t() instanceof kgc;
+                            xs8 xs8Var = this.f0;
                             if (z4) {
-                                iq8Var.b0 = false;
+                                xs8Var.b0 = false;
                             } else {
-                                iq8Var.b0 = true;
-                                iq8Var.setForegroundImageDrawable(currentItemView.getImageReceiver().u());
+                                xs8Var.b0 = true;
+                                xs8Var.setForegroundImageDrawable(currentItemView.getImageReceiver().u());
                             }
                         }
-                        this.k2.addListener(new mq8(this, (byte) 5));
+                        this.k2.addListener(new bt8(this, (byte) 5));
                         this.f0.setForegroundAlpha(1.0f);
                         this.Y.setVisibility(0);
                         this.o0.setAlpha(0.0f);
@@ -2848,24 +3453,24 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                     }
                     this.Y.setScaleX(this.c2);
                     this.Y.setScaleY(this.c2);
-                    W1();
+                    X1();
                     ValueAnimator valueAnimator2 = this.k2;
                     if (valueAnimator2 == null || !valueAnimator2.isRunning()) {
-                        h3();
+                        k3();
                         this.f.setTranslationY(this.f2);
-                        this.r.setTranslationX(g2(this.g2, this.C6));
-                        this.r.setTranslationY(h2(this.h2));
-                        K3();
+                        this.r.setTranslationX(h2(this.g2, this.H6));
+                        this.r.setTranslationY(i2(this.h2));
+                        N3();
                     }
                 } else {
                     if (!this.q2) {
                         if (this.T0 != null) {
-                            boolean q2 = q2();
-                            sla slaVar3 = this.T0;
-                            if (q2) {
-                                slaVar3.u(21);
+                            boolean s2 = s2();
+                            moa moaVar3 = this.T0;
+                            if (s2) {
+                                moaVar3.u(21);
                             } else {
-                                slaVar3.S(21);
+                                moaVar3.S(21);
                             }
                             if (this.r0 != null) {
                                 this.T0.S(36);
@@ -2875,37 +3480,37 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                                 this.T0.u(31);
                             }
                         }
-                        sla slaVar4 = this.U0;
-                        if (slaVar4 != null) {
-                            slaVar4.setEnabled(false);
+                        moa moaVar4 = this.U0;
+                        if (moaVar4 != null) {
+                            moaVar4.setEnabled(false);
                         }
                         this.q2 = true;
-                        jn7.e().k(i, Boolean.TRUE);
+                        op7.e().k(i, Boolean.TRUE);
                         this.N.f(true, min);
                         this.p0.b(min);
                         this.o0.setCreateThumbFromParent(true);
                         this.o0.getAdapter().g();
                         this.k2.cancel();
-                        float S12 = hl.S1(this.m2, fArr);
+                        float S12 = hm.S1(this.m2, fArr);
                         fArr[0] = S12;
                         fArr[1] = 1.0f;
-                        lq8 lq8Var2 = this.v0;
-                        if (lq8Var2 == null || lq8Var2.x.isEmpty()) {
-                            this.k2.setInterpolator(k43.j);
+                        at8 at8Var2 = this.v0;
+                        if (at8Var2 == null || at8Var2.x.isEmpty()) {
+                            this.k2.setInterpolator(r53.j);
                             this.k2.setDuration((long) (((1.0f - S12) * 250.0f) / min));
                         } else {
-                            this.k2.setInterpolator(new x84());
+                            this.k2.setInterpolator(new aa4());
                             this.k2.setDuration((long) ((((1.0f - S12) * 1.3f) * 250.0f) / min));
                         }
-                        this.k2.addListener(new mq8(this, (byte) 4));
+                        this.k2.addListener(new bt8(this, (byte) 4));
                         View m = this.c.m(0);
                         if (!this.P1 && m != null) {
                             this.O1 = true;
-                            this.a.z0(((m.getTop() - this.a.getMeasuredWidth()) - X1()) + org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hl.m : 0), (int) this.k2.getDuration(), (Interpolator) this.k2.getInterpolator());
+                            this.a.z0(((m.getTop() - this.a.getMeasuredWidth()) - Y1()) + org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hm.m : 0), (int) this.k2.getDuration(), (Interpolator) this.k2.getInterpolator());
                             this.a.P0 = false;
                         }
-                        this.g6 = this.f.getTranslationY();
-                        this.h6 = this.r.getTranslationY();
+                        this.l6 = this.f.getTranslationY();
+                        this.m6 = this.r.getTranslationY();
                         this.k2.start();
                         this.o0.setAlpha(0.0f);
                         this.o0.setVisibility(0);
@@ -2917,19 +3522,19 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                     ViewGroup.LayoutParams layoutParams2 = this.o0.getLayoutParams();
                     int i2 = layoutParams2.height;
                     layoutParams2.width = this.a.getMeasuredWidth();
-                    float f7 = currentActionBarHeight + f5;
-                    int i3 = (int) f7;
+                    float f8 = currentActionBarHeight + f5;
+                    int i3 = (int) f8;
                     layoutParams2.height = i3;
                     if (i2 != i3) {
                         this.o0.requestLayout();
                     }
                     if (!this.k2.isRunning()) {
-                        float L = (this.G1 && this.J1 == 2) ? (-(1.0f - this.T1)) * hl.L(50.0f) : 0.0f;
-                        this.f.setTranslationX(hl.N(18.0f) - this.f.getLeft());
-                        this.f.setTranslationY((((f7 - X1()) - hl.N(30.0f)) - this.f.getBottom()) + L);
-                        this.r.setTranslationX(g2(hl.N(16.0f) - this.r.getLeft(), 0.0f));
-                        this.r.setTranslationY(h2((((f7 - X1()) - hl.N(10.0f)) - this.r.getBottom()) + L));
-                        K3();
+                        float L = (this.G1 && this.J1 == 2) ? (-(1.0f - this.T1)) * hm.L(50.0f) : 0.0f;
+                        this.f.setTranslationX(hm.N(18.0f) - this.f.getLeft());
+                        this.f.setTranslationY((((f8 - Y1()) - hm.N(30.0f)) - this.f.getBottom()) + L);
+                        this.r.setTranslationX(h2(hm.N(16.0f) - this.r.getLeft(), 0.0f));
+                        this.r.setTranslationY(i2((((f8 - Y1()) - hm.N(10.0f)) - this.r.getBottom()) + L));
+                        N3();
                     }
                 }
             } else {
@@ -2938,182 +3543,226 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             }
             boolean z5 = this.G1;
             if (z5 && this.J1 == 2) {
-                float f8 = this.k6;
-                float translationY2 = this.actionBar.getTranslationY() + (((org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() / f) + (this.actionBar.getOccupyStatusBar() ? hl.m : 0)) - (hl.p * 21.0f));
+                float f9 = this.p6;
+                float translationY2 = this.actionBar.getTranslationY() + (((org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() / f) + (this.actionBar.getOccupyStatusBar() ? hm.m : 0)) - (hm.p * 21.0f));
                 this.f.setPivotY(r6.getMeasuredHeight());
                 this.f.setScaleX(1.38f);
                 this.f.setScaleY(1.38f);
-                this.c2 = hl.U1(this.T1, 42, jn7.T1) / 100.0f;
+                this.c2 = hm.U1(this.T1, 42, op7.T1) / 100.0f;
                 this.d2 = 0.0f;
-                lq8 lq8Var3 = this.v0;
-                if (lq8Var3 != null) {
-                    lq8Var3.setExpandProgress(1.0f);
+                at8 at8Var3 = this.v0;
+                if (at8Var3 != null) {
+                    at8Var3.setExpandProgress(1.0f);
                 }
-                gu8 gu8Var2 = this.w0;
-                if (gu8Var2 != null) {
-                    gu8Var2.setExpandProgress(1.0f);
+                ww8 ww8Var2 = this.w0;
+                if (ww8Var2 != null) {
+                    ww8Var2.setExpandProgress(1.0f);
                 }
-                this.f0.setRoundRadiusForExpand((int) hl.R1(m2(), 0.0f, this.T1));
-                this.Y.setTranslationX(hl.R1(f8, 0.0f, this.T1));
-                this.Y.setTranslationY(hl.R1((float) Math.ceil(translationY2), 0.0f, this.T1));
-                float measuredWidth = ((this.c2 * 100.0f) / 42.0f) * (this.Y.getMeasuredWidth() - hl.L(42.0f));
-                this.i0.setTranslationX(this.Y.getX() + hl.L(16.0f) + measuredWidth);
-                this.i0.setTranslationY(this.Y.getY() + hl.L(-10.0f) + measuredWidth);
-                this.j0.setTranslationX(this.Y.getX() + hl.L(28.0f) + measuredWidth);
-                this.j0.setTranslationY(this.Y.getY() + hl.L(26.5f) + measuredWidth);
-                this.k0.setTranslationX(this.Y.getX() + hl.L(28.0f) + measuredWidth);
-                this.k0.setTranslationY(this.Y.getY() + hl.L(24.0f) + measuredWidth);
-                this.l0.setTranslationX(this.Y.getX() + hl.L(28.0f) + measuredWidth);
-                this.l0.setTranslationY(this.Y.getY() + hl.L(24.0f) + measuredWidth);
+                this.f0.setRoundRadiusForExpand((int) hm.R1(n2(), 0.0f, this.T1));
+                this.Y.setTranslationX(hm.R1(f9, 0.0f, this.T1));
+                this.Y.setTranslationY(hm.R1((float) Math.ceil(translationY2), 0.0f, this.T1));
+                float measuredWidth = ((this.c2 * 100.0f) / 42.0f) * (this.Y.getMeasuredWidth() - hm.L(42.0f));
+                this.i0.setTranslationX(this.Y.getX() + hm.L(16.0f) + measuredWidth);
+                this.i0.setTranslationY(this.Y.getY() + hm.L(-10.0f) + measuredWidth);
+                this.j0.setTranslationX(this.Y.getX() + hm.L(28.0f) + measuredWidth);
+                this.j0.setTranslationY(this.Y.getY() + hm.L(26.5f) + measuredWidth);
+                this.k0.setTranslationX(this.Y.getX() + hm.L(28.0f) + measuredWidth);
+                this.k0.setTranslationY(this.Y.getY() + hm.L(24.0f) + measuredWidth);
+                this.l0.setTranslationX(this.Y.getX() + hm.L(28.0f) + measuredWidth);
+                this.l0.setTranslationY(this.Y.getY() + hm.L(24.0f) + measuredWidth);
                 this.Y.setScaleX(this.c2);
                 this.Y.setScaleY(this.c2);
                 this.o0.setAlpha(0.0f);
                 this.o0.setVisibility(0);
-                iq8 iq8Var2 = this.f0;
-                float f9 = this.T1;
-                float f10 = this.c2;
-                iq8Var2.I = f9;
-                iq8Var2.J = f10;
-                iq8Var2.H = true;
-                this.N.e(false, f9);
-                this.actionBar.H(vm2.f(this.T1, this.n6 != null ? -1 : aob.v0(aob.v8, this.A0), -1), false);
-                yt9 yt9Var = this.L;
-                if (yt9Var != null) {
-                    yt9Var.b(vm2.f(this.T1, aob.v0(aob.h8, this.A0), -1275068417));
+                xs8 xs8Var2 = this.f0;
+                float f10 = this.T1;
+                float f11 = this.c2;
+                xs8Var2.I = f10;
+                xs8Var2.J = f11;
+                xs8Var2.H = true;
+                this.N.e(false, f10);
+                this.actionBar.I(co2.f(this.T1, this.s6 != null ? -1 : brb.v0(brb.v8, this.A0), -1), false);
+                rw9 rw9Var = this.L;
+                if (rw9Var != null) {
+                    rw9Var.b(co2.f(this.T1, brb.v0(brb.h8, this.A0), -1275068417));
                 }
                 Drawable drawable = this.x;
                 if (drawable != null) {
-                    drawable.setColorFilter(this.n6 == null ? vm2.f(this.T1, aob.v0(aob.gd, this.A0), -1) : -1, PorterDuff.Mode.MULTIPLY);
+                    drawable.setColorFilter(this.s6 == null ? co2.f(this.T1, brb.v0(brb.gd, this.A0), -1) : -1, PorterDuff.Mode.MULTIPLY);
                 }
-                e43 e43Var = this.J;
-                if (e43Var != null) {
-                    e43Var.a(this.T1);
+                l53 l53Var = this.J;
+                if (l53Var != null) {
+                    l53Var.a(this.T1);
                     this.f.invalidate();
                 }
-                e43 e43Var2 = this.K;
-                if (e43Var2 != null) {
-                    e43Var2.a(this.T1);
+                l53 l53Var2 = this.K;
+                if (l53Var2 != null) {
+                    l53Var2.a(this.T1);
                     this.f.invalidate();
                 }
-                N3(this.T1);
+                Q3(this.T1);
                 FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) this.Y.getLayoutParams();
-                layoutParams3.width = (int) hl.R1(hl.N(100.0f), this.a.getMeasuredWidth() / this.c2, this.T1);
-                layoutParams3.height = (int) hl.R1(hl.N(100.0f), (this.Q1 + currentActionBarHeight) / this.c2, this.T1);
+                layoutParams3.width = (int) hm.R1(hm.N(100.0f), this.a.getMeasuredWidth() / this.c2, this.T1);
+                layoutParams3.height = (int) hm.R1(hm.N(100.0f), (this.Q1 + currentActionBarHeight) / this.c2, this.T1);
                 this.Y.requestLayout();
-                K3();
+                N3();
             } else if (f5 <= f6) {
                 if (z5) {
-                    this.c2 = hl.U1(D1, 42, 96) / 100.0f;
+                    this.c2 = hm.U1(E1, 42, 96) / 100.0f;
                     this.d2 = 0.0f;
                     f3 = 1.0f;
                 } else {
-                    ku8 ku8Var2 = this.u0;
-                    this.c2 = hl.R1(ku8Var2 != null ? ku8Var2.getHiddenAvatarSizeDp() : 24.0f, 96.0f, D1) / 100.0f;
+                    ax8 ax8Var2 = this.u0;
+                    this.c2 = hm.R1(ax8Var2 != null ? ax8Var2.getHiddenAvatarSizeDp() : 24.0f, 96.0f, E1) / 100.0f;
                     f3 = 1.0f;
-                    this.d2 = 1.0f - D1;
+                    this.d2 = 1.0f - E1;
                 }
-                ap8 ap8Var = this.a0;
-                if (ap8Var != null) {
+                pr8 pr8Var = this.a0;
+                if (pr8Var != null) {
                     if (this.G1) {
-                        ap8Var.setAlpha(this.T1);
+                        pr8Var.setAlpha(this.T1);
                     } else {
-                        ap8Var.setAlpha(f3);
+                        pr8Var.setAlpha(f3);
                     }
                 }
-                lq8 lq8Var4 = this.v0;
-                if (lq8Var4 != null) {
-                    lq8Var4.invalidate();
+                at8 at8Var4 = this.v0;
+                if (at8Var4 != null) {
+                    at8Var4.invalidate();
                 }
-                gu8 gu8Var3 = this.w0;
-                if (gu8Var3 != null) {
-                    gu8Var3.h = this.G1;
-                    float l = Utilities.l((D1 - 0.3f) / 0.7f);
-                    if (gu8Var3.f != l) {
-                        gu8Var3.f = l;
-                        gu8Var3.invalidate();
+                ww8 ww8Var3 = this.w0;
+                if (ww8Var3 != null) {
+                    ww8Var3.h = this.G1;
+                    float l = Utilities.l((E1 - 0.3f) / 0.7f);
+                    if (ww8Var3.f != l) {
+                        ww8Var3.f = l;
+                        ww8Var3.invalidate();
                     }
                 }
-                float R1 = this.G1 ? hl.R1(j2(0), 1.12f, D1) : (0.12f * D1) + 1.0f;
+                float R1 = this.G1 ? hm.R1(k2(0), 1.12f, E1) : (0.12f * E1) + 1.0f;
                 ValueAnimator valueAnimator3 = this.k2;
                 if (valueAnimator3 == null || !valueAnimator3.isRunning()) {
                     this.Y.setScaleX(this.c2);
                     this.Y.setScaleY(this.c2);
-                    W1();
+                    X1();
                     this.Y.setTranslationY((float) Math.ceil(this.b2));
-                    float L2 = (((this.c2 * 100.0f) / 42.0f) * hl.L(42.0f)) - hl.L(42.0f);
-                    this.i0.setTranslationX(this.Y.getX() + hl.L(16.0f) + L2);
-                    this.i0.setTranslationY(this.Y.getY() + hl.L(-10.0f) + L2);
-                    this.j0.setTranslationX(this.Y.getX() + hl.L(28.0f) + L2);
-                    this.j0.setTranslationY(this.Y.getY() + hl.L(26.5f) + L2);
-                    this.k0.setTranslationX(this.Y.getX() + hl.L(28.0f) + L2);
-                    this.k0.setTranslationY(this.Y.getY() + hl.L(24.0f) + L2);
-                    this.l0.setTranslationX(this.Y.getX() + hl.L(28.0f) + L2);
-                    this.l0.setTranslationY(this.Y.getY() + hl.L(24.0f) + L2);
+                    float L2 = (((this.c2 * 100.0f) / 42.0f) * hm.L(42.0f)) - hm.L(42.0f);
+                    this.i0.setTranslationX(this.Y.getX() + hm.L(16.0f) + L2);
+                    this.i0.setTranslationY(this.Y.getY() + hm.L(-10.0f) + L2);
+                    this.j0.setTranslationX(this.Y.getX() + hm.L(28.0f) + L2);
+                    this.j0.setTranslationY(this.Y.getY() + hm.L(26.5f) + L2);
+                    this.k0.setTranslationX(this.Y.getX() + hm.L(28.0f) + L2);
+                    this.k0.setTranslationY(this.Y.getY() + hm.L(24.0f) + L2);
+                    this.l0.setTranslationX(this.Y.getX() + hm.L(28.0f) + L2);
+                    this.l0.setTranslationY(this.Y.getY() + hm.L(24.0f) + L2);
                 } else {
                     ValueAnimator valueAnimator4 = this.k2;
-                    mq8 mq8Var = this.e6;
-                    valueAnimator4.removeListener(mq8Var);
-                    this.k2.addListener(mq8Var);
+                    bt8 bt8Var = this.j6;
+                    valueAnimator4.removeListener(bt8Var);
+                    this.k2.addListener(bt8Var);
                 }
-                float N = ((hl.N(8.0f) + (this.Y.getScaleY() * this.Y.getHeight())) * (this.G1 ? this.T1 : D1)) + ((float) Math.floor(translationY));
-                this.f2 = qd4.A(1.0f, this.T1, 0.0f, (hl.L(7.0f) * D1) + hl.L(1.3f) + N);
-                this.h2 = (((float) Math.floor(hl.p * 11.0f)) * D1) + N + hl.L(24.0f);
-                float L3 = this.G1 ? (this.k6 - hl.L(109.0f)) + hl.L(48.0f) : -hl.N(46.0f);
-                gs8 gs8Var = this.F6;
-                if (gs8Var != null) {
-                    gs8Var.setAlpha((int) (255.0f * D1));
+                float N = ((hm.N(8.0f) + (this.Y.getScaleY() * this.Y.getHeight())) * (this.G1 ? this.T1 : E1)) + ((float) Math.floor(translationY));
+                this.f2 = te4.A(1.0f, this.T1, 0.0f, (hm.L(7.0f) * E1) + hm.L(1.3f) + N);
+                this.h2 = (((float) Math.floor(hm.p * 11.0f)) * E1) + N + hm.L(24.0f);
+                float L3 = this.G1 ? (this.p6 - hm.L(109.0f)) + hm.L(48.0f) : -hm.N(46.0f);
+                vu8 vu8Var = this.K6;
+                if (vu8Var != null) {
+                    vu8Var.setAlpha((int) (255.0f * E1));
                 }
                 int measuredWidth2 = this.a.getMeasuredWidth();
                 this.f.setScaleX(R1);
                 this.f.setScaleY(R1);
-                float R12 = this.G1 ? hl.R1(j2(1), 1.0f, D1) : 1.0f;
+                float R12 = this.G1 ? hm.R1(k2(1), 1.0f, E1) : 1.0f;
                 this.r.setScaleX(R12);
                 this.r.setScaleY(R12);
-                P2(0, D1, false);
+                R2(0, E1, false);
                 FrameLayout.LayoutParams layoutParams4 = (FrameLayout.LayoutParams) this.f.getLayoutParams();
-                float f11 = measuredWidth2 / f;
-                float min2 = f11 - (((Math.min(this.f.getExactWidth(), layoutParams4.width) * R1) * 0.5f) + layoutParams4.leftMargin);
-                float f12 = ((FrameLayout.LayoutParams) this.r.getLayoutParams()).width;
-                float paddingLeft = (this.v5 || this.r.getExactWidth() > (f12 - ((float) this.r.getPaddingLeft())) - ((float) this.r.getPaddingRight())) ? 0.0f : this.r.getPaddingLeft();
-                float min3 = f11 - ((Math.min(this.r.getExactWidth(), f12) * 0.5f) + (r7.leftMargin + paddingLeft));
+                float f12 = measuredWidth2 / f;
+                float min2 = f12 - (((Math.min(this.f.getExactWidth(), layoutParams4.width) * R1) * 0.5f) + layoutParams4.leftMargin);
+                float f13 = ((FrameLayout.LayoutParams) this.r.getLayoutParams()).width;
+                float paddingLeft = (this.A5 || this.r.getExactWidth() > (f13 - ((float) this.r.getPaddingLeft())) - ((float) this.r.getPaddingRight())) ? 0.0f : this.r.getPaddingLeft();
+                float min3 = f12 - ((Math.min(this.r.getExactWidth(), f13) * 0.5f) + (r7.leftMargin + paddingLeft));
                 this.e2 = min2;
                 this.g2 = min3;
-                this.C6 = paddingLeft;
+                this.H6 = paddingLeft;
                 if (this.G1) {
-                    min2 = hl.R1(k2(L3, 0, this.f), min2, D1);
-                    min3 = hl.R1(k2(L3, 1, this.r), min3, D1);
+                    min2 = hm.R1(l2(L3, 0, this.f), min2, E1);
+                    min3 = hm.R1(l2(L3, 1, this.r), min3, E1);
                 }
                 ValueAnimator valueAnimator5 = this.k2;
                 if (valueAnimator5 == null || !valueAnimator5.isRunning()) {
                     this.f.setTranslationX(min2);
                     this.f.setTranslationY(this.f2);
-                    this.r.setTranslationX(g2(min3, this.C6 * D1));
-                    this.r.setTranslationY(h2(this.h2));
+                    this.r.setTranslationX(h2(min3, this.H6 * E1));
+                    this.r.setTranslationY(i2(this.h2));
                 }
                 FrameLayout.LayoutParams layoutParams5 = (FrameLayout.LayoutParams) this.f.getLayoutParams();
                 int i4 = layoutParams5.width;
-                int min4 = Math.min(layoutParams5.width, (int) ((((hl.O1() ? hl.L(490.0f) : hl.q.x) - hl.L(f2)) / this.f.getScaleX()) - (this.f.getTranslationX() + layoutParams5.leftMargin)));
+                int min4 = Math.min(layoutParams5.width, (int) ((((hm.O1() ? hm.L(490.0f) : hm.q.x) - hm.L(f2)) / this.f.getScaleX()) - (this.f.getTranslationX() + layoutParams5.leftMargin)));
                 layoutParams5.width = min4;
                 if (min4 != i4) {
                     this.f.requestLayout();
                 }
-                K3();
+                N3();
             }
             ValueAnimator valueAnimator6 = this.k2;
             if (valueAnimator6 == null || !valueAnimator6.isRunning()) {
-                P2(0, D1, true);
+                R2(0, E1, true);
             }
         }
-        Q3(currentActionBarHeight);
-        if (D1 >= 1.0f) {
+        T3(currentActionBarHeight);
+        if (E1 >= 1.0f) {
             this.f0.setAlpha(1.0f);
         }
     }
 
-    public final void O3() {
-        this.e0.setScaleX(this.f.getScaleX());
-        this.e0.setScaleY(this.f.getScaleY());
-        this.e0.b((this.f.getScaleX() * this.f.getRightDrawableX()) + this.f.getX(), (this.f.getHeight() - (this.f.getScaleY() * (this.f.getHeight() - this.f.getRightDrawableY()))) + this.f.getY());
+    public final void Q3(float f) {
+        int R0;
+        oe7 oe7Var = this.s6;
+        if (oe7Var != null) {
+            R0 = co2.f(0.25f, oe7Var.m(brb.I.o()), -1);
+        } else {
+            R0 = hm.R0(this.b6, 1.0f, brb.v0(brb.qi, this.A0), brb.v0(brb.Fj, this.A0));
+        }
+        int f2 = co2.f(f, R0, -1);
+        int i = brb.Fj;
+        int f3 = co2.f(Math.max(this.b6, this.L5), f2, brb.v0(i, this.A0));
+        um umVar = this.G;
+        if (umVar != null) {
+            umVar.k(Integer.valueOf(f3));
+        }
+        um umVar2 = this.H;
+        if (umVar2 != null) {
+            umVar2.k(Integer.valueOf(co2.f(this.b6, co2.f(f, R0, -1711276033), brb.v0(i, this.A0))));
+        }
+        this.e0.setColor(f3);
+        this.r6 = f;
+    }
+
+    public final void R1(float f) {
+        ValueAnimator ofFloat;
+        boolean z = f > 0.0f;
+        this.fragmentView.invalidate();
+        AnimatorSet animatorSet = this.v6;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        this.v6 = new AnimatorSet();
+        ArrayList arrayList = new ArrayList();
+        byte b = 2;
+        if (z) {
+            ofFloat = ValueAnimator.ofFloat(0.0f, f);
+            arrayList.add(ofFloat);
+        } else {
+            ofFloat = ValueAnimator.ofFloat(this.y0.getAlpha() / 255.0f, 0.0f);
+            arrayList.add(ofFloat);
+        }
+        ofFloat.addUpdateListener(new ds8(this, b));
+        this.v6.playTogether(arrayList);
+        this.v6.setDuration(z ? 150L : 220L);
+        if (!z) {
+            this.v6.addListener(new bt8(this, (byte) 6));
+        }
+        this.v6.start();
     }
 
     /* JADX WARN: Removed duplicated region for block: B:13:0x003a  */
@@ -3129,44 +3778,44 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void P2(int i, float f, boolean z) {
+    public final void R2(int i, float f, boolean z) {
         float scaleX;
         float f2;
         int i2;
         int i3;
         int ceil;
         ValueAnimator valueAnimator;
-        if (this.Q1 > d2() || ((valueAnimator = this.k2) != null && valueAnimator.isRunning())) {
+        if (this.Q1 > e2() || ((valueAnimator = this.k2) != null && valueAnimator.isRunning())) {
             scaleX = this.f.getScaleX();
         } else {
             if (f < 1.0f) {
                 f2 = 1.12f;
                 scaleX = 1.0f;
-                int L = !hl.O1() ? hl.L(490.0f) : hl.q.x;
-                jla jlaVar = this.simpleActionBar;
-                int max = L - (((int) Math.max(hl.L(64.0f), (jlaVar == null ? jlaVar.v().getTargetPillWidth() : hl.L(46.0f)) + hl.L(18.0f))) << 1);
+                int L = !hm.O1() ? hm.L(490.0f) : hm.q.x;
+                eoa eoaVar = this.simpleActionBar;
+                int max = L - (((int) Math.max(hm.L(64.0f), (eoaVar == null ? eoaVar.v().getTargetPillWidth() : hm.L(46.0f)) + hm.L(18.0f))) << 1);
                 int i4 = (int) (max / (i == 0 ? scaleX : 1.0f));
                 if (i == 0) {
                     i2 = i;
                 } else {
-                    int L2 = L - (hl.L(18.0f) << 1);
+                    int L2 = L - (hm.L(18.0f) << 1);
                     int i5 = (int) (L2 / f2);
                     i2 = L2;
                     i = i5;
                 }
-                k43 k43Var = k43.i;
-                int U1 = hl.U1(k43Var.getInterpolation(f), i4, i);
+                r53 r53Var = r53.i;
+                int U1 = hm.U1(r53Var.getInterpolation(f), i4, i);
                 FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.f.getLayoutParams();
                 int i6 = layoutParams.width;
                 layoutParams.width = (int) Math.ceil(U1);
                 if (z) {
-                    int min = Math.min(layoutParams.width, (int) (((L - hl.L(18.0f)) / this.f.getScaleX()) - (this.f.getTranslationX() + layoutParams.leftMargin)));
+                    int min = Math.min(layoutParams.width, (int) (((L - hm.L(18.0f)) / this.f.getScaleX()) - (this.f.getTranslationX() + layoutParams.leftMargin)));
                     layoutParams.width = min;
                     if (min != i6) {
                         this.f.requestLayout();
                     }
                 }
-                int U12 = hl.U1(k43Var.getInterpolation(f), max, i2);
+                int U12 = hm.U1(r53Var.getInterpolation(f), max, i2);
                 FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.r.getLayoutParams();
                 i3 = layoutParams2.width;
                 ceil = (int) Math.ceil(U12);
@@ -3180,21 +3829,21 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             scaleX = Math.max(this.f.getScaleX(), 1.12f);
         }
         f2 = scaleX;
-        if (!hl.O1()) {
+        if (!hm.O1()) {
         }
-        jla jlaVar2 = this.simpleActionBar;
-        int max2 = L - (((int) Math.max(hl.L(64.0f), (jlaVar2 == null ? jlaVar2.v().getTargetPillWidth() : hl.L(46.0f)) + hl.L(18.0f))) << 1);
+        eoa eoaVar2 = this.simpleActionBar;
+        int max2 = L - (((int) Math.max(hm.L(64.0f), (eoaVar2 == null ? eoaVar2.v().getTargetPillWidth() : hm.L(46.0f)) + hm.L(18.0f))) << 1);
         int i42 = (int) (max2 / (i == 0 ? scaleX : 1.0f));
         if (i == 0) {
         }
-        k43 k43Var2 = k43.i;
-        int U13 = hl.U1(k43Var2.getInterpolation(f), i42, i);
+        r53 r53Var2 = r53.i;
+        int U13 = hm.U1(r53Var2.getInterpolation(f), i42, i);
         FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) this.f.getLayoutParams();
         int i62 = layoutParams3.width;
         layoutParams3.width = (int) Math.ceil(U13);
         if (z) {
         }
-        int U122 = hl.U1(k43Var2.getInterpolation(f), max2, i2);
+        int U122 = hm.U1(r53Var2.getInterpolation(f), max2, i2);
         FrameLayout.LayoutParams layoutParams22 = (FrameLayout.LayoutParams) this.r.getLayoutParams();
         i3 = layoutParams22.width;
         ceil = (int) Math.ceil(U122);
@@ -3203,152 +3852,31 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         }
     }
 
-    public final void P3() {
-        if (this.q1 || !xc2.c0(this.F2)) {
-            return;
-        }
-        ip7 notificationsController = getNotificationsController();
-        notificationsController.getMessagesStorage().a.c(new ue2((Object) notificationsController, -this.f1, (Object) new tp8(this, (byte) 0), (byte) 6));
+    public final void R3() {
+        this.e0.setScaleX(this.f.getScaleX());
+        this.e0.setScaleY(this.f.getScaleY());
+        this.e0.b((this.f.getScaleX() * this.f.getRightDrawableX()) + this.f.getX(), (this.f.getHeight() - (this.f.getScaleY() * (this.f.getHeight() - this.f.getRightDrawableY()))) + this.f.getY());
     }
 
-    @Override // xia
-    public final void Q() {
-        wia wiaVar;
-        gr8 gr8Var = this.O;
-        if (gr8Var != null && (wiaVar = this.R) != null) {
-            gr8Var.setNewMediaCounts(wiaVar.c);
-        }
-        if (this.d != null) {
-            Z3(false, false);
-        }
-        V();
-        if (this.w2 != null) {
-            resumeDelayedFragmentAnimation();
-        }
-    }
-
-    public final void Q1(float f) {
-        ValueAnimator ofFloat;
-        boolean z = f > 0.0f;
-        this.fragmentView.invalidate();
-        AnimatorSet animatorSet = this.q6;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        this.q6 = new AnimatorSet();
-        ArrayList arrayList = new ArrayList();
-        byte b = 2;
-        if (z) {
-            ofFloat = ValueAnimator.ofFloat(0.0f, f);
-            arrayList.add(ofFloat);
-        } else {
-            ofFloat = ValueAnimator.ofFloat(this.y0.getAlpha() / 255.0f, 0.0f);
-            arrayList.add(ofFloat);
-        }
-        ofFloat.addUpdateListener(new op8(this, b));
-        this.q6.playTogether(arrayList);
-        this.q6.setDuration(z ? 150L : 220L);
-        if (!z) {
-            this.q6.addListener(new mq8(this, (byte) 6));
-        }
-        this.q6.start();
-    }
-
-    public final void Q3(float f) {
-        xr8 xr8Var;
-        ValueAnimator valueAnimator;
-        if (this.q2 || ((xr8Var = this.N) != null && (valueAnimator = xr8Var.h) != null && valueAnimator.isRunning())) {
-            ViewGroup.LayoutParams layoutParams = this.N.getLayoutParams();
-            layoutParams.width = this.a.getMeasuredWidth();
-            layoutParams.height = (int) (this.Q1 + f);
-            this.N.requestLayout();
-        }
-        is8 is8Var = this.d1;
-        if (is8Var != null) {
-            is8Var.F.setTranslate(0.0f, this.b2 - is8Var.y);
-            is8 is8Var2 = this.d1;
-            RadialGradient radialGradient = is8Var2.E;
-            if (radialGradient != null) {
-                radialGradient.setLocalMatrix(is8Var2.F);
-            }
-            this.d1.invalidate();
-        }
-        O3();
-        H3();
-        a4();
-    }
-
-    public final void R1(int i, View view) {
-        fu5 I = fu5.I(this, view);
-        I.X(this.a.W0(view, false));
+    public final void S1(int i, View view) {
+        bw5 I = bw5.I(this, view);
+        I.X(this.a.X0(view, false));
         I.w = false;
-        I.k(R.drawable.msg_copy, ob6.M0(2131751732, null), new y56(this, (byte) 4), this.w2 != null);
-        I.b(R.drawable.msg_edit, ob6.M0(2131751300, null), new y56(this, (byte) 5), false);
-        I.b(R.drawable.msg_delete, ob6.M0(2131746048, null), new oe7((Object) this, i, (byte) 8), true);
+        I.k(R.drawable.msg_copy, nd6.M0(2131751700, null), new w76(this, (byte) 4), this.w2 != null);
+        I.b(R.drawable.msg_edit, nd6.M0(2131751268, null), new w76(this, (byte) 5), false);
+        I.b(R.drawable.msg_delete, nd6.M0(2131746016, null), new rg7((Object) this, i, (byte) 8), true);
         I.a0();
     }
 
-    public final void R2(boolean z) {
-        TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.e1));
-        if (X1 != null) {
-            if (this.s2 && !uc7.K2(X1)) {
-                if (!this.k1 || z) {
-                    jj.r(this, false, this.F2, X1, this.E2 != null, true, false, true, new wp8(this, X1));
-                    return;
-                } else {
-                    getMessagesController().t5(new y56(this, (byte) 25), this.e1);
-                    finishFragment();
-                    return;
-                }
-            }
-            if (this.k1) {
-                getMessagesController().t5(null, this.e1);
-                if (d31.a(this)) {
-                    d31.d(this, false).j();
-                    return;
-                }
-                return;
-            }
-            if (this.l1) {
-                jj.g0(this, this.e1, X1, null, this.E2, false, null, new ze1(this, (byte) 5), this.A0);
-                return;
-            }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.A0, getParentActivity());
-            String M0 = ob6.M0(2131753685, null);
-            id idVar = alertDialog$Builder.a;
-            idVar.S = M0;
-            idVar.U = hl.S2(ob6.a0("AreYouSureBlockContact2", null, 2131754112, lv2.m(0, X1.first_name, X1.last_name)));
-            alertDialog$Builder.j(ob6.M0(2131753686, null), new bp8(this, (byte) 9));
-            alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-            showDialog(idVar);
-            TextView textView = (TextView) idVar.c(-1);
-            if (textView != null) {
-                yob.X(textView, aob.q7, this.A0);
-            }
+    public final void S3() {
+        if (this.q1 || !de2.c0(this.F2)) {
+            return;
         }
+        nr7 notificationsController = getNotificationsController();
+        notificationsController.getMessagesStorage().a.c(new ag2((Object) notificationsController, -this.f1, (Object) new is8(this, (byte) 0), (byte) 6));
     }
 
-    public final void R3() {
-        float min = Math.min(this.d2, 0.25f) / 0.25f;
-        boolean z = this.q1;
-        ku8 ku8Var = this.u0;
-        if (z) {
-            ku8Var.setAlpha(1.0f - min);
-            this.u0.setBlurIntensity(0.0f);
-            this.u0.setGooeyEnabled(false);
-            this.u0.setVisibility(this.d2 >= 1.0f ? 8 : 0);
-        } else {
-            ku8Var.setHideProgress(this.d2);
-        }
-        lq8 lq8Var = this.v0;
-        if (lq8Var != null && this.J1 != 2) {
-            float f = this.d2;
-            lq8Var.setAlpha(f > 0.0f ? hl.R1(1.0f, 0.0f, hl.x1(f, 0.0f, 0.5f)) : 1.0f);
-        }
-        T3();
-    }
-
-    public final boolean S1(final int i, View view) {
+    public final boolean T1(final int i, View view) {
         TLRPC.User f;
         String str;
         TLRPC.TL_businessLocation tL_businessLocation;
@@ -3356,58 +3884,58 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         if (this.s1 && (f = getUserConfig().f()) != null) {
             final TLRPC.UserFull userFull = this.w2;
             if (userFull == null) {
-                userFull = getMessagesController().Y1(f.id);
+                userFull = getMessagesController().Z1(f.id);
             }
             if (userFull != null) {
-                String M0 = ob6.M0(2131751732, null);
-                String M02 = ob6.M0(2131743847, null);
+                String M0 = nd6.M0(2131751700, null);
+                String M02 = nd6.M0(2131743815, null);
                 if (i == this.L3 || i == this.K3 || i == this.X2) {
                     str = userFull.about;
                     if (i == this.X2) {
-                        M02 = ob6.M0(2131753714, null);
+                        M02 = nd6.M0(2131753682, null);
                     }
                 } else if (i == this.P3) {
-                    str = vt7.j0(this.currentAccount, f, userFull.business_work_hours);
-                    M0 = ob6.M0(2131746392, null);
-                    M02 = ob6.M0(2131752742, null);
+                    str = aw7.k0(this.currentAccount, f, userFull.business_work_hours);
+                    M0 = nd6.M0(2131746360, null);
+                    M02 = nd6.M0(2131752710, null);
                 } else if (i == this.Q3) {
                     str = userFull.business_location.address;
-                    M0 = ob6.M0(2131746387, null);
-                    M02 = ob6.M0(2131752674, null);
+                    M0 = nd6.M0(2131746355, null);
+                    M02 = nd6.M0(2131752642, null);
                 } else if (i == this.M3) {
-                    str = lbc.p(f);
+                    str = nec.p(f);
                     if (str != null) {
                         str = "@".concat(str);
                     }
-                    M0 = ob6.M0(2131746405, null);
-                    M02 = ob6.M0(2131743320, null);
+                    M0 = nd6.M0(2131746373, null);
+                    M02 = nd6.M0(2131743288, null);
                 } else if (i == this.H3) {
                     str = f.phone;
-                    M02 = ob6.M0(2131747022, null);
+                    M02 = nd6.M0(2131746990, null);
                 } else if (i == this.V2) {
-                    str = UserInfoActivity.c0(this.w2.birthday);
-                    M02 = ob6.M0(2131753709, null);
+                    str = UserInfoActivity.d0(this.w2.birthday);
+                    M02 = nd6.M0(2131753677, null);
                 } else {
                     str = null;
                 }
-                fu5 I = fu5.I(this, view);
-                I.X(this.a.W0(view, false));
+                bw5 I = bw5.I(this, view);
+                I.X(this.a.X0(view, false));
                 I.w = false;
                 I.i = (byte) 3;
                 byte b2 = 6;
                 if (i == this.Q3 && (tL_businessLocation = userFull.business_location) != null) {
                     if (tL_businessLocation.geo_point != null) {
-                        I.b(R.drawable.msg_view_file, ob6.M0(2131746383, null), new y56(this, b2), false);
+                        I.b(R.drawable.msg_view_file, nd6.M0(2131746351, null), new w76(this, b2), false);
                     }
-                    I.b(R.drawable.msg_map, ob6.M0(2131746385, null), new y56(this, (byte) 8), false);
+                    I.b(R.drawable.msg_map, nd6.M0(2131746353, null), new w76(this, (byte) 8), false);
                 }
                 if (str != null) {
-                    I.b(R.drawable.msg_copy, M0, new sa8(this, str, M02, b2), false);
+                    I.b(R.drawable.msg_copy, M0, new bd8(this, str, M02, b2), false);
                 }
                 final byte b3 = 1;
                 if (i == this.P3) {
-                    I.b(R.drawable.msg_edit, ob6.M0(2131746391, null), new y56(this, (byte) 9), false);
-                    I.b(R.drawable.msg_delete, ob6.M0(2131746390, null), new Runnable(this) { // from class: jp8
+                    I.b(R.drawable.msg_edit, nd6.M0(2131746359, null), new w76(this, (byte) 9), false);
+                    I.b(R.drawable.msg_delete, nd6.M0(2131746358, null), new Runnable(this) { // from class: xr8
                         public final /* synthetic */ ProfileActivity b;
 
                         {
@@ -3422,95 +3950,95 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                             final ProfileActivity profileActivity = this.b;
                             switch (b4) {
                                 case 0:
-                                    RectF rectF = ProfileActivity.Z6;
+                                    RectF rectF = ProfileActivity.e7;
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(profileActivity.getParentActivity());
-                                    String M03 = ob6.M0(2131752743, null);
-                                    id idVar = alertDialog$Builder.a;
-                                    idVar.S = M03;
-                                    idVar.U = ob6.M0(2131752744, null);
-                                    final byte b5 = 0;
-                                    alertDialog$Builder.j(ob6.M0(2131746048, null), new fd() { // from class: lp8
-                                        @Override // fd
-                                        public final void w(id idVar2, int i3) {
+                                    String M03 = nd6.M0(2131752711, null);
+                                    ie ieVar = alertDialog$Builder.a;
+                                    ieVar.S = M03;
+                                    ieVar.U = nd6.M0(2131752712, null);
+                                    final byte b5 = 1;
+                                    alertDialog$Builder.j(nd6.M0(2131746016, null), new fe() { // from class: yr8
+                                        @Override // fe
+                                        public final void v(ie ieVar2, int i3) {
                                             byte b6 = b5;
                                             int i4 = i2;
                                             TLRPC.UserFull userFull3 = userFull2;
                                             ProfileActivity profileActivity2 = profileActivity;
                                             switch (b6) {
                                                 case 0:
-                                                    RectF rectF2 = ProfileActivity.Z6;
-                                                    TL_account.updateBusinessWorkHours updatebusinessworkhours = new TL_account.updateBusinessWorkHours();
-                                                    userFull3.business_work_hours = null;
-                                                    userFull3.flags2 &= -2;
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatebusinessworkhours, new mp8(profileActivity2, (byte) 0));
-                                                    profileActivity2.f4();
+                                                    RectF rectF2 = ProfileActivity.e7;
+                                                    TL_account.updateBusinessLocation updatebusinesslocation = new TL_account.updateBusinessLocation();
+                                                    userFull3.business_location = null;
+                                                    userFull3.flags2 &= -3;
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatebusinesslocation, new bs8(profileActivity2, (byte) 3));
+                                                    profileActivity2.i4();
                                                     profileActivity2.d.s(i4);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                                 default:
-                                                    RectF rectF3 = ProfileActivity.Z6;
-                                                    TL_account.updateBusinessLocation updatebusinesslocation = new TL_account.updateBusinessLocation();
-                                                    userFull3.business_location = null;
-                                                    userFull3.flags2 &= -3;
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatebusinesslocation, new mp8(profileActivity2, (byte) 3));
-                                                    profileActivity2.f4();
+                                                    RectF rectF3 = ProfileActivity.e7;
+                                                    TL_account.updateBusinessWorkHours updatebusinessworkhours = new TL_account.updateBusinessWorkHours();
+                                                    userFull3.business_work_hours = null;
+                                                    userFull3.flags2 &= -2;
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatebusinessworkhours, new bs8(profileActivity2, (byte) 2));
+                                                    profileActivity2.i4();
                                                     profileActivity2.d.s(i4);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                             }
                                         }
                                     });
-                                    alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-                                    profileActivity.showDialog(idVar);
+                                    alertDialog$Builder.g(nd6.M0(2131752538, null), null);
+                                    profileActivity.showDialog(ieVar);
                                     break;
                                 default:
-                                    RectF rectF2 = ProfileActivity.Z6;
+                                    RectF rectF2 = ProfileActivity.e7;
                                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(profileActivity.getParentActivity());
-                                    String M04 = ob6.M0(2131752675, null);
-                                    id idVar2 = alertDialog$Builder2.a;
-                                    idVar2.S = M04;
-                                    idVar2.U = ob6.M0(2131752676, null);
-                                    final byte b6 = 1;
-                                    alertDialog$Builder2.j(ob6.M0(2131746048, null), new fd() { // from class: lp8
-                                        @Override // fd
-                                        public final void w(id idVar22, int i3) {
+                                    String M04 = nd6.M0(2131752643, null);
+                                    ie ieVar2 = alertDialog$Builder2.a;
+                                    ieVar2.S = M04;
+                                    ieVar2.U = nd6.M0(2131752644, null);
+                                    final byte b6 = 0;
+                                    alertDialog$Builder2.j(nd6.M0(2131746016, null), new fe() { // from class: yr8
+                                        @Override // fe
+                                        public final void v(ie ieVar22, int i3) {
                                             byte b62 = b6;
                                             int i4 = i2;
                                             TLRPC.UserFull userFull3 = userFull2;
                                             ProfileActivity profileActivity2 = profileActivity;
                                             switch (b62) {
                                                 case 0:
-                                                    RectF rectF22 = ProfileActivity.Z6;
-                                                    TL_account.updateBusinessWorkHours updatebusinessworkhours = new TL_account.updateBusinessWorkHours();
-                                                    userFull3.business_work_hours = null;
-                                                    userFull3.flags2 &= -2;
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatebusinessworkhours, new mp8(profileActivity2, (byte) 0));
-                                                    profileActivity2.f4();
+                                                    RectF rectF22 = ProfileActivity.e7;
+                                                    TL_account.updateBusinessLocation updatebusinesslocation = new TL_account.updateBusinessLocation();
+                                                    userFull3.business_location = null;
+                                                    userFull3.flags2 &= -3;
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatebusinesslocation, new bs8(profileActivity2, (byte) 3));
+                                                    profileActivity2.i4();
                                                     profileActivity2.d.s(i4);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                                 default:
-                                                    RectF rectF3 = ProfileActivity.Z6;
-                                                    TL_account.updateBusinessLocation updatebusinesslocation = new TL_account.updateBusinessLocation();
-                                                    userFull3.business_location = null;
-                                                    userFull3.flags2 &= -3;
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatebusinesslocation, new mp8(profileActivity2, (byte) 3));
-                                                    profileActivity2.f4();
+                                                    RectF rectF3 = ProfileActivity.e7;
+                                                    TL_account.updateBusinessWorkHours updatebusinessworkhours = new TL_account.updateBusinessWorkHours();
+                                                    userFull3.business_work_hours = null;
+                                                    userFull3.flags2 &= -2;
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatebusinessworkhours, new bs8(profileActivity2, (byte) 2));
+                                                    profileActivity2.i4();
                                                     profileActivity2.d.s(i4);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                             }
                                         }
                                     });
-                                    alertDialog$Builder2.g(ob6.M0(2131752570, null), null);
-                                    profileActivity.showDialog(idVar2);
+                                    alertDialog$Builder2.g(nd6.M0(2131752538, null), null);
+                                    profileActivity.showDialog(ieVar2);
                                     break;
                             }
                         }
                     }, true);
                 } else if (i == this.Q3) {
-                    I.b(R.drawable.msg_edit, ob6.M0(2131746386, null), new y56(this, (byte) 10), false);
-                    I.b(R.drawable.msg_delete, ob6.M0(2131746384, null), new Runnable(this) { // from class: jp8
+                    I.b(R.drawable.msg_edit, nd6.M0(2131746354, null), new w76(this, (byte) 10), false);
+                    I.b(R.drawable.msg_delete, nd6.M0(2131746352, null), new Runnable(this) { // from class: xr8
                         public final /* synthetic */ ProfileActivity b;
 
                         {
@@ -3525,100 +4053,100 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                             final ProfileActivity profileActivity = this.b;
                             switch (b4) {
                                 case 0:
-                                    RectF rectF = ProfileActivity.Z6;
+                                    RectF rectF = ProfileActivity.e7;
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(profileActivity.getParentActivity());
-                                    String M03 = ob6.M0(2131752743, null);
-                                    id idVar = alertDialog$Builder.a;
-                                    idVar.S = M03;
-                                    idVar.U = ob6.M0(2131752744, null);
-                                    final byte b5 = 0;
-                                    alertDialog$Builder.j(ob6.M0(2131746048, null), new fd() { // from class: lp8
-                                        @Override // fd
-                                        public final void w(id idVar22, int i3) {
+                                    String M03 = nd6.M0(2131752711, null);
+                                    ie ieVar = alertDialog$Builder.a;
+                                    ieVar.S = M03;
+                                    ieVar.U = nd6.M0(2131752712, null);
+                                    final byte b5 = 1;
+                                    alertDialog$Builder.j(nd6.M0(2131746016, null), new fe() { // from class: yr8
+                                        @Override // fe
+                                        public final void v(ie ieVar22, int i3) {
                                             byte b62 = b5;
                                             int i4 = i2;
                                             TLRPC.UserFull userFull3 = userFull2;
                                             ProfileActivity profileActivity2 = profileActivity;
                                             switch (b62) {
                                                 case 0:
-                                                    RectF rectF22 = ProfileActivity.Z6;
-                                                    TL_account.updateBusinessWorkHours updatebusinessworkhours = new TL_account.updateBusinessWorkHours();
-                                                    userFull3.business_work_hours = null;
-                                                    userFull3.flags2 &= -2;
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatebusinessworkhours, new mp8(profileActivity2, (byte) 0));
-                                                    profileActivity2.f4();
+                                                    RectF rectF22 = ProfileActivity.e7;
+                                                    TL_account.updateBusinessLocation updatebusinesslocation = new TL_account.updateBusinessLocation();
+                                                    userFull3.business_location = null;
+                                                    userFull3.flags2 &= -3;
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatebusinesslocation, new bs8(profileActivity2, (byte) 3));
+                                                    profileActivity2.i4();
                                                     profileActivity2.d.s(i4);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                                 default:
-                                                    RectF rectF3 = ProfileActivity.Z6;
-                                                    TL_account.updateBusinessLocation updatebusinesslocation = new TL_account.updateBusinessLocation();
-                                                    userFull3.business_location = null;
-                                                    userFull3.flags2 &= -3;
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatebusinesslocation, new mp8(profileActivity2, (byte) 3));
-                                                    profileActivity2.f4();
+                                                    RectF rectF3 = ProfileActivity.e7;
+                                                    TL_account.updateBusinessWorkHours updatebusinessworkhours = new TL_account.updateBusinessWorkHours();
+                                                    userFull3.business_work_hours = null;
+                                                    userFull3.flags2 &= -2;
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatebusinessworkhours, new bs8(profileActivity2, (byte) 2));
+                                                    profileActivity2.i4();
                                                     profileActivity2.d.s(i4);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                             }
                                         }
                                     });
-                                    alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-                                    profileActivity.showDialog(idVar);
+                                    alertDialog$Builder.g(nd6.M0(2131752538, null), null);
+                                    profileActivity.showDialog(ieVar);
                                     break;
                                 default:
-                                    RectF rectF2 = ProfileActivity.Z6;
+                                    RectF rectF2 = ProfileActivity.e7;
                                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(profileActivity.getParentActivity());
-                                    String M04 = ob6.M0(2131752675, null);
-                                    id idVar2 = alertDialog$Builder2.a;
-                                    idVar2.S = M04;
-                                    idVar2.U = ob6.M0(2131752676, null);
-                                    final byte b6 = 1;
-                                    alertDialog$Builder2.j(ob6.M0(2131746048, null), new fd() { // from class: lp8
-                                        @Override // fd
-                                        public final void w(id idVar22, int i3) {
+                                    String M04 = nd6.M0(2131752643, null);
+                                    ie ieVar2 = alertDialog$Builder2.a;
+                                    ieVar2.S = M04;
+                                    ieVar2.U = nd6.M0(2131752644, null);
+                                    final byte b6 = 0;
+                                    alertDialog$Builder2.j(nd6.M0(2131746016, null), new fe() { // from class: yr8
+                                        @Override // fe
+                                        public final void v(ie ieVar22, int i3) {
                                             byte b62 = b6;
                                             int i4 = i2;
                                             TLRPC.UserFull userFull3 = userFull2;
                                             ProfileActivity profileActivity2 = profileActivity;
                                             switch (b62) {
                                                 case 0:
-                                                    RectF rectF22 = ProfileActivity.Z6;
-                                                    TL_account.updateBusinessWorkHours updatebusinessworkhours = new TL_account.updateBusinessWorkHours();
-                                                    userFull3.business_work_hours = null;
-                                                    userFull3.flags2 &= -2;
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatebusinessworkhours, new mp8(profileActivity2, (byte) 0));
-                                                    profileActivity2.f4();
+                                                    RectF rectF22 = ProfileActivity.e7;
+                                                    TL_account.updateBusinessLocation updatebusinesslocation = new TL_account.updateBusinessLocation();
+                                                    userFull3.business_location = null;
+                                                    userFull3.flags2 &= -3;
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatebusinesslocation, new bs8(profileActivity2, (byte) 3));
+                                                    profileActivity2.i4();
                                                     profileActivity2.d.s(i4);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                                 default:
-                                                    RectF rectF3 = ProfileActivity.Z6;
-                                                    TL_account.updateBusinessLocation updatebusinesslocation = new TL_account.updateBusinessLocation();
-                                                    userFull3.business_location = null;
-                                                    userFull3.flags2 &= -3;
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatebusinesslocation, new mp8(profileActivity2, (byte) 3));
-                                                    profileActivity2.f4();
+                                                    RectF rectF3 = ProfileActivity.e7;
+                                                    TL_account.updateBusinessWorkHours updatebusinessworkhours = new TL_account.updateBusinessWorkHours();
+                                                    userFull3.business_work_hours = null;
+                                                    userFull3.flags2 &= -2;
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatebusinessworkhours, new bs8(profileActivity2, (byte) 2));
+                                                    profileActivity2.i4();
                                                     profileActivity2.d.s(i4);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                             }
                                         }
                                     });
-                                    alertDialog$Builder2.g(ob6.M0(2131752570, null), null);
-                                    profileActivity.showDialog(idVar2);
+                                    alertDialog$Builder2.g(nd6.M0(2131752538, null), null);
+                                    profileActivity.showDialog(ieVar2);
                                     break;
                             }
                         }
                     }, true);
                 } else if (i == this.M3) {
-                    I.b(R.drawable.msg_edit, ob6.M0(2131746347, null), new y56(this, (byte) 11), false);
+                    I.b(R.drawable.msg_edit, nd6.M0(2131746315, null), new w76(this, (byte) 11), false);
                 } else if (i == this.L3 || i == this.K3 || i == this.X2) {
-                    I.b(R.drawable.msg_edit, ob6.M0(2131746404, null), new y56(this, (byte) 12), false);
+                    I.b(R.drawable.msg_edit, nd6.M0(2131746372, null), new w76(this, (byte) 12), false);
                 } else if (i == this.H3) {
-                    I.b(R.drawable.menu_storage_path, ob6.M0(2131746373, null), new y56(this, (byte) 13), false);
+                    I.b(R.drawable.menu_storage_path, nd6.M0(2131746341, null), new w76(this, (byte) 13), false);
                 } else if (i == this.V2) {
-                    I.b(R.drawable.msg_edit, ob6.M0(2131746452, null), new Runnable(this) { // from class: ip8
+                    I.b(R.drawable.msg_edit, nd6.M0(2131746420, null), new Runnable(this) { // from class: wr8
                         public final /* synthetic */ ProfileActivity b;
 
                         {
@@ -3632,97 +4160,97 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                             final ProfileActivity profileActivity = this.b;
                             switch (b4) {
                                 case 0:
-                                    RectF rectF = ProfileActivity.Z6;
-                                    profileActivity.showDialog((nx0) jj.l(profileActivity.getParentActivity(), ob6.M0(2131751203, null), ob6.M0(2131751208, null), userFull2.birthday, new v35(profileActivity, userFull2, (byte) 20), new y56(profileActivity, (byte) 14), false, false, profileActivity.A0).b);
+                                    RectF rectF = ProfileActivity.e7;
+                                    profileActivity.showDialog((my0) jk.l(profileActivity.getParentActivity(), nd6.M0(2131751171, null), nd6.M0(2131751176, null), userFull2.birthday, new i45(profileActivity, userFull2, (byte) 21), new w76(profileActivity, (byte) 15), false, false, profileActivity.A0).b);
                                     break;
                                 case 1:
-                                    RectF rectF2 = ProfileActivity.Z6;
+                                    RectF rectF2 = ProfileActivity.e7;
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(profileActivity.getParentActivity());
-                                    String M03 = ob6.M0(2131753710, null);
-                                    id idVar = alertDialog$Builder.a;
-                                    idVar.S = M03;
-                                    idVar.U = ob6.M0(2131753711, null);
+                                    String M03 = nd6.M0(2131753678, null);
+                                    ie ieVar = alertDialog$Builder.a;
+                                    ieVar.S = M03;
+                                    ieVar.U = nd6.M0(2131753679, null);
                                     final byte b5 = 1;
-                                    alertDialog$Builder.j(ob6.M0(2131746048, null), new fd() { // from class: kp8
-                                        @Override // fd
-                                        public final void w(id idVar2, int i2) {
+                                    alertDialog$Builder.j(nd6.M0(2131746016, null), new fe() { // from class: zr8
+                                        @Override // fe
+                                        public final void v(ie ieVar2, int i2) {
                                             byte b6 = b5;
                                             TLRPC.UserFull userFull3 = userFull2;
                                             ProfileActivity profileActivity2 = profileActivity;
                                             switch (b6) {
                                                 case 0:
-                                                    RectF rectF3 = ProfileActivity.Z6;
+                                                    RectF rectF3 = ProfileActivity.e7;
                                                     TL_account.updatePersonalChannel updatepersonalchannel = new TL_account.updatePersonalChannel();
                                                     updatepersonalchannel.channel = new TLRPC.TL_inputChannelEmpty();
                                                     userFull3.personal_channel_id = 0L;
                                                     userFull3.personal_channel_message = 0;
                                                     userFull3.flags2 &= -65;
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatepersonalchannel, new mp8(profileActivity2, (byte) 1));
-                                                    profileActivity2.Z3(false, false);
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatepersonalchannel, new bs8(profileActivity2, (byte) 0));
+                                                    profileActivity2.c4(false, false);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                                 default:
-                                                    RectF rectF4 = ProfileActivity.Z6;
+                                                    RectF rectF4 = ProfileActivity.e7;
                                                     TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
                                                     userFull3.birthday = null;
                                                     userFull3.flags2 &= -33;
-                                                    profileActivity2.getMessagesController().j2();
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatebirthday, new mp8(profileActivity2, (byte) 2));
-                                                    profileActivity2.Z3(false, false);
+                                                    profileActivity2.getMessagesController().k2();
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatebirthday, new bs8(profileActivity2, (byte) 1));
+                                                    profileActivity2.c4(false, false);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                             }
                                         }
                                     });
-                                    alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-                                    profileActivity.showDialog(idVar);
+                                    alertDialog$Builder.g(nd6.M0(2131752538, null), null);
+                                    profileActivity.showDialog(ieVar);
                                     break;
                                 default:
-                                    RectF rectF3 = ProfileActivity.Z6;
+                                    RectF rectF3 = ProfileActivity.e7;
                                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(profileActivity.getParentActivity());
-                                    String M04 = ob6.M0(2131746409, null);
-                                    id idVar2 = alertDialog$Builder2.a;
-                                    idVar2.S = M04;
-                                    idVar2.U = ob6.M0(2131746410, null);
+                                    String M04 = nd6.M0(2131746377, null);
+                                    ie ieVar2 = alertDialog$Builder2.a;
+                                    ieVar2.S = M04;
+                                    ieVar2.U = nd6.M0(2131746378, null);
                                     final byte b6 = 0;
-                                    alertDialog$Builder2.j(ob6.M0(2131746048, null), new fd() { // from class: kp8
-                                        @Override // fd
-                                        public final void w(id idVar22, int i2) {
+                                    alertDialog$Builder2.j(nd6.M0(2131746016, null), new fe() { // from class: zr8
+                                        @Override // fe
+                                        public final void v(ie ieVar22, int i2) {
                                             byte b62 = b6;
                                             TLRPC.UserFull userFull3 = userFull2;
                                             ProfileActivity profileActivity2 = profileActivity;
                                             switch (b62) {
                                                 case 0:
-                                                    RectF rectF32 = ProfileActivity.Z6;
+                                                    RectF rectF32 = ProfileActivity.e7;
                                                     TL_account.updatePersonalChannel updatepersonalchannel = new TL_account.updatePersonalChannel();
                                                     updatepersonalchannel.channel = new TLRPC.TL_inputChannelEmpty();
                                                     userFull3.personal_channel_id = 0L;
                                                     userFull3.personal_channel_message = 0;
                                                     userFull3.flags2 &= -65;
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatepersonalchannel, new mp8(profileActivity2, (byte) 1));
-                                                    profileActivity2.Z3(false, false);
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatepersonalchannel, new bs8(profileActivity2, (byte) 0));
+                                                    profileActivity2.c4(false, false);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                                 default:
-                                                    RectF rectF4 = ProfileActivity.Z6;
+                                                    RectF rectF4 = ProfileActivity.e7;
                                                     TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
                                                     userFull3.birthday = null;
                                                     userFull3.flags2 &= -33;
-                                                    profileActivity2.getMessagesController().j2();
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatebirthday, new mp8(profileActivity2, (byte) 2));
-                                                    profileActivity2.Z3(false, false);
+                                                    profileActivity2.getMessagesController().k2();
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatebirthday, new bs8(profileActivity2, (byte) 1));
+                                                    profileActivity2.c4(false, false);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                             }
                                         }
                                     });
-                                    alertDialog$Builder2.g(ob6.M0(2131752570, null), null);
-                                    profileActivity.showDialog(idVar2);
+                                    alertDialog$Builder2.g(nd6.M0(2131752538, null), null);
+                                    profileActivity.showDialog(ieVar2);
                                     break;
                             }
                         }
                     }, false);
-                    I.b(R.drawable.msg_delete, ob6.M0(2131746048, null), new Runnable(this) { // from class: ip8
+                    I.b(R.drawable.msg_delete, nd6.M0(2131746016, null), new Runnable(this) { // from class: wr8
                         public final /* synthetic */ ProfileActivity b;
 
                         {
@@ -3736,104 +4264,104 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                             final ProfileActivity profileActivity = this.b;
                             switch (b4) {
                                 case 0:
-                                    RectF rectF = ProfileActivity.Z6;
-                                    profileActivity.showDialog((nx0) jj.l(profileActivity.getParentActivity(), ob6.M0(2131751203, null), ob6.M0(2131751208, null), userFull2.birthday, new v35(profileActivity, userFull2, (byte) 20), new y56(profileActivity, (byte) 14), false, false, profileActivity.A0).b);
+                                    RectF rectF = ProfileActivity.e7;
+                                    profileActivity.showDialog((my0) jk.l(profileActivity.getParentActivity(), nd6.M0(2131751171, null), nd6.M0(2131751176, null), userFull2.birthday, new i45(profileActivity, userFull2, (byte) 21), new w76(profileActivity, (byte) 15), false, false, profileActivity.A0).b);
                                     break;
                                 case 1:
-                                    RectF rectF2 = ProfileActivity.Z6;
+                                    RectF rectF2 = ProfileActivity.e7;
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(profileActivity.getParentActivity());
-                                    String M03 = ob6.M0(2131753710, null);
-                                    id idVar = alertDialog$Builder.a;
-                                    idVar.S = M03;
-                                    idVar.U = ob6.M0(2131753711, null);
+                                    String M03 = nd6.M0(2131753678, null);
+                                    ie ieVar = alertDialog$Builder.a;
+                                    ieVar.S = M03;
+                                    ieVar.U = nd6.M0(2131753679, null);
                                     final byte b5 = 1;
-                                    alertDialog$Builder.j(ob6.M0(2131746048, null), new fd() { // from class: kp8
-                                        @Override // fd
-                                        public final void w(id idVar22, int i2) {
+                                    alertDialog$Builder.j(nd6.M0(2131746016, null), new fe() { // from class: zr8
+                                        @Override // fe
+                                        public final void v(ie ieVar22, int i2) {
                                             byte b62 = b5;
                                             TLRPC.UserFull userFull3 = userFull2;
                                             ProfileActivity profileActivity2 = profileActivity;
                                             switch (b62) {
                                                 case 0:
-                                                    RectF rectF32 = ProfileActivity.Z6;
+                                                    RectF rectF32 = ProfileActivity.e7;
                                                     TL_account.updatePersonalChannel updatepersonalchannel = new TL_account.updatePersonalChannel();
                                                     updatepersonalchannel.channel = new TLRPC.TL_inputChannelEmpty();
                                                     userFull3.personal_channel_id = 0L;
                                                     userFull3.personal_channel_message = 0;
                                                     userFull3.flags2 &= -65;
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatepersonalchannel, new mp8(profileActivity2, (byte) 1));
-                                                    profileActivity2.Z3(false, false);
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatepersonalchannel, new bs8(profileActivity2, (byte) 0));
+                                                    profileActivity2.c4(false, false);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                                 default:
-                                                    RectF rectF4 = ProfileActivity.Z6;
+                                                    RectF rectF4 = ProfileActivity.e7;
                                                     TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
                                                     userFull3.birthday = null;
                                                     userFull3.flags2 &= -33;
-                                                    profileActivity2.getMessagesController().j2();
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatebirthday, new mp8(profileActivity2, (byte) 2));
-                                                    profileActivity2.Z3(false, false);
+                                                    profileActivity2.getMessagesController().k2();
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatebirthday, new bs8(profileActivity2, (byte) 1));
+                                                    profileActivity2.c4(false, false);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                             }
                                         }
                                     });
-                                    alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-                                    profileActivity.showDialog(idVar);
+                                    alertDialog$Builder.g(nd6.M0(2131752538, null), null);
+                                    profileActivity.showDialog(ieVar);
                                     break;
                                 default:
-                                    RectF rectF3 = ProfileActivity.Z6;
+                                    RectF rectF3 = ProfileActivity.e7;
                                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(profileActivity.getParentActivity());
-                                    String M04 = ob6.M0(2131746409, null);
-                                    id idVar2 = alertDialog$Builder2.a;
-                                    idVar2.S = M04;
-                                    idVar2.U = ob6.M0(2131746410, null);
+                                    String M04 = nd6.M0(2131746377, null);
+                                    ie ieVar2 = alertDialog$Builder2.a;
+                                    ieVar2.S = M04;
+                                    ieVar2.U = nd6.M0(2131746378, null);
                                     final byte b6 = 0;
-                                    alertDialog$Builder2.j(ob6.M0(2131746048, null), new fd() { // from class: kp8
-                                        @Override // fd
-                                        public final void w(id idVar22, int i2) {
+                                    alertDialog$Builder2.j(nd6.M0(2131746016, null), new fe() { // from class: zr8
+                                        @Override // fe
+                                        public final void v(ie ieVar22, int i2) {
                                             byte b62 = b6;
                                             TLRPC.UserFull userFull3 = userFull2;
                                             ProfileActivity profileActivity2 = profileActivity;
                                             switch (b62) {
                                                 case 0:
-                                                    RectF rectF32 = ProfileActivity.Z6;
+                                                    RectF rectF32 = ProfileActivity.e7;
                                                     TL_account.updatePersonalChannel updatepersonalchannel = new TL_account.updatePersonalChannel();
                                                     updatepersonalchannel.channel = new TLRPC.TL_inputChannelEmpty();
                                                     userFull3.personal_channel_id = 0L;
                                                     userFull3.personal_channel_message = 0;
                                                     userFull3.flags2 &= -65;
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatepersonalchannel, new mp8(profileActivity2, (byte) 1));
-                                                    profileActivity2.Z3(false, false);
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatepersonalchannel, new bs8(profileActivity2, (byte) 0));
+                                                    profileActivity2.c4(false, false);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                                 default:
-                                                    RectF rectF4 = ProfileActivity.Z6;
+                                                    RectF rectF4 = ProfileActivity.e7;
                                                     TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
                                                     userFull3.birthday = null;
                                                     userFull3.flags2 &= -33;
-                                                    profileActivity2.getMessagesController().j2();
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatebirthday, new mp8(profileActivity2, (byte) 2));
-                                                    profileActivity2.Z3(false, false);
+                                                    profileActivity2.getMessagesController().k2();
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatebirthday, new bs8(profileActivity2, (byte) 1));
+                                                    profileActivity2.c4(false, false);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                             }
                                         }
                                     });
-                                    alertDialog$Builder2.g(ob6.M0(2131752570, null), null);
-                                    profileActivity.showDialog(idVar2);
+                                    alertDialog$Builder2.g(nd6.M0(2131752538, null), null);
+                                    profileActivity.showDialog(ieVar2);
                                     break;
                             }
                         }
                     }, true);
                 } else if (i == this.R2) {
-                    TLRPC.Chat M03 = getMessagesController().M0(Long.valueOf(userFull.personal_channel_id));
-                    final byte b4 = 2;
-                    if (M03 != null && xc2.K(M03, false) != null) {
-                        I.b(R.drawable.msg_copy, ob6.M0(2131746408, null), new ep8(this, M03, b4), false);
+                    TLRPC.Chat N0 = getMessagesController().N0(Long.valueOf(userFull.personal_channel_id));
+                    if (N0 != null && de2.K(N0, false) != null) {
+                        I.b(R.drawable.msg_copy, nd6.M0(2131746376, null), new lr8(this, N0, (byte) 4), false);
                     }
-                    I.b(R.drawable.msg_edit, ob6.M0(2131746411, null), new y56(this, (byte) 7), false);
-                    I.b(R.drawable.msg_delete, ob6.M0(2131746048, null), new Runnable(this) { // from class: ip8
+                    I.b(R.drawable.msg_edit, nd6.M0(2131746379, null), new w76(this, (byte) 7), false);
+                    final byte b4 = 2;
+                    I.b(R.drawable.msg_delete, nd6.M0(2131746016, null), new Runnable(this) { // from class: wr8
                         public final /* synthetic */ ProfileActivity b;
 
                         {
@@ -3847,92 +4375,92 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                             final ProfileActivity profileActivity = this.b;
                             switch (b42) {
                                 case 0:
-                                    RectF rectF = ProfileActivity.Z6;
-                                    profileActivity.showDialog((nx0) jj.l(profileActivity.getParentActivity(), ob6.M0(2131751203, null), ob6.M0(2131751208, null), userFull2.birthday, new v35(profileActivity, userFull2, (byte) 20), new y56(profileActivity, (byte) 14), false, false, profileActivity.A0).b);
+                                    RectF rectF = ProfileActivity.e7;
+                                    profileActivity.showDialog((my0) jk.l(profileActivity.getParentActivity(), nd6.M0(2131751171, null), nd6.M0(2131751176, null), userFull2.birthday, new i45(profileActivity, userFull2, (byte) 21), new w76(profileActivity, (byte) 15), false, false, profileActivity.A0).b);
                                     break;
                                 case 1:
-                                    RectF rectF2 = ProfileActivity.Z6;
+                                    RectF rectF2 = ProfileActivity.e7;
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(profileActivity.getParentActivity());
-                                    String M032 = ob6.M0(2131753710, null);
-                                    id idVar = alertDialog$Builder.a;
-                                    idVar.S = M032;
-                                    idVar.U = ob6.M0(2131753711, null);
+                                    String M03 = nd6.M0(2131753678, null);
+                                    ie ieVar = alertDialog$Builder.a;
+                                    ieVar.S = M03;
+                                    ieVar.U = nd6.M0(2131753679, null);
                                     final byte b5 = 1;
-                                    alertDialog$Builder.j(ob6.M0(2131746048, null), new fd() { // from class: kp8
-                                        @Override // fd
-                                        public final void w(id idVar22, int i2) {
+                                    alertDialog$Builder.j(nd6.M0(2131746016, null), new fe() { // from class: zr8
+                                        @Override // fe
+                                        public final void v(ie ieVar22, int i2) {
                                             byte b62 = b5;
                                             TLRPC.UserFull userFull3 = userFull2;
                                             ProfileActivity profileActivity2 = profileActivity;
                                             switch (b62) {
                                                 case 0:
-                                                    RectF rectF32 = ProfileActivity.Z6;
+                                                    RectF rectF32 = ProfileActivity.e7;
                                                     TL_account.updatePersonalChannel updatepersonalchannel = new TL_account.updatePersonalChannel();
                                                     updatepersonalchannel.channel = new TLRPC.TL_inputChannelEmpty();
                                                     userFull3.personal_channel_id = 0L;
                                                     userFull3.personal_channel_message = 0;
                                                     userFull3.flags2 &= -65;
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatepersonalchannel, new mp8(profileActivity2, (byte) 1));
-                                                    profileActivity2.Z3(false, false);
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatepersonalchannel, new bs8(profileActivity2, (byte) 0));
+                                                    profileActivity2.c4(false, false);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                                 default:
-                                                    RectF rectF4 = ProfileActivity.Z6;
+                                                    RectF rectF4 = ProfileActivity.e7;
                                                     TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
                                                     userFull3.birthday = null;
                                                     userFull3.flags2 &= -33;
-                                                    profileActivity2.getMessagesController().j2();
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatebirthday, new mp8(profileActivity2, (byte) 2));
-                                                    profileActivity2.Z3(false, false);
+                                                    profileActivity2.getMessagesController().k2();
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatebirthday, new bs8(profileActivity2, (byte) 1));
+                                                    profileActivity2.c4(false, false);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                             }
                                         }
                                     });
-                                    alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-                                    profileActivity.showDialog(idVar);
+                                    alertDialog$Builder.g(nd6.M0(2131752538, null), null);
+                                    profileActivity.showDialog(ieVar);
                                     break;
                                 default:
-                                    RectF rectF3 = ProfileActivity.Z6;
+                                    RectF rectF3 = ProfileActivity.e7;
                                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(profileActivity.getParentActivity());
-                                    String M04 = ob6.M0(2131746409, null);
-                                    id idVar2 = alertDialog$Builder2.a;
-                                    idVar2.S = M04;
-                                    idVar2.U = ob6.M0(2131746410, null);
+                                    String M04 = nd6.M0(2131746377, null);
+                                    ie ieVar2 = alertDialog$Builder2.a;
+                                    ieVar2.S = M04;
+                                    ieVar2.U = nd6.M0(2131746378, null);
                                     final byte b6 = 0;
-                                    alertDialog$Builder2.j(ob6.M0(2131746048, null), new fd() { // from class: kp8
-                                        @Override // fd
-                                        public final void w(id idVar22, int i2) {
+                                    alertDialog$Builder2.j(nd6.M0(2131746016, null), new fe() { // from class: zr8
+                                        @Override // fe
+                                        public final void v(ie ieVar22, int i2) {
                                             byte b62 = b6;
                                             TLRPC.UserFull userFull3 = userFull2;
                                             ProfileActivity profileActivity2 = profileActivity;
                                             switch (b62) {
                                                 case 0:
-                                                    RectF rectF32 = ProfileActivity.Z6;
+                                                    RectF rectF32 = ProfileActivity.e7;
                                                     TL_account.updatePersonalChannel updatepersonalchannel = new TL_account.updatePersonalChannel();
                                                     updatepersonalchannel.channel = new TLRPC.TL_inputChannelEmpty();
                                                     userFull3.personal_channel_id = 0L;
                                                     userFull3.personal_channel_message = 0;
                                                     userFull3.flags2 &= -65;
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatepersonalchannel, new mp8(profileActivity2, (byte) 1));
-                                                    profileActivity2.Z3(false, false);
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatepersonalchannel, new bs8(profileActivity2, (byte) 0));
+                                                    profileActivity2.c4(false, false);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                                 default:
-                                                    RectF rectF4 = ProfileActivity.Z6;
+                                                    RectF rectF4 = ProfileActivity.e7;
                                                     TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
                                                     userFull3.birthday = null;
                                                     userFull3.flags2 &= -33;
-                                                    profileActivity2.getMessagesController().j2();
-                                                    profileActivity2.getConnectionsManager().sendRequest(updatebirthday, new mp8(profileActivity2, (byte) 2));
-                                                    profileActivity2.Z3(false, false);
+                                                    profileActivity2.getMessagesController().k2();
+                                                    profileActivity2.getConnectionsManager().sendRequest(updatebirthday, new bs8(profileActivity2, (byte) 1));
+                                                    profileActivity2.c4(false, false);
                                                     profileActivity2.getMessagesStorage().l2(userFull3, false);
                                                     break;
                                             }
                                         }
                                     });
-                                    alertDialog$Builder2.g(ob6.M0(2131752570, null), null);
-                                    profileActivity.showDialog(idVar2);
+                                    alertDialog$Builder2.g(nd6.M0(2131752538, null), null);
+                                    profileActivity.showDialog(ieVar2);
                                     break;
                             }
                         }
@@ -3947,53 +4475,78 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         return false;
     }
 
-    public final void S2(boolean z) {
-        boolean z2 = false;
-        if (this.e1 != 0) {
-            TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.e1));
-            if (X1 != null) {
-                TLRPC.UserFull userFull = this.w2;
-                if (userFull != null && userFull.video_calls_available) {
-                    z2 = true;
+    public final void T2(boolean z) {
+        TLRPC.User Y1 = getMessagesController().Y1(Long.valueOf(this.e1));
+        if (Y1 != null) {
+            if (this.s2 && !ye7.L2(Y1)) {
+                if (!this.k1 || z) {
+                    jk.r(this, false, this.F2, Y1, this.E2 != null, true, false, true, new ls8(this, Y1));
+                    return;
+                } else {
+                    getMessagesController().u5(new w76(this, (byte) 26), this.e1);
+                    finishFragment();
+                    return;
                 }
-                xkc.m(X1, z, z2, getParentActivity(), this.w2, getAccountInstance());
+            }
+            if (this.k1) {
+                getMessagesController().u5(null, this.e1);
+                if (d41.a(this)) {
+                    d41.d(this, false).j();
+                    return;
+                }
                 return;
             }
-            return;
-        }
-        if (this.f1 != 0) {
-            vc2 g1 = getMessagesController().g1(this.f1, false, null);
-            TLRPC.Chat chat = this.F2;
-            if (g1 != null) {
-                xkc.l(chat, null, false, null, getParentActivity(), this, getAccountInstance());
+            if (this.l1) {
+                jk.g0(this, this.e1, Y1, null, this.E2, false, null, new zf1(this, (byte) 5), this.A0);
                 return;
             }
-            k5 accountInstance = getAccountInstance();
-            if (getParentActivity() != null) {
-                bw5.E0(getParentActivity(), -chat.id, accountInstance, new o48((Object) chat, (Object) this, (Object) accountInstance, (byte) 20));
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.A0, getParentActivity());
+            String M0 = nd6.M0(2131753653, null);
+            ie ieVar = alertDialog$Builder.a;
+            ieVar.S = M0;
+            ieVar.U = hm.S2(nd6.a0("AreYouSureBlockContact2", null, 2131754080, rw2.m(0, Y1.first_name, Y1.last_name)));
+            alertDialog$Builder.j(nd6.M0(2131753654, null), new qr8(this, (byte) 9));
+            alertDialog$Builder.g(nd6.M0(2131752538, null), null);
+            showDialog(ieVar);
+            TextView textView = (TextView) ieVar.c(-1);
+            if (textView != null) {
+                asb.X(textView, brb.q7, this.A0);
             }
-        }
-    }
-
-    public final void S3() {
-        if (this.simpleActionBar != null) {
-            org.telegram.ui.ActionBar.a aVar = this.actionBar;
-            if (aVar != null && aVar.getVisibility() != 4) {
-                this.actionBar.setVisibility(4);
-            }
-            float D1 = 1.0f - ((1.0f - D1()) * this.simpleActionBar.getActionModeFactor());
-            tt ttVar = this.Z;
-            if (ttVar == null || this.R1 == D1) {
-                return;
-            }
-            this.R1 = D1;
-            ttVar.invalidate();
         }
     }
 
-    public final boolean T1() {
+    public final void T3(float f) {
+        mu8 mu8Var;
+        ValueAnimator valueAnimator;
+        if (this.q2 || ((mu8Var = this.N) != null && (valueAnimator = mu8Var.h) != null && valueAnimator.isRunning())) {
+            ViewGroup.LayoutParams layoutParams = this.N.getLayoutParams();
+            layoutParams.width = this.a.getMeasuredWidth();
+            layoutParams.height = (int) (this.Q1 + f);
+            this.N.requestLayout();
+        }
+        xu8 xu8Var = this.d1;
+        if (xu8Var != null) {
+            xu8Var.F.setTranslate(0.0f, this.b2 - xu8Var.y);
+            xu8 xu8Var2 = this.d1;
+            RadialGradient radialGradient = xu8Var2.E;
+            if (radialGradient != null) {
+                radialGradient.setLocalMatrix(xu8Var2.F);
+            }
+            this.d1.invalidate();
+        }
+        R3();
+        K3();
+        d4();
+    }
+
+    @Override // tp5
+    public final void U(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
+        hm.c3(new yi1((tp5) this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize, (byte) 5));
+    }
+
+    public final boolean U1() {
         View view;
-        if ((this.J0 || (!hl.O1() && !this.o2)) && this.f0.getImageReceiver().E() && !hl.A1()) {
+        if ((this.J0 || (!hm.O1() && !this.o2)) && this.f0.getImageReceiver().E() && !hm.A1()) {
             this.G0 = true;
             this.p2 = true;
             int i = 0;
@@ -4009,14 +4562,14 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                 i++;
             }
             if (view != null) {
-                zp8 zp8Var = this.a;
-                View G = zp8Var.G(view);
-                f89 U = G != null ? zp8Var.U(G) : null;
+                os8 os8Var = this.a;
+                View G = os8Var.G(view);
+                xa9 U = G != null ? os8Var.U(G) : null;
                 if (U != null) {
                     Integer num = (Integer) this.Z1.get(Integer.valueOf(U.b()));
                     if (num != null) {
                         this.P1 = true;
-                        this.a.y0(0, -(((this.a.getPaddingTop() - view.getTop()) - this.actionBar.getMeasuredHeight()) + num.intValue()), k43.h);
+                        this.a.y0(0, -(((this.a.getPaddingTop() - view.getTop()) - this.actionBar.getMeasuredHeight()) + num.intValue()), r53.h);
                         return true;
                     }
                 }
@@ -4025,62 +4578,210 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         return false;
     }
 
-    public final void T2() {
-        TLRPC.UserFull userFull = this.w2;
-        if (userFull == null || !lbc.c(userFull)) {
-            if (this.F2 != null) {
-                mg5.h.a();
+    public final void U2(boolean z) {
+        boolean z2 = false;
+        if (this.e1 != 0) {
+            TLRPC.User Y1 = getMessagesController().Y1(Long.valueOf(this.e1));
+            if (Y1 != null) {
+                TLRPC.UserFull userFull = this.w2;
+                if (userFull != null && userFull.video_calls_available) {
+                    z2 = true;
+                }
+                aoc.m(Y1, z, z2, getParentActivity(), this.w2, getAccountInstance());
+                return;
             }
-            showDialog(new yx4(getParentActivity(), this.currentAccount, a(), null, null));
-        } else {
-            org.telegram.ui.ActionBar.e S = LaunchActivity.S();
-            if (S != null) {
-                c00.v(ob6.a0(null, null, 2131743397, wf3.s(a())), d31.b0(S), R.raw.error, 36);
+            return;
+        }
+        if (this.f1 != 0) {
+            be2 h1 = getMessagesController().h1(this.f1, false, null);
+            TLRPC.Chat chat = this.F2;
+            if (h1 != null) {
+                aoc.l(chat, null, false, null, getParentActivity(), this, getAccountInstance());
+                return;
+            }
+            k5 accountInstance = getAccountInstance();
+            if (getParentActivity() != null) {
+                xx5.E0(getParentActivity(), -chat.id, accountInstance, new w68((Object) chat, (Object) this, (Object) accountInstance, (byte) 20));
             }
         }
     }
 
-    public final void T3() {
-        float f = 0.0f;
-        if (!this.q1 && !this.G1) {
-            int X1 = X1();
-            f = X1 > 0 ? ete.a(1.0f - (this.Q1 / X1), 0.0f, 1.0f) : ete.a((this.d2 - 0.6f) / 0.4f, 0.0f, 1.0f);
+    public final void U3() {
+        float min = Math.min(this.d2, 0.25f) / 0.25f;
+        boolean z = this.q1;
+        ax8 ax8Var = this.u0;
+        if (z) {
+            ax8Var.setAlpha(1.0f - min);
+            this.u0.setBlurIntensity(0.0f);
+            this.u0.setGooeyEnabled(false);
+            this.u0.setVisibility(this.d2 >= 1.0f ? 8 : 0);
+        } else {
+            ax8Var.setHideProgress(this.d2);
         }
-        float f2 = this.G5;
-        if (f2 != f) {
-            boolean z = ((f2 > 0.5f ? 1 : (f2 == 0.5f ? 0 : -1)) > 0) != ((f > 0.5f ? 1 : (f == 0.5f ? 0 : -1)) > 0);
-            this.G5 = f;
-            ns1 ns1Var = this.f;
-            if (ns1Var != null) {
-                ns1Var.setTextColor(this.J5);
-            }
-            kq8 kq8Var = this.r;
-            if (kq8Var != null) {
-                kq8Var.setTextColor(this.K5);
-            }
-            M3();
-            if (z) {
-                jn7.e().k(jn7.u4, Boolean.TRUE);
-            }
-            is8 is8Var = this.d1;
-            if (is8Var != null) {
-                is8Var.invalidate();
-            }
-            View view = this.fragmentView;
-            if (view != null) {
-                view.invalidate();
-            }
+        at8 at8Var = this.v0;
+        if (at8Var != null && this.J1 != 2) {
+            float f = this.d2;
+            at8Var.setAlpha(f > 0.0f ? hm.R1(1.0f, 0.0f, hm.x1(f, 0.0f, 0.5f)) : 1.0f);
         }
         W3();
-        V3();
     }
 
-    @Override // yn5
-    public final void U(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
-        hl.c3(new yh1((yn5) this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize, (byte) 5));
+    @Override // oka
+    public final void V() {
+        int i;
+        int i2;
+        vt8 vt8Var = this.O;
+        if (vt8Var == null || this.r == null) {
+            return;
+        }
+        int closestTab = vt8Var.getClosestTab();
+        int[] iArr = this.R.c;
+        if (closestTab == 0) {
+            if (iArr[7] <= 0 && iArr[6] <= 0) {
+                int i3 = iArr[0];
+                if (i3 <= 0) {
+                    A3(nd6.M0(2131745105, null));
+                    return;
+                } else {
+                    A3(nd6.G(i3, "Media", new Object[0]));
+                    return;
+                }
+            }
+            if (this.O.getPhotosVideosTypeFilter() == 1 || iArr[7] <= 0) {
+                A3(nd6.G(iArr[6], "Photos", new Object[0]));
+                return;
+            }
+            if (this.O.getPhotosVideosTypeFilter() == 2 || (i2 = iArr[6]) <= 0) {
+                A3(nd6.G(iArr[7], "Videos", new Object[0]));
+                return;
+            }
+            A3(nd6.G(i2, "Photos", new Object[0]) + ", " + nd6.G(iArr[7], "Videos", new Object[0]));
+            return;
+        }
+        if (closestTab == 1) {
+            int i4 = iArr[1];
+            if (i4 <= 0) {
+                A3(nd6.M0(2131750759, null));
+                return;
+            } else {
+                A3(nd6.G(i4, "Files", new Object[0]));
+                return;
+            }
+        }
+        if (closestTab == 2) {
+            int i5 = iArr[2];
+            if (i5 <= 0) {
+                A3(nd6.M0(2131743143, null));
+                return;
+            } else {
+                A3(nd6.G(i5, "Voice", new Object[0]));
+                return;
+            }
+        }
+        if (closestTab == 3) {
+            int i6 = iArr[3];
+            if (i6 <= 0) {
+                A3(nd6.M0(2131745107, null));
+                return;
+            } else {
+                A3(nd6.G(i6, "Links", new Object[0]));
+                return;
+            }
+        }
+        if (closestTab == 4) {
+            int i7 = iArr[4];
+            if (i7 <= 0) {
+                A3(nd6.M0(2131748041, null));
+                return;
+            } else {
+                A3(nd6.G(i7, "MusicFiles", new Object[0]));
+                return;
+            }
+        }
+        if (closestTab == 5) {
+            int i8 = iArr[5];
+            if (i8 <= 0) {
+                A3(nd6.M0(2131754875, null));
+                return;
+            } else {
+                A3(nd6.G(i8, "GIFs", new Object[0]));
+                return;
+            }
+        }
+        if (closestTab == 6) {
+            A3(nd6.G(this.w2.common_chats_count, "CommonGroups", new Object[0]));
+            return;
+        }
+        if (closestTab == 7) {
+            A3(this.r.getText());
+            return;
+        }
+        if (closestTab == 8 || zla.t0(closestTab)) {
+            boolean z = this.s2;
+            vt8 vt8Var2 = this.O;
+            if (z) {
+                A3(vt8Var2.O(false));
+                return;
+            } else if (vt8Var2.W(closestTab) > 0) {
+                A3(nd6.G(this.O.W(closestTab), "ProfileStoriesCount", new Object[0]));
+                return;
+            } else {
+                A3(nd6.M0(2131746320, null));
+                return;
+            }
+        }
+        if (closestTab == 13) {
+            A3(this.O.O(true));
+            return;
+        }
+        if (closestTab == 9) {
+            A3(nd6.G(this.O.W(closestTab), "ProfileStoriesArchiveCount", new Object[0]));
+            return;
+        }
+        if (closestTab == 10) {
+            ae7 M0 = ye7.t1(this.currentAccount).M0(a());
+            A3(nd6.G(M0 == null ? 0 : M0.b.size() + M0.c, this.s2 ? "Bots" : "Channels", new Object[0]));
+            return;
+        }
+        if (closestTab != 12) {
+            if (closestTab == 14) {
+                xia xiaVar = this.O.b0;
+                A3(nd6.H(',', "ProfileGiftsCount", xiaVar != null ? xiaVar.getGiftsCount() : 0));
+                return;
+            } else {
+                if (closestTab == 15) {
+                    int i9 = iArr[8];
+                    if (i9 <= 0) {
+                        A3(nd6.M0(2131745099, null));
+                        return;
+                    } else {
+                        A3(nd6.H(',', "ProfilePollsCount", i9));
+                        return;
+                    }
+                }
+                return;
+            }
+        }
+        gw9 G1 = getMessagesController().G1();
+        long a = a();
+        ArrayList arrayList = G1.j;
+        int i10 = 0;
+        while (true) {
+            if (i10 >= arrayList.size()) {
+                i = 0;
+                break;
+            }
+            fw9 fw9Var = (fw9) arrayList.get(i10);
+            if (fw9Var.a == a) {
+                i = fw9Var.e;
+                break;
+            }
+            i10++;
+        }
+        A3(nd6.G(Math.max(1, i), "SavedMessagesCount", new Object[0]));
     }
 
-    public final void U1() {
+    public final void V1() {
         TLRPC.Chat chat = this.F2;
         if (chat == null || !chat.megagroup) {
             return;
@@ -4095,202 +4796,109 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         }
     }
 
-    public final void U2(boolean z) {
-        boolean[] zArr = {true};
-        getMessagesController().k(this.F2.id, getUserConfig().f(), null, this, true, new yn6((Object) this, z, (Object) zArr, (byte) 15), new ag((Object) this, (Object) zArr, z, (Object) this.parentLayout.getLastFragment(), (byte) 5));
-        jn7.e().k(jn7.L4, new Object[0]);
+    public final void V2() {
+        TLRPC.UserFull userFull = this.w2;
+        if (userFull == null || !nec.c(userFull)) {
+            if (this.F2 != null) {
+                gi5.h.a();
+            }
+            showDialog(new rz4(getParentActivity(), this.currentAccount, a(), null, null));
+        } else {
+            org.telegram.ui.ActionBar.e S = LaunchActivity.S();
+            if (S != null) {
+                b10.v(nd6.a0(null, null, 2131743365, fh3.s(a())), d41.b0(S), R.raw.error, 36);
+            }
+        }
     }
 
-    public final void U3() {
-        gr8 gr8Var = this.O;
-        if (gr8Var == null || this.b6 == 0) {
-            return;
-        }
-        int topPanelShift = gr8Var.getTopPanelShift();
-        int i = 0;
-        if (topPanelShift > 0 && this.O.isAttachedToWindow()) {
-            if (this.O.getParent() == this.a) {
-                topPanelShift = Math.max(0, topPanelShift - Math.max(0, (int) this.O.getY()));
+    public final void V3() {
+        if (this.simpleActionBar != null) {
+            org.telegram.ui.ActionBar.a aVar = this.actionBar;
+            if (aVar != null && aVar.getVisibility() != 4) {
+                this.actionBar.setVisibility(4);
             }
-            i = topPanelShift;
+            float E1 = 1.0f - ((1.0f - E1()) * this.simpleActionBar.getActionModeFactor());
+            su suVar = this.Z;
+            if (suVar == null || this.R1 == E1) {
+                return;
+            }
+            this.R1 = E1;
+            suVar.invalidate();
         }
-        int i2 = this.b6 + i;
-        u3(i2, this.H5);
-        u3(i2, this.Z5);
     }
 
-    @Override // tha
-    public final void V() {
-        int i;
-        int i2;
-        gr8 gr8Var = this.O;
-        if (gr8Var == null || this.r == null) {
-            return;
-        }
-        int closestTab = gr8Var.getClosestTab();
-        int[] iArr = this.R.c;
-        if (closestTab == 0) {
-            if (iArr[7] <= 0 && iArr[6] <= 0) {
-                int i3 = iArr[0];
-                if (i3 <= 0) {
-                    x3(ob6.M0(2131745137, null));
-                    return;
-                } else {
-                    x3(ob6.G(i3, "Media", new Object[0]));
-                    return;
-                }
-            }
-            if (this.O.getPhotosVideosTypeFilter() == 1 || iArr[7] <= 0) {
-                x3(ob6.G(iArr[6], "Photos", new Object[0]));
-                return;
-            }
-            if (this.O.getPhotosVideosTypeFilter() == 2 || (i2 = iArr[6]) <= 0) {
-                x3(ob6.G(iArr[7], "Videos", new Object[0]));
-                return;
-            }
-            x3(ob6.G(i2, "Photos", new Object[0]) + ", " + ob6.G(iArr[7], "Videos", new Object[0]));
-            return;
-        }
-        if (closestTab == 1) {
-            int i4 = iArr[1];
-            if (i4 <= 0) {
-                x3(ob6.M0(2131750791, null));
-                return;
-            } else {
-                x3(ob6.G(i4, "Files", new Object[0]));
-                return;
-            }
-        }
-        if (closestTab == 2) {
-            int i5 = iArr[2];
-            if (i5 <= 0) {
-                x3(ob6.M0(2131743175, null));
-                return;
-            } else {
-                x3(ob6.G(i5, "Voice", new Object[0]));
-                return;
-            }
-        }
-        if (closestTab == 3) {
-            int i6 = iArr[3];
-            if (i6 <= 0) {
-                x3(ob6.M0(2131745139, null));
-                return;
-            } else {
-                x3(ob6.G(i6, "Links", new Object[0]));
-                return;
-            }
-        }
-        if (closestTab == 4) {
-            int i7 = iArr[4];
-            if (i7 <= 0) {
-                x3(ob6.M0(2131748073, null));
-                return;
-            } else {
-                x3(ob6.G(i7, "MusicFiles", new Object[0]));
-                return;
-            }
-        }
-        if (closestTab == 5) {
-            int i8 = iArr[5];
-            if (i8 <= 0) {
-                x3(ob6.M0(2131754875, null));
-                return;
-            } else {
-                x3(ob6.G(i8, "GIFs", new Object[0]));
-                return;
-            }
-        }
-        if (closestTab == 6) {
-            x3(ob6.G(this.w2.common_chats_count, "CommonGroups", new Object[0]));
-            return;
-        }
-        if (closestTab == 7) {
-            x3(this.r.getText());
-            return;
-        }
-        if (closestTab == 8 || eja.t0(closestTab)) {
-            boolean z = this.s2;
-            gr8 gr8Var2 = this.O;
-            if (z) {
-                x3(gr8Var2.O(false));
-                return;
-            } else if (gr8Var2.W(closestTab) > 0) {
-                x3(ob6.G(this.O.W(closestTab), "ProfileStoriesCount", new Object[0]));
-                return;
-            } else {
-                x3(ob6.M0(2131746352, null));
-                return;
-            }
-        }
-        if (closestTab == 13) {
-            x3(this.O.O(true));
-            return;
-        }
-        if (closestTab == 9) {
-            x3(ob6.G(this.O.W(closestTab), "ProfileStoriesArchiveCount", new Object[0]));
-            return;
-        }
-        if (closestTab == 10) {
-            wb7 L0 = uc7.s1(this.currentAccount).L0(a());
-            x3(ob6.G(L0 == null ? 0 : L0.b.size() + L0.c, this.s2 ? "Bots" : "Channels", new Object[0]));
-            return;
-        }
-        if (closestTab != 12) {
-            if (closestTab == 14) {
-                cga cgaVar = this.O.b0;
-                x3(ob6.H(',', "ProfileGiftsCount", cgaVar != null ? cgaVar.getGiftsCount() : 0));
-                return;
-            } else {
-                if (closestTab == 15) {
-                    int i9 = iArr[8];
-                    if (i9 <= 0) {
-                        x3(ob6.M0(2131745131, null));
-                        return;
-                    } else {
-                        x3(ob6.H(',', "ProfilePollsCount", i9));
-                        return;
-                    }
-                }
-                return;
-            }
-        }
-        nt9 F1 = getMessagesController().F1();
-        long a = a();
-        ArrayList arrayList = F1.j;
-        int i10 = 0;
-        while (true) {
-            if (i10 >= arrayList.size()) {
-                i = 0;
-                break;
-            }
-            mt9 mt9Var = (mt9) arrayList.get(i10);
-            if (mt9Var.a == a) {
-                i = mt9Var.e;
-                break;
-            }
-            i10++;
-        }
-        x3(ob6.G(Math.max(1, i), "SavedMessagesCount", new Object[0]));
-    }
-
-    public final boolean V1() {
-        wk5 wk5Var;
-        if (this.J1 == 0 || (wk5Var = this.parentLayout) == null || wk5Var.getFragmentStack() == null || this.parentLayout.getFragmentStack().size() < 2 || !(this.parentLayout.getFragmentStack().get(this.parentLayout.getFragmentStack().size() - 2) instanceof zu1)) {
+    public final boolean W1() {
+        qm5 qm5Var;
+        if (this.J1 == 0 || (qm5Var = this.parentLayout) == null || qm5Var.getFragmentStack() == null || this.parentLayout.getFragmentStack().size() < 2 || !(this.parentLayout.getFragmentStack().get(this.parentLayout.getFragmentStack().size() - 2) instanceof zv1)) {
             return false;
         }
         finishFragment();
         return true;
     }
 
+    public final void W2(boolean z) {
+        boolean[] zArr = {true};
+        getMessagesController().k(this.F2.id, getUserConfig().f(), null, this, true, new tt6((Object) this, z, (Object) zArr, (byte) 15), new ah((Object) this, (Object) zArr, z, (Object) this.parentLayout.getLastFragment(), (byte) 5));
+        op7.e().k(op7.L4, new Object[0]);
+    }
+
+    public final void W3() {
+        float f = 0.0f;
+        if (!this.q1 && !this.G1) {
+            int Y1 = Y1();
+            f = Y1 > 0 ? owe.a(1.0f - (this.Q1 / Y1), 0.0f, 1.0f) : owe.a((this.d2 - 0.6f) / 0.4f, 0.0f, 1.0f);
+        }
+        float f2 = this.L5;
+        if (f2 != f) {
+            boolean z = ((f2 > 0.5f ? 1 : (f2 == 0.5f ? 0 : -1)) > 0) != ((f > 0.5f ? 1 : (f == 0.5f ? 0 : -1)) > 0);
+            this.L5 = f;
+            nt1 nt1Var = this.f;
+            if (nt1Var != null) {
+                nt1Var.setTextColor(this.O5);
+            }
+            zs8 zs8Var = this.r;
+            if (zs8Var != null) {
+                zs8Var.setTextColor(this.P5);
+            }
+            P3();
+            if (z) {
+                op7.e().k(op7.u4, Boolean.TRUE);
+            }
+            xu8 xu8Var = this.d1;
+            if (xu8Var != null) {
+                xu8Var.invalidate();
+            }
+            View view = this.fragmentView;
+            if (view != null) {
+                view.invalidate();
+            }
+        }
+        Z3();
+        Y3();
+    }
+
+    public final void X1() {
+        if (this.a == null) {
+            return;
+        }
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.Y.getLayoutParams();
+        float v = bq1.v(layoutParams.width, this.c2, 0.5f, this.a.getMeasuredWidth() / 2.0f);
+        this.a2 = v;
+        if (this.G1) {
+            v = hm.R1(this.p6, v, this.T1);
+            this.a2 = v;
+        }
+        this.Y.setTranslationX(v);
+    }
+
     /* JADX WARN: Code restructure failed: missing block: B:56:0x0052, code lost:
     
-        if (r18 <= hl.L(76.0f)) goto L23;
+        if (r18 <= hm.L(76.0f)) goto L23;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void V2(View view, float f, float f2, boolean z) {
+    public final void X2(View view, float f, float f2, boolean z) {
         long j;
         float f3;
         float f4;
@@ -4302,22 +4910,22 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             }
         }
         long j3 = j2;
-        boolean p2 = getMessagesController().p2(j3, this.g1, null);
+        boolean q2 = getMessagesController().q2(j3, this.g1, null);
         if (z) {
-            if (this.q1 || p2) {
-                boolean z2 = !p2;
+            if (this.q1 || q2) {
+                boolean z2 = !q2;
                 getNotificationsController().G(j3, this.g1, z2);
-                d31.A(this, z2, null).j();
-                P3();
-                this.a0.setNotifications(p2);
+                d41.A(this, z2, null).j();
+                S3();
+                this.a0.setNotifications(q2);
                 return;
             }
-        } else if (ob6.a0) {
+        } else if (nd6.a0) {
         }
-        if (ob6.a0 || f < view.getMeasuredWidth() - hl.L(76.0f)) {
-            oc2 oc2Var = new oc2(getParentActivity(), this.currentAccount, null, true, new zg2((Object) this, j3, (byte) 5), this.A0);
-            oc2Var.e(j3, this.g1, this.n5);
-            if (hl.O1()) {
+        if (nd6.a0 || f < view.getMeasuredWidth() - hm.L(76.0f)) {
+            ud2 ud2Var = new ud2(getParentActivity(), this.currentAccount, null, true, new gi2((Object) this, j3, (byte) 4), this.A0);
+            ud2Var.e(j3, this.g1, this.s5);
+            if (hm.O1()) {
                 ViewGroup view2 = this.parentLayout.getView();
                 f3 = view2.getX() + view2.getPaddingLeft() + f;
                 f4 = view2.getY() + view2.getPaddingTop() + f2;
@@ -4326,19 +4934,19 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                 f4 = f2;
             }
             if (z) {
-                f4 += this.a0.getHeight() - hl.L(12.0f);
+                f4 += this.a0.getHeight() - hm.L(12.0f);
             }
-            oc2Var.d(this, view, f3, f4, z);
+            ud2Var.d(this, view, f3, f4, z);
             return;
         }
-        uo7 uo7Var = (uo7) view;
-        boolean z3 = uo7Var.e.h;
+        zq7 zq7Var = (zq7) view;
+        boolean z3 = zq7Var.e.h;
         boolean z4 = !z3;
         boolean x = getNotificationsController().x(j3, null, false, false);
-        String p = ip7.p(j3, this.g1, false);
+        String p = nr7.p(j3, this.g1, false);
         int i = this.currentAccount;
         if (z3) {
-            SharedPreferences.Editor edit = uc7.s1(i).X3.edit();
+            SharedPreferences.Editor edit = ye7.t1(i).X3.edit();
             if (x) {
                 edit.putInt("notify2_" + p, 2);
                 j = 1;
@@ -4360,7 +4968,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             }
             edit.apply();
         } else {
-            SharedPreferences.Editor edit2 = uc7.s1(i).X3.edit();
+            SharedPreferences.Editor edit2 = ye7.t1(i).X3.edit();
             if (x) {
                 edit2.remove("notify2_" + p);
             } else {
@@ -4375,69 +4983,66 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             }
             edit2.apply();
         }
-        P3();
+        S3();
         getNotificationsController().c0(j3, this.g1, true);
-        uo7Var.setChecked(z4);
-        b4(true);
+        zq7Var.setChecked(z4);
+        e4(true);
     }
 
-    public final void V3() {
-        if (this.H5 == null || this.Z5 == null) {
+    public final void X3() {
+        vt8 vt8Var = this.O;
+        if (vt8Var == null || this.g6 == 0) {
             return;
         }
-        gr8 gr8Var = this.O;
-        boolean z = gr8Var != null && gr8Var.getParent() == this.a && this.O.isAttachedToWindow();
-        float max = Math.max(Math.min(this.G5, this.R5), this.W5);
-        this.H5.setAlpha(z ? 0.0f : max);
-        this.H5.setVisibility((z || max <= 0.0f) ? 8 : 0);
-        View view = this.Z5;
-        if (!z) {
-            max = 0.0f;
+        int topPanelShift = vt8Var.getTopPanelShift();
+        int i = 0;
+        if (topPanelShift > 0 && this.O.isAttachedToWindow()) {
+            if (this.O.getParent() == this.a) {
+                topPanelShift = Math.max(0, topPanelShift - Math.max(0, (int) this.O.getY()));
+            }
+            i = topPanelShift;
         }
-        view.setAlpha(max);
-        if (z) {
-            this.Z5.setTranslationY(-(this.O.getY() + this.a.getY()));
-        }
+        int i2 = this.g6 + i;
+        x3(i2, this.M5);
+        x3(i2, this.e6);
     }
 
-    public final void W1() {
-        if (this.a == null) {
-            return;
-        }
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.Y.getLayoutParams();
-        float v = bp1.v(layoutParams.width, this.c2, 0.5f, this.a.getMeasuredWidth() / 2.0f);
-        this.a2 = v;
-        if (this.G1) {
-            v = hl.R1(this.k6, v, this.T1);
-            this.a2 = v;
-        }
-        this.Y.setTranslationX(v);
+    @Override // oka
+    public final boolean Y() {
+        return this.A1;
     }
 
-    public final void W2() {
+    public final int Y1() {
+        if (this.e1 == 0 || this.r0 == null || this.s1) {
+            return hm.L(74 + ((this.Q4 || this.R4) ? 25 : 0));
+        }
+        return 0;
+    }
+
+    public final void Y2() {
         String str;
         TLRPC.UserFull userFull;
         try {
             if (this.e1 != 0) {
-                TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.e1));
-                if (X1 == null) {
+                TLRPC.User Y1 = getMessagesController().Y1(Long.valueOf(this.e1));
+                if (Y1 == null) {
                     return;
                 }
                 if (this.G2 == null || (userFull = this.w2) == null || TextUtils.isEmpty(userFull.about)) {
-                    str = String.format("https://" + getMessagesController().N2 + "/%s", lbc.p(X1));
+                    str = String.format("https://" + getMessagesController().N2 + "/%s", nec.p(Y1));
                 } else {
-                    str = String.format("%s https://" + getMessagesController().N2 + "/%s", this.w2.about, lbc.p(X1));
+                    str = String.format("%s https://" + getMessagesController().N2 + "/%s", this.w2.about, nec.p(Y1));
                 }
             } else if (this.f1 != 0) {
-                TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(this.f1));
-                if (M0 == null) {
+                TLRPC.Chat N0 = getMessagesController().N0(Long.valueOf(this.f1));
+                if (N0 == null) {
                     return;
                 }
                 TLRPC.ChatFull chatFull = this.v2;
                 if (chatFull == null || TextUtils.isEmpty(chatFull.about)) {
-                    str = String.format("https://" + getMessagesController().N2 + "/%s", xc2.K(M0, false));
+                    str = String.format("https://" + getMessagesController().N2 + "/%s", de2.K(N0, false));
                 } else {
-                    str = String.format("%s\nhttps://" + getMessagesController().N2 + "/%s", this.v2.about, xc2.K(M0, false));
+                    str = String.format("%s\nhttps://" + getMessagesController().N2 + "/%s", this.v2.about, de2.K(N0, false));
                 }
             } else {
                 str = null;
@@ -4448,58 +5053,42 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             Intent intent = new Intent("android.intent.action.SEND");
             intent.setType("text/plain");
             intent.putExtra("android.intent.extra.TEXT", str);
-            startActivityForResult(Intent.createChooser(intent, ob6.M0(2131752963, null)), 500);
+            startActivityForResult(Intent.createChooser(intent, nd6.M0(2131752931, null)), 500);
         } catch (Exception e) {
-            cc4.g(e, true);
+            fd4.g(e, true);
         }
     }
 
-    public final void W3() {
-        if (this.simpleActionBar == null || this.M5 == null) {
+    public final void Y3() {
+        if (this.M5 == null || this.e6 == null) {
             return;
         }
-        qs8 qs8Var = this.O5;
-        if (qs8Var != null) {
-            float f2 = f2();
-            if (qs8Var.l != f2) {
-                qs8Var.l = f2;
-                qs8Var.a();
-            }
+        vt8 vt8Var = this.O;
+        boolean z = vt8Var != null && vt8Var.getParent() == this.a && this.O.isAttachedToWindow();
+        float max = Math.max(Math.min(this.L5, this.W5), this.b6);
+        this.M5.setAlpha(z ? 0.0f : max);
+        this.M5.setVisibility((z || max <= 0.0f) ? 8 : 0);
+        View view = this.e6;
+        if (!z) {
+            max = 0.0f;
         }
-        int f = vm2.f(f2(), this.I5, aob.v0(aob.G6, this.A0));
-        if (this.L5 != f) {
-            this.L5 = f;
-            jla jlaVar = this.simpleActionBar;
-            jlaVar.s0 = true;
-            jlaVar.m0 = f;
-            jlaVar.updateColors();
-        }
-        int Q1 = this.N5.Q1();
-        if (this.Q5 != Q1) {
-            this.Q5 = Q1;
-            this.simpleActionBar.M();
+        view.setAlpha(max);
+        if (z) {
+            this.e6.setTranslationY(-(this.O.getY() + this.a.getY()));
         }
     }
 
-    @Override // tha
-    public final boolean X() {
-        return this.A1;
+    public final int Z1(ImageReceiver imageReceiver) {
+        return imageReceiver.t() instanceof kgc ? ((kgc) imageReceiver.t()).a.a() : hm.p(this.f0.getImageReceiver().n());
     }
 
-    public final int X1() {
-        if (this.e1 == 0 || this.r0 == null || this.s1) {
-            return hl.L(74 + ((this.L4 || this.M4) ? 25 : 0));
-        }
-        return 0;
-    }
-
-    public final void X2(View view) {
+    public final void Z2(View view) {
         View view2 = (View) view.getParent();
         if (view2.getTag() != null && ((Integer) view2.getTag()).intValue() == this.M3) {
             Bundle bundle = new Bundle();
             bundle.putLong("chat_id", this.f1);
             bundle.putLong("user_id", this.e1);
-            presentFragment(new rz8(bundle));
+            presentFragment(new i29(bundle));
             return;
         }
         if (view2.getTag() == null || ((Integer) view2.getTag()).intValue() != this.V2) {
@@ -4507,174 +5096,38 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         }
         if (this.e1 == getUserConfig().e()) {
             presentFragment(new PremiumPreviewFragment(0, "my_profile_gift"));
-        } else if (lbc.c(this.w2)) {
-            c00.v(ob6.a0(null, null, 2131743397, wf3.s(this.e1)), d31.b0(this), R.raw.error, 36);
+        } else if (nec.c(this.w2)) {
+            b10.v(nd6.a0(null, null, 2131743365, fh3.s(this.e1)), d41.b0(this), R.raw.error, 36);
         } else {
-            showDialog(new yx4(getParentActivity(), this.currentAccount, this.e1, null, null));
+            showDialog(new rz4(getParentActivity(), this.currentAccount, this.e1, null, null));
         }
     }
 
-    public final void X3(boolean z) {
-        gr8 gr8Var;
-        if (this.T0 != null) {
-            boolean z2 = false;
-            boolean z3 = !this.X5 && ((gr8Var = this.O) == null || !gr8Var.o0());
-            boolean z4 = this.q2;
-            v3(this.Q0, z3 && !z4 && this.M0, z);
-            v3(this.R0, z3 && !z4 && this.N0, z);
-            v3(this.S0, z3 && this.O0, z);
-            gr8 gr8Var2 = this.O;
-            boolean z5 = (gr8Var2 == null || gr8Var2.J == null || !gr8Var2.f0(gr8Var2.getClosestTab()) || this.O.o0()) ? false : true;
-            v3(this.T0, z3, z && !z5);
-            gr8 gr8Var3 = this.O;
-            if (gr8Var3 != null) {
-                boolean z6 = this.X5;
-                if (z && !z5) {
-                    z2 = true;
-                }
-                if (gr8Var3.q2 != z6) {
-                    gr8Var3.q2 = z6;
-                    gr8Var3.B(z, z2);
-                }
-            }
-        }
-    }
-
-    public final int Y1(ImageReceiver imageReceiver) {
-        return imageReceiver.t() instanceof idc ? ((idc) imageReceiver.t()).a.a() : hl.p(this.f0.getImageReceiver().n());
-    }
-
-    public final void Y2() {
-        b29 b29Var;
-        if (this.e1 == 0) {
-            c3();
+    public final void Z3() {
+        if (this.simpleActionBar == null || this.R5 == null) {
             return;
         }
-        if (this.r0 == null) {
-            b3();
-            return;
-        }
-        TLRPC.User X1 = uc7.s1(this.currentAccount).X1(Long.valueOf(yac.h(this.currentAccount).e()));
-        if (X1 == null) {
-            X1 = yac.h(this.currentAccount).f();
-        }
-        if (X1 != null) {
-            zn5 zn5Var = this.r0;
-            TLRPC.UserProfilePhoto userProfilePhoto = X1.photo;
-            zn5Var.n((userProfilePhoto == null || userProfilePhoto.photo_big == null || (userProfilePhoto instanceof TLRPC.TL_userProfilePhotoEmpty)) ? false : true, new y56(this, (byte) 24), new dl8(this, (byte) 2), 0);
-            this.V.H(0);
-            this.V.K(43);
-            this.W.H(0);
-            this.W.K(43);
-            ap8 ap8Var = this.a0;
-            if (ap8Var != null) {
-                xo8 i = ap8.i(14, ap8Var.a);
-                if (i != null && (b29Var = i.k) != null) {
-                    b29Var.start();
-                }
-            } else {
-                this.s.d();
-            }
-            skb skbVar = this.N2;
-            if (skbVar != null) {
-                skbVar.getImageView().d();
+        fv8 fv8Var = this.T5;
+        if (fv8Var != null) {
+            float g2 = g2();
+            if (fv8Var.l != g2) {
+                fv8Var.l = g2;
+                fv8Var.a();
             }
         }
-    }
-
-    public final void Y3() {
-        TLRPC.User X1;
-        if (!this.s1 || this.X0 == null || this.W0 == null || (X1 = getMessagesController().X1(Long.valueOf(this.e1))) == null) {
-            return;
+        int f = co2.f(g2(), this.N5, brb.v0(brb.G6, this.A0));
+        if (this.Q5 != f) {
+            this.Q5 = f;
+            eoa eoaVar = this.simpleActionBar;
+            eoaVar.s0 = true;
+            eoaVar.m0 = f;
+            eoaVar.updateColors();
         }
-        boolean z = lbc.p(X1) != null;
-        this.X0.setIcon(z ? R.drawable.menu_username_change : R.drawable.menu_username_set);
-        this.X0.setText(ob6.M0(z ? 2131746347 : 2131746346, null));
-        this.W0.setVisibility(lbc.p(X1) == null ? 8 : 0);
-    }
-
-    public final ul Z1(long j) {
-        if (this.H == null) {
-            ul ulVar = new ul(hl.L(17.0f), 2, this.f, false);
-            this.H = ulVar;
-            int L = hl.L(1.0f);
-            ulVar.J = 0;
-            ulVar.K = L;
-            if (this.H0) {
-                this.H.a();
-            }
+        int Q1 = this.S5.Q1();
+        if (this.V5 != Q1) {
+            this.V5 = Q1;
+            this.simpleActionBar.N();
         }
-        ul ulVar2 = this.H;
-        if (j != 0) {
-            ulVar2.j(j, false);
-        } else {
-            ulVar2.g(null, false);
-        }
-        M3();
-        return this.H;
-    }
-
-    public final void Z2() {
-        Bundle l = bs2.l("addToGroup", true);
-        l.putLong("chatId", this.F2.id);
-        rc5 rc5Var = new rc5(l);
-        TLRPC.ChatFull chatFull = this.v2;
-        rc5Var.J = chatFull;
-        if (chatFull != null && chatFull.participants != null) {
-            zh6 zh6Var = new zh6();
-            for (int i = 0; i < this.v2.participants.participants.size(); i++) {
-                zh6Var.k(this.v2.participants.participants.get(i).user_id, null);
-            }
-            rc5Var.K = zh6Var;
-        }
-        rc5Var.y = new bp8(this, (byte) 8);
-        presentFragment(rc5Var);
-    }
-
-    public final void Z3(boolean z, boolean z2) {
-        if (this.d == null) {
-            if (z) {
-                c4(false);
-            }
-            f4();
-            return;
-        }
-        if (!z2 && this.a.isInLayout()) {
-            zp8 zp8Var = this.a;
-            if (zp8Var.H) {
-                zp8Var.post(new q38((byte) 2, (Object) this, z));
-                return;
-            }
-            return;
-        }
-        jr8 jr8Var = new jr8(this);
-        jr8Var.a = this.O2;
-        jr8Var.e(jr8Var.b);
-        ArrayList arrayList = jr8Var.d;
-        arrayList.clear();
-        ArrayList arrayList2 = jr8Var.e;
-        arrayList2.clear();
-        arrayList.addAll(this.U4);
-        arrayList2.addAll(this.V4);
-        jr8Var.f = this.x4;
-        jr8Var.g = this.y4;
-        if (z) {
-            c4(false);
-        }
-        j3();
-        f4();
-        jr8Var.e(jr8Var.c);
-        try {
-            cy7.a(jr8Var, true).c(this.d);
-        } catch (Exception e) {
-            cc4.g(e, true);
-            this.d.f();
-        }
-        int i = this.r6;
-        if (i >= 0) {
-            this.c.g1(i, this.s6 - this.a.getPaddingTop());
-        }
-        hl.V3(this.a);
     }
 
     public final long a() {
@@ -4686,25 +5139,1003 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         return j2 != 0 ? j2 : -this.f1;
     }
 
-    public final void a2(boolean z) {
-        zh6 zh6Var;
-        if (this.B1 || (zh6Var = this.C1) == null || this.v2 == null) {
+    public final um a2(long j) {
+        if (this.H == null) {
+            um umVar = new um(hm.L(17.0f), 2, this.f, false);
+            this.H = umVar;
+            int L = hm.L(1.0f);
+            umVar.J = 0;
+            umVar.K = L;
+            if (this.H0) {
+                this.H.a();
+            }
+        }
+        um umVar2 = this.H;
+        if (j != 0) {
+            umVar2.j(j, false);
+        } else {
+            umVar2.g(null, false);
+        }
+        P3();
+        return this.H;
+    }
+
+    public final void a3() {
+        q49 q49Var;
+        if (this.e1 == 0) {
+            f3();
+            return;
+        }
+        if (this.r0 == null) {
+            e3();
+            return;
+        }
+        TLRPC.User Y1 = ye7.t1(this.currentAccount).Y1(Long.valueOf(aec.h(this.currentAccount).e()));
+        if (Y1 == null) {
+            Y1 = aec.h(this.currentAccount).f();
+        }
+        if (Y1 != null) {
+            up5 up5Var = this.r0;
+            TLRPC.UserProfilePhoto userProfilePhoto = Y1.photo;
+            up5Var.n((userProfilePhoto == null || userProfilePhoto.photo_big == null || (userProfilePhoto instanceof TLRPC.TL_userProfilePhotoEmpty)) ? false : true, new w76(this, (byte) 25), new pn8(this, (byte) 2), 0);
+            this.V.H(0);
+            this.V.K(43);
+            this.W.H(0);
+            this.W.K(43);
+            pr8 pr8Var = this.a0;
+            if (pr8Var != null) {
+                mr8 i = pr8.i(14, pr8Var.a);
+                if (i != null && (q49Var = i.k) != null) {
+                    q49Var.start();
+                }
+            } else {
+                this.s.d();
+            }
+            tnb tnbVar = this.N2;
+            if (tnbVar != null) {
+                tnbVar.getImageView().d();
+            }
+        }
+    }
+
+    public final void a4(boolean z) {
+        vt8 vt8Var;
+        if (this.T0 != null) {
+            boolean z2 = false;
+            boolean z3 = !this.c6 && ((vt8Var = this.O) == null || !vt8Var.o0());
+            boolean z4 = this.q2;
+            y3(this.Q0, z3 && !z4 && this.M0, z);
+            y3(this.R0, z3 && !z4 && this.N0, z);
+            y3(this.S0, z3 && this.O0, z);
+            vt8 vt8Var2 = this.O;
+            boolean z5 = (vt8Var2 == null || vt8Var2.J == null || !vt8Var2.f0(vt8Var2.getClosestTab()) || this.O.o0()) ? false : true;
+            y3(this.T0, z3, z && !z5);
+            vt8 vt8Var3 = this.O;
+            if (vt8Var3 != null) {
+                boolean z6 = this.c6;
+                if (z && !z5) {
+                    z2 = true;
+                }
+                if (vt8Var3.q2 != z6) {
+                    vt8Var3.q2 = z6;
+                    vt8Var3.B(z, z2);
+                }
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(brb.m6));
+        hashSet.add(Integer.valueOf(brb.z6));
+        hashSet.add(Integer.valueOf(brb.e7));
+        hashSet.add(Integer.valueOf(brb.f7));
+        hashSet.add(Integer.valueOf(brb.L6));
+        hashSet.add(Integer.valueOf(brb.K6));
+        hashSet.add(Integer.valueOf(brb.J6));
+        hashSet.add(Integer.valueOf(brb.yj));
+        hashSet.add(Integer.valueOf(brb.xj));
+        hashSet.add(Integer.valueOf(brb.wj));
+        hashSet.add(Integer.valueOf(brb.U7));
+        hashSet.add(Integer.valueOf(brb.T7));
+        hashSet.add(Integer.valueOf(brb.S7));
+        hashSet.add(Integer.valueOf(brb.R7));
+        hashSet.add(Integer.valueOf(brb.Q7));
+        hashSet.add(Integer.valueOf(brb.P7));
+        hashSet.add(Integer.valueOf(brb.O7));
+        hashSet.add(Integer.valueOf(brb.J7));
+        hashSet.add(Integer.valueOf(brb.li));
+        hashSet.add(Integer.valueOf(brb.I6));
+        hashSet.add(Integer.valueOf(brb.i6));
+        hashSet.add(Integer.valueOf(brb.h8));
+        hashSet.add(Integer.valueOf(brb.si));
+        hashSet.add(Integer.valueOf(brb.mi));
+        hashSet.add(Integer.valueOf(brb.gd));
+        hashSet.add(Integer.valueOf(brb.f8));
+    }
+
+    public final void b2(boolean z) {
+        zj6 zj6Var;
+        if (this.B1 || (zj6Var = this.C1) == null || this.v2 == null) {
             return;
         }
         this.B1 = true;
-        final int i = (zh6Var.m() == 0 || !z) ? 0 : jn7.W4;
+        final int i = (zj6Var.m() == 0 || !z) ? 0 : op7.W4;
         final TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
-        tL_channels_getParticipants.channel = getMessagesController().h1(this.f1);
+        tL_channels_getParticipants.channel = getMessagesController().i1(this.f1);
         tL_channels_getParticipants.filter = new TLRPC.TL_channelParticipantsRecent();
         tL_channels_getParticipants.offset = z ? 0 : this.C1.m();
-        tL_channels_getParticipants.limit = jn7.d3;
-        getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(tL_channels_getParticipants, new RequestDelegate() { // from class: up8
+        tL_channels_getParticipants.limit = op7.d3;
+        getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(tL_channels_getParticipants, new RequestDelegate() { // from class: js8
             @Override // org.telegram.tgnet.RequestDelegate
             public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                RectF rectF = ProfileActivity.Z6;
-                hl.d3(new fp8(ProfileActivity.this, tL_error, tLObject, tL_channels_getParticipants, (byte) 1), i);
+                RectF rectF = ProfileActivity.e7;
+                hm.d3(new ks8(ProfileActivity.this, tL_error, tLObject, tL_channels_getParticipants, (byte) 0), i);
             }
         }), this.classGuid);
+    }
+
+    public final void b3() {
+        Bundle l = ht2.l("addToGroup", true);
+        l.putLong("chatId", this.F2.id);
+        le5 le5Var = new le5(l);
+        TLRPC.ChatFull chatFull = this.v2;
+        le5Var.J = chatFull;
+        if (chatFull != null && chatFull.participants != null) {
+            zj6 zj6Var = new zj6();
+            for (int i = 0; i < this.v2.participants.participants.size(); i++) {
+                zj6Var.k(this.v2.participants.participants.get(i).user_id, null);
+            }
+            le5Var.K = zj6Var;
+        }
+        le5Var.y = new qr8(this, (byte) 8);
+        presentFragment(le5Var);
+    }
+
+    public final void b4() {
+        TLRPC.User Y1;
+        if (!this.s1 || this.X0 == null || this.W0 == null || (Y1 = getMessagesController().Y1(Long.valueOf(this.e1))) == null) {
+            return;
+        }
+        boolean z = nec.p(Y1) != null;
+        this.X0.setIcon(z ? R.drawable.menu_username_change : R.drawable.menu_username_set);
+        this.X0.setText(nd6.M0(z ? 2131746315 : 2131746314, null));
+        this.W0.setVisibility(nec.p(Y1) == null ? 8 : 0);
+    }
+
+    public final um c2(TLRPC.EmojiStatus emojiStatus, boolean z) {
+        if (this.G == null) {
+            um umVar = new um(hm.L(24.0f), 2, this.f, false);
+            this.G = umVar;
+            if (this.H0) {
+                umVar.a();
+            }
+        }
+        if (this.G.d()) {
+            z = false;
+        }
+        this.F = null;
+        if (emojiStatus instanceof TLRPC.TL_emojiStatus) {
+            TLRPC.TL_emojiStatus tL_emojiStatus = (TLRPC.TL_emojiStatus) emojiStatus;
+            if ((tL_emojiStatus.flags & 1) == 0 || tL_emojiStatus.until > ((int) (System.currentTimeMillis() / 1000))) {
+                this.G.j(tL_emojiStatus.document_id, z);
+                this.G.m(false, z);
+            } else {
+                this.G.g(j2(), z);
+                this.G.m(false, z);
+            }
+        } else if (emojiStatus instanceof TLRPC.TL_emojiStatusCollectible) {
+            TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
+            if ((tL_emojiStatusCollectible.flags & 1) == 0 || tL_emojiStatusCollectible.until > ((int) (System.currentTimeMillis() / 1000))) {
+                this.F = Long.valueOf(tL_emojiStatusCollectible.collectible_id);
+                this.G.j(tL_emojiStatusCollectible.document_id, z);
+                this.G.m(true, z);
+            } else {
+                this.G.g(j2(), z);
+                this.G.m(false, z);
+            }
+        } else {
+            this.G.g(j2(), z);
+            this.G.m(false, z);
+        }
+        P3();
+        return this.G;
+    }
+
+    public final void c3() {
+        if (getParentActivity() == null) {
+            return;
+        }
+        new kc(getParentActivity(), this.currentAccount, new tr8(this, (byte) 0), this.A0).show();
+    }
+
+    public final void c4(boolean z, boolean z2) {
+        if (this.d == null) {
+            if (z) {
+                f4(false);
+            }
+            i4();
+            return;
+        }
+        if (!z2 && this.a.isInLayout()) {
+            os8 os8Var = this.a;
+            if (os8Var.H) {
+                os8Var.post(new z58((byte) 2, (Object) this, z));
+                return;
+            }
+            return;
+        }
+        yt8 yt8Var = new yt8(this);
+        yt8Var.a = this.O2;
+        yt8Var.e(yt8Var.b);
+        ArrayList arrayList = yt8Var.d;
+        arrayList.clear();
+        ArrayList arrayList2 = yt8Var.e;
+        arrayList2.clear();
+        arrayList.addAll(this.Z4);
+        arrayList2.addAll(this.a5);
+        yt8Var.f = this.C4;
+        yt8Var.g = this.D4;
+        if (z) {
+            f4(false);
+        }
+        m3();
+        i4();
+        yt8Var.e(yt8Var.c);
+        try {
+            l08.a(yt8Var, true).c(this.d);
+        } catch (Exception e) {
+            fd4.g(e, true);
+            this.d.f();
+        }
+        int i = this.w6;
+        if (i >= 0) {
+            this.c.g1(i, this.x6 - this.a.getPaddingTop());
+        }
+        hm.V3(this.a);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean canBeginSlide() {
+        if (this.O.u0()) {
+            return super.canBeginSlide();
+        }
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void clearViews() {
+        this.s6 = null;
+        super.clearViews();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x002a, code lost:
+    
+        if (r1 != null) goto L17;
+     */
+    @Override // org.telegram.ui.ActionBar.e
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final org.telegram.ui.ActionBar.a createActionBar(Context context) {
+        qm5 qm5Var;
+        qm5 qm5Var2;
+        LaunchActivity launchActivity;
+        xv1 xv1Var;
+        j04 j04Var;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique;
+        org.telegram.ui.ActionBar.e lastFragment = this.parentLayout.getLastFragment();
+        if ((lastFragment instanceof zv1) && (xv1Var = ((zv1) lastFragment).Ca) != null && (j04Var = xv1Var.f) != null) {
+            if (j04Var != null) {
+                TLRPC.ChatTheme chatTheme = j04Var.d;
+                if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
+                    TL_stars.StarGift starGift = ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift;
+                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                        tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
+                    }
+                }
+                tL_starGiftUnique = null;
+            }
+            this.A0 = lastFragment.getResourceProvider();
+        }
+        x20 x20Var = new x20(this, context, this.A0, (byte) 6);
+        boolean z = true;
+        x20Var.setForceSkipTouches(true);
+        x20Var.setBackgroundColor(0);
+        x20Var.H(this.s6 != null ? 553648127 : brb.v0(brb.f8, this.A0), false);
+        int i = brb.v8;
+        x20Var.I(brb.v0(i, this.A0), false);
+        x20Var.I(brb.v0(i, this.A0), true);
+        x20Var.setCastShadows(false);
+        x20Var.setAddToContainer(false);
+        x20Var.setClipContent(true);
+        if (!this.J0 && (((qm5Var = this.parentLayout) == null || !((ActionBarLayout) qm5Var).b) && ((hm.O1() || this.inBubbleMode) && (!hm.O1() || this.inBubbleMode || (qm5Var2 = this.parentLayout) == null || (launchActivity = LaunchActivity.H1) == null || qm5Var2 != launchActivity.r0)))) {
+            z = false;
+        }
+        x20Var.setOccupyStatusBar(z);
+        if (!this.J0) {
+            x20Var.setBackButtonDrawable(new ge0(false));
+            x20Var.getBackButton().setTranslationX(hm.L(2.0f));
+            ImageView backButton = x20Var.getBackButton();
+            backButton.setOnLongClickListener(new v0(this, backButton, (byte) 5));
+            return x20Var;
+        }
+        x20Var.setBackButtonDrawable(new ge0(false));
+        x20Var.getBackButton().setTranslationX(hm.L(2.0f));
+        x20Var.e.setContentDescription(nd6.M0(2131746195, null));
+        x20Var.e.setImageResource(R.drawable.outline_header_qr_24);
+        x20Var.e.setColorFilter(brb.v0(i, this.A0), PorterDuff.Mode.SRC_IN);
+        x20Var.e.setOnClickListener(new ur8(this, (byte) 4));
+        return x20Var;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x0034, code lost:
+    
+        if (r4 != null) goto L17;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v0 */
+    /* JADX WARN: Type inference failed for: r0v282, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r0v289 */
+    /* JADX WARN: Type inference failed for: r13v1 */
+    /* JADX WARN: Type inference failed for: r13v2, types: [boolean, byte, int] */
+    /* JADX WARN: Type inference failed for: r13v4 */
+    @Override // org.telegram.ui.ActionBar.e
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final View createView(Context context) {
+        lm0 lm0Var;
+        int i;
+        TLRPC.UserFull userFull;
+        TLRPC.ChatFull chatFull;
+        ?? r13;
+        TLRPC.Document document;
+        int i2;
+        Object obj;
+        r53 r53Var;
+        int i3;
+        TLRPC.UserFull userFull2;
+        TLRPC.ChatParticipants chatParticipants;
+        xv1 xv1Var;
+        j04 j04Var;
+        brb.X(context);
+        ?? r0 = 0;
+        brb.J(context, false);
+        org.telegram.ui.ActionBar.e lastFragment = this.parentLayout.getLastFragment();
+        if ((lastFragment instanceof zv1) && (xv1Var = ((zv1) lastFragment).Ca) != null && (j04Var = xv1Var.f) != null) {
+            if (j04Var != null) {
+                TLRPC.ChatTheme chatTheme = j04Var.d;
+                if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
+                    TL_stars.StarGift starGift = ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift;
+                    TL_stars.TL_starGiftUnique tL_starGiftUnique = starGift instanceof TL_stars.TL_starGiftUnique ? (TL_stars.TL_starGiftUnique) starGift : null;
+                }
+            }
+            this.A0 = lastFragment.getResourceProvider();
+        }
+        this.U1 = 0;
+        this.V1 = 1.0f;
+        this.X1 = false;
+        this.hasOwnBackground = true;
+        this.Q1 = e2();
+        this.actionBar.setActionBarMenuOnItemClick(new rt8(this, context));
+        vt8 vt8Var = this.O;
+        if (vt8Var != null) {
+            vt8Var.L0();
+        }
+        long j = this.i1;
+        if (j == 0) {
+            j = this.e1;
+            if (j == 0) {
+                j = -this.f1;
+            }
+        }
+        this.fragmentView = new tt8(this, context);
+        amc amcVar = new amc(this.fragmentView);
+        ViewGroup viewGroup = (ViewGroup) this.fragmentView;
+        lm0 lm0Var2 = this.W6;
+        lm0Var2.e(amcVar, viewGroup);
+        FrameLayout frameLayout = (FrameLayout) this.fragmentView;
+        byte b = 19;
+        int i4 = 2;
+        if (this.s1) {
+            this.D5 = new FrameLayout(context);
+            this.E5 = new FrameLayout[2];
+            this.H5 = new c61[2];
+            int i5 = 0;
+            while (i5 < i4) {
+                xt8 xt8Var = new xt8(context);
+                jm0 b2 = getBaseSimpleGlass().c.b(xt8Var, new cm0(brb.d6, this.A0));
+                b2.r(hm.L(8.0f));
+                b2.s(hm.L(22.0f));
+                xt8Var.setBackground(b2);
+                this.E5[i5] = new FrameLayout(context);
+                this.H5[i5] = new c61(context, this.A0);
+                this.H5[i5].setRoundRadius(hm.L(19.0f));
+                this.H5[i5].setUseWrapContent(true);
+                this.H5[i5].setPadding(hm.L(16.0f), r0, hm.L(16.0f), r0);
+                if (i5 == 0) {
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
+                    this.F5 = spannableStringBuilder;
+                    spannableStringBuilder.setSpan(new do2(R.drawable.filled_premium_camera), r0, 1, 33);
+                    this.F5.append((CharSequence) "  ").append((CharSequence) nd6.L0(2131744434));
+                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("c");
+                    this.G5 = spannableStringBuilder2;
+                    spannableStringBuilder2.setSpan(new do2(R.drawable.filled_add_album), r0, 1, 33);
+                    this.G5.append((CharSequence) "  ").append((CharSequence) nd6.L0(2131744429));
+                    this.H5[i5].h(this.F5, r0);
+                } else {
+                    this.H5[i5].h(nd6.L0(2131744108), r0);
+                }
+                xt8Var.setOnClickListener(new w0(this, i5, b));
+                s1f.b(xt8Var, 0.02f, 1.2f);
+                this.H5[i5].setStateListAnimator(null);
+                xt8Var.addView(this.H5[i5], dve.e(-2, -1, 17));
+                this.E5[i5].addView(xt8Var, dve.e(-2, 60, 1));
+                this.D5.addView(this.E5[i5], dve.e(-1, -1, 87));
+                if (i5 == 1 || !getMessagesController().l5()) {
+                    s3(this.E5[i5], 1.0f);
+                }
+                i5++;
+                r0 = 0;
+                i4 = 2;
+                b = 19;
+            }
+        }
+        TLRPC.ChatFull chatFull2 = this.v2;
+        ArrayList arrayList = (chatFull2 == null || (chatParticipants = chatFull2.participants) == null || chatParticipants.participants.size() <= 5) ? null : this.D2;
+        if (this.x1) {
+            lm0Var = lm0Var2;
+            i = 6;
+        } else if (this.t1 && (((userFull = this.w2) != null && userFull.stargifts_count > 0) || ((chatFull = this.v2) != null && chatFull.stargifts_count > 0))) {
+            this.w1 = true;
+            lm0Var = lm0Var2;
+            i = 14;
+        } else if (this.r1) {
+            lm0Var = lm0Var2;
+            i = 10;
+        } else {
+            lm0Var = lm0Var2;
+            i = arrayList != null ? 7 : -1;
+        }
+        P1(context);
+        lm0 lm0Var3 = lm0Var;
+        rla rlaVar = this.R;
+        TLRPC.UserFull userFull3 = this.w2;
+        long j2 = j;
+        vt8 vt8Var2 = new vt8(this, context, j2, rlaVar, userFull3 != null ? userFull3.common_chats_count : 0, this.D2, this.v2, userFull3, i, this.y1, this, this, this.A0, getBaseSimpleGlass().c);
+        this.O = vt8Var2;
+        vt8Var2.setLayoutParams(new ja9(-1, -1));
+        byte b3 = 4;
+        byte b4 = 3;
+        if (this.e1 == 0 || this.r0 == null || this.s1) {
+            this.c0 = new jx8(context);
+            yu8 yu8Var = new yu8(context);
+            this.d0 = yu8Var;
+            this.c0.setTrailingView(yu8Var);
+            fv8 fv8Var = this.T5;
+            if (fv8Var != null) {
+                this.c0.setGlassFactory(fv8Var.c);
+            }
+            this.d0.setOnClickListener(new ur8(this, (byte) 2));
+            this.c0.setColor(this.s6);
+            TLRPC.UserFull userFull4 = this.w2;
+            if (userFull4 != null && (document = userFull4.saved_music) != null) {
+                this.c0.setMusicDocument(document);
+            }
+            this.c0.setOnClickListener(new ur8(this, b4));
+            this.a0 = new pr8(context, hm.L(74.0f));
+            q3();
+            r13 = 0;
+            e4(false);
+            this.a0.setOnActionClickListener(new qr8(this, b3));
+        } else {
+            r13 = 0;
+        }
+        loa v = this.simpleActionBar.v();
+        if (this.e1 == getUserConfig().n && !this.s1 && rw2.r(this.currentAccount).v(7) == null) {
+            rw2.r(this.currentAccount).C();
+        }
+        if (this.r0 != null && !this.s1) {
+            moa a = v.a(32, R.drawable.outline_header_search);
+            a.M();
+            a.K(new q20(this, (byte) 19));
+            this.U0 = a;
+            a.setContentDescription(nd6.L0(2131745455));
+            this.U0.setSearchFieldHint(nd6.L0(2131745455));
+            this.O.getSearchItem().setVisibility(8);
+            if (this.O.getSearchOptionsItem() != null) {
+                this.O.getSearchOptionsItem().setVisibility(8);
+            }
+            if (this.O.getSaveItem() != null) {
+                this.O.getSaveItem().setVisibility(8);
+            }
+            if (this.n1) {
+                this.U0.setVisibility(8);
+            }
+        }
+        moa a2 = v.a(16, R.drawable.profile_video);
+        this.R0 = a2;
+        a2.setContentDescription(nd6.L0(2131743234));
+        if (this.f1 != 0) {
+            this.Q0 = v.a(15, R.drawable.msg_voicechat2);
+            boolean W = de2.W(this.F2);
+            moa moaVar = this.Q0;
+            if (W) {
+                moaVar.setContentDescription(nd6.L0(2131743067));
+            } else {
+                moaVar.setContentDescription(nd6.L0(2131742926));
+            }
+        } else {
+            moa a3 = v.a(15, R.drawable.call);
+            this.Q0 = a3;
+            a3.setContentDescription(nd6.L0(2131752583));
+        }
+        if (this.s1) {
+            moa a4 = v.a(41, R.drawable.group_edit_profile);
+            this.S0 = a4;
+            a4.setContentDescription(nd6.L0(2131751268));
+        } else {
+            moa a5 = v.a(12, R.drawable.group_edit_profile);
+            this.S0 = a5;
+            a5.setContentDescription(nd6.L0(2131751268));
+        }
+        moa a6 = v.a(10, R.drawable.ic_ab_other);
+        this.T0 = a6;
+        a6.setSubMenuDelegate(new ci4((Object) this, (byte) 28));
+        ImageView imageView = new ImageView(context);
+        this.Y0 = imageView;
+        asb.s(imageView, brb.v8, this.A0, PorterDuff.Mode.MULTIPLY);
+        hm.Q3(0.8f, this.Y0, r13, r13);
+        this.Y0.setImageResource(R.drawable.msg_mini_autodelete_timer);
+        this.T0.addView(this.Y0, dve.d(12, 12.0f, 19, 8.0f, 2.0f, 0.0f, 0.0f));
+        this.T0.setContentDescription(nd6.L0(2131754834));
+        this.T0.L(lm0Var3, swd.h(this.resourceProvider));
+        if (this.a == null || this.r0 == null) {
+            i2 = -1;
+            obj = null;
+        } else {
+            int K0 = this.c.K0();
+            View m = this.c.m(K0);
+            if (m != null) {
+                m.getTop();
+                this.a.getPaddingTop();
+            } else {
+                K0 = -1;
+            }
+            i2 = K0;
+            obj = this.s.getTag();
+        }
+        M1(r13);
+        this.d = new lu8(this, context);
+        this.e = new uu8(this, context);
+        rc0 rc0Var = new rc0();
+        this.q0 = rc0Var;
+        rc0Var.p = 2.3809524f;
+        rc0Var.l = true;
+        this.fragmentView.setWillNotDraw(r13);
+        tt8 tt8Var = (tt8) this.fragmentView;
+        this.x5 = tt8Var;
+        tt8Var.setClipChildren(r13);
+        os8 os8Var = new os8(this, context, this.A0);
+        this.a = os8Var;
+        os8Var.setLegacySections(r13);
+        this.a.t1();
+        os8 os8Var2 = this.a;
+        os8Var2.getClass();
+        os8Var2.setSectionsOverscanTop(org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + hm.m);
+        os8 os8Var3 = this.a;
+        int i6 = brb.a7;
+        asb.h(i6, this.A0, os8Var3);
+        this.a.setVerticalScrollBarEnabled(r13);
+        okc okcVar = new okc(this.a, (ViewGroup) this.fragmentView, new be5(this, (byte) 1));
+        okcVar.h = true;
+        ps8 ps8Var = new ps8(this);
+        this.a.setItemAnimator(ps8Var);
+        ps8Var.e = (short) 320;
+        ps8Var.d = (short) 320;
+        ps8Var.c = (short) 320;
+        ps8Var.m = r13;
+        ps8Var.C = r13;
+        r53 r53Var2 = r53.h;
+        ps8Var.o(r53Var2);
+        this.a.setClipToPadding(r13);
+        this.a.setClipChildren(r13);
+        this.a.setHideIfEmpty(r13);
+        qs8 qs8Var = new qs8(this);
+        this.c = qs8Var;
+        qs8Var.i1(1);
+        qs8 qs8Var2 = this.c;
+        qs8Var2.r = r13;
+        this.a.setLayoutManager(qs8Var2);
+        this.a.setGlowColor(r13);
+        this.a.setAdapter(this.d);
+        frameLayout.addView(this.a, dve.e(-1, -1, 51));
+        this.a.setOnItemClickListener(new qt0((Object) this, (Object) context, j2, (byte) 6));
+        this.a.setOnItemLongClickListener(new ts8(this, context));
+        if (this.r1 || this.t1 || this.x1) {
+            i4();
+            I();
+            this.y6 = true;
+            this.w6 = this.S4;
+            this.x6 = r13;
+        }
+        byte b5 = 27;
+        if (this.U0 != null) {
+            u99 u99Var = new u99(context);
+            this.b = u99Var;
+            u99Var.setVerticalScrollBarEnabled(r13);
+            this.b.setLayoutManager(new v66(1, r13));
+            asb.H(this.b, brb.e8, this.A0);
+            this.b.setAdapter(this.e);
+            this.b.setItemAnimator(null);
+            this.b.setVisibility(8);
+            this.b.setLayoutAnimation(null);
+            asb.h(brb.d6, this.A0, this.b);
+            frameLayout.addView(this.b, dve.e(-1, -1, 51));
+            this.b.setOnItemClickListener(new mh4(this, b5));
+            this.b.setOnItemLongClickListener(new qr8(this, (byte) 5));
+            this.b.setOnScrollListener(new us8(this, r13));
+            this.b.r1(1, true);
+            v5b v5bVar = new v5b(context);
+            this.P = v5bVar;
+            v5bVar.setAnimateLayoutChange(true);
+            this.P.e.setVisibility(8);
+            this.P.setVisibility(8);
+            frameLayout.addView(this.P);
+            this.e.G();
+        }
+        byte b6 = 29;
+        if (this.E1 != 0) {
+            TLRPC.Chat N0 = getMessagesController().N0(Long.valueOf(this.E1));
+            if (this.H2 == null) {
+                TLRPC.TL_channels_getParticipant tL_channels_getParticipant = new TLRPC.TL_channels_getParticipant();
+                tL_channels_getParticipant.channel = ye7.j1(N0);
+                r53Var = r53Var2;
+                tL_channels_getParticipant.participant = getMessagesController().k1(this.e1);
+                getConnectionsManager().sendRequest(tL_channels_getParticipant, new bs8(this, (byte) 4));
+            } else {
+                r53Var = r53Var2;
+            }
+            b6 b6Var = new b6(context, b6);
+            b6Var.setWillNotDraw(r13);
+            b6Var.setPadding(r13, r13, r13, hm.n);
+            frameLayout.addView(b6Var, dve.a(-1.0f, (hm.n / hm.p) + 51.0f, 83));
+            b6Var.setOnClickListener(new qx5(this, N0, b5));
+            TextView textView = new TextView(context);
+            asb.X(textView, brb.p7, this.A0);
+            textView.setTextSize(1, 15.0f);
+            textView.setGravity(17);
+            textView.setTypeface(hm.o());
+            textView.setText(nd6.L0(2131753689));
+            b6Var.addView(textView, dve.d(-2, -2.0f, 17, 0.0f, 1.0f, 0.0f, 0.0f));
+            this.a.setPadding(r13, e2(), r13, hm.L(48.0f));
+            this.a.setBottomGlowOffset(hm.L(48.0f));
+        } else {
+            r53Var = r53Var2;
+            this.a.setPadding(r13, e2(), r13, r13);
+        }
+        xu8 xu8Var = new xu8(this, context);
+        this.d1 = xu8Var;
+        xu8Var.a(this.s6, r13);
+        this.d1.setBackgroundColor(getThemedColor(i6));
+        frameLayout.addView(this.d1);
+        zn znVar = new zn(context);
+        this.e0 = znVar;
+        znVar.setPivotX(hm.L(30.0f));
+        this.e0.setPivotY(hm.L(30.0f));
+        this.Y = new a46((byte) 16, context, this);
+        this.Z = new su((byte) 23, context, (Object) this);
+        ImageReceiver imageReceiver = new ImageReceiver(this.Z);
+        this.C5 = imageReceiver;
+        imageReceiver.q0(hm.L(11.0f));
+        hm.Q3(1.0f, this.Z, true, r13);
+        this.Z.setClipChildren(r13);
+        frameLayout.addView(this.Z, dve.d(-1, -1.0f, 8388611, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.Y.setPivotX(0.0f);
+        this.Y.setPivotY(0.0f);
+        ax8 ax8Var = new ax8(context);
+        this.u0 = ax8Var;
+        ax8Var.addView(this.Y, dve.e(100, 100, 51));
+        this.Z.addView(this.u0, dve.c(-1.0f, -1));
+        xs8 xs8Var = new xs8(context);
+        this.f0 = xs8Var;
+        xs8Var.v(Y1());
+        this.f0.getImageReceiver().x0 = true;
+        this.f0.setRoundRadiusForExpand(n2());
+        this.f0.setPivotX(0.0f);
+        this.f0.setPivotY(0.0f);
+        this.Y.addView(this.f0, dve.c(-1.0f, -1));
+        this.f0.setOnClickListener(new ur8(this, (byte) 9));
+        this.f0.setHasStories(P2());
+        this.f0.setOnLongClickListener(new zt(this, (byte) 11));
+        pd5 pd5Var = new pd5(this, context);
+        this.h0 = pd5Var;
+        pd5Var.setSize(hm.L(26.0f));
+        this.h0.setProgressColor(-1);
+        this.h0.setNoProgress(r13);
+        this.Y.addView(this.h0, dve.c(-1.0f, -1));
+        ImageView imageView2 = new ImageView(context);
+        this.i0 = imageView2;
+        imageView2.setPadding(hm.L(10.0f), hm.L(10.0f), hm.L(5.0f), hm.L(5.0f));
+        ImageView imageView3 = this.i0;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView3.setScaleType(scaleType);
+        this.i0.setAlpha(0.0f);
+        this.i0.setScaleX(0.85f);
+        this.i0.setScaleY(0.85f);
+        ImageView imageView4 = this.i0;
+        tvb tvbVar = new tvb(context, null);
+        this.m0 = tvbVar;
+        imageView4.setImageDrawable(tvbVar);
+        this.i0.setTranslationY(-1.0f);
+        frameLayout.addView(this.i0, dve.e(34, 34, 51));
+        ImageView imageView5 = new ImageView(context);
+        this.j0 = imageView5;
+        imageView5.setScaleType(scaleType);
+        this.j0.setAlpha(0.0f);
+        this.j0.setImageDrawable(new tl0());
+        frameLayout.addView(this.j0, dve.e(16, 16, 51));
+        ImageView imageView6 = new ImageView(context);
+        this.k0 = imageView6;
+        imageView6.setImageResource(R.drawable.star_small_outline);
+        asb.s(this.k0, brb.s8, this.A0, PorterDuff.Mode.SRC_IN);
+        this.k0.setAlpha(0.0f);
+        this.k0.setScaleY(0.0f);
+        this.k0.setScaleX(0.0f);
+        frameLayout.addView(this.k0, dve.e(20, 20, 51));
+        ImageView imageView7 = new ImageView(context);
+        this.l0 = imageView7;
+        imageView7.setImageResource(R.drawable.star_small_inner);
+        this.l0.setAlpha(0.0f);
+        this.l0.setScaleY(0.0f);
+        this.l0.setScaleX(0.0f);
+        frameLayout.addView(this.l0, dve.e(20, 20, 51));
+        k4();
+        F3(r13, r13);
+        ys8 ys8Var = this.o0;
+        if (ys8Var != null) {
+            ys8Var.K();
+        }
+        lv8 lv8Var = this.n0;
+        if (lv8Var != null) {
+            lv8Var.c();
+        }
+        this.N = new mu8(this, context);
+        lv8 lv8Var2 = new lv8(context);
+        this.n0 = lv8Var2;
+        lv8Var2.setSize(Y1());
+        long j3 = this.e1;
+        if (j3 == 0) {
+            j3 = -this.f1;
+        }
+        org.telegram.ui.ActionBar.a aVar = this.actionBar;
+        os8 os8Var4 = this.a;
+        xs8 xs8Var2 = this.f0;
+        getClassGuid();
+        int i7 = i2;
+        this.o0 = new ys8(this, context, j3, aVar, os8Var4, xs8Var2, this.N, this.n0);
+        if (this.e1 != getUserConfig().n && (userFull2 = this.w2) != null) {
+            this.y5 = userFull2.profile_photo == null ? 0.0f : 1.0f;
+        }
+        if (!this.q1) {
+            this.o0.setChatInfo(this.v2);
+        }
+        this.Z.addView(this.o0);
+        this.Z.addView(this.n0, dve.c(138.0f, -1));
+        this.Z.addView(this.N);
+        pr8 pr8Var = this.a0;
+        if (pr8Var != null) {
+            this.Z.addView(pr8Var, dve.c(-1.0f, -1));
+        }
+        jx8 jx8Var = this.c0;
+        if (jx8Var != null) {
+            this.Z.addView(jx8Var, dve.c(-1.0f, -1));
+            this.Z.addView(this.d0, dve.c(-1.0f, -1));
+        }
+        this.f0.setAvatarsViewPager(this.o0);
+        nu8 nu8Var = new nu8(this, context);
+        this.p0 = nu8Var;
+        this.Z.addView(nu8Var, dve.c(-1.0f, -1));
+        frameLayout.addView(this.actionBar);
+        nt1 nt1Var = new nt1((byte) 3, context, this);
+        this.f = nt1Var;
+        nt1Var.setTextColor(getThemedColor(brb.mi));
+        this.f.setPadding(r13, hm.L(6.0f), r13, hm.L(4.0f));
+        this.f.setTextSizePx(hm.L(17.5f));
+        this.f.setGravity(3);
+        this.f.setTypeface(hm.o());
+        this.f.setLeftDrawableTopPadding(-hm.L(1.3f));
+        this.f.setPivotX(0.0f);
+        this.f.setPivotY(0.0f);
+        this.f.setScrollNonFitText(true);
+        this.f.setFocusable(true);
+        this.f.setEllipsizeByGradient(true);
+        this.Z.addView(this.f, dve.d(-2, -2.0f, 51, 109.0f, -6.0f, 0.0f, 0.0f));
+        zs8 zs8Var = new zs8(this, context);
+        this.r = zs8Var;
+        zs8Var.setEllipsizeByGradient(true);
+        this.r.setTextColor(B1(getThemedColor(brb.B8), null));
+        this.r.setTextSizePx(hm.L(13.5f));
+        this.r.setGravity(3);
+        this.r.setPivotX(hm.L(8.0f));
+        this.r.setPivotY(hm.L(8.0f));
+        this.r.setPadding(hm.L(4.0f), hm.L(2.0f), hm.L(4.0f), hm.L(2.0f));
+        this.r.setFocusable(true);
+        this.Z.addView(this.r, dve.d(-2, -2.0f, 51, 105.0f, -2.0f, 4.0f, 0.0f));
+        J1();
+        this.Z.addView(this.e0);
+        eya eyaVar = new eya(context);
+        this.T = eyaVar;
+        eyaVar.setLayoutParams(dve.d(32, 32.0f, 3, 103.0f, -2.0f, 0.0f, 0.0f));
+        this.T.setResourcesProvider(this.A0);
+        K1();
+        this.T.setDelegate(new qr8(this, (byte) 7));
+        this.T.setOnClickListener(new ur8(this, (byte) 10));
+        TLRPC.UserFull userFull5 = this.w2;
+        if (userFull5 != null) {
+            this.T.set(userFull5.stars_rating);
+        }
+        this.Z.addView(this.T);
+        this.v0 = new at8(this, context, this.currentAccount, a(), this.q1, this.Y, this.f0, this.A0, context);
+        l4(r13);
+        TLRPC.UserFull userFull6 = this.w2;
+        if (userFull6 != null) {
+            this.v0.setStories(userFull6.stories);
+        } else {
+            TLRPC.ChatFull chatFull3 = this.v2;
+            if (chatFull3 != null) {
+                this.v0.setStories(chatFull3.stories);
+            }
+        }
+        xs8 xs8Var3 = this.f0;
+        if (xs8Var3 != null) {
+            xs8Var3.setHasStories(P2());
+        }
+        this.Z.addView(this.v0, dve.c(-1.0f, -1));
+        ww8 ww8Var = new ww8(context, this.currentAccount, a(), this.Y);
+        this.w0 = ww8Var;
+        this.Z.addView(ww8Var, (int) r13, dve.c(-1.0f, -1));
+        byte b7 = 1;
+        h4(true);
+        t49 t49Var = new t49(context);
+        this.s = t49Var;
+        if (this.a0 != null) {
+            t49Var.setVisibility(8);
+        }
+        q4();
+        if (this.e1 == 0) {
+            this.s.setImageResource(R.drawable.profile_discuss);
+            this.s.setContentDescription(nd6.L0(2131743175));
+        } else if (this.r0 != null) {
+            this.V = new q49(R.raw.camera_outline, hm.L(56.0f), hm.L(56.0f), false, null);
+            this.W = new q49(R.raw.camera_outline, hm.L(42.0f), hm.L(42.0f), false, null);
+            pr8 pr8Var2 = this.a0;
+            if (pr8Var2 != null) {
+                pr8Var2.e();
+                this.a0.a();
+                this.a0.b();
+                this.a0.c();
+                pr8 pr8Var3 = this.a0;
+                if (pr8Var3.G) {
+                    pr8Var3.G = r13;
+                    pr8Var3.d();
+                }
+            } else {
+                this.s.setAnimation(this.V);
+                this.s.setContentDescription(nd6.L0(2131754901));
+                this.s.setPadding(hm.L(2.0f), r13, r13, hm.L(2.0f));
+            }
+        } else {
+            pr8 pr8Var4 = this.a0;
+            if (pr8Var4 != 0) {
+                pr8Var4.o(r13, true);
+            }
+            this.s.setImageResource(R.drawable.profile_newmsg);
+            this.s.setContentDescription(nd6.L0(2131754814));
+        }
+        this.s.setScaleType(scaleType);
+        frameLayout.addView(this.s, dve.d(60, 60.0f, 53, 0.0f, 0.0f, 16.0f, 0.0f));
+        this.s.setOnClickListener(new ur8(this, (byte) 11));
+        Q2(r13);
+        if (i7 != -1 && obj != null) {
+            this.s.setTag(Integer.valueOf((int) r13));
+            this.s.setScaleX(0.2f);
+            this.s.setScaleY(0.2f);
+            this.s.setAlpha(0.0f);
+        }
+        this.a.setOnScrollListener(new us8(this, b7));
+        UndoView undoView = new UndoView(context, null, r13, this.A0);
+        this.M = undoView;
+        frameLayout.addView(undoView, dve.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.k2 = ofFloat;
+        ofFloat.addUpdateListener(new ds8(this, (byte) 3));
+        this.k2.setInterpolator(r53Var);
+        this.k2.addListener(new bt8(this, r13));
+        i4();
+        V();
+        ei5 ei5Var = new ei5(getContext(), 3);
+        ei5Var.q(true);
+        ei5Var.h = hm.L(310.0f);
+        ei5Var.d = 2300L;
+        ei5Var.U = true;
+        ei5Var.e = true;
+        ei5Var.n(11.0f, 6.0f, 11.0f, 7.0f);
+        ei5Var.v0 = hm.L(4.0f);
+        this.X = ei5Var;
+        ei5Var.setPadding(hm.L(8.0f), r13, hm.L(8.0f), r13);
+        this.X.l(getBaseSimpleGlass().c);
+        frameLayout.addView(this.X, dve.e(-1, op7.f2, 55));
+        this.O.setForwardRestrictedHint(this.X);
+        ct8 ct8Var = new ct8(this, (ViewGroup) getParentActivity().getWindow().getDecorView(), frameLayout);
+        this.e5 = ct8Var;
+        ct8Var.E = new et8(this, (byte) r13);
+        this.o0.setPinchToZoomHelper(ct8Var);
+        this.y0.setAlpha(r13);
+        this.z0.setColor(getThemedColor(brb.i6));
+        n4();
+        tb tbVar = new tb((byte) 29, context, this);
+        this.U = tbVar;
+        int i8 = brb.d6;
+        tbVar.setForeground(new ColorDrawable(co2.p(getThemedColor(i8), 100)));
+        this.U.setFocusable((boolean) r13);
+        this.U.setImportantForAccessibility(2);
+        this.U.setOnClickListener(new ur8(this, r13));
+        this.U.setVisibility(8);
+        this.U.setFitsSystemWindows(true);
+        this.x5.addView(this.U, dve.c(-1.0f, -1));
+        O1();
+        if (this.s1) {
+            i3 = 87;
+            this.x5.addView(this.D5, dve.e(-1, 60, 87));
+        } else {
+            i3 = 87;
+        }
+        pr8 pr8Var5 = this.a0;
+        if (pr8Var5 != null && pr8Var5.k()) {
+            ImageView imageView8 = new ImageView(context);
+            this.P0 = imageView8;
+            imageView8.setScaleType(scaleType);
+            this.P0.setImageResource(R.drawable.call);
+            this.P0.setVisibility(8);
+            FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(hm.L(48.0f), org.telegram.ui.ActionBar.a.getCurrentActionBarHeight());
+            layoutParams.topMargin = this.actionBar.getOccupyStatusBar() ? hm.m : r13;
+            layoutParams.setMarginEnd(layoutParams.width);
+            layoutParams.gravity = 8388613;
+            frameLayout.addView(this.P0, layoutParams);
+        }
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.J5 = frameLayout2;
+        asb.h(i8, this.A0, frameLayout2);
+        View view = new View(context);
+        asb.h(brb.d7, this.A0, view);
+        this.J5.addView(view, dve.d(-1, 1.0f / hm.p, 55, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.K5 = new c61(context, this.A0);
+        this.K5.h(nd6.L0(2131745642), r13);
+        this.J5.addView(this.K5, dve.d(-1, 48.0f, op7.D1, 10.0f, (1.0f / hm.p) + 10.0f, 10.0f, 10.0f));
+        this.K5.setOnClickListener(new ur8(this, b7));
+        this.J5.setVisibility(8);
+        this.J5.setTranslationY(hm.L(69.0f));
+        this.x5.addView(this.J5, dve.e(-1, -2, i3));
+        this.X6 = new eh0(this, okcVar, (byte) 8);
+        E3();
+        View view2 = this.fragmentView;
+        qr8 qr8Var = new qr8(this, (byte) 3);
+        WeakHashMap weakHashMap = lkc.a;
+        dkc.i(view2, qr8Var);
+        return this.fragmentView;
+    }
+
+    @Override // oka
+    public final u99 d() {
+        return this.a;
+    }
+
+    public final int d2() {
+        org.telegram.ui.ActionBar.a aVar = this.actionBar;
+        return org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + ((aVar == null || !aVar.getOccupyStatusBar()) ? 0 : hm.m);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:34:0x0079, code lost:
@@ -4718,8 +6149,8 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a3(boolean z) {
-        TLRPC.Chat M0;
+    public final void d3(boolean z) {
+        TLRPC.Chat N0;
         TLRPC.ChatPhoto chatPhoto;
         TLRPC.FileLocation fileLocation;
         TLRPC.VideoSize x;
@@ -4729,21 +6160,21 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         TLRPC.UserFull userFull;
         TLRPC.Photo photo;
         if (this.a.getScrollState() != 1 || z) {
-            jq8 jq8Var = this.o0;
-            int realPosition = jq8Var != null ? jq8Var.getRealPosition() : 0;
-            jq8 jq8Var2 = this.o0;
-            jn5 jn5Var = null;
-            jn5 G = jq8Var2 != null ? jq8Var2.G(realPosition) : null;
-            jq8 jq8Var3 = this.o0;
-            TLRPC.Photo F = jq8Var3 != null ? jq8Var3.F(realPosition) : null;
+            ys8 ys8Var = this.o0;
+            int realPosition = ys8Var != null ? ys8Var.getRealPosition() : 0;
+            ys8 ys8Var2 = this.o0;
+            ep5 ep5Var = null;
+            ep5 G = ys8Var2 != null ? ys8Var2.G(realPosition) : null;
+            ys8 ys8Var3 = this.o0;
+            TLRPC.Photo F = ys8Var3 != null ? ys8Var3.F(realPosition) : null;
             long j = this.e1;
-            vq8 vq8Var = this.q5;
+            kt8 kt8Var = this.v5;
             if (j == 0) {
-                if (this.f1 == 0 || (chatPhoto = (M0 = getMessagesController().M0(Long.valueOf(this.f1))).photo) == null || chatPhoto.photo_big == null) {
+                if (this.f1 == 0 || (chatPhoto = (N0 = getMessagesController().N0(Long.valueOf(this.f1))).photo) == null || chatPhoto.photo_big == null) {
                     return;
                 }
-                PhotoViewer.q0().T1(null, this, null);
-                TLRPC.ChatPhoto chatPhoto2 = M0.photo;
+                PhotoViewer.r0().T1(null, this, null);
+                TLRPC.ChatPhoto chatPhoto2 = N0.photo;
                 int i = chatPhoto2.dc_id;
                 if (i != 0) {
                     chatPhoto2.photo_big.dc_id = i;
@@ -4758,19 +6189,19 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                         F = photo2;
                     }
                 }
-                if (F != null && !F.video_sizes.isEmpty() && (x = xb4.x(1000, F.video_sizes)) != null) {
-                    jn5Var = jn5.j(x, F);
+                if (F != null && !F.video_sizes.isEmpty() && (x = ad4.x(1000, F.video_sizes)) != null) {
+                    ep5Var = ep5.j(x, F);
                 }
-                PhotoViewer.q0().m1(null, fileLocation3, G, jn5Var, null, null, null, 0, vq8Var, null, 0L, 0L, 0L, true, null, null);
+                PhotoViewer.r0().m1(null, fileLocation3, G, ep5Var, null, null, null, 0, kt8Var, null, 0L, 0L, 0L, true, null, null);
                 return;
             }
-            TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.e1));
-            TLRPC.UserProfilePhoto userProfilePhoto = X1.photo;
+            TLRPC.User Y1 = getMessagesController().Y1(Long.valueOf(this.e1));
+            TLRPC.UserProfilePhoto userProfilePhoto = Y1.photo;
             if (userProfilePhoto == null || userProfilePhoto.photo_big == null) {
                 return;
             }
-            PhotoViewer.q0().T1(null, this, null);
-            TLRPC.UserProfilePhoto userProfilePhoto2 = X1.photo;
+            PhotoViewer.r0().T1(null, this, null);
+            TLRPC.UserProfilePhoto userProfilePhoto2 = Y1.photo;
             int i2 = userProfilePhoto2.dc_id;
             if (i2 != 0) {
                 userProfilePhoto2.photo_big.dc_id = i2;
@@ -4793,115 +6224,656 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                 }
                 F = photo;
             }
-            if (F != null && !F.video_sizes.isEmpty() && (x2 = xb4.x(1000, F.video_sizes)) != null) {
-                jn5Var = jn5.j(x2, F);
+            if (F != null && !F.video_sizes.isEmpty() && (x2 = ad4.x(1000, F.video_sizes)) != null) {
+                ep5Var = ep5.j(x2, F);
             }
-            PhotoViewer.q0().m1(null, fileLocation4, G, jn5Var, null, null, null, 0, vq8Var, null, 0L, 0L, 0L, true, null, null);
+            PhotoViewer.r0().m1(null, fileLocation4, G, ep5Var, null, null, null, 0, kt8Var, null, 0L, 0L, 0L, true, null, null);
         }
     }
 
-    public final void a4() {
+    public final void d4() {
         if (this.c0 == null || this.r == null) {
             return;
         }
-        int currentActionBarHeight = org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hl.m : 0);
+        int currentActionBarHeight = org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hm.m : 0);
         boolean z = this.G1;
         if (z && this.J1 == 2 && this.Y != null) {
             this.c0.setAlpha(this.T1);
-            this.c0.f(hl.L(74.0f) + this.a.getMeasuredWidth(), X1() - hl.L(74.0f));
+            this.c0.f(hm.L(74.0f) + this.a.getMeasuredWidth(), Y1() - hm.L(74.0f));
             return;
         }
         if (z) {
             this.c0.setAlpha(this.T1);
         }
         float f = currentActionBarHeight;
-        float L = this.Q1 + f + hl.L(74.0f);
-        float min = Math.min(X1(), L - f);
-        this.c0.f(L - min, min - hl.L(74.0f));
+        float L = this.Q1 + f + hm.L(74.0f);
+        float min = Math.min(Y1(), L - f);
+        this.c0.f(L - min, min - hm.L(74.0f));
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // kp7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TLRPC.ChatParticipant chatParticipant;
+        lu8 lu8Var;
+        qm5 qm5Var;
+        TLRPC.ChatFull chatFull;
+        TLRPC.User Y1;
+        TLRPC.ChatFull chatFull2;
+        TLRPC.ChatFull chatFull3;
+        TLRPC.Chat chat;
+        os8 os8Var;
+        os8 os8Var2;
+        e99 e99Var;
+        byte b = 22;
+        if (i == op7.E5 || i == op7.q3) {
+            if (de2.R(ye7.t1(this.currentAccount).N0(Long.valueOf(this.f1)))) {
+                getMessagesController().P1().j(a(), new bn0(b), false, this.A0);
+                return;
+            }
+            return;
+        }
+        int i3 = 0;
+        r8 = false;
+        boolean z = false;
+        if (i == 2) {
+            int intValue = ((Integer) objArr[0]).intValue();
+            int i4 = ye7.t5;
+            Object[] objArr2 = ((intValue & 2) == 0 && (intValue & 1) == 0 && (intValue & 4) == 0 && (intValue & TLObject.FLAG_19) == 0) ? false : true;
+            if (this.e1 != 0) {
+                if (objArr2 != false) {
+                    h4(true);
+                }
+                if ((intValue & 1024) == 0 || (os8Var2 = this.a) == null || (e99Var = (e99) os8Var2.M(this.H3, false)) == null) {
+                    return;
+                }
+                this.d.t(e99Var, this.H3);
+                return;
+            }
+            if (this.f1 != 0) {
+                int i5 = intValue & TLObject.FLAG_13;
+                if (i5 != 0 || (intValue & 8) != 0 || (intValue & 16) != 0 || (intValue & 32) != 0 || (intValue & 4) != 0 || (524288 & intValue) != 0) {
+                    if (i5 != 0) {
+                        c4(true, false);
+                    } else {
+                        f4(true);
+                    }
+                    h4(true);
+                }
+                if (!objArr2 == true || (os8Var = this.a) == null) {
+                    return;
+                }
+                int childCount = os8Var.getChildCount();
+                for (int i6 = 0; i6 < childCount; i6++) {
+                    View childAt = this.a.getChildAt(i6);
+                    if (childAt instanceof xdc) {
+                        ((xdc) childAt).i(intValue);
+                    }
+                }
+                return;
+            }
+            return;
+        }
+        if (i == op7.g1) {
+            Long l = (Long) objArr[0];
+            if (this.v2 == null || (chat = this.F2) == null || chat.id != l.longValue()) {
+                return;
+            }
+            this.v2.online_count = ((Integer) objArr[1]).intValue();
+            f4(true);
+            h4(false);
+            return;
+        }
+        if (i == op7.N || i == op7.b1) {
+            M1(true);
+            return;
+        }
+        if (i == op7.a0) {
+            if (this.j1) {
+                hm.c3(new lr8(this, objArr, (byte) 8));
+                return;
+            }
+            return;
+        }
+        if (i == op7.Y) {
+            TLRPC.EncryptedChat encryptedChat = (TLRPC.EncryptedChat) objArr[0];
+            TLRPC.EncryptedChat encryptedChat2 = this.E2;
+            if (encryptedChat2 == null || encryptedChat.id != encryptedChat2.id) {
+                return;
+            }
+            this.E2 = encryptedChat;
+            c4(false, false);
+            h44 h44Var = this.Y1;
+            if (h44Var != null) {
+                h44Var.i();
+                return;
+            }
+            return;
+        }
+        if (i == op7.g0) {
+            boolean z2 = this.k1;
+            boolean z3 = getMessagesController().x0.indexOfKey(this.e1) >= 0;
+            this.k1 = z3;
+            if (z2 != z3) {
+                M1(true);
+                c4(false, false);
+                return;
+            }
+            return;
+        }
+        if (i == op7.v2) {
+            Long l2 = (Long) objArr[0];
+            if (this.F2 != null) {
+                long longValue = l2.longValue();
+                TLRPC.Chat chat2 = this.F2;
+                if (longValue == chat2.id && de2.w(14, chat2)) {
+                    TLRPC.ChatFull O0 = ye7.t1(this.currentAccount).O0(l2.longValue());
+                    if (O0 != null) {
+                        TLRPC.ChatFull chatFull4 = this.v2;
+                        if (chatFull4 != null) {
+                            O0.participants = chatFull4.participants;
+                        }
+                        this.v2 = O0;
+                    }
+                    vt8 vt8Var = this.O;
+                    if (vt8Var != null) {
+                        vt8Var.setChatInfo(this.v2);
+                    }
+                    TLRPC.ChatFull chatFull5 = this.v2;
+                    if (chatFull5 != null) {
+                        TLRPC.InputGroupCall inputGroupCall = chatFull5.call;
+                        boolean z4 = this.p1;
+                        if (inputGroupCall != null ? z4 : !z4) {
+                            M1(false);
+                        }
+                    }
+                    at8 at8Var = this.v0;
+                    if (at8Var != null && (chatFull3 = this.v2) != null) {
+                        at8Var.setStories(chatFull3.stories);
+                    }
+                    ww8 ww8Var = this.w0;
+                    if (ww8Var != null) {
+                        ww8Var.a();
+                    }
+                    xs8 xs8Var = this.f0;
+                    if (xs8Var != null) {
+                        xs8Var.setHasStories(P2());
+                    }
+                    if (l2.longValue() != 0) {
+                        boolean z5 = f21.a;
+                        r7 = (getMessagesController().O3() || (chatFull2 = this.v2) == null || !chatFull2.stargifts_available) ? false : true;
+                        this.T0.Q(38, r7);
+                        pr8 pr8Var = this.a0;
+                        if (pr8Var != null) {
+                            pr8Var.o(3, r7);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        if (i == op7.T) {
+            TLRPC.ChatFull chatFull6 = (TLRPC.ChatFull) objArr[0];
+            if (this.e1 != 0 && (Y1 = getMessagesController().Y1(Long.valueOf(this.e1))) != null && chatFull6.id == Y1.linked_community_id) {
+                c4(true, false);
+            }
+            TLRPC.Chat chat3 = this.F2;
+            if (chat3 != null && chatFull6.id == chat3.linked_community_id) {
+                c4(true, false);
+            }
+            if (chatFull6.id == this.f1) {
+                boolean booleanValue = ((Boolean) objArr[2]).booleanValue();
+                TLRPC.ChatFull chatFull7 = this.v2;
+                if ((chatFull7 instanceof TLRPC.TL_channelFull) && chatFull6.participants == null) {
+                    chatFull6.participants = chatFull7.participants;
+                }
+                Object[] objArr3 = chatFull7 == null && (chatFull6 instanceof TLRPC.TL_channelFull);
+                this.v2 = chatFull6;
+                if (this.m1 == 0) {
+                    long j = chatFull6.migrated_from_chat_id;
+                    if (j != 0) {
+                        this.m1 = -j;
+                        getMediaDataController().f0(0, this.classGuid, this.m1, this.g1, true);
+                    }
+                }
+                V1();
+                ys8 ys8Var = this.o0;
+                if (ys8Var != null && !this.q1) {
+                    ys8Var.setChatInfo(this.v2);
+                }
+                c4(true, false);
+                TLRPC.Chat N0 = getMessagesController().N0(Long.valueOf(this.f1));
+                if (N0 != null) {
+                    this.F2 = N0;
+                    M1(true);
+                }
+                h44 h44Var2 = this.Y1;
+                if (h44Var2 != null) {
+                    h44Var2.i();
+                }
+                if (this.F2.megagroup && (objArr3 != false || !booleanValue)) {
+                    b2(true);
+                }
+                L3();
+                n4();
+                at8 at8Var2 = this.v0;
+                if (at8Var2 != null && (chatFull = this.v2) != null) {
+                    at8Var2.setStories(chatFull.stories);
+                }
+                ww8 ww8Var2 = this.w0;
+                if (ww8Var2 != null) {
+                    ww8Var2.a();
+                }
+                xs8 xs8Var2 = this.f0;
+                if (xs8Var2 != null) {
+                    xs8Var2.setHasStories(P2());
+                }
+                vt8 vt8Var2 = this.O;
+                if (vt8Var2 != null) {
+                    vt8Var2.setChatInfo(this.v2);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        if (i == op7.s) {
+            removeSelfFromStack(true);
+            return;
+        }
+        if (i == op7.u) {
+            long longValue2 = ((Long) objArr[0]).longValue();
+            boolean booleanValue2 = ((Boolean) objArr[1]).booleanValue();
+            if (longValue2 == a() && (qm5Var = this.parentLayout) != null && qm5Var.getFragmentStack().contains(this)) {
+                if (booleanValue2 || this.parentLayout.getLastFragment() != this) {
+                    if (this.parentLayout.getLastFragment() == this) {
+                        finishFragment();
+                        return;
+                    } else {
+                        removeSelfFromStack(true);
+                        return;
+                    }
+                }
+                return;
+            }
+            return;
+        }
+        if (i == op7.D0) {
+            TL_bots.BotInfo botInfo = (TL_bots.BotInfo) objArr[0];
+            if (botInfo.user_id == this.e1) {
+                this.G2 = botInfo;
+                c4(false, false);
+                return;
+            }
+            return;
+        }
+        byte b2 = 20;
+        if (i == op7.E0) {
+            if (((Long) objArr[0]).longValue() == this.e1) {
+                TLRPC.UserFull userFull = (TLRPC.UserFull) objArr[1];
+                this.w2 = userFull;
+                eya eyaVar = this.T;
+                if (eyaVar != null) {
+                    eyaVar.set(userFull.stars_rating);
+                }
+                at8 at8Var3 = this.v0;
+                if (at8Var3 != null) {
+                    at8Var3.setStories(this.w2.stories);
+                }
+                ww8 ww8Var3 = this.w0;
+                if (ww8Var3 != null) {
+                    ww8Var3.a();
+                }
+                xs8 xs8Var3 = this.f0;
+                if (xs8Var3 != null) {
+                    xs8Var3.setHasStories(P2());
+                }
+                vt8 vt8Var3 = this.O;
+                if (vt8Var3 != null) {
+                    vt8Var3.setUserInfo(this.w2);
+                }
+                if (this.r0 != null) {
+                    if (this.d != null && !TextUtils.equals(this.w2.about, this.A2)) {
+                        this.d.g(this.X2);
+                    }
+                    if (this.s1) {
+                        c4(false, false);
+                    }
+                } else {
+                    if (this.G1 || this.L0) {
+                        this.I1 = true;
+                    } else {
+                        M1(true);
+                    }
+                    c4(false, false);
+                    vt8 vt8Var4 = this.O;
+                    if (vt8Var4 != null) {
+                        vt8Var4.setCommonGroupsCount(this.w2.common_chats_count);
+                        V();
+                        rla rlaVar = this.R;
+                        if (rlaVar == null || rlaVar.E) {
+                            resumeDelayedFragmentAnimation();
+                            Q2(true);
+                        }
+                    }
+                }
+                L3();
+                n4();
+                if (this.x2 == null && !u2()) {
+                    iv8 iv8Var = new iv8(this.currentAccount);
+                    this.x2 = iv8Var;
+                    w76 w76Var = new w76(this, (byte) 19);
+                    if (iv8Var.c) {
+                        w76Var.run();
+                    } else {
+                        iv8Var.h.add(w76Var);
+                    }
+                    this.x2.b(this.w2);
+                }
+                if (!u2()) {
+                    zu8 zu8Var = this.z2;
+                    zu8 c = zu8.c(this.currentAccount, this.w2, zu8Var);
+                    this.z2 = c;
+                    this.y2 = c != zu8Var;
+                    if (c != null) {
+                        w76 w76Var2 = new w76(this, b2);
+                        if (c.b) {
+                            w76Var2.run();
+                        } else {
+                            c.h.add(w76Var2);
+                        }
+                    }
+                }
+                if (this.T0 != null) {
+                    boolean p2 = p2();
+                    moa moaVar = this.T0;
+                    if (p2) {
+                        moaVar.S(44);
+                    } else {
+                        moaVar.u(44);
+                    }
+                    TLRPC.UserFull userFull2 = this.w2;
+                    if (!userFull2.noforwards_my_enabled && !userFull2.noforwards_peer_enabled) {
+                        z = true;
+                    }
+                    this.T0.Q(46, z);
+                    this.T0.Q(47, !z);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        if (i == op7.k0) {
+            return;
+        }
+        if (i == 1) {
+            if (((Boolean) objArr[2]).booleanValue() || a() != ((Long) objArr[0]).longValue()) {
+                return;
+            }
+            ArrayList arrayList = (ArrayList) objArr[1];
+            for (int i7 = 0; i7 < arrayList.size(); i7++) {
+                s67 s67Var = (s67) arrayList.get(i7);
+                if (this.E2 != null) {
+                    TLRPC.MessageAction messageAction = s67Var.k.action;
+                    if ((messageAction instanceof TLRPC.TL_messageEncryptedAction) && (messageAction.encryptedAction instanceof TLRPC.TL_decryptedMessageActionSetMessageTTL) && (lu8Var = this.d) != null) {
+                        lu8Var.f();
+                    }
+                }
+            }
+            return;
+        }
+        if (i == op7.l4) {
+            os8 os8Var3 = this.a;
+            if (os8Var3 != null) {
+                os8Var3.j1();
+                return;
+            }
+            return;
+        }
+        if (i == op7.A4) {
+            c4(false, false);
+            return;
+        }
+        if (i == op7.s1) {
+            int i8 = this.d3;
+            int i9 = this.b3;
+            int i10 = this.Z2;
+            i4();
+            lu8 lu8Var2 = this.d;
+            if (lu8Var2 != null) {
+                if (i8 == this.d3 && i9 == this.b3 && i10 == this.Z2) {
+                    return;
+                }
+                lu8Var2.f();
+                return;
+            }
+            return;
+        }
+        if (i == op7.t5) {
+            if (this.q1) {
+                h4(false);
+                return;
+            }
+            return;
+        }
+        if (i == op7.D1) {
+            uu8 uu8Var = this.e;
+            if (uu8Var != null) {
+                uu8Var.c = uu8.H(this);
+                this.e.w.clear();
+                this.e.J();
+                uu8 uu8Var2 = this.e;
+                uu8Var2.I(uu8Var2.E);
+                return;
+            }
+            return;
+        }
+        if (i == op7.c0) {
+            h4(false);
+            return;
+        }
+        if (i == op7.y5 || i == op7.I5) {
+            xs8 xs8Var4 = this.f0;
+            if (xs8Var4 != null) {
+                xs8Var4.setHasStories(P2());
+                this.f0.setRoundRadiusForExpand((int) hm.R1(n2(), 0.0f, this.l2));
+            }
+            at8 at8Var4 = this.v0;
+            if (at8Var4 != null) {
+                TLRPC.UserFull userFull3 = this.w2;
+                if (userFull3 != null) {
+                    at8Var4.setStories(userFull3.stories);
+                    return;
+                }
+                TLRPC.ChatFull chatFull8 = this.v2;
+                if (chatFull8 != null) {
+                    at8Var4.setStories(chatFull8.stories);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        if (i == op7.j3) {
+            moa moaVar2 = this.T0;
+            if (moaVar2 != null) {
+                TL_account.RequirementToContact Q2 = getMessagesController().Q2(this.e1);
+                if (Q2 != null && !(Q2 instanceof TL_account.requirementToContactEmpty)) {
+                    r7 = false;
+                }
+                moaVar2.Q(20, r7);
+            }
+            O3();
+            return;
+        }
+        if (i == op7.i5) {
+            O3();
+            return;
+        }
+        if (i == op7.z3) {
+            c4(false, false);
+            return;
+        }
+        if (i == op7.D3) {
+            c4(false, false);
+            return;
+        }
+        if (i == op7.b4) {
+            if (r2()) {
+                c4(false, false);
+                return;
+            }
+            return;
+        }
+        if (i == op7.E3) {
+            c4(false, false);
+            return;
+        }
+        if (i == op7.y1) {
+            if (a() == ((Long) objArr[0]).longValue()) {
+                qm5 qm5Var2 = this.parentLayout;
+                if (qm5Var2 == null || qm5Var2.getLastFragment() != this) {
+                    removeSelfFromStack();
+                    return;
+                } else {
+                    finishFragment();
+                    return;
+                }
+            }
+            return;
+        }
+        if (i == op7.g3) {
+            long longValue3 = ((Long) objArr[0]).longValue();
+            if (this.S4 >= 0 || longValue3 != a()) {
+                return;
+            }
+            i4();
+            V();
+            lu8 lu8Var3 = this.d;
+            if (lu8Var3 != null) {
+                lu8Var3.f();
+                return;
+            }
+            return;
+        }
+        if (i == op7.H3) {
+            if (((Long) objArr[0]).longValue() != a() || u2()) {
+                return;
+            }
+            if (this.S4 >= 0) {
+                vt8 vt8Var5 = this.O;
+                if (vt8Var5 != null) {
+                    vt8Var5.N1(true);
+                    return;
+                }
+                return;
+            }
+            i4();
+            V();
+            lu8 lu8Var4 = this.d;
+            if (lu8Var4 != null) {
+                lu8Var4.f();
+            }
+            hm.c3(new w76(this, (byte) 21));
+            return;
+        }
+        if (i == op7.X3) {
+            if (((Long) objArr[0]).longValue() != a() || this.e1 <= 0) {
+                return;
+            }
+            TLRPC.UserFull Z1 = getMessagesController().Z1(this.e1);
+            if (Z1 != null) {
+                this.w2 = Z1;
+            }
+            i4();
+            V();
+            os8 os8Var4 = this.a;
+            if (os8Var4 != null && os8Var4.e0()) {
+                this.a.post(new w76(this, b));
+                return;
+            }
+            lu8 lu8Var5 = this.d;
+            if (lu8Var5 != null) {
+                lu8Var5.f();
+                return;
+            }
+            return;
+        }
+        if (i != op7.Y3) {
+            return;
+        }
+        long longValue4 = ((Long) objArr[0]).longValue();
+        long longValue5 = ((Long) objArr[1]).longValue();
+        TLRPC.Chat chat4 = this.F2;
+        if (chat4 == null || chat4.id != longValue4) {
+            return;
+        }
+        String str = (String) objArr[2];
+        zj6 zj6Var = this.C1;
+        if (zj6Var != null && (chatParticipant = (TLRPC.ChatParticipant) zj6Var.f(longValue5)) != null) {
+            chatParticipant.setRank(longValue5, str);
+        }
+        TLRPC.ChannelParticipant channelParticipant = this.H2;
+        if (channelParticipant != null && channelParticipant.user_id == longValue5) {
+            channelParticipant.rank = str;
+        }
+        while (true) {
+            ArrayList arrayList2 = this.Z4;
+            if (i3 >= arrayList2.size()) {
+                hm.V3(this.a);
+                return;
+            } else {
+                ((TLRPC.ChatParticipant) arrayList2.get(i3)).setRank(longValue5, str);
+                i3++;
+            }
+        }
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(aob.m6));
-        hashSet.add(Integer.valueOf(aob.z6));
-        hashSet.add(Integer.valueOf(aob.e7));
-        hashSet.add(Integer.valueOf(aob.f7));
-        hashSet.add(Integer.valueOf(aob.L6));
-        hashSet.add(Integer.valueOf(aob.K6));
-        hashSet.add(Integer.valueOf(aob.J6));
-        hashSet.add(Integer.valueOf(aob.yj));
-        hashSet.add(Integer.valueOf(aob.xj));
-        hashSet.add(Integer.valueOf(aob.wj));
-        hashSet.add(Integer.valueOf(aob.U7));
-        hashSet.add(Integer.valueOf(aob.T7));
-        hashSet.add(Integer.valueOf(aob.S7));
-        hashSet.add(Integer.valueOf(aob.R7));
-        hashSet.add(Integer.valueOf(aob.Q7));
-        hashSet.add(Integer.valueOf(aob.P7));
-        hashSet.add(Integer.valueOf(aob.O7));
-        hashSet.add(Integer.valueOf(aob.J7));
-        hashSet.add(Integer.valueOf(aob.li));
-        hashSet.add(Integer.valueOf(aob.I6));
-        hashSet.add(Integer.valueOf(aob.i6));
-        hashSet.add(Integer.valueOf(aob.h8));
-        hashSet.add(Integer.valueOf(aob.si));
-        hashSet.add(Integer.valueOf(aob.mi));
-        hashSet.add(Integer.valueOf(aob.gd));
-        hashSet.add(Integer.valueOf(aob.f8));
+    public final void dismissCurrentDialog() {
+        up5 up5Var = this.r0;
+        if (up5Var == null || !up5Var.f(this.visibleDialog)) {
+            super.dismissCurrentDialog();
+        }
     }
 
-    public final ul b2(TLRPC.EmojiStatus emojiStatus, boolean z) {
-        if (this.G == null) {
-            ul ulVar = new ul(hl.L(24.0f), 2, this.f, false);
-            this.G = ulVar;
-            if (this.H0) {
-                ulVar.a();
-            }
-        }
-        if (this.G.d()) {
-            z = false;
-        }
-        this.F = null;
-        if (emojiStatus instanceof TLRPC.TL_emojiStatus) {
-            TLRPC.TL_emojiStatus tL_emojiStatus = (TLRPC.TL_emojiStatus) emojiStatus;
-            if ((tL_emojiStatus.flags & 1) == 0 || tL_emojiStatus.until > ((int) (System.currentTimeMillis() / 1000))) {
-                this.G.j(tL_emojiStatus.document_id, z);
-                this.G.m(false, z);
-            } else {
-                this.G.g(i2(), z);
-                this.G.m(false, z);
-            }
-        } else if (emojiStatus instanceof TLRPC.TL_emojiStatusCollectible) {
-            TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
-            if ((tL_emojiStatusCollectible.flags & 1) == 0 || tL_emojiStatusCollectible.until > ((int) (System.currentTimeMillis() / 1000))) {
-                this.F = Long.valueOf(tL_emojiStatusCollectible.collectible_id);
-                this.G.j(tL_emojiStatusCollectible.document_id, z);
-                this.G.m(true, z);
-            } else {
-                this.G.g(i2(), z);
-                this.G.m(false, z);
-            }
-        } else {
-            this.G.g(i2(), z);
-            this.G.m(false, z);
-        }
-        M3();
-        return this.G;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean dismissDialogOnPause(Dialog dialog) {
+        up5 up5Var = this.r0;
+        return (up5Var == null || dialog != up5Var.c) && super.dismissDialogOnPause(dialog);
     }
 
-    public final void b3() {
-        TLRPC.User X1;
-        if (this.e1 == 0 || V1() || (X1 = getMessagesController().X1(Long.valueOf(this.e1))) == null || (X1 instanceof TLRPC.TL_userEmpty)) {
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean drawEdgeNavigationBar() {
+        return false;
+    }
+
+    @Override // oka
+    public final TLRPC.Chat e() {
+        return this.F2;
+    }
+
+    public final int e2() {
+        return Y1() + f2();
+    }
+
+    public final void e3() {
+        TLRPC.User Y1;
+        if (this.e1 == 0 || W1() || (Y1 = getMessagesController().Y1(Long.valueOf(this.e1))) == null || (Y1 instanceof TLRPC.TL_userEmpty)) {
             return;
         }
         Bundle bundle = new Bundle();
         bundle.putLong("user_id", this.e1);
         if (getMessagesController().C(bundle, this, null, null)) {
             boolean z = this.arguments.getBoolean("removeFragmentOnChatOpen", true);
-            if (!hl.O1() && z) {
-                jn7 notificationCenter = getNotificationCenter();
-                int i = jn7.s;
+            if (!hm.O1() && z) {
+                op7 notificationCenter = getNotificationCenter();
+                int i = op7.s;
                 notificationCenter.n(this, i);
                 getNotificationCenter().k(i, new Object[0]);
             }
@@ -4909,14 +6881,14 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             if (i2 >= 0) {
                 bundle.putInt("nearby_distance", i2);
             }
-            zu1 zu1Var = new zu1(bundle);
-            ls6 mediaDataController = getMediaDataController();
+            zv1 zv1Var = new zv1(bundle);
+            iu6 mediaDataController = getMediaDataController();
             TLRPC.Document document = mediaDataController.z0;
-            mediaDataController.o1();
-            zu1Var.Y9 = document;
-            zu1Var.Z9 = false;
-            presentFragment(zu1Var, z);
-            if (!hl.O1() || this.J0) {
+            mediaDataController.p1();
+            zv1Var.Z9 = document;
+            zv1Var.aa = false;
+            presentFragment(zv1Var, z);
+            if (!hm.O1() || this.J0) {
                 return;
             }
             finishFragment();
@@ -4934,17 +6906,17 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b4(boolean z) {
+    public final void e4(boolean z) {
         int i;
-        wr8 wr8Var;
-        if (z && (i = this.O3) >= 0 && (wr8Var = this.d) != null) {
-            wr8Var.g(i);
+        lu8 lu8Var;
+        if (z && (i = this.O3) >= 0 && (lu8Var = this.d) != null) {
+            lu8Var.g(i);
         }
-        ap8 ap8Var = this.a0;
-        if (ap8Var == null || this.s1) {
+        pr8 pr8Var = this.a0;
+        if (pr8Var == null || this.s1) {
             return;
         }
-        SharedPreferences sharedPreferences = uc7.s1(this.currentAccount).X3;
+        SharedPreferences sharedPreferences = ye7.t1(this.currentAccount).X3;
         long j = this.i1;
         if (j == 0) {
             j = this.e1;
@@ -4954,10 +6926,10 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         }
         long j2 = j;
         boolean z2 = false;
-        String p = ip7.p(j2, this.g1, false);
+        String p = nr7.p(j2, this.g1, false);
         boolean contains = sharedPreferences.contains("notify2_" + p);
-        int g = qu6.g("notify2_", p, sharedPreferences, 0);
-        int g2 = qu6.g("notifyuntil_", p, sharedPreferences, 0);
+        int g = ow6.g("notify2_", p, sharedPreferences, 0);
+        int g2 = ow6.g("notifyuntil_", p, sharedPreferences, 0);
         if (g != 3 || g2 == Integer.MAX_VALUE) {
             if (g == 0) {
                 if (!contains) {
@@ -4966,15 +6938,19 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                 z2 = true;
             }
         }
-        ap8Var.setNotifications(z2);
+        pr8Var.setNotifications(z2);
     }
 
-    public final int c2() {
-        org.telegram.ui.ActionBar.a aVar = this.actionBar;
-        return org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + ((aVar == null || !aVar.getOccupyStatusBar()) ? 0 : hl.m);
+    @Override // tp5
+    public final boolean f() {
+        return true;
     }
 
-    public final void c3() {
+    public final int f2() {
+        return Y1() == 0 ? hm.L(168.0f) : hm.L(152.0f);
+    }
+
+    public final void f3() {
         TLRPC.ChatFull chatFull = this.v2;
         if (chatFull == null || chatFull.linked_chat_id == 0) {
             return;
@@ -4982,11 +6958,11 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         Bundle bundle = new Bundle();
         bundle.putLong("chat_id", this.v2.linked_chat_id);
         if (getMessagesController().C(bundle, this, null, null)) {
-            presentFragment(new zu1(bundle));
+            presentFragment(new zv1(bundle));
         }
     }
 
-    public final void c4(boolean z) {
+    public final void f4(boolean z) {
         byte b;
         int i;
         TLRPC.UserStatus userStatus;
@@ -5007,816 +6983,208 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         while (true) {
             b = 1;
             if (i2 < this.v2.participants.participants.size()) {
-                TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.v2.participants.participants.get(i2).user_id));
-                if (X1 != null && (userStatus = X1.status) != null && ((userStatus.expires > currentTime || X1.id == getUserConfig().e()) && X1.status.expires > 10000)) {
+                TLRPC.User Y1 = getMessagesController().Y1(Long.valueOf(this.v2.participants.participants.get(i2).user_id));
+                if (Y1 != null && (userStatus = Y1.status) != null && ((userStatus.expires > currentTime || Y1.id == getUserConfig().e()) && Y1.status.expires > 10000)) {
                     this.C2++;
                 }
                 this.D2.add(Integer.valueOf(i2));
-                if (X1 != null) {
-                    if (X1.bot) {
+                if (Y1 != null) {
+                    if (Y1.bot) {
                         i = -110;
-                    } else if (X1.self) {
+                    } else if (Y1.self) {
                         i = 50000 + currentTime;
                     } else {
-                        TLRPC.UserStatus userStatus2 = X1.status;
+                        TLRPC.UserStatus userStatus2 = Y1.status;
                         if (userStatus2 != null) {
                             i = userStatus2.expires;
                         }
                     }
-                    i2 = qd4.g(i, i2, 1, arrayList);
+                    i2 = te4.g(i, i2, 1, arrayList);
                 }
                 i = TLObject.FLAG_31;
-                i2 = qd4.g(i, i2, 1, arrayList);
+                i2 = te4.g(i, i2, 1, arrayList);
             } else {
                 try {
                     break;
                 } catch (Exception e) {
-                    cc4.g(e, true);
+                    fd4.g(e, true);
                 }
             }
         }
-        Collections.sort(this.D2, Comparator$-EL.reversed(Comparator$-CC.comparingInt(new kn1(arrayList, b))));
-        if (z && this.d != null && this.x4 > 0) {
-            hl.V3(this.a);
+        Collections.sort(this.D2, Comparator$-EL.reversed(Comparator$-CC.comparingInt(new ko1(arrayList, b))));
+        if (z && this.d != null && this.C4 > 0) {
+            hm.V3(this.a);
         }
-        if (this.O == null || this.N4 == -1) {
+        if (this.O == null || this.S4 == -1) {
             return;
         }
-        if ((this.D2.size() > 5 || this.W4 == 2) && this.W4 != 1) {
+        if ((this.D2.size() > 5 || this.b5 == 2) && this.b5 != 1) {
             this.O.h1(this.D2, this.v2);
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean canBeginSlide() {
-        if (this.O.u0()) {
-            return super.canBeginSlide();
-        }
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void clearViews() {
-        this.n6 = null;
-        super.clearViews();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x002a, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:122:0x0104, code lost:
     
-        if (r1 != null) goto L17;
+        if (r24.inviter_id != getUserConfig().e()) goto L77;
      */
-    @Override // org.telegram.ui.ActionBar.e
+    /* JADX WARN: Code restructure failed: missing block: B:123:0x0106, code lost:
+    
+        if (r25 == false) goto L80;
+     */
+    /* JADX WARN: Type inference failed for: r11v10 */
+    /* JADX WARN: Type inference failed for: r11v6 */
+    /* JADX WARN: Type inference failed for: r11v7, types: [boolean, byte] */
+    @Override // oka
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final org.telegram.ui.ActionBar.a createActionBar(Context context) {
-        wk5 wk5Var;
-        wk5 wk5Var2;
-        LaunchActivity launchActivity;
-        xu1 xu1Var;
-        ez3 ez3Var;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique;
-        org.telegram.ui.ActionBar.e lastFragment = this.parentLayout.getLastFragment();
-        if ((lastFragment instanceof zu1) && (xu1Var = ((zu1) lastFragment).Ba) != null && (ez3Var = xu1Var.f) != null) {
-            if (ez3Var != null) {
-                TLRPC.ChatTheme chatTheme = ez3Var.d;
-                if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
-                    TL_stars.StarGift starGift = ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift;
-                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                        tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
+    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        boolean z3;
+        String str;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        boolean z7;
+        boolean z8;
+        TLRPC.Chat chat;
+        boolean z9;
+        boolean z10;
+        boolean z11;
+        boolean z12;
+        TLRPC.ChannelParticipant channelParticipant;
+        boolean z13;
+        ?? r11;
+        Drawable drawable;
+        if (getParentActivity() == null) {
+            return false;
+        }
+        if (!z) {
+            if (chatParticipant.user_id == getUserConfig().e()) {
+                return false;
+            }
+            Bundle bundle = new Bundle();
+            bundle.putLong("user_id", chatParticipant.user_id);
+            bundle.putBoolean("preload_messages", true);
+            presentFragment(new ProfileActivity(bundle, null));
+            return true;
+        }
+        TLRPC.User Y1 = getMessagesController().Y1(Long.valueOf(chatParticipant.user_id));
+        if (Y1 == null) {
+            return false;
+        }
+        long j = chatParticipant.user_id;
+        this.B2 = j;
+        boolean z14 = j == getUserConfig().e();
+        if (de2.T(this.F2)) {
+            channelParticipant = ((TLRPC.TL_chatChannelParticipant) chatParticipant).channelParticipant;
+            str = channelParticipant.rank;
+            z5 = channelParticipant instanceof TLRPC.TL_channelParticipantCreator;
+            z4 = z5 || (channelParticipant instanceof TLRPC.TL_channelParticipantAdmin);
+            z3 = z14;
+            getMessagesController().Y1(Long.valueOf(chatParticipant.user_id));
+            z6 = de2.w(4, this.F2);
+            boolean z15 = de2.w(25, this.F2) && (!z4 || ((!z5 && channelParticipant.can_edit) || z3));
+            if (z5 || ((channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) && !channelParticipant.can_edit)) {
+                z6 = false;
+                z15 = false;
+            }
+            if ((z3 || (channelParticipant instanceof TLRPC.TL_channelParticipantSelf)) && de2.h(this.F2)) {
+                z15 = true;
+            }
+            z10 = de2.w(2, this.F2) && (!((channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) || z5) || channelParticipant.can_edit);
+            chat = this.F2;
+            z11 = chat.gigagroup ? false : z10;
+            z12 = channelParticipant instanceof TLRPC.TL_channelParticipantAdmin;
+            z9 = z15;
+        } else {
+            z3 = z14;
+            str = chatParticipant.rank;
+            boolean z16 = chatParticipant instanceof TLRPC.TL_chatParticipantAdmin;
+            z4 = z16 || (chatParticipant instanceof TLRPC.TL_chatParticipantCreator);
+            z5 = chatParticipant instanceof TLRPC.TL_chatParticipantCreator;
+            TLRPC.Chat chat2 = this.F2;
+            boolean z17 = chat2.creator || ((chatParticipant instanceof TLRPC.TL_chatParticipant) && (de2.w(2, chat2) || chatParticipant.inviter_id == getUserConfig().e()));
+            TLRPC.Chat chat3 = this.F2;
+            z6 = chat3.creator;
+            if (de2.w(25, chat3)) {
+                z7 = z16;
+                if (z4) {
+                    if (!z5) {
                     }
                 }
-                tL_starGiftUnique = null;
+                z8 = true;
+                chat = this.F2;
+                z9 = z8;
+                z10 = z17;
+                z11 = chat.creator;
+                z12 = z7;
+                channelParticipant = null;
+            } else {
+                z7 = z16;
             }
-            this.A0 = lastFragment.getResourceProvider();
+            if (!z3 || !de2.h(this.F2)) {
+                z8 = false;
+                chat = this.F2;
+                z9 = z8;
+                z10 = z17;
+                z11 = chat.creator;
+                z12 = z7;
+                channelParticipant = null;
+            }
+            z8 = true;
+            chat = this.F2;
+            z9 = z8;
+            z10 = z17;
+            z11 = chat.creator;
+            z12 = z7;
+            channelParticipant = null;
         }
-        y10 y10Var = new y10(this, context, this.A0, (byte) 6);
-        boolean z = true;
-        y10Var.setForceSkipTouches(true);
-        y10Var.setBackgroundColor(0);
-        y10Var.G(this.n6 != null ? 553648127 : aob.v0(aob.f8, this.A0), false);
-        int i = aob.v8;
-        y10Var.H(aob.v0(i, this.A0), false);
-        y10Var.H(aob.v0(i, this.A0), true);
-        y10Var.setCastShadows(false);
-        y10Var.setAddToContainer(false);
-        y10Var.setClipContent(true);
-        if (!this.J0 && (((wk5Var = this.parentLayout) == null || !((ActionBarLayout) wk5Var).b) && ((hl.O1() || this.inBubbleMode) && (!hl.O1() || this.inBubbleMode || (wk5Var2 = this.parentLayout) == null || (launchActivity = LaunchActivity.H1) == null || wk5Var2 != launchActivity.r0)))) {
-            z = false;
+        if (z3) {
+            if (de2.h(chat) || (z4 && de2.w(25, this.F2))) {
+                z9 = true;
+            }
+            z6 = false;
+            z11 = false;
+            z13 = false;
+        } else {
+            z13 = z10;
         }
-        y10Var.setOccupyStatusBar(z);
-        if (!this.J0) {
-            y10Var.setBackButtonDrawable(new gd0(false));
-            y10Var.getBackButton().setTranslationX(hl.L(2.0f));
-            ImageView backButton = y10Var.getBackButton();
-            backButton.setOnLongClickListener(new v0(this, backButton, (byte) 5));
-            return y10Var;
+        boolean z18 = z6 || z9 || z11 || z13;
+        if (z2 || !z18) {
+            return z18;
         }
-        y10Var.setBackButtonDrawable(new gd0(false));
-        y10Var.getBackButton().setTranslationX(hl.L(2.0f));
-        y10Var.e.setContentDescription(ob6.M0(2131746227, null));
-        y10Var.e.setImageResource(R.drawable.outline_header_qr_24);
-        y10Var.e.setColorFilter(aob.v0(i, this.A0), PorterDuff.Mode.SRC_IN);
-        y10Var.e.setOnClickListener(new gp8(this, (byte) 4));
-        return y10Var;
+        TLRPC.ChannelParticipant channelParticipant2 = channelParticipant;
+        boolean z19 = z12;
+        rr8 rr8Var = new rr8(this, channelParticipant2, Y1, chatParticipant, z19, str);
+        String str2 = str;
+        if (view.getParent() instanceof u99) {
+            r11 = 0;
+            drawable = ((u99) view.getParent()).X0(view, false);
+        } else {
+            r11 = 0;
+            drawable = null;
+        }
+        bw5 I = bw5.I(this, view);
+        I.X(drawable);
+        I.w = r11;
+        I.k(R.drawable.msg_discussion, nd6.M0(2131745297, null), new sr8(this, Y1, r11), !z3);
+        if (!z3 && (z6 || z9 || z11 || z13)) {
+            I.j();
+        }
+        I.k((z4 || !TextUtils.isEmpty(str2)) ? R.drawable.menu_tag_edit : R.drawable.menu_tag_plus, nd6.M0(z4 ? 2131751235 : TextUtils.isEmpty(str2) ? 2131754393 : 2131751208, null), new j07(this, Y1, str2, z4, z5), z9);
+        I.k(R.drawable.msg_admins, nd6.M0(z19 ? 2131751237 : 2131745243, null), new aj8(rr8Var, (byte) 7), z6);
+        I.k(R.drawable.msg_permissions, nd6.M0(2131752489, null), new hr7(this, channelParticipant2, chatParticipant, Y1, rr8Var, (byte) 10), z11);
+        I.l(R.drawable.msg_remove, new lr8(this, chatParticipant, (byte) 1), nd6.M0(2131748777, null), z13, true);
+        I.Y = op7.T2;
+        I.a0();
+        return true;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0034, code lost:
-    
-        if (r4 != null) goto L17;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v0 */
-    /* JADX WARN: Type inference failed for: r0v248, types: [android.view.View, zp8] */
-    /* JADX WARN: Type inference failed for: r0v250, types: [d79] */
-    /* JADX WARN: Type inference failed for: r0v283, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r0v290 */
-    /* JADX WARN: Type inference failed for: r0v35, types: [android.view.View] */
-    /* JADX WARN: Type inference failed for: r0v37, types: [android.view.ViewGroup, er8] */
-    /* JADX WARN: Type inference failed for: r0v38, types: [d79, zp8] */
-    /* JADX WARN: Type inference failed for: r0v42, types: [d79, zp8] */
-    /* JADX WARN: Type inference failed for: r0v45, types: [androidx.recyclerview.widget.RecyclerView, zp8] */
-    /* JADX WARN: Type inference failed for: r0v46, types: [android.view.ViewGroup, zp8] */
-    /* JADX WARN: Type inference failed for: r0v47, types: [d79, zp8] */
-    /* JADX WARN: Type inference failed for: r0v50, types: [androidx.recyclerview.widget.RecyclerView, zp8] */
-    /* JADX WARN: Type inference failed for: r0v60, types: [android.view.View, zp8] */
-    /* JADX WARN: Type inference failed for: r0v61, types: [is8] */
-    /* JADX WARN: Type inference failed for: r0v70, types: [android.view.ViewGroup, tt] */
-    /* JADX WARN: Type inference failed for: r0v88, types: [org.telegram.ui.Components.RadialProgressView, vb5] */
-    /* JADX WARN: Type inference failed for: r12v18, types: [c51[]] */
-    /* JADX WARN: Type inference failed for: r12v19, types: [android.view.View] */
-    /* JADX WARN: Type inference failed for: r12v24, types: [android.text.SpannableStringBuilder] */
-    /* JADX WARN: Type inference failed for: r13v1 */
-    /* JADX WARN: Type inference failed for: r13v2, types: [boolean, byte, int] */
-    /* JADX WARN: Type inference failed for: r13v6 */
-    /* JADX WARN: Type inference failed for: r53v0, types: [java.lang.Object, org.telegram.ui.ActionBar.e, org.telegram.ui.ProfileActivity] */
-    /* JADX WARN: Type inference failed for: r5v101, types: [android.view.View, android.view.ViewGroup, b6] */
-    /* JADX WARN: Type inference failed for: r5v148, types: [c51[]] */
-    /* JADX WARN: Type inference failed for: r5v149, types: [c51] */
-    /* JADX WARN: Type inference failed for: r5v159, types: [android.text.SpannableStringBuilder] */
-    /* JADX WARN: Type inference failed for: r5v162, types: [c51[]] */
-    /* JADX WARN: Type inference failed for: r5v163, types: [c51] */
-    /* JADX WARN: Type inference failed for: r9v34, types: [android.view.ViewGroup] */
-    @Override // org.telegram.ui.ActionBar.e
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final View createView(Context context) {
-        ll0 ll0Var;
-        int i;
-        TLRPC.UserFull userFull;
-        TLRPC.ChatFull chatFull;
-        ?? r13;
-        TLRPC.Document document;
-        int i2;
-        Object obj;
-        FrameLayout frameLayout;
-        int i3;
-        TLRPC.UserFull userFull2;
-        FrameLayout frameLayout2;
-        TLRPC.ChatParticipants chatParticipants;
-        xu1 xu1Var;
-        ez3 ez3Var;
-        aob.X(context);
-        ?? r0 = 0;
-        aob.J(context, false);
-        org.telegram.ui.ActionBar.e lastFragment = this.parentLayout.getLastFragment();
-        if ((lastFragment instanceof zu1) && (xu1Var = ((zu1) lastFragment).Ba) != null && (ez3Var = xu1Var.f) != null) {
-            if (ez3Var != null) {
-                TLRPC.ChatTheme chatTheme = ez3Var.d;
-                if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
-                    TL_stars.StarGift starGift = ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift;
-                    TL_stars.TL_starGiftUnique tL_starGiftUnique = starGift instanceof TL_stars.TL_starGiftUnique ? (TL_stars.TL_starGiftUnique) starGift : null;
-                }
-            }
-            this.A0 = lastFragment.getResourceProvider();
-        }
-        this.U1 = 0;
-        this.V1 = 1.0f;
-        this.X1 = false;
-        this.hasOwnBackground = true;
-        this.Q1 = d2();
-        this.actionBar.setActionBarMenuOnItemClick(new cr8(this, context));
-        gr8 gr8Var = this.O;
-        if (gr8Var != null) {
-            gr8Var.L0();
-        }
-        long j = this.i1;
-        if (j == 0) {
-            j = this.e1;
-            if (j == 0) {
-                j = -this.f1;
-            }
-        }
-        this.fragmentView = new er8(this, context);
-        yic yicVar = new yic(this.fragmentView);
-        ViewGroup viewGroup = (ViewGroup) this.fragmentView;
-        ll0 ll0Var2 = this.R6;
-        ll0Var2.e(yicVar, viewGroup);
-        FrameLayout frameLayout3 = (FrameLayout) this.fragmentView;
-        byte b = 19;
-        int i4 = 2;
-        if (this.s1) {
-            this.y5 = new FrameLayout(context);
-            this.z5 = new FrameLayout[2];
-            this.C5 = new c51[2];
-            int i5 = 0;
-            while (i5 < i4) {
-                ir8 ir8Var = new ir8(context);
-                jl0 b2 = getBaseSimpleGlass().c.b(ir8Var, new cl0(aob.d6, this.A0));
-                b2.q(hl.L(8.0f));
-                b2.r(hl.L(22.0f));
-                ir8Var.setBackground(b2);
-                this.z5[i5] = new FrameLayout(context);
-                this.C5[i5] = new c51(context, this.A0);
-                this.C5[i5].setRoundRadius(hl.L(19.0f));
-                this.C5[i5].setUseWrapContent(true);
-                this.C5[i5].setPadding(hl.L(16.0f), r0, hl.L(16.0f), r0);
-                if (i5 == 0) {
-                    ?? spannableStringBuilder = new SpannableStringBuilder("c");
-                    this.A5 = spannableStringBuilder;
-                    spannableStringBuilder.setSpan(new wm2(R.drawable.filled_premium_camera), r0, 1, 33);
-                    this.A5.append((CharSequence) "  ").append((CharSequence) ob6.L0(2131744466));
-                    ?? spannableStringBuilder2 = new SpannableStringBuilder("c");
-                    this.B5 = spannableStringBuilder2;
-                    spannableStringBuilder2.setSpan(new wm2(R.drawable.filled_add_album), r0, 1, 33);
-                    this.B5.append((CharSequence) "  ").append((CharSequence) ob6.L0(2131744461));
-                    this.C5[i5].h(this.A5, r0);
-                } else {
-                    this.C5[i5].h(ob6.L0(2131744140), r0);
-                }
-                ir8Var.setOnClickListener(new w0(this, i5, b));
-                iye.b(ir8Var, 0.02f, 1.2f);
-                this.C5[i5].setStateListAnimator(null);
-                ir8Var.addView(this.C5[i5], tre.e(-2, -1, 17));
-                this.z5[i5].addView(ir8Var, tre.e(-2, 60, 1));
-                this.y5.addView(this.z5[i5], tre.e(-1, -1, 87));
-                if (i5 == 1 || !getMessagesController().k5()) {
-                    p3(this.z5[i5], 1.0f);
-                }
-                i5++;
-                r0 = 0;
-                i4 = 2;
-                b = 19;
-            }
-        }
-        TLRPC.ChatFull chatFull2 = this.v2;
-        ArrayList arrayList = (chatFull2 == null || (chatParticipants = chatFull2.participants) == null || chatParticipants.participants.size() <= 5) ? null : this.D2;
-        if (this.x1) {
-            ll0Var = ll0Var2;
-            i = 6;
-        } else if (this.t1 && (((userFull = this.w2) != null && userFull.stargifts_count > 0) || ((chatFull = this.v2) != null && chatFull.stargifts_count > 0))) {
-            this.w1 = true;
-            ll0Var = ll0Var2;
-            i = 14;
-        } else if (this.r1) {
-            ll0Var = ll0Var2;
-            i = 10;
-        } else {
-            ll0Var = ll0Var2;
-            i = arrayList != null ? 7 : -1;
-        }
-        O1(context);
-        ll0 ll0Var3 = ll0Var;
-        wia wiaVar = this.R;
-        TLRPC.UserFull userFull3 = this.w2;
-        long j2 = j;
-        gr8 gr8Var2 = new gr8(this, context, j2, wiaVar, userFull3 != null ? userFull3.common_chats_count : 0, this.D2, this.v2, userFull3, i, this.y1, this, this, this.A0, getBaseSimpleGlass().c);
-        this.O = gr8Var2;
-        gr8Var2.setLayoutParams(new r79(-1, -1));
-        byte b3 = 4;
-        byte b4 = 3;
-        if (this.e1 == 0 || this.r0 == null || this.s1) {
-            this.c0 = new tu8(context);
-            js8 js8Var = new js8(context);
-            this.d0 = js8Var;
-            this.c0.setTrailingView(js8Var);
-            qs8 qs8Var = this.O5;
-            if (qs8Var != null) {
-                this.c0.setGlassFactory(qs8Var.c);
-            }
-            this.d0.setOnClickListener(new gp8(this, (byte) 2));
-            this.c0.setColor(this.n6);
-            TLRPC.UserFull userFull4 = this.w2;
-            if (userFull4 != null && (document = userFull4.saved_music) != null) {
-                this.c0.setMusicDocument(document);
-            }
-            this.c0.setOnClickListener(new gp8(this, b4));
-            this.a0 = new ap8(context, hl.L(74.0f));
-            n3();
-            r13 = 0;
-            b4(false);
-            this.a0.setOnActionClickListener(new bp8(this, b3));
-        } else {
-            r13 = 0;
-        }
-        rla v = this.simpleActionBar.v();
-        if (this.e1 == getUserConfig().n && !this.s1 && lv2.r(this.currentAccount).v(7) == null) {
-            lv2.r(this.currentAccount).C();
-        }
-        if (this.r0 != null && !this.s1) {
-            sla a = v.a(32, R.drawable.outline_header_search);
-            a.M();
-            a.K(new r10(this, (byte) 19));
-            this.U0 = a;
-            a.setContentDescription(ob6.L0(2131745487));
-            this.U0.setSearchFieldHint(ob6.L0(2131745487));
-            this.O.getSearchItem().setVisibility(8);
-            if (this.O.getSearchOptionsItem() != null) {
-                this.O.getSearchOptionsItem().setVisibility(8);
-            }
-            if (this.O.getSaveItem() != null) {
-                this.O.getSaveItem().setVisibility(8);
-            }
-            if (this.n1) {
-                this.U0.setVisibility(8);
-            }
-        }
-        sla a2 = v.a(16, R.drawable.profile_video);
-        this.R0 = a2;
-        a2.setContentDescription(ob6.L0(2131743266));
-        if (this.f1 != 0) {
-            this.Q0 = v.a(15, R.drawable.msg_voicechat2);
-            boolean W = xc2.W(this.F2);
-            sla slaVar = this.Q0;
-            if (W) {
-                slaVar.setContentDescription(ob6.L0(2131743099));
-            } else {
-                slaVar.setContentDescription(ob6.L0(2131742958));
-            }
-        } else {
-            sla a3 = v.a(15, R.drawable.call);
-            this.Q0 = a3;
-            a3.setContentDescription(ob6.L0(2131752615));
-        }
-        if (this.s1) {
-            sla a4 = v.a(41, R.drawable.group_edit_profile);
-            this.S0 = a4;
-            a4.setContentDescription(ob6.L0(2131751300));
-        } else {
-            sla a5 = v.a(12, R.drawable.group_edit_profile);
-            this.S0 = a5;
-            a5.setContentDescription(ob6.L0(2131751300));
-        }
-        sla a6 = v.a(10, R.drawable.ic_ab_other);
-        this.T0 = a6;
-        a6.setSubMenuDelegate(new v34(this, (byte) 27));
-        ImageView imageView = new ImageView(context);
-        this.Y0 = imageView;
-        yob.s(imageView, aob.v8, this.A0, PorterDuff.Mode.MULTIPLY);
-        hl.Q3(0.8f, this.Y0, r13, r13);
-        this.Y0.setImageResource(R.drawable.msg_mini_autodelete_timer);
-        this.T0.addView(this.Y0, tre.d(12, 12.0f, 19, 8.0f, 2.0f, 0.0f, 0.0f));
-        this.T0.setContentDescription(ob6.L0(2131754834));
-        this.T0.L(ll0Var3, dtd.h(this.resourceProvider));
-        if (this.a == null || this.r0 == null) {
-            i2 = -1;
-            obj = null;
-        } else {
-            int K0 = this.c.K0();
-            View m = this.c.m(K0);
-            if (m != null) {
-                m.getTop();
-                this.a.getPaddingTop();
-            } else {
-                K0 = -1;
-            }
-            i2 = K0;
-            obj = this.s.getTag();
-        }
-        L1(r13);
-        this.d = new wr8(this, context);
-        this.e = new fs8(this, context);
-        rb0 rb0Var = new rb0();
-        this.q0 = rb0Var;
-        rb0Var.p = 2.3809524f;
-        rb0Var.l = true;
-        this.fragmentView.setWillNotDraw(r13);
-        ?? r02 = (er8) this.fragmentView;
-        this.s5 = r02;
-        r02.setClipChildren(r13);
-        ?? zp8Var = new zp8(this, context, this.A0);
-        this.a = zp8Var;
-        zp8Var.setLegacySections(r13);
-        this.a.s1();
-        zp8 zp8Var2 = this.a;
-        zp8Var2.getClass();
-        zp8Var2.setSectionsOverscanTop(org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + hl.m);
-        zp8 zp8Var3 = this.a;
-        int i6 = aob.a7;
-        yob.h(i6, this.A0, zp8Var3);
-        this.a.setVerticalScrollBarEnabled(r13);
-        lhc lhcVar = new lhc(this.a, (ViewGroup) this.fragmentView, new hc5(this, (byte) 1));
-        lhcVar.h = true;
-        aq8 aq8Var = new aq8(this);
-        this.a.setItemAnimator(aq8Var);
-        aq8Var.e = (short) 320;
-        aq8Var.d = (short) 320;
-        aq8Var.c = (short) 320;
-        aq8Var.m = r13;
-        aq8Var.C = r13;
-        k43 k43Var = k43.h;
-        aq8Var.o(k43Var);
-        this.a.setClipToPadding(r13);
-        this.a.setClipChildren(r13);
-        this.a.setHideIfEmpty(r13);
-        bq8 bq8Var = new bq8(this);
-        this.c = bq8Var;
-        bq8Var.i1(1);
-        bq8 bq8Var2 = this.c;
-        bq8Var2.r = r13;
-        this.a.setLayoutManager(bq8Var2);
-        this.a.setGlowColor(r13);
-        this.a.setAdapter(this.d);
-        frameLayout3.addView(this.a, tre.e(-1, -1, 51));
-        this.a.setOnItemClickListener(new ps0((Object) this, (Object) context, j2, (byte) 6));
-        this.a.setOnItemLongClickListener(new eq8(this, context));
-        if (this.r1 || this.t1 || this.x1) {
-            f4();
-            I();
-            this.t6 = true;
-            this.r6 = this.N4;
-            this.s6 = r13;
-        }
-        byte b5 = 26;
-        if (this.U0 != null) {
-            ?? d79Var = new d79(context);
-            this.b = d79Var;
-            d79Var.setVerticalScrollBarEnabled(r13);
-            this.b.setLayoutManager(new x46(1, r13));
-            yob.H(this.b, aob.e8, this.A0);
-            this.b.setAdapter(this.e);
-            this.b.setItemAnimator(null);
-            this.b.setVisibility(8);
-            this.b.setLayoutAnimation(null);
-            yob.h(aob.d6, this.A0, this.b);
-            frameLayout3.addView(this.b, tre.e(-1, -1, 51));
-            this.b.setOnItemClickListener(new zg4(this, b5));
-            this.b.setOnItemLongClickListener(new bp8(this, (byte) 5));
-            this.b.setOnScrollListener(new fq8(this, r13));
-            this.b.q1(1, true);
-            z2b z2bVar = new z2b(context);
-            this.P = z2bVar;
-            z2bVar.setAnimateLayoutChange(true);
-            this.P.e.setVisibility(8);
-            this.P.setVisibility(8);
-            frameLayout3.addView(this.P);
-            this.e.G();
-        }
-        byte b6 = 29;
-        if (this.E1 != 0) {
-            TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(this.E1));
-            if (this.H2 == null) {
-                TLRPC.TL_channels_getParticipant tL_channels_getParticipant = new TLRPC.TL_channels_getParticipant();
-                tL_channels_getParticipant.channel = uc7.i1(M0);
-                frameLayout2 = frameLayout3;
-                tL_channels_getParticipant.participant = getMessagesController().j1(this.e1);
-                getConnectionsManager().sendRequest(tL_channels_getParticipant, new mp8(this, (byte) 4));
-            } else {
-                frameLayout2 = frameLayout3;
-            }
-            ?? b6Var = new b6(context, b6);
-            b6Var.setWillNotDraw(r13);
-            b6Var.setPadding(r13, r13, r13, hl.n);
-            ?? r9 = frameLayout2;
-            r9.addView(b6Var, tre.a(-1.0f, (hl.n / hl.p) + 51.0f, 83));
-            b6Var.setOnClickListener(new uv5(this, M0, (byte) 27));
-            TextView textView = new TextView(context);
-            yob.X(textView, aob.p7, this.A0);
-            textView.setTextSize(1, 15.0f);
-            textView.setGravity(17);
-            textView.setTypeface(hl.o());
-            textView.setText(ob6.L0(2131753721));
-            b6Var.addView(textView, tre.d(-2, -2.0f, 17, 0.0f, 1.0f, 0.0f, 0.0f));
-            this.a.setPadding(r13, d2(), r13, hl.L(48.0f));
-            this.a.setBottomGlowOffset(hl.L(48.0f));
-            frameLayout = r9;
-        } else {
-            frameLayout = frameLayout3;
-            this.a.setPadding(r13, d2(), r13, r13);
-        }
-        ?? is8Var = new is8(this, context);
-        this.d1 = is8Var;
-        is8Var.a(this.n6, r13);
-        this.d1.setBackgroundColor(getThemedColor(i6));
-        frameLayout.addView(this.d1);
-        zm zmVar = new zm(context);
-        this.e0 = zmVar;
-        zmVar.setPivotX(hl.L(30.0f));
-        this.e0.setPivotY(hl.L(30.0f));
-        this.Y = new d26((byte) 16, context, this);
-        this.Z = new tt(b5, context, (Object) this);
-        ImageReceiver imageReceiver = new ImageReceiver(this.Z);
-        this.x5 = imageReceiver;
-        imageReceiver.q0(hl.L(11.0f));
-        hl.Q3(1.0f, this.Z, true, r13);
-        this.Z.setClipChildren(r13);
-        frameLayout.addView(this.Z, tre.d(-1, -1.0f, 8388611, 0.0f, 0.0f, 0.0f, 0.0f));
-        this.Y.setPivotX(0.0f);
-        this.Y.setPivotY(0.0f);
-        ku8 ku8Var = new ku8(context);
-        this.u0 = ku8Var;
-        ku8Var.addView(this.Y, tre.e(100, 100, 51));
-        this.Z.addView(this.u0, tre.c(-1.0f, -1));
-        iq8 iq8Var = new iq8(context);
-        this.f0 = iq8Var;
-        iq8Var.u(X1());
-        this.f0.getImageReceiver().x0 = true;
-        this.f0.setRoundRadiusForExpand(m2());
-        this.f0.setPivotX(0.0f);
-        this.f0.setPivotY(0.0f);
-        this.Y.addView(this.f0, tre.c(-1.0f, -1));
-        this.f0.setOnClickListener(new gp8(this, (byte) 9));
-        this.f0.setHasStories(N2());
-        this.f0.setOnLongClickListener(new zs(this, (byte) 11));
-        vb5 vb5Var = new vb5((ProfileActivity) this, context);
-        this.h0 = vb5Var;
-        vb5Var.setSize(hl.L(26.0f));
-        this.h0.setProgressColor(-1);
-        this.h0.setNoProgress(r13);
-        this.Y.addView(this.h0, tre.c(-1.0f, -1));
-        ImageView imageView2 = new ImageView(context);
-        this.i0 = imageView2;
-        imageView2.setPadding(hl.L(10.0f), hl.L(10.0f), hl.L(5.0f), hl.L(5.0f));
-        ImageView imageView3 = this.i0;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView3.setScaleType(scaleType);
-        this.i0.setAlpha(0.0f);
-        this.i0.setScaleX(0.85f);
-        this.i0.setScaleY(0.85f);
-        ImageView imageView4 = this.i0;
-        rsb rsbVar = new rsb(context, null);
-        this.m0 = rsbVar;
-        imageView4.setImageDrawable(rsbVar);
-        this.i0.setTranslationY(-1.0f);
-        frameLayout.addView(this.i0, tre.e(34, 34, 51));
-        ImageView imageView5 = new ImageView(context);
-        this.j0 = imageView5;
-        imageView5.setScaleType(scaleType);
-        this.j0.setAlpha(0.0f);
-        this.j0.setImageDrawable(new tk0());
-        frameLayout.addView(this.j0, tre.e(16, 16, 51));
-        ImageView imageView6 = new ImageView(context);
-        this.k0 = imageView6;
-        imageView6.setImageResource(R.drawable.star_small_outline);
-        yob.s(this.k0, aob.s8, this.A0, PorterDuff.Mode.SRC_IN);
-        this.k0.setAlpha(0.0f);
-        this.k0.setScaleY(0.0f);
-        this.k0.setScaleX(0.0f);
-        frameLayout.addView(this.k0, tre.e(20, 20, 51));
-        ImageView imageView7 = new ImageView(context);
-        this.l0 = imageView7;
-        imageView7.setImageResource(R.drawable.star_small_inner);
-        this.l0.setAlpha(0.0f);
-        this.l0.setScaleY(0.0f);
-        this.l0.setScaleX(0.0f);
-        frameLayout.addView(this.l0, tre.e(20, 20, 51));
-        h4();
-        C3(r13, r13);
-        jq8 jq8Var = this.o0;
-        if (jq8Var != null) {
-            jq8Var.K();
-        }
-        ws8 ws8Var = this.n0;
-        if (ws8Var != null) {
-            ws8Var.c();
-        }
-        this.N = new xr8(this, context);
-        ws8 ws8Var2 = new ws8(context);
-        this.n0 = ws8Var2;
-        ws8Var2.setSize(X1());
-        long j3 = this.e1;
-        if (j3 == 0) {
-            j3 = -this.f1;
-        }
-        org.telegram.ui.ActionBar.a aVar = this.actionBar;
-        zp8 zp8Var4 = this.a;
-        iq8 iq8Var2 = this.f0;
-        getClassGuid();
-        int i7 = i2;
-        ViewGroup viewGroup2 = frameLayout;
-        this.o0 = new jq8(this, context, j3, aVar, zp8Var4, iq8Var2, this.N, this.n0);
-        if (this.e1 != getUserConfig().n && (userFull2 = this.w2) != null) {
-            this.t5 = userFull2.profile_photo == null ? 0.0f : 1.0f;
-        }
-        if (!this.q1) {
-            this.o0.setChatInfo(this.v2);
-        }
-        this.Z.addView(this.o0);
-        this.Z.addView(this.n0, tre.c(138.0f, -1));
-        this.Z.addView(this.N);
-        ap8 ap8Var = this.a0;
-        if (ap8Var != null) {
-            this.Z.addView(ap8Var, tre.c(-1.0f, -1));
-        }
-        tu8 tu8Var = this.c0;
-        if (tu8Var != null) {
-            this.Z.addView(tu8Var, tre.c(-1.0f, -1));
-            this.Z.addView(this.d0, tre.c(-1.0f, -1));
-        }
-        this.f0.setAvatarsViewPager(this.o0);
-        yr8 yr8Var = new yr8(this, context);
-        this.p0 = yr8Var;
-        this.Z.addView(yr8Var, tre.c(-1.0f, -1));
-        viewGroup2.addView(this.actionBar);
-        ns1 ns1Var = new ns1((byte) 3, context, this);
-        this.f = ns1Var;
-        ns1Var.setTextColor(getThemedColor(aob.mi));
-        this.f.setPadding(0, hl.L(6.0f), 0, hl.L(4.0f));
-        this.f.setTextSizePx(hl.L(17.5f));
-        this.f.setGravity(3);
-        this.f.setTypeface(hl.o());
-        this.f.setLeftDrawableTopPadding(-hl.L(1.3f));
-        this.f.setPivotX(0.0f);
-        this.f.setPivotY(0.0f);
-        this.f.setScrollNonFitText(true);
-        this.f.setFocusable(true);
-        this.f.setEllipsizeByGradient(true);
-        this.Z.addView(this.f, tre.d(-2, -2.0f, 51, 109.0f, -6.0f, 0.0f, 0.0f));
-        kq8 kq8Var = new kq8(this, context);
-        this.r = kq8Var;
-        kq8Var.setEllipsizeByGradient(true);
-        this.r.setTextColor(A1(getThemedColor(aob.B8), null));
-        this.r.setTextSizePx(hl.L(13.5f));
-        this.r.setGravity(3);
-        this.r.setPivotX(hl.L(8.0f));
-        this.r.setPivotY(hl.L(8.0f));
-        this.r.setPadding(hl.L(4.0f), hl.L(2.0f), hl.L(4.0f), hl.L(2.0f));
-        this.r.setFocusable(true);
-        this.Z.addView(this.r, tre.d(-2, -2.0f, 51, 105.0f, -2.0f, 4.0f, 0.0f));
-        I1();
-        this.Z.addView(this.e0);
-        jva jvaVar = new jva(context);
-        this.T = jvaVar;
-        jvaVar.setLayoutParams(tre.d(32, 32.0f, 3, 103.0f, -2.0f, 0.0f, 0.0f));
-        this.T.setResourcesProvider(this.A0);
-        J1();
-        this.T.setDelegate(new bp8(this, (byte) 7));
-        this.T.setOnClickListener(new gp8(this, (byte) 10));
-        TLRPC.UserFull userFull5 = this.w2;
-        if (userFull5 != null) {
-            this.T.set(userFull5.stars_rating);
-        }
-        this.Z.addView(this.T);
-        this.v0 = new lq8(this, context, this.currentAccount, a(), this.q1, this.Y, this.f0, this.A0, context);
-        i4(false);
-        TLRPC.UserFull userFull6 = this.w2;
-        if (userFull6 != null) {
-            this.v0.setStories(userFull6.stories);
-        } else {
-            TLRPC.ChatFull chatFull3 = this.v2;
-            if (chatFull3 != null) {
-                this.v0.setStories(chatFull3.stories);
-            }
-        }
-        iq8 iq8Var3 = this.f0;
-        if (iq8Var3 != null) {
-            iq8Var3.setHasStories(N2());
-        }
-        this.Z.addView(this.v0, tre.c(-1.0f, -1));
-        gu8 gu8Var = new gu8(context, this.currentAccount, a(), this.Y);
-        this.w0 = gu8Var;
-        this.Z.addView(gu8Var, 0, tre.c(-1.0f, -1));
-        e4(true);
-        e29 e29Var = new e29(context);
-        this.s = e29Var;
-        if (this.a0 != null) {
-            e29Var.setVisibility(8);
-        }
-        n4();
-        if (this.e1 == 0) {
-            this.s.setImageResource(R.drawable.profile_discuss);
-            this.s.setContentDescription(ob6.L0(2131743207));
-        } else if (this.r0 != null) {
-            this.V = new b29(R.raw.camera_outline, hl.L(56.0f), hl.L(56.0f), false, null);
-            this.W = new b29(R.raw.camera_outline, hl.L(42.0f), hl.L(42.0f), false, null);
-            ap8 ap8Var2 = this.a0;
-            if (ap8Var2 != null) {
-                ap8Var2.e();
-                this.a0.a();
-                this.a0.b();
-                this.a0.c();
-                ap8 ap8Var3 = this.a0;
-                if (ap8Var3.G) {
-                    ap8Var3.G = false;
-                    ap8Var3.d();
-                }
-            } else {
-                this.s.setAnimation(this.V);
-                this.s.setContentDescription(ob6.L0(2131754901));
-                this.s.setPadding(hl.L(2.0f), 0, 0, hl.L(2.0f));
-            }
-        } else {
-            ap8 ap8Var4 = this.a0;
-            if (ap8Var4 != null) {
-                ap8Var4.o(0, true);
-            }
-            this.s.setImageResource(R.drawable.profile_newmsg);
-            this.s.setContentDescription(ob6.L0(2131754814));
-        }
-        this.s.setScaleType(scaleType);
-        viewGroup2.addView(this.s, tre.d(60, 60.0f, 53, 0.0f, 0.0f, 16.0f, 0.0f));
-        this.s.setOnClickListener(new gp8(this, (byte) 11));
-        O2(false);
-        if (i7 != -1 && obj != null) {
-            this.s.setTag(0);
-            this.s.setScaleX(0.2f);
-            this.s.setScaleY(0.2f);
-            this.s.setAlpha(0.0f);
-        }
-        this.a.setOnScrollListener(new fq8(this, (byte) 1));
-        UndoView undoView = new UndoView(context, null, false, this.A0);
-        this.M = undoView;
-        viewGroup2.addView(undoView, tre.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.k2 = ofFloat;
-        ofFloat.addUpdateListener(new op8(this, (byte) 3));
-        this.k2.setInterpolator(k43Var);
-        this.k2.addListener(new mq8(this, (byte) 0));
-        f4();
-        V();
-        kg5 kg5Var = new kg5(getContext(), 3);
-        kg5Var.p(true);
-        kg5Var.h = hl.L(310.0f);
-        kg5Var.d = 2300L;
-        kg5Var.U = true;
-        kg5Var.e = true;
-        kg5Var.m(11.0f, 6.0f, 11.0f, 7.0f);
-        kg5Var.v0 = hl.L(4.0f);
-        this.X = kg5Var;
-        kg5Var.setPadding(hl.L(8.0f), 0, hl.L(8.0f), 0);
-        this.X.k(getBaseSimpleGlass().c);
-        viewGroup2.addView(this.X, tre.e(-1, jn7.f2, 55));
-        this.O.setForwardRestrictedHint(this.X);
-        nq8 nq8Var = new nq8(this, (ViewGroup) getParentActivity().getWindow().getDecorView(), viewGroup2);
-        this.Z4 = nq8Var;
-        nq8Var.E = new pq8((Object) this, (byte) 0);
-        this.o0.setPinchToZoomHelper(nq8Var);
-        this.y0.setAlpha(0);
-        this.z0.setColor(getThemedColor(aob.i6));
-        k4();
-        tb tbVar = new tb((byte) 29, context, this);
-        this.U = tbVar;
-        int i8 = aob.d6;
-        tbVar.setForeground(new ColorDrawable(vm2.o(getThemedColor(i8), 100)));
-        this.U.setFocusable(false);
-        this.U.setImportantForAccessibility(2);
-        this.U.setOnClickListener(new gp8(this, (byte) 0));
-        this.U.setVisibility(8);
-        this.U.setFitsSystemWindows(true);
-        this.s5.addView(this.U, tre.c(-1.0f, -1));
-        N1();
-        if (this.s1) {
-            i3 = 87;
-            this.s5.addView(this.y5, tre.e(-1, 60, 87));
-        } else {
-            i3 = 87;
-        }
-        ap8 ap8Var5 = this.a0;
-        if (ap8Var5 != null && ap8Var5.k()) {
-            ImageView imageView8 = new ImageView(context);
-            this.P0 = imageView8;
-            imageView8.setScaleType(scaleType);
-            this.P0.setImageResource(R.drawable.call);
-            this.P0.setVisibility(8);
-            FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(hl.L(48.0f), org.telegram.ui.ActionBar.a.getCurrentActionBarHeight());
-            layoutParams.topMargin = this.actionBar.getOccupyStatusBar() ? hl.m : 0;
-            layoutParams.setMarginEnd(layoutParams.width);
-            layoutParams.gravity = 8388613;
-            viewGroup2.addView(this.P0, layoutParams);
-        }
-        FrameLayout frameLayout4 = new FrameLayout(context);
-        this.E5 = frameLayout4;
-        yob.h(i8, this.A0, frameLayout4);
-        View view = new View(context);
-        yob.h(aob.d7, this.A0, view);
-        this.E5.addView(view, tre.d(-1, 1.0f / hl.p, 55, 0.0f, 0.0f, 0.0f, 0.0f));
-        this.F5 = new c51(context, this.A0);
-        this.F5.h(ob6.L0(2131745674), false);
-        this.E5.addView(this.F5, tre.d(-1, 48.0f, jn7.D1, 10.0f, (1.0f / hl.p) + 10.0f, 10.0f, 10.0f));
-        this.F5.setOnClickListener(new gp8(this, (byte) 1));
-        this.E5.setVisibility(8);
-        this.E5.setTranslationY(hl.L(69.0f));
-        this.s5.addView(this.E5, tre.e(-1, -2, i3));
-        this.S6 = new dg0(this, lhcVar, (byte) 8);
-        B3();
-        View view2 = this.fragmentView;
-        bp8 bp8Var = new bp8(this, (byte) 3);
-        WeakHashMap weakHashMap = ihc.a;
-        ahc.i(view2, bp8Var);
-        return this.fragmentView;
+    public final float g2() {
+        return Math.max(this.L5, this.b6);
     }
 
-    @Override // tha
-    public final d79 d() {
-        return this.a;
-    }
-
-    public final int d2() {
-        return X1() + e2();
-    }
-
-    public final void d3(boolean z) {
+    public final void g3(boolean z) {
         TLRPC.TL_businessLocation tL_businessLocation;
         TLRPC.UserFull userFull = this.w2;
         if (userFull == null || (tL_businessLocation = userFull.business_location) == null) {
@@ -5824,653 +7192,137 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         }
         byte b = 0;
         if (tL_businessLocation.geo_point == null || z) {
-            boolean z2 = f11.a;
+            boolean z2 = f21.a;
             org.telegram.messenger.a.q();
             try {
                 getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse(String.format(Locale.US, "http://maps.google.com/maps?q=" + this.w2.business_location.address, new Object[0]))));
                 return;
             } catch (Exception e) {
-                cc4.g(e, true);
+                fd4.g(e, true);
                 return;
             }
         }
-        yq8 yq8Var = new yq8(3, b);
-        yq8Var.setResourceProvider(this.A0);
+        nt8 nt8Var = new nt8(3, b);
+        nt8Var.setResourceProvider(this.A0);
         TLRPC.TL_message tL_message = new TLRPC.TL_message();
         tL_message.local_id = -1;
-        tL_message.peer_id = getMessagesController().y1(a());
+        tL_message.peer_id = getMessagesController().z1(a());
         TLRPC.TL_messageMediaGeo tL_messageMediaGeo = new TLRPC.TL_messageMediaGeo();
         TLRPC.TL_businessLocation tL_businessLocation2 = this.w2.business_location;
         tL_messageMediaGeo.geo = tL_businessLocation2.geo_point;
         tL_messageMediaGeo.address = tL_businessLocation2.address;
         tL_message.media = tL_messageMediaGeo;
-        yq8Var.V0 = false;
-        yq8Var.G0(new r47(yac.t0, tL_message, false, false));
-        presentFragment(yq8Var);
+        nt8Var.V0 = false;
+        nt8Var.G0(new s67(aec.t0, tL_message, false, false));
+        presentFragment(nt8Var);
     }
 
-    public final void d4() {
+    public final void g4() {
         CharSequence charSequence;
-        kq8 kq8Var = this.r;
-        if (kq8Var != null) {
-            if ((!this.X5 || (charSequence = this.c6) == null) && (!this.A6 || (charSequence = this.z6) == null)) {
-                charSequence = this.y6;
+        zs8 zs8Var = this.r;
+        if (zs8Var != null) {
+            if ((!this.c6 || (charSequence = this.h6) == null) && (!this.F6 || (charSequence = this.E6) == null)) {
+                charSequence = this.D6;
             }
-            if (!kq8Var.o(charSequence, !this.G1) || this.fragmentView == null) {
+            if (!zs8Var.o(charSequence, !this.G1) || this.fragmentView == null) {
                 return;
             }
-            O2(false);
+            Q2(false);
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // fn7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TLRPC.ChatParticipant chatParticipant;
-        wr8 wr8Var;
-        wk5 wk5Var;
-        TLRPC.ChatFull chatFull;
-        TLRPC.User X1;
-        TLRPC.ChatFull chatFull2;
-        TLRPC.ChatFull chatFull3;
-        TLRPC.Chat chat;
-        zp8 zp8Var;
-        zp8 zp8Var2;
-        n69 n69Var;
-        if (i == jn7.E5 || i == jn7.r3) {
-            if (xc2.R(uc7.s1(this.currentAccount).M0(Long.valueOf(this.f1)))) {
-                getMessagesController().O1().j(a(), new bm0((byte) 22), false, this.A0);
-                return;
-            }
-            return;
-        }
-        int i3 = 0;
-        r3 = false;
-        boolean z = false;
-        if (i == 2) {
-            int intValue = ((Integer) objArr[0]).intValue();
-            int i4 = uc7.s5;
-            Object[] objArr2 = ((intValue & 2) == 0 && (intValue & 1) == 0 && (intValue & 4) == 0 && (intValue & TLObject.FLAG_19) == 0) ? false : true;
-            if (this.e1 != 0) {
-                if (objArr2 != false) {
-                    e4(true);
-                }
-                if ((intValue & 1024) == 0 || (zp8Var2 = this.a) == null || (n69Var = (n69) zp8Var2.M(this.H3, false)) == null) {
-                    return;
-                }
-                this.d.t(n69Var, this.H3);
-                return;
-            }
-            if (this.f1 != 0) {
-                int i5 = intValue & TLObject.FLAG_13;
-                if (i5 != 0 || (intValue & 8) != 0 || (intValue & 16) != 0 || (intValue & 32) != 0 || (intValue & 4) != 0 || (524288 & intValue) != 0) {
-                    if (i5 != 0) {
-                        Z3(true, false);
-                    } else {
-                        c4(true);
-                    }
-                    e4(true);
-                }
-                if (!objArr2 == true || (zp8Var = this.a) == null) {
-                    return;
-                }
-                int childCount = zp8Var.getChildCount();
-                for (int i6 = 0; i6 < childCount; i6++) {
-                    View childAt = this.a.getChildAt(i6);
-                    if (childAt instanceof vac) {
-                        ((vac) childAt).i(intValue);
-                    }
-                }
-                return;
-            }
-            return;
-        }
-        if (i == jn7.g1) {
-            Long l = (Long) objArr[0];
-            if (this.v2 == null || (chat = this.F2) == null || chat.id != l.longValue()) {
-                return;
-            }
-            this.v2.online_count = ((Integer) objArr[1]).intValue();
-            c4(true);
-            e4(false);
-            return;
-        }
-        if (i == jn7.N || i == jn7.b1) {
-            L1(true);
-            return;
-        }
-        if (i == jn7.a0) {
-            if (this.j1) {
-                hl.c3(new ep8(this, objArr, (byte) 6));
-                return;
-            }
-            return;
-        }
-        if (i == jn7.Y) {
-            TLRPC.EncryptedChat encryptedChat = (TLRPC.EncryptedChat) objArr[0];
-            TLRPC.EncryptedChat encryptedChat2 = this.E2;
-            if (encryptedChat2 == null || encryptedChat.id != encryptedChat2.id) {
-                return;
-            }
-            this.E2 = encryptedChat;
-            Z3(false, false);
-            c34 c34Var = this.Y1;
-            if (c34Var != null) {
-                c34Var.i();
-                return;
-            }
-            return;
-        }
-        if (i == jn7.g0) {
-            boolean z2 = this.k1;
-            boolean z3 = getMessagesController().x0.indexOfKey(this.e1) >= 0;
-            this.k1 = z3;
-            if (z2 != z3) {
-                L1(true);
-                Z3(false, false);
-                return;
-            }
-            return;
-        }
-        if (i == jn7.w2) {
-            Long l2 = (Long) objArr[0];
-            if (this.F2 != null) {
-                long longValue = l2.longValue();
-                TLRPC.Chat chat2 = this.F2;
-                if (longValue == chat2.id && xc2.w(14, chat2)) {
-                    TLRPC.ChatFull N0 = uc7.s1(this.currentAccount).N0(l2.longValue());
-                    if (N0 != null) {
-                        TLRPC.ChatFull chatFull4 = this.v2;
-                        if (chatFull4 != null) {
-                            N0.participants = chatFull4.participants;
-                        }
-                        this.v2 = N0;
-                    }
-                    gr8 gr8Var = this.O;
-                    if (gr8Var != null) {
-                        gr8Var.setChatInfo(this.v2);
-                    }
-                    TLRPC.ChatFull chatFull5 = this.v2;
-                    if (chatFull5 != null) {
-                        TLRPC.InputGroupCall inputGroupCall = chatFull5.call;
-                        boolean z4 = this.p1;
-                        if (inputGroupCall != null ? z4 : !z4) {
-                            L1(false);
-                        }
-                    }
-                    lq8 lq8Var = this.v0;
-                    if (lq8Var != null && (chatFull3 = this.v2) != null) {
-                        lq8Var.setStories(chatFull3.stories);
-                    }
-                    gu8 gu8Var = this.w0;
-                    if (gu8Var != null) {
-                        gu8Var.a();
-                    }
-                    iq8 iq8Var = this.f0;
-                    if (iq8Var != null) {
-                        iq8Var.setHasStories(N2());
-                    }
-                    if (l2.longValue() != 0) {
-                        boolean z5 = f11.a;
-                        r2 = (getMessagesController().N3() || (chatFull2 = this.v2) == null || !chatFull2.stargifts_available) ? false : true;
-                        this.T0.Q(38, r2);
-                        ap8 ap8Var = this.a0;
-                        if (ap8Var != null) {
-                            ap8Var.o(3, r2);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        if (i == jn7.T) {
-            TLRPC.ChatFull chatFull6 = (TLRPC.ChatFull) objArr[0];
-            if (this.e1 != 0 && (X1 = getMessagesController().X1(Long.valueOf(this.e1))) != null && chatFull6.id == X1.linked_community_id) {
-                Z3(true, false);
-            }
-            TLRPC.Chat chat3 = this.F2;
-            if (chat3 != null && chatFull6.id == chat3.linked_community_id) {
-                Z3(true, false);
-            }
-            if (chatFull6.id == this.f1) {
-                boolean booleanValue = ((Boolean) objArr[2]).booleanValue();
-                TLRPC.ChatFull chatFull7 = this.v2;
-                if ((chatFull7 instanceof TLRPC.TL_channelFull) && chatFull6.participants == null) {
-                    chatFull6.participants = chatFull7.participants;
-                }
-                Object[] objArr3 = chatFull7 == null && (chatFull6 instanceof TLRPC.TL_channelFull);
-                this.v2 = chatFull6;
-                if (this.m1 == 0) {
-                    long j = chatFull6.migrated_from_chat_id;
-                    if (j != 0) {
-                        this.m1 = -j;
-                        getMediaDataController().f0(0, this.classGuid, this.m1, this.g1, true);
-                    }
-                }
-                U1();
-                jq8 jq8Var = this.o0;
-                if (jq8Var != null && !this.q1) {
-                    jq8Var.setChatInfo(this.v2);
-                }
-                Z3(true, false);
-                TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(this.f1));
-                if (M0 != null) {
-                    this.F2 = M0;
-                    L1(true);
-                }
-                c34 c34Var2 = this.Y1;
-                if (c34Var2 != null) {
-                    c34Var2.i();
-                }
-                if (this.F2.megagroup && (objArr3 != false || !booleanValue)) {
-                    a2(true);
-                }
-                I3();
-                k4();
-                lq8 lq8Var2 = this.v0;
-                if (lq8Var2 != null && (chatFull = this.v2) != null) {
-                    lq8Var2.setStories(chatFull.stories);
-                }
-                gu8 gu8Var2 = this.w0;
-                if (gu8Var2 != null) {
-                    gu8Var2.a();
-                }
-                iq8 iq8Var2 = this.f0;
-                if (iq8Var2 != null) {
-                    iq8Var2.setHasStories(N2());
-                }
-                gr8 gr8Var2 = this.O;
-                if (gr8Var2 != null) {
-                    gr8Var2.setChatInfo(this.v2);
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        if (i == jn7.s) {
-            removeSelfFromStack(true);
-            return;
-        }
-        if (i == jn7.u) {
-            long longValue2 = ((Long) objArr[0]).longValue();
-            boolean booleanValue2 = ((Boolean) objArr[1]).booleanValue();
-            if (longValue2 == a() && (wk5Var = this.parentLayout) != null && wk5Var.getFragmentStack().contains(this)) {
-                if (booleanValue2 || this.parentLayout.getLastFragment() != this) {
-                    if (this.parentLayout.getLastFragment() == this) {
-                        finishFragment();
-                        return;
-                    } else {
-                        removeSelfFromStack(true);
-                        return;
-                    }
-                }
-                return;
-            }
-            return;
-        }
-        if (i == jn7.D0) {
-            TL_bots.BotInfo botInfo = (TL_bots.BotInfo) objArr[0];
-            if (botInfo.user_id == this.e1) {
-                this.G2 = botInfo;
-                Z3(false, false);
-                return;
-            }
-            return;
-        }
-        if (i == jn7.E0) {
-            if (((Long) objArr[0]).longValue() == this.e1) {
-                TLRPC.UserFull userFull = (TLRPC.UserFull) objArr[1];
-                this.w2 = userFull;
-                jva jvaVar = this.T;
-                if (jvaVar != null) {
-                    jvaVar.set(userFull.stars_rating);
-                }
-                lq8 lq8Var3 = this.v0;
-                if (lq8Var3 != null) {
-                    lq8Var3.setStories(this.w2.stories);
-                }
-                gu8 gu8Var3 = this.w0;
-                if (gu8Var3 != null) {
-                    gu8Var3.a();
-                }
-                iq8 iq8Var3 = this.f0;
-                if (iq8Var3 != null) {
-                    iq8Var3.setHasStories(N2());
-                }
-                gr8 gr8Var3 = this.O;
-                if (gr8Var3 != null) {
-                    gr8Var3.setUserInfo(this.w2);
-                }
-                if (this.r0 != null) {
-                    if (this.d != null && !TextUtils.equals(this.w2.about, this.A2)) {
-                        this.d.g(this.X2);
-                    }
-                    if (this.s1) {
-                        Z3(false, false);
-                    }
-                } else {
-                    if (this.G1 || this.L0) {
-                        this.I1 = true;
-                    } else {
-                        L1(true);
-                    }
-                    Z3(false, false);
-                    gr8 gr8Var4 = this.O;
-                    if (gr8Var4 != null) {
-                        gr8Var4.setCommonGroupsCount(this.w2.common_chats_count);
-                        V();
-                        wia wiaVar = this.R;
-                        if (wiaVar == null || wiaVar.E) {
-                            resumeDelayedFragmentAnimation();
-                            O2(true);
-                        }
-                    }
-                }
-                I3();
-                k4();
-                if (this.x2 == null && !s2()) {
-                    ts8 ts8Var = new ts8(this.currentAccount);
-                    this.x2 = ts8Var;
-                    y56 y56Var = new y56(this, (byte) 17);
-                    if (ts8Var.c) {
-                        y56Var.run();
-                    } else {
-                        ts8Var.h.add(y56Var);
-                    }
-                    this.x2.b(this.w2);
-                }
-                if (!s2()) {
-                    ks8 ks8Var = this.z2;
-                    ks8 c = ks8.c(this.currentAccount, this.w2, ks8Var);
-                    this.z2 = c;
-                    this.y2 = c != ks8Var;
-                    if (c != null) {
-                        y56 y56Var2 = new y56(this, (byte) 18);
-                        if (c.b) {
-                            y56Var2.run();
-                        } else {
-                            c.h.add(y56Var2);
-                        }
-                    }
-                }
-                if (this.T0 != null) {
-                    boolean o2 = o2();
-                    sla slaVar = this.T0;
-                    if (o2) {
-                        slaVar.S(44);
-                    } else {
-                        slaVar.u(44);
-                    }
-                    TLRPC.UserFull userFull2 = this.w2;
-                    if (!userFull2.noforwards_my_enabled && !userFull2.noforwards_peer_enabled) {
-                        z = true;
-                    }
-                    this.T0.Q(46, z);
-                    this.T0.Q(47, !z);
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        if (i == jn7.k0) {
-            return;
-        }
-        if (i == 1) {
-            if (((Boolean) objArr[2]).booleanValue() || a() != ((Long) objArr[0]).longValue()) {
-                return;
-            }
-            ArrayList arrayList = (ArrayList) objArr[1];
-            for (int i7 = 0; i7 < arrayList.size(); i7++) {
-                r47 r47Var = (r47) arrayList.get(i7);
-                if (this.E2 != null) {
-                    TLRPC.MessageAction messageAction = r47Var.k.action;
-                    if ((messageAction instanceof TLRPC.TL_messageEncryptedAction) && (messageAction.encryptedAction instanceof TLRPC.TL_decryptedMessageActionSetMessageTTL) && (wr8Var = this.d) != null) {
-                        wr8Var.f();
-                    }
-                }
-            }
-            return;
-        }
-        if (i == jn7.l4) {
-            zp8 zp8Var3 = this.a;
-            if (zp8Var3 != null) {
-                zp8Var3.i1();
-                return;
-            }
-            return;
-        }
-        if (i == jn7.A4) {
-            Z3(false, false);
-            return;
-        }
-        if (i == jn7.s1) {
-            int i8 = this.d3;
-            int i9 = this.b3;
-            int i10 = this.Z2;
-            f4();
-            wr8 wr8Var2 = this.d;
-            if (wr8Var2 != null) {
-                if (i8 == this.d3 && i9 == this.b3 && i10 == this.Z2) {
-                    return;
-                }
-                wr8Var2.f();
-                return;
-            }
-            return;
-        }
-        if (i == jn7.t5) {
-            if (this.q1) {
-                e4(false);
-                return;
-            }
-            return;
-        }
-        if (i == jn7.D1) {
-            fs8 fs8Var = this.e;
-            if (fs8Var != null) {
-                fs8Var.c = fs8.H(this);
-                this.e.w.clear();
-                this.e.J();
-                fs8 fs8Var2 = this.e;
-                fs8Var2.I(fs8Var2.E);
-                return;
-            }
-            return;
-        }
-        if (i == jn7.c0) {
-            e4(false);
-            return;
-        }
-        if (i == jn7.y5 || i == jn7.I5) {
-            iq8 iq8Var4 = this.f0;
-            if (iq8Var4 != null) {
-                iq8Var4.setHasStories(N2());
-                this.f0.setRoundRadiusForExpand((int) hl.R1(m2(), 0.0f, this.l2));
-            }
-            lq8 lq8Var4 = this.v0;
-            if (lq8Var4 != null) {
-                TLRPC.UserFull userFull3 = this.w2;
-                if (userFull3 != null) {
-                    lq8Var4.setStories(userFull3.stories);
-                    return;
-                }
-                TLRPC.ChatFull chatFull8 = this.v2;
-                if (chatFull8 != null) {
-                    lq8Var4.setStories(chatFull8.stories);
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        byte b = 20;
-        if (i == jn7.k3) {
-            sla slaVar2 = this.T0;
-            if (slaVar2 != null) {
-                TL_account.RequirementToContact P2 = getMessagesController().P2(this.e1);
-                if (P2 != null && !(P2 instanceof TL_account.requirementToContactEmpty)) {
-                    r2 = false;
-                }
-                slaVar2.Q(20, r2);
-            }
-            L3();
-            return;
-        }
-        if (i == jn7.i5) {
-            L3();
-            return;
-        }
-        if (i == jn7.A3) {
-            Z3(false, false);
-            return;
-        }
-        if (i == jn7.E3) {
-            Z3(false, false);
-            return;
-        }
-        if (i == jn7.F3) {
-            Z3(false, false);
-            return;
-        }
-        if (i == jn7.y1) {
-            if (a() == ((Long) objArr[0]).longValue()) {
-                wk5 wk5Var2 = this.parentLayout;
-                if (wk5Var2 == null || wk5Var2.getLastFragment() != this) {
-                    removeSelfFromStack();
-                    return;
-                } else {
-                    finishFragment();
-                    return;
-                }
-            }
-            return;
-        }
-        if (i == jn7.h3) {
-            long longValue3 = ((Long) objArr[0]).longValue();
-            if (this.N4 >= 0 || longValue3 != a()) {
-                return;
-            }
-            f4();
-            V();
-            wr8 wr8Var3 = this.d;
-            if (wr8Var3 != null) {
-                wr8Var3.f();
-                return;
-            }
-            return;
-        }
-        if (i == jn7.I3) {
-            if (((Long) objArr[0]).longValue() != a() || s2()) {
-                return;
-            }
-            if (this.N4 >= 0) {
-                gr8 gr8Var5 = this.O;
-                if (gr8Var5 != null) {
-                    gr8Var5.N1(true);
-                    return;
-                }
-                return;
-            }
-            f4();
-            V();
-            wr8 wr8Var4 = this.d;
-            if (wr8Var4 != null) {
-                wr8Var4.f();
-            }
-            hl.c3(new y56(this, (byte) 19));
-            return;
-        }
-        if (i == jn7.Y3) {
-            if (((Long) objArr[0]).longValue() != a() || this.e1 <= 0) {
-                return;
-            }
-            TLRPC.UserFull Y1 = getMessagesController().Y1(this.e1);
-            if (Y1 != null) {
-                this.w2 = Y1;
-            }
-            f4();
-            V();
-            zp8 zp8Var4 = this.a;
-            if (zp8Var4 != null && zp8Var4.e0()) {
-                this.a.post(new y56(this, b));
-                return;
-            }
-            wr8 wr8Var5 = this.d;
-            if (wr8Var5 != null) {
-                wr8Var5.f();
-                return;
-            }
-            return;
-        }
-        if (i != jn7.Z3) {
-            return;
-        }
-        long longValue4 = ((Long) objArr[0]).longValue();
-        long longValue5 = ((Long) objArr[1]).longValue();
-        TLRPC.Chat chat4 = this.F2;
-        if (chat4 == null || chat4.id != longValue4) {
-            return;
-        }
-        String str = (String) objArr[2];
-        zh6 zh6Var = this.C1;
-        if (zh6Var != null && (chatParticipant = (TLRPC.ChatParticipant) zh6Var.f(longValue5)) != null) {
-            chatParticipant.setRank(longValue5, str);
-        }
-        TLRPC.ChannelParticipant channelParticipant = this.H2;
-        if (channelParticipant != null && channelParticipant.user_id == longValue5) {
-            channelParticipant.rank = str;
-        }
-        while (true) {
-            ArrayList arrayList2 = this.U4;
-            if (i3 >= arrayList2.size()) {
-                hl.V3(this.a);
-                return;
-            } else {
-                ((TLRPC.ChatParticipant) arrayList2.get(i3)).setRank(longValue5, str);
-                i3++;
-            }
-        }
+    public float getAvatarAnimationProgress() {
+        return this.T1;
+    }
+
+    @Override // tp5
+    public final pf8 getCloseIntoObject() {
+        return null;
+    }
+
+    @Override // tp5
+    public final String getInitialSearchString() {
+        return null;
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final void dismissCurrentDialog() {
-        zn5 zn5Var = this.r0;
-        if (zn5Var == null || !zn5Var.f(this.visibleDialog)) {
-            super.dismissCurrentDialog();
+    public final wqb getResourceProvider() {
+        return this.A0;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        if (this.A0 != null) {
+            return null;
         }
+        t10 t10Var = new t10(this, (byte) 15);
+        ArrayList arrayList = new ArrayList();
+        vt8 vt8Var = this.O;
+        if (vt8Var != null) {
+            arrayList.addAll(vt8Var.getThemeDescriptions());
+        }
+        arrayList.add(new csb(this.d1, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (bsb) null, brb.a7));
+        arrayList.add(new csb(this.f0, 0, (Class[]) null, (Paint) null, new Drawable[]{this.q0}, (bsb) null, brb.d8));
+        arrayList.add(new csb(this.s, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (bsb) null, brb.ni));
+        arrayList.add(new csb(this.s, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (bsb) null, brb.oi));
+        arrayList.add(new csb(this.s, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (bsb) null, brb.pi));
+        arrayList.add(new csb(this.a, 262144, new Class[]{tnb.class}, new String[]{"textView"}, (Drawable[]) null, (bsb) null, brb.x6));
+        arrayList.add(new csb(this.a, 262144, new Class[]{tnb.class}, new String[]{"textView"}, (Drawable[]) null, (bsb) null, brb.p7));
+        arrayList.add(new csb(this.a, 262144, new Class[]{tnb.class}, new String[]{"textView"}, (Drawable[]) null, (bsb) null, brb.o6));
+        arrayList.add(new csb(this.a, 262144, new Class[]{tnb.class}, new String[]{"textView"}, (Drawable[]) null, (bsb) null, brb.u6));
+        arrayList.add(new csb(this.a, 262144, new Class[]{tnb.class}, new String[]{"imageView"}, (Drawable[]) null, (bsb) null, brb.v6));
+        arrayList.add(new csb(this.a, 0, new Class[]{zea.class}, new String[]{"detailTextView"}, (Drawable[]) null, (bsb) null, brb.z6));
+        int i = brb.Ji;
+        arrayList.add(new csb(this.a, 0, new Class[]{zea.class}, new String[]{"yesButton"}, (Drawable[]) null, (bsb) null, i));
+        int i2 = brb.Fi;
+        arrayList.add(new csb(this.a, 131072, new Class[]{zea.class}, new String[]{"yesButton"}, (Drawable[]) null, (bsb) null, i2));
+        int i3 = brb.Hi;
+        arrayList.add(new csb(this.a, 196608, new Class[]{zea.class}, new String[]{"yesButton"}, (Drawable[]) null, (bsb) null, i3));
+        arrayList.add(new csb(this.a, 0, new Class[]{zea.class}, new String[]{"noButton"}, (Drawable[]) null, (bsb) null, i));
+        arrayList.add(new csb(this.a, 131072, new Class[]{zea.class}, new String[]{"noButton"}, (Drawable[]) null, (bsb) null, i2));
+        arrayList.add(new csb(this.a, 196608, new Class[]{zea.class}, new String[]{"noButton"}, (Drawable[]) null, (bsb) null, i3));
+        arrayList.add(new csb(this.a, 0, new Class[]{zq7.class}, new String[]{"checkBox"}, (Drawable[]) null, (bsb) null, brb.M6));
+        arrayList.add(new csb(this.a, 0, new Class[]{zq7.class}, new String[]{"checkBox"}, (Drawable[]) null, (bsb) null, brb.N6));
+        arrayList.add(new csb(this.a, 0, new Class[]{xdc.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, t10Var, brb.n6));
+        boolean z = this.c6;
+        nt1 nt1Var = this.f;
+        Drawable drawable = this.I;
+        if (z) {
+            arrayList.add(new csb(nt1Var, 0, (Class[]) null, (Paint) null, new Drawable[]{drawable}, (bsb) null, brb.Fj));
+            arrayList.add(new csb(this.f, 0, (Class[]) null, (Paint) null, new Drawable[]{this.y}, (bsb) null, brb.d6));
+            return arrayList;
+        }
+        arrayList.add(new csb(nt1Var, 0, (Class[]) null, (Paint) null, new Drawable[]{drawable}, (bsb) null, brb.ri));
+        arrayList.add(new csb(this.f, 0, (Class[]) null, (Paint) null, new Drawable[]{this.y}, (bsb) null, brb.qi));
+        return arrayList;
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final boolean dismissDialogOnPause(Dialog dialog) {
-        zn5 zn5Var = this.r0;
-        return (zn5Var == null || dialog != zn5Var.c) && super.dismissDialogOnPause(dialog);
+    public final int getThemedColor(int i) {
+        return brb.v0(i, this.A0);
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final boolean drawEdgeNavigationBar() {
-        return false;
+    public final Drawable getThemedDrawable(String str) {
+        wqb wqbVar = this.A0;
+        Drawable drawable = wqbVar != null ? wqbVar.getDrawable(str) : null;
+        return drawable != null ? drawable : super.getThemedDrawable(str);
     }
 
-    @Override // tha
-    public final TLRPC.Chat e() {
-        return this.F2;
+    public final float h2(float f, float f2) {
+        this.G6 = f;
+        this.I6 = f2;
+        byte b = this.J1;
+        float l = Utilities.l(b == 2 ? 1.0f : (this.T1 >= 1.0f || b == 0) ? this.l2 : 0.0f);
+        eya eyaVar = this.T;
+        return Math.max(0.0f, (m2() + this.z5) * l) + te4.A(1.0f, l, f2 * (eyaVar != null ? eyaVar.getVisibilityFactor() : 0.0f), f);
     }
 
-    public final int e2() {
-        return X1() == 0 ? hl.L(168.0f) : hl.L(152.0f);
-    }
-
-    public final void e3(int i, TLRPC.User user, TLRPC.ChatParticipant chatParticipant, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
+    public final void h3(int i, TLRPC.User user, TLRPC.ChatParticipant chatParticipant, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
         boolean[] zArr = new boolean[1];
-        sq8 sq8Var = new sq8(this, user.id, this.f1, tL_chatAdminRights, this.F2.default_banned_rights, tL_chatBannedRights, str, i, zArr, user);
-        sq8Var.Y0 = new tq8(this, i, chatParticipant, z, zArr);
-        presentFragment(sq8Var);
+        ht8 ht8Var = new ht8(this, user.id, this.f1, tL_chatAdminRights, this.F2.default_banned_rights, tL_chatBannedRights, str, i, zArr, user);
+        ht8Var.Y0 = new it8(this, i, chatParticipant, z, zArr);
+        presentFragment(ht8Var);
     }
 
     /* JADX WARN: Can't wrap try/catch for region: R(50:(1:285)(1:87)|88|(1:91)|(1:283)(1:97)|98|(2:100|(2:102|(1:104))(2:223|(1:230)(1:229)))(2:231|(1:233)(2:234|(1:282)(2:240|(1:242)(2:243|(2:245|(1:247)(1:248))(40:249|(1:251)(1:281)|252|(1:280)(1:266)|267|(2:269|(4:271|(1:279)(1:275)|276|(1:278)))|106|(1:222)(1:110)|111|112|113|(1:115)|116|(1:118)|119|(3:121|(1:123)|124)(1:219)|125|(1:127)(1:218)|128|(2:130|(1:132))(1:217)|133|(3:213|(1:215)|216)(2:137|(1:139)(1:212))|140|(2:208|(1:210)(1:211))(1:144)|(1:207)(1:150)|151|(1:206)|154|(2:156|(1:158))|159|(2:161|(1:163))|164|(3:166|(2:168|(1:194)(1:174))(1:195)|175)(4:196|(1:205)(1:202)|203|204)|176|(1:178)|179|(1:193)(1:185)|186|(1:188)|189)))))|105|106|(1:108)|222|111|112|113|(0)|116|(0)|119|(0)(0)|125|(0)(0)|128|(0)(0)|133|(1:135)|213|(0)|216|140|(1:142)|208|(0)(0)|(1:146)|207|151|(0)|206|154|(0)|159|(0)|164|(0)(0)|176|(0)|179|(2:181|183)|193|186|(0)|189) */
@@ -6529,7 +7381,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void e4(boolean z) {
+    public final void h4(boolean z) {
         Object obj;
         boolean z2;
         String str;
@@ -6541,204 +7393,204 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         boolean z4;
         long f;
         long j;
-        jn5 m;
-        jn5 m2;
-        jn5 C;
+        ep5 m;
+        ep5 m2;
+        ep5 C;
         View m3;
         TLRPC.Chat chat;
-        jn5 jn5Var;
+        ep5 ep5Var;
         int i;
         TLRPC.VideoSize videoSize;
-        idc idcVar;
+        kgc kgcVar;
         TLRPC.User user;
-        jn5 jn5Var2;
-        jn5 jn5Var3;
+        ep5 ep5Var2;
+        ep5 ep5Var3;
         TLRPC.User user2;
         TLRPC.UserStatus userStatus;
         boolean z5;
-        jla jlaVar;
-        gs8 gs8Var;
+        eoa eoaVar;
+        vu8 vu8Var;
         Drawable drawable;
         boolean z6;
-        boolean F2;
+        boolean G2;
         boolean z7;
         boolean z8;
-        kz1 kz1Var;
+        j02 j02Var;
         String str2;
         TL_stars.Tl_starsRating tl_starsRating;
         TL_stars.Tl_starsRating tl_starsRating2;
-        jn5 jn5Var4;
-        uj3 uj3Var;
-        li3 li3Var;
+        ep5 ep5Var4;
+        bl3 bl3Var;
+        sj3 sj3Var;
         if (this.Y == null || this.f == null || getParentActivity() == null) {
             return;
         }
-        wk5 wk5Var = this.parentLayout;
-        if (wk5Var == null || wk5Var.getFragmentStack().size() < 2) {
+        qm5 qm5Var = this.parentLayout;
+        if (qm5Var == null || qm5Var.getFragmentStack().size() < 2) {
             obj = null;
         } else {
             Object obj2 = (org.telegram.ui.ActionBar.e) this.parentLayout.getFragmentStack().get(this.parentLayout.getFragmentStack().size() - 2);
-            obj = obj2 instanceof kz1 ? obj2 : null;
-            if (obj2 instanceof fj6) {
-                obj2 = ((fj6) obj2).M;
+            obj = obj2 instanceof j02 ? obj2 : null;
+            if (obj2 instanceof fl6) {
+                obj2 = ((fl6) obj2).M;
             }
-            if ((obj2 instanceof uj3) && (li3Var = (uj3Var = (uj3) obj2).H3) != null) {
-                si3 si3Var = li3Var.a;
-                if (ik8.A(si3Var)) {
-                    this.l5 = uj3Var;
-                    obj = si3Var;
+            if ((obj2 instanceof bl3) && (sj3Var = (bl3Var = (bl3) obj2).H3) != null) {
+                zj3 zj3Var = sj3Var.a;
+                if (um8.A(zj3Var)) {
+                    this.q5 = bl3Var;
+                    obj = zj3Var;
                 }
             }
         }
-        if (obj instanceof zu1) {
-            zu1 zu1Var = (zu1) obj;
-            if (zu1Var.p1 != null && zu1Var.g4 == 8) {
+        if (obj instanceof zv1) {
+            zv1 zv1Var = (zv1) obj;
+            if (zv1Var.p1 != null && zv1Var.g4 == 8) {
                 z2 = true;
-                this.v5 = false;
-                this.w5 = false;
+                this.A5 = false;
+                this.B5 = false;
                 str = "";
                 if (this.e1 == 0) {
-                    TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.e1));
-                    if (X1 == null) {
+                    TLRPC.User Y1 = getMessagesController().Y1(Long.valueOf(this.e1));
+                    if (Y1 == null) {
                         return;
                     }
-                    TLRPC.UserProfilePhoto userProfilePhoto = X1.photo;
+                    TLRPC.UserProfilePhoto userProfilePhoto = Y1.photo;
                     boolean z9 = userProfilePhoto != null && userProfilePhoto.personal;
                     TLRPC.FileLocation fileLocation = userProfilePhoto != null ? userProfilePhoto.photo_big : null;
-                    this.q0.q(X1);
+                    this.q0.q(Y1);
                     boolean z10 = z9;
-                    TLRPC.EmojiStatus emojiStatus = getMessagesController().L2(X1.id) ? null : X1.emoji_status;
-                    kc7 kc7Var = this.n6;
-                    kc7 a = kc7.a(emojiStatus);
-                    this.n6 = a;
+                    TLRPC.EmojiStatus emojiStatus = getMessagesController().M2(Y1.id) ? null : Y1.emoji_status;
+                    oe7 oe7Var = this.s6;
+                    oe7 a = oe7.a(emojiStatus);
+                    this.s6 = a;
                     if (a == null) {
-                        int n = lbc.n(X1);
-                        lc7 lc7Var = uc7.s1(this.currentAccount).G3;
-                        a = lc7Var == null ? null : lc7Var.d(n);
-                        this.n6 = a;
+                        int n = nec.n(Y1);
+                        pe7 pe7Var = ye7.t1(this.currentAccount).G3;
+                        a = pe7Var == null ? null : pe7Var.d(n);
+                        this.s6 = a;
                     }
-                    if (kc7Var != a) {
-                        m4();
+                    if (oe7Var != a) {
+                        p4();
                     }
-                    is8 is8Var = this.d1;
-                    if (is8Var != null) {
+                    xu8 xu8Var = this.d1;
+                    if (xu8Var != null) {
                         boolean z11 = emojiStatus instanceof TLRPC.TL_emojiStatusCollectible;
-                        is8Var.b(z11 ? ((TLRPC.TL_emojiStatusCollectible) emojiStatus).pattern_document_id : lbc.m(X1), z11);
+                        xu8Var.b(z11 ? ((TLRPC.TL_emojiStatusCollectible) emojiStatus).pattern_document_id : nec.m(Y1), z11);
                     }
-                    jva jvaVar = this.T;
-                    if (jvaVar != null) {
-                        jvaVar.b.a(this.n6);
-                        jvaVar.invalidate();
+                    eya eyaVar = this.T;
+                    if (eyaVar != null) {
+                        eyaVar.b.a(this.s6);
+                        eyaVar.invalidate();
                     }
-                    s3(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible ? emojiStatus : null);
-                    jn5 m4 = jn5.m(yac.t0, 0, X1);
-                    jn5 m5 = jn5.m(yac.t0, 1, X1);
-                    jn5 m6 = jn5.m(yac.t0, 4, X1);
+                    v3(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible ? emojiStatus : null);
+                    ep5 m4 = ep5.m(aec.t0, 0, Y1);
+                    ep5 m5 = ep5.m(aec.t0, 1, Y1);
+                    ep5 m6 = ep5.m(aec.t0, 4, Y1);
                     TLRPC.UserFull userFull = this.w2;
                     if (userFull != null) {
-                        TLRPC.UserProfilePhoto userProfilePhoto2 = X1.photo;
-                        videoSize = xb4.R((userProfilePhoto2 == null || !userProfilePhoto2.personal) ? userFull.profile_photo : userFull.personal_photo);
+                        TLRPC.UserProfilePhoto userProfilePhoto2 = Y1.photo;
+                        videoSize = ad4.R((userProfilePhoto2 == null || !userProfilePhoto2.personal) ? userFull.profile_photo : userFull.personal_photo);
                         if (videoSize != null) {
-                            idcVar = new idc(videoSize, X1.premium, 2);
-                            jn5 C2 = this.o0.C(m5, m4);
+                            kgcVar = new kgc(videoSize, Y1.premium, 2);
+                            ep5 C2 = this.o0.C(m5, m4);
                             if (this.J2 == null) {
-                                this.o0.H(idcVar, m4, m5, z);
+                                this.o0.H(kgcVar, m4, m5, z);
                             }
                             if (this.K2 == null) {
                                 if (videoSize != null) {
-                                    this.f0.setImageDrawable(idcVar);
+                                    this.f0.setImageDrawable(kgcVar);
                                 } else {
-                                    if (m6 == null || X1.photo.personal) {
-                                        user = X1;
-                                        jn5Var3 = m5;
-                                        iq8 iq8Var = this.f0;
-                                        iq8Var.a.Y(C2, "g", m4, "100_100", jn5Var3, "50_50", this.q0, 0L, null, user, 1);
-                                        jn5Var2 = m4;
-                                        iq8Var.e();
+                                    if (m6 == null || Y1.photo.personal) {
+                                        user = Y1;
+                                        ep5Var3 = m5;
+                                        xs8 xs8Var = this.f0;
+                                        xs8Var.a.Y(C2, "g", m4, "100_100", ep5Var3, "50_50", this.q0, 0L, null, user, 1);
+                                        ep5Var2 = m4;
+                                        xs8Var.f();
                                     } else {
                                         this.f0.getImageReceiver().z1 = true;
-                                        iq8 iq8Var2 = this.f0;
-                                        user = X1;
-                                        jn5Var3 = m5;
-                                        iq8Var2.a.Y(m6, "avatar", m4, "50_50", jn5Var3, "50_50", this.q0, 0L, null, user, 1);
-                                        iq8Var2.e();
-                                        jn5Var2 = m4;
+                                        xs8 xs8Var2 = this.f0;
+                                        user = Y1;
+                                        ep5Var3 = m5;
+                                        xs8Var2.a.Y(m6, "avatar", m4, "50_50", ep5Var3, "50_50", this.q0, 0L, null, user, 1);
+                                        xs8Var2.f();
+                                        ep5Var2 = m4;
                                     }
                                     int i2 = this.P2;
-                                    if (jn5Var3 == null ? i2 == -1 : i2 != -1) {
-                                        Z3(false, false);
-                                        O2(true);
+                                    if (ep5Var3 == null ? i2 == -1 : i2 != -1) {
+                                        c4(false, false);
+                                        Q2(true);
                                     }
-                                    if (jn5Var2 != null || ((jn5Var4 = this.C0) != null && jn5Var2.s == jn5Var4.s)) {
+                                    if (ep5Var2 != null || ((ep5Var4 = this.C0) != null && ep5Var2.s == ep5Var4.s)) {
                                         user2 = user;
                                     } else {
-                                        this.C0 = jn5Var2;
+                                        this.C0 = ep5Var2;
                                         TLRPC.User user3 = user;
-                                        getFileLoader().V(jn5Var2, user3, null, 0, 1);
+                                        getFileLoader().V(ep5Var2, user3, null, 0, 1);
                                         user2 = user3;
                                     }
-                                    CharSequence r = lbc.r(user2);
+                                    CharSequence r = nec.r(user2);
                                     if (user2.id != getUserConfig().e()) {
                                         long j2 = user2.id;
                                         if (j2 == 489000) {
-                                            str = ob6.M0(2131743271, null);
+                                            str = nd6.M0(2131743239, null);
                                         } else if (j2 == 333000 || j2 == 777000 || j2 == 42777) {
-                                            str = ob6.M0(2131745289, null);
-                                        } else if (uc7.K2(user2)) {
-                                            str = ob6.M0(2131743978, null);
+                                            str = nd6.M0(2131745257, null);
+                                        } else if (ye7.L2(user2)) {
+                                            str = nd6.M0(2131743946, null);
                                         } else if (this.s2) {
                                             int i3 = user2.bot_active_users;
-                                            str = i3 != 0 ? ob6.H(',', "BotUsers", i3) : lbc.e(user2);
+                                            str = i3 != 0 ? nd6.H(',', "BotUsers", i3) : nec.e(user2);
                                         } else {
                                             boolean[] zArr = this.K0;
                                             zArr[0] = false;
-                                            str = ob6.d0(this.currentAccount, user2, zArr, z10 ? new boolean[1] : null);
+                                            str = nd6.d0(this.currentAccount, user2, zArr, z10 ? new boolean[1] : null);
                                             boolean z12 = (zArr[0] || getUserConfig().p() || (userStatus = user2.status) == null || (!(userStatus instanceof TLRPC.TL_userStatusRecently) && !(userStatus instanceof TLRPC.TL_userStatusLastMonth) && !(userStatus instanceof TLRPC.TL_userStatusLastWeek)) || !userStatus.by_me) ? false : true;
-                                            kq8 kq8Var = this.r;
+                                            zs8 zs8Var = this.r;
                                             z5 = z12;
-                                            if (kq8Var != null) {
+                                            if (zs8Var != null) {
                                                 z5 = z12;
-                                                if (!this.X5) {
-                                                    int i4 = (zArr[0] && this.n6 == null) ? aob.si : aob.B8;
-                                                    kq8Var.setTag(Integer.valueOf(i4));
+                                                if (!this.c6) {
+                                                    int i4 = (zArr[0] && this.s6 == null) ? brb.si : brb.B8;
+                                                    zs8Var.setTag(Integer.valueOf(i4));
                                                     z5 = z12;
                                                     if (!this.q2) {
-                                                        this.r.setTextColor(A1(aob.v0(i4, this.A0), Boolean.valueOf(zArr[0])));
+                                                        this.r.setTextColor(B1(brb.v0(i4, this.A0), Boolean.valueOf(zArr[0])));
                                                         z5 = z12;
                                                     }
                                                 }
                                             }
                                             TLRPC.UserProfilePhoto userProfilePhoto3 = user2.photo;
-                                            this.w5 = userProfilePhoto3 == null && userProfilePhoto3.personal;
-                                            r = pv3.m(r, this.f.getPaint().getFontMetricsInt(), false, null, 0);
+                                            this.B5 = userProfilePhoto3 == null && userProfilePhoto3.personal;
+                                            r = uw3.m(r, this.f.getPaint().getFontMetricsInt(), false, null, 0);
                                             if (z2) {
-                                                this.f0.setAnimateFromImageReceiver(((zu1) obj).p1.getAvatarImageView().getImageReceiver());
+                                                this.f0.setAnimateFromImageReceiver(((zv1) obj).p1.getAvatarImageView().getImageReceiver());
                                             }
                                             this.f.l(r, false);
-                                            jlaVar = this.simpleActionBar;
-                                            if (jlaVar != null) {
-                                                jlaVar.setTitle(r);
+                                            eoaVar = this.simpleActionBar;
+                                            if (eoaVar != null) {
+                                                eoaVar.setTitle(r);
                                             }
-                                            this.r.setDrawablePadding(hl.L(9.0f));
+                                            this.r.setDrawablePadding(hm.L(9.0f));
                                             this.r.setRightDrawableInside(true);
-                                            kq8 kq8Var2 = this.r;
+                                            zs8 zs8Var2 = this.r;
                                             if (z5) {
-                                                gs8Var = null;
+                                                vu8Var = null;
                                             } else {
-                                                if (this.F6 == null) {
-                                                    gs8 gs8Var2 = new gs8(ob6.M0(2131744547, null));
-                                                    this.F6 = gs8Var2;
-                                                    gs8Var2.setAlpha((int) (Math.min(1.0f, this.Q1 / d2()) * 255.0f));
-                                                    this.F6.a(vm2.f(this.l2, aob.p1(0.5f, aob.a(0.18f, -0.1f, this.c1)), 603979775));
+                                                if (this.K6 == null) {
+                                                    vu8 vu8Var2 = new vu8(nd6.M0(2131744515, null));
+                                                    this.K6 = vu8Var2;
+                                                    vu8Var2.setAlpha((int) (Math.min(1.0f, this.Q1 / e2()) * 255.0f));
+                                                    this.K6.a(co2.f(this.l2, brb.p1(0.5f, brb.a(0.18f, -0.1f, this.c1)), 603979775));
                                                 }
-                                                gs8Var = this.F6;
+                                                vu8Var = this.K6;
                                             }
-                                            kq8Var2.i(gs8Var);
-                                            this.r.setRightDrawableOnClick(!z5 ? new gp8(this, (byte) 5) : null);
+                                            zs8Var2.i(vu8Var);
+                                            this.r.setRightDrawableOnClick(!z5 ? new ur8(this, (byte) 5) : null);
                                             if (this.E2 == null) {
                                                 drawable = this.x;
                                                 if (drawable == null) {
-                                                    drawable = aob.l4.getConstantState().newDrawable().mutate();
+                                                    drawable = brb.l4.getConstantState().newDrawable().mutate();
                                                     this.x = drawable;
                                                 }
                                             } else {
@@ -6747,44 +7599,44 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                                             this.f.setRightDrawableOutside(false);
                                             z6 = user2.scam;
                                             if (!z6 || user2.fake) {
-                                                ns1 ns1Var = this.f;
+                                                nt1 nt1Var = this.f;
                                                 int i5 = !z6 ? 1 : 0;
                                                 if (this.L == null) {
-                                                    yt9 yt9Var = new yt9(i5);
-                                                    this.L = yt9Var;
-                                                    yt9Var.b(aob.v0(aob.h8, this.A0));
+                                                    rw9 rw9Var = new rw9(i5);
+                                                    this.L = rw9Var;
+                                                    rw9Var.b(brb.v0(brb.h8, this.A0));
                                                 }
-                                                ns1Var.j(this.L);
-                                                this.n = ob6.M0(2131745590, null);
+                                                nt1Var.j(this.L);
+                                                this.n = nd6.M0(2131745558, null);
                                             } else {
                                                 boolean z13 = user2.verified;
-                                                ns1 ns1Var2 = this.f;
+                                                nt1 nt1Var2 = this.f;
                                                 if (z13) {
-                                                    ns1Var2.j(n2());
-                                                    this.n = ob6.M0(2131754734, null);
+                                                    nt1Var2.j(o2());
+                                                    this.n = nd6.M0(2131754734, null);
                                                 } else {
-                                                    ns1Var2.j(null);
+                                                    nt1Var2.j(null);
                                                     this.n = null;
                                                 }
                                             }
-                                            if (!uc7.K2(user2) || wf3.f(emojiStatus) == 0) {
+                                            if (!ye7.L2(user2) || fh3.f(emojiStatus) == 0) {
                                                 getMessagesController().getClass();
-                                                F2 = uc7.F2(user2);
-                                                ns1 ns1Var3 = this.f;
-                                                if (F2) {
-                                                    ns1Var3.i(null);
+                                                G2 = ye7.G2(user2);
+                                                nt1 nt1Var3 = this.f;
+                                                if (G2) {
+                                                    nt1Var3.i(null);
                                                     this.h = null;
                                                     z7 = false;
                                                     z8 = false;
                                                 } else {
-                                                    ns1Var3.i(b2(null, true));
-                                                    this.h = ob6.M0(2131754797, null);
+                                                    nt1Var3.i(c2(null, true));
+                                                    this.h = nd6.M0(2131754797, null);
                                                     z7 = true;
                                                     z8 = false;
                                                 }
                                             } else {
-                                                this.f.i(b2(emojiStatus, true));
-                                                this.h = ob6.M0(2131754797, null);
+                                                this.f.i(c2(emojiStatus, true));
+                                                this.h = nd6.M0(2131754797, null);
                                                 z8 = true;
                                                 z7 = false;
                                             }
@@ -6792,7 +7644,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                                                 this.f.setLeftDrawableOutside(false);
                                             } else {
                                                 this.f.setLeftDrawableOutside(true);
-                                                drawable = Z1(user2.bot_verification_icon);
+                                                drawable = a2(user2.bot_verification_icon);
                                             }
                                             this.f.setLeftDrawable(drawable);
                                             if (!z8 || z7) {
@@ -6800,94 +7652,94 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                                             }
                                             if (user2.self) {
                                                 getMessagesController().getClass();
-                                                if (uc7.F2(user2)) {
-                                                    this.f.setRightDrawableOnClick(new gp8(this, (byte) 6));
+                                                if (ye7.G2(user2)) {
+                                                    this.f.setRightDrawableOnClick(new ur8(this, (byte) 6));
                                                 }
                                             }
                                             if (!user2.self) {
                                                 getMessagesController().getClass();
-                                                if (uc7.F2(user2)) {
-                                                    ns1 ns1Var4 = this.f;
+                                                if (ye7.G2(user2)) {
+                                                    nt1 nt1Var4 = this.f;
                                                     TLRPC.User user4 = user2;
                                                     user2 = user4;
-                                                    ns1Var4.setRightDrawableOnClick(new cg((Object) this, (Object) emojiStatus, (Object) user4, (Object) ns1Var4, (byte) 14));
+                                                    nt1Var4.setRightDrawableOnClick(new ch((Object) this, (Object) emojiStatus, (Object) user4, (Object) nt1Var4, (byte) 14));
                                                 }
                                             }
-                                            if (this.e1 != yac.h(this.currentAccount).n) {
-                                                if (this.v5) {
+                                            if (this.e1 != aec.h(this.currentAccount).n) {
+                                                if (this.A5) {
                                                     TLRPC.UserFull userFull2 = this.w2;
                                                     if (userFull2 == null || (tl_starsRating = userFull2.stars_rating) == null || tl_starsRating.stars >= 0) {
                                                         str2 = null;
-                                                        str = ob6.M0(2131747553, null);
+                                                        str = nd6.M0(2131747521, null);
                                                     } else {
                                                         str2 = null;
-                                                        str = ob6.M0(2131744830, null).toLowerCase(Locale.ROOT);
+                                                        str = nd6.M0(2131744798, null).toLowerCase(Locale.ROOT);
                                                     }
                                                 } else {
                                                     str2 = null;
                                                 }
-                                                this.z6 = ob6.M0(2131750807, str2);
+                                                this.E6 = nd6.M0(2131750775, str2);
                                             } else {
                                                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
                                                 spannableStringBuilder.append((CharSequence) " d ");
                                                 TLRPC.UserProfilePhoto userProfilePhoto4 = user2.photo;
-                                                spannableStringBuilder.append((CharSequence) ob6.M0((userProfilePhoto4 != null && userProfilePhoto4.personal && userProfilePhoto4.has_video) ? 2131751652 : 2131751653, null));
-                                                spannableStringBuilder.setSpan(new np3(), str.length() + 1, str.length() + 2, 0);
-                                                this.z6 = spannableStringBuilder;
+                                                spannableStringBuilder.append((CharSequence) nd6.M0((userProfilePhoto4 != null && userProfilePhoto4.personal && userProfilePhoto4.has_video) ? 2131751620 : 2131751621, null));
+                                                spannableStringBuilder.setSpan(new uq3(), str.length() + 1, str.length() + 2, 0);
+                                                this.E6 = spannableStringBuilder;
                                             }
-                                            this.y6 = str;
-                                            d4();
-                                            kz1Var = this.m5;
-                                            if (kz1Var != null) {
-                                                kz1Var.r();
+                                            this.D6 = str;
+                                            g4();
+                                            j02Var = this.r5;
+                                            if (j02Var != null) {
+                                                j02Var.r();
                                             }
                                             this.f0.getImageReceiver().v0(PhotoViewer.S0(fileLocation) && (getLastStoryViewer() == null || getLastStoryViewer().t0.a != this.f0), this.v0 != null);
                                         }
-                                    } else if (lbc.s(this.w2)) {
-                                        this.v5 = true;
-                                        TLRPC.PhotoSize w = xb4.w(this.w2.fallback_photo.sizes, 1000, false, null, false);
+                                    } else if (nec.s(this.w2)) {
+                                        this.A5 = true;
+                                        TLRPC.PhotoSize w = ad4.w(this.w2.fallback_photo.sizes, 1000, false, null, false);
                                         if (w != null) {
-                                            this.x5.c0(jn5.i(w, this.w2.fallback_photo), "50_50", null, 0L, null, yac.h(this.currentAccount).f(), 0);
+                                            this.C5.c0(ep5.i(w, this.w2.fallback_photo), "50_50", null, 0L, null, aec.h(this.currentAccount).f(), 0);
                                         }
                                     } else {
                                         TLRPC.UserFull userFull3 = this.w2;
-                                        str = (userFull3 == null || (tl_starsRating2 = userFull3.stars_rating) == null || tl_starsRating2.stars >= 0) ? ob6.M0(2131747553, null) : ob6.M0(2131744830, null).toLowerCase(Locale.ROOT);
+                                        str = (userFull3 == null || (tl_starsRating2 = userFull3.stars_rating) == null || tl_starsRating2.stars >= 0) ? nd6.M0(2131747521, null) : nd6.M0(2131744798, null).toLowerCase(Locale.ROOT);
                                     }
                                     z5 = false;
                                     TLRPC.UserProfilePhoto userProfilePhoto32 = user2.photo;
-                                    this.w5 = userProfilePhoto32 == null && userProfilePhoto32.personal;
-                                    r = pv3.m(r, this.f.getPaint().getFontMetricsInt(), false, null, 0);
+                                    this.B5 = userProfilePhoto32 == null && userProfilePhoto32.personal;
+                                    r = uw3.m(r, this.f.getPaint().getFontMetricsInt(), false, null, 0);
                                     if (z2) {
                                     }
                                     this.f.l(r, false);
-                                    jlaVar = this.simpleActionBar;
-                                    if (jlaVar != null) {
+                                    eoaVar = this.simpleActionBar;
+                                    if (eoaVar != null) {
                                     }
-                                    this.r.setDrawablePadding(hl.L(9.0f));
+                                    this.r.setDrawablePadding(hm.L(9.0f));
                                     this.r.setRightDrawableInside(true);
-                                    kq8 kq8Var22 = this.r;
+                                    zs8 zs8Var22 = this.r;
                                     if (z5) {
                                     }
-                                    kq8Var22.i(gs8Var);
-                                    this.r.setRightDrawableOnClick(!z5 ? new gp8(this, (byte) 5) : null);
+                                    zs8Var22.i(vu8Var);
+                                    this.r.setRightDrawableOnClick(!z5 ? new ur8(this, (byte) 5) : null);
                                     if (this.E2 == null) {
                                     }
                                     this.f.setRightDrawableOutside(false);
                                     z6 = user2.scam;
                                     if (z6) {
                                     }
-                                    ns1 ns1Var5 = this.f;
+                                    nt1 nt1Var5 = this.f;
                                     int i52 = !z6 ? 1 : 0;
                                     if (this.L == null) {
                                     }
-                                    ns1Var5.j(this.L);
-                                    this.n = ob6.M0(2131745590, null);
-                                    if (uc7.K2(user2)) {
+                                    nt1Var5.j(this.L);
+                                    this.n = nd6.M0(2131745558, null);
+                                    if (ye7.L2(user2)) {
                                     }
                                     getMessagesController().getClass();
-                                    F2 = uc7.F2(user2);
-                                    ns1 ns1Var32 = this.f;
-                                    if (F2) {
+                                    G2 = ye7.G2(user2);
+                                    nt1 nt1Var32 = this.f;
+                                    if (G2) {
                                     }
                                     if (drawable == null) {
                                     }
@@ -6900,64 +7752,64 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                                     }
                                     if (!user2.self) {
                                     }
-                                    if (this.e1 != yac.h(this.currentAccount).n) {
+                                    if (this.e1 != aec.h(this.currentAccount).n) {
                                     }
-                                    this.y6 = str;
-                                    d4();
-                                    kz1Var = this.m5;
-                                    if (kz1Var != null) {
+                                    this.D6 = str;
+                                    g4();
+                                    j02Var = this.r5;
+                                    if (j02Var != null) {
                                     }
                                     this.f0.getImageReceiver().v0(PhotoViewer.S0(fileLocation) && (getLastStoryViewer() == null || getLastStoryViewer().t0.a != this.f0), this.v0 != null);
                                 }
                             }
-                            user = X1;
-                            jn5Var2 = m4;
-                            jn5Var3 = m5;
+                            user = Y1;
+                            ep5Var2 = m4;
+                            ep5Var3 = m5;
                             int i22 = this.P2;
-                            if (jn5Var3 == null) {
-                                Z3(false, false);
-                                O2(true);
-                                if (jn5Var2 != null) {
+                            if (ep5Var3 == null) {
+                                c4(false, false);
+                                Q2(true);
+                                if (ep5Var2 != null) {
                                 }
                                 user2 = user;
-                                CharSequence r2 = lbc.r(user2);
+                                CharSequence r2 = nec.r(user2);
                                 if (user2.id != getUserConfig().e()) {
                                 }
                                 z5 = false;
                                 TLRPC.UserProfilePhoto userProfilePhoto322 = user2.photo;
-                                this.w5 = userProfilePhoto322 == null && userProfilePhoto322.personal;
-                                r2 = pv3.m(r2, this.f.getPaint().getFontMetricsInt(), false, null, 0);
+                                this.B5 = userProfilePhoto322 == null && userProfilePhoto322.personal;
+                                r2 = uw3.m(r2, this.f.getPaint().getFontMetricsInt(), false, null, 0);
                                 if (z2) {
                                 }
                                 this.f.l(r2, false);
-                                jlaVar = this.simpleActionBar;
-                                if (jlaVar != null) {
+                                eoaVar = this.simpleActionBar;
+                                if (eoaVar != null) {
                                 }
-                                this.r.setDrawablePadding(hl.L(9.0f));
+                                this.r.setDrawablePadding(hm.L(9.0f));
                                 this.r.setRightDrawableInside(true);
-                                kq8 kq8Var222 = this.r;
+                                zs8 zs8Var222 = this.r;
                                 if (z5) {
                                 }
-                                kq8Var222.i(gs8Var);
-                                this.r.setRightDrawableOnClick(!z5 ? new gp8(this, (byte) 5) : null);
+                                zs8Var222.i(vu8Var);
+                                this.r.setRightDrawableOnClick(!z5 ? new ur8(this, (byte) 5) : null);
                                 if (this.E2 == null) {
                                 }
                                 this.f.setRightDrawableOutside(false);
                                 z6 = user2.scam;
                                 if (z6) {
                                 }
-                                ns1 ns1Var52 = this.f;
+                                nt1 nt1Var52 = this.f;
                                 int i522 = !z6 ? 1 : 0;
                                 if (this.L == null) {
                                 }
-                                ns1Var52.j(this.L);
-                                this.n = ob6.M0(2131745590, null);
-                                if (uc7.K2(user2)) {
+                                nt1Var52.j(this.L);
+                                this.n = nd6.M0(2131745558, null);
+                                if (ye7.L2(user2)) {
                                 }
                                 getMessagesController().getClass();
-                                F2 = uc7.F2(user2);
-                                ns1 ns1Var322 = this.f;
-                                if (F2) {
+                                G2 = ye7.G2(user2);
+                                nt1 nt1Var322 = this.f;
+                                if (G2) {
                                 }
                                 if (drawable == null) {
                                 }
@@ -6970,58 +7822,58 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                                 }
                                 if (!user2.self) {
                                 }
-                                if (this.e1 != yac.h(this.currentAccount).n) {
+                                if (this.e1 != aec.h(this.currentAccount).n) {
                                 }
-                                this.y6 = str;
-                                d4();
-                                kz1Var = this.m5;
-                                if (kz1Var != null) {
+                                this.D6 = str;
+                                g4();
+                                j02Var = this.r5;
+                                if (j02Var != null) {
                                 }
                                 this.f0.getImageReceiver().v0(PhotoViewer.S0(fileLocation) && (getLastStoryViewer() == null || getLastStoryViewer().t0.a != this.f0), this.v0 != null);
                             } else {
-                                Z3(false, false);
-                                O2(true);
-                                if (jn5Var2 != null) {
+                                c4(false, false);
+                                Q2(true);
+                                if (ep5Var2 != null) {
                                 }
                                 user2 = user;
-                                CharSequence r22 = lbc.r(user2);
+                                CharSequence r22 = nec.r(user2);
                                 if (user2.id != getUserConfig().e()) {
                                 }
                                 z5 = false;
                                 TLRPC.UserProfilePhoto userProfilePhoto3222 = user2.photo;
-                                this.w5 = userProfilePhoto3222 == null && userProfilePhoto3222.personal;
-                                r22 = pv3.m(r22, this.f.getPaint().getFontMetricsInt(), false, null, 0);
+                                this.B5 = userProfilePhoto3222 == null && userProfilePhoto3222.personal;
+                                r22 = uw3.m(r22, this.f.getPaint().getFontMetricsInt(), false, null, 0);
                                 if (z2) {
                                 }
                                 this.f.l(r22, false);
-                                jlaVar = this.simpleActionBar;
-                                if (jlaVar != null) {
+                                eoaVar = this.simpleActionBar;
+                                if (eoaVar != null) {
                                 }
-                                this.r.setDrawablePadding(hl.L(9.0f));
+                                this.r.setDrawablePadding(hm.L(9.0f));
                                 this.r.setRightDrawableInside(true);
-                                kq8 kq8Var2222 = this.r;
+                                zs8 zs8Var2222 = this.r;
                                 if (z5) {
                                 }
-                                kq8Var2222.i(gs8Var);
-                                this.r.setRightDrawableOnClick(!z5 ? new gp8(this, (byte) 5) : null);
+                                zs8Var2222.i(vu8Var);
+                                this.r.setRightDrawableOnClick(!z5 ? new ur8(this, (byte) 5) : null);
                                 if (this.E2 == null) {
                                 }
                                 this.f.setRightDrawableOutside(false);
                                 z6 = user2.scam;
                                 if (z6) {
                                 }
-                                ns1 ns1Var522 = this.f;
+                                nt1 nt1Var522 = this.f;
                                 int i5222 = !z6 ? 1 : 0;
                                 if (this.L == null) {
                                 }
-                                ns1Var522.j(this.L);
-                                this.n = ob6.M0(2131745590, null);
-                                if (uc7.K2(user2)) {
+                                nt1Var522.j(this.L);
+                                this.n = nd6.M0(2131745558, null);
+                                if (ye7.L2(user2)) {
                                 }
                                 getMessagesController().getClass();
-                                F2 = uc7.F2(user2);
-                                ns1 ns1Var3222 = this.f;
-                                if (F2) {
+                                G2 = ye7.G2(user2);
+                                nt1 nt1Var3222 = this.f;
+                                if (G2) {
                                 }
                                 if (drawable == null) {
                                 }
@@ -7034,12 +7886,12 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                                 }
                                 if (!user2.self) {
                                 }
-                                if (this.e1 != yac.h(this.currentAccount).n) {
+                                if (this.e1 != aec.h(this.currentAccount).n) {
                                 }
-                                this.y6 = str;
-                                d4();
-                                kz1Var = this.m5;
-                                if (kz1Var != null) {
+                                this.D6 = str;
+                                g4();
+                                j02Var = this.r5;
+                                if (j02Var != null) {
                                 }
                                 this.f0.getImageReceiver().v0(PhotoViewer.S0(fileLocation) && (getLastStoryViewer() == null || getLastStoryViewer().t0.a != this.f0), this.v0 != null);
                             }
@@ -7047,103 +7899,103 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                     } else {
                         videoSize = null;
                     }
-                    idcVar = null;
-                    jn5 C22 = this.o0.C(m5, m4);
+                    kgcVar = null;
+                    ep5 C22 = this.o0.C(m5, m4);
                     if (this.J2 == null) {
                     }
                     if (this.K2 == null) {
                     }
-                    user = X1;
-                    jn5Var2 = m4;
-                    jn5Var3 = m5;
+                    user = Y1;
+                    ep5Var2 = m4;
+                    ep5Var3 = m5;
                     int i222 = this.P2;
-                    if (jn5Var3 == null) {
+                    if (ep5Var3 == null) {
                     }
                 } else if (this.f1 != 0) {
-                    TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(this.f1));
-                    if (M0 != null) {
-                        this.F2 = M0;
+                    TLRPC.Chat N0 = getMessagesController().N0(Long.valueOf(this.f1));
+                    if (N0 != null) {
+                        this.F2 = N0;
                     } else {
-                        M0 = this.F2;
+                        N0 = this.F2;
                     }
-                    c34 c34Var = this.Y1;
-                    if (c34Var != null) {
-                        c34Var.i();
+                    h44 h44Var = this.Y1;
+                    if (h44Var != null) {
+                        h44Var.i();
                     }
-                    kc7 kc7Var2 = this.n6;
-                    kc7 a2 = kc7.a(M0.emoji_status);
-                    this.n6 = a2;
+                    oe7 oe7Var2 = this.s6;
+                    oe7 a2 = oe7.a(N0.emoji_status);
+                    this.s6 = a2;
                     if (a2 == null) {
-                        int I = xc2.I(M0);
-                        lc7 lc7Var2 = uc7.s1(this.currentAccount).G3;
-                        a2 = lc7Var2 == null ? null : lc7Var2.d(I);
-                        this.n6 = a2;
+                        int I = de2.I(N0);
+                        pe7 pe7Var2 = ye7.t1(this.currentAccount).G3;
+                        a2 = pe7Var2 == null ? null : pe7Var2.d(I);
+                        this.s6 = a2;
                     }
-                    if (kc7Var2 != a2) {
-                        m4();
+                    if (oe7Var2 != a2) {
+                        p4();
                     }
-                    is8 is8Var2 = this.d1;
-                    if (is8Var2 != null) {
-                        is8Var2.b(xc2.J(M0), M0.emoji_status instanceof TLRPC.TL_emojiStatusCollectible);
+                    xu8 xu8Var2 = this.d1;
+                    if (xu8Var2 != null) {
+                        xu8Var2.b(de2.J(N0), N0.emoji_status instanceof TLRPC.TL_emojiStatusCollectible);
                     }
-                    TLRPC.EmojiStatus emojiStatus2 = M0.emoji_status;
-                    s3(emojiStatus2 instanceof TLRPC.TL_emojiStatusCollectible ? (TLRPC.TL_emojiStatusCollectible) emojiStatus2 : null);
+                    TLRPC.EmojiStatus emojiStatus2 = N0.emoji_status;
+                    v3(emojiStatus2 instanceof TLRPC.TL_emojiStatusCollectible ? (TLRPC.TL_emojiStatusCollectible) emojiStatus2 : null);
                     TLRPC.TL_forumTopic f2 = this.q1 ? getMessagesController().h4.f(this.f1, this.g1) : null;
-                    if (xc2.T(M0)) {
+                    if (de2.T(N0)) {
                         if (!this.q1) {
                             TLRPC.ChatFull chatFull = this.v2;
                             if (chatFull != null) {
                                 TLRPC.Chat chat2 = this.F2;
                                 if (!chat2.megagroup) {
                                     if (chatFull.participants_count != 0) {
-                                        if (!xc2.N(chat2)) {
+                                        if (!de2.N(chat2)) {
                                         }
                                     }
                                 }
                             }
-                            G = this.F2.megagroup ? ob6.M0(2131748533, null).toLowerCase() : xc2.t0(M0) ? ob6.M0(2131752288, null).toLowerCase() : ob6.M0(2131752299, null).toLowerCase();
+                            G = this.F2.megagroup ? nd6.M0(2131748501, null).toLowerCase() : de2.t0(N0) ? nd6.M0(2131752256, null).toLowerCase() : nd6.M0(2131752267, null).toLowerCase();
                         }
                         if (this.q1) {
                             int i6 = f2 != null ? f2.totalMessagesCount - 1 : 0;
                             if (i6 > 0) {
-                                ob6.G(i6, "messages", Integer.valueOf(i6));
+                                nd6.G(i6, "messages", Integer.valueOf(i6));
                             } else {
-                                ob6.a0("TopicProfileStatus", null, 2131743667, M0.title);
+                                nd6.a0("TopicProfileStatus", null, 2131743635, N0.title);
                             }
                             SpannableString spannableString = new SpannableString(">");
-                            spannableString.setSpan(new wm2(R.drawable.arrow_newchat, 0), 0, 1, 33);
-                            G = new SpannableStringBuilder(M0.title).append(' ').append((CharSequence) spannableString);
+                            spannableString.setSpan(new do2(R.drawable.arrow_newchat, 0), 0, 1, 33);
+                            G = new SpannableStringBuilder(N0.title).append(' ').append((CharSequence) spannableString);
                             z3 = true;
                             if (z2) {
-                                zu1 zu1Var2 = (zu1) obj;
-                                boolean z14 = zu1Var2.p1.getSubtitleTextView() instanceof ema;
-                                qq1 qq1Var = zu1Var2.p1;
+                                zv1 zv1Var2 = (zv1) obj;
+                                boolean z14 = zv1Var2.p1.getSubtitleTextView() instanceof yoa;
+                                qr1 qr1Var = zv1Var2.p1;
                                 if (z14) {
-                                    ((ema) qq1Var.getSubtitleTextView()).getText();
-                                } else if (qq1Var.getSubtitleTextView() instanceof in) {
-                                    ((in) zu1Var2.p1.getSubtitleTextView()).getText();
+                                    ((yoa) qr1Var.getSubtitleTextView()).getText();
+                                } else if (qr1Var.getSubtitleTextView() instanceof jo) {
+                                    ((jo) zv1Var2.p1.getSubtitleTextView()).getText();
                                 }
-                                this.f0.setAnimateFromImageReceiver(zu1Var2.p1.getAvatarImageView().getImageReceiver());
+                                this.f0.setAnimateFromImageReceiver(zv1Var2.p1.getAvatarImageView().getImageReceiver());
                             }
                             if (!this.q1) {
                                 charSequence = f2 != null ? f2.title : "";
-                            } else if (xc2.p0(M0)) {
-                                charSequence = ob6.M0(2131752184, null);
+                            } else if (de2.p0(N0)) {
+                                charSequence = nd6.M0(2131752152, null);
                             } else {
-                                charSequence = M0.title;
+                                charSequence = N0.title;
                                 if (charSequence == null) {
                                     charSequence = null;
                                 }
                             }
                             if (charSequence == null) {
                                 try {
-                                    charSequence = pv3.m(charSequence, this.f.getPaint().getFontMetricsInt(), false, null, 0);
+                                    charSequence = uw3.m(charSequence, this.f.getPaint().getFontMetricsInt(), false, null, 0);
                                 } catch (Exception unused) {
                                 }
                                 l = this.f.l(charSequence, false);
-                                jla jlaVar2 = this.simpleActionBar;
-                                if (jlaVar2 != null) {
-                                    jlaVar2.setTitle(charSequence);
+                                eoa eoaVar2 = this.simpleActionBar;
+                                if (eoaVar2 != null) {
+                                    eoaVar2.setTitle(charSequence);
                                 }
                             } else {
                                 l = false;
@@ -7153,155 +8005,155 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                             this.f.setRightDrawableOutside(false);
                             this.f.setRightDrawableOnClick(null);
                             this.n = null;
-                            z4 = M0.scam;
-                            if (!z4 || M0.fake) {
-                                ns1 ns1Var6 = this.f;
+                            z4 = N0.scam;
+                            if (!z4 || N0.fake) {
+                                nt1 nt1Var6 = this.f;
                                 int i7 = !z4 ? 1 : 0;
                                 if (this.L == null) {
-                                    yt9 yt9Var2 = new yt9(i7);
-                                    this.L = yt9Var2;
-                                    yt9Var2.b(aob.v0(aob.h8, this.A0));
+                                    rw9 rw9Var2 = new rw9(i7);
+                                    this.L = rw9Var2;
+                                    rw9Var2.b(brb.v0(brb.h8, this.A0));
                                 }
-                                ns1Var6.j(this.L);
-                                this.h = ob6.M0(2131745590, null);
+                                nt1Var6.j(this.L);
+                                this.h = nd6.M0(2131745558, null);
                             } else {
-                                boolean z15 = M0.verified;
-                                ns1 ns1Var7 = this.f;
+                                boolean z15 = N0.verified;
+                                nt1 nt1Var7 = this.f;
                                 if (z15) {
-                                    ns1Var7.j(n2());
-                                    this.h = ob6.M0(2131754734, null);
+                                    nt1Var7.j(o2());
+                                    this.h = nd6.M0(2131754734, null);
                                 } else {
-                                    ns1Var7.j(null);
+                                    nt1Var7.j(null);
                                     this.h = null;
                                 }
                             }
-                            f = wf3.f(M0.emoji_status);
-                            ns1 ns1Var8 = this.f;
+                            f = fh3.f(N0.emoji_status);
+                            nt1 nt1Var8 = this.f;
                             if (f == 0) {
-                                ns1Var8.i(b2(M0.emoji_status, false));
+                                nt1Var8.i(c2(N0.emoji_status, false));
                                 this.f.setRightDrawableOutside(true);
                                 this.h = null;
-                                if (xc2.w(1, M0)) {
-                                    this.f.setRightDrawableOnClick(new gp8(this, (byte) 7));
+                                if (de2.w(1, N0)) {
+                                    this.f.setRightDrawableOnClick(new ur8(this, (byte) 7));
                                     if (this.S) {
                                         this.S = true;
-                                        getMediaDataController().Z0();
+                                        getMediaDataController().a1();
                                     }
                                 } else {
-                                    TLRPC.EmojiStatus emojiStatus3 = M0.emoji_status;
+                                    TLRPC.EmojiStatus emojiStatus3 = N0.emoji_status;
                                     if (emojiStatus3 instanceof TLRPC.TL_emojiStatusCollectible) {
-                                        this.f.setRightDrawableOnClick(new pp8(this, ((TLRPC.TL_emojiStatusCollectible) emojiStatus3).slug, r9 ? (byte) 1 : (byte) 0));
+                                        this.f.setRightDrawableOnClick(new es8(this, ((TLRPC.TL_emojiStatusCollectible) emojiStatus3).slug, r9 ? (byte) 1 : (byte) 0));
                                     }
                                 }
                             } else {
-                                ns1Var8.i(null);
+                                nt1Var8.i(null);
                             }
-                            j = M0.bot_verification_icon;
-                            ns1 ns1Var9 = this.f;
+                            j = N0.bot_verification_icon;
+                            nt1 nt1Var9 = this.f;
                             if (j == 0) {
-                                ns1Var9.setLeftDrawableOutside(true);
-                                this.f.setLeftDrawable(Z1(M0.bot_verification_icon));
+                                nt1Var9.setLeftDrawableOutside(true);
+                                this.f.setLeftDrawable(a2(N0.bot_verification_icon));
                             } else {
-                                ns1Var9.setLeftDrawable((Drawable) null);
+                                nt1Var9.setLeftDrawable((Drawable) null);
                             }
-                            if (xc2.d0(this.currentAccount, this.i1)) {
+                            if (de2.d0(this.currentAccount, this.i1)) {
                                 SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
                                 spannableStringBuilder2.append((CharSequence) "* ");
-                                spannableStringBuilder2.setSpan(new wm2(R.drawable.mini_ephemeral_hidden_16, 0), 0, 1, 33);
-                                spannableStringBuilder2.append((CharSequence) ob6.M0(2131751891, null));
+                                spannableStringBuilder2.setSpan(new do2(R.drawable.mini_ephemeral_hidden_16, 0), 0, 1, 33);
+                                spannableStringBuilder2.append((CharSequence) nd6.M0(2131751859, null));
                                 spannableStringBuilder2.append((CharSequence) " * ");
                                 int length = spannableStringBuilder2.length();
-                                spannableStringBuilder2.setSpan(new np3(), length - 2, length - 1, 33);
+                                spannableStringBuilder2.setSpan(new uq3(), length - 2, length - 1, 33);
                                 spannableStringBuilder2.append(G);
                                 G = spannableStringBuilder2;
                             }
-                            this.y6 = G;
-                            this.z6 = null;
-                            d4();
+                            this.D6 = G;
+                            this.E6 = null;
+                            g4();
                             if (this.q1) {
-                                kq8 kq8Var3 = this.r;
+                                zs8 zs8Var3 = this.r;
                                 if (z3) {
-                                    kq8Var3.setOnClickListener(new gp8(this, (byte) 8));
+                                    zs8Var3.setOnClickListener(new ur8(this, (byte) 8));
                                 } else {
-                                    kq8Var3.setOnClickListener(null);
+                                    zs8Var3.setOnClickListener(null);
                                     this.r.setClickable(false);
                                 }
                             }
                             if (l) {
-                                O2(true);
+                                Q2(true);
                             }
-                            TLRPC.ChatPhoto chatPhoto = M0.photo;
+                            TLRPC.ChatPhoto chatPhoto = N0.photo;
                             TLRPC.FileLocation fileLocation2 = (chatPhoto != null || this.q1) ? null : chatPhoto.photo_big;
                             if (!this.q1) {
-                                ro4.q(this.f0, f2, true, true, this.A0);
+                                up4.q(this.f0, f2, true, true, this.A0);
                                 m2 = null;
                                 C = null;
                                 m = null;
-                            } else if (xc2.p0(this.F2)) {
-                                TLRPC.Chat u1 = getMessagesController().u1(this.F2.id);
-                                this.q0.p(u1);
-                                m = jn5.m(this.currentAccount, 0, u1);
-                                m2 = jn5.m(this.currentAccount, 1, u1);
+                            } else if (de2.p0(this.F2)) {
+                                TLRPC.Chat v1 = getMessagesController().v1(this.F2.id);
+                                this.q0.p(v1);
+                                m = ep5.m(this.currentAccount, 0, v1);
+                                m2 = ep5.m(this.currentAccount, 1, v1);
                                 C = this.o0.C(m2, m);
                             } else {
-                                this.q0.p(M0);
-                                m = jn5.m(this.currentAccount, 0, M0);
-                                m2 = jn5.m(this.currentAccount, 1, M0);
-                                jq8 jq8Var = this.o0;
-                                C = jq8Var != null ? jq8Var.C(m2, m) : null;
+                                this.q0.p(N0);
+                                m = ep5.m(this.currentAccount, 0, N0);
+                                m2 = ep5.m(this.currentAccount, 1, N0);
+                                ys8 ys8Var = this.o0;
+                                C = ys8Var != null ? ys8Var.C(m2, m) : null;
                             }
                             boolean H = this.o0.H(null, m, m2, z);
                             if ((m != null || H) && this.q2 && (m3 = this.c.m(0)) != null) {
-                                this.a.y0(0, m3.getTop() - d2(), k43.h);
+                                this.a.y0(0, m3.getTop() - e2(), r53.h);
                             }
                             String str3 = (C == null && C.p == 2) ? "g" : null;
                             if (this.K2 == null || this.q1) {
-                                chat = M0;
+                                chat = N0;
                             } else {
-                                TLRPC.Chat chat3 = M0;
-                                this.f0.j(C, str3, m2, "50_50", this.q0, chat3);
+                                TLRPC.Chat chat3 = N0;
+                                this.f0.k(C, str3, m2, "50_50", this.q0, chat3);
                                 chat = chat3;
                             }
-                            if (m != null && ((jn5Var = this.C0) == null || m.s != jn5Var.s)) {
+                            if (m != null && ((ep5Var = this.C0) == null || m.s != ep5Var.s)) {
                                 this.C0 = m;
                                 getFileLoader().V(m, chat, null, 0, 1);
                             }
                             this.f0.getImageReceiver().v0(PhotoViewer.S0(fileLocation2) && (getLastStoryViewer() == null || getLastStoryViewer().t0.a != this.f0), this.v0 != null);
                         } else if (!this.F2.megagroup) {
-                            ob6.S(new int[1], this.v2.participants_count);
+                            nd6.S(new int[1], this.v2.participants_count);
                             boolean z16 = this.F2.megagroup;
                             TLRPC.ChatFull chatFull2 = this.v2;
                             if (z16) {
-                                ob6.G(chatFull2.participants_count, "Members", new Object[0]);
-                                G = ob6.H(',', "Members", this.v2.participants_count);
+                                nd6.G(chatFull2.participants_count, "Members", new Object[0]);
+                                G = nd6.H(',', "Members", this.v2.participants_count);
                             } else {
-                                ob6.G(chatFull2.participants_count, "Subscribers", new Object[0]);
-                                G = ob6.H(',', "Subscribers", this.v2.participants_count);
+                                nd6.G(chatFull2.participants_count, "Subscribers", new Object[0]);
+                                G = nd6.H(',', "Subscribers", this.v2.participants_count);
                             }
                         } else if (this.C2 <= 1 || (i = this.v2.participants_count) == 0) {
                             int i8 = this.v2.participants_count;
                             if (i8 == 0) {
-                                G = M0.has_geo ? ob6.M0(2131748396, null).toLowerCase() : xc2.t0(M0) ? ob6.M0(2131748392, null).toLowerCase() : ob6.M0(2131748395, null).toLowerCase();
+                                G = N0.has_geo ? nd6.M0(2131748364, null).toLowerCase() : de2.t0(N0) ? nd6.M0(2131748360, null).toLowerCase() : nd6.M0(2131748363, null).toLowerCase();
                             } else {
-                                ob6.G(i8, "Members", new Object[0]);
-                                G = ob6.H(',', "Members", this.v2.participants_count);
+                                nd6.G(i8, "Members", new Object[0]);
+                                G = nd6.H(',', "Members", this.v2.participants_count);
                             }
                         } else {
-                            ob6.G(i, "Members", new Object[0]);
-                            ob6.G(Math.min(this.C2, this.v2.participants_count), "OnlineCount", new Object[0]);
-                            G = qd4.y(ob6.H(',', "Members", this.v2.participants_count), ", ", ob6.H(',', "OnlineCount", Math.min(this.C2, this.v2.participants_count)));
+                            nd6.G(i, "Members", new Object[0]);
+                            nd6.G(Math.min(this.C2, this.v2.participants_count), "OnlineCount", new Object[0]);
+                            G = te4.y(nd6.H(',', "Members", this.v2.participants_count), ", ", nd6.H(',', "OnlineCount", Math.min(this.C2, this.v2.participants_count)));
                         }
-                    } else if (xc2.k0(M0)) {
-                        G = ob6.M0(2131742460, null);
-                    } else if (xc2.l0(M0)) {
-                        G = ob6.M0(2131742466, null);
+                    } else if (de2.k0(N0)) {
+                        G = nd6.M0(2131742428, null);
+                    } else if (de2.l0(N0)) {
+                        G = nd6.M0(2131742434, null);
                     } else {
-                        int i9 = M0.participants_count;
+                        int i9 = N0.participants_count;
                         TLRPC.ChatFull chatFull3 = this.v2;
                         if (chatFull3 != null && (chatParticipants = chatFull3.participants) != null) {
                             i9 = chatParticipants.participants.size();
                         }
-                        G = (i9 == 0 || this.C2 <= 1) ? ob6.G(i9, "Members", new Object[0]) : qd4.y(ob6.G(i9, "Members", new Object[0]), ", ", ob6.G(this.C2, "OnlineCount", new Object[0]));
+                        G = (i9 == 0 || this.C2 <= 1) ? nd6.G(i9, "Members", new Object[0]) : te4.y(nd6.G(i9, "Members", new Object[0]), ", ", nd6.G(this.C2, "OnlineCount", new Object[0]));
                     }
                     z3 = false;
                     if (z2) {
@@ -7315,33 +8167,33 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                     this.f.setRightDrawableOutside(false);
                     this.f.setRightDrawableOnClick(null);
                     this.n = null;
-                    z4 = M0.scam;
+                    z4 = N0.scam;
                     if (z4) {
                     }
-                    ns1 ns1Var62 = this.f;
+                    nt1 nt1Var62 = this.f;
                     int i72 = !z4 ? 1 : 0;
                     if (this.L == null) {
                     }
-                    ns1Var62.j(this.L);
-                    this.h = ob6.M0(2131745590, null);
-                    f = wf3.f(M0.emoji_status);
-                    ns1 ns1Var82 = this.f;
+                    nt1Var62.j(this.L);
+                    this.h = nd6.M0(2131745558, null);
+                    f = fh3.f(N0.emoji_status);
+                    nt1 nt1Var82 = this.f;
                     if (f == 0) {
                     }
-                    j = M0.bot_verification_icon;
-                    ns1 ns1Var92 = this.f;
+                    j = N0.bot_verification_icon;
+                    nt1 nt1Var92 = this.f;
                     if (j == 0) {
                     }
-                    if (xc2.d0(this.currentAccount, this.i1)) {
+                    if (de2.d0(this.currentAccount, this.i1)) {
                     }
-                    this.y6 = G;
-                    this.z6 = null;
-                    d4();
+                    this.D6 = G;
+                    this.E6 = null;
+                    g4();
                     if (this.q1) {
                     }
                     if (l) {
                     }
-                    TLRPC.ChatPhoto chatPhoto2 = M0.photo;
+                    TLRPC.ChatPhoto chatPhoto2 = N0.photo;
                     if (chatPhoto2 != null) {
                     }
                     if (!this.q1) {
@@ -7349,104 +8201,104 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                     boolean H2 = this.o0.H(null, m, m2, z);
                     if (m != null) {
                     }
-                    this.a.y0(0, m3.getTop() - d2(), k43.h);
+                    this.a.y0(0, m3.getTop() - e2(), r53.h);
                     if (C == null) {
                     }
                     if (this.K2 == null) {
                     }
-                    chat = M0;
+                    chat = N0;
                     if (m != null) {
                         this.C0 = m;
                         getFileLoader().V(m, chat, null, 0, 1);
                     }
                     this.f0.getImageReceiver().v0(PhotoViewer.S0(fileLocation2) && (getLastStoryViewer() == null || getLastStoryViewer().t0.a != this.f0), this.v0 != null);
                 }
-                O2(true);
+                Q2(true);
             }
         }
         z2 = false;
-        this.v5 = false;
-        this.w5 = false;
+        this.A5 = false;
+        this.B5 = false;
         str = "";
         if (this.e1 == 0) {
         }
-        O2(true);
+        Q2(true);
     }
 
-    @Override // yn5
-    public final boolean f() {
-        return true;
+    public final float i2(float f) {
+        this.J6 = f;
+        byte b = this.J1;
+        return te4.A(1.0f, Utilities.l(b == 2 ? 1.0f : (this.T1 >= 1.0f || b == 0) ? this.l2 : 0.0f), this.T != null ? this.T.getVisibilityFactor() * hm.L(3.0f) : 0.0f, f);
     }
 
-    public final float f2() {
-        return Math.max(this.G5, this.W5);
-    }
-
-    public final void f3(String str, q1 q1Var) {
+    public final void i3(String str, q1 q1Var) {
         if (str.startsWith("@")) {
-            getMessagesController().H3(str.substring(1), this, 0, q1Var);
+            getMessagesController().I3(str.substring(1), this, 0, q1Var);
             return;
         }
         if (str.startsWith("#") || str.startsWith("$")) {
-            uj3 uj3Var = new uj3(null);
-            uj3Var.p2 = str;
-            presentFragment(uj3Var);
+            bl3 bl3Var = new bl3(null);
+            bl3Var.p2 = str;
+            presentFragment(bl3Var);
         } else {
             if (!str.startsWith("/") || this.parentLayout.getFragmentStack().size() <= 1) {
                 return;
             }
             org.telegram.ui.ActionBar.e eVar = (org.telegram.ui.ActionBar.e) this.parentLayout.getFragmentStack().get(this.parentLayout.getFragmentStack().size() - 2);
-            if (eVar instanceof zu1) {
+            if (eVar instanceof zv1) {
                 finishFragment();
-                ((zu1) eVar).a0.L1(null, str, false, false);
+                ((zv1) eVar).a0.N1(null, str, false, false);
             }
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x0202, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:102:0x020e, code lost:
     
         if ((r4 instanceof org.telegram.tgnet.TLRPC.TL_fileLocationToBeDeprecated) == false) goto L106;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:160:0x0b4e, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:160:0x0bb4, code lost:
     
-        if ((d2() + (r2 + r3)) < r18.a.getMeasuredHeight()) goto L670;
+        if ((e2() + (r2 + r1)) >= r19.a.getMeasuredHeight()) goto L682;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x0175, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:56:0x017f, code lost:
     
         if (r10.b.isEmpty() == false) goto L68;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x0195, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:57:0x019f, code lost:
     
         r9 = true;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x0193, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x019d, code lost:
     
         if (r10.b.isEmpty() == false) goto L68;
      */
-    /* JADX WARN: Removed duplicated region for block: B:146:0x0b17  */
-    /* JADX WARN: Removed duplicated region for block: B:149:0x0b23  */
-    /* JADX WARN: Removed duplicated region for block: B:155:0x0b3a  */
-    /* JADX WARN: Removed duplicated region for block: B:159:0x0b42  */
-    /* JADX WARN: Removed duplicated region for block: B:163:0x0b56  */
-    /* JADX WARN: Removed duplicated region for block: B:166:0x0b5f  */
-    /* JADX WARN: Removed duplicated region for block: B:169:0x0b67  */
-    /* JADX WARN: Removed duplicated region for block: B:185:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:188:0x0b35  */
-    /* JADX WARN: Removed duplicated region for block: B:317:0x0548  */
-    /* JADX WARN: Removed duplicated region for block: B:319:0x0550  */
-    /* JADX WARN: Removed duplicated region for block: B:321:0x0559  */
-    /* JADX WARN: Removed duplicated region for block: B:399:0x069f  */
-    /* JADX WARN: Removed duplicated region for block: B:430:0x06e2  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x015c  */
-    /* JADX WARN: Removed duplicated region for block: B:553:0x091f  */
-    /* JADX WARN: Removed duplicated region for block: B:601:0x0b09  */
-    /* JADX WARN: Removed duplicated region for block: B:629:0x0a4b  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x019f  */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:146:0x0b79  */
+    /* JADX WARN: Removed duplicated region for block: B:149:0x0b85  */
+    /* JADX WARN: Removed duplicated region for block: B:155:0x0b9e  */
+    /* JADX WARN: Removed duplicated region for block: B:159:0x0ba8  */
+    /* JADX WARN: Removed duplicated region for block: B:164:0x0bc1  */
+    /* JADX WARN: Removed duplicated region for block: B:167:0x0bca  */
+    /* JADX WARN: Removed duplicated region for block: B:170:0x0bd2  */
+    /* JADX WARN: Removed duplicated region for block: B:186:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:189:0x0b98  */
+    /* JADX WARN: Removed duplicated region for block: B:330:0x05a5  */
+    /* JADX WARN: Removed duplicated region for block: B:332:0x05ad  */
+    /* JADX WARN: Removed duplicated region for block: B:334:0x05b6  */
+    /* JADX WARN: Removed duplicated region for block: B:412:0x06fd  */
+    /* JADX WARN: Removed duplicated region for block: B:443:0x0740  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x0166  */
+    /* JADX WARN: Removed duplicated region for block: B:566:0x097f  */
+    /* JADX WARN: Removed duplicated region for block: B:614:0x0b6a  */
+    /* JADX WARN: Removed duplicated region for block: B:642:0x0aab  */
+    /* JADX WARN: Removed duplicated region for block: B:68:0x01aa  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void f4() {
+    public final void i4() {
         boolean z;
+        int i;
+        int i2;
         TLRPC.ChatFull chatFull;
         TLRPC.ChatParticipants chatParticipants;
         TLRPC.TL_chatBannedRights tL_chatBannedRights;
@@ -7455,18 +8307,18 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         TLRPC.ChatParticipants chatParticipants2;
         ArrayList<TLRPC.ChatParticipant> arrayList;
         TLRPC.ChatFull chatFull4;
-        int i;
-        zp8 zp8Var;
-        ap8 ap8Var;
-        tu8 tu8Var;
-        int i2;
-        long j;
-        boolean z2;
+        int i3;
+        int i4;
+        os8 os8Var;
+        pr8 pr8Var;
+        jx8 jx8Var;
+        int i5;
+        int i6;
         TLRPC.UserFull userFull;
-        boolean z3;
+        int i7;
         TLRPC.UserFull userFull2;
         TL_payments.starRefProgram starrefprogram;
-        ts8 ts8Var;
+        iv8 iv8Var;
         TLRPC.UserFull userFull3;
         TLRPC.ChatFull chatFull5;
         TLRPC.UserFull userFull4;
@@ -7475,8 +8327,8 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         TL_bots.BotInfo botInfo;
         TLRPC.UserFull userFull6;
         TLRPC.UserFull userFull7;
-        b4(false);
-        int i3 = this.O2;
+        e4(false);
+        int i8 = this.O2;
         this.O2 = 0;
         this.P2 = -1;
         this.Q2 = -1;
@@ -7523,15 +8375,20 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         this.z3 = -1;
         this.A3 = -1;
         this.l4 = -1;
-        this.q4 = -1;
-        this.botPermissionBiometry = -1;
-        this.botPermissionEmojiStatus = -1;
-        this.botPermissionLocation = -1;
-        this.s4 = -1;
         this.m4 = -1;
         this.n4 = -1;
         this.o4 = -1;
         this.p4 = -1;
+        this.q4 = -1;
+        this.v4 = -1;
+        this.botPermissionBiometry = -1;
+        this.botPermissionEmojiStatus = -1;
+        this.botPermissionLocation = -1;
+        this.x4 = -1;
+        this.r4 = -1;
+        this.s4 = -1;
+        this.t4 = -1;
+        this.u4 = -1;
         this.V3 = -1;
         this.W3 = -1;
         this.Y3 = -1;
@@ -7548,8 +8405,8 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         this.J3 = -1;
         this.L3 = -1;
         this.M3 = -1;
-        this.t4 = -1;
-        this.u4 = -1;
+        this.y4 = -1;
+        this.z4 = -1;
         this.N3 = -1;
         this.Z3 = -1;
         this.O3 = -1;
@@ -7558,53 +8415,55 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         this.S3 = -1;
         this.T3 = -1;
         this.U3 = -1;
-        this.v4 = -1;
+        this.A4 = -1;
         this.D3 = -1;
         this.b4 = -1;
         this.c4 = -1;
         this.d4 = -1;
         this.e4 = -1;
-        this.w4 = -1;
-        this.x4 = -1;
-        this.y4 = -1;
-        this.z4 = -1;
-        this.A4 = -1;
         this.B4 = -1;
         this.C4 = -1;
-        this.J4 = -1;
-        this.K4 = -1;
-        this.H4 = -1;
-        this.N4 = -1;
-        this.R3 = -1;
         this.D4 = -1;
         this.E4 = -1;
         this.F4 = -1;
         this.G4 = -1;
-        this.I4 = -1;
-        this.L4 = false;
-        boolean z4 = true;
-        this.M4 = (this.e1 == 0 || (userFull7 = this.w2) == null || userFull7.wallet_card == null || (this.r0 != null && !this.s1)) ? false : true;
+        this.H4 = -1;
         this.O4 = -1;
         this.P4 = -1;
-        this.Q4 = -1;
-        ArrayList arrayList2 = this.U4;
+        this.M4 = -1;
+        this.S4 = -1;
+        this.R3 = -1;
+        this.I4 = -1;
+        this.J4 = -1;
+        this.K4 = -1;
+        this.L4 = -1;
+        this.N4 = -1;
+        this.Q4 = false;
+        boolean z2 = 1;
+        int i9 = 1;
+        z2 = 1;
+        this.R4 = (this.e1 == 0 || (userFull7 = this.w2) == null || userFull7.wallet_card == null || (this.r0 != null && !this.s1)) ? false : true;
+        this.T4 = -1;
+        this.U4 = -1;
+        this.V4 = -1;
+        ArrayList arrayList2 = this.Z4;
         arrayList2.clear();
-        ArrayList arrayList3 = this.V4;
+        ArrayList arrayList3 = this.a5;
         arrayList3.clear();
-        wia wiaVar = this.R;
-        if (wiaVar != null) {
-            int[] iArr = wiaVar.c;
-            int i4 = 0;
+        rla rlaVar = this.R;
+        if (rlaVar != null) {
+            int[] iArr = rlaVar.c;
+            int i10 = 0;
             while (true) {
-                if (i4 >= iArr.length) {
+                if (i10 >= iArr.length) {
                     z = false;
                     break;
                 } else {
-                    if (iArr[i4] > 0) {
+                    if (iArr[i10] > 0) {
                         z = true;
                         break;
                     }
-                    i4++;
+                    i10++;
                 }
             }
             if (!z) {
@@ -7626,793 +8485,825 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                 z = chatFull5.stories_pinned_available;
             }
             if (!z) {
-                long j2 = this.f1;
-                if (j2 != 0) {
-                    wb7 L0 = uc7.s1(this.currentAccount).L0(-j2);
-                    if (L0 != null) {
+                long j = this.f1;
+                if (j != 0) {
+                    ae7 M0 = ye7.t1(this.currentAccount).M0(-j);
+                    if (M0 != null) {
                     }
                 }
                 if (this.s2) {
-                    long j3 = this.e1;
-                    if (j3 != 0) {
-                        wb7 L02 = uc7.s1(this.currentAccount).L0(j3);
-                        if (L02 != null) {
+                    long j2 = this.e1;
+                    if (j2 != 0) {
+                        ae7 M02 = ye7.t1(this.currentAccount).M0(j2);
+                        if (M02 != null) {
                         }
                     }
                 }
             }
             if (this.e1 == 0) {
-                TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.e1));
+                TLRPC.User Y1 = getMessagesController().Y1(Long.valueOf(this.e1));
                 TLRPC.UserFull userFull8 = this.w2;
                 if (userFull8 != null && userFull8.saved_music != null && (this.r0 == null || this.s1)) {
-                    this.L4 = true;
+                    this.Q4 = true;
                 }
                 if (this.B3 < 0 && this.C3 < 0) {
-                    if (this.L4 || this.M4 || this.n6 != null || this.a0 == null) {
-                        int i5 = this.O2;
-                        this.O2 = i5 + 1;
-                        this.C3 = i5;
+                    if (this.Q4 || this.R4 || this.s6 != null || this.a0 == null) {
+                        int i11 = this.O2;
+                        this.O2 = i11 + 1;
+                        this.C3 = i11;
                     } else {
-                        int i6 = this.O2;
-                        this.O2 = i6 + 1;
-                        this.B3 = i6;
+                        int i12 = this.O2;
+                        this.O2 = i12 + 1;
+                        this.B3 = i12;
                     }
                 }
-                if (!lbc.D(X1) || this.s1) {
-                    String p = lbc.p(X1);
+                if (!nec.D(Y1) || this.s1) {
+                    String p = nec.p(Y1);
                     TLRPC.UserFull userFull9 = this.w2;
-                    boolean z5 = ((userFull9 == null || TextUtils.isEmpty(userFull9.about)) && (X1 == null || TextUtils.isEmpty(p))) ? false : true;
-                    boolean z6 = (X1 == null || (TextUtils.isEmpty(X1.phone) && TextUtils.isEmpty(this.i5))) ? false : true;
+                    Object[] objArr = ((userFull9 == null || TextUtils.isEmpty(userFull9.about)) && (Y1 == null || TextUtils.isEmpty(p))) ? false : true;
+                    Object[] objArr2 = (Y1 == null || (TextUtils.isEmpty(Y1.phone) && TextUtils.isEmpty(this.n5))) ? false : true;
                     if (!this.s2 && (userFull3 = this.w2) != null && userFull3.unofficial_security_risk) {
-                        int i7 = this.O2;
-                        this.m4 = i7;
-                        this.O2 = i7 + 2;
-                        this.n4 = i7 + 1;
+                        int i13 = this.O2;
+                        this.r4 = i13;
+                        this.O2 = i13 + 2;
+                        this.s4 = i13 + 1;
                     }
                     TLRPC.UserFull userFull10 = this.w2;
-                    if (userFull10 == null || (userFull10.flags2 & 64) == 0 || ((ts8Var = this.x2) != null && ts8Var.c && ts8Var.d.isEmpty())) {
-                        j = 0;
+                    if (userFull10 == null || (userFull10.flags2 & 64) == 0 || ((iv8Var = this.x2) != null && iv8Var.c && iv8Var.d.isEmpty())) {
+                        i = 0;
+                        i2 = i8;
                     } else {
-                        j = 0;
-                        TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(this.w2.personal_channel_id));
-                        if (M0 != null && (xc2.t0(M0) || !xc2.r0(M0))) {
-                            int i8 = this.O2;
-                            this.R2 = i8;
-                            this.O2 = i8 + 2;
-                            this.S2 = i8 + 1;
+                        i = 0;
+                        i2 = i8;
+                        TLRPC.Chat N0 = getMessagesController().N0(Long.valueOf(this.w2.personal_channel_id));
+                        if (N0 != null && (de2.t0(N0) || !de2.r0(N0))) {
+                            int i14 = this.O2;
+                            this.R2 = i14;
+                            this.O2 = i14 + 2;
+                            this.S2 = i14 + 1;
                         }
                     }
-                    if (!this.s2 && (z6 || !z5)) {
-                        int i9 = this.O2;
-                        this.O2 = i9 + 1;
-                        this.H3 = i9;
+                    if (!this.s2 && (objArr2 != false || objArr == false)) {
+                        int i15 = this.O2;
+                        this.O2 = i15 + 1;
+                        this.H3 = i15;
                     }
                     TLRPC.UserFull userFull11 = this.w2;
                     if (userFull11 != null && !TextUtils.isEmpty(userFull11.about)) {
-                        int i10 = this.O2;
-                        this.O2 = i10 + 1;
-                        this.K3 = i10;
+                        int i16 = this.O2;
+                        this.O2 = i16 + 1;
+                        this.K3 = i16;
                     }
-                    if (X1 != null && p != null) {
-                        int i11 = this.O2;
-                        this.O2 = i11 + 1;
-                        this.M3 = i11;
+                    if (Y1 != null && p != null) {
+                        int i17 = this.O2;
+                        this.O2 = i17 + 1;
+                        this.M3 = i17;
                     }
                     TLRPC.UserFull userFull12 = this.w2;
                     if (userFull12 != null) {
                         if (userFull12.birthday != null) {
-                            int i12 = this.O2;
-                            this.O2 = i12 + 1;
-                            this.V2 = i12;
+                            int i18 = this.O2;
+                            this.O2 = i18 + 1;
+                            this.V2 = i18;
                         }
                         if (userFull12.business_work_hours != null) {
-                            int i13 = this.O2;
-                            this.O2 = i13 + 1;
-                            this.P3 = i13;
+                            int i19 = this.O2;
+                            this.O2 = i19 + 1;
+                            this.P3 = i19;
                         }
                         if (userFull12.business_location != null) {
-                            int i14 = this.O2;
-                            this.O2 = i14 + 1;
-                            this.Q3 = i14;
+                            int i20 = this.O2;
+                            this.O2 = i20 + 1;
+                            this.Q3 = i20;
                         }
                         if (userFull12.note != null) {
-                            int i15 = this.O2;
-                            this.O2 = i15 + 1;
-                            this.I3 = i15;
+                            int i21 = this.O2;
+                            this.O2 = i21 + 1;
+                            this.I3 = i21;
                         }
                     }
                     if (this.a0 == null && this.e1 != getUserConfig().e()) {
-                        int i16 = this.O2;
-                        this.O2 = i16 + 1;
-                        this.O3 = i16;
+                        int i22 = this.O2;
+                        this.O2 = i22 + 1;
+                        this.O3 = i22;
                     }
-                    boolean z7 = this.s2;
-                    if (z7 && X1 != null && X1.bot_has_main_app) {
-                        int i17 = this.O2;
-                        this.O2 = i17 + 1;
-                        this.l4 = i17;
+                    if (this.s2 && Y1 != null && Y1.bot_has_main_app) {
+                        int i23 = this.O2;
+                        this.O2 = i23 + 1;
+                        this.l4 = i23;
                     }
-                    int i18 = this.O2;
-                    int i19 = i18 + 1;
-                    this.O2 = i19;
-                    this.S3 = i18;
-                    if (X1 != null && X1.linked_community_id != j) {
-                        this.o4 = i19;
-                        this.O2 = i18 + 3;
-                        this.p4 = i18 + 2;
+                    TL_agent.settings settingsVar = r2() ? getMessagesController().D0().d : null;
+                    if (settingsVar != null && settingsVar.keys.isEmpty()) {
+                        int i24 = this.O2;
+                        this.O2 = i24 + 1;
+                        this.m4 = i24;
                     }
-                    if (z7 && (userFull2 = this.w2) != null && (starrefprogram = userFull2.starref_program) != null && (starrefprogram.flags & 2) == 0 && getMessagesController().l4.K2.f()) {
-                        int i20 = this.O2;
-                        this.T3 = i20;
-                        this.O2 = i20 + 2;
-                        this.U3 = i20 + 1;
+                    int i25 = this.O2;
+                    this.O2 = i25 + 1;
+                    this.S3 = i25;
+                    if (settingsVar != null && !settingsVar.keys.isEmpty()) {
+                        int i26 = this.O2;
+                        this.n4 = i26;
+                        int size = settingsVar.keys.size() + i26;
+                        this.o4 = size;
+                        this.p4 = size;
+                        this.O2 = size + 2;
+                        this.q4 = size + 1;
+                    }
+                    if (Y1 != null && Y1.linked_community_id != 0) {
+                        int i27 = this.O2;
+                        this.t4 = i27;
+                        this.O2 = i27 + 2;
+                        this.u4 = i27 + 1;
+                    }
+                    if (this.s2 && (userFull2 = this.w2) != null && (starrefprogram = userFull2.starref_program) != null && (starrefprogram.flags & 2) == 0 && getMessagesController().m4.K2.f()) {
+                        int i28 = this.O2;
+                        this.T3 = i28;
+                        this.O2 = i28 + 2;
+                        this.U3 = i28 + 1;
                     }
                     if (this.s2) {
                         if (this.t2 == null && getContext() != null) {
-                            this.t2 = tq0.d(getContext(), this.currentAccount, this.e1);
+                            this.t2 = tr0.d(getContext(), this.currentAccount, this.e1);
                         }
                         if (this.u2 == null && getContext() != null) {
-                            this.u2 = uo0.b(getContext(), this.currentAccount, this.e1);
+                            this.u2 = up0.b(getContext(), this.currentAccount, this.e1);
                         }
-                        tq0 tq0Var = this.t2;
-                        boolean z8 = tq0Var != null && tq0Var.d;
-                        uo0 uo0Var = this.u2;
-                        boolean z9 = uo0Var != null && uo0Var.f;
+                        tr0 tr0Var = this.t2;
+                        int i29 = (tr0Var == null || !tr0Var.d) ? i : 1;
+                        up0 up0Var = this.u2;
+                        int i30 = (up0Var == null || !up0Var.f) ? i : 1;
                         TLRPC.UserFull userFull13 = this.w2;
                         if (userFull13 == null || !userFull13.bot_can_manage_emoji_status) {
-                            if (!pca.d((Activity) getContext(), this.currentAccount, this.e1)) {
-                                z3 = false;
-                                if (!z3 || z8 || z9) {
-                                    int i21 = this.O2;
-                                    int i22 = i21 + 1;
-                                    this.O2 = i22;
-                                    this.q4 = i21;
-                                    if (z3) {
-                                        int i23 = i21 + 2;
-                                        this.O2 = i23;
-                                        this.botPermissionEmojiStatus = i22;
-                                        i22 = i23;
+                            if (!hfa.d((Activity) getContext(), this.currentAccount, this.e1)) {
+                                i7 = i;
+                                if (i7 == 0 || i29 != 0 || i30 != 0) {
+                                    int i31 = this.O2;
+                                    int i32 = i31 + 1;
+                                    this.O2 = i32;
+                                    this.v4 = i31;
+                                    if (i7 != 0) {
+                                        int i33 = i31 + 2;
+                                        this.O2 = i33;
+                                        this.botPermissionEmojiStatus = i32;
+                                        i32 = i33;
                                     }
-                                    if (z8) {
-                                        int i24 = i22 + 1;
-                                        this.O2 = i24;
-                                        this.botPermissionLocation = i22;
-                                        i22 = i24;
+                                    if (i29 != 0) {
+                                        int i34 = i32 + 1;
+                                        this.O2 = i34;
+                                        this.botPermissionLocation = i32;
+                                        i32 = i34;
                                     }
-                                    if (z9) {
-                                        int i25 = i22 + 1;
-                                        this.O2 = i25;
-                                        this.botPermissionBiometry = i22;
-                                        i22 = i25;
+                                    if (i30 != 0) {
+                                        int i35 = i32 + 1;
+                                        this.O2 = i35;
+                                        this.botPermissionBiometry = i32;
+                                        i32 = i35;
                                     }
-                                    this.O2 = i22 + 1;
-                                    this.s4 = i22;
+                                    this.O2 = i32 + 1;
+                                    this.x4 = i32;
                                 }
                             }
                         }
-                        z3 = true;
-                        if (!z3) {
+                        i7 = 1;
+                        if (i7 == 0) {
                         }
-                        int i212 = this.O2;
-                        int i222 = i212 + 1;
-                        this.O2 = i222;
-                        this.q4 = i212;
-                        if (z3) {
+                        int i312 = this.O2;
+                        int i322 = i312 + 1;
+                        this.O2 = i322;
+                        this.v4 = i312;
+                        if (i7 != 0) {
                         }
-                        if (z8) {
+                        if (i29 != 0) {
                         }
-                        if (z9) {
+                        if (i30 != 0) {
                         }
-                        this.O2 = i222 + 1;
-                        this.s4 = i222;
+                        this.O2 = i322 + 1;
+                        this.x4 = i322;
                     }
                     TLRPC.EncryptedChat encryptedChat = this.E2;
                     if (encryptedChat instanceof TLRPC.TL_encryptedChat) {
-                        int i26 = this.O2;
-                        this.t4 = i26;
-                        this.u4 = i26 + 1;
-                        this.O2 = i26 + 3;
-                        this.v4 = i26 + 2;
+                        int i36 = this.O2;
+                        this.y4 = i36;
+                        this.z4 = i36 + 1;
+                        this.O2 = i36 + 3;
+                        this.A4 = i36 + 2;
                     }
-                    if (X1 != null && !this.s2 && encryptedChat == null && X1.id != getUserConfig().e() && this.k1) {
-                        int i27 = this.O2;
-                        this.O4 = i27;
-                        this.O2 = i27 + 2;
-                        this.Q4 = i27 + 1;
+                    if (Y1 != null && !this.s2 && encryptedChat == null && Y1.id != getUserConfig().e() && this.k1) {
+                        int i37 = this.O2;
+                        this.T4 = i37;
+                        this.O2 = i37 + 2;
+                        this.V4 = i37 + 1;
                     }
-                    if (this.s2 && X1 != null && X1.bot && X1.bot_can_edit) {
-                        int i28 = this.O2;
-                        this.b4 = i28;
-                        this.O2 = i28 + 2;
-                        this.c4 = i28 + 1;
+                    if (this.s2 && Y1 != null && Y1.bot && Y1.bot_can_edit) {
+                        int i38 = this.O2;
+                        this.b4 = i38;
+                        this.O2 = i38 + 2;
+                        this.c4 = i38 + 1;
                     }
-                    if (X1 != null && X1.bot) {
+                    if (Y1 != null && Y1.bot) {
                         TLRPC.UserFull userFull14 = this.w2;
-                        if (userFull14 != null && userFull14.can_view_revenue && kt0.g(this.currentAccount).i(this.e1) > j) {
-                            int i29 = this.O2;
-                            this.O2 = i29 + 1;
-                            this.F4 = i29;
+                        if (userFull14 != null && userFull14.can_view_revenue && ku0.g(this.currentAccount).i(this.e1) > 0) {
+                            int i39 = this.O2;
+                            this.O2 = i39 + 1;
+                            this.K4 = i39;
                         }
-                        if (kt0.g(this.currentAccount).c(this.e1).amount > j || !kt0.g(this.currentAccount).k(this.e1).a[0].isEmpty()) {
-                            int i30 = this.O2;
-                            this.O2 = i30 + 1;
-                            this.E4 = i30;
+                        if (ku0.g(this.currentAccount).c(this.e1).amount > 0 || !ku0.g(this.currentAccount).k(this.e1).a[i].isEmpty()) {
+                            int i40 = this.O2;
+                            this.O2 = i40 + 1;
+                            this.J4 = i40;
                         }
                     }
-                    if (X1 != null && this.s2 && !X1.bot_nochats) {
-                        int i31 = this.O2;
-                        this.d4 = i31;
-                        this.O2 = i31 + 2;
-                        this.e4 = i31 + 1;
-                    } else if (this.E4 >= 0) {
-                        z2 = true;
-                        if (!this.s1 && this.h5 && X1 != null && !X1.contact && !X1.bot && !lbc.C(X1.id)) {
-                            int i32 = this.O2;
-                            this.O2 = i32 + 1;
-                            this.a4 = i32;
-                            z2 = true;
+                    if (Y1 != null && this.s2 && !Y1.bot_nochats) {
+                        int i41 = this.O2;
+                        this.d4 = i41;
+                        this.O2 = i41 + 2;
+                        this.e4 = i41 + 1;
+                    } else if (this.J4 >= 0) {
+                        i6 = 1;
+                        if (!this.s1 && this.m5 && Y1 != null && !Y1.contact && !Y1.bot && !nec.C(Y1.id)) {
+                            int i42 = this.O2;
+                            this.O2 = i42 + 1;
+                            this.a4 = i42;
+                            i6 = 1;
                         }
-                        if (!this.s1 && this.e5 != 0 && this.f5 < j && xc2.y(13, getMessagesController().M0(Long.valueOf(-this.f5)))) {
-                            int i33 = this.O2;
-                            this.O2 = i33 + 1;
-                            this.X3 = i33;
-                            z2 = true;
+                        if (!this.s1 && this.j5 != 0 && this.k5 < 0 && de2.y(13, getMessagesController().N0(Long.valueOf(-this.k5)))) {
+                            int i43 = this.O2;
+                            this.O2 = i43 + 1;
+                            this.X3 = i43;
+                            i6 = 1;
                         }
-                        if (!this.s1 || this.e5 == 0 || lv2.r(this.currentAccount).x(this.e1)) {
-                            z4 = z2;
+                        if (!this.s1 || this.j5 == 0 || rw2.r(this.currentAccount).x(this.e1)) {
+                            i9 = i6;
                         } else {
-                            int i34 = this.O2;
-                            this.O2 = i34 + 1;
-                            this.Y3 = i34;
+                            int i44 = this.O2;
+                            this.O2 = i44 + 1;
+                            this.Y3 = i44;
                         }
-                        if (z4) {
-                            int i35 = this.O2;
-                            this.O2 = i35 + 1;
-                            this.Z3 = i35;
+                        if (i9 != 0) {
+                            int i45 = this.O2;
+                            this.O2 = i45 + 1;
+                            this.Z3 = i45;
                         }
-                        if (!z || ((X1 != null && X1.bot && X1.bot_can_edit && X1.bot_has_main_app) || (!((userFull = this.w2) == null || userFull.common_chats_count == 0) || this.s1))) {
-                            int i36 = this.O2;
-                            this.O2 = i36 + 1;
-                            this.N4 = i36;
-                        } else if (this.Q4 == -1 && this.o1) {
-                            int i37 = this.O2;
-                            this.V3 = i37;
-                            this.O2 = i37 + 2;
-                            this.Q4 = i37 + 1;
+                        if (!z || ((Y1 != null && Y1.bot && Y1.bot_can_edit && Y1.bot_has_main_app) || (!((userFull = this.w2) == null || userFull.common_chats_count == 0) || this.s1))) {
+                            int i46 = this.O2;
+                            this.O2 = i46 + 1;
+                            this.S4 = i46;
+                        } else if (this.V4 == -1 && this.o1) {
+                            int i47 = this.O2;
+                            this.V3 = i47;
+                            this.O2 = i47 + 2;
+                            this.V4 = i47 + 1;
                         }
                     }
-                    z2 = false;
+                    i6 = i;
                     if (!this.s1) {
-                        int i322 = this.O2;
-                        this.O2 = i322 + 1;
-                        this.a4 = i322;
-                        z2 = true;
+                        int i422 = this.O2;
+                        this.O2 = i422 + 1;
+                        this.a4 = i422;
+                        i6 = 1;
                     }
                     if (!this.s1) {
-                        int i332 = this.O2;
-                        this.O2 = i332 + 1;
-                        this.X3 = i332;
-                        z2 = true;
+                        int i432 = this.O2;
+                        this.O2 = i432 + 1;
+                        this.X3 = i432;
+                        i6 = 1;
                     }
                     if (this.s1) {
                     }
-                    z4 = z2;
-                    if (z4) {
+                    i9 = i6;
+                    if (i9 != 0) {
                     }
                     if (z) {
                     }
-                    int i362 = this.O2;
-                    this.O2 = i362 + 1;
-                    this.N4 = i362;
+                    int i462 = this.O2;
+                    this.O2 = i462 + 1;
+                    this.S4 = i462;
                 } else {
                     if (this.K2 == null) {
-                        TLRPC.UserProfilePhoto userProfilePhoto = X1.photo;
+                        TLRPC.UserProfilePhoto userProfilePhoto = Y1.photo;
                         if (userProfilePhoto != null) {
                             TLRPC.FileLocation fileLocation = userProfilePhoto.photo_big;
                             if (!(fileLocation instanceof TLRPC.TL_fileLocation_layer97)) {
                             }
                         }
-                        jq8 jq8Var = this.o0;
-                        if (jq8Var == null || jq8Var.getRealCount() == 0) {
-                            int i38 = this.O2;
-                            this.P2 = i38;
-                            this.O2 = i38 + 2;
-                            this.Q2 = i38 + 1;
+                        ys8 ys8Var = this.o0;
+                        if (ys8Var == null || ys8Var.getRealCount() == 0) {
+                            int i48 = this.O2;
+                            this.P2 = i48;
+                            this.O2 = i48 + 2;
+                            this.Q2 = i48 + 1;
                         }
                     }
-                    int i39 = this.O2;
-                    this.T2 = i39;
-                    this.U2 = i39 + 1;
-                    this.W2 = i39 + 2;
-                    this.X2 = i39 + 3;
-                    this.O2 = i39 + 5;
-                    this.e3 = i39 + 4;
+                    int i49 = this.O2;
+                    this.T2 = i49;
+                    this.U2 = i49 + 1;
+                    this.W2 = i49 + 2;
+                    this.X2 = i49 + 3;
+                    this.O2 = i49 + 5;
+                    this.e3 = i49 + 4;
                     Set set = getMessagesController().v3;
                     if (set.contains("PREMIUM_GRACE")) {
-                        int i40 = this.O2;
-                        this.Z2 = i40;
-                        this.O2 = i40 + 2;
-                        this.a3 = i40 + 1;
-                    } else if (set.contains("VALIDATE_PHONE_NUMBER")) {
-                        int i41 = this.O2;
-                        this.b3 = i41;
-                        this.O2 = i41 + 2;
-                        this.Y2 = i41 + 1;
-                    } else if (set.contains("VALIDATE_PASSWORD")) {
-                        int i42 = this.O2;
-                        this.d3 = i42;
-                        this.O2 = i42 + 2;
-                        this.c3 = i42 + 1;
-                    }
-                    int i43 = this.O2;
-                    this.f3 = i43;
-                    this.k3 = i43 + 1;
-                    this.i3 = i43 + 2;
-                    this.g3 = i43 + 3;
-                    this.j3 = i43 + 4;
-                    this.O2 = i43 + 6;
-                    this.m3 = i43 + 5;
-                    if (getMessagesController().l4.P0.f() || !getMessagesController().G0.isEmpty()) {
-                        int i44 = this.O2;
-                        this.O2 = i44 + 1;
-                        this.l3 = i44;
-                    }
-                    int i45 = this.O2;
-                    this.o3 = i45;
-                    this.h3 = i45 + 1;
-                    this.O2 = i45 + 3;
-                    this.p3 = i45 + 2;
-                    if (!getMessagesController().M3()) {
-                        int i46 = this.O2;
-                        this.O2 = i46 + 1;
-                        this.f4 = i46;
-                    }
-                    if (getMessagesController().i5()) {
-                        int i47 = this.O2;
-                        this.O2 = i47 + 1;
-                        this.g4 = i47;
-                    }
-                    jxa.v(this.currentAccount, true).m();
-                    org.telegram.messenger.a.m();
-                    int i48 = this.O2;
-                    this.O2 = i48 + 1;
-                    this.h4 = i48;
-                    if (!getMessagesController().M3()) {
-                        int i49 = this.O2;
-                        this.O2 = i49 + 1;
-                        this.i4 = i49;
-                    }
-                    if (!getMessagesController().N3()) {
                         int i50 = this.O2;
-                        this.O2 = i50 + 1;
-                        this.j4 = i50;
-                    }
-                    if (this.f4 >= 0 || this.g4 >= 0 || this.h4 >= 0 || this.i4 >= 0 || this.j4 >= 0) {
+                        this.Z2 = i50;
+                        this.O2 = i50 + 2;
+                        this.a3 = i50 + 1;
+                    } else if (set.contains("VALIDATE_PHONE_NUMBER")) {
                         int i51 = this.O2;
-                        this.O2 = i51 + 1;
-                        this.k4 = i51;
+                        this.b3 = i51;
+                        this.O2 = i51 + 2;
+                        this.Y2 = i51 + 1;
+                    } else if (set.contains("VALIDATE_PASSWORD")) {
+                        int i52 = this.O2;
+                        this.d3 = i52;
+                        this.O2 = i52 + 2;
+                        this.c3 = i52 + 1;
                     }
-                    int i52 = this.O2;
-                    this.q3 = i52;
-                    this.r3 = i52 + 1;
-                    this.s3 = i52 + 2;
-                    int i53 = i52 + 4;
-                    this.O2 = i53;
-                    this.t3 = i52 + 3;
-                    boolean z10 = f11.a;
-                    if (z10) {
-                        this.u3 = i53;
-                        i53 = i52 + 6;
-                        this.O2 = i53;
-                        this.v3 = i52 + 5;
+                    int i53 = this.O2;
+                    this.f3 = i53;
+                    this.k3 = i53 + 1;
+                    this.i3 = i53 + 2;
+                    this.g3 = i53 + 3;
+                    this.j3 = i53 + 4;
+                    this.O2 = i53 + 6;
+                    this.m3 = i53 + 5;
+                    if (getMessagesController().m4.P0.f() || !getMessagesController().G0.isEmpty()) {
+                        int i54 = this.O2;
+                        this.O2 = i54 + 1;
+                        this.l3 = i54;
                     }
-                    if (z10) {
-                        this.w3 = i53;
-                        int i54 = i53 + 2;
-                        this.x3 = i53 + 1;
-                        i53 += 3;
-                        this.O2 = i53;
-                        this.y3 = i54;
-                    }
-                    this.z3 = i53;
-                    this.O2 = i53 + 2;
-                    this.A3 = i53 + 1;
-                }
-            } else if (this.q1) {
-                if (this.B3 < 0 && this.C3 < 0) {
-                    if (this.L4 || this.M4 || this.n6 != null || this.a0 == null) {
-                        int i55 = this.O2;
-                        this.O2 = i55 + 1;
-                        this.C3 = i55;
-                    } else {
+                    int i55 = this.O2;
+                    this.o3 = i55;
+                    this.h3 = i55 + 1;
+                    this.O2 = i55 + 3;
+                    this.p3 = i55 + 2;
+                    if (!getMessagesController().N3()) {
                         int i56 = this.O2;
                         this.O2 = i56 + 1;
-                        this.B3 = i56;
+                        this.f4 = i56;
                     }
+                    if (getMessagesController().j5()) {
+                        int i57 = this.O2;
+                        this.O2 = i57 + 1;
+                        this.g4 = i57;
+                    }
+                    e0b.v(this.currentAccount, true).m();
+                    org.telegram.messenger.a.m();
+                    int i58 = this.O2;
+                    this.O2 = i58 + 1;
+                    this.h4 = i58;
+                    if (!getMessagesController().N3()) {
+                        int i59 = this.O2;
+                        this.O2 = i59 + 1;
+                        this.i4 = i59;
+                    }
+                    if (!getMessagesController().O3()) {
+                        int i60 = this.O2;
+                        this.O2 = i60 + 1;
+                        this.j4 = i60;
+                    }
+                    if (this.f4 >= 0 || this.g4 >= 0 || this.h4 >= 0 || this.i4 >= 0 || this.j4 >= 0) {
+                        int i61 = this.O2;
+                        this.O2 = i61 + 1;
+                        this.k4 = i61;
+                    }
+                    int i62 = this.O2;
+                    this.q3 = i62;
+                    this.r3 = i62 + 1;
+                    this.s3 = i62 + 2;
+                    int i63 = i62 + 4;
+                    this.O2 = i63;
+                    this.t3 = i62 + 3;
+                    boolean z3 = f21.a;
+                    if (z3) {
+                        this.u3 = i63;
+                        i63 = i62 + 6;
+                        this.O2 = i63;
+                        this.v3 = i62 + 5;
+                    }
+                    if (z3) {
+                        this.w3 = i63;
+                        int i64 = i63 + 2;
+                        this.x3 = i63 + 1;
+                        i63 += 3;
+                        this.O2 = i63;
+                        this.y3 = i64;
+                    }
+                    this.z3 = i63;
+                    this.O2 = i63 + 2;
+                    this.A3 = i63 + 1;
+                    i = 0;
+                    i2 = i8;
                 }
-                int i57 = this.O2;
-                int i58 = i57 + 1;
-                this.O2 = i58;
-                this.M3 = i57;
-                if (this.a0 == null) {
-                    int i59 = i57 + 2;
-                    this.O2 = i59;
-                    this.R3 = i58;
-                    i58 = i59;
-                }
-                int i60 = i58 + 1;
-                this.O2 = i60;
-                this.S3 = i58;
-                if (z) {
-                    this.O2 = i58 + 2;
-                    this.N4 = i60;
-                }
-            } else if (this.f1 != 0) {
-                TLRPC.ChatFull chatFull7 = this.v2;
-                if ((chatFull7 != null && (!TextUtils.isEmpty(chatFull7.about) || (this.v2.location instanceof TLRPC.TL_channelLocation))) || xc2.t0(this.F2)) {
+            } else {
+                i = 0;
+                i2 = i8;
+                if (this.q1) {
                     if (this.B3 < 0 && this.C3 < 0) {
-                        if (this.L4 || this.M4 || this.n6 != null || this.a0 == null) {
-                            int i61 = this.O2;
-                            this.O2 = i61 + 1;
-                            this.C3 = i61;
+                        if (this.Q4 || this.R4 || this.s6 != null || this.a0 == null) {
+                            int i65 = this.O2;
+                            this.O2 = i65 + 1;
+                            this.C3 = i65;
                         } else {
-                            int i62 = this.O2;
-                            this.O2 = i62 + 1;
-                            this.B3 = i62;
+                            int i66 = this.O2;
+                            this.O2 = i66 + 1;
+                            this.B3 = i66;
+                        }
+                    }
+                    int i67 = this.O2;
+                    int i68 = i67 + 1;
+                    this.O2 = i68;
+                    this.M3 = i67;
+                    if (this.a0 == null) {
+                        int i69 = i67 + 2;
+                        this.O2 = i69;
+                        this.R3 = i68;
+                        i68 = i69;
+                    }
+                    int i70 = i68 + 1;
+                    this.O2 = i70;
+                    this.S3 = i68;
+                    if (z) {
+                        this.O2 = i68 + 2;
+                        this.S4 = i70;
+                    }
+                } else if (this.f1 != 0) {
+                    TLRPC.ChatFull chatFull7 = this.v2;
+                    if ((chatFull7 != null && (!TextUtils.isEmpty(chatFull7.about) || (this.v2.location instanceof TLRPC.TL_channelLocation))) || de2.t0(this.F2)) {
+                        if (this.B3 < 0 && this.C3 < 0) {
+                            if (this.Q4 || this.R4 || this.s6 != null || this.a0 == null) {
+                                int i71 = this.O2;
+                                this.O2 = i71 + 1;
+                                this.C3 = i71;
+                            } else {
+                                int i72 = this.O2;
+                                this.O2 = i72 + 1;
+                                this.B3 = i72;
+                            }
+                        }
+                        if (this.a0 == null) {
+                            int i73 = this.O2;
+                            this.O2 = i73 + 1;
+                            this.E3 = i73;
+                        }
+                        TLRPC.ChatFull chatFull8 = this.v2;
+                        if (chatFull8 != null) {
+                            if (!TextUtils.isEmpty(chatFull8.about)) {
+                                int i74 = this.O2;
+                                this.O2 = i74 + 1;
+                                this.L3 = i74;
+                            }
+                            if (this.v2.location instanceof TLRPC.TL_channelLocation) {
+                                int i75 = this.O2;
+                                this.O2 = i75 + 1;
+                                this.J3 = i75;
+                            }
+                        }
+                        if (de2.t0(this.F2)) {
+                            int i76 = this.O2;
+                            this.O2 = i76 + 1;
+                            this.M3 = i76;
+                        }
+                    }
+                    if (this.B3 < 0 && this.C3 < 0) {
+                        if (this.Q4 || this.R4 || this.s6 != null || this.a0 == null) {
+                            int i77 = this.O2;
+                            this.O2 = i77 + 1;
+                            this.C3 = i77;
+                        } else {
+                            int i78 = this.O2;
+                            this.O2 = i78 + 1;
+                            this.B3 = i78;
                         }
                     }
                     if (this.a0 == null) {
-                        int i63 = this.O2;
-                        this.O2 = i63 + 1;
-                        this.E3 = i63;
-                    }
-                    TLRPC.ChatFull chatFull8 = this.v2;
-                    if (chatFull8 != null) {
-                        if (!TextUtils.isEmpty(chatFull8.about)) {
-                            int i64 = this.O2;
-                            this.O2 = i64 + 1;
-                            this.L3 = i64;
-                        }
-                        if (this.v2.location instanceof TLRPC.TL_channelLocation) {
-                            int i65 = this.O2;
-                            this.O2 = i65 + 1;
-                            this.J3 = i65;
-                        }
-                    }
-                    if (xc2.t0(this.F2)) {
-                        int i66 = this.O2;
-                        this.O2 = i66 + 1;
-                        this.M3 = i66;
-                    }
-                }
-                if (this.B3 < 0 && this.C3 < 0) {
-                    if (this.L4 || this.M4 || this.n6 != null || this.a0 == null) {
-                        int i67 = this.O2;
-                        this.O2 = i67 + 1;
-                        this.C3 = i67;
-                    } else {
-                        int i68 = this.O2;
-                        this.O2 = i68 + 1;
-                        this.B3 = i68;
-                    }
-                }
-                if (this.a0 == null) {
-                    if (this.E3 != -1) {
-                        int i69 = this.O2;
-                        this.O2 = i69 + 1;
-                        this.N3 = i69;
-                    }
-                    int i70 = this.O2;
-                    this.O2 = i70 + 1;
-                    this.O3 = i70;
-                }
-                int i71 = this.O2;
-                if (i71 > 0) {
-                    int i72 = i71 + 1;
-                    this.O2 = i72;
-                    this.S3 = i71;
-                    i71 = i72;
-                }
-                TLRPC.Chat chat = this.F2;
-                if (chat != null && chat.linked_community_id != 0) {
-                    this.o4 = i71;
-                    this.O2 = i71 + 2;
-                    this.p4 = i71 + 1;
-                }
-                if (xc2.T(chat)) {
-                    TLRPC.Chat chat2 = this.F2;
-                    if (!chat2.megagroup) {
-                        TLRPC.ChatFull chatFull9 = this.v2;
-                        if (chatFull9 != null && (chat2.creator || chatFull9.can_view_participants)) {
-                            if (this.a0 == null) {
-                                int i73 = this.O2;
-                                this.O2 = i73 + 1;
-                                this.w4 = i73;
-                            }
-                            int i74 = this.O2;
-                            int i75 = i74 + 1;
-                            this.O2 = i75;
-                            this.A4 = i74;
-                            if (chatFull9.requests_pending > 0) {
-                                int i76 = i74 + 2;
-                                this.O2 = i76;
-                                this.B4 = i75;
-                                i75 = i76;
-                            }
-                            int i77 = i75 + 1;
-                            this.O2 = i77;
-                            this.C4 = i75;
-                            if (chatFull9.banned_count != 0 || chatFull9.kicked_count != 0) {
-                                this.O2 = i75 + 2;
-                                this.J4 = i77;
-                            }
-                            if ((chatFull9.can_view_stars_revenue && (kt0.g(this.currentAccount).c(-this.f1).amount > 0 || !kt0.g(this.currentAccount).k(-this.f1).a[0].isEmpty())) || ((chatFull4 = this.v2) != null && chatFull4.can_view_revenue && kt0.g(this.currentAccount).i(-this.f1) > 0)) {
-                                int i78 = this.O2;
-                                this.O2 = i78 + 1;
-                                this.G4 = i78;
-                            }
+                        if (this.E3 != -1) {
                             int i79 = this.O2;
-                            this.D4 = i79;
-                            this.O2 = i79 + 2;
-                            this.H4 = i79 + 1;
+                            this.O2 = i79 + 1;
+                            this.N3 = i79;
                         }
-                        if (xc2.T(this.F2)) {
-                            TLRPC.ChatFull chatFull10 = this.v2;
-                            if (chatFull10 != null) {
-                                if (this.q1 || (chatParticipants = chatFull10.participants) == null || chatParticipants.participants == null || (chatParticipants instanceof TLRPC.TL_chatParticipantsForbidden)) {
-                                    if (!xc2.r0(this.F2) && xc2.w(3, this.F2) && this.v2.participants_hidden) {
-                                        int i80 = this.O2;
-                                        this.z4 = i80;
-                                        this.O2 = i80 + 2;
-                                        this.K4 = i80 + 1;
-                                    }
-                                    gr8 gr8Var = this.O;
-                                    if (gr8Var != null) {
-                                        gr8Var.C1();
-                                    }
-                                } else {
-                                    if (xc2.w(3, this.F2) || (tL_chatBannedRights = this.F2.default_banned_rights) == null || !tL_chatBannedRights.invite_users) {
-                                        int i81 = this.O2;
-                                        this.O2 = i81 + 1;
-                                        this.z4 = i81;
-                                    }
-                                    if (this.v2.participants.participants.size() <= 5 || !z) {
-                                        if (this.z4 == -1 && this.a0 == null) {
-                                            int i82 = this.O2;
-                                            this.O2 = i82 + 1;
-                                            this.w4 = i82;
+                        int i80 = this.O2;
+                        this.O2 = i80 + 1;
+                        this.O3 = i80;
+                    }
+                    int i81 = this.O2;
+                    if (i81 > 0) {
+                        int i82 = i81 + 1;
+                        this.O2 = i82;
+                        this.S3 = i81;
+                        i81 = i82;
+                    }
+                    TLRPC.Chat chat = this.F2;
+                    if (chat != null && chat.linked_community_id != 0) {
+                        this.t4 = i81;
+                        this.O2 = i81 + 2;
+                        this.u4 = i81 + 1;
+                    }
+                    if (de2.T(chat)) {
+                        TLRPC.Chat chat2 = this.F2;
+                        if (!chat2.megagroup) {
+                            TLRPC.ChatFull chatFull9 = this.v2;
+                            if (chatFull9 != null && (chat2.creator || chatFull9.can_view_participants)) {
+                                if (this.a0 == null) {
+                                    int i83 = this.O2;
+                                    this.O2 = i83 + 1;
+                                    this.B4 = i83;
+                                }
+                                int i84 = this.O2;
+                                int i85 = i84 + 1;
+                                this.O2 = i85;
+                                this.F4 = i84;
+                                if (chatFull9.requests_pending > 0) {
+                                    int i86 = i84 + 2;
+                                    this.O2 = i86;
+                                    this.G4 = i85;
+                                    i85 = i86;
+                                }
+                                int i87 = i85 + 1;
+                                this.O2 = i87;
+                                this.H4 = i85;
+                                if (chatFull9.banned_count != 0 || chatFull9.kicked_count != 0) {
+                                    this.O2 = i85 + 2;
+                                    this.O4 = i87;
+                                }
+                                if ((chatFull9.can_view_stars_revenue && (ku0.g(this.currentAccount).c(-this.f1).amount > 0 || !ku0.g(this.currentAccount).k(-this.f1).a[0].isEmpty())) || ((chatFull4 = this.v2) != null && chatFull4.can_view_revenue && ku0.g(this.currentAccount).i(-this.f1) > 0)) {
+                                    int i88 = this.O2;
+                                    this.O2 = i88 + 1;
+                                    this.L4 = i88;
+                                }
+                                int i89 = this.O2;
+                                this.I4 = i89;
+                                this.O2 = i89 + 2;
+                                this.M4 = i89 + 1;
+                            }
+                            if (de2.T(this.F2)) {
+                                TLRPC.ChatFull chatFull10 = this.v2;
+                                if (chatFull10 != null) {
+                                    if (this.q1 || (chatParticipants = chatFull10.participants) == null || chatParticipants.participants == null || (chatParticipants instanceof TLRPC.TL_chatParticipantsForbidden)) {
+                                        if (!de2.r0(this.F2) && de2.w(3, this.F2) && this.v2.participants_hidden) {
+                                            int i90 = this.O2;
+                                            this.E4 = i90;
+                                            this.O2 = i90 + 2;
+                                            this.P4 = i90 + 1;
                                         }
-                                        int i83 = this.O2;
-                                        this.x4 = i83;
-                                        int size = this.v2.participants.participants.size() + i83;
-                                        this.y4 = size;
-                                        this.O2 = size + 1;
-                                        this.K4 = size;
-                                        arrayList2.addAll(this.v2.participants.participants);
-                                        ArrayList arrayList4 = this.D2;
-                                        if (arrayList4 != null) {
-                                            arrayList3.addAll(arrayList4);
-                                        }
-                                        gr8 gr8Var2 = this.O;
-                                        if (gr8Var2 != null) {
-                                            gr8Var2.h1(null, null);
+                                        vt8 vt8Var = this.O;
+                                        if (vt8Var != null) {
+                                            vt8Var.C1();
                                         }
                                     } else {
-                                        if (this.z4 != -1) {
-                                            int i84 = this.O2;
-                                            this.O2 = i84 + 1;
-                                            this.K4 = i84;
+                                        if (de2.w(3, this.F2) || (tL_chatBannedRights = this.F2.default_banned_rights) == null || !tL_chatBannedRights.invite_users) {
+                                            int i91 = this.O2;
+                                            this.O2 = i91 + 1;
+                                            this.E4 = i91;
                                         }
-                                        gr8 gr8Var3 = this.O;
-                                        if (gr8Var3 != null) {
-                                            gr8Var3.h1(this.D2, this.v2);
+                                        if (this.v2.participants.participants.size() <= 5 || !z) {
+                                            if (this.E4 == -1 && this.a0 == null) {
+                                                int i92 = this.O2;
+                                                this.O2 = i92 + 1;
+                                                this.B4 = i92;
+                                            }
+                                            int i93 = this.O2;
+                                            this.C4 = i93;
+                                            int size2 = this.v2.participants.participants.size() + i93;
+                                            this.D4 = size2;
+                                            this.O2 = size2 + 1;
+                                            this.P4 = size2;
+                                            arrayList2.addAll(this.v2.participants.participants);
+                                            ArrayList arrayList4 = this.D2;
+                                            if (arrayList4 != null) {
+                                                arrayList3.addAll(arrayList4);
+                                            }
+                                            vt8 vt8Var2 = this.O;
+                                            if (vt8Var2 != null) {
+                                                vt8Var2.h1(null, null);
+                                            }
+                                        } else {
+                                            if (this.E4 != -1) {
+                                                int i94 = this.O2;
+                                                this.O2 = i94 + 1;
+                                                this.P4 = i94;
+                                            }
+                                            vt8 vt8Var3 = this.O;
+                                            if (vt8Var3 != null) {
+                                                vt8Var3.h1(this.D2, this.v2);
+                                            }
                                         }
                                     }
-                                }
-                            }
-                        } else {
-                            if (this.q1 || (chatFull3 = this.v2) == null || !this.F2.megagroup || (chatParticipants2 = chatFull3.participants) == null || (arrayList = chatParticipants2.participants) == null || arrayList.isEmpty()) {
-                                if (!xc2.r0(this.F2) && xc2.w(3, this.F2) && (chatFull2 = this.v2) != null && chatFull2.participants_hidden) {
-                                    int i85 = this.O2;
-                                    this.z4 = i85;
-                                    this.O2 = i85 + 2;
-                                    this.K4 = i85 + 1;
-                                }
-                                gr8 gr8Var4 = this.O;
-                                if (gr8Var4 != null) {
-                                    gr8Var4.C1();
                                 }
                             } else {
-                                if (!xc2.r0(this.F2) && xc2.w(3, this.F2) && this.v2.participants_count < getMessagesController().Q2) {
-                                    int i86 = this.O2;
-                                    this.O2 = i86 + 1;
-                                    this.z4 = i86;
-                                }
-                                int size2 = this.v2.participants.participants.size();
-                                if ((size2 <= 5 || !z || this.W4 == 1) && this.W4 != 2) {
-                                    if (this.z4 == -1 && this.a0 == null) {
-                                        int i87 = this.O2;
-                                        this.O2 = i87 + 1;
-                                        this.w4 = i87;
+                                if (this.q1 || (chatFull3 = this.v2) == null || !this.F2.megagroup || (chatParticipants2 = chatFull3.participants) == null || (arrayList = chatParticipants2.participants) == null || arrayList.isEmpty()) {
+                                    if (!de2.r0(this.F2) && de2.w(3, this.F2) && (chatFull2 = this.v2) != null && chatFull2.participants_hidden) {
+                                        int i95 = this.O2;
+                                        this.E4 = i95;
+                                        this.O2 = i95 + 2;
+                                        this.P4 = i95 + 1;
                                     }
-                                    int i88 = this.O2;
-                                    this.x4 = i88;
-                                    int i89 = i88 + size2;
-                                    this.y4 = i89;
-                                    this.O2 = i89 + 1;
-                                    this.K4 = i89;
-                                    arrayList2.addAll(this.v2.participants.participants);
-                                    ArrayList arrayList5 = this.D2;
-                                    if (arrayList5 != null) {
-                                        arrayList3.addAll(arrayList5);
-                                    }
-                                    this.W4 = (byte) 1;
-                                    gr8 gr8Var5 = this.O;
-                                    if (gr8Var5 != null) {
-                                        gr8Var5.h1(null, null);
+                                    vt8 vt8Var4 = this.O;
+                                    if (vt8Var4 != null) {
+                                        vt8Var4.C1();
                                     }
                                 } else {
-                                    if (this.z4 != -1) {
-                                        int i90 = this.O2;
-                                        this.O2 = i90 + 1;
-                                        this.K4 = i90;
+                                    if (!de2.r0(this.F2) && de2.w(3, this.F2) && this.v2.participants_count < getMessagesController().Q2) {
+                                        int i96 = this.O2;
+                                        this.O2 = i96 + 1;
+                                        this.E4 = i96;
                                     }
-                                    if (this.O != null) {
-                                        if (!this.D2.isEmpty()) {
-                                            this.W4 = (byte) 2;
+                                    int size3 = this.v2.participants.participants.size();
+                                    if ((size3 <= 5 || !z || this.b5 == 1) && this.b5 != 2) {
+                                        if (this.E4 == -1 && this.a0 == null) {
+                                            int i97 = this.O2;
+                                            this.O2 = i97 + 1;
+                                            this.B4 = i97;
                                         }
-                                        this.O.h1(this.D2, this.v2);
+                                        int i98 = this.O2;
+                                        this.C4 = i98;
+                                        int i99 = i98 + size3;
+                                        this.D4 = i99;
+                                        this.O2 = i99 + 1;
+                                        this.P4 = i99;
+                                        arrayList2.addAll(this.v2.participants.participants);
+                                        ArrayList arrayList5 = this.D2;
+                                        if (arrayList5 != null) {
+                                            arrayList3.addAll(arrayList5);
+                                        }
+                                        this.b5 = (byte) 1;
+                                        vt8 vt8Var5 = this.O;
+                                        if (vt8Var5 != null) {
+                                            vt8Var5.h1(null, null);
+                                        }
+                                    } else {
+                                        if (this.E4 != -1) {
+                                            int i100 = this.O2;
+                                            this.O2 = i100 + 1;
+                                            this.P4 = i100;
+                                        }
+                                        if (this.O != null) {
+                                            if (!this.D2.isEmpty()) {
+                                                this.b5 = (byte) 2;
+                                            }
+                                            this.O.h1(this.D2, this.v2);
+                                        }
                                     }
                                 }
-                            }
-                            if (this.Q4 == -1) {
-                                TLRPC.Chat chat3 = this.F2;
-                                if (chat3.left && !chat3.kicked) {
-                                    long j4 = uc7.w1(this.currentAccount).getLong("dialog_join_requested_time_" + this.i1, -1L);
-                                    if (j4 <= 0 || System.currentTimeMillis() - j4 >= 120000) {
-                                        ap8 ap8Var2 = this.a0;
-                                        if (ap8Var2 == null || !ap8Var2.f()) {
-                                            int i91 = this.O2;
-                                            this.P4 = i91;
-                                            this.O2 = i91 + 2;
-                                            this.Q4 = i91 + 1;
-                                        }
-                                        if (z) {
-                                            int i92 = this.O2;
-                                            this.O2 = i92 + 1;
-                                            this.N4 = i92;
-                                        }
-                                        if (this.N4 == -1) {
-                                            int i93 = this.O2;
-                                            this.O2 = i93 + 1;
-                                            this.D3 = i93;
-                                        }
-                                        if (this.actionBar != null) {
-                                            i = org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hl.m : 0);
-                                        } else {
-                                            i = 0;
-                                        }
-                                        if (this.a != null && i3 <= this.O2) {
-                                            i2 = this.F0;
-                                            if (i2 != 0) {
+                                if (this.V4 == -1) {
+                                    TLRPC.Chat chat3 = this.F2;
+                                    if (chat3.left && !chat3.kicked) {
+                                        long j3 = ye7.x1(this.currentAccount).getLong("dialog_join_requested_time_" + this.i1, -1L);
+                                        if (j3 <= 0 || System.currentTimeMillis() - j3 >= 120000) {
+                                            pr8 pr8Var2 = this.a0;
+                                            if (pr8Var2 == null || !pr8Var2.f()) {
+                                                int i101 = this.O2;
+                                                this.U4 = i101;
+                                                this.O2 = i101 + 2;
+                                                this.V4 = i101 + 1;
                                             }
-                                            zp8Var = this.a;
-                                            if (zp8Var != null) {
-                                                zp8Var.setTranslateSelectorPosition(this.P3);
+                                            if (z) {
+                                                int i102 = this.O2;
+                                                this.O2 = i102 + 1;
+                                                this.S4 = i102;
                                             }
-                                            ap8Var = this.a0;
-                                            if (ap8Var != null) {
-                                                ap8Var.o(7, z4);
+                                            if (this.S4 == -1) {
+                                                int i103 = this.O2;
+                                                this.O2 = i103 + 1;
+                                                this.D3 = i103;
                                             }
-                                            tu8Var = this.c0;
-                                            if (tu8Var != null) {
-                                                TLRPC.UserFull userFull15 = this.w2;
-                                                if (userFull15 != null) {
-                                                    tu8Var.setMusicDocument(userFull15.saved_music);
+                                            if (this.actionBar != null) {
+                                                i3 = org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hm.m : i);
+                                            } else {
+                                                i3 = i;
+                                            }
+                                            if (this.a != null && i2 <= this.O2) {
+                                                i5 = this.F0;
+                                                if (i5 != 0) {
                                                 }
-                                                this.c0.setVisibility(this.L4 ? 0 : 8);
-                                                if (this.M4) {
-                                                    this.d0.setBalance(this.w2.wallet_card.balance);
+                                                i4 = i;
+                                                os8Var = this.a;
+                                                if (os8Var != null) {
+                                                    os8Var.setTranslateSelectorPosition(this.P3);
                                                 }
-                                                this.d0.setVisibility(this.M4 ? 0 : 8);
-                                                this.c0.invalidate();
-                                                this.d0.invalidate();
+                                                pr8Var = this.a0;
+                                                if (pr8Var != null) {
+                                                    pr8Var.o(7, z2);
+                                                }
+                                                jx8Var = this.c0;
+                                                if (jx8Var != null) {
+                                                    TLRPC.UserFull userFull15 = this.w2;
+                                                    if (userFull15 != null) {
+                                                        jx8Var.setMusicDocument(userFull15.saved_music);
+                                                    }
+                                                    this.c0.setVisibility(this.Q4 ? i4 : 8);
+                                                    if (this.R4) {
+                                                        this.d0.setBalance(this.w2.wallet_card.balance);
+                                                    }
+                                                    yu8 yu8Var = this.d0;
+                                                    if (!this.R4) {
+                                                        i4 = 8;
+                                                    }
+                                                    yu8Var.setVisibility(i4);
+                                                    this.c0.invalidate();
+                                                    this.d0.invalidate();
+                                                    return;
+                                                }
                                                 return;
                                             }
-                                            return;
-                                        }
-                                        this.D0 = 0;
-                                        zp8Var = this.a;
-                                        if (zp8Var != null) {
-                                        }
-                                        ap8Var = this.a0;
-                                        if (ap8Var != null) {
-                                        }
-                                        tu8Var = this.c0;
-                                        if (tu8Var != null) {
+                                            i4 = i;
+                                            this.D0 = i4;
+                                            os8Var = this.a;
+                                            if (os8Var != null) {
+                                            }
+                                            pr8Var = this.a0;
+                                            if (pr8Var != null) {
+                                            }
+                                            jx8Var = this.c0;
+                                            if (jx8Var != null) {
+                                            }
                                         }
                                     }
                                 }
                             }
-                        }
-                        z4 = false;
-                        if (z) {
-                        }
-                        if (this.N4 == -1) {
-                        }
-                        if (this.actionBar != null) {
-                        }
-                        if (this.a != null) {
-                            i2 = this.F0;
-                            if (i2 != 0) {
+                            z2 = 0;
+                            if (z) {
                             }
-                            zp8Var = this.a;
-                            if (zp8Var != null) {
+                            if (this.S4 == -1) {
                             }
-                            ap8Var = this.a0;
-                            if (ap8Var != null) {
+                            if (this.actionBar != null) {
                             }
-                            tu8Var = this.c0;
-                            if (tu8Var != null) {
+                            if (this.a != null) {
+                                i5 = this.F0;
+                                if (i5 != 0) {
+                                }
+                                i4 = i;
+                                os8Var = this.a;
+                                if (os8Var != null) {
+                                }
+                                pr8Var = this.a0;
+                                if (pr8Var != null) {
+                                }
+                                jx8Var = this.c0;
+                                if (jx8Var != null) {
+                                }
                             }
-                        }
-                        this.D0 = 0;
-                        zp8Var = this.a;
-                        if (zp8Var != null) {
-                        }
-                        ap8Var = this.a0;
-                        if (ap8Var != null) {
-                        }
-                        tu8Var = this.c0;
-                        if (tu8Var != null) {
+                            i4 = i;
+                            this.D0 = i4;
+                            os8Var = this.a;
+                            if (os8Var != null) {
+                            }
+                            pr8Var = this.a0;
+                            if (pr8Var != null) {
+                            }
+                            jx8Var = this.c0;
+                            if (jx8Var != null) {
+                            }
                         }
                     }
-                }
-                TLRPC.ChatFull chatFull11 = this.v2;
-                if ((chatFull11 != null && chatFull11.can_view_stars_revenue && (kt0.g(this.currentAccount).c(-this.f1).amount > 0 || !kt0.g(this.currentAccount).k(-this.f1).a[0].isEmpty())) || ((chatFull = this.v2) != null && chatFull.can_view_revenue && kt0.g(this.currentAccount).i(-this.f1) > 0)) {
-                    int i94 = this.O2;
-                    this.G4 = i94;
-                    this.O2 = i94 + 2;
-                    this.H4 = i94 + 1;
-                }
-                if (xc2.T(this.F2)) {
-                }
-                z4 = false;
-                if (z) {
-                }
-                if (this.N4 == -1) {
-                }
-                if (this.actionBar != null) {
-                }
-                if (this.a != null) {
-                }
-                this.D0 = 0;
-                zp8Var = this.a;
-                if (zp8Var != null) {
-                }
-                ap8Var = this.a0;
-                if (ap8Var != null) {
-                }
-                tu8Var = this.c0;
-                if (tu8Var != null) {
+                    TLRPC.ChatFull chatFull11 = this.v2;
+                    if ((chatFull11 != null && chatFull11.can_view_stars_revenue && (ku0.g(this.currentAccount).c(-this.f1).amount > 0 || !ku0.g(this.currentAccount).k(-this.f1).a[0].isEmpty())) || ((chatFull = this.v2) != null && chatFull.can_view_revenue && ku0.g(this.currentAccount).i(-this.f1) > 0)) {
+                        int i104 = this.O2;
+                        this.L4 = i104;
+                        this.O2 = i104 + 2;
+                        this.M4 = i104 + 1;
+                    }
+                    if (de2.T(this.F2)) {
+                    }
+                    z2 = 0;
+                    if (z) {
+                    }
+                    if (this.S4 == -1) {
+                    }
+                    if (this.actionBar != null) {
+                    }
+                    if (this.a != null) {
+                    }
+                    i4 = i;
+                    this.D0 = i4;
+                    os8Var = this.a;
+                    if (os8Var != null) {
+                    }
+                    pr8Var = this.a0;
+                    if (pr8Var != null) {
+                    }
+                    jx8Var = this.c0;
+                    if (jx8Var != null) {
+                    }
                 }
             }
-            z4 = false;
-            if (this.N4 == -1) {
+            z2 = i;
+            if (this.S4 == -1) {
             }
             if (this.actionBar != null) {
             }
             if (this.a != null) {
             }
-            this.D0 = 0;
-            zp8Var = this.a;
-            if (zp8Var != null) {
+            i4 = i;
+            this.D0 = i4;
+            os8Var = this.a;
+            if (os8Var != null) {
             }
-            ap8Var = this.a0;
-            if (ap8Var != null) {
+            pr8Var = this.a0;
+            if (pr8Var != null) {
             }
-            tu8Var = this.c0;
-            if (tu8Var != null) {
+            jx8Var = this.c0;
+            if (jx8Var != null) {
             }
         }
         z = false;
@@ -8432,150 +9323,109 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         }
         if (this.e1 == 0) {
         }
-        z4 = false;
-        if (this.N4 == -1) {
+        z2 = i;
+        if (this.S4 == -1) {
         }
         if (this.actionBar != null) {
         }
         if (this.a != null) {
         }
-        this.D0 = 0;
-        zp8Var = this.a;
-        if (zp8Var != null) {
+        i4 = i;
+        this.D0 = i4;
+        os8Var = this.a;
+        if (os8Var != null) {
         }
-        ap8Var = this.a0;
-        if (ap8Var != null) {
+        pr8Var = this.a0;
+        if (pr8Var != null) {
         }
-        tu8Var = this.c0;
-        if (tu8Var != null) {
+        jx8Var = this.c0;
+        if (jx8Var != null) {
         }
     }
 
-    @Override // tha
-    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        boolean z3;
-        boolean z4;
-        String str;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        boolean z9;
-        boolean z10;
-        TLRPC.Chat chat;
-        boolean z11;
-        TLRPC.ChannelParticipant channelParticipant;
-        boolean z12;
-        byte b = 0;
-        if (getParentActivity() != null) {
-            if (!z) {
-                if (chatParticipant.user_id == getUserConfig().e()) {
-                    return false;
-                }
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", chatParticipant.user_id);
-                bundle.putBoolean("preload_messages", true);
-                presentFragment(new ProfileActivity(bundle, null));
-                return true;
-            }
-            TLRPC.User X1 = getMessagesController().X1(Long.valueOf(chatParticipant.user_id));
-            if (X1 != null) {
-                long j = chatParticipant.user_id;
-                this.B2 = j;
-                boolean z13 = j == getUserConfig().e();
-                if (xc2.T(this.F2)) {
-                    channelParticipant = ((TLRPC.TL_chatChannelParticipant) chatParticipant).channelParticipant;
-                    str = channelParticipant.rank;
-                    z7 = channelParticipant instanceof TLRPC.TL_channelParticipantCreator;
-                    z6 = z7 || (channelParticipant instanceof TLRPC.TL_channelParticipantAdmin);
-                    z3 = z13;
-                    getMessagesController().X1(Long.valueOf(chatParticipant.user_id));
-                    z9 = xc2.w(4, this.F2);
-                    z10 = xc2.w(25, this.F2) && (!z6 || ((!z7 && channelParticipant.can_edit) || z3));
-                    if (z7 || ((channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) && !channelParticipant.can_edit)) {
-                        z9 = false;
-                        z10 = false;
-                    }
-                    if ((z3 || (channelParticipant instanceof TLRPC.TL_channelParticipantSelf)) && xc2.h(this.F2)) {
-                        z10 = true;
-                    }
-                    z8 = xc2.w(2, this.F2) && (!((channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) || z7) || channelParticipant.can_edit);
-                    chat = this.F2;
-                    z4 = true;
-                    z11 = chat.gigagroup ? false : z8;
-                    z5 = channelParticipant instanceof TLRPC.TL_channelParticipantAdmin;
-                } else {
-                    z3 = z13;
-                    z4 = true;
-                    str = chatParticipant.rank;
-                    z5 = chatParticipant instanceof TLRPC.TL_chatParticipantAdmin;
-                    z6 = z5 || (chatParticipant instanceof TLRPC.TL_chatParticipantCreator);
-                    z7 = chatParticipant instanceof TLRPC.TL_chatParticipantCreator;
-                    TLRPC.Chat chat2 = this.F2;
-                    z8 = chat2.creator || ((chatParticipant instanceof TLRPC.TL_chatParticipant) && (xc2.w(2, chat2) || chatParticipant.inviter_id == getUserConfig().e()));
-                    TLRPC.Chat chat3 = this.F2;
-                    z9 = chat3.creator;
-                    z10 = (xc2.w(25, chat3) && (!z6 || ((!z7 && chatParticipant.inviter_id == getUserConfig().e()) || z3))) || (z3 && xc2.h(this.F2));
-                    chat = this.F2;
-                    z11 = chat.creator;
-                    channelParticipant = null;
-                }
-                if (!z3) {
-                    z12 = z8;
-                } else if (xc2.h(chat) || (z6 && xc2.w(25, this.F2))) {
-                    z9 = false;
-                    z11 = false;
-                    z12 = false;
-                    z10 = z4;
-                } else {
-                    z9 = false;
-                    z11 = false;
-                    z12 = false;
-                }
-                boolean z14 = (z9 || z10 || z11 || z12) ? z4 : false;
-                if (z2 || !z14) {
-                    return z14;
-                }
-                TLRPC.ChannelParticipant channelParticipant2 = channelParticipant;
-                boolean z15 = z5;
-                cp8 cp8Var = new cp8(this, channelParticipant2, X1, chatParticipant, z15, str);
-                String str2 = str;
-                Drawable W0 = view.getParent() instanceof d79 ? ((d79) view.getParent()).W0(view, false) : null;
-                fu5 I = fu5.I(this, view);
-                I.X(W0);
-                I.w = false;
-                I.k(R.drawable.msg_discussion, ob6.M0(2131745329, null), new dp8(this, X1, b), !z3);
-                if (!z3 && (z9 || z10 || z11 || z12)) {
-                    I.j();
-                }
-                I.k((z6 || !TextUtils.isEmpty(str2)) ? R.drawable.menu_tag_edit : R.drawable.menu_tag_plus, ob6.M0(z6 ? 2131751267 : TextUtils.isEmpty(str2) ? 2131754393 : 2131751240, null), new my6(this, X1, str2, z6, z7), z10);
-                I.k(R.drawable.msg_admins, ob6.M0(z15 ? 2131751269 : 2131745275, null), new uk8(cp8Var, (byte) 5), z9);
-                I.k(R.drawable.msg_permissions, ob6.M0(2131752521, null), new cp7((Object) this, (Object) channelParticipant2, (Object) chatParticipant, (Object) X1, (Object) cp8Var, (byte) 10), z11);
-                I.l(R.drawable.msg_remove, new ep8(this, chatParticipant, (byte) 0), ob6.M0(2131748809, null), z12, true);
-                I.Y = jn7.T2;
-                I.a0();
-                return z4;
-            }
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isActionBarCrossfadeEnabled() {
+        return !this.q2;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        int v0;
+        if (this.q2) {
+            return false;
         }
-        return false;
+        org.telegram.ui.ActionBar.a aVar = this.actionBar;
+        if (aVar != null && aVar.z()) {
+            v0 = brb.v0(brb.w8, this.A0);
+        } else if (this.c6 || this.L5 > 0.5f) {
+            v0 = brb.v0(brb.d6, this.A0);
+        } else {
+            oe7 oe7Var = this.s6;
+            v0 = oe7Var != null ? oe7Var.d(brb.I.o()) : brb.v0(brb.s8, this.A0);
+        }
+        return co2.h(v0) > 0.699999988079071d;
     }
 
-    public final float g2(float f, float f2) {
-        this.B6 = f;
-        this.D6 = f2;
-        byte b = this.J1;
-        float l = Utilities.l(b == 2 ? 1.0f : (this.T1 >= 1.0f || b == 0) ? this.l2 : 0.0f);
-        jva jvaVar = this.T;
-        return Math.max(0.0f, (l2() + this.u5) * l) + qd4.A(1.0f, l, f2 * (jvaVar != null ? jvaVar.getVisibilityFactor() : 0.0f), f);
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:152:0x0397  */
-    /* JADX WARN: Removed duplicated region for block: B:168:0x0451  */
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if (r3.contains((int) r7.getX(), ((int) r7.getY()) - r6.actionBar.getMeasuredHeight()) != false) goto L18;
+     */
+    @Override // org.telegram.ui.ActionBar.e
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean g3(float f, float f2, int i, View view) {
-        TLRPC.Chat M0;
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        vt8 vt8Var;
+        ys8 ys8Var = this.o0;
+        Rect rect = this.M2;
+        if (ys8Var != null && ys8Var.getVisibility() == 0 && this.o0.getRealCount() > 1) {
+            this.o0.getHitRect(rect);
+            if (motionEvent != null) {
+            }
+        }
+        if (this.S4 != -1 && (vt8Var = this.O) != null) {
+            if (vt8Var.u0()) {
+                this.O.getHitRect(rect);
+                if (motionEvent == null || rect.contains((int) motionEvent.getX(), ((int) motionEvent.getY()) - this.actionBar.getMeasuredHeight())) {
+                    vt8 vt8Var2 = this.O;
+                    return vt8Var2.getSelectedTab() == vt8Var2.L0.getFirstTabId();
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override // el6
+    public final k15 j() {
+        return getBaseSimpleGlass().c();
+    }
+
+    public final l53 j2() {
+        l53 l53Var = this.K;
+        if (l53Var != null) {
+            return l53Var;
+        }
+        Drawable mutate = getParentActivity().getDrawable(R.drawable.msg_premium_liststar).mutate();
+        this.E = mutate;
+        mutate.setColorFilter(brb.v0(brb.qi, this.A0), PorterDuff.Mode.MULTIPLY);
+        l53 l53Var2 = new l53(this.E, getParentActivity().getDrawable(R.drawable.msg_premium_prolfilestar).mutate());
+        this.K = l53Var2;
+        return l53Var2;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:152:0x0390  */
+    /* JADX WARN: Removed duplicated region for block: B:168:0x044a  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean j3(float f, float f2, int i, View view) {
+        TLRPC.Chat N0;
         String K;
         TLRPC.TL_username b;
         String sb;
@@ -8590,28 +9440,27 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         String str3 = "";
         String str4 = null;
         byte b2 = 1;
-        int i2 = 0;
         if (i == this.M3 || i == this.W2) {
             if (this.e1 == 0) {
-                if (this.f1 != 0 && (M0 = getMessagesController().M0(Long.valueOf(this.f1))) != null && (this.g1 != 0 || xc2.t0(M0))) {
-                    K = xc2.K(M0, false);
-                    b = wf3.b(K, M0.usernames);
+                if (this.f1 != 0 && (N0 = getMessagesController().N0(Long.valueOf(this.f1))) != null && (this.g1 != 0 || de2.t0(N0))) {
+                    K = de2.K(N0, false);
+                    b = fh3.b(K, N0.usernames);
                     if (this.e1 != 0) {
                     }
                 }
                 return false;
             }
-            TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.e1));
-            K = lbc.p(X1);
-            if (X1 != null && K != null) {
-                b = wf3.b(K, X1.usernames);
+            TLRPC.User Y1 = getMessagesController().Y1(Long.valueOf(this.e1));
+            K = nec.p(Y1);
+            if (Y1 != null && K != null) {
+                b = fh3.b(K, Y1.usernames);
                 if (this.e1 != 0) {
-                    TLRPC.Chat M02 = getMessagesController().M0(Long.valueOf(this.f1));
-                    if (xc2.t0(M02)) {
+                    TLRPC.Chat N02 = getMessagesController().N0(Long.valueOf(this.f1));
+                    if (de2.t0(N02)) {
                         StringBuilder sb2 = new StringBuilder("https://");
                         sb2.append(getMessagesController().N2);
                         sb2.append("/");
-                        sb2.append(xc2.K(M02, false));
+                        sb2.append(de2.K(N02, false));
                         if (this.g1 != 0) {
                             str3 = "/" + this.g1;
                         }
@@ -8621,38 +9470,38 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                         StringBuilder sb3 = new StringBuilder("https://");
                         sb3.append(getMessagesController().N2);
                         sb3.append("/c/");
-                        sb3.append(M02.id);
+                        sb3.append(N02.id);
                         if (this.g1 != 0) {
                             str3 = "/" + this.g1;
                         }
                         sb3.append(str3);
                         sb = sb3.toString();
                     }
-                    uq8 uq8Var = new uq8(this, getParentActivity(), sb, sb);
-                    showDialog(uq8Var);
+                    jt8 jt8Var = new jt8(this, getParentActivity(), sb, sb);
+                    showDialog(jt8Var);
                     if (b != null && !b.editable) {
                         TL_fragment.TL_getCollectibleInfo tL_getCollectibleInfo = new TL_fragment.TL_getCollectibleInfo();
                         TL_fragment.TL_inputCollectibleUsername tL_inputCollectibleUsername = new TL_fragment.TL_inputCollectibleUsername();
                         tL_inputCollectibleUsername.username = b.username;
                         tL_getCollectibleInfo.collectible = tL_inputCollectibleUsername;
-                        getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(tL_getCollectibleInfo, new qn8(this, b, uq8Var, b2)), getClassGuid());
+                        getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(tL_getCollectibleInfo, new dq8(this, b, jt8Var, b2)), getClassGuid());
                         return true;
                     }
-                } else if (!S1(i, view3)) {
+                } else if (!T1(i, view3)) {
                     if (b != null && !b.editable) {
                         TL_fragment.TL_getCollectibleInfo tL_getCollectibleInfo2 = new TL_fragment.TL_getCollectibleInfo();
                         TL_fragment.TL_inputCollectibleUsername tL_inputCollectibleUsername2 = new TL_fragment.TL_inputCollectibleUsername();
                         tL_inputCollectibleUsername2.username = b.username;
                         tL_getCollectibleInfo2.collectible = tL_inputCollectibleUsername2;
-                        getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(tL_getCollectibleInfo2, new pl7(this, b, (byte) 12)), getClassGuid());
+                        getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(tL_getCollectibleInfo2, new un7(this, b, (byte) 12)), getClassGuid());
                         return true;
                     }
                     try {
-                        d31.b0(this).i(ob6.M0(2131743320, null)).j();
+                        d41.b0(this).i(nd6.M0(2131743288, null)).j();
                         ((ClipboardManager) org.telegram.messenger.a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", "@" + K));
                         return true;
                     } catch (Exception e) {
-                        cc4.g(e, true);
+                        fd4.g(e, true);
                         return true;
                     }
                 }
@@ -8663,53 +9512,53 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         if (i != this.I3) {
             byte b3 = 2;
             if (i == this.H3 || i == this.U2) {
-                if (!S1(i, view3)) {
-                    TLRPC.User X12 = getMessagesController().X1(Long.valueOf(this.e1));
-                    if (X12 != null && (str = X12.phone) != null && str.length() != 0 && getParentActivity() != null) {
-                        if (i == this.H3 && X12.phone.startsWith("888")) {
+                if (!T1(i, view3)) {
+                    TLRPC.User Y12 = getMessagesController().Y1(Long.valueOf(this.e1));
+                    if (Y12 != null && (str = Y12.phone) != null && str.length() != 0 && getParentActivity() != null) {
+                        if (i == this.H3 && Y12.phone.startsWith("888")) {
                             TL_fragment.TL_inputCollectiblePhone tL_inputCollectiblePhone = new TL_fragment.TL_inputCollectiblePhone();
-                            String str5 = X12.phone;
+                            String str5 = Y12.phone;
                             tL_inputCollectiblePhone.phone = str5;
                             TL_fragment.TL_getCollectibleInfo tL_getCollectibleInfo3 = new TL_fragment.TL_getCollectibleInfo();
                             tL_getCollectibleInfo3.collectible = tL_inputCollectiblePhone;
-                            getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(tL_getCollectibleInfo3, new qn8(this, str5, X12, b3)), getClassGuid());
+                            getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(tL_getCollectibleInfo3, new dq8(this, str5, Y12, b3)), getClassGuid());
                             return true;
                         }
-                        fu5 I = fu5.I(this, view3);
-                        I.X(this.a.W0(view3, false));
+                        bw5 I = bw5.I(this, view3);
+                        I.X(this.a.X0(view3, false));
                         I.w = false;
                         if (i == this.H3) {
                             TLRPC.UserFull userFull3 = this.w2;
                             if (userFull3 != null && userFull3.phone_calls_available) {
-                                I.b(R.drawable.msg_calls, ob6.M0(2131752581, null), new dp8(this, X12, b2), false);
+                                I.b(R.drawable.msg_calls, nd6.M0(2131752549, null), new sr8(this, Y12, b2), false);
                                 if (this.w2.video_calls_available) {
-                                    I.b(R.drawable.msg_videocall, ob6.M0(2131743263, null), new dp8(this, X12, b3), false);
+                                    I.b(R.drawable.msg_videocall, nd6.M0(2131743231, null), new sr8(this, Y12, b3), false);
                                 }
                             }
-                            if (!this.g5) {
-                                I.b(R.drawable.msg_calls_regular, ob6.M0(2131752615, null), new dp8(this, X12, (byte) 3), false);
+                            if (!this.l5) {
+                                I.b(R.drawable.msg_calls_regular, nd6.M0(2131752583, null), new sr8(this, Y12, (byte) 3), false);
                             }
                         }
-                        I.b(R.drawable.msg_copy, ob6.M0(2131751732, null), new dp8(this, X12, (byte) 4), false);
-                        if (this.g5) {
-                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(hl.S2(ob6.M0(2131754243, null)));
+                        I.b(R.drawable.msg_copy, nd6.M0(2131751700, null), new sr8(this, Y12, (byte) 4), false);
+                        if (this.l5) {
+                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(hm.S2(nd6.M0(2131754211, null)));
                             int indexOf = TextUtils.indexOf((CharSequence) spannableStringBuilder, '*');
                             int lastIndexOf = TextUtils.lastIndexOf(spannableStringBuilder, '*');
                             if (indexOf != -1 && lastIndexOf != -1 && indexOf != lastIndexOf) {
                                 spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
                                 spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
-                                int i3 = lastIndexOf - 1;
-                                spannableStringBuilder.setSpan(new y7c(hl.o()), indexOf, i3, 33);
-                                spannableStringBuilder.setSpan(new ho4(aob.I6, this.A0), indexOf, i3, 33);
+                                int i2 = lastIndexOf - 1;
+                                spannableStringBuilder.setSpan(new bbc(hm.o()), indexOf, i2, 33);
+                                spannableStringBuilder.setSpan(new kp4(brb.I6, this.A0), indexOf, i2, 33);
                             }
                             I.j();
                             byte b4 = 13;
-                            I.o(13, hl.L(200.0f), spannableStringBuilder);
+                            I.o(13, hm.L(200.0f), spannableStringBuilder);
                             if (I.A() instanceof TextView) {
                                 TextView textView = (TextView) I.A();
-                                int i4 = aob.I5;
-                                yob.R(textView, aob.Y(aob.v0(i4, this.A0), 0, 6), null, yob.M(i4), this.A0);
-                                textView.setOnClickListener(new y00(b4));
+                                int i3 = brb.I5;
+                                asb.R(textView, brb.Y(brb.v0(i3, this.A0), 0, 6), null, asb.M(i3), this.A0);
+                                textView.setOnClickListener(new x10(b4));
                             }
                         }
                         I.a0();
@@ -8720,7 +9569,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             }
             if (i == this.L3 || i == this.K3 || i == this.J3 || i == this.X2) {
                 if (i != this.X2 || ((userFull = this.w2) != null && !TextUtils.isEmpty(userFull.about))) {
-                    if (!S1(i, view3)) {
+                    if (!T1(i, view3)) {
                         if (view3 instanceof t1) {
                             t1 t1Var = (t1) view3;
                             if (t1Var.c0 && t1Var.W <= 0.0f) {
@@ -8750,15 +9599,15 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                         String str6 = str4;
                         if (!TextUtils.isEmpty(str6)) {
                             String[] strArr = {"und"};
-                            boolean r = uc7.s1(this.currentAccount).j4.r();
+                            boolean r = ye7.t1(this.currentAccount).j4.r();
                             boolean[] zArr = {i == this.X2 || i == this.L3 || i == this.K3};
-                            String H0 = r3c.H0();
-                            st stVar = new st(this, view3, str6, i, zArr, strArr, H0);
+                            String H0 = s6c.H0();
+                            ru ruVar = new ru(this, view3, str6, i, zArr, strArr, H0);
                             if (zArr[0]) {
-                                xqe.b(str6, new mw1(this, strArr, zArr, H0, r, stVar), new jz7((Object) stVar, (byte) 17), false);
+                                jue.b(str6, new mw1(this, strArr, zArr, H0, r, ruVar), new ez7(ruVar, (byte) 20), false);
                                 return true;
                             }
-                            stVar.run();
+                            ruVar.run();
                             return true;
                         }
                     }
@@ -8766,27 +9615,27 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                 }
             } else if ((i == this.P3 || i == this.Q3) && getParentActivity() != null && (userFull2 = this.w2) != null) {
                 if (i != this.P3) {
-                    if (i == this.Q3 && !S1(i, view3)) {
+                    if (i == this.Q3 && !T1(i, view3)) {
                         TLRPC.TL_businessLocation tL_businessLocation = this.w2.business_location;
                         if (tL_businessLocation != null) {
                             str2 = tL_businessLocation.address;
                             String str7 = str2;
                             AtomicReference atomicReference = new AtomicReference();
-                            mc2 mc2Var = new mc2(getParentActivity(), R.drawable.popup_fixed_alert, this.A0, i2, (byte) 1);
-                            mc2Var.V = new Path();
-                            mc2Var.setFitItems(true);
-                            s7.c(false, false, mc2Var, R.drawable.msg_copy, ob6.M0(2131751732, null), false, this.A0).setOnClickListener(new jf((org.telegram.ui.ActionBar.e) this, (Object) atomicReference, (Serializable) str7, i, (byte) 6));
-                            n8 n8Var = new n8(mc2Var, -2, -2);
-                            n8Var.e = true;
-                            n8Var.c = (short) 220;
-                            n8Var.setOutsideTouchable(true);
-                            n8Var.setClippingEnabled(true);
-                            n8Var.setAnimationStyle(R.style.PopupContextAnimation);
-                            n8Var.setFocusable(true);
-                            mc2Var.measure(View.MeasureSpec.makeMeasureSpec(hl.L(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hl.L(1000.0f), TLObject.FLAG_31));
-                            n8Var.setInputMethodMode(2);
-                            n8Var.getContentView().setFocusableInTouchMode(true);
-                            atomicReference.set(n8Var);
+                            c0 c0Var = new c0(R.drawable.popup_fixed_alert, 0, this.A0, getParentActivity());
+                            c0Var.U = new Path();
+                            c0Var.setFitItems(true);
+                            r7.c(false, false, c0Var, R.drawable.msg_copy, nd6.M0(2131751700, null), false, this.A0).setOnClickListener(new jg((org.telegram.ui.ActionBar.e) this, (Object) atomicReference, (Serializable) str7, i, (byte) 6));
+                            m8 m8Var = new m8(c0Var, -2, -2);
+                            m8Var.e = true;
+                            m8Var.c = (short) 220;
+                            m8Var.setOutsideTouchable(true);
+                            m8Var.setClippingEnabled(true);
+                            m8Var.setAnimationStyle(R.style.PopupContextAnimation);
+                            m8Var.setFocusable(true);
+                            c0Var.measure(View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), TLObject.FLAG_31));
+                            m8Var.setInputMethodMode(2);
+                            m8Var.getContentView().setFocusableInTouchMode(true);
+                            atomicReference.set(m8Var);
                             f3 = f;
                             f4 = f2;
                             while (view3 != null) {
@@ -8794,12 +9643,12 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                                 f4 += view3.getY();
                                 view3 = (View) view3.getParent();
                             }
-                            if (hl.O1()) {
+                            if (hm.O1()) {
                                 f3 += view2.getX() + view2.getPaddingLeft();
                                 f4 += view2.getY() + view2.getPaddingTop();
                             }
-                            n8Var.showAtLocation(getFragmentView(), 0, (int) (f3 - (mc2Var.getMeasuredWidth() / 2.0f)), (int) f4);
-                            n8Var.b();
+                            m8Var.showAtLocation(getFragmentView(), 0, (int) (f3 - (c0Var.getMeasuredWidth() / 2.0f)), (int) f4);
+                            m8Var.b();
                             return true;
                         }
                     }
@@ -8807,24 +9656,24 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                 }
                 TL_account.TL_businessWorkHours tL_businessWorkHours = userFull2.business_work_hours;
                 if (tL_businessWorkHours != null) {
-                    str2 = vt7.j0(this.currentAccount, userFull2.user, tL_businessWorkHours);
+                    str2 = aw7.k0(this.currentAccount, userFull2.user, tL_businessWorkHours);
                     String str72 = str2;
                     AtomicReference atomicReference2 = new AtomicReference();
-                    mc2 mc2Var2 = new mc2(getParentActivity(), R.drawable.popup_fixed_alert, this.A0, i2, (byte) 1);
-                    mc2Var2.V = new Path();
-                    mc2Var2.setFitItems(true);
-                    s7.c(false, false, mc2Var2, R.drawable.msg_copy, ob6.M0(2131751732, null), false, this.A0).setOnClickListener(new jf((org.telegram.ui.ActionBar.e) this, (Object) atomicReference2, (Serializable) str72, i, (byte) 6));
-                    n8 n8Var2 = new n8(mc2Var2, -2, -2);
-                    n8Var2.e = true;
-                    n8Var2.c = (short) 220;
-                    n8Var2.setOutsideTouchable(true);
-                    n8Var2.setClippingEnabled(true);
-                    n8Var2.setAnimationStyle(R.style.PopupContextAnimation);
-                    n8Var2.setFocusable(true);
-                    mc2Var2.measure(View.MeasureSpec.makeMeasureSpec(hl.L(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hl.L(1000.0f), TLObject.FLAG_31));
-                    n8Var2.setInputMethodMode(2);
-                    n8Var2.getContentView().setFocusableInTouchMode(true);
-                    atomicReference2.set(n8Var2);
+                    c0 c0Var2 = new c0(R.drawable.popup_fixed_alert, 0, this.A0, getParentActivity());
+                    c0Var2.U = new Path();
+                    c0Var2.setFitItems(true);
+                    r7.c(false, false, c0Var2, R.drawable.msg_copy, nd6.M0(2131751700, null), false, this.A0).setOnClickListener(new jg((org.telegram.ui.ActionBar.e) this, (Object) atomicReference2, (Serializable) str72, i, (byte) 6));
+                    m8 m8Var2 = new m8(c0Var2, -2, -2);
+                    m8Var2.e = true;
+                    m8Var2.c = (short) 220;
+                    m8Var2.setOutsideTouchable(true);
+                    m8Var2.setClippingEnabled(true);
+                    m8Var2.setAnimationStyle(R.style.PopupContextAnimation);
+                    m8Var2.setFocusable(true);
+                    c0Var2.measure(View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), TLObject.FLAG_31));
+                    m8Var2.setInputMethodMode(2);
+                    m8Var2.getContentView().setFocusableInTouchMode(true);
+                    atomicReference2.set(m8Var2);
                     f3 = f;
                     f4 = f2;
                     while (view3 != null && view3 != getFragmentView()) {
@@ -8832,12 +9681,12 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                         f4 += view3.getY();
                         view3 = (View) view3.getParent();
                     }
-                    if (hl.O1() && (view2 = this.parentLayout.getView()) != null) {
+                    if (hm.O1() && (view2 = this.parentLayout.getView()) != null) {
                         f3 += view2.getX() + view2.getPaddingLeft();
                         f4 += view2.getY() + view2.getPaddingTop();
                     }
-                    n8Var2.showAtLocation(getFragmentView(), 0, (int) (f3 - (mc2Var2.getMeasuredWidth() / 2.0f)), (int) f4);
-                    n8Var2.b();
+                    m8Var2.showAtLocation(getFragmentView(), 0, (int) (f3 - (c0Var2.getMeasuredWidth() / 2.0f)), (int) f4);
+                    m8Var2.b();
                     return true;
                 }
             }
@@ -8845,41 +9694,41 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         return false;
     }
 
-    public final void g4(boolean z) {
+    public final void j4(boolean z) {
         int i = z ? 8 : 0;
         this.a.setVisibility(i);
         this.b.setVisibility(z ? 0 : 8);
         this.U0.getSearchContainer().setVisibility(z ? 0 : 8);
-        gu8 gu8Var = this.w0;
-        if (gu8Var != null) {
-            gu8Var.setActive(!z);
+        ww8 ww8Var = this.w0;
+        if (ww8Var != null) {
+            ww8Var.setActive(!z);
         }
-        this.actionBar.C(z);
+        this.actionBar.D(z);
         this.Y.setVisibility(i);
-        lq8 lq8Var = this.v0;
-        if (lq8Var != null) {
-            lq8Var.setVisibility(i);
+        at8 at8Var = this.v0;
+        if (at8Var != null) {
+            at8Var.setVisibility(i);
         }
         this.f.setVisibility(i);
         this.r.setVisibility(i);
-        sla slaVar = this.T0;
-        if (slaVar != null) {
-            slaVar.setAlpha(1.0f);
+        moa moaVar = this.T0;
+        if (moaVar != null) {
+            moaVar.setAlpha(1.0f);
             this.T0.setVisibility(i);
         }
         this.U0.setVisibility(i);
         this.f0.setAlpha(1.0f);
         this.Y.setAlpha(1.0f);
-        lq8 lq8Var2 = this.v0;
-        if (lq8Var2 != null) {
-            lq8Var2.setAlpha(1.0f);
+        at8 at8Var2 = this.v0;
+        if (at8Var2 != null) {
+            at8Var2.setAlpha(1.0f);
         }
-        gu8 gu8Var2 = this.w0;
-        if (gu8Var2 != null) {
-            gu8Var2.setAlpha(1.0f);
+        ww8 ww8Var2 = this.w0;
+        if (ww8Var2 != null) {
+            ww8Var2.setAlpha(1.0f);
         }
         this.f.setAlpha(1.0f);
-        this.r.setAlpha(this.X5 ? 0.0f : 1.0f);
+        this.r.setAlpha(this.c6 ? 0.0f : 1.0f);
         this.U0.setAlpha(1.0f);
         this.a.setAlpha(1.0f);
         this.b.setAlpha(1.0f);
@@ -8891,101 +9740,39 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         }
     }
 
-    public float getAvatarAnimationProgress() {
-        return this.T1;
-    }
-
-    @Override // yn5
-    public final fd8 getCloseIntoObject() {
-        return null;
-    }
-
-    @Override // yn5
-    public final String getInitialSearchString() {
-        return null;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final vnb getResourceProvider() {
-        return this.A0;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        if (this.A0 != null) {
-            return null;
+    public final float k2(int i) {
+        View subtitleTextView;
+        yoa yoaVar;
+        j02 j02Var = this.r5;
+        if (j02Var == null || (j02Var instanceof zv1) || j02Var.p() == null) {
+            return 1.0f;
         }
-        u00 u00Var = new u00(this, (byte) 15);
-        ArrayList arrayList = new ArrayList();
-        gr8 gr8Var = this.O;
-        if (gr8Var != null) {
-            arrayList.addAll(gr8Var.getThemeDescriptions());
+        i92 p = this.r5.p();
+        if (i == 0) {
+            subtitleTextView = p.getTitleTextView();
+            yoaVar = this.f;
+        } else {
+            subtitleTextView = p.getSubtitleTextView();
+            yoaVar = this.r;
         }
-        arrayList.add(new apb(this.d1, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (zob) null, aob.a7));
-        arrayList.add(new apb(this.f0, 0, (Class[]) null, (Paint) null, new Drawable[]{this.q0}, (zob) null, aob.d8));
-        arrayList.add(new apb(this.s, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (zob) null, aob.ni));
-        arrayList.add(new apb(this.s, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (zob) null, aob.oi));
-        arrayList.add(new apb(this.s, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (zob) null, aob.pi));
-        arrayList.add(new apb(this.a, 262144, new Class[]{skb.class}, new String[]{"textView"}, (Drawable[]) null, (zob) null, aob.x6));
-        arrayList.add(new apb(this.a, 262144, new Class[]{skb.class}, new String[]{"textView"}, (Drawable[]) null, (zob) null, aob.p7));
-        arrayList.add(new apb(this.a, 262144, new Class[]{skb.class}, new String[]{"textView"}, (Drawable[]) null, (zob) null, aob.o6));
-        arrayList.add(new apb(this.a, 262144, new Class[]{skb.class}, new String[]{"textView"}, (Drawable[]) null, (zob) null, aob.u6));
-        arrayList.add(new apb(this.a, 262144, new Class[]{skb.class}, new String[]{"imageView"}, (Drawable[]) null, (zob) null, aob.v6));
-        arrayList.add(new apb(this.a, 0, new Class[]{hca.class}, new String[]{"detailTextView"}, (Drawable[]) null, (zob) null, aob.z6));
-        int i = aob.Ji;
-        arrayList.add(new apb(this.a, 0, new Class[]{hca.class}, new String[]{"yesButton"}, (Drawable[]) null, (zob) null, i));
-        int i2 = aob.Fi;
-        arrayList.add(new apb(this.a, 131072, new Class[]{hca.class}, new String[]{"yesButton"}, (Drawable[]) null, (zob) null, i2));
-        int i3 = aob.Hi;
-        arrayList.add(new apb(this.a, 196608, new Class[]{hca.class}, new String[]{"yesButton"}, (Drawable[]) null, (zob) null, i3));
-        arrayList.add(new apb(this.a, 0, new Class[]{hca.class}, new String[]{"noButton"}, (Drawable[]) null, (zob) null, i));
-        arrayList.add(new apb(this.a, 131072, new Class[]{hca.class}, new String[]{"noButton"}, (Drawable[]) null, (zob) null, i2));
-        arrayList.add(new apb(this.a, 196608, new Class[]{hca.class}, new String[]{"noButton"}, (Drawable[]) null, (zob) null, i3));
-        arrayList.add(new apb(this.a, 0, new Class[]{uo7.class}, new String[]{"checkBox"}, (Drawable[]) null, (zob) null, aob.M6));
-        arrayList.add(new apb(this.a, 0, new Class[]{uo7.class}, new String[]{"checkBox"}, (Drawable[]) null, (zob) null, aob.N6));
-        arrayList.add(new apb(this.a, 0, new Class[]{vac.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, u00Var, aob.n6));
-        boolean z = this.X5;
-        ns1 ns1Var = this.f;
-        Drawable drawable = this.I;
-        if (z) {
-            arrayList.add(new apb(ns1Var, 0, (Class[]) null, (Paint) null, new Drawable[]{drawable}, (zob) null, aob.Fj));
-            arrayList.add(new apb(this.f, 0, (Class[]) null, (Paint) null, new Drawable[]{this.y}, (zob) null, aob.d6));
-            return arrayList;
+        float textSize = yoaVar.getPaint().getTextSize();
+        if (!(subtitleTextView instanceof yoa) || textSize <= 0.0f) {
+            return 1.0f;
         }
-        arrayList.add(new apb(ns1Var, 0, (Class[]) null, (Paint) null, new Drawable[]{drawable}, (zob) null, aob.ri));
-        arrayList.add(new apb(this.f, 0, (Class[]) null, (Paint) null, new Drawable[]{this.y}, (zob) null, aob.qi));
-        return arrayList;
+        return ((yoa) subtitleTextView).getPaint().getTextSize() / textSize;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final int getThemedColor(int i) {
-        return aob.v0(i, this.A0);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final Drawable getThemedDrawable(String str) {
-        vnb vnbVar = this.A0;
-        Drawable drawable = vnbVar != null ? vnbVar.getDrawable(str) : null;
-        return drawable != null ? drawable : super.getThemedDrawable(str);
-    }
-
-    public final float h2(float f) {
-        this.E6 = f;
-        byte b = this.J1;
-        return qd4.A(1.0f, Utilities.l(b == 2 ? 1.0f : (this.T1 >= 1.0f || b == 0) ? this.l2 : 0.0f), this.T != null ? this.T.getVisibilityFactor() * hl.L(3.0f) : 0.0f, f);
-    }
-
-    public final void h3() {
+    public final void k3() {
         ValueAnimator valueAnimator;
         if (!this.q2 || (valueAnimator = this.k2) == null || !valueAnimator.isRunning()) {
-            i3(D1(), org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hl.m : 0));
+            l3(E1(), org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hm.m : 0));
         } else {
-            this.f2 = this.g6;
-            this.h2 = this.h6;
+            this.f2 = this.l6;
+            this.h2 = this.m6;
         }
     }
 
-    public final void h4() {
+    public final void k4() {
         ImageView imageView;
         TLRPC.Chat chat;
         if (this.k0 == null || (imageView = this.l0) == null) {
@@ -9004,252 +9791,13 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         this.k0.setVisibility(0);
     }
 
-    public final e43 i2() {
-        e43 e43Var = this.K;
-        if (e43Var != null) {
-            return e43Var;
-        }
-        Drawable mutate = getParentActivity().getDrawable(R.drawable.msg_premium_liststar).mutate();
-        this.E = mutate;
-        mutate.setColorFilter(aob.v0(aob.qi, this.A0), PorterDuff.Mode.MULTIPLY);
-        e43 e43Var2 = new e43(this.E, getParentActivity().getDrawable(R.drawable.msg_premium_prolfilestar).mutate());
-        this.K = e43Var2;
-        return e43Var2;
-    }
-
-    public final void i3(float f, float f2) {
-        float max = Math.max(0.0f, Math.min(1.0f, (this.Q1 - d2()) / ((this.a.getMeasuredWidth() - f2) - e2())));
-        float N = ((hl.N(8.0f) + (hl.L(42.0f) * ((this.Q1 >= ((float) d2()) || max >= 0.33f) ? hl.R1(2.2857144f, 3.2857144f, Math.min(1.0f, max * 3.0f)) : c00.z(f, 72.0f, 24.0f, 42.0f)))) * f) + ((float) Math.floor(this.actionBar.getTranslationY() + (uh9.v(f, 1.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() / 2.0f, this.actionBar.getOccupyStatusBar() ? hl.m : 0) - (hl.p * 21.0f))));
-        this.f2 = (hl.L(7.0f) * f) + hl.L(1.3f) + N;
-        this.h2 = (((float) Math.floor(hl.p * 11.0f)) * f) + N + hl.L(24.0f);
-    }
-
-    public final void i4(boolean z) {
-        org.telegram.ui.ActionBar.a aVar;
-        if ((this.v0 == null && this.w0 == null) || (aVar = this.actionBar) == null || this.simpleActionBar == null) {
-            return;
-        }
-        float f = aVar.getOccupyStatusBar() ? hl.m : 0.0f;
-        int L = hl.L(7.0f);
-        float right = this.simpleActionBar.getBackButton().getRight() + L;
-        float menuPillLeft = this.simpleActionBar.getMenuPillLeft() - L;
-        lq8 lq8Var = this.v0;
-        if (lq8Var != null) {
-            float z2 = bp1.z(this.actionBar.getHeight(), f, 2.0f, f);
-            boolean z3 = Math.abs(right - lq8Var.g0) > 0.1f || Math.abs(menuPillLeft - lq8Var.h0) > 0.1f || Math.abs(z2 - lq8Var.i0) > 0.1f;
-            lq8Var.g0 = right;
-            lq8Var.h0 = menuPillLeft;
-            if (z) {
-                lq8Var.n0.e(true, menuPillLeft);
-            }
-            lq8Var.i0 = z2;
-            if (z3) {
-                lq8Var.invalidate();
-            }
-        }
-        gu8 gu8Var = this.w0;
-        if (gu8Var != null) {
-            float z4 = bp1.z(this.actionBar.getHeight(), f, 2.0f, f);
-            int e2 = e2();
-            boolean z5 = Math.abs(right - gu8Var.r) > 0.1f || Math.abs(menuPillLeft - gu8Var.s) > 0.1f || Math.abs(z4 - gu8Var.w) > 0.1f;
-            gu8Var.r = right;
-            gu8Var.s = menuPillLeft;
-            if (z) {
-                gu8Var.E.e(true, menuPillLeft);
-            }
-            gu8Var.w = z4;
-            gu8Var.y = e2 + z4;
-            if (z5) {
-                gu8Var.invalidate();
-            }
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isActionBarCrossfadeEnabled() {
-        return !this.q2;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        int v0;
-        if (this.q2) {
-            return false;
-        }
-        org.telegram.ui.ActionBar.a aVar = this.actionBar;
-        if (aVar != null && aVar.z()) {
-            v0 = aob.v0(aob.w8, this.A0);
-        } else if (this.X5 || this.G5 > 0.5f) {
-            v0 = aob.v0(aob.d6, this.A0);
-        } else {
-            kc7 kc7Var = this.n6;
-            v0 = kc7Var != null ? kc7Var.d(aob.I.o()) : aob.v0(aob.s8, this.A0);
-        }
-        return vm2.h(v0) > 0.699999988079071d;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
-    
-        if (r3.contains((int) r7.getX(), ((int) r7.getY()) - r6.actionBar.getMeasuredHeight()) != false) goto L18;
-     */
-    @Override // org.telegram.ui.ActionBar.e
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        gr8 gr8Var;
-        jq8 jq8Var = this.o0;
-        Rect rect = this.M2;
-        if (jq8Var != null && jq8Var.getVisibility() == 0 && this.o0.getRealCount() > 1) {
-            this.o0.getHitRect(rect);
-            if (motionEvent != null) {
-            }
-        }
-        if (this.N4 != -1 && (gr8Var = this.O) != null) {
-            if (gr8Var.u0()) {
-                this.O.getHitRect(rect);
-                if (motionEvent == null || rect.contains((int) motionEvent.getX(), ((int) motionEvent.getY()) - this.actionBar.getMeasuredHeight())) {
-                    gr8 gr8Var2 = this.O;
-                    return gr8Var2.getSelectedTab() == gr8Var2.L0.getFirstTabId();
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override // ej6
-    public final rz4 j() {
-        return getBaseSimpleGlass().c();
-    }
-
-    public final float j2(int i) {
-        View subtitleTextView;
-        ema emaVar;
-        kz1 kz1Var = this.m5;
-        if (kz1Var == null || (kz1Var instanceof zu1) || kz1Var.p() == null) {
-            return 1.0f;
-        }
-        f82 p = this.m5.p();
-        if (i == 0) {
-            subtitleTextView = p.getTitleTextView();
-            emaVar = this.f;
-        } else {
-            subtitleTextView = p.getSubtitleTextView();
-            emaVar = this.r;
-        }
-        float textSize = emaVar.getPaint().getTextSize();
-        if (!(subtitleTextView instanceof ema) || textSize <= 0.0f) {
-            return 1.0f;
-        }
-        return ((ema) subtitleTextView).getPaint().getTextSize() / textSize;
-    }
-
-    public final void j3() {
-        zp8 zp8Var = this.a;
-        if (zp8Var == null || this.c == null || zp8Var.getChildCount() <= 0 || this.t6) {
-            return;
-        }
-        View view = null;
-        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        int i2 = -1;
-        for (int i3 = 0; i3 < this.a.getChildCount(); i3++) {
-            int S = RecyclerView.S(this.a.getChildAt(i3));
-            View childAt = this.a.getChildAt(i3);
-            if (S != -1 && childAt.getTop() < i) {
-                i = childAt.getTop();
-                i2 = S;
-                view = childAt;
-            }
-        }
-        if (view != null) {
-            this.r6 = i2;
-            int top = view.getTop();
-            this.s6 = top;
-            if (this.r6 == 0 && !this.p2 && top > d2()) {
-                this.s6 = d2();
-            }
-            this.c.g1(i2, view.getTop() - this.a.getPaddingTop());
-        }
-    }
-
-    public final void j4() {
-        try {
-            tb tbVar = this.U;
-            if (tbVar != null && (tbVar.getForeground() instanceof ColorDrawable)) {
-                ((ColorDrawable) this.U.getForeground()).setColor(vm2.o(aob.v0(aob.d6, this.A0), 100));
-            }
-            float f = this.W5;
-            Drawable drawable = this.E;
-            int[] iArr = this.Y6;
-            if (drawable != null) {
-                int R0 = hl.R0(f, 1.0f, aob.v0(aob.qi, this.A0), aob.v0(aob.Fj, this.A0));
-                int i = iArr[6];
-                PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-                if (R0 != i) {
-                    drawable.setColorFilter(new PorterDuffColorFilter(R0, mode));
-                }
-                iArr[6] = R0;
-            }
-            Drawable drawable2 = this.U6;
-            if (drawable2 != null) {
-                int v0 = aob.v0(aob.V6, this.A0);
-                int i2 = iArr[3];
-                PorterDuff.Mode mode2 = PorterDuff.Mode.MULTIPLY;
-                if (v0 != i2) {
-                    drawable2.setColorFilter(new PorterDuffColorFilter(v0, mode2));
-                }
-                iArr[3] = v0;
-            }
-            Drawable drawable3 = this.V6;
-            if (drawable3 != null) {
-                int v02 = aob.v0(aob.v8, this.A0);
-                int i3 = iArr[4];
-                PorterDuff.Mode mode3 = PorterDuff.Mode.MULTIPLY;
-                if (v02 != i3) {
-                    drawable3.setColorFilter(new PorterDuffColorFilter(v02, mode3));
-                }
-                iArr[4] = v02;
-            }
-            Drawable drawable4 = this.W6;
-            if (drawable4 != null) {
-                int v03 = aob.v0(aob.F8, this.A0);
-                int i4 = iArr[5];
-                PorterDuff.Mode mode4 = PorterDuff.Mode.SRC_IN;
-                if (v03 != i4) {
-                    drawable4.setColorFilter(new PorterDuffColorFilter(v03, mode4));
-                }
-                iArr[5] = v03;
-            }
-            wm2 wm2Var = this.X6;
-            if (wm2Var != null) {
-                wm2Var.y = aob.v0(aob.nk, this.A0);
-                if (this.a != null) {
-                    for (int i5 = 0; i5 < this.a.getChildCount(); i5++) {
-                        View childAt = this.a.getChildAt(i5);
-                        if (childAt != null) {
-                            childAt.invalidate();
-                        }
-                    }
-                }
-            }
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
-    }
-
-    public final float k2(float f, int i, View view) {
+    public final float l2(float f, int i, View view) {
         float left;
         int paddingLeft;
-        kz1 kz1Var = this.m5;
-        if (kz1Var != null && !(kz1Var instanceof zu1) && this.fragmentView != null && (view.getParent() instanceof View)) {
-            f82 p = this.m5.p();
-            org.telegram.ui.ActionBar.a actionBar = ((org.telegram.ui.ActionBar.e) this.m5).getActionBar();
+        j02 j02Var = this.r5;
+        if (j02Var != null && !(j02Var instanceof zv1) && this.fragmentView != null && (view.getParent() instanceof View)) {
+            i92 p = this.r5.p();
+            org.telegram.ui.ActionBar.a actionBar = ((org.telegram.ui.ActionBar.e) this.r5).getActionBar();
             View view2 = null;
             if (i == 0) {
                 if (p != null) {
@@ -9263,12 +9811,12 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                 view2 = actionBar.getBackButton();
             }
             if (view2 != null) {
-                uj3 uj3Var = this.l5;
-                View C = (uj3Var == null || uj3Var.getFragmentView() == null) ? this.m5.C() : this.l5.getFragmentView();
-                RectF rectF = this.l6;
-                if (yic.c(view2, C, rectF)) {
+                bl3 bl3Var = this.q5;
+                View C = (bl3Var == null || bl3Var.getFragmentView() == null) ? this.r5.C() : this.q5.getFragmentView();
+                RectF rectF = this.q6;
+                if (amc.c(view2, C, rectF)) {
                     float f2 = rectF.left;
-                    if (yic.c((View) view.getParent(), this.fragmentView, rectF)) {
+                    if (amc.c((View) view.getParent(), this.fragmentView, rectF)) {
                         if (i == 2) {
                             left = rectF.left;
                             paddingLeft = view.getLeft();
@@ -9285,48 +9833,227 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         return f;
     }
 
-    public final void k3(boolean z) {
-        int i = this.N4;
+    public final void l3(float f, float f2) {
+        float max = Math.max(0.0f, Math.min(1.0f, (this.Q1 - e2()) / ((this.a.getMeasuredWidth() - f2) - f2())));
+        float N = ((hm.N(8.0f) + (hm.L(42.0f) * ((this.Q1 >= ((float) e2()) || max >= 0.33f) ? hm.R1(2.2857144f, 3.2857144f, Math.min(1.0f, max * 3.0f)) : b10.z(f, 72.0f, 24.0f, 42.0f)))) * f) + ((float) Math.floor(this.actionBar.getTranslationY() + (mk9.v(f, 1.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() / 2.0f, this.actionBar.getOccupyStatusBar() ? hm.m : 0) - (hm.p * 21.0f))));
+        this.f2 = (hm.L(7.0f) * f) + hm.L(1.3f) + N;
+        this.h2 = (((float) Math.floor(hm.p * 11.0f)) * f) + N + hm.L(24.0f);
+    }
+
+    public final void l4(boolean z) {
+        org.telegram.ui.ActionBar.a aVar;
+        if ((this.v0 == null && this.w0 == null) || (aVar = this.actionBar) == null || this.simpleActionBar == null) {
+            return;
+        }
+        float f = aVar.getOccupyStatusBar() ? hm.m : 0.0f;
+        int L = hm.L(7.0f);
+        float right = this.simpleActionBar.getBackButton().getRight() + L;
+        float menuPillLeft = this.simpleActionBar.getMenuPillLeft() - L;
+        at8 at8Var = this.v0;
+        if (at8Var != null) {
+            float z2 = bq1.z(this.actionBar.getHeight(), f, 2.0f, f);
+            boolean z3 = Math.abs(right - at8Var.g0) > 0.1f || Math.abs(menuPillLeft - at8Var.h0) > 0.1f || Math.abs(z2 - at8Var.i0) > 0.1f;
+            at8Var.g0 = right;
+            at8Var.h0 = menuPillLeft;
+            if (z) {
+                at8Var.n0.e(true, menuPillLeft);
+            }
+            at8Var.i0 = z2;
+            if (z3) {
+                at8Var.invalidate();
+            }
+        }
+        ww8 ww8Var = this.w0;
+        if (ww8Var != null) {
+            float z4 = bq1.z(this.actionBar.getHeight(), f, 2.0f, f);
+            int f2 = f2();
+            boolean z5 = Math.abs(right - ww8Var.r) > 0.1f || Math.abs(menuPillLeft - ww8Var.s) > 0.1f || Math.abs(z4 - ww8Var.w) > 0.1f;
+            ww8Var.r = right;
+            ww8Var.s = menuPillLeft;
+            if (z) {
+                ww8Var.E.e(true, menuPillLeft);
+            }
+            ww8Var.w = z4;
+            ww8Var.y = f2 + z4;
+            if (z5) {
+                ww8Var.invalidate();
+            }
+        }
+    }
+
+    public final float m2() {
+        if (this.T == null) {
+            return 0.0f;
+        }
+        return this.T.getVisibilityFactor() * hm.L(22.0f);
+    }
+
+    public final void m3() {
+        os8 os8Var = this.a;
+        if (os8Var == null || this.c == null || os8Var.getChildCount() <= 0 || this.y6) {
+            return;
+        }
+        View view = null;
+        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        int i2 = -1;
+        for (int i3 = 0; i3 < this.a.getChildCount(); i3++) {
+            int S = RecyclerView.S(this.a.getChildAt(i3));
+            View childAt = this.a.getChildAt(i3);
+            if (S != -1 && childAt.getTop() < i) {
+                i = childAt.getTop();
+                i2 = S;
+                view = childAt;
+            }
+        }
+        if (view != null) {
+            this.w6 = i2;
+            int top = view.getTop();
+            this.x6 = top;
+            if (this.w6 == 0 && !this.p2 && top > e2()) {
+                this.x6 = e2();
+            }
+            this.c.g1(i2, view.getTop() - this.a.getPaddingTop());
+        }
+    }
+
+    public final void m4() {
+        try {
+            tb tbVar = this.U;
+            if (tbVar != null && (tbVar.getForeground() instanceof ColorDrawable)) {
+                ((ColorDrawable) this.U.getForeground()).setColor(co2.p(brb.v0(brb.d6, this.A0), 100));
+            }
+            float f = this.b6;
+            Drawable drawable = this.E;
+            int[] iArr = this.d7;
+            if (drawable != null) {
+                int R0 = hm.R0(f, 1.0f, brb.v0(brb.qi, this.A0), brb.v0(brb.Fj, this.A0));
+                int i = iArr[6];
+                PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+                if (R0 != i) {
+                    drawable.setColorFilter(new PorterDuffColorFilter(R0, mode));
+                }
+                iArr[6] = R0;
+            }
+            Drawable drawable2 = this.Z6;
+            if (drawable2 != null) {
+                int v0 = brb.v0(brb.V6, this.A0);
+                int i2 = iArr[3];
+                PorterDuff.Mode mode2 = PorterDuff.Mode.MULTIPLY;
+                if (v0 != i2) {
+                    drawable2.setColorFilter(new PorterDuffColorFilter(v0, mode2));
+                }
+                iArr[3] = v0;
+            }
+            Drawable drawable3 = this.a7;
+            if (drawable3 != null) {
+                int v02 = brb.v0(brb.v8, this.A0);
+                int i3 = iArr[4];
+                PorterDuff.Mode mode3 = PorterDuff.Mode.MULTIPLY;
+                if (v02 != i3) {
+                    drawable3.setColorFilter(new PorterDuffColorFilter(v02, mode3));
+                }
+                iArr[4] = v02;
+            }
+            Drawable drawable4 = this.b7;
+            if (drawable4 != null) {
+                int v03 = brb.v0(brb.F8, this.A0);
+                int i4 = iArr[5];
+                PorterDuff.Mode mode4 = PorterDuff.Mode.SRC_IN;
+                if (v03 != i4) {
+                    drawable4.setColorFilter(new PorterDuffColorFilter(v03, mode4));
+                }
+                iArr[5] = v03;
+            }
+            do2 do2Var = this.c7;
+            if (do2Var != null) {
+                do2Var.y = brb.v0(brb.nk, this.A0);
+                if (this.a != null) {
+                    for (int i5 = 0; i5 < this.a.getChildCount(); i5++) {
+                        View childAt = this.a.getChildAt(i5);
+                        if (childAt != null) {
+                            childAt.invalidate();
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
+    }
+
+    public final int n2() {
+        if (this.q1) {
+            return 0;
+        }
+        if (this.f1 == 0 || !de2.c0(getMessagesController().N0(Long.valueOf(this.f1)))) {
+            return hm.L(50.0f);
+        }
+        return hm.L(P2() ? 24.0f : 38.0f);
+    }
+
+    public final void n3(boolean z) {
+        int i = this.S4;
         if (i >= 0) {
             if (!z) {
                 this.c.g1(i, -this.a.getPaddingTop());
                 return;
             }
-            z46 z46Var = new z46(getParentActivity(), 2, 0.6f);
-            z46Var.a = this.N4;
-            z46Var.p = -this.a.getPaddingTop();
-            this.c.v0(z46Var);
+            x66 x66Var = new x66(getParentActivity(), 2, 0.6f);
+            x66Var.a = this.S4;
+            x66Var.p = -this.a.getPaddingTop();
+            this.c.v0(x66Var);
         }
     }
 
-    public final void k4() {
+    public final void n4() {
         TLRPC.UserFull userFull;
         if (this.Y0 == null) {
             return;
         }
-        hl.T3(this.Y0, this.E2 == null && (((userFull = this.w2) != null && userFull.ttl_period > 0) || (this.v2 != null && xc2.y(13, this.F2) && this.v2.ttl_period > 0)), 0.8f, true, this.r5);
+        hm.T3(this.Y0, this.E2 == null && (((userFull = this.w2) != null && userFull.ttl_period > 0) || (this.v2 != null && de2.y(13, this.F2) && this.v2.ttl_period > 0)), 0.8f, true, this.w5);
     }
 
-    public final float l2() {
-        if (this.T == null) {
-            return 0.0f;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean needDelayOpenAnimation() {
+        return this.J1 == 0;
+    }
+
+    public final l53 o2() {
+        l53 l53Var = this.J;
+        if (l53Var != null) {
+            return l53Var;
         }
-        return this.T.getVisibilityFactor() * hl.L(22.0f);
+        this.y = brb.Q1.getConstantState().newDrawable().mutate();
+        this.I = brb.R1.getConstantState().newDrawable().mutate();
+        oe7 oe7Var = this.s6;
+        if (oe7Var != null) {
+            boolean o = oe7Var.o(brb.I.o());
+            oe7 oe7Var2 = this.s6;
+            int a = brb.a(0.1f, brb.I.o() ? -0.1f : -0.08f, o ? oe7Var2.k() : oe7Var2.i());
+            Drawable drawable = this.y;
+            int R0 = hm.R0(this.b6, 1.0f, a, brb.v0(brb.Fj, this.A0));
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            drawable.setColorFilter(R0, mode);
+            this.I.setColorFilter(hm.R0(this.b6, 1.0f, -1, brb.v0(brb.d6, this.A0)), mode);
+        }
+        l53 l53Var2 = new l53(new go2(this.y, this.I), getParentActivity().getDrawable(R.drawable.verified_profile));
+        this.J = l53Var2;
+        return l53Var2;
     }
 
-    public final ValueAnimator l3(final boolean z) {
+    public final ValueAnimator o3(final boolean z) {
         if (z) {
-            hl.V2(getParentActivity(), this.classGuid);
-            hl.g3(getParentActivity(), this.classGuid);
+            hm.V2(getParentActivity(), this.classGuid);
+            hm.g3(getParentActivity(), this.classGuid);
         }
         ValueAnimator valueAnimator = this.W1;
         if (valueAnimator != null) {
             valueAnimator.removeAllListeners();
             this.W1.cancel();
         }
-        gu8 gu8Var = this.w0;
-        if (gu8Var != null) {
-            gu8Var.setActive(!z);
+        ww8 ww8Var = this.w0;
+        if (ww8Var != null) {
+            ww8Var.setActive(!z);
         }
         byte b = 0;
         final ValueAnimator ofFloat = ValueAnimator.ofFloat(this.V1, z ? 0.0f : 1.0f);
@@ -9335,62 +10062,62 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         this.b.setVisibility(0);
         this.U0.setVisibility(0);
         this.a.setVisibility(0);
-        O2(true);
+        Q2(true);
         this.Y.setVisibility(0);
         this.f.setVisibility(0);
         this.r.setVisibility(0);
-        this.actionBar.C(this.V1 > 0.5f);
+        this.actionBar.D(this.V1 > 0.5f);
         int i = this.V1 > 0.5f ? 0 : 8;
-        sla slaVar = this.T0;
-        if (slaVar != null) {
-            slaVar.setVisibility(i);
+        moa moaVar = this.T0;
+        if (moaVar != null) {
+            moaVar.setVisibility(i);
         }
         this.U0.setVisibility(i);
         this.U0.getSearchContainer().setVisibility(this.V1 <= 0.5f ? 0 : 8);
         this.b.setEmptyView(this.P);
         this.Y.setClickable(false);
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: yp8
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ns8
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                RectF rectF = ProfileActivity.Z6;
-                ProfileActivity.this.I2(ofFloat, f, z);
+                RectF rectF = ProfileActivity.e7;
+                ProfileActivity.this.K2(ofFloat, f, z);
             }
         });
-        ofFloat.addListener(new xq8(this, z, b));
+        ofFloat.addListener(new mt8(this, z, b));
         if (!z) {
-            this.Y4 = true;
-            j3();
-            hl.U2(getParentActivity(), this.classGuid);
+            this.d5 = true;
+            m3();
+            hm.U2(getParentActivity(), this.classGuid);
             this.P.setPreventMoving(true);
         }
         ofFloat.setDuration(220L);
-        ofFloat.setInterpolator(k43.f);
+        ofFloat.setInterpolator(r53.f);
         this.W1 = ofFloat;
         return ofFloat;
     }
 
-    public final void l4(boolean z) {
+    public final void o4(boolean z) {
         boolean z2;
         TLRPC.ChatFull chatFull;
-        float D1 = D1();
-        this.d6 = D1 > 0.2f && !this.X1 && (this.r0 == null || this.P2 == -1);
-        J1();
-        e29 e29Var = this.s;
-        if (e29Var == null || e29Var.getVisibility() == 8) {
+        float E1 = E1();
+        this.i6 = E1 > 0.2f && !this.X1 && (this.r0 == null || this.P2 == -1);
+        K1();
+        t49 t49Var = this.s;
+        if (t49Var == null || t49Var.getVisibility() == 8) {
             z2 = false;
         } else {
-            this.s.setTranslationY((((org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hl.m : 0)) + this.Q1) + this.U1) - hl.L(29.5f));
-            z2 = D1 > 0.2f && !this.X1 && !this.s1 && (this.r0 == null || this.P2 == -1);
+            this.s.setTranslationY((((org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hm.m : 0)) + this.Q1) + this.U1) - hm.L(29.5f));
+            z2 = E1 > 0.2f && !this.X1 && !this.s1 && (this.r0 == null || this.P2 == -1);
             if (z2 && this.f1 != 0) {
-                z2 = (!xc2.T(this.F2) || this.F2.megagroup || (chatFull = this.v2) == null || chatFull.linked_chat_id == 0 || (this.E3 == -1 && this.F3 == -1)) ? false : true;
+                z2 = (!de2.T(this.F2) || this.F2.megagroup || (chatFull = this.v2) == null || chatFull.linked_chat_id == 0 || (this.E3 == -1 && this.F3 == -1)) ? false : true;
             }
             if (!this.G1) {
                 if (z2 != (this.s.getTag() == null)) {
-                    e29 e29Var2 = this.s;
+                    t49 t49Var2 = this.s;
                     if (z2) {
-                        e29Var2.setTag(null);
+                        t49Var2.setTag(null);
                     } else {
-                        e29Var2.setTag(0);
+                        t49Var2.setTag(0);
                     }
                     AnimatorSet animatorSet = this.w;
                     if (animatorSet != null) {
@@ -9403,13 +10130,13 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                         byte b = 3;
                         if (z2) {
                             animatorSet2.setInterpolator(new DecelerateInterpolator());
-                            this.w.playTogether(ObjectAnimator.ofFloat(this.s, (Property<e29, Float>) View.SCALE_X, 1.0f), ObjectAnimator.ofFloat(this.s, (Property<e29, Float>) View.SCALE_Y, 1.0f), ObjectAnimator.ofFloat(this.s, (Property<e29, Float>) View.ALPHA, 1.0f));
+                            this.w.playTogether(ObjectAnimator.ofFloat(this.s, (Property<t49, Float>) View.SCALE_X, 1.0f), ObjectAnimator.ofFloat(this.s, (Property<t49, Float>) View.SCALE_Y, 1.0f), ObjectAnimator.ofFloat(this.s, (Property<t49, Float>) View.ALPHA, 1.0f));
                         } else {
                             animatorSet2.setInterpolator(new AccelerateInterpolator());
-                            this.w.playTogether(ObjectAnimator.ofFloat(this.s, (Property<e29, Float>) View.SCALE_X, 0.2f), ObjectAnimator.ofFloat(this.s, (Property<e29, Float>) View.SCALE_Y, 0.2f), ObjectAnimator.ofFloat(this.s, (Property<e29, Float>) View.ALPHA, 0.0f));
+                            this.w.playTogether(ObjectAnimator.ofFloat(this.s, (Property<t49, Float>) View.SCALE_X, 0.2f), ObjectAnimator.ofFloat(this.s, (Property<t49, Float>) View.SCALE_Y, 0.2f), ObjectAnimator.ofFloat(this.s, (Property<t49, Float>) View.ALPHA, 0.0f));
                         }
                         this.w.setDuration(150L);
-                        this.w.addListener(new mq8(this, b));
+                        this.w.addListener(new bt8(this, b));
                         this.w.start();
                     } else {
                         this.s.setScaleX(z2 ? 1.0f : 0.2f);
@@ -9419,458 +10146,43 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                 }
             }
         }
-        lq8 lq8Var = this.v0;
-        if (lq8Var != null) {
-            float measuredWidth = this.Z.getMeasuredWidth() - hl.L(40.0f);
-            int i = this.actionBar.getOccupyStatusBar() ? hl.m : 0;
-            lq8Var.j0 = measuredWidth;
-            lq8Var.l0 = z2;
-            lq8Var.k0 = (org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() / 2.0f) + i;
-            lq8Var.invalidate();
+        at8 at8Var = this.v0;
+        if (at8Var != null) {
+            float measuredWidth = this.Z.getMeasuredWidth() - hm.L(40.0f);
+            int i = this.actionBar.getOccupyStatusBar() ? hm.m : 0;
+            at8Var.j0 = measuredWidth;
+            at8Var.l0 = z2;
+            at8Var.k0 = (org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() / 2.0f) + i;
+            at8Var.invalidate();
         }
-        gu8 gu8Var = this.w0;
-        if (gu8Var != null) {
-            gu8Var.setExpandCoords(org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hl.m : 0) + this.Q1 + this.U1);
-        }
-    }
-
-    public final int m2() {
-        if (this.q1) {
-            return 0;
-        }
-        if (this.f1 == 0 || !xc2.c0(getMessagesController().M0(Long.valueOf(this.f1)))) {
-            return hl.L(50.0f);
-        }
-        return hl.L(N2() ? 24.0f : 38.0f);
-    }
-
-    public final void m4() {
-        cga cgaVar;
-        bha bhaVar;
-        p66 p66Var;
-        int v0;
-        this.o6.clear();
-        is8 is8Var = this.d1;
-        if (is8Var != null) {
-            is8Var.a(this.n6, true);
-        }
-        kq8 kq8Var = this.r;
-        if (kq8Var != null) {
-            this.r.setTextColor(vm2.f(this.l2, A1(kq8Var.getTag() instanceof Integer ? aob.v0(((Integer) this.r.getTag()).intValue(), this.A0) : aob.v0(aob.B8, this.A0), Boolean.valueOf(this.K0[0])), -1275068417));
-        }
-        gs8 gs8Var = this.F6;
-        if (gs8Var != null) {
-            gs8Var.a(vm2.f(this.l2, aob.p1(0.5f, aob.a(0.18f, -0.1f, this.c1)), 603979775));
-        }
-        org.telegram.ui.ActionBar.a aVar = this.actionBar;
-        if (aVar != null) {
-            aVar.H(vm2.f(this.W5, this.n6 != null ? -1 : aob.v0(aob.v8, this.A0), aob.v0(aob.y8, this.A0)), false);
-            org.telegram.ui.ActionBar.a aVar2 = this.actionBar;
-            kc7 kc7Var = this.n6;
-            aVar2.G(vm2.f(this.W5, kc7Var != null ? 1090519039 : kc7Var != null ? 553648127 : aob.v0(aob.f8, this.A0), aob.v0(aob.z8, this.A0)), false);
-        }
-        if (this.y != null) {
-            kc7 kc7Var2 = this.n6;
-            if (kc7Var2 != null) {
-                int g = kc7Var2.g();
-                boolean o = this.n6.o(aob.I.o());
-                kc7 kc7Var3 = this.n6;
-                v0 = aob.a(0.1f, aob.I.o() ? -0.1f : -0.08f, vm2.f(0.4f, g, o ? kc7Var3.k() : kc7Var3.i()));
-            } else {
-                v0 = aob.v0(aob.qi, this.A0);
-            }
-            this.y.setColorFilter(hl.R0(this.W5, 1.0f, v0, aob.v0(aob.Fj, this.A0)), PorterDuff.Mode.MULTIPLY);
-        }
-        if (this.I != null) {
-            this.I.setColorFilter(hl.R0(this.W5, 1.0f, this.n6 != null ? -1 : aob.v0(aob.ri, this.A0), aob.v0(aob.d6, this.A0)), PorterDuff.Mode.MULTIPLY);
-        }
-        ns1 ns1Var = this.f;
-        if (ns1Var != null) {
-            ns1Var.setTextColor(vm2.f(this.l2, vm2.f(this.W5, this.n6 != null ? -1 : aob.v0(aob.mi, this.A0), aob.v0(aob.Fj, this.A0)), -1));
-        }
-        guc gucVar = this.a1;
-        if (gucVar != null && (p66Var = (p66) gucVar.e) != null) {
-            p66Var.invalidate();
-        }
-        Drawable drawable = this.x;
-        if (drawable != null) {
-            drawable.setColorFilter(this.n6 == null ? vm2.f(this.T1, aob.v0(aob.gd, this.A0), -1) : -1, PorterDuff.Mode.MULTIPLY);
-        }
-        tu8 tu8Var = this.c0;
-        if (tu8Var != null) {
-            tu8Var.setColor(this.n6);
-        }
-        hl.d0(this.a, new hp8(this, (byte) 2));
-        gr8 gr8Var = this.O;
-        if (gr8Var != null && (bhaVar = gr8Var.L0) != null) {
-            bhaVar.updateColors();
-        }
-        gr8 gr8Var2 = this.O;
-        if (gr8Var2 != null && (cgaVar = gr8Var2.b0) != null) {
-            cgaVar.m();
-        }
-        n4();
-        M3();
-        lq8 lq8Var = this.v0;
-        if (lq8Var != null) {
-            lq8Var.f(true, true);
-        }
-        gu8 gu8Var = this.w0;
-        if (gu8Var != null) {
-            gu8Var.a();
-        }
-    }
-
-    public final e43 n2() {
-        e43 e43Var = this.J;
-        if (e43Var != null) {
-            return e43Var;
-        }
-        this.y = aob.Q1.getConstantState().newDrawable().mutate();
-        this.I = aob.R1.getConstantState().newDrawable().mutate();
-        kc7 kc7Var = this.n6;
-        if (kc7Var != null) {
-            boolean o = kc7Var.o(aob.I.o());
-            kc7 kc7Var2 = this.n6;
-            int a = aob.a(0.1f, aob.I.o() ? -0.1f : -0.08f, o ? kc7Var2.k() : kc7Var2.i());
-            Drawable drawable = this.y;
-            int R0 = hl.R0(this.W5, 1.0f, a, aob.v0(aob.Fj, this.A0));
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            drawable.setColorFilter(R0, mode);
-            this.I.setColorFilter(hl.R0(this.W5, 1.0f, -1, aob.v0(aob.d6, this.A0)), mode);
-        }
-        e43 e43Var2 = new e43(new zm2(this.y, this.I), getParentActivity().getDrawable(R.drawable.verified_profile));
-        this.J = e43Var2;
-        return e43Var2;
-    }
-
-    public final void n3() {
-        ap8 ap8Var = this.a0;
-        if (ap8Var != null) {
-            if (this.s1) {
-                ap8Var.F = (byte) 6;
-                return;
-            }
-            if (this.q1) {
-                ap8Var.F = (byte) 5;
-                return;
-            }
-            if (this.s2) {
-                ap8Var.F = (byte) 2;
-                return;
-            }
-            if (this.e1 != 0) {
-                ap8Var.F = (byte) 0;
-                return;
-            }
-            if (this.f1 != 0) {
-                TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(this.f1));
-                if (!xc2.T(M0)) {
-                    this.a0.F = (byte) 3;
-                    return;
-                }
-                boolean n0 = xc2.n0(M0);
-                ap8 ap8Var2 = this.a0;
-                if (n0) {
-                    ap8Var2.F = (byte) 3;
-                } else if (xc2.c0(M0)) {
-                    ap8Var2.F = (byte) 4;
-                } else {
-                    ap8Var2.F = (byte) 1;
-                }
-            }
-        }
-    }
-
-    public final void n4() {
-        if (this.s != null) {
-            try {
-                int v0 = aob.v0(aob.oi, this.A0);
-                int v02 = aob.v0(aob.pi, this.A0);
-                int v03 = aob.v0(aob.ni, this.A0);
-                if (this.n6 != null && aob.c1(v0)) {
-                    v0 = aob.a(0.05f, -0.04f, this.n6.c(false));
-                    kc7 kc7Var = this.n6;
-                    if (kc7Var != null) {
-                        int d = kc7Var.d(aob.I.o());
-                        v02 = aob.C(aob.I.o(), aob.v0(aob.v6, this.A0), d, v02, d);
-                    }
-                    v03 = -1;
-                }
-                e29 e29Var = this.v6;
-                e29 e29Var2 = this.s;
-                int[] iArr = this.w6;
-                if (e29Var == e29Var2 && iArr[0] == v0 && iArr[1] == v02 && iArr[2] == v03) {
-                    return;
-                }
-                this.v6 = e29Var2;
-                iArr[0] = v0;
-                iArr[1] = v02;
-                iArr[2] = v03;
-                Drawable mutate = this.fragmentView.getContext().getResources().getDrawable(R.drawable.floating_shadow_profile).mutate();
-                PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-                mutate.setColorFilter(new PorterDuffColorFilter(-16777216, mode));
-                zm2 zm2Var = new zm2(mutate, aob.h0(hl.L(56.0f), v0, v02), 0, 0);
-                int L = hl.L(56.0f);
-                int L2 = hl.L(56.0f);
-                zm2Var.e = L;
-                zm2Var.f = L2;
-                this.s.setBackground(zm2Var);
-                this.s.setColorFilter(new PorterDuffColorFilter(v03, mode));
-            } catch (Exception unused) {
-            }
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean needDelayOpenAnimation() {
-        return this.J1 == 0;
-    }
-
-    public final boolean o2() {
-        TLRPC.UserFull userFull;
-        TL_bots.BotInfo botInfo;
-        int i = 0;
-        if (!this.s2 || (userFull = this.w2) == null || (botInfo = userFull.bot_info) == null) {
-            return false;
-        }
-        if (botInfo.privacy_policy_url != null) {
-            return true;
-        }
-        ArrayList<TLRPC.BotCommand> arrayList = botInfo.commands;
-        int size = arrayList.size();
-        while (i < size) {
-            TLRPC.BotCommand botCommand = arrayList.get(i);
-            i++;
-            if ("privacy".equals(botCommand.command)) {
-                return true;
-            }
-        }
-        return true;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:63:0x0281  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x02b7  */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x02db  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x02f6  */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x0350  */
-    /* JADX WARN: Removed duplicated region for block: B:86:0x02f9  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x02de  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void o3(float f) {
-        int v0;
-        boolean z;
-        gs8 gs8Var;
-        int i;
-        int f2;
-        gu8 gu8Var;
-        is8 is8Var;
-        if (this.actionBar != null) {
-            this.glassEngine.g();
-            int currentActionBarHeight = org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hl.m : 0);
-            this.m2 = f;
-            float S1 = hl.S1(f, this.n2);
-            this.l2 = S1;
-            I1();
-            this.Y.setScaleX(this.c2);
-            this.Y.setScaleY(this.c2);
-            this.Y.setTranslationY(hl.R1((float) Math.ceil(this.b2), 0.0f, S1));
-            this.f0.setRoundRadiusForExpand((int) hl.R1(m2(), 0.0f, S1));
-            iq8 iq8Var = this.f0;
-            float f3 = this.c2;
-            boolean z2 = this.q2;
-            iq8Var.I = S1;
-            iq8Var.J = f3;
-            iq8Var.H = z2;
-            lq8 lq8Var = this.v0;
-            if (lq8Var != null) {
-                lq8Var.setExpandProgress(S1);
-            }
-            gu8 gu8Var2 = this.w0;
-            if (gu8Var2 != null) {
-                gu8Var2.setExpandProgress(S1);
-            }
-            jva jvaVar = this.T;
-            if (jvaVar != null) {
-                jvaVar.setParentExpanded(S1);
-            }
-            ap8 ap8Var = this.a0;
-            if (ap8Var != null) {
-                ap8Var.setParentExpanded(S1);
-            }
-            q3(S1);
-            tu8 tu8Var = this.c0;
-            if (tu8Var != null) {
-                tu8Var.setParentExpanded(S1);
-            }
-            sla slaVar = this.U0;
-            if (slaVar != null) {
-                float f4 = 1.0f - S1;
-                slaVar.setAlpha(f4);
-                this.U0.setScaleY(f4);
-                this.U0.setVisibility(0);
-                sla slaVar2 = this.U0;
-                slaVar2.setClickable(slaVar2.getAlpha() > 0.5f);
-            }
-            float D1 = D1();
-            if (D1 >= 1.0f) {
-                this.f0.setAlpha(1.0f);
-            }
-            if (!this.q2) {
-                i3(D1, currentActionBarHeight);
-            } else if (this.Q1 >= e2() && this.i2 < 0.33f) {
-                h3();
-            }
-            yt9 yt9Var = this.L;
-            if (yt9Var != null) {
-                yt9Var.b(vm2.f(S1, aob.v0(aob.h8, this.A0), -1275068417));
-            }
-            Drawable drawable = this.x;
-            if (drawable != null) {
-                drawable.setColorFilter(this.n6 != null ? -1 : vm2.f(S1, aob.v0(aob.gd, this.A0), -1), PorterDuff.Mode.MULTIPLY);
-            }
-            e43 e43Var = this.J;
-            if (e43Var != null) {
-                e43Var.a(S1);
-            }
-            e43 e43Var2 = this.K;
-            if (e43Var2 != null) {
-                e43Var2.a(S1);
-            }
-            N3(S1);
-            float f5 = this.e2;
-            float f6 = this.g2;
-            float N = hl.N(8.0f);
-            float N2 = hl.N(this.q2 ? 8.0f : -24.0f);
-            float N3 = hl.N(18.0f) - ((FrameLayout.LayoutParams) this.f.getLayoutParams()).leftMargin;
-            float f7 = currentActionBarHeight;
-            float X1 = (((this.Q1 + f7) - X1()) - hl.N(30.0f)) - this.f.getBottom();
-            float z3 = bp1.z(N3, f5, 2.0f, N + f5);
-            float f8 = this.f2;
-            float f9 = 1.0f - S1;
-            float f10 = f9 * f9;
-            float f11 = f9 * 2.0f * S1;
-            float f12 = (z3 * f11) + (f5 * f10);
-            float f13 = S1 * S1;
-            float f14 = (N3 * f13) + f12;
-            float z4 = (X1 * f13) + (bp1.z(X1, f8, 2.0f, N2 + f8) * f11) + (f8 * f10);
-            float N4 = hl.N(16.0f) - ((FrameLayout.LayoutParams) this.r.getLayoutParams()).leftMargin;
-            float X12 = (((this.Q1 + f7) - X1()) - hl.N(10.0f)) - this.r.getBottom();
-            float z5 = bp1.z(N4, f6, 2.0f, N + f6);
-            float f15 = this.h2;
-            float f16 = (N4 * f13) + (z5 * f11) + (f6 * f10);
-            float z6 = (f13 * X12) + (f11 * bp1.z(X12, f15, 2.0f, N2 + f15)) + (f10 * f15);
-            float floor = ((float) Math.floor(this.actionBar.getTranslationY() + (((org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() / 2.0f) + (this.actionBar.getOccupyStatusBar() ? hl.m : 0)) - (hl.p * 21.0f)))) + hl.L(1.3f);
-            float N5 = hl.N(22.7f) + floor;
-            this.f.setTranslationX(f14);
-            this.f.setTranslationY(Math.max(floor, z4));
-            this.r.setTranslationX(g2(f16, Math.min(1.0f, D1) * this.C6));
-            this.r.setTranslationY(h2(Math.max(N5, z6)));
-            H3();
-            a4();
-            Object tag = this.r.getTag();
-            if (tag instanceof Integer) {
-                Integer num = (Integer) tag;
-                v0 = aob.v0(num.intValue(), this.A0);
-                if (num.intValue() == aob.si) {
-                    z = true;
-                    this.r.setTextColor(vm2.f(S1, A1(v0, Boolean.valueOf(z)), -1275068417));
-                    if (this.Q1 > e2()) {
-                        this.f.setPivotY(hl.U1(S1, 0, r4.getMeasuredHeight()));
-                        float f17 = (0.12f * D1) + 1.0f;
-                        this.f.setScaleX(hl.R1(f17, 1.38f, S1));
-                        this.f.setScaleY(hl.R1(f17, 1.38f, S1));
-                    }
-                    P2(0, Math.min(1.0f, D1), true);
-                    gs8Var = this.F6;
-                    if (gs8Var != null) {
-                        gs8Var.a(vm2.f(this.l2, aob.p1(0.5f, aob.a(0.18f, -0.1f, this.c1)), 603979775));
-                    }
-                    ns1 ns1Var = this.f;
-                    if (this.n6 == null) {
-                        f2 = -1;
-                        i = -1;
-                    } else {
-                        i = -1;
-                        f2 = vm2.f(this.l2, aob.v0(aob.mi, this.A0), -1);
-                    }
-                    ns1Var.setTextColor(f2);
-                    this.actionBar.H(this.n6 == null ? i : vm2.f(S1, aob.v0(aob.v8, this.A0), i), false);
-                    this.actionBar.setMenuOffsetSuppressed(true);
-                    this.f0.setForegroundAlpha(S1);
-                    FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.Y.getLayoutParams();
-                    layoutParams.width = (int) hl.R1(hl.N(100.0f), this.a.getMeasuredWidth() / this.c2, S1);
-                    layoutParams.height = (int) hl.R1(hl.N(100.0f), (this.Q1 + f7) / this.c2, S1);
-                    W1();
-                    this.Y.requestLayout();
-                    gu8Var = this.w0;
-                    if (gu8Var != null) {
-                        gu8Var.setExpandProgress(S1);
-                    }
-                    K3();
-                    is8Var = this.d1;
-                    if (is8Var == null && is8Var.L) {
-                        is8Var.invalidate();
-                        return;
-                    }
-                }
-            } else {
-                v0 = aob.v0(aob.B8, this.A0);
-            }
-            z = false;
-            this.r.setTextColor(vm2.f(S1, A1(v0, Boolean.valueOf(z)), -1275068417));
-            if (this.Q1 > e2()) {
-            }
-            P2(0, Math.min(1.0f, D1), true);
-            gs8Var = this.F6;
-            if (gs8Var != null) {
-            }
-            ns1 ns1Var2 = this.f;
-            if (this.n6 == null) {
-            }
-            ns1Var2.setTextColor(f2);
-            this.actionBar.H(this.n6 == null ? i : vm2.f(S1, aob.v0(aob.v8, this.A0), i), false);
-            this.actionBar.setMenuOffsetSuppressed(true);
-            this.f0.setForegroundAlpha(S1);
-            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.Y.getLayoutParams();
-            layoutParams2.width = (int) hl.R1(hl.N(100.0f), this.a.getMeasuredWidth() / this.c2, S1);
-            layoutParams2.height = (int) hl.R1(hl.N(100.0f), (this.Q1 + f7) / this.c2, S1);
-            W1();
-            this.Y.requestLayout();
-            gu8Var = this.w0;
-            if (gu8Var != null) {
-            }
-            K3();
-            is8Var = this.d1;
-            if (is8Var == null) {
-            }
+        ww8 ww8Var = this.w0;
+        if (ww8Var != null) {
+            ww8Var.setExpandCoords(org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hm.m : 0) + this.Q1 + this.U1);
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onActivityResultFragment(int i, int i2, Intent intent) {
-        zn5 zn5Var = this.r0;
-        if (zn5Var != null) {
-            zn5Var.h(i, i2, intent);
+        up5 up5Var = this.r0;
+        if (up5Var != null) {
+            up5Var.h(i, i2, intent);
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onBackPressed(boolean z) {
-        bha bhaVar;
+        wja wjaVar;
         if (super.onBackPressed(z)) {
-            gr8 gr8Var = this.O;
-            if (gr8Var == null || (bhaVar = gr8Var.L0) == null || !bhaVar.o0) {
-                if (this.N4 == -1 || gr8Var == null || !gr8Var.F1) {
+            vt8 vt8Var = this.O;
+            if (vt8Var == null || (wjaVar = vt8Var.L0) == null || !wjaVar.o0) {
+                if (this.S4 == -1 || vt8Var == null || !vt8Var.F1) {
                     return this.actionBar.isEnabled();
                 }
                 if (z) {
-                    gr8Var.E(true);
+                    vt8Var.E(true);
                 }
             } else if (z) {
-                F3();
+                I3();
                 return false;
             }
         }
@@ -9884,21 +10196,21 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             undoView.d(0, true);
         }
         super.onBecomeFullyHidden();
-        this.u6 = false;
+        this.z6 = false;
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onBecomeFullyVisible() {
         View view;
         super.onBecomeFullyVisible();
-        n4();
-        this.u6 = true;
-        N1();
-        if (!this.J0 || this.r5 || (view = this.fragmentView) == null) {
+        q4();
+        this.z6 = true;
+        O1();
+        if (!this.J0 || this.w5 || (view = this.fragmentView) == null) {
             return;
         }
-        this.r5 = true;
-        this.Y4 = true;
+        this.w5 = true;
+        this.d5 = true;
         view.requestLayout();
     }
 
@@ -9906,13 +10218,13 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
     public final void onConfigurationChanged(Configuration configuration) {
         View m;
         super.onConfigurationChanged(configuration);
-        gr8 gr8Var = this.O;
-        if (gr8Var != null) {
-            gr8Var.onConfigurationChanged(configuration);
+        vt8 vt8Var = this.O;
+        if (vt8Var != null) {
+            vt8Var.onConfigurationChanged(configuration);
         }
-        p2();
+        q2();
         if (this.o2 && this.q2 && (m = this.c.m(0)) != null) {
-            this.a.scrollBy(0, m.getTop() - d2());
+            this.a.scrollBy(0, m.getTop() - e2());
         }
         View view = this.fragmentView;
         if (view == null) {
@@ -9923,7 +10235,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
 
     /* JADX WARN: Code restructure failed: missing block: B:173:0x0535, code lost:
     
-        if (((ema) r0.getSubtitleTextView()).getLeftDrawable() != null) goto L191;
+        if (((yoa) r0.getSubtitleTextView()).getLeftDrawable() != null) goto L191;
      */
     /* JADX WARN: Removed duplicated region for block: B:280:0x088b  */
     /* JADX WARN: Removed duplicated region for block: B:287:0x0875  */
@@ -9933,12 +10245,12 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
     */
     public final AnimatorSet onCustomTransitionAnimation(boolean z, Runnable runnable) {
         org.telegram.ui.ActionBar.a aVar;
-        s7 s7Var;
-        ns8 ns8Var;
-        s7 s7Var2;
+        r7 r7Var;
+        cv8 cv8Var;
+        r7 r7Var2;
         Object obj;
-        s6 s6Var;
-        s7 j;
+        r6 r6Var;
+        r7 j;
         String str;
         long j2;
         float f;
@@ -9946,10 +10258,10 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         float f3;
         boolean z2;
         TLRPC.Chat chat;
-        uj3 uj3Var;
-        li3 li3Var;
+        bl3 bl3Var;
+        sj3 sj3Var;
         if (!this.J0) {
-            f4();
+            i4();
             if (this.J1 != 0 && this.M1 && !this.q2 && !this.N1) {
                 ImageView imageView = this.j0;
                 if (imageView != null) {
@@ -9971,38 +10283,38 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                     this.k0.setScaleX(1.0f);
                     this.k0.setScaleY(1.0f);
                 }
-                this.l5 = null;
-                wk5 wk5Var = this.parentLayout;
-                if (wk5Var != null && wk5Var.getFragmentStack().size() >= 2) {
+                this.q5 = null;
+                qm5 qm5Var = this.parentLayout;
+                if (qm5Var != null && qm5Var.getFragmentStack().size() >= 2) {
                     Object obj2 = (org.telegram.ui.ActionBar.e) this.parentLayout.getFragmentStack().get(this.parentLayout.getFragmentStack().size() - 2);
-                    if (obj2 instanceof kz1) {
-                        this.m5 = (kz1) obj2;
+                    if (obj2 instanceof j02) {
+                        this.r5 = (j02) obj2;
                     }
-                    if (obj2 instanceof fj6) {
-                        obj2 = ((fj6) obj2).M;
+                    if (obj2 instanceof fl6) {
+                        obj2 = ((fl6) obj2).M;
                     }
-                    if ((obj2 instanceof uj3) && (li3Var = (uj3Var = (uj3) obj2).H3) != null) {
-                        si3 si3Var = li3Var.a;
-                        if (ik8.A(si3Var)) {
-                            this.l5 = uj3Var;
-                            this.m5 = si3Var;
+                    if ((obj2 instanceof bl3) && (sj3Var = (bl3Var = (bl3) obj2).H3) != null) {
+                        zj3 zj3Var = sj3Var.a;
+                        if (um8.A(zj3Var)) {
+                            this.q5 = bl3Var;
+                            this.r5 = zj3Var;
                         }
                     }
                 }
-                Object obj3 = this.m5;
+                Object obj3 = this.r5;
                 if (obj3 == null || ((org.telegram.ui.ActionBar.e) obj3).getActionBar() == null) {
                     aVar = null;
                 } else {
-                    aVar = ((org.telegram.ui.ActionBar.e) this.m5).getActionBar();
+                    aVar = ((org.telegram.ui.ActionBar.e) this.r5).getActionBar();
                     aVar.setSkipDrawChild(true);
                 }
-                kz1 kz1Var = this.m5;
+                j02 j02Var = this.r5;
                 byte b = 0;
-                boolean z3 = (kz1Var instanceof zu1) && ((zu1) kz1Var).e != null;
-                if (kz1Var != null) {
+                boolean z3 = (j02Var instanceof zv1) && ((zv1) j02Var).e != null;
+                if (j02Var != null) {
                     ImageView imageView5 = this.j0;
                     if (imageView5 != null) {
-                        if (!(kz1Var instanceof zu1) || (chat = ((zu1) kz1Var).e) == null || chat.linked_community_id == 0) {
+                        if (!(j02Var instanceof zv1) || (chat = ((zv1) j02Var).e) == null || chat.linked_community_id == 0) {
                             imageView5.setTag(null);
                             this.j0.setVisibility(8);
                         } else {
@@ -10011,8 +10323,8 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                         }
                     }
                     if (this.m0 != null) {
-                        kz1 kz1Var2 = this.m5;
-                        if ((kz1Var2 instanceof zu1) && xc2.p0(((zu1) kz1Var2).e)) {
+                        j02 j02Var2 = this.r5;
+                        if ((j02Var2 instanceof zv1) && de2.p0(((zv1) j02Var2).e)) {
                             this.i0.setTag(null);
                             this.i0.setVisibility(8);
                         } else {
@@ -10051,20 +10363,20 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                             }
                         }
                     }
-                    h4();
+                    k4();
                 }
                 AnimatorSet animatorSet = new AnimatorSet();
                 animatorSet.setDuration(this.J1 == 2 ? 250L : 180L);
                 this.a.setLayerType(2, null);
                 if (z) {
-                    this.k6 = 0.0f;
+                    this.p6 = 0.0f;
                     FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.r.getLayoutParams();
-                    s7Var = null;
-                    layoutParams.rightMargin = (int) ((hl.p * (-21.0f)) + hl.L(8.0f));
+                    r7Var = null;
+                    layoutParams.rightMargin = (int) ((hm.p * (-21.0f)) + hm.L(8.0f));
                     this.r.setLayoutParams(layoutParams);
                     if (this.J1 != 2) {
                         j2 = 0;
-                        int ceil = (int) Math.ceil((hl.p * 21.0f) + (hl.q.x - hl.L(117.0f)));
+                        int ceil = (int) Math.ceil((hm.p * 21.0f) + (hm.q.x - hm.L(117.0f)));
                         float measureText = (this.f.getPaint().measureText(this.f.getText().toString()) * 1.12f) + this.f.getSideDrawablesSize();
                         FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.f.getLayoutParams();
                         if (ceil < measureText) {
@@ -10077,74 +10389,74 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                             layoutParams2.width = -2;
                         }
                         this.f.setLayoutParams(layoutParams2);
-                        this.S1 = d2();
+                        this.S1 = e2();
                     } else {
                         str = "avatarAnimationProgress";
                         j2 = 0;
                         f = 1.0f;
                         FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) this.f.getLayoutParams();
-                        layoutParams3.width = (int) ((hl.q.x - hl.L(32.0f)) / 1.38f);
+                        layoutParams3.width = (int) ((hm.q.x - hm.L(32.0f)) / 1.38f);
                         this.f.setLayoutParams(layoutParams3);
                     }
                     this.fragmentView.setBackgroundColor(0);
                     setAvatarAnimationProgress(0.0f);
                     ArrayList arrayList = new ArrayList();
                     arrayList.add(ObjectAnimator.ofFloat(this, str, 0.0f, 1.0f));
-                    e29 e29Var = this.s;
-                    if (e29Var != null && e29Var.getTag() == null) {
+                    t49 t49Var = this.s;
+                    if (t49Var != null && t49Var.getTag() == null) {
                         this.s.setScaleX(0.2f);
                         this.s.setScaleY(0.2f);
                         this.s.setAlpha(0.0f);
-                        arrayList.add(ObjectAnimator.ofFloat(this.s, (Property<e29, Float>) View.SCALE_X, f));
-                        arrayList.add(ObjectAnimator.ofFloat(this.s, (Property<e29, Float>) View.SCALE_Y, f));
-                        arrayList.add(ObjectAnimator.ofFloat(this.s, (Property<e29, Float>) View.ALPHA, f));
+                        arrayList.add(ObjectAnimator.ofFloat(this.s, (Property<t49, Float>) View.SCALE_X, f));
+                        arrayList.add(ObjectAnimator.ofFloat(this.s, (Property<t49, Float>) View.SCALE_Y, f));
+                        arrayList.add(ObjectAnimator.ofFloat(this.s, (Property<t49, Float>) View.ALPHA, f));
                     }
-                    lq8 lq8Var = this.v0;
-                    if (lq8Var != null && this.J1 == 2) {
-                        lq8Var.setAlpha(0.0f);
-                        arrayList.add(ObjectAnimator.ofFloat(this.v0, (Property<lq8, Float>) View.ALPHA, f));
+                    at8 at8Var = this.v0;
+                    if (at8Var != null && this.J1 == 2) {
+                        at8Var.setAlpha(0.0f);
+                        arrayList.add(ObjectAnimator.ofFloat(this.v0, (Property<at8, Float>) View.ALPHA, f));
                     }
                     if (this.J1 == 2) {
-                        this.s0 = Y1(this.f0.getImageReceiver());
+                        this.s0 = Z1(this.f0.getImageReceiver());
                         this.f.setTextColor(-1);
                         this.r.setTextColor(-1275068417);
-                        this.actionBar.G(1090519039, false);
-                        gs8 gs8Var = this.F6;
-                        if (gs8Var != null) {
-                            gs8Var.a(603979775);
+                        this.actionBar.H(1090519039, false);
+                        vu8 vu8Var = this.K6;
+                        if (vu8Var != null) {
+                            vu8Var.a(603979775);
                         }
-                        xr8 xr8Var = this.N;
-                        xr8Var.F = true;
-                        xr8Var.setVisibility(0);
+                        mu8 mu8Var = this.N;
+                        mu8Var.F = true;
+                        mu8Var.setVisibility(0);
                     }
                     byte b2 = this.J1;
-                    ns1 ns1Var = this.f;
+                    nt1 nt1Var = this.f;
                     if (b2 == 2) {
-                        ns1Var.setAlpha(0.0f);
-                        arrayList.add(ObjectAnimator.ofFloat(this.f, (Property<ns1, Float>) View.ALPHA, f));
+                        nt1Var.setAlpha(0.0f);
+                        arrayList.add(ObjectAnimator.ofFloat(this.f, (Property<nt1, Float>) View.ALPHA, f));
                     } else {
-                        ns1Var.setAlpha(f);
+                        nt1Var.setAlpha(f);
                     }
                     if (this.v0 != null) {
                         long a = a();
-                        lq8 lq8Var2 = this.v0;
+                        at8 at8Var2 = this.v0;
                         if (a > j2) {
-                            lq8Var2.setAlpha(0.0f);
+                            at8Var2.setAlpha(0.0f);
                             f2 = 1.0f;
-                            arrayList.add(ObjectAnimator.ofFloat(this.v0, (Property<lq8, Float>) View.ALPHA, 1.0f));
+                            arrayList.add(ObjectAnimator.ofFloat(this.v0, (Property<at8, Float>) View.ALPHA, 1.0f));
                         } else {
                             f2 = 1.0f;
-                            lq8Var2.setAlpha(1.0f);
+                            at8Var2.setAlpha(1.0f);
                             this.v0.setFragmentTransitionProgress(0.0f);
                             arrayList.add(ObjectAnimator.ofFloat(this.v0, "fragmentTransitionProgress", 1.0f));
                         }
                     } else {
                         f2 = 1.0f;
                     }
-                    gu8 gu8Var = this.w0;
-                    if (gu8Var != null) {
-                        gu8Var.setAlpha(0.0f);
-                        arrayList.add(ObjectAnimator.ofFloat(this.w0, (Property<gu8, Float>) View.ALPHA, f2));
+                    ww8 ww8Var = this.w0;
+                    if (ww8Var != null) {
+                        ww8Var.setAlpha(0.0f);
+                        arrayList.add(ObjectAnimator.ofFloat(this.w0, (Property<ww8, Float>) View.ALPHA, f2));
                     }
                     if (this.i0.getTag() != null) {
                         arrayList.add(ObjectAnimator.ofFloat(this.i0, (Property<ImageView, Float>) View.ALPHA, 1.0f, 0.0f));
@@ -10168,15 +10480,15 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                     }
                     if (this.M0 && (this.f1 != j2 || z3)) {
                         this.Q0.setAlpha(0.0f);
-                        arrayList.add(ObjectAnimator.ofFloat(this.Q0, (Property<sla, Float>) View.ALPHA, 1.0f));
+                        arrayList.add(ObjectAnimator.ofFloat(this.Q0, (Property<moa, Float>) View.ALPHA, 1.0f));
                     }
                     if (this.N0) {
                         this.R0.setAlpha(0.0f);
-                        arrayList.add(ObjectAnimator.ofFloat(this.R0, (Property<sla, Float>) View.ALPHA, 1.0f));
+                        arrayList.add(ObjectAnimator.ofFloat(this.R0, (Property<moa, Float>) View.ALPHA, 1.0f));
                     }
                     if (this.O0) {
                         this.S0.setAlpha(0.0f);
-                        arrayList.add(ObjectAnimator.ofFloat(this.S0, (Property<sla, Float>) View.ALPHA, 1.0f));
+                        arrayList.add(ObjectAnimator.ofFloat(this.S0, (Property<moa, Float>) View.ALPHA, 1.0f));
                     }
                     if (this.Y0.getTag() != null) {
                         this.Y0.setAlpha(0.0f);
@@ -10185,33 +10497,33 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                     } else {
                         f3 = 1.0f;
                     }
-                    iq8 iq8Var = this.f0;
-                    if (iq8Var != null) {
-                        iq8Var.setCrossfadeProgress(f3);
-                        arrayList.add(ObjectAnimator.ofFloat(this.f0, hr8.h0, 0.0f));
+                    xs8 xs8Var = this.f0;
+                    if (xs8Var != null) {
+                        xs8Var.setCrossfadeProgress(f3);
+                        arrayList.add(ObjectAnimator.ofFloat(this.f0, wt8.h0, 0.0f));
                     }
-                    kz1 kz1Var3 = this.m5;
-                    if (kz1Var3 != null) {
-                        f82 p = kz1Var3.p();
+                    j02 j02Var3 = this.r5;
+                    if (j02Var3 != null) {
+                        i92 p = j02Var3.p();
                         if (p != null) {
-                            b82 b82Var = p.e;
-                            uj3 uj3Var2 = this.l5;
-                            View C = (uj3Var2 == null || uj3Var2.getFragmentView() == null) ? this.m5.C() : this.l5.getFragmentView();
-                            RectF rectF = this.l6;
-                            this.k6 = yic.c(b82Var, C, rectF) ? rectF.left : 0.0f;
-                            if (p.getSubtitleTextView() instanceof ema) {
+                            e92 e92Var = p.e;
+                            bl3 bl3Var2 = this.q5;
+                            View C = (bl3Var2 == null || bl3Var2.getFragmentView() == null) ? this.r5.C() : this.q5.getFragmentView();
+                            RectF rectF = this.q6;
+                            this.p6 = amc.c(e92Var, C, rectF) ? rectF.left : 0.0f;
+                            if (p.getSubtitleTextView() instanceof yoa) {
                             }
                         }
-                        if (!p.T[0] && !r2(p)) {
+                        if (!p.T[0] && !t2(p)) {
                             z2 = false;
                             setAvatarAnimationProgress(0.0f);
                         }
                         View subtitleTextView = p.getSubtitleTextView();
-                        this.a5 = subtitleTextView;
-                        this.b5 = ((this.m5 instanceof zu1) || subtitleTextView == null) ? 0.0f : this.r.getPaddingLeft() - this.a5.getPaddingLeft();
+                        this.f5 = subtitleTextView;
+                        this.g5 = ((this.r5 instanceof zv1) || subtitleTextView == null) ? 0.0f : this.r.getPaddingLeft() - this.f5.getPaddingLeft();
                         this.Z.invalidate();
                         this.r.setAlpha(0.0f);
-                        arrayList.add(ObjectAnimator.ofFloat(this.r, (Property<kq8, Float>) View.ALPHA, 1.0f));
+                        arrayList.add(ObjectAnimator.ofFloat(this.r, (Property<zs8, Float>) View.ALPHA, 1.0f));
                         z2 = true;
                         setAvatarAnimationProgress(0.0f);
                     } else {
@@ -10219,40 +10531,40 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                     }
                     if (!z2) {
                         byte b3 = this.J1;
-                        kq8 kq8Var = this.r;
+                        zs8 zs8Var = this.r;
                         if (b3 == 2) {
-                            kq8Var.setAlpha(0.0f);
-                            arrayList.add(ObjectAnimator.ofFloat(this.r, (Property<kq8, Float>) View.ALPHA, 1.0f));
+                            zs8Var.setAlpha(0.0f);
+                            arrayList.add(ObjectAnimator.ofFloat(this.r, (Property<zs8, Float>) View.ALPHA, 1.0f));
                         } else {
-                            kq8Var.setAlpha(1.0f);
+                            zs8Var.setAlpha(1.0f);
                         }
                     }
                     animatorSet.playTogether(arrayList);
                 } else {
-                    s7Var = null;
+                    r7Var = null;
                     this.S1 = this.Q1;
                     ArrayList arrayList2 = new ArrayList();
                     arrayList2.add(ObjectAnimator.ofFloat(this, "avatarAnimationProgress", 1.0f, 0.0f));
-                    e29 e29Var2 = this.s;
-                    if (e29Var2 != null) {
-                        arrayList2.add(ObjectAnimator.ofFloat(e29Var2, (Property<e29, Float>) View.SCALE_X, 0.2f));
-                        arrayList2.add(ObjectAnimator.ofFloat(this.s, (Property<e29, Float>) View.SCALE_Y, 0.2f));
-                        arrayList2.add(ObjectAnimator.ofFloat(this.s, (Property<e29, Float>) View.ALPHA, 0.0f));
+                    t49 t49Var2 = this.s;
+                    if (t49Var2 != null) {
+                        arrayList2.add(ObjectAnimator.ofFloat(t49Var2, (Property<t49, Float>) View.SCALE_X, 0.2f));
+                        arrayList2.add(ObjectAnimator.ofFloat(this.s, (Property<t49, Float>) View.SCALE_Y, 0.2f));
+                        arrayList2.add(ObjectAnimator.ofFloat(this.s, (Property<t49, Float>) View.ALPHA, 0.0f));
                     }
                     if (this.J1 == 2) {
-                        arrayList2.add(ObjectAnimator.ofFloat(this.f, (Property<ns1, Float>) View.ALPHA, 0.0f));
+                        arrayList2.add(ObjectAnimator.ofFloat(this.f, (Property<nt1, Float>) View.ALPHA, 0.0f));
                     }
-                    lq8 lq8Var3 = this.v0;
-                    if (lq8Var3 != null) {
+                    at8 at8Var3 = this.v0;
+                    if (at8Var3 != null) {
                         if (this.i1 > 0) {
-                            arrayList2.add(ObjectAnimator.ofFloat(lq8Var3, (Property<lq8, Float>) View.ALPHA, 0.0f));
+                            arrayList2.add(ObjectAnimator.ofFloat(at8Var3, (Property<at8, Float>) View.ALPHA, 0.0f));
                         } else {
-                            arrayList2.add(ObjectAnimator.ofFloat(lq8Var3, "fragmentTransitionProgress", 0.0f));
+                            arrayList2.add(ObjectAnimator.ofFloat(at8Var3, "fragmentTransitionProgress", 0.0f));
                         }
                     }
-                    gu8 gu8Var2 = this.w0;
-                    if (gu8Var2 != null) {
-                        arrayList2.add(ObjectAnimator.ofFloat(gu8Var2, (Property<gu8, Float>) View.ALPHA, 0.0f));
+                    ww8 ww8Var2 = this.w0;
+                    if (ww8Var2 != null) {
+                        arrayList2.add(ObjectAnimator.ofFloat(ww8Var2, (Property<ww8, Float>) View.ALPHA, 0.0f));
                     }
                     if (this.i0.getTag() != null) {
                         this.i0.setAlpha(0.0f);
@@ -10280,88 +10592,88 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                     }
                     if (this.M0 && (this.f1 != 0 || z3)) {
                         this.Q0.setAlpha(1.0f);
-                        arrayList2.add(ObjectAnimator.ofFloat(this.Q0, (Property<sla, Float>) View.ALPHA, 0.0f));
+                        arrayList2.add(ObjectAnimator.ofFloat(this.Q0, (Property<moa, Float>) View.ALPHA, 0.0f));
                     }
                     if (this.N0) {
                         this.R0.setAlpha(1.0f);
-                        arrayList2.add(ObjectAnimator.ofFloat(this.R0, (Property<sla, Float>) View.ALPHA, 0.0f));
+                        arrayList2.add(ObjectAnimator.ofFloat(this.R0, (Property<moa, Float>) View.ALPHA, 0.0f));
                     }
                     if (this.O0) {
                         this.S0.setAlpha(1.0f);
-                        arrayList2.add(ObjectAnimator.ofFloat(this.S0, (Property<sla, Float>) View.ALPHA, 0.0f));
+                        arrayList2.add(ObjectAnimator.ofFloat(this.S0, (Property<moa, Float>) View.ALPHA, 0.0f));
                     }
                     ImageView imageView6 = this.Y0;
                     if (imageView6 != null) {
                         arrayList2.add(ObjectAnimator.ofFloat(imageView6, (Property<ImageView, Float>) View.ALPHA, imageView6.getAlpha(), 0.0f));
                     }
-                    iq8 iq8Var2 = this.f0;
-                    if (iq8Var2 != null) {
-                        arrayList2.add(ObjectAnimator.ofFloat(iq8Var2, hr8.h0, 1.0f));
+                    xs8 xs8Var2 = this.f0;
+                    if (xs8Var2 != null) {
+                        arrayList2.add(ObjectAnimator.ofFloat(xs8Var2, wt8.h0, 1.0f));
                     }
                     org.telegram.ui.ActionBar.e eVar = this.parentLayout.getFragmentStack().size() > 1 ? (org.telegram.ui.ActionBar.e) this.parentLayout.getFragmentStack().get(this.parentLayout.getFragmentStack().size() - 2) : null;
-                    if (eVar instanceof zu1) {
-                        zu1 zu1Var = (zu1) eVar;
-                        qq1 qq1Var = zu1Var.p1;
-                        hl.K(qq1Var, new sa8(this, qq1Var, zu1Var, (byte) 7));
-                        View subtitleTextView2 = qq1Var.getSubtitleTextView();
-                        if (((subtitleTextView2 instanceof ema) && ((ema) subtitleTextView2).getLeftDrawable() != null) || qq1Var.T[0] || r2(qq1Var)) {
-                            this.a5 = qq1Var.getSubtitleTextView();
+                    if (eVar instanceof zv1) {
+                        zv1 zv1Var = (zv1) eVar;
+                        qr1 qr1Var = zv1Var.p1;
+                        hm.K(qr1Var, new bd8(this, qr1Var, zv1Var, (byte) 7));
+                        View subtitleTextView2 = qr1Var.getSubtitleTextView();
+                        if (((subtitleTextView2 instanceof yoa) && ((yoa) subtitleTextView2).getLeftDrawable() != null) || qr1Var.T[0] || t2(qr1Var)) {
+                            this.f5 = qr1Var.getSubtitleTextView();
                             this.Z.invalidate();
-                            arrayList2.add(ObjectAnimator.ofFloat(this.r, (Property<kq8, Float>) View.ALPHA, 0.0f));
+                            arrayList2.add(ObjectAnimator.ofFloat(this.r, (Property<zs8, Float>) View.ALPHA, 0.0f));
                             animatorSet.playTogether(arrayList2);
-                            ns8Var = this.G6;
-                            if (ns8Var != null) {
-                                ns8Var.animate().alpha(0.0f).setDuration(200L).setInterpolator(k43.h).start();
+                            cv8Var = this.L6;
+                            if (cv8Var != null) {
+                                cv8Var.animate().alpha(0.0f).setDuration(200L).setInterpolator(r53.h).start();
                             }
                         }
                         if (this.J1 == 2) {
-                            arrayList2.add(ObjectAnimator.ofFloat(this.r, (Property<kq8, Float>) View.ALPHA, 0.0f));
+                            arrayList2.add(ObjectAnimator.ofFloat(this.r, (Property<zs8, Float>) View.ALPHA, 0.0f));
                         }
                         animatorSet.playTogether(arrayList2);
-                        ns8Var = this.G6;
-                        if (ns8Var != null) {
+                        cv8Var = this.L6;
+                        if (cv8Var != null) {
                         }
                     } else {
-                        kz1 kz1Var4 = this.m5;
-                        if (kz1Var4 != null && kz1Var4.p() != null) {
-                            f82 p2 = this.m5.p();
-                            hl.K(p2, new ep8(this, p2, (byte) 4));
-                            if (r2(p2)) {
+                        j02 j02Var4 = this.r5;
+                        if (j02Var4 != null && j02Var4.p() != null) {
+                            i92 p2 = this.r5.p();
+                            hm.K(p2, new lr8(this, p2, (byte) 6));
+                            if (t2(p2)) {
                                 View subtitleTextView3 = p2.getSubtitleTextView();
-                                this.a5 = subtitleTextView3;
-                                this.b5 = ((this.m5 instanceof zu1) || subtitleTextView3 == null) ? 0.0f : this.r.getPaddingLeft() - this.a5.getPaddingLeft();
+                                this.f5 = subtitleTextView3;
+                                this.g5 = ((this.r5 instanceof zv1) || subtitleTextView3 == null) ? 0.0f : this.r.getPaddingLeft() - this.f5.getPaddingLeft();
                                 this.Z.invalidate();
-                                arrayList2.add(ObjectAnimator.ofFloat(this.r, (Property<kq8, Float>) View.ALPHA, 0.0f));
+                                arrayList2.add(ObjectAnimator.ofFloat(this.r, (Property<zs8, Float>) View.ALPHA, 0.0f));
                                 animatorSet.playTogether(arrayList2);
-                                ns8Var = this.G6;
-                                if (ns8Var != null) {
+                                cv8Var = this.L6;
+                                if (cv8Var != null) {
                                 }
                             }
                         }
                         if (this.J1 == 2) {
                         }
                         animatorSet.playTogether(arrayList2);
-                        ns8Var = this.G6;
-                        if (ns8Var != null) {
+                        cv8Var = this.L6;
+                        if (cv8Var != null) {
                         }
                     }
                 }
                 ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new op8(this, b));
+                ofFloat.addUpdateListener(new ds8(this, b));
                 animatorSet.playTogether(ofFloat);
-                if (this.P0 == null || (obj = this.m5) == null || (s6Var = ((org.telegram.ui.ActionBar.e) obj).getActionBar().F) == null || (j = s6Var.j(32)) == null || j.getVisibility() != 0) {
-                    s7Var2 = s7Var;
+                if (this.P0 == null || (obj = this.r5) == null || (r6Var = ((org.telegram.ui.ActionBar.e) obj).getActionBar().F) == null || (j = r6Var.j(32)) == null || j.getVisibility() != 0) {
+                    r7Var2 = r7Var;
                 } else {
                     j.setAlpha(0.0f);
                     if (z) {
                         this.P0.setVisibility(0);
                     }
                     this.P0.setTag(j);
-                    s7Var2 = j;
+                    r7Var2 = j;
                 }
-                animatorSet.addListener(new wa2((Object) this, (Object) aVar, (View) s7Var2, (Object) runnable, (byte) 3));
-                animatorSet.setInterpolator(this.J1 == 2 ? k43.f : new DecelerateInterpolator());
-                hl.d3(new at(animatorSet, (byte) 1), 50L);
+                animatorSet.addListener(new ac2((Object) this, (Object) aVar, (View) r7Var2, (Object) runnable, (byte) 3));
+                animatorSet.setInterpolator(this.J1 == 2 ? r53.f : new DecelerateInterpolator());
+                hm.d3(new au(animatorSet, (byte) 1), 50L);
                 return animatorSet;
             }
         }
@@ -10370,26 +10682,27 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onDialogDismiss(Dialog dialog) {
-        zp8 zp8Var = this.a;
-        if (zp8Var != null) {
-            zp8Var.i1();
+        os8 os8Var = this.a;
+        if (os8Var != null) {
+            os8Var.j1();
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0311  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x03d5  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x03e2  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x044c  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x045a  */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x0453  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x030e  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x039b  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x03ef  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x03fc  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x0467  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x0475  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x046e  */
     @Override // org.telegram.ui.ActionBar.e
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean onFragmentCreate() {
         long e;
-        wia wiaVar;
-        wr8 wr8Var;
+        rla rlaVar;
+        lu8 lu8Var;
         this.e1 = this.arguments.getLong("user_id", 0L);
         this.f1 = this.arguments.getLong("chat_id", 0L);
         this.g1 = this.arguments.getLong("topic_id", 0L);
@@ -10397,12 +10710,12 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         this.r1 = this.arguments.getBoolean("similar", false);
         this.q1 = this.g1 != 0;
         this.E1 = this.arguments.getLong("ban_chat_id", 0L);
-        this.e5 = this.arguments.getInt("report_reaction_message_id", 0);
-        this.f5 = this.arguments.getLong("report_reaction_from_dialog_id", 0L);
-        this.h5 = this.arguments.getBoolean("show_add_to_contacts", true);
-        this.i5 = f78.h(this.arguments.getString("vcard_phone"), false);
-        this.j5 = this.arguments.getString("vcard_first_name");
-        this.k5 = this.arguments.getString("vcard_last_name");
+        this.j5 = this.arguments.getInt("report_reaction_message_id", 0);
+        this.k5 = this.arguments.getLong("report_reaction_from_dialog_id", 0L);
+        this.m5 = this.arguments.getBoolean("show_add_to_contacts", true);
+        this.n5 = o98.h(this.arguments.getString("vcard_phone"), false);
+        this.o5 = this.arguments.getString("vcard_first_name");
+        this.p5 = this.arguments.getString("vcard_last_name");
         this.l1 = this.arguments.getBoolean("reportSpam", false);
         this.s1 = this.arguments.getBoolean("my_profile", false);
         this.t1 = this.arguments.getBoolean("open_gifts", false);
@@ -10419,98 +10732,100 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                 this.o1 = true;
             }
         }
-        byte b = 5;
         if (this.e1 == 0) {
             if (this.f1 != 0) {
-                TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(this.f1));
-                this.F2 = M0;
-                if (M0 == null) {
+                TLRPC.Chat N0 = getMessagesController().N0(Long.valueOf(this.f1));
+                this.F2 = N0;
+                if (N0 == null) {
                     CountDownLatch countDownLatch = new CountDownLatch(1);
-                    getMessagesStorage().a.c(new ep8(this, countDownLatch, b));
+                    getMessagesStorage().a.c(new lr8(this, countDownLatch, (byte) 7));
                     try {
                         countDownLatch.await();
                     } catch (Exception e2) {
-                        cc4.g(e2, true);
+                        fd4.g(e2, true);
                     }
                     if (this.F2 != null) {
-                        getMessagesController().a4(this.F2, true);
+                        getMessagesController().b4(this.F2, true);
                     }
                 }
-                c34 c34Var = this.Y1;
-                if (c34Var != null) {
-                    c34Var.i();
+                h44 h44Var = this.Y1;
+                if (h44Var != null) {
+                    h44Var.i();
                 }
                 if (this.F2.megagroup) {
-                    a2(true);
+                    b2(true);
                 } else {
                     this.C1 = null;
                 }
-                getNotificationCenter().b(this, jn7.T);
-                getNotificationCenter().b(this, jn7.g1);
-                getNotificationCenter().b(this, jn7.w2);
-                getNotificationCenter().b(this, jn7.b1);
-                getNotificationCenter().b(this, jn7.r3);
-                jn7.e().b(this, jn7.E5);
+                getNotificationCenter().b(this, op7.T);
+                getNotificationCenter().b(this, op7.g1);
+                getNotificationCenter().b(this, op7.v2);
+                getNotificationCenter().b(this, op7.b1);
+                getNotificationCenter().b(this, op7.q3);
+                op7.e().b(this, op7.E5);
                 this.D2 = new ArrayList();
-                c4(true);
+                f4(true);
                 if (this.v2 == null) {
-                    this.v2 = getMessagesController().N0(this.f1);
+                    this.v2 = getMessagesController().O0(this.f1);
                 }
-                if (xc2.T(this.F2)) {
-                    getMessagesController().e3(this.classGuid, this.f1, true);
+                if (de2.T(this.F2)) {
+                    getMessagesController().f3(this.classGuid, this.f1, true);
                 } else if (this.v2 == null) {
                     this.v2 = getMessagesStorage().F0(this.f1, false, null, false, false, 0);
                 }
-                P3();
+                S3();
                 e = getUserConfig().e();
                 if (this.e1 != e) {
                 }
                 this.s1 = true;
-                wiaVar = this.R;
-                if (wiaVar != null) {
-                    wiaVar.b(this);
+                rlaVar = this.R;
+                if (rlaVar != null) {
+                    rlaVar.b(this);
                     this.R = null;
-                    wiaVar = null;
+                    rlaVar = null;
                 }
-                if (wiaVar == null) {
+                if (rlaVar == null) {
                 }
-                wiaVar.y.add(this);
+                rlaVar.y.add(this);
                 getNotificationCenter().b(this, 2);
                 getNotificationCenter().b(this, 1);
-                getNotificationCenter().b(this, jn7.s);
-                getNotificationCenter().b(this, jn7.u);
-                getNotificationCenter().b(this, jn7.t5);
-                getNotificationCenter().b(this, jn7.D1);
-                getNotificationCenter().b(this, jn7.c0);
-                getNotificationCenter().b(this, jn7.y5);
-                getNotificationCenter().b(this, jn7.I5);
-                getNotificationCenter().b(this, jn7.k3);
-                getNotificationCenter().b(this, jn7.i5);
-                getNotificationCenter().b(this, jn7.A3);
-                getNotificationCenter().b(this, jn7.E3);
-                getNotificationCenter().b(this, jn7.F3);
-                getNotificationCenter().b(this, jn7.y1);
-                getNotificationCenter().b(this, jn7.h3);
-                getNotificationCenter().b(this, jn7.I3);
-                getNotificationCenter().b(this, jn7.Y3);
-                getNotificationCenter().b(this, jn7.Z3);
-                jn7.e().b(this, jn7.l4);
-                f4();
-                wr8Var = this.d;
-                if (wr8Var != null) {
+                getNotificationCenter().b(this, op7.s);
+                getNotificationCenter().b(this, op7.u);
+                getNotificationCenter().b(this, op7.t5);
+                getNotificationCenter().b(this, op7.D1);
+                getNotificationCenter().b(this, op7.c0);
+                getNotificationCenter().b(this, op7.y5);
+                getNotificationCenter().b(this, op7.I5);
+                getNotificationCenter().b(this, op7.j3);
+                getNotificationCenter().b(this, op7.i5);
+                getNotificationCenter().b(this, op7.z3);
+                getNotificationCenter().b(this, op7.D3);
+                getNotificationCenter().b(this, op7.b4);
+                if (r2()) {
+                }
+                getNotificationCenter().b(this, op7.E3);
+                getNotificationCenter().b(this, op7.y1);
+                getNotificationCenter().b(this, op7.g3);
+                getNotificationCenter().b(this, op7.H3);
+                getNotificationCenter().b(this, op7.X3);
+                getNotificationCenter().b(this, op7.Y3);
+                op7.e().b(this, op7.l4);
+                i4();
+                lu8Var = this.d;
+                if (lu8Var != null) {
                 }
                 if (this.arguments.containsKey("preload_messages")) {
                 }
                 if (this.e1 != 0) {
-                    getConnectionsManager().sendRequest(new TL_account.getPassword(), new mp8(this, b));
+                    getConnectionsManager().sendRequest(new TL_account.getPassword(), new bs8(this, (byte) 5));
                 }
-                setBulletinDelegate(new t10(this, (byte) 17));
+                setBulletinDelegate(new s20(this, (byte) 17));
                 if (this.e1 != 0) {
-                    getMessagesController().R0(null);
+                    getMessagesController().S0(null);
                 }
-                n3();
-                this.N6 = !this.J0 ? hl.L(72.0f) : 0;
-                this.O6 = this.J0 ? hl.L(64.0f) : 0;
+                q3();
+                this.S6 = !this.J0 ? hm.L(72.0f) : 0;
+                this.T6 = this.J0 ? hm.L(64.0f) : 0;
                 return true;
             }
             return false;
@@ -10518,97 +10833,103 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         long j = this.arguments.getLong("dialog_id", 0L);
         this.i1 = j;
         if (j != 0) {
-            this.E2 = getMessagesController().a1(Integer.valueOf((int) (this.i1 & 4294967295L)));
+            this.E2 = getMessagesController().b1(Integer.valueOf((int) (this.i1 & 4294967295L)));
         }
-        c34 c34Var2 = this.Y1;
-        if (c34Var2 != null) {
-            c34Var2.i();
+        h44 h44Var2 = this.Y1;
+        if (h44Var2 != null) {
+            h44Var2.i();
         }
-        TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.e1));
-        if (X1 != null) {
-            getNotificationCenter().b(this, jn7.N);
-            getNotificationCenter().b(this, jn7.s1);
-            getNotificationCenter().b(this, jn7.a0);
-            getNotificationCenter().b(this, jn7.Y);
-            getNotificationCenter().b(this, jn7.g0);
-            getNotificationCenter().b(this, jn7.D0);
-            getNotificationCenter().b(this, jn7.E0);
-            getNotificationCenter().b(this, jn7.k0);
-            jn7.e().b(this, jn7.A4);
+        TLRPC.User Y1 = getMessagesController().Y1(Long.valueOf(this.e1));
+        if (Y1 != null) {
+            getNotificationCenter().b(this, op7.N);
+            getNotificationCenter().b(this, op7.s1);
+            getNotificationCenter().b(this, op7.a0);
+            getNotificationCenter().b(this, op7.Y);
+            getNotificationCenter().b(this, op7.g0);
+            getNotificationCenter().b(this, op7.D0);
+            getNotificationCenter().b(this, op7.E0);
+            getNotificationCenter().b(this, op7.k0);
+            op7.e().b(this, op7.A4);
             this.k1 = getMessagesController().x0.indexOfKey(this.e1) >= 0;
-            if (X1.bot) {
+            if (Y1.bot) {
                 this.s2 = true;
-                ls6 mediaDataController = getMediaDataController();
-                long j2 = X1.id;
-                mediaDataController.I0(j2, j2, true, this.classGuid, null);
+                iu6 mediaDataController = getMediaDataController();
+                long j2 = Y1.id;
+                mediaDataController.J0(j2, j2, true, this.classGuid, null);
             }
-            this.w2 = getMessagesController().Y1(this.e1);
-            getMessagesController().f3(getMessagesController().X1(Long.valueOf(this.e1)), this.classGuid, true, null);
+            this.w2 = getMessagesController().Z1(this.e1);
+            getMessagesController().g3(getMessagesController().Y1(Long.valueOf(this.e1)), this.classGuid, true, null);
             this.C1 = null;
-            if (lbc.D(X1)) {
-                zn5 zn5Var = new zn5(0, true, true);
-                this.r0 = zn5Var;
-                zn5Var.I = true;
-                zn5Var.a = this;
-                zn5Var.b = this;
+            if (nec.D(Y1)) {
+                up5 up5Var = new up5(0, true, true);
+                this.r0 = up5Var;
+                up5Var.I = true;
+                up5Var.a = this;
+                up5Var.b = this;
                 getMediaDataController().z();
-                getMessagesController().l3();
-                getMessagesController().o3(this.classGuid, getUserConfig().f(), true);
+                getMessagesController().m3();
+                getMessagesController().p3(this.classGuid, getUserConfig().f(), true);
             }
-            this.c5 = this.arguments.getInt("actionBarColor", 0);
+            this.h5 = this.arguments.getInt("actionBarColor", 0);
             e = getUserConfig().e();
             if ((this.e1 != e || this.i1 == e) && !this.s1) {
                 this.s1 = true;
             }
-            wiaVar = this.R;
-            if (wiaVar != null && wiaVar.s != this.g1) {
-                wiaVar.b(this);
+            rlaVar = this.R;
+            if (rlaVar != null && rlaVar.s != this.g1) {
+                rlaVar.b(this);
                 this.R = null;
-                wiaVar = null;
+                rlaVar = null;
             }
-            if (wiaVar == null) {
-                wiaVar = new wia(this);
-                this.R = wiaVar;
+            if (rlaVar == null) {
+                rlaVar = new rla(this);
+                this.R = rlaVar;
             }
-            wiaVar.y.add(this);
+            rlaVar.y.add(this);
             getNotificationCenter().b(this, 2);
             getNotificationCenter().b(this, 1);
-            getNotificationCenter().b(this, jn7.s);
-            getNotificationCenter().b(this, jn7.u);
-            getNotificationCenter().b(this, jn7.t5);
-            getNotificationCenter().b(this, jn7.D1);
-            getNotificationCenter().b(this, jn7.c0);
-            getNotificationCenter().b(this, jn7.y5);
-            getNotificationCenter().b(this, jn7.I5);
-            getNotificationCenter().b(this, jn7.k3);
-            getNotificationCenter().b(this, jn7.i5);
-            getNotificationCenter().b(this, jn7.A3);
-            getNotificationCenter().b(this, jn7.E3);
-            getNotificationCenter().b(this, jn7.F3);
-            getNotificationCenter().b(this, jn7.y1);
-            getNotificationCenter().b(this, jn7.h3);
-            getNotificationCenter().b(this, jn7.I3);
-            getNotificationCenter().b(this, jn7.Y3);
-            getNotificationCenter().b(this, jn7.Z3);
-            jn7.e().b(this, jn7.l4);
-            f4();
-            wr8Var = this.d;
-            if (wr8Var != null) {
-                wr8Var.f();
+            getNotificationCenter().b(this, op7.s);
+            getNotificationCenter().b(this, op7.u);
+            getNotificationCenter().b(this, op7.t5);
+            getNotificationCenter().b(this, op7.D1);
+            getNotificationCenter().b(this, op7.c0);
+            getNotificationCenter().b(this, op7.y5);
+            getNotificationCenter().b(this, op7.I5);
+            getNotificationCenter().b(this, op7.j3);
+            getNotificationCenter().b(this, op7.i5);
+            getNotificationCenter().b(this, op7.z3);
+            getNotificationCenter().b(this, op7.D3);
+            getNotificationCenter().b(this, op7.b4);
+            if (r2()) {
+                nc D0 = getMessagesController().D0();
+                D0.g();
+                D0.h();
+            }
+            getNotificationCenter().b(this, op7.E3);
+            getNotificationCenter().b(this, op7.y1);
+            getNotificationCenter().b(this, op7.g3);
+            getNotificationCenter().b(this, op7.H3);
+            getNotificationCenter().b(this, op7.X3);
+            getNotificationCenter().b(this, op7.Y3);
+            op7.e().b(this, op7.l4);
+            i4();
+            lu8Var = this.d;
+            if (lu8Var != null) {
+                lu8Var.f();
             }
             if (this.arguments.containsKey("preload_messages")) {
                 getMessagesController().r0(this.e1, 0, null);
             }
-            if (this.e1 != 0 && lbc.D(getMessagesController().X1(Long.valueOf(this.e1)))) {
-                getConnectionsManager().sendRequest(new TL_account.getPassword(), new mp8(this, b));
+            if (this.e1 != 0 && nec.D(getMessagesController().Y1(Long.valueOf(this.e1)))) {
+                getConnectionsManager().sendRequest(new TL_account.getPassword(), new bs8(this, (byte) 5));
             }
-            setBulletinDelegate(new t10(this, (byte) 17));
-            if (this.e1 != 0 && lbc.D(getMessagesController().X1(Long.valueOf(this.e1))) && !this.s1) {
-                getMessagesController().R0(null);
+            setBulletinDelegate(new s20(this, (byte) 17));
+            if (this.e1 != 0 && nec.D(getMessagesController().Y1(Long.valueOf(this.e1))) && !this.s1) {
+                getMessagesController().S0(null);
             }
-            n3();
-            this.N6 = !this.J0 ? hl.L(72.0f) : 0;
-            this.O6 = this.J0 ? hl.L(64.0f) : 0;
+            q3();
+            this.S6 = !this.J0 ? hm.L(72.0f) : 0;
+            this.T6 = this.J0 ? hm.L(64.0f) : 0;
             return true;
         }
         return false;
@@ -10617,114 +10938,115 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
     @Override // org.telegram.ui.ActionBar.e
     public void onFragmentDestroy() {
         super.onFragmentDestroy();
-        gr8 gr8Var = this.O;
-        if (gr8Var != null) {
-            gr8Var.L0();
+        vt8 vt8Var = this.O;
+        if (vt8Var != null) {
+            vt8Var.L0();
         }
-        wia wiaVar = this.R;
-        if (wiaVar != null) {
-            wiaVar.b(this);
+        rla rlaVar = this.R;
+        if (rlaVar != null) {
+            rlaVar.b(this);
         }
-        wia wiaVar2 = this.R;
-        if (wiaVar2 != null) {
-            wiaVar2.y.remove(this);
+        rla rlaVar2 = this.R;
+        if (rlaVar2 != null) {
+            rlaVar2.y.remove(this);
         }
         getNotificationCenter().n(this, 2);
-        getNotificationCenter().n(this, jn7.s);
-        getNotificationCenter().n(this, jn7.u);
+        getNotificationCenter().n(this, op7.s);
+        getNotificationCenter().n(this, op7.u);
         getNotificationCenter().n(this, 1);
-        getNotificationCenter().n(this, jn7.t5);
-        getNotificationCenter().n(this, jn7.D1);
-        getNotificationCenter().n(this, jn7.c0);
-        getNotificationCenter().n(this, jn7.y5);
-        getNotificationCenter().n(this, jn7.I5);
-        getNotificationCenter().n(this, jn7.k3);
-        getNotificationCenter().n(this, jn7.i5);
-        getNotificationCenter().n(this, jn7.A3);
-        getNotificationCenter().n(this, jn7.E3);
-        getNotificationCenter().n(this, jn7.F3);
-        getNotificationCenter().n(this, jn7.y1);
-        getNotificationCenter().n(this, jn7.h3);
-        getNotificationCenter().n(this, jn7.I3);
-        getNotificationCenter().n(this, jn7.Y3);
-        getNotificationCenter().n(this, jn7.Z3);
-        jn7.e().n(this, jn7.l4);
-        jq8 jq8Var = this.o0;
-        if (jq8Var != null) {
-            jq8Var.K();
+        getNotificationCenter().n(this, op7.t5);
+        getNotificationCenter().n(this, op7.D1);
+        getNotificationCenter().n(this, op7.c0);
+        getNotificationCenter().n(this, op7.y5);
+        getNotificationCenter().n(this, op7.I5);
+        getNotificationCenter().n(this, op7.j3);
+        getNotificationCenter().n(this, op7.i5);
+        getNotificationCenter().n(this, op7.z3);
+        getNotificationCenter().n(this, op7.D3);
+        getNotificationCenter().n(this, op7.b4);
+        getNotificationCenter().n(this, op7.E3);
+        getNotificationCenter().n(this, op7.y1);
+        getNotificationCenter().n(this, op7.g3);
+        getNotificationCenter().n(this, op7.H3);
+        getNotificationCenter().n(this, op7.X3);
+        getNotificationCenter().n(this, op7.Y3);
+        op7.e().n(this, op7.l4);
+        ys8 ys8Var = this.o0;
+        if (ys8Var != null) {
+            ys8Var.K();
         }
-        ws8 ws8Var = this.n0;
-        if (ws8Var != null) {
-            ws8Var.c();
+        lv8 lv8Var = this.n0;
+        if (lv8Var != null) {
+            lv8Var.c();
         }
-        this.f6 = null;
+        this.k6 = null;
         if (this.e1 != 0) {
-            getNotificationCenter().n(this, jn7.s1);
-            getNotificationCenter().n(this, jn7.N);
-            getNotificationCenter().n(this, jn7.a0);
-            getNotificationCenter().n(this, jn7.Y);
-            getNotificationCenter().n(this, jn7.g0);
-            getNotificationCenter().n(this, jn7.D0);
-            getNotificationCenter().n(this, jn7.E0);
-            getNotificationCenter().n(this, jn7.k0);
-            jn7.e().n(this, jn7.A4);
+            getNotificationCenter().n(this, op7.s1);
+            getNotificationCenter().n(this, op7.N);
+            getNotificationCenter().n(this, op7.a0);
+            getNotificationCenter().n(this, op7.Y);
+            getNotificationCenter().n(this, op7.g0);
+            getNotificationCenter().n(this, op7.D0);
+            getNotificationCenter().n(this, op7.E0);
+            getNotificationCenter().n(this, op7.k0);
+            op7.e().n(this, op7.A4);
             getMessagesController().h1.remove(Long.valueOf(this.e1));
         } else if (this.f1 != 0) {
-            jn7.e().n(this, jn7.E5);
-            getNotificationCenter().n(this, jn7.r3);
-            getNotificationCenter().n(this, jn7.T);
-            getNotificationCenter().n(this, jn7.g1);
-            getNotificationCenter().n(this, jn7.w2);
-            getNotificationCenter().n(this, jn7.b1);
+            op7.e().n(this, op7.E5);
+            getNotificationCenter().n(this, op7.q3);
+            getNotificationCenter().n(this, op7.T);
+            getNotificationCenter().n(this, op7.g1);
+            getNotificationCenter().n(this, op7.v2);
+            getNotificationCenter().n(this, op7.b1);
         }
-        iq8 iq8Var = this.f0;
-        if (iq8Var != null) {
-            iq8Var.setImageDrawable(null);
+        xs8 xs8Var = this.f0;
+        if (xs8Var != null) {
+            xs8Var.setImageDrawable(null);
         }
-        zn5 zn5Var = this.r0;
-        if (zn5Var != null) {
-            zn5Var.c();
+        up5 up5Var = this.r0;
+        if (up5Var != null) {
+            up5Var.c();
         }
-        nq8 nq8Var = this.Z4;
-        if (nq8Var != null) {
-            nq8Var.b();
+        ct8 ct8Var = this.e5;
+        if (ct8Var != null) {
+            ct8Var.c();
         }
-        ks8 ks8Var = this.z2;
-        if (ks8Var != null && this.y2) {
-            ks8Var.b(true);
+        zu8 zu8Var = this.z2;
+        if (zu8Var != null && this.y2) {
+            zu8Var.b(true);
             this.z2 = null;
         }
-        j61 j61Var = this.D5;
-        if (j61Var != null) {
-            this.D5 = null;
-            hl.c3(j61Var);
+        j71 j71Var = this.I5;
+        if (j71Var != null) {
+            this.I5 = null;
+            hm.c3(j71Var);
         }
         setBulletinDelegate(null);
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onPause() {
-        mha mhaVar;
+        hka hkaVar;
         super.onPause();
         UndoView undoView = this.M;
         if (undoView != null) {
             undoView.d(0, true);
         }
-        zn5 zn5Var = this.r0;
-        if (zn5Var != null) {
-            zn5Var.i();
+        up5 up5Var = this.r0;
+        if (up5Var != null) {
+            up5Var.i();
         }
-        c34 c34Var = this.Y1;
-        if (c34Var != null) {
-            c34Var.g();
+        h44 h44Var = this.Y1;
+        if (h44Var != null) {
+            h44Var.g();
         }
-        gr8 gr8Var = this.O;
-        if (gr8Var == null || (mhaVar = gr8Var.W) == null) {
+        vt8 vt8Var = this.O;
+        if (vt8Var == null || (hkaVar = vt8Var.W) == null) {
             return;
         }
-        mhaVar.e = false;
-        if (mhaVar.c != null) {
-            mhaVar.a.onPause();
+        hkaVar.e = false;
+        if (hkaVar.c != null) {
+            hkaVar.a.onPause();
         }
     }
 
@@ -10732,9 +11054,9 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
     public final void onRequestPermissionsResultFragment(int i, String[] strArr, int[] iArr) {
         boolean z;
         boolean z2;
-        zn5 zn5Var = this.r0;
-        if (zn5Var != null) {
-            zn5Var.j(i, strArr, iArr);
+        up5 up5Var = this.r0;
+        if (up5Var != null) {
+            up5Var.j(i, strArr, iArr);
         }
         if (i != 101 && i != 102) {
             if (i != 103 || this.F2 == null) {
@@ -10754,15 +11076,15 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                 }
             }
             if (iArr.length <= 0 || !z2) {
-                xkc.h(getParentActivity(), null, i);
+                aoc.h(getParentActivity(), null, i);
                 return;
             } else {
-                xkc.l(this.F2, null, getMessagesController().g1(this.f1, false, null) == null, null, getParentActivity(), this, getAccountInstance());
+                aoc.l(this.F2, null, getMessagesController().h1(this.f1, false, null) == null, null, getParentActivity(), this, getAccountInstance());
                 return;
             }
         }
-        TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.e1));
-        if (X1 == null) {
+        TLRPC.User Y1 = getMessagesController().Y1(Long.valueOf(this.e1));
+        if (Y1 == null) {
             return;
         }
         int i3 = 0;
@@ -10779,106 +11101,106 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             }
         }
         if (iArr.length <= 0 || !z) {
-            xkc.h(getParentActivity(), null, i);
+            aoc.h(getParentActivity(), null, i);
             return;
         }
         boolean z3 = i == 102;
         TLRPC.UserFull userFull = this.w2;
-        xkc.m(X1, z3, userFull != null && userFull.video_calls_available, getParentActivity(), this.w2, getAccountInstance());
+        aoc.m(Y1, z3, userFull != null && userFull.video_calls_available, getParentActivity(), this.w2, getAccountInstance());
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onResume() {
-        TLRPC.User X1;
+        TLRPC.User Y1;
         tb tbVar;
         super.onResume();
-        gr8 gr8Var = this.O;
-        if (gr8Var != null) {
-            gr8Var.e1 = true;
-            lha lhaVar = gr8Var.K;
-            if (lhaVar != null) {
-                lhaVar.f();
+        vt8 vt8Var = this.O;
+        if (vt8Var != null) {
+            vt8Var.e1 = true;
+            gka gkaVar = vt8Var.K;
+            if (gkaVar != null) {
+                gkaVar.f();
             }
-            ria riaVar = gr8Var.N;
-            if (riaVar != null) {
-                riaVar.f();
+            mla mlaVar = vt8Var.N;
+            if (mlaVar != null) {
+                mlaVar.f();
             }
-            sia siaVar = gr8Var.M;
-            if (siaVar != null) {
-                siaVar.X(false);
+            nla nlaVar = vt8Var.M;
+            if (nlaVar != null) {
+                nlaVar.X(false);
             }
-            for (int i = 0; i < gr8Var.n0.length; i++) {
-                gr8Var.N(i);
+            for (int i = 0; i < vt8Var.n0.length; i++) {
+                vt8Var.N(i);
             }
-            mha mhaVar = gr8Var.W;
-            if (mhaVar != null) {
-                mhaVar.e = true;
-                if (mhaVar.c != null) {
-                    mhaVar.a.onResume();
+            hka hkaVar = vt8Var.W;
+            if (hkaVar != null) {
+                hkaVar.e = true;
+                if (hkaVar.c != null) {
+                    hkaVar.a.onResume();
                 }
             }
         }
-        p2();
-        wr8 wr8Var = this.d;
-        if (wr8Var != null) {
-            this.X4 = true;
-            wr8Var.f();
+        q2();
+        lu8 lu8Var = this.d;
+        if (lu8Var != null) {
+            this.c5 = true;
+            lu8Var.f();
         }
         if (!((ActionBarLayout) this.parentLayout).w() && (tbVar = this.U) != null && tbVar.getVisibility() == 0) {
             this.U.setVisibility(8);
             this.U.setBackground(null);
         }
-        zn5 zn5Var = this.r0;
-        if (zn5Var != null) {
-            zn5Var.k();
-            setParentActivityTitle(ob6.M0(2131745223, null));
+        up5 up5Var = this.r0;
+        if (up5Var != null) {
+            up5Var.k();
+            setParentActivityTitle(nd6.M0(2131745191, null));
         }
-        e4(true);
+        h4(true);
         View view = this.fragmentView;
         if (view != null) {
             view.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 10));
         }
-        ns1 ns1Var = this.f;
-        if (ns1Var != null) {
-            setParentActivityTitle(ns1Var.getText());
+        nt1 nt1Var = this.f;
+        if (nt1Var != null) {
+            setParentActivityTitle(nt1Var.getText());
         }
-        if (this.e1 != 0 && (X1 = getMessagesController().X1(Long.valueOf(this.e1))) != null && X1.photo == null && this.Q1 >= d2()) {
+        if (this.e1 != 0 && (Y1 = getMessagesController().Y1(Long.valueOf(this.e1))) != null && Y1.photo == null && this.Q1 >= e2()) {
             this.k2.cancel();
             float[] fArr = this.n2;
             fArr[0] = 1.0f;
             fArr[1] = 0.0f;
-            o3(1.0f);
+            r3(1.0f);
             this.o0.setVisibility(8);
-            this.Q1 = d2();
+            this.Q1 = e2();
             this.p2 = false;
-            this.c.g1(0, d2() - this.a.getPaddingTop());
+            this.c.g1(0, e2() - this.a.getPaddingTop());
         }
-        c34 c34Var = this.Y1;
-        if (c34Var != null) {
-            c34Var.a();
+        h44 h44Var = this.Y1;
+        if (h44Var != null) {
+            h44Var.a();
         }
-        Y3();
-        O2(false);
+        b4();
+        Q2(false);
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onThemeColorsChanged() {
         try {
             super.onThemeColorsChanged();
-            this.z0.setColor(aob.v0(aob.i6, this.A0));
-            G3();
-            j4();
-            B1();
+            this.z0.setColor(brb.v0(brb.i6, this.A0));
+            J3();
+            m4();
+            C1();
         } catch (Exception e) {
-            cc4.g(e, true);
+            fd4.g(e, true);
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        jla jlaVar;
-        if (z && (jlaVar = this.simpleActionBar) != null) {
-            jlaVar.setAlpha(1.0f);
+        eoa eoaVar;
+        if (z && (eoaVar = this.simpleActionBar) != null) {
+            eoaVar.setAlpha(1.0f);
         }
         if (z) {
             if (!z2) {
@@ -10886,33 +11208,33 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                 if (b != 0 && this.M1) {
                     if (b == 1) {
                         this.l2 = 0.0f;
-                        jva jvaVar = this.T;
-                        if (jvaVar != null) {
-                            jvaVar.setParentExpanded(0.0f);
+                        eya eyaVar = this.T;
+                        if (eyaVar != null) {
+                            eyaVar.setParentExpanded(0.0f);
                         }
-                        ap8 ap8Var = this.a0;
-                        if (ap8Var != null) {
-                            ap8Var.setParentExpanded(0.0f);
+                        pr8 pr8Var = this.a0;
+                        if (pr8Var != null) {
+                            pr8Var.setParentExpanded(0.0f);
                         }
-                        q3(0.0f);
-                        tu8 tu8Var = this.c0;
-                        if (tu8Var != null) {
-                            tu8Var.setParentExpanded(0.0f);
+                        t3(0.0f);
+                        jx8 jx8Var = this.c0;
+                        if (jx8Var != null) {
+                            jx8Var.setParentExpanded(0.0f);
                         }
                     }
                     this.G1 = false;
-                    G1();
+                    H1();
                     if (this.I1) {
-                        L1(true);
+                        M1(true);
                     }
                 }
-                if (!this.r5) {
-                    this.r5 = true;
-                    this.Y4 = true;
+                if (!this.w5) {
+                    this.w5 = true;
+                    this.d5 = true;
                     this.fragmentView.requestLayout();
                 }
             }
-            getNotificationCenter().j(this.T4);
+            getNotificationCenter().j(this.Y4);
             tb tbVar = this.U;
             if (tbVar != null && tbVar.getVisibility() == 0) {
                 this.U.setVisibility(8);
@@ -10920,7 +11242,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
             }
         }
         this.H1 = false;
-        I1();
+        J1();
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -10941,277 +11263,527 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
     @Override // org.telegram.ui.ActionBar.e
     public final void onTransitionAnimationStart(boolean z, boolean z2) {
         ImageView imageView;
-        ap8 ap8Var;
+        pr8 pr8Var;
         super.onTransitionAnimationStart(z, z2);
-        this.i6 = z;
-        if (z && (ap8Var = this.a0) != null) {
-            ArrayList arrayList = ap8Var.a;
-            if (ap8Var.F == 6) {
+        this.n6 = z;
+        if (z && (pr8Var = this.a0) != null) {
+            ArrayList arrayList = pr8Var.a;
+            if (pr8Var.F == 6) {
                 int size = arrayList.size();
                 for (int i = 0; i < size; i++) {
-                    xo8 xo8Var = (xo8) arrayList.get(i);
-                    b29 b29Var = xo8Var.k;
-                    if (b29Var != null) {
-                        if (xo8Var.a == 15) {
-                            b29Var.H(14);
+                    mr8 mr8Var = (mr8) arrayList.get(i);
+                    q49 q49Var = mr8Var.k;
+                    if (q49Var != null) {
+                        if (mr8Var.a == 15) {
+                            q49Var.H(14);
                         } else {
-                            b29Var.H(0);
+                            q49Var.H(0);
                         }
-                        xo8Var.k.start();
+                        mr8Var.k.start();
                     }
                 }
             }
         }
-        if (!z && (imageView = this.P0) != null && imageView.getTag() != null && (this.P0.getTag() instanceof s7)) {
-            ((s7) this.P0.getTag()).setAlpha(1.0f);
+        if (!z && (imageView = this.P0) != null && imageView.getTag() != null && (this.P0.getTag() instanceof r7)) {
+            ((r7) this.P0.getTag()).setAlpha(1.0f);
         }
         if (z ? !z2 : z2) {
             if (this.J1 != 0 && this.M1 && !this.q2) {
                 this.G1 = true;
                 if (!z) {
-                    float[] fArr = this.f6;
+                    float[] fArr = this.k6;
                     if (fArr == null) {
                         fArr = new float[14];
-                        this.f6 = fArr;
+                        this.k6 = fArr;
                     }
                     this.F1 = this.Q1;
                     fArr[0] = this.Y.getScaleX();
-                    this.f6[1] = this.Y.getTranslationX();
-                    this.f6[2] = this.Y.getTranslationY();
-                    ap8 ap8Var2 = this.a0;
-                    if (ap8Var2 != null) {
-                        this.f6[3] = ap8Var2.getAlpha();
+                    this.k6[1] = this.Y.getTranslationX();
+                    this.k6[2] = this.Y.getTranslationY();
+                    pr8 pr8Var2 = this.a0;
+                    if (pr8Var2 != null) {
+                        this.k6[3] = pr8Var2.getAlpha();
                     }
-                    gu8 gu8Var = this.w0;
-                    if (gu8Var != null) {
-                        float[] fArr2 = this.f6;
-                        fArr2[4] = gu8Var.e;
-                        fArr2[5] = gu8Var.f;
+                    ww8 ww8Var = this.w0;
+                    if (ww8Var != null) {
+                        float[] fArr2 = this.k6;
+                        fArr2[4] = ww8Var.e;
+                        fArr2[5] = ww8Var.f;
                     }
-                    if (this.F6 != null) {
-                        this.f6[6] = r0.getAlpha();
+                    if (this.K6 != null) {
+                        this.k6[6] = r0.getAlpha();
                     }
-                    this.f6[7] = this.f.getScaleX();
-                    this.f6[8] = this.f.getTranslationY();
-                    this.f6[9] = this.r.getTranslationY();
-                    this.f6[10] = this.f.getLayoutParams().width;
-                    float[] fArr3 = this.f6;
+                    this.k6[7] = this.f.getScaleX();
+                    this.k6[8] = this.f.getTranslationY();
+                    this.k6[9] = this.r.getTranslationY();
+                    this.k6[10] = this.f.getLayoutParams().width;
+                    float[] fArr3 = this.k6;
                     fArr3[11] = this.d2;
                     fArr3[12] = this.f.getTranslationX();
-                    this.f6[13] = this.r.getTranslationX();
-                    kg5 kg5Var = this.H6;
-                    if (kg5Var != null) {
-                        kg5Var.f(true);
+                    this.k6[13] = this.r.getTranslationX();
+                    ei5 ei5Var = this.M6;
+                    if (ei5Var != null) {
+                        ei5Var.f(true);
                     }
                 }
             }
         }
         if (z) {
             if (this.r0 != null) {
-                this.T4 = getNotificationCenter().p(new int[]{jn7.r, jn7.s, jn7.W, jn7.X, jn7.E0, jn7.u4}, this.T4, true);
+                this.Y4 = getNotificationCenter().p(new int[]{op7.r, op7.s, op7.W, op7.X, op7.E0, op7.u4}, this.Y4, true);
             } else {
-                this.T4 = getNotificationCenter().p(new int[]{jn7.r, jn7.s, jn7.W, jn7.X, jn7.u4}, this.T4, true);
+                this.Y4 = getNotificationCenter().p(new int[]{op7.r, op7.s, op7.W, op7.X, op7.u4}, this.Y4, true);
             }
             if (!z2 && getParentActivity() != null) {
-                this.d5 = getParentActivity().getWindow().getNavigationBarColor();
+                this.i5 = getParentActivity().getWindow().getNavigationBarColor();
             }
         }
         this.H1 = true;
-        I1();
+        J1();
     }
 
-    public final void p2() {
+    public final boolean p2() {
+        TLRPC.UserFull userFull;
+        TL_bots.BotInfo botInfo;
+        int i = 0;
+        if (!this.s2 || (userFull = this.w2) == null || (botInfo = userFull.bot_info) == null) {
+            return false;
+        }
+        if (botInfo.privacy_policy_url != null) {
+            return true;
+        }
+        ArrayList<TLRPC.BotCommand> arrayList = botInfo.commands;
+        int size = arrayList.size();
+        while (i < size) {
+            TLRPC.BotCommand botCommand = arrayList.get(i);
+            i++;
+            if ("privacy".equals(botCommand.command)) {
+                return true;
+            }
+        }
+        return true;
+    }
+
+    public final void p4() {
+        xia xiaVar;
+        wja wjaVar;
+        n86 n86Var;
+        int v0;
+        this.t6.clear();
+        xu8 xu8Var = this.d1;
+        if (xu8Var != null) {
+            xu8Var.a(this.s6, true);
+        }
+        zs8 zs8Var = this.r;
+        if (zs8Var != null) {
+            this.r.setTextColor(co2.f(this.l2, B1(zs8Var.getTag() instanceof Integer ? brb.v0(((Integer) this.r.getTag()).intValue(), this.A0) : brb.v0(brb.B8, this.A0), Boolean.valueOf(this.K0[0])), -1275068417));
+        }
+        vu8 vu8Var = this.K6;
+        if (vu8Var != null) {
+            vu8Var.a(co2.f(this.l2, brb.p1(0.5f, brb.a(0.18f, -0.1f, this.c1)), 603979775));
+        }
+        org.telegram.ui.ActionBar.a aVar = this.actionBar;
+        if (aVar != null) {
+            aVar.I(co2.f(this.b6, this.s6 != null ? -1 : brb.v0(brb.v8, this.A0), brb.v0(brb.y8, this.A0)), false);
+            org.telegram.ui.ActionBar.a aVar2 = this.actionBar;
+            oe7 oe7Var = this.s6;
+            aVar2.H(co2.f(this.b6, oe7Var != null ? 1090519039 : oe7Var != null ? 553648127 : brb.v0(brb.f8, this.A0), brb.v0(brb.z8, this.A0)), false);
+        }
+        if (this.y != null) {
+            oe7 oe7Var2 = this.s6;
+            if (oe7Var2 != null) {
+                int g = oe7Var2.g();
+                boolean o = this.s6.o(brb.I.o());
+                oe7 oe7Var3 = this.s6;
+                v0 = brb.a(0.1f, brb.I.o() ? -0.1f : -0.08f, co2.f(0.4f, g, o ? oe7Var3.k() : oe7Var3.i()));
+            } else {
+                v0 = brb.v0(brb.qi, this.A0);
+            }
+            this.y.setColorFilter(hm.R0(this.b6, 1.0f, v0, brb.v0(brb.Fj, this.A0)), PorterDuff.Mode.MULTIPLY);
+        }
+        if (this.I != null) {
+            this.I.setColorFilter(hm.R0(this.b6, 1.0f, this.s6 != null ? -1 : brb.v0(brb.ri, this.A0), brb.v0(brb.d6, this.A0)), PorterDuff.Mode.MULTIPLY);
+        }
+        nt1 nt1Var = this.f;
+        if (nt1Var != null) {
+            nt1Var.setTextColor(co2.f(this.l2, co2.f(this.b6, this.s6 != null ? -1 : brb.v0(brb.mi, this.A0), brb.v0(brb.Fj, this.A0)), -1));
+        }
+        a80 a80Var = this.a1;
+        if (a80Var != null && (n86Var = (n86) a80Var.e) != null) {
+            n86Var.invalidate();
+        }
+        Drawable drawable = this.x;
+        if (drawable != null) {
+            drawable.setColorFilter(this.s6 == null ? co2.f(this.T1, brb.v0(brb.gd, this.A0), -1) : -1, PorterDuff.Mode.MULTIPLY);
+        }
+        jx8 jx8Var = this.c0;
+        if (jx8Var != null) {
+            jx8Var.setColor(this.s6);
+        }
+        hm.d0(this.a, new tr8(this, (byte) 3));
+        vt8 vt8Var = this.O;
+        if (vt8Var != null && (wjaVar = vt8Var.L0) != null) {
+            wjaVar.updateColors();
+        }
+        vt8 vt8Var2 = this.O;
+        if (vt8Var2 != null && (xiaVar = vt8Var2.b0) != null) {
+            xiaVar.m();
+        }
+        q4();
+        P3();
+        at8 at8Var = this.v0;
+        if (at8Var != null) {
+            at8Var.f(true, true);
+        }
+        ww8 ww8Var = this.w0;
+        if (ww8Var != null) {
+            ww8Var.a();
+        }
+    }
+
+    @Override // vk3
+    public final boolean q(bl3 bl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, u2c u2cVar) {
+        long j = ((mh7) arrayList.get(0)).a;
+        Bundle l = ht2.l("scrollToTopOnResume", true);
+        if (fh3.B(j)) {
+            l.putInt("enc_id", (int) (4294967295L & j));
+        } else if (fh3.D(j)) {
+            l.putLong("user_id", j);
+        } else if (fh3.y(j)) {
+            l.putLong("chat_id", -j);
+        }
+        if (!getMessagesController().C(l, bl3Var, null, null)) {
+            return false;
+        }
+        op7 notificationCenter = getNotificationCenter();
+        int i3 = op7.s;
+        notificationCenter.n(this, i3);
+        getNotificationCenter().k(i3, new Object[0]);
+        presentFragment(new zv1(l), true);
+        removeSelfFromStack();
+        getSendMessagesHelper().q0(haa.g(getMessagesController().Y1(Long.valueOf(this.e1)), j, null, null, null, null, z2, i, i2));
+        if (!TextUtils.isEmpty(charSequence)) {
+            jaa.Z(k5.a(this.currentAccount), charSequence, j, 0L, z2, i, i2);
+        }
+        return true;
+    }
+
+    public final void q2() {
         Point point = new Point();
         getParentActivity().getWindowManager().getDefaultDisplay().getSize(point);
         this.o2 = point.x > point.y;
     }
 
-    @Override // oj3
-    public final boolean q(uj3 uj3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, tzb tzbVar) {
-        long j = ((jf7) arrayList.get(0)).a;
-        Bundle l = bs2.l("scrollToTopOnResume", true);
-        if (wf3.B(j)) {
-            l.putInt("enc_id", (int) (4294967295L & j));
-        } else if (wf3.D(j)) {
-            l.putLong("user_id", j);
-        } else if (wf3.y(j)) {
-            l.putLong("chat_id", -j);
-        }
-        if (!getMessagesController().C(l, uj3Var, null, null)) {
-            return false;
-        }
-        jn7 notificationCenter = getNotificationCenter();
-        int i3 = jn7.s;
-        notificationCenter.n(this, i3);
-        getNotificationCenter().k(i3, new Object[0]);
-        presentFragment(new zu1(l), true);
-        removeSelfFromStack();
-        getSendMessagesHelper().q0(p7a.g(getMessagesController().X1(Long.valueOf(this.e1)), j, null, null, null, null, z2, i, i2));
-        if (!TextUtils.isEmpty(charSequence)) {
-            r7a.Z(k5.a(this.currentAccount), charSequence, j, 0L, z2, i, i2);
-        }
-        return true;
-    }
-
-    public final boolean q2() {
-        if (this.F2 != null) {
-            return getMessagesController().m2(this.F2);
-        }
-        uc7 messagesController = getMessagesController();
-        TLRPC.UserFull userFull = this.w2;
-        messagesController.getClass();
-        return uc7.Q2(userFull);
-    }
-
-    public final void q3(float f) {
-        this.P5 = f;
-        qs8 qs8Var = this.O5;
-        if (qs8Var != null) {
-            qs8Var.b(f);
-        }
-        W3();
-    }
-
-    public final boolean r2(f82 f82Var) {
-        kz1 kz1Var = this.m5;
-        if (((kz1Var instanceof zu1) && !((zu1) kz1Var).x4) || !(f82Var.getSubtitleTextView() instanceof ema)) {
-            return false;
-        }
-        return !TextUtils.equals(((ema) f82Var.getSubtitleTextView()).getText() != null ? r3.toString() : null, this.r.getText() != null ? this.r.getText().toString() : null);
-    }
-
-    public final void r3(TLRPC.ChatFull chatFull) {
-        TLRPC.ChatFull chatFull2;
-        TLRPC.ChatFull chatFull3;
-        this.v2 = chatFull;
-        if (chatFull != null) {
-            long j = chatFull.migrated_from_chat_id;
-            if (j != 0 && this.m1 == 0) {
-                this.m1 = -j;
-                getMediaDataController().g0(this.m1, this.classGuid, this.g1);
+    public final void q3() {
+        pr8 pr8Var = this.a0;
+        if (pr8Var != null) {
+            if (this.s1) {
+                pr8Var.F = (byte) 6;
+                return;
+            }
+            if (this.q1) {
+                pr8Var.F = (byte) 5;
+                return;
+            }
+            if (this.s2) {
+                pr8Var.F = (byte) 2;
+                return;
+            }
+            if (this.e1 != 0) {
+                pr8Var.F = (byte) 0;
+                return;
+            }
+            if (this.f1 != 0) {
+                TLRPC.Chat N0 = getMessagesController().N0(Long.valueOf(this.f1));
+                if (!de2.T(N0)) {
+                    this.a0.F = (byte) 3;
+                    return;
+                }
+                boolean n0 = de2.n0(N0);
+                pr8 pr8Var2 = this.a0;
+                if (n0) {
+                    pr8Var2.F = (byte) 3;
+                } else if (de2.c0(N0)) {
+                    pr8Var2.F = (byte) 4;
+                } else {
+                    pr8Var2.F = (byte) 1;
+                }
             }
         }
-        gr8 gr8Var = this.O;
-        if (gr8Var != null) {
-            gr8Var.setChatInfo(this.v2);
+    }
+
+    public final void q4() {
+        if (this.s != null) {
+            try {
+                int v0 = brb.v0(brb.oi, this.A0);
+                int v02 = brb.v0(brb.pi, this.A0);
+                int v03 = brb.v0(brb.ni, this.A0);
+                if (this.s6 != null && brb.c1(v0)) {
+                    v0 = brb.a(0.05f, -0.04f, this.s6.c(false));
+                    oe7 oe7Var = this.s6;
+                    if (oe7Var != null) {
+                        int d = oe7Var.d(brb.I.o());
+                        v02 = brb.C(brb.I.o(), brb.v0(brb.v6, this.A0), d, v02, d);
+                    }
+                    v03 = -1;
+                }
+                t49 t49Var = this.A6;
+                t49 t49Var2 = this.s;
+                int[] iArr = this.B6;
+                if (t49Var == t49Var2 && iArr[0] == v0 && iArr[1] == v02 && iArr[2] == v03) {
+                    return;
+                }
+                this.A6 = t49Var2;
+                iArr[0] = v0;
+                iArr[1] = v02;
+                iArr[2] = v03;
+                Drawable mutate = this.fragmentView.getContext().getResources().getDrawable(R.drawable.floating_shadow_profile).mutate();
+                PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+                mutate.setColorFilter(new PorterDuffColorFilter(-16777216, mode));
+                go2 go2Var = new go2(mutate, brb.h0(hm.L(56.0f), v0, v02), 0, 0);
+                int L = hm.L(56.0f);
+                int L2 = hm.L(56.0f);
+                go2Var.e = L;
+                go2Var.f = L2;
+                this.s.setBackground(go2Var);
+                this.s.setColorFilter(new PorterDuffColorFilter(v03, mode));
+            } catch (Exception unused) {
+            }
         }
-        jq8 jq8Var = this.o0;
-        if (jq8Var != null && !this.q1) {
-            jq8Var.setChatInfo(this.v2);
-        }
-        lq8 lq8Var = this.v0;
-        if (lq8Var != null && (chatFull3 = this.v2) != null) {
-            lq8Var.setStories(chatFull3.stories);
-        }
-        gu8 gu8Var = this.w0;
-        if (gu8Var != null) {
-            gu8Var.a();
-        }
-        iq8 iq8Var = this.f0;
-        if (iq8Var != null) {
-            iq8Var.setHasStories(N2());
-        }
-        U1();
-        if (this.f1 != 0) {
-            boolean z = f11.a;
-            boolean z2 = (getMessagesController().N3() || (chatFull2 = this.v2) == null || !chatFull2.stargifts_available) ? false : true;
-            this.T0.Q(38, z2);
-            ap8 ap8Var = this.a0;
-            if (ap8Var != null) {
-                ap8Var.o(3, z2);
+    }
+
+    public final boolean r2() {
+        return this.e1 != 0 && getMessagesController().D0().f(this.e1);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:63:0x0281  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x02b7  */
+    /* JADX WARN: Removed duplicated region for block: B:69:0x02db  */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x02f6  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x0350  */
+    /* JADX WARN: Removed duplicated region for block: B:86:0x02f9  */
+    /* JADX WARN: Removed duplicated region for block: B:87:0x02de  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void r3(float f) {
+        int v0;
+        boolean z;
+        vu8 vu8Var;
+        int i;
+        int f2;
+        ww8 ww8Var;
+        xu8 xu8Var;
+        if (this.actionBar != null) {
+            this.glassEngine.g();
+            int currentActionBarHeight = org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + (this.actionBar.getOccupyStatusBar() ? hm.m : 0);
+            this.m2 = f;
+            float S1 = hm.S1(f, this.n2);
+            this.l2 = S1;
+            J1();
+            this.Y.setScaleX(this.c2);
+            this.Y.setScaleY(this.c2);
+            this.Y.setTranslationY(hm.R1((float) Math.ceil(this.b2), 0.0f, S1));
+            this.f0.setRoundRadiusForExpand((int) hm.R1(n2(), 0.0f, S1));
+            xs8 xs8Var = this.f0;
+            float f3 = this.c2;
+            boolean z2 = this.q2;
+            xs8Var.I = S1;
+            xs8Var.J = f3;
+            xs8Var.H = z2;
+            at8 at8Var = this.v0;
+            if (at8Var != null) {
+                at8Var.setExpandProgress(S1);
+            }
+            ww8 ww8Var2 = this.w0;
+            if (ww8Var2 != null) {
+                ww8Var2.setExpandProgress(S1);
+            }
+            eya eyaVar = this.T;
+            if (eyaVar != null) {
+                eyaVar.setParentExpanded(S1);
+            }
+            pr8 pr8Var = this.a0;
+            if (pr8Var != null) {
+                pr8Var.setParentExpanded(S1);
+            }
+            t3(S1);
+            jx8 jx8Var = this.c0;
+            if (jx8Var != null) {
+                jx8Var.setParentExpanded(S1);
+            }
+            moa moaVar = this.U0;
+            if (moaVar != null) {
+                float f4 = 1.0f - S1;
+                moaVar.setAlpha(f4);
+                this.U0.setScaleY(f4);
+                this.U0.setVisibility(0);
+                moa moaVar2 = this.U0;
+                moaVar2.setClickable(moaVar2.getAlpha() > 0.5f);
+            }
+            float E1 = E1();
+            if (E1 >= 1.0f) {
+                this.f0.setAlpha(1.0f);
+            }
+            if (!this.q2) {
+                l3(E1, currentActionBarHeight);
+            } else if (this.Q1 >= f2() && this.i2 < 0.33f) {
+                k3();
+            }
+            rw9 rw9Var = this.L;
+            if (rw9Var != null) {
+                rw9Var.b(co2.f(S1, brb.v0(brb.h8, this.A0), -1275068417));
+            }
+            Drawable drawable = this.x;
+            if (drawable != null) {
+                drawable.setColorFilter(this.s6 != null ? -1 : co2.f(S1, brb.v0(brb.gd, this.A0), -1), PorterDuff.Mode.MULTIPLY);
+            }
+            l53 l53Var = this.J;
+            if (l53Var != null) {
+                l53Var.a(S1);
+            }
+            l53 l53Var2 = this.K;
+            if (l53Var2 != null) {
+                l53Var2.a(S1);
+            }
+            Q3(S1);
+            float f5 = this.e2;
+            float f6 = this.g2;
+            float N = hm.N(8.0f);
+            float N2 = hm.N(this.q2 ? 8.0f : -24.0f);
+            float N3 = hm.N(18.0f) - ((FrameLayout.LayoutParams) this.f.getLayoutParams()).leftMargin;
+            float f8 = currentActionBarHeight;
+            float Y1 = (((this.Q1 + f8) - Y1()) - hm.N(30.0f)) - this.f.getBottom();
+            float z3 = bq1.z(N3, f5, 2.0f, N + f5);
+            float f9 = this.f2;
+            float f10 = 1.0f - S1;
+            float f11 = f10 * f10;
+            float f12 = f10 * 2.0f * S1;
+            float f13 = (z3 * f12) + (f5 * f11);
+            float f14 = S1 * S1;
+            float f15 = (N3 * f14) + f13;
+            float z4 = (Y1 * f14) + (bq1.z(Y1, f9, 2.0f, N2 + f9) * f12) + (f9 * f11);
+            float N4 = hm.N(16.0f) - ((FrameLayout.LayoutParams) this.r.getLayoutParams()).leftMargin;
+            float Y12 = (((this.Q1 + f8) - Y1()) - hm.N(10.0f)) - this.r.getBottom();
+            float z5 = bq1.z(N4, f6, 2.0f, N + f6);
+            float f16 = this.h2;
+            float f17 = (N4 * f14) + (z5 * f12) + (f6 * f11);
+            float z6 = (f14 * Y12) + (f12 * bq1.z(Y12, f16, 2.0f, N2 + f16)) + (f11 * f16);
+            float floor = ((float) Math.floor(this.actionBar.getTranslationY() + (((org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() / 2.0f) + (this.actionBar.getOccupyStatusBar() ? hm.m : 0)) - (hm.p * 21.0f)))) + hm.L(1.3f);
+            float N5 = hm.N(22.7f) + floor;
+            this.f.setTranslationX(f15);
+            this.f.setTranslationY(Math.max(floor, z4));
+            this.r.setTranslationX(h2(f17, Math.min(1.0f, E1) * this.H6));
+            this.r.setTranslationY(i2(Math.max(N5, z6)));
+            K3();
+            d4();
+            Object tag = this.r.getTag();
+            if (tag instanceof Integer) {
+                Integer num = (Integer) tag;
+                v0 = brb.v0(num.intValue(), this.A0);
+                if (num.intValue() == brb.si) {
+                    z = true;
+                    this.r.setTextColor(co2.f(S1, B1(v0, Boolean.valueOf(z)), -1275068417));
+                    if (this.Q1 > f2()) {
+                        this.f.setPivotY(hm.U1(S1, 0, r4.getMeasuredHeight()));
+                        float f18 = (0.12f * E1) + 1.0f;
+                        this.f.setScaleX(hm.R1(f18, 1.38f, S1));
+                        this.f.setScaleY(hm.R1(f18, 1.38f, S1));
+                    }
+                    R2(0, Math.min(1.0f, E1), true);
+                    vu8Var = this.K6;
+                    if (vu8Var != null) {
+                        vu8Var.a(co2.f(this.l2, brb.p1(0.5f, brb.a(0.18f, -0.1f, this.c1)), 603979775));
+                    }
+                    nt1 nt1Var = this.f;
+                    if (this.s6 == null) {
+                        f2 = -1;
+                        i = -1;
+                    } else {
+                        i = -1;
+                        f2 = co2.f(this.l2, brb.v0(brb.mi, this.A0), -1);
+                    }
+                    nt1Var.setTextColor(f2);
+                    this.actionBar.I(this.s6 == null ? i : co2.f(S1, brb.v0(brb.v8, this.A0), i), false);
+                    this.actionBar.setMenuOffsetSuppressed(true);
+                    this.f0.setForegroundAlpha(S1);
+                    FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.Y.getLayoutParams();
+                    layoutParams.width = (int) hm.R1(hm.N(100.0f), this.a.getMeasuredWidth() / this.c2, S1);
+                    layoutParams.height = (int) hm.R1(hm.N(100.0f), (this.Q1 + f8) / this.c2, S1);
+                    X1();
+                    this.Y.requestLayout();
+                    ww8Var = this.w0;
+                    if (ww8Var != null) {
+                        ww8Var.setExpandProgress(S1);
+                    }
+                    N3();
+                    xu8Var = this.d1;
+                    if (xu8Var == null && xu8Var.L) {
+                        xu8Var.invalidate();
+                        return;
+                    }
+                }
+            } else {
+                v0 = brb.v0(brb.B8, this.A0);
+            }
+            z = false;
+            this.r.setTextColor(co2.f(S1, B1(v0, Boolean.valueOf(z)), -1275068417));
+            if (this.Q1 > f2()) {
+            }
+            R2(0, Math.min(1.0f, E1), true);
+            vu8Var = this.K6;
+            if (vu8Var != null) {
+            }
+            nt1 nt1Var2 = this.f;
+            if (this.s6 == null) {
+            }
+            nt1Var2.setTextColor(f2);
+            this.actionBar.I(this.s6 == null ? i : co2.f(S1, brb.v0(brb.v8, this.A0), i), false);
+            this.actionBar.setMenuOffsetSuppressed(true);
+            this.f0.setForegroundAlpha(S1);
+            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.Y.getLayoutParams();
+            layoutParams2.width = (int) hm.R1(hm.N(100.0f), this.a.getMeasuredWidth() / this.c2, S1);
+            layoutParams2.height = (int) hm.R1(hm.N(100.0f), (this.Q1 + f8) / this.c2, S1);
+            X1();
+            this.Y.requestLayout();
+            ww8Var = this.w0;
+            if (ww8Var != null) {
+            }
+            N3();
+            xu8Var = this.d1;
+            if (xu8Var == null) {
             }
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void restoreSelfArgs(Bundle bundle) {
-        zn5 zn5Var = this.r0;
-        if (zn5Var != null) {
-            zn5Var.f = bundle.getString("path");
+        up5 up5Var = this.r0;
+        if (up5Var != null) {
+            up5Var.f = bundle.getString("path");
         }
     }
 
-    @Override // oj3
-    public final boolean s(uj3 uj3Var) {
+    @Override // vk3
+    public final boolean s(bl3 bl3Var) {
         return false;
     }
 
     public final boolean s2() {
-        return (this.r0 == null || this.s1) ? false : true;
-    }
-
-    public final void s3(TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible) {
-        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible2;
-        if (this.Z == null || (tL_emojiStatusCollectible2 = this.K6) == tL_emojiStatusCollectible) {
-            return;
+        if (this.F2 != null) {
+            return getMessagesController().n2(this.F2);
         }
-        if (tL_emojiStatusCollectible2 == null || tL_emojiStatusCollectible == null || tL_emojiStatusCollectible2.collectible_id != tL_emojiStatusCollectible.collectible_id) {
-            this.K6 = tL_emojiStatusCollectible;
-            kg5 kg5Var = this.H6;
-            byte b = 1;
-            if (kg5Var != null) {
-                kg5Var.f(true);
-            }
-            if (tL_emojiStatusCollectible == null || TextUtils.isEmpty(tL_emojiStatusCollectible.slug)) {
-                return;
-            }
-            this.J6 = null;
-            this.H6 = new kg5(getParentActivity(), 3);
-            this.I6 = aob.v(tL_emojiStatusCollectible.center_color | (-16777216), aob.p1(0.5f, tL_emojiStatusCollectible.pattern_color | (-16777216)));
-            this.H6.setPadding(hl.L(4.0f), 0, hl.L(4.0f), hl.L(2.0f));
-            kg5 kg5Var2 = this.H6;
-            int p1 = aob.p1(0.5f, tL_emojiStatusCollectible.text_color | (-16777216));
-            kg5Var2.M0 = true;
-            kg5Var2.U0 = System.currentTimeMillis();
-            kg5Var2.N0 = new Path();
-            kg5Var2.O0 = hl.N(0.66f) / 2.0f;
-            kg5Var2.P0 = new Paint(1);
-            kg5Var2.Q0 = new Paint(1);
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, hl.L(64.0f), 0.0f, new int[]{aob.p1(0.0f, p1), aob.p1(1.0f, p1), aob.p1(0.0f, p1)}, new float[]{0.0f, 0.5f, 1.0f}, tileMode);
-            kg5Var2.T0 = linearGradient;
-            kg5Var2.Q0.setShader(linearGradient);
-            kg5Var2.R0 = new LinearGradient(0.0f, 0.0f, hl.L(64.0f), 0.0f, new int[]{aob.p1(0.0f, p1), aob.p1(0.5f, p1), aob.p1(0.0f, p1)}, new float[]{0.0f, 0.5f, 1.0f}, tileMode);
-            kg5Var2.S0 = new Matrix();
-            kg5Var2.P0.setShader(kg5Var2.R0);
-            kg5Var2.Q0.setStyle(Paint.Style.STROKE);
-            kg5Var2.Q0.setStrokeJoin(Paint.Join.ROUND);
-            kg5Var2.Q0.setStrokeCap(Paint.Cap.ROUND);
-            kg5Var2.Q0.setStrokeWidth(hl.N(0.66f));
-            this.Z.addView(this.H6, tre.c(24.0f, -1));
-            this.H6.u(9.33f);
-            kg5 kg5Var3 = this.H6;
-            Typeface o = hl.o();
-            kg5Var3.I.x(o);
-            kg5Var3.K.setTypeface(o);
-            this.H6.t(tL_emojiStatusCollectible.title);
-            kg5 kg5Var4 = this.H6;
-            kg5Var4.d = -1L;
-            kg5Var4.m(5.66f, 2.66f, 5.66f, 2.66f);
-            kg5 kg5Var5 = this.H6;
-            kg5Var5.getClass();
-            kg5Var5.E = hl.N(4.0f);
-            kg5Var5.F = hl.N(2.66f);
-            this.H6.r();
-            this.H6.q(16.0f);
-            this.H6.v();
-            this.H6.setOnClickListener(new pp8(this, tL_emojiStatusCollectible.slug, b));
-            if (this.Q1 < hl.L(82.0f)) {
-                this.J6 = Boolean.FALSE;
-                this.H6.setAlpha(0.0f);
-            }
-            K3();
-            kg5 kg5Var6 = this.H6;
-            Objects.requireNonNull(kg5Var6);
-            hl.d3(new ug(kg5Var6, (byte) 7), 6000L);
-        }
+        ye7 messagesController = getMessagesController();
+        TLRPC.UserFull userFull = this.w2;
+        messagesController.getClass();
+        return ye7.R2(userFull);
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void saveSelfArgs(Bundle bundle) {
         String str;
-        zn5 zn5Var = this.r0;
-        if (zn5Var == null || (str = zn5Var.f) == null) {
+        up5 up5Var = this.r0;
+        if (up5Var == null || (str = up5Var.f) == null) {
             return;
         }
         bundle.putString("path", str);
@@ -11223,174 +11795,248 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         int v03;
         this.l2 = f;
         this.T1 = f;
-        I1();
-        jla jlaVar = this.simpleActionBar;
-        if (jlaVar != null) {
-            jlaVar.setAlpha(f);
+        J1();
+        eoa eoaVar = this.simpleActionBar;
+        if (eoaVar != null) {
+            eoaVar.setAlpha(f);
         }
         org.telegram.ui.ActionBar.a aVar = this.actionBar;
         if (aVar != null) {
-            aVar.getBackButton().setTranslationX(hl.R1(k2(hl.L(2.0f), 2, this.actionBar.getBackButton()), hl.L(2.0f), f));
+            aVar.getBackButton().setTranslationX(hm.R1(l2(hm.L(2.0f), 2, this.actionBar.getBackButton()), hm.L(2.0f), f));
         }
         if (this.J1 == 2) {
             this.f0.setProgressToExpand(f);
-            ap8 ap8Var = this.a0;
-            if (ap8Var != null) {
-                ap8Var.setParentExpanded(f);
+            pr8 pr8Var = this.a0;
+            if (pr8Var != null) {
+                pr8Var.setParentExpanded(f);
             }
-            q3(f);
-            tu8 tu8Var = this.c0;
-            if (tu8Var != null) {
-                tu8Var.setParentExpanded(f);
+            t3(f);
+            jx8 jx8Var = this.c0;
+            if (jx8Var != null) {
+                jx8Var.setParentExpanded(f);
             }
-            jva jvaVar = this.T;
-            if (jvaVar != null) {
-                jvaVar.setParentExpanded(f);
+            eya eyaVar = this.T;
+            if (eyaVar != null) {
+                eyaVar.setParentExpanded(f);
             }
-            H3();
-            a4();
+            K3();
+            d4();
         }
         this.a.setAlpha(f);
-        this.a.setTranslationX(hl.L(48.0f) - (hl.L(48.0f) * f));
+        this.a.setTranslationX(hm.L(48.0f) - (hm.L(48.0f) * f));
         if (this.J1 != 2 || (v0 = this.s0) == 0) {
             if (this.e1 == 0) {
-                if (xc2.S(this.currentAccount, this.f1)) {
+                if (de2.S(this.currentAccount, this.f1)) {
                     boolean z = this.F2.megagroup;
                 }
             }
-            vnb vnbVar = this.A0;
-            int[][] iArr = rb0.L;
-            v0 = aob.v0(aob.a7, vnbVar);
+            wqb wqbVar = this.A0;
+            int[][] iArr = rc0.L;
+            v0 = brb.v0(brb.a7, wqbVar);
         }
-        int i = this.c5;
+        int i = this.h5;
         if (i == 0) {
-            i = aob.v0(aob.s8, this.A0);
+            i = brb.v0(brb.s8, this.A0);
         }
-        this.d1.setBackgroundColor(vm2.f(f, vm2.o(i, 0), v0));
-        rsb rsbVar = this.m0;
-        int f2 = vm2.f(f, i, v0);
-        rsbVar.k = true;
-        rsbVar.b.setColor(f2);
-        if (this.n6 != null) {
+        this.d1.setBackgroundColor(co2.f(f, co2.p(i, 0), v0));
+        tvb tvbVar = this.m0;
+        int f2 = co2.f(f, i, v0);
+        tvbVar.k = true;
+        tvbVar.b.setColor(f2);
+        if (this.s6 != null) {
             v02 = -1;
         } else {
             if (this.e1 == 0) {
-                if (xc2.S(this.currentAccount, this.f1)) {
+                if (de2.S(this.currentAccount, this.f1)) {
                     boolean z2 = this.F2.megagroup;
                 }
             }
-            vnb vnbVar2 = this.A0;
-            int[][] iArr2 = rb0.L;
-            v02 = aob.v0(aob.g8, vnbVar2);
+            wqb wqbVar2 = this.A0;
+            int[][] iArr2 = rc0.L;
+            v02 = brb.v0(brb.g8, wqbVar2);
         }
-        this.actionBar.H(vm2.f(this.T1, aob.v0(aob.v8, this.A0), v02), false);
-        int v04 = this.n6 == null ? aob.v0(aob.mi, this.A0) : -1;
-        int v05 = aob.v0(aob.A8, this.A0);
-        ns1 ns1Var = this.f;
-        if (ns1Var != null && this.J1 != 2) {
-            ns1Var.setTextColor(vm2.f(f, v05, v04));
+        this.actionBar.I(co2.f(this.T1, brb.v0(brb.v8, this.A0), v02), false);
+        int v04 = this.s6 == null ? brb.v0(brb.mi, this.A0) : -1;
+        int v05 = brb.v0(brb.A8, this.A0);
+        nt1 nt1Var = this.f;
+        if (nt1Var != null && this.J1 != 2) {
+            nt1Var.setTextColor(co2.f(f, v05, v04));
         }
         boolean[] zArr = this.K0;
         if (zArr[0]) {
-            v03 = aob.v0(aob.si, this.A0);
+            v03 = brb.v0(brb.si, this.A0);
         } else {
             if (this.e1 == 0) {
-                if (xc2.S(this.currentAccount, this.f1)) {
+                if (de2.S(this.currentAccount, this.f1)) {
                     boolean z3 = this.F2.megagroup;
                 }
             }
-            vnb vnbVar3 = this.A0;
-            int[][] iArr3 = rb0.L;
-            v03 = aob.v0(aob.h8, vnbVar3);
+            wqb wqbVar3 = this.A0;
+            int[][] iArr3 = rc0.L;
+            v03 = brb.v0(brb.h8, wqbVar3);
         }
-        int v06 = aob.v0(zArr[0] ? aob.pa : aob.B8, this.A0);
-        kq8 kq8Var = this.r;
-        if (kq8Var != null && this.J1 != 2) {
-            kq8Var.setTextColor(vm2.f(f, v06, A1(v03, Boolean.valueOf(zArr[0]))));
+        int v06 = brb.v0(zArr[0] ? brb.pa : brb.B8, this.A0);
+        zs8 zs8Var = this.r;
+        if (zs8Var != null && this.J1 != 2) {
+            zs8Var.setTextColor(co2.f(f, v06, B1(v03, Boolean.valueOf(zArr[0]))));
         }
         this.Q1 = this.S1 * f;
         long j = this.e1;
         if (j == 0) {
             j = this.f1;
         }
-        vnb vnbVar4 = this.A0;
-        int[][] iArr4 = rb0.L;
-        int v07 = aob.v0(aob.p8[rb0.d(j)], vnbVar4);
+        wqb wqbVar4 = this.A0;
+        int[][] iArr4 = rc0.L;
+        int v07 = brb.v0(brb.p8[rc0.d(j)], wqbVar4);
         long j2 = this.e1;
         if (j2 == 0) {
             j2 = this.f1;
         }
-        int c = rb0.c(j2);
+        int c = rc0.c(j2);
         if (v07 != c) {
-            this.q0.g(vm2.f(f, c, v07));
+            this.q0.g(co2.f(f, c, v07));
             this.f0.invalidate();
         }
-        int i2 = this.d5;
+        int i2 = this.i5;
         if (i2 != 0) {
-            setNavigationBarColor(vm2.f(f, i2, getNavigationBarColor()));
+            setNavigationBarColor(co2.f(f, i2, getNavigationBarColor()));
         }
         this.d1.invalidate();
-        O2(true);
+        Q2(true);
         View view = this.fragmentView;
         if (view != null) {
             view.invalidate();
         }
-        qr8 qr8Var = this.j6;
-        if (qr8Var != null) {
-            qr8Var.invalidate();
+        fu8 fu8Var = this.o6;
+        if (fu8Var != null) {
+            fu8Var.invalidate();
         }
         if (a() > 0) {
-            iq8 iq8Var = this.f0;
-            if (iq8Var != null) {
-                iq8Var.setProgressToStoriesInsets(this.T1);
+            xs8 xs8Var = this.f0;
+            if (xs8Var != null) {
+                xs8Var.setProgressToStoriesInsets(this.T1);
             }
-            lq8 lq8Var = this.v0;
-            if (lq8Var != null) {
-                lq8Var.setProgressToStoriesInsets(this.T1);
+            at8 at8Var = this.v0;
+            if (at8Var != null) {
+                at8Var.setProgressToStoriesInsets(this.T1);
             }
-            gu8 gu8Var = this.w0;
-            if (gu8Var != null) {
-                gu8Var.setProgressToStoriesInsets(this.T1);
+            ww8 ww8Var = this.w0;
+            if (ww8Var != null) {
+                ww8Var.setProgressToStoriesInsets(this.T1);
             }
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final void setParentLayout(wk5 wk5Var) {
-        super.setParentLayout(wk5Var);
-        c34 c34Var = this.Y1;
-        if (c34Var != null) {
-            c34Var.g();
+    public final void setParentLayout(qm5 qm5Var) {
+        super.setParentLayout(qm5Var);
+        h44 h44Var = this.Y1;
+        if (h44Var != null) {
+            h44Var.g();
             this.Y1 = null;
         }
-        if (wk5Var == null || wk5Var.getParentActivity() == null) {
+        if (qm5Var == null || qm5Var.getParentActivity() == null) {
             return;
         }
-        this.Y1 = new c34(wk5Var.getParentActivity().getWindow(), new bp8(this, (byte) 0));
+        this.Y1 = new h44(qm5Var.getParentActivity().getWindow(), new qr8(this, (byte) 0));
     }
 
-    public final void t2() {
+    @Override // oka
+    public final boolean t() {
+        return this.n6;
+    }
+
+    public final boolean t2(i92 i92Var) {
+        j02 j02Var = this.r5;
+        if (((j02Var instanceof zv1) && !((zv1) j02Var).x4) || !(i92Var.getSubtitleTextView() instanceof yoa)) {
+            return false;
+        }
+        return !TextUtils.equals(((yoa) i92Var.getSubtitleTextView()).getText() != null ? r3.toString() : null, this.r.getText() != null ? this.r.getText().toString() : null);
+    }
+
+    public final void t3(float f) {
+        this.U5 = f;
+        fv8 fv8Var = this.T5;
+        if (fv8Var != null) {
+            fv8Var.b(f);
+        }
+        Z3();
+    }
+
+    @Override // el6
+    public final void u() {
+        this.a.A0(0);
+    }
+
+    public final boolean u2() {
+        return (this.r0 == null || this.s1) ? false : true;
+    }
+
+    public final void u3(TLRPC.ChatFull chatFull) {
+        TLRPC.ChatFull chatFull2;
+        TLRPC.ChatFull chatFull3;
+        this.v2 = chatFull;
+        if (chatFull != null) {
+            long j = chatFull.migrated_from_chat_id;
+            if (j != 0 && this.m1 == 0) {
+                this.m1 = -j;
+                getMediaDataController().g0(this.m1, this.classGuid, this.g1);
+            }
+        }
+        vt8 vt8Var = this.O;
+        if (vt8Var != null) {
+            vt8Var.setChatInfo(this.v2);
+        }
+        ys8 ys8Var = this.o0;
+        if (ys8Var != null && !this.q1) {
+            ys8Var.setChatInfo(this.v2);
+        }
+        at8 at8Var = this.v0;
+        if (at8Var != null && (chatFull3 = this.v2) != null) {
+            at8Var.setStories(chatFull3.stories);
+        }
+        ww8 ww8Var = this.w0;
+        if (ww8Var != null) {
+            ww8Var.a();
+        }
+        xs8 xs8Var = this.f0;
+        if (xs8Var != null) {
+            xs8Var.setHasStories(P2());
+        }
+        V1();
+        if (this.f1 != 0) {
+            boolean z = f21.a;
+            boolean z2 = (getMessagesController().O3() || (chatFull2 = this.v2) == null || !chatFull2.stargifts_available) ? false : true;
+            this.T0.Q(38, z2);
+            pr8 pr8Var = this.a0;
+            if (pr8Var != null) {
+                pr8Var.o(3, z2);
+            }
+        }
+    }
+
+    public final void v2() {
         boolean z;
         TLRPC.Document document;
         if (this.b0 == null) {
             if (MediaController.z().R0 != null && MediaController.z().R0.a == this.currentAccount && MediaController.z().R0.b == a()) {
                 this.b0 = MediaController.z().R0;
             } else {
-                pc7 pc7Var = new pc7(this.currentAccount, a());
-                this.b0 = pc7Var;
+                te7 te7Var = new te7(this.currentAccount, a());
+                this.b0 = te7Var;
                 TLRPC.UserFull userFull = this.w2;
                 if (userFull != null && (document = userFull.saved_music) != null) {
-                    ArrayList arrayList = pc7Var.c;
+                    ArrayList arrayList = te7Var.c;
                     arrayList.clear();
-                    pc7Var.b();
-                    arrayList.add(0, pc7Var.d(document));
+                    te7Var.b();
+                    arrayList.add(0, te7Var.d(document));
                 }
             }
         }
         if (this.b0.c.isEmpty()) {
             return;
         }
-        if (MediaController.z().R0 == this.b0 && MediaController.z().H((r47) this.b0.c.get(0))) {
+        if (MediaController.z().R0 == this.b0 && MediaController.z().H((s67) this.b0.c.get(0))) {
             z = true;
         } else {
             MediaController.z().k();
@@ -11400,40 +12046,66 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         MediaController.z().S0.clear();
         MediaController.z().S0.addAll(this.b0.c);
         if (!z) {
-            MediaController.z().V((r47) this.b0.c.get(0));
+            MediaController.z().V((s67) this.b0.c.get(0));
         }
-        showDialog(new j20(getParentActivity(), this.A0));
+        showDialog(new i30(getParentActivity(), this.A0));
     }
 
-    public final void t3(boolean z) {
-        Drawable t = this.f0.getImageReceiver().t();
-        String str = null;
-        if (t instanceof idc) {
-            this.f0.v(null, null, t);
+    public final void v3(TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible) {
+        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible2;
+        if (this.Z == null || (tL_emojiStatusCollectible2 = this.P6) == tL_emojiStatusCollectible) {
             return;
         }
-        if (t instanceof lm) {
-            lm lmVar = (lm) t;
-            this.f0.v(null, null, lmVar);
-            if (z) {
-                lmVar.f(this.f0);
+        if (tL_emojiStatusCollectible2 == null || tL_emojiStatusCollectible == null || tL_emojiStatusCollectible2.collectible_id != tL_emojiStatusCollectible.collectible_id) {
+            this.P6 = tL_emojiStatusCollectible;
+            ei5 ei5Var = this.M6;
+            byte b = 1;
+            if (ei5Var != null) {
+                ei5Var.f(true);
+            }
+            if (tL_emojiStatusCollectible == null || TextUtils.isEmpty(tL_emojiStatusCollectible.slug)) {
                 return;
             }
-            return;
+            this.O6 = null;
+            this.M6 = new ei5(getParentActivity(), 3);
+            this.N6 = brb.v(tL_emojiStatusCollectible.center_color | (-16777216), brb.p1(0.5f, tL_emojiStatusCollectible.pattern_color | (-16777216)));
+            this.M6.setPadding(hm.L(4.0f), 0, hm.L(4.0f), hm.L(2.0f));
+            this.M6.k(brb.p1(0.5f, tL_emojiStatusCollectible.text_color | (-16777216)));
+            this.Z.addView(this.M6, dve.c(24.0f, -1));
+            this.M6.v(9.33f);
+            ei5 ei5Var2 = this.M6;
+            Typeface o = hm.o();
+            ei5Var2.I.x(o);
+            ei5Var2.K.setTypeface(o);
+            this.M6.u(tL_emojiStatusCollectible.title);
+            ei5 ei5Var3 = this.M6;
+            ei5Var3.d = -1L;
+            ei5Var3.n(5.66f, 2.66f, 5.66f, 2.66f);
+            ei5 ei5Var4 = this.M6;
+            ei5Var4.getClass();
+            ei5Var4.E = hm.N(4.0f);
+            ei5Var4.F = hm.N(2.66f);
+            this.M6.s();
+            this.M6.r(16.0f);
+            this.M6.w();
+            this.M6.setOnClickListener(new es8(this, tL_emojiStatusCollectible.slug, b));
+            if (this.Q1 < hm.L(82.0f)) {
+                this.O6 = Boolean.FALSE;
+                this.M6.setAlpha(0.0f);
+            }
+            N3();
+            ei5 ei5Var5 = this.M6;
+            Objects.requireNonNull(ei5Var5);
+            hm.d3(new uh(ei5Var5, (byte) 7), 6000L);
         }
-        jn5 D = this.o0.D(0);
-        if (D != null && D.p == 2) {
-            str = "avatar";
-        }
-        this.f0.v(D, str, t);
     }
 
-    @Override // tha
-    public final boolean u() {
-        return this.i6;
+    @Override // tp5
+    public final boolean w() {
+        return false;
     }
 
-    public final void u2(float f, float f2, int i) {
+    public final void w2(float f, float f2, int i) {
         byte b = 0;
         switch (i) {
             case 0:
@@ -11441,12 +12113,12 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                 if (!z) {
                     if (this.e1 == 0) {
                         if (this.f1 != 0) {
-                            if (!xc2.c0(getMessagesController().M0(Long.valueOf(this.f1)))) {
-                                if (!V1()) {
+                            if (!de2.c0(getMessagesController().N0(Long.valueOf(this.f1)))) {
+                                if (!W1()) {
                                     Bundle bundle = new Bundle();
                                     bundle.putLong("chat_id", this.f1);
                                     if (getMessagesController().C(bundle, this, null, null)) {
-                                        presentFragment(new zu1(bundle), false);
+                                        presentFragment(new zv1(bundle), false);
                                         break;
                                     }
                                 }
@@ -11454,72 +12126,72 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                                 Bundle bundle2 = new Bundle();
                                 bundle2.putLong("chat_id", this.f1);
                                 if (getMessagesController().C(bundle2, this, null, null)) {
-                                    presentFragment(new zu1(bundle2), false);
+                                    presentFragment(new zv1(bundle2), false);
                                     break;
                                 }
                             }
                         }
                     } else {
-                        b3();
+                        e3();
                         break;
                     }
                 } else if (z) {
-                    V1();
+                    W1();
                     break;
                 }
                 break;
             case 1:
-                V2(this.a0, f, f2, true);
+                X2(this.a0, f, f2, true);
                 break;
             case 2:
-                c3();
+                f3();
                 break;
             case 3:
-                T2();
+                V2();
                 break;
             case 4:
-                W2();
+                Y2();
                 break;
             case 5:
             case 10:
             case 11:
-                S2(false);
+                U2(false);
                 break;
             case 6:
-                S2(true);
-                break;
-            case 7:
                 U2(true);
                 break;
+            case 7:
+                W2(true);
+                break;
             case 8:
-                nb9.G0(a(), this);
+                he9.G0(a(), this);
                 break;
             case 9:
-                L2(false);
+                N2(false);
                 break;
             case 12:
                 getMessagesController().Y3.edit().putBoolean("story_keep", true).apply();
-                id idVar = new id(3, this.A0, getParentActivity());
-                idVar.q(200L);
-                uc7.s1(this.currentAccount).O1().j(a(), new v35(this, idVar, (byte) 21), true, this.A0);
+                ie ieVar = new ie(3, this.A0, getParentActivity());
+                ieVar.q(200L);
+                ye7.t1(this.currentAccount).P1().j(a(), new i45(this, ieVar, (byte) 22), true, this.A0);
                 break;
             case 13:
-                R2(true);
+                T2(true);
                 break;
             case 14:
-                Y2();
+                a3();
                 break;
             case 15:
                 TLRPC.User f3 = getUserConfig().f();
                 if (f3 != null) {
-                    fu5 I = fu5.I(this, this.a0);
+                    bw5 I = bw5.I(this, this.a0);
                     I.w = false;
                     I.i = (byte) 3;
-                    I.b(R.drawable.msg_qrcode, ob6.M0(2131746227, null), new y56(this, (byte) 26), false);
-                    I.b(R.drawable.msg_copy, ob6.M0(2131746405, null), new xp8(f3, b), false);
-                    I.b(R.drawable.msg_edit, ob6.M0(2131746347, null), new y56(this, (byte) 27), false);
+                    I.b(R.drawable.msg_qrcode, nd6.M0(2131746195, null), new w76(this, (byte) 27), false);
+                    I.b(R.drawable.msg_copy, nd6.M0(2131746373, null), new ms8(f3, b), false);
+                    I.b(R.drawable.msg_edit, nd6.M0(2131746315, null), new w76(this, (byte) 28), false);
                     I.c0 = true;
-                    I.b0(f - hl.L(8.0f), this.a0.getMeasuredHeight() - hl.L(16.0f));
+                    I.b0(f - hm.L(8.0f), this.a0.getMeasuredHeight() - hm.L(16.0f));
                     I.a0();
                     break;
                 }
@@ -11528,26 +12200,44 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
                 presentFragment(new UserInfoActivity());
                 break;
             case 17:
-                presentFragment(new uba(null));
+                presentFragment(new mea(null));
                 break;
         }
     }
 
-    @Override // ej6
-    public final void v() {
-        this.a.A0(0);
+    public final void w3(boolean z) {
+        Drawable t = this.f0.getImageReceiver().t();
+        String str = null;
+        if (t instanceof kgc) {
+            this.f0.w(null, null, t);
+            return;
+        }
+        if (t instanceof ln) {
+            ln lnVar = (ln) t;
+            this.f0.w(null, null, lnVar);
+            if (z) {
+                lnVar.f(this.f0);
+                return;
+            }
+            return;
+        }
+        ep5 D = this.o0.D(0);
+        if (D != null && D.p == 2) {
+            str = "avatar";
+        }
+        this.f0.w(D, str, t);
     }
 
-    public final /* synthetic */ void v2(Context context, long j, TL_payments.connectedBotStarRef connectedbotstarref) {
+    public final /* synthetic */ void x2(Context context, long j, TL_payments.connectedBotStarRef connectedbotstarref) {
         int i = this.currentAccount;
         if (connectedbotstarref == null) {
-            ng1.J0(context, i, this.w2.starref_program, getUserConfig().e(), this.A0, false);
+            nh1.J0(context, i, this.w2.starref_program, getUserConfig().e(), this.A0, false);
         } else {
-            ng1.K0(context, i, connectedbotstarref, j, this.A0);
+            nh1.K0(context, i, connectedbotstarref, j, this.A0);
         }
     }
 
-    public final void w2(Boolean bool) {
+    public final void y2(Boolean bool) {
         long j = this.e1;
         if (j == 0) {
             long j2 = this.f1;
@@ -11557,638 +12247,51 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements fn7,
         boolean booleanValue = bool.booleanValue();
         int i = this.currentAccount;
         if (booleanValue) {
-            uc7.s1(i).U(this.f5, j3);
+            ye7.t1(i).U(this.k5, j3);
         } else {
-            uc7.s1(i).f0(this.f5, this.e5, j3);
+            ye7.t1(i).f0(this.k5, this.j5, j3);
         }
-        this.e5 = 0;
-        Z3(false, false);
-        c21 c21Var = new c21(getParentActivity(), this.A0);
-        c21Var.h(R.raw.chats_infotip, new String[0]);
-        c21Var.b.setText(ob6.M0(2131746131, null));
-        d31.b0(this).b(c21Var, 1500).j();
+        this.j5 = 0;
+        c4(false, false);
+        c31 c31Var = new c31(getParentActivity(), this.A0);
+        c31Var.h(R.raw.chats_infotip, new String[0]);
+        c31Var.b.setText(nd6.M0(2131746099, null));
+        d41.b0(this).b(c31Var, 1500).j();
     }
 
-    public final void w3(or8 or8Var) {
-        if (this.o5 == or8Var) {
-            return;
-        }
-        this.o5 = or8Var;
-        hl.d0(this.a, new hp8(this, (byte) 0));
+    @Override // el6
+    public final k15 z() {
+        return getBaseSimpleGlass().d();
     }
 
-    @Override // yn5
-    public final boolean x() {
-        return false;
-    }
-
-    public final void x2(sg2[] sg2VarArr) {
+    public final void z2(ai2[] ai2VarArr) {
         TLRPC.TL_messages_reportReaction tL_messages_reportReaction = new TLRPC.TL_messages_reportReaction();
-        tL_messages_reportReaction.user_id = getMessagesController().o1(this.e1);
-        tL_messages_reportReaction.peer = getMessagesController().j1(this.f5);
-        tL_messages_reportReaction.id = this.e5;
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_reportReaction, new xe2((byte) 4));
-        sg2 sg2Var = sg2VarArr[0];
-        if (sg2Var != null && sg2Var.b()) {
-            getMessagesController().d0(-this.f5, getMessagesController().X1(Long.valueOf(this.e1)));
+        tL_messages_reportReaction.user_id = getMessagesController().p1(this.e1);
+        tL_messages_reportReaction.peer = getMessagesController().k1(this.k5);
+        tL_messages_reportReaction.id = this.j5;
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_reportReaction, new dg2((byte) 4));
+        ai2 ai2Var = ai2VarArr[0];
+        if (ai2Var != null && ai2Var.b()) {
+            getMessagesController().d0(-this.k5, getMessagesController().Y1(Long.valueOf(this.e1)));
         }
-        this.e5 = 0;
-        Z3(false, false);
-        d31.b0(this).E(this.A0).j();
+        this.j5 = 0;
+        c4(false, false);
+        d41.b0(this).E(this.A0).j();
     }
 
-    public final void x3(CharSequence charSequence) {
-        this.c6 = charSequence;
-        d4();
-    }
-
-    public final void y2(Context context, long j, View view, int i, float f, float f2) {
-        TLRPC.User X1;
-        wr8 wr8Var;
-        if (getParentActivity() != null) {
-            this.a.E0();
-            if (i == this.T3) {
-                TLRPC.User X12 = getMessagesController().X1(Long.valueOf(this.e1));
-                TLRPC.UserFull userFull = this.w2;
-                if (userFull != null && userFull.starref_program != null) {
-                    long e = getUserConfig().e();
-                    kt0.g(this.currentAccount).f(getParentActivity(), e, this.e1, new p4c((Object) this, (Object) context, e, (byte) 7));
-                    return;
-                } else {
-                    if (X12 == null || !X12.bot_can_edit) {
-                        return;
-                    }
-                    presentFragment(new cc(this.e1));
-                    return;
-                }
-            }
-            byte b = 1;
-            if (i == this.R3) {
-                boolean z = !getMessagesController().p2(j, this.g1, null);
-                getNotificationsController().G(j, this.g1, z);
-                d31.A(this, z, null).j();
-                P3();
-                int i2 = this.R3;
-                if (i2 < 0 || (wr8Var = this.d) == null) {
-                    return;
-                }
-                wr8Var.g(i2);
-                return;
-            }
-            if (i == this.a4) {
-                TLRPC.User X13 = getMessagesController().X1(Long.valueOf(this.e1));
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", X13.id);
-                bundle.putBoolean("addContact", true);
-                bundle.putString("phone", this.i5);
-                bundle.putString("first_name_card", this.j5);
-                bundle.putString("last_name_card", this.k5);
-                cu2 cu2Var = new cu2(bundle, this.A0);
-                cu2Var.P = new wp8(this, X13);
-                presentFragment(cu2Var);
-                return;
-            }
-            if (i == this.X3) {
-                TextView textView = (TextView) jj.f0(getParentActivity(), ob6.M0(2131751473, null), ob6.M0(2131751557, null), ob6.M0(2131751556, null), ob6.M0(2131751563, null), new hp8(this, b), this.A0, false).c(-1);
-                if (textView != null) {
-                    yob.X(textView, aob.q7, null);
-                    return;
-                }
-                return;
-            }
-            byte b2 = 2;
-            if (i == this.Y3) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.A0, getParentActivity());
-                String M0 = ob6.M0(2131745938, null);
-                id idVar = alertDialog$Builder.a;
-                idVar.S = M0;
-                idVar.U = ob6.M0(2131745959, null);
-                TLRPC.Chat M02 = getMessagesController().M0(Long.valueOf(-this.f5));
-                sg2[] sg2VarArr = new sg2[1];
-                if (M02 != null && xc2.w(2, M02)) {
-                    LinearLayout linearLayout = new LinearLayout(getParentActivity());
-                    linearLayout.setOrientation(1);
-                    sg2 sg2Var = new sg2(1, this.A0, getParentActivity());
-                    sg2VarArr[0] = sg2Var;
-                    sg2Var.setBackgroundDrawable(aob.L0(false));
-                    sg2VarArr[0].e(ob6.M0(2131753720, null), "", true, false, false);
-                    sg2VarArr[0].setPadding(ob6.a0 ? hl.L(16.0f) : hl.L(8.0f), 0, ob6.a0 ? hl.L(8.0f) : hl.L(16.0f), 0);
-                    linearLayout.addView(sg2VarArr[0], tre.o(-1, -2));
-                    sg2VarArr[0].setOnClickListener(new je(sg2VarArr, (byte) 4));
-                    alertDialog$Builder.n(linearLayout);
-                }
-                alertDialog$Builder.j(ob6.M0(2131745957, null), new m88((Object) this, (Object) sg2VarArr, (byte) 12));
-                alertDialog$Builder.g(ob6.M0(2131752570, null), new ku7((byte) 24));
-                TextView textView2 = (TextView) alertDialog$Builder.o().c(-1);
-                if (textView2 != null) {
-                    yob.X(textView2, aob.q7, null);
-                    return;
-                }
-                return;
-            }
-            if (i == this.u4) {
-                Bundle bundle2 = new Bundle();
-                bundle2.putInt("chat_id", (int) (this.i1 & 4294967295L));
-                presentFragment(new am5(bundle2));
-                return;
-            }
-            if (i == this.t4) {
-                showDialog(jj.S(getParentActivity(), this.E2, this.A0).a);
-                return;
-            }
-            if (i == this.O3) {
-                V2(view, f, f2, false);
-                return;
-            }
-            if (i == this.O4) {
-                getMessagesController().t5(null, this.e1);
-                if (d31.a(this)) {
-                    d31.d(this, false).j();
-                    return;
-                }
-                return;
-            }
-            if (i == this.b4) {
-                kq0.a(this, this.currentAccount, getMessagesController().X1(Long.valueOf(this.e1)));
-                return;
-            }
-            if (i == this.d4) {
-                try {
-                    this.actionBar.getActionBarMenuOnItemClick().b(9);
-                    return;
-                } catch (Exception e2) {
-                    cc4.g(e2, true);
-                    return;
-                }
-            }
-            if (i == this.V3) {
-                Y2();
-                return;
-            }
-            if (i == this.W3) {
-                nb9.G0(a(), this);
-                return;
-            }
-            if (i >= this.x4 && i < this.y4) {
-                boolean isEmpty = this.D2.isEmpty();
-                TLRPC.ChatFull chatFull = this.v2;
-                g(!isEmpty ? chatFull.participants.participants.get(((Integer) this.D2.get(i - this.x4)).intValue()) : chatFull.participants.participants.get(i - this.x4), false, false, view);
-                return;
-            }
-            if (i == this.z4) {
-                Z2();
-                return;
-            }
-            if (i == this.M3) {
-                g3(f, f2, i, view);
-                return;
-            }
-            if (i == this.o4) {
-                if (this.F2 != null) {
-                    showDialog(new xo2(this, this.F2.linked_community_id, null, null));
-                    return;
-                } else {
-                    if (this.e1 == 0 || (X1 = getMessagesController().X1(Long.valueOf(this.e1))) == null) {
-                        return;
-                    }
-                    showDialog(new xo2(this, X1.linked_community_id, null, null));
-                    return;
-                }
-            }
-            if (i == this.J3) {
-                if (this.v2.location instanceof TLRPC.TL_channelLocation) {
-                    uc6 uc6Var = new uc6(5);
-                    long j2 = this.f1;
-                    TLRPC.TL_channelLocation tL_channelLocation = (TLRPC.TL_channelLocation) this.v2.location;
-                    uc6Var.m0 = -j2;
-                    uc6Var.H0 = tL_channelLocation;
-                    presentFragment(uc6Var);
-                    return;
-                }
-                return;
-            }
-            if (i == this.P4) {
-                U2(false);
-                return;
-            }
-            if (i == this.A4) {
-                Bundle bundle3 = new Bundle();
-                bundle3.putLong("chat_id", this.f1);
-                bundle3.putInt(TeXSymbolParser.TYPE_ATTR, 2);
-                bg2 bg2Var = new bg2(bundle3);
-                bg2Var.B0(this.v2);
-                presentFragment(bg2Var);
-                return;
-            }
-            if (i == this.B4) {
-                presentFragment(new qu0(this.f1));
-                return;
-            }
-            if (i == this.C4) {
-                Bundle bundle4 = new Bundle();
-                bundle4.putLong("chat_id", this.f1);
-                bundle4.putInt(TeXSymbolParser.TYPE_ATTR, 1);
-                bg2 bg2Var2 = new bg2(bundle4);
-                bg2Var2.B0(this.v2);
-                presentFragment(bg2Var2);
-                return;
-            }
-            if (i == this.D4) {
-                this.S0.performClick();
-                return;
-            }
-            if (i == this.E4) {
-                presentFragment(new at0(0, this.e1));
-                return;
-            }
-            if (i == this.F4) {
-                presentFragment(new at0(1, this.e1));
-                return;
-            }
-            if (i == this.G4) {
-                Bundle bundle5 = new Bundle();
-                bundle5.putLong("chat_id", this.f1);
-                bundle5.putBoolean("start_from_monetization", true);
-                presentFragment(new w1b(bundle5));
-                return;
-            }
-            if (i == this.J4) {
-                Bundle bundle6 = new Bundle();
-                bundle6.putLong("chat_id", this.f1);
-                bundle6.putInt(TeXSymbolParser.TYPE_ATTR, 0);
-                bg2 bg2Var3 = new bg2(bundle6);
-                bg2Var3.B0(this.v2);
-                presentFragment(bg2Var3);
-                return;
-            }
-            if (i == this.g3) {
-                presentFragment(new NotificationsSettingsActivity());
-                return;
-            }
-            if (i == this.i3) {
-                PrivacySettingsActivity privacySettingsActivity = new PrivacySettingsActivity();
-                TL_account.TL_password tL_password = this.I2;
-                privacySettingsActivity.d = tL_password;
-                if (tL_password != null) {
-                    privacySettingsActivity.B0();
-                }
-                presentFragment(privacySettingsActivity);
-                return;
-            }
-            if (i == this.j3) {
-                presentFragment(new DataSettingsActivity());
-                return;
-            }
-            if (i == this.k3) {
-                presentFragment(new ThemeActivity(0));
-                return;
-            }
-            if (i == this.l3) {
-                presentFragment(new FiltersSetupActivity());
-                return;
-            }
-            if (i == this.n3) {
-                presentFragment(new StickersActivity(0, null));
-                return;
-            }
-            if (i == this.m3) {
-                presentFragment(new q86());
-                return;
-            }
-            if (i == this.o3) {
-                presentFragment(new SessionsActivity(0));
-                return;
-            }
-            if (i == this.r3) {
-                showDialog(jj.R(this, this.A0));
-                return;
-            }
-            if (i == this.s3) {
-                m01.u(getParentActivity(), ob6.M0(2131743893, null));
-                return;
-            }
-            if (i == this.t3) {
-                m01.u(getParentActivity(), ob6.M0(2131746510, null));
-                return;
-            }
-            if (i == this.w3) {
-                m3(getParentActivity(), false);
-                return;
-            }
-            if (i == this.x3) {
-                m3(getParentActivity(), true);
-                return;
-            }
-            if (i == this.y3) {
-                cc4.a();
-                return;
-            }
-            if (i == this.z3) {
-                if (getParentActivity() != null) {
-                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, this.A0, getParentActivity());
-                    String M03 = ob6.M0(2131754113, null);
-                    id idVar2 = alertDialog$Builder2.a;
-                    idVar2.U = M03;
-                    idVar2.S = ob6.M0(R.string.AppName, null);
-                    alertDialog$Builder2.j(ob6.M0(2131747558, null), new bp8(this, b2));
-                    alertDialog$Builder2.g(ob6.M0(2131752570, null), null);
-                    showDialog(idVar2);
-                    return;
-                }
-                return;
-            }
-            if (i == this.h3) {
-                presentFragment(new LanguageSelectActivity());
-                return;
-            }
-            if (i == this.W2) {
-                presentFragment(new ve1(null));
-                return;
-            }
-            if (i == this.X2) {
-                presentFragment(new UserInfoActivity());
-                return;
-            }
-            if (i == this.U2) {
-                presentFragment(new v8(3));
-                return;
-            }
-            if (i == this.P2) {
-                Y2();
-                return;
-            }
-            if (i == this.f4) {
-                presentFragment(new PremiumPreviewFragment(0, "settings"));
-                return;
-            }
-            if (i == this.g4) {
-                presentFragment(new nza());
-                return;
-            }
-            if (i == this.h4) {
-                presentFragment(new thb());
-                return;
-            }
-            if (i == this.i4) {
-                presentFragment(new PremiumPreviewFragment(1, "settings"));
-                return;
-            }
-            if (i == this.j4) {
-                bx4.g1(false, pj0.a(this.currentAccount).b());
-                return;
-            }
-            if (i == this.botPermissionLocation) {
-                tq0 tq0Var = this.t2;
-                if (tq0Var != null) {
-                    tq0Var.k(!tq0Var.f(), new ep8(this, view, b));
-                    return;
-                }
-                return;
-            }
-            if (i == this.botPermissionBiometry) {
-                uo0 uo0Var = this.u2;
-                if (uo0Var != null) {
-                    boolean z2 = !uo0Var.e;
-                    uo0Var.f = true;
-                    uo0Var.e = z2;
-                    uo0Var.i();
-                    ((skb) view).setChecked(this.u2.e);
-                    return;
-                }
-                return;
-            }
-            if (i == this.botPermissionEmojiStatus) {
-                skb skbVar = (skb) view;
-                skbVar.setChecked(!skbVar.d());
-                if (this.r4 > 0) {
-                    getConnectionsManager().cancelRequest(this.r4, true);
-                }
-                TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
-                toggleuseremojistatuspermission.bot = getMessagesController().o1(this.e1);
-                boolean d = skbVar.d();
-                toggleuseremojistatuspermission.enabled = d;
-                TLRPC.UserFull userFull2 = this.w2;
-                if (userFull2 != null) {
-                    userFull2.bot_can_manage_emoji_status = d;
-                }
-                int sendRequest = getConnectionsManager().sendRequest(toggleuseremojistatuspermission, new pl7(this, r0, (byte) 13));
-                this.r4 = sendRequest;
-                int[] iArr = {sendRequest};
-                return;
-            }
-            if (i == this.P3) {
-                this.R4 = !this.R4;
-                j3();
-                view.requestLayout();
-                this.d.g(this.P3);
-                int i3 = this.r6;
-                if (i3 >= 0) {
-                    this.c.g1(i3, this.s6 - this.a.getPaddingTop());
-                    return;
-                }
-                return;
-            }
-            if (i == this.Q3) {
-                d3(false);
-                return;
-            }
-            if (i == this.R2) {
-                if (this.w2 != null) {
-                    Bundle bundle7 = new Bundle();
-                    bundle7.putLong("chat_id", this.w2.personal_channel_id);
-                    presentFragment(new zu1(bundle7));
-                    return;
-                }
-                return;
-            }
-            if (i != this.V2) {
-                if (i == this.I3) {
-                    R1(i, view);
-                    return;
-                } else {
-                    g3(f, f2, i, view);
-                    return;
-                }
-            }
-            ns8 ns8Var = this.G6;
-            if ((ns8Var == null || !ns8Var.a()) && !S1(i, view)) {
-                clb clbVar = (clb) view;
-                if (clbVar.d.getDrawable() != null) {
-                    X2(clbVar.getImageView());
-                }
-            }
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void y3(int i) {
-        SharedPreferences e1 = uc7.e1();
-        if (hl.O1()) {
+    public final void z3(du8 du8Var) {
+        if (this.t5 == du8Var) {
             return;
         }
-        this.K1 = i != 0;
-        this.L1 = i != 0;
-        h4();
-        if (e1.getBoolean("view_animations", true)) {
-            this.J1 = i;
-        } else if (i == 2) {
-            this.n1 = true;
-        }
+        this.t5 = du8Var;
+        hm.d0(this.a, new tr8(this, (byte) 1));
     }
 
-    public final void z1() {
-        org.telegram.ui.ActionBar.a aVar;
-        if (this.O == null || (aVar = this.actionBar) == null) {
-            return;
-        }
-        int i = aVar.getOccupyStatusBar() ? hl.m : 0;
-        int currentActionBarHeight = org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + i;
-        int[] iArr = eja.t2;
-        int x = qu6.x(6.666f, eg0.f(currentActionBarHeight - org.telegram.ui.ActionBar.a.getCurrentActionBarHeight()), currentActionBarHeight);
-        int e = eg0.e(i) + currentActionBarHeight + x;
-        this.a6 = e;
-        this.O.i1(x, e, eg0.e(this.P6), this.P6 + this.N6);
-        this.b6 = hl.L(44.0f) + currentActionBarHeight;
-        U3();
-        H1();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:10:0x007d  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x008f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void z2(int i) {
-        boolean z;
-        if (i >= 0) {
-            Object valueOf = Integer.valueOf(this.U2);
-            fs8 fs8Var = this.e;
-            if (fs8Var.x) {
-                int size = fs8Var.r.size();
-                fs8 fs8Var2 = this.e;
-                if (i < size) {
-                    valueOf = fs8Var2.r.get(i);
-                } else {
-                    int k = bs2.k(1, i, fs8Var2.r);
-                    if (k >= 0 && k < this.e.s.size()) {
-                        valueOf = this.e.s.get(k);
-                    }
-                }
-            } else {
-                if (!fs8Var.w.isEmpty()) {
-                    i--;
-                }
-                if (i < 0 || i >= this.e.w.size()) {
-                    int k2 = bs2.k(1, i, this.e.w);
-                    if (k2 >= 0 && k2 < this.e.d.size()) {
-                        valueOf = this.e.d.get(k2);
-                        z = false;
-                        if (!(valueOf instanceof es8)) {
-                            es8 es8Var = (es8) valueOf;
-                            wk5 parentLayout = getParentLayout();
-                            es8Var.b.run();
-                            hl.f3(parentLayout, es8Var.c);
-                        } else if (valueOf instanceof hc7) {
-                            jn7.f(this.currentAccount).k(jn7.c1, this.e.F, ((hc7) valueOf).c);
-                        }
-                        if (z || valueOf == null) {
-                        }
-                        this.e.E(valueOf);
-                        return;
-                    }
-                } else {
-                    valueOf = this.e.w.get(i);
-                }
-            }
-            z = true;
-            if (!(valueOf instanceof es8)) {
-            }
-            if (z) {
-            }
-        }
-    }
-
-    public final void z3(TLRPC.UserFull userFull, ts8 ts8Var, ks8 ks8Var) {
-        this.w2 = userFull;
-        jva jvaVar = this.T;
-        if (jvaVar != null) {
-            jvaVar.set(userFull.stars_rating);
-        }
-        lq8 lq8Var = this.v0;
-        if (lq8Var != null) {
-            lq8Var.setStories(this.w2.stories);
-        }
-        gu8 gu8Var = this.w0;
-        if (gu8Var != null) {
-            gu8Var.a();
-        }
-        iq8 iq8Var = this.f0;
-        if (iq8Var != null) {
-            iq8Var.setHasStories(N2());
-        }
-        gr8 gr8Var = this.O;
-        if (gr8Var != null) {
-            gr8Var.setUserInfo(this.w2);
-        }
-        ts8 ts8Var2 = this.x2;
-        if (ts8Var2 == null) {
-            this.x2 = ts8Var;
-        } else {
-            ts8Var = ts8Var2;
-        }
-        if (ts8Var == null) {
-            ts8Var = new ts8(this.currentAccount);
-            this.x2 = ts8Var;
-        }
-        y56 y56Var = new y56(this, (byte) 22);
-        if (ts8Var.c) {
-            y56Var.run();
-        } else {
-            ts8Var.h.add(y56Var);
-        }
-        this.x2.b(this.w2);
-        ks8 ks8Var2 = this.z2;
-        if (ks8Var2 == null) {
-            this.z2 = ks8Var;
-        } else {
-            ks8Var = ks8Var2;
-        }
-        boolean z = true;
-        if (ks8Var == null) {
-            ks8Var = ks8.c(this.currentAccount, this.w2, ks8Var);
-            this.z2 = ks8Var;
-            this.y2 = ks8Var != null;
-        }
-        if (ks8Var != null) {
-            y56 y56Var2 = new y56(this, (byte) 18);
-            if (ks8Var.b) {
-                y56Var2.run();
-            } else {
-                ks8Var.h.add(y56Var2);
-            }
-        }
-        sla slaVar = this.T0;
-        if (slaVar != null) {
-            TL_account.RequirementToContact P2 = getMessagesController().P2(this.e1);
-            if (P2 != null && !(P2 instanceof TL_account.requirementToContactEmpty)) {
-                z = false;
-            }
-            slaVar.Q(20, z);
-            boolean o2 = o2();
-            sla slaVar2 = this.T0;
-            if (o2) {
-                slaVar2.S(44);
-            } else {
-                slaVar2.u(44);
-            }
-        }
-    }
-
-    @Override // ej6
+    @Override // el6
     public final void F() {
     }
 
-    @Override // yn5
+    @Override // tp5
     public final void T() {
     }
 

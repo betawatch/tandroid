@@ -1,52 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fxa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hxa b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-    public /* synthetic */ fxa(hxa hxaVar, byte b) {
-        this.a = b;
-        this.b = hxaVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class fxa extends Drawable {
+    public final float a;
+    public final Paint b;
+
+    public fxa(float f, int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.a = f;
+        paint.setColor(i);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hxa hxaVar = this.b;
-        switch (b) {
-            case 0:
-                hxaVar.b();
-                break;
-            case 1:
-                hxaVar.a();
-                break;
-            default:
-                v21 v21Var = hxaVar.d;
-                jxa jxaVar = hxaVar.q;
-                fxa fxaVar = hxaVar.p;
-                r47 r47Var = hxaVar.b;
-                if (!hxaVar.l) {
-                    hxaVar.l = true;
-                    r47Var.f((int) hxaVar.k, hxaVar.c(), true);
-                    long j = jxaVar.g;
-                    int i = jxaVar.a;
-                    jxaVar.g = j + hxaVar.k;
-                    jn7.f(i).k(jn7.A3, new Object[0]);
-                    hxaVar.k = 0L;
-                    jn7.f(i).k(jn7.o1, Long.valueOf(r47.B0(r47Var.k)), Integer.valueOf(r47Var.e1()), r47Var.k.reactions);
-                }
-                if (!hxaVar.m) {
-                    hxaVar.m = true;
-                    hxaVar.f.b = 5000L;
-                    hl.r(fxaVar);
-                    hl.d3(fxaVar, 5000L);
-                    v21Var.k(true);
-                    v21Var.w = fxaVar;
-                }
-                hxaVar.e.b.setText(hxaVar.d());
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        RectF rectF = hm.P;
+        rectF.set(getBounds());
+        Paint paint = this.b;
+        float f = this.a;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        hm.P(canvas, rectF, f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,68 +1,24 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ib1 extends cl0 {
-    public final /* synthetic */ byte s;
+public final class ib1 extends nb1 {
+    public final /* synthetic */ jb1 i0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ib1(int i, vnb vnbVar) {
-        super(i, vnbVar);
-        this.s = (byte) 2;
+    public ib1(jb1 jb1Var, int i) {
+        super(i);
+        this.i0 = jb1Var;
     }
 
-    @Override // cl0, bl0
-    public final int X() {
-        switch (this.s) {
-            case 2:
-                return c() ? 117440511 : 285212672;
-            default:
-                return super.X();
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final void finishFragment() {
+        setFinishing(true);
+        this.i0.dismiss();
     }
 
-    @Override // cl0
-    public final boolean c() {
-        switch (this.s) {
-            case 0:
-            case 1:
-                return true;
-            default:
-                return super.c();
-        }
-    }
-
-    @Override // cl0, bl0
-    public final int x0() {
-        switch (this.s) {
-            case 2:
-                if (c()) {
-                    return 301989887;
-                }
-                return TLObject.FLAG_29;
-            default:
-                return super.x0();
-        }
-    }
-
-    @Override // cl0, bl0
-    public final int x1() {
-        switch (this.s) {
-            case 2:
-                if (c()) {
-                    return 83886079;
-                }
-                return TLObject.FLAG_29;
-            default:
-                return super.x1();
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ib1(vnb vnbVar, int i, float f, byte b) {
-        super(vnbVar, i, f);
-        this.s = b;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void removeSelfFromStack() {
+        this.i0.dismiss();
     }
 }

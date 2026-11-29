@@ -1,75 +1,27 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class h7c implements b16, a16 {
+    public final /* synthetic */ b8c a;
+    public final /* synthetic */ s67 b;
+    public final /* synthetic */ v21 c;
+    public final /* synthetic */ fq2 d;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class h7c implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o7c b;
-
-    public /* synthetic */ h7c(o7c o7cVar, byte b) {
-        this.a = b;
-        this.b = o7cVar;
+    public /* synthetic */ h7c(b8c b8cVar, s67 s67Var, v21 v21Var, fq2 fq2Var) {
+        this.a = b8cVar;
+        this.b = s67Var;
+        this.c = v21Var;
+        this.d = fq2Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 0;
-        final byte b3 = 1;
-        final o7c o7cVar = this.b;
-        switch (b) {
-            case 0:
-                hl.c3(new Runnable() { // from class: j7c
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        o7c o7cVar2 = o7cVar;
-                        switch (b4) {
-                            case 0:
-                                o7cVar2.o0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                o7cVar2.p0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                hl.c3(new k7c(o7cVar, tL_error, b2));
-                break;
-            case 2:
-                hl.c3(new k7c(o7cVar, tL_error, b3));
-                break;
-            case 3:
-                hl.c3(new k7c(o7cVar, tL_error, (byte) 2));
-                break;
-            default:
-                o7cVar.getClass();
-                hl.c3(new Runnable() { // from class: j7c
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        o7c o7cVar2 = o7cVar;
-                        switch (b4) {
-                            case 0:
-                                o7cVar2.o0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                o7cVar2.p0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-        }
+    @Override // b16
+    public final void a(String str) {
+        hm.c3(new pza(this.a, this.b, str, this.c, this.d, (byte) 8));
+    }
+
+    @Override // a16
+    public final void n(Exception exc) {
+        hm.c3(new gwa((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (byte) 16));
     }
 }

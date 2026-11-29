@@ -1,87 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.io.Serializable;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class cm8 extends FrameLayout {
-    public float a;
-    public final bm8 b;
-    public final ImageReceiver c;
-    public final ImageReceiver d;
-    public boolean e;
-    public boolean f;
-    public float h;
-    public float n;
-    public TLRPC.Document r;
-    public boolean s;
-    public final /* synthetic */ rk8 w;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class cm8 implements bm8, Serializable {
+    public final List a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cm8(rk8 rk8Var, Context context) {
-        super(context);
-        this.w = rk8Var;
-        this.f = true;
-        bm8 bm8Var = new bm8(this, context);
-        this.b = bm8Var;
-        ImageReceiver imageReceiver = new ImageReceiver(bm8Var);
-        this.c = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(bm8Var);
-        this.d = imageReceiver2;
-        imageReceiver.u0 = false;
-        imageReceiver2.u0 = false;
-        setClipChildren(false);
-        addView(bm8Var, tre.e(-1, -2, 21));
+    public cm8(List list) {
+        this.a = list;
     }
 
-    public final void a(boolean z, boolean z2, boolean z3) {
-        boolean z4 = this.e;
-        bm8 bm8Var = this.b;
-        if (z4 != z2) {
-            this.e = z2;
-            if (!z3) {
-                this.h = z2 ? 1.0f : 0.0f;
+    @Override // bm8
+    public final boolean apply(Object obj) {
+        int i = 0;
+        while (true) {
+            List list = this.a;
+            if (i >= list.size()) {
+                return true;
             }
-            bm8Var.invalidate();
-        }
-        if (this.f != z) {
-            this.f = z;
-            if (!z3) {
-                this.n = z ? 1.0f : 0.0f;
+            if (!((bm8) list.get(i)).apply(obj)) {
+                return false;
             }
-            bm8Var.invalidate();
+            i++;
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.I();
-        this.d.I();
+    public final boolean equals(Object obj) {
+        if (obj instanceof cm8) {
+            return this.a.equals(((cm8) obj).a);
+        }
+        return false;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.K();
-        this.d.K();
+    public final int hashCode() {
+        return this.a.hashCode() + 306654252;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = (int) (this.w.s3 * 0.6f);
-        bm8 bm8Var = this.b;
-        ViewGroup.LayoutParams layoutParams = bm8Var.getLayoutParams();
-        ViewGroup.LayoutParams layoutParams2 = bm8Var.getLayoutParams();
-        int L = i3 - hl.L(16.0f);
-        layoutParams2.height = L;
-        layoutParams.width = L;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), TLObject.FLAG_30));
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Predicates.and(");
+        boolean z = true;
+        for (Object obj : this.a) {
+            if (!z) {
+                sb.append(',');
+            }
+            sb.append(obj);
+            z = false;
+        }
+        sb.append(')');
+        return sb.toString();
     }
 }

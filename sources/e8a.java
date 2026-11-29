@@ -1,122 +1,101 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class e8a extends d2b {
-    public boolean a = false;
-    public long b = 0;
-    public boolean c = false;
-    public float d;
-    public final Paint e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class e8a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ CharSequence b;
+    public final /* synthetic */ k5 c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ int h;
+    public final /* synthetic */ int n;
 
-    public e8a(boolean z) {
-        if (z) {
-            Paint paint = new Paint(1);
-            this.e = paint;
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            paint.setStrokeWidth(hl.L(2.0f));
+    public /* synthetic */ e8a(CharSequence charSequence, k5 k5Var, long j, long j2, boolean z, int i, int i2, byte b) {
+        this.a = b;
+        this.b = charSequence;
+        this.c = k5Var;
+        this.d = j;
+        this.e = j2;
+        this.f = z;
+        this.h = i;
+        this.n = i2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r14v0 */
+    /* JADX WARN: Type inference failed for: r14v3 */
+    @Override // java.lang.Runnable
+    public final void run() {
+        s67 s67Var;
+        TLRPC.TL_forumTopic f;
+        TLRPC.Message message;
+        switch (this.a) {
+            case 0:
+                CharSequence charSequence = this.b;
+                k5 k5Var = this.c;
+                long j = this.d;
+                long j2 = this.e;
+                boolean z = this.f;
+                int i = this.h;
+                int i2 = this.n;
+                CharSequence G = jaa.G(charSequence);
+                int i3 = k5Var.a;
+                int u1 = ye7.t1(i3).u1();
+                if (G != null && G.length() != 0) {
+                    int ceil = (int) Math.ceil(G.length() / u1);
+                    char c = 0;
+                    int i4 = 1;
+                    if (j == 0 || (f = ye7.t1(i3).h4.f(-j2, j)) == null || (message = f.topicStartMessage) == null) {
+                        s67Var = null;
+                    } else {
+                        s67Var = new s67(i3, message, false, false);
+                        s67Var.p = true;
+                    }
+                    int i5 = 0;
+                    while (i5 < ceil) {
+                        int i6 = i5 + 1;
+                        CharSequence[] charSequenceArr = new CharSequence[i4];
+                        charSequenceArr[c] = G.subSequence(i5 * u1, Math.min(i6 * u1, G.length()));
+                        ArrayList Y = iu6.d0(i3).Y(charSequenceArr, i4, i4);
+                        int i7 = i;
+                        char c2 = c;
+                        boolean z2 = i4;
+                        int i8 = ceil;
+                        CharSequence charSequence2 = G;
+                        int i9 = i2;
+                        int i10 = u1;
+                        s67 s67Var2 = s67Var;
+                        haa b = haa.b(charSequenceArr[c].toString(), j2, s67Var2, s67Var, null, true, null, null, null, z, i7, i9, null, false);
+                        b.w = Y;
+                        if (i5 == 0) {
+                            b.O = 0L;
+                        }
+                        jaa.B(i3).q0(b);
+                        G = charSequence2;
+                        s67Var = s67Var2;
+                        i = i7;
+                        i2 = i9;
+                        i5 = i6;
+                        u1 = i10;
+                        c = c2;
+                        i4 = z2;
+                        ceil = i8;
+                    }
+                    break;
+                }
+                break;
+            case 1:
+                Utilities.d.c(new e8a(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 2));
+                break;
+            default:
+                hm.c3(new e8a(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
+                break;
         }
-    }
-
-    @Override // d2b
-    public final void b(int i) {
-        Paint paint = this.e;
-        if (paint != null) {
-            paint.setColor(i);
-        }
-    }
-
-    @Override // d2b
-    public final void c(boolean z) {
-        this.a = z;
-    }
-
-    @Override // d2b
-    public final void d() {
-        this.b = System.currentTimeMillis();
-        this.c = true;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = this.e;
-        if (paint == null) {
-            paint = aob.d2;
-        }
-        Paint paint2 = paint;
-        int i = 0;
-        while (i < 3) {
-            if (i == 0) {
-                paint2.setAlpha((int) (this.d * 255.0f));
-            } else if (i == 2) {
-                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
-            } else {
-                paint2.setAlpha(jn7.d4);
-            }
-            float L = (hl.L(5.0f) * i) + (hl.L(5.0f) * this.d);
-            float f = 8.0f;
-            Canvas canvas2 = canvas;
-            canvas2.drawLine(L, hl.L(this.a ? 3.0f : 4.0f), L + hl.L(4.0f), hl.L(this.a ? 7.0f : 8.0f), paint2);
-            float L2 = hl.L(this.a ? 11.0f : 12.0f);
-            float L3 = L + hl.L(4.0f);
-            if (this.a) {
-                f = 7.0f;
-            }
-            canvas2.drawLine(L, L2, L3, hl.L(f), paint2);
-            i++;
-            canvas = canvas2;
-        }
-        if (!this.c) {
-            return;
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.b;
-        this.b = currentTimeMillis;
-        if (j > 50) {
-            j = 50;
-        }
-        this.d = (j / 500.0f) + this.d;
-        while (true) {
-            float f2 = this.d;
-            if (f2 <= 1.0f) {
-                a();
-                return;
-            }
-            this.d = f2 - 1.0f;
-        }
-    }
-
-    @Override // d2b
-    public final void e() {
-        this.c = false;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return hl.L(14.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return hl.L(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,38 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public enum rvb extends rwb {
-    public rvb() {
-        super("CommentEndDash", 47);
+public class rvb {
+    public final String c;
+    public int d;
+    public final /* synthetic */ svb e;
+    public long b = -1;
+    public final long a = System.currentTimeMillis();
+
+    public rvb(svb svbVar, String str) {
+        this.e = svbVar;
+        this.c = str;
+        svbVar.a++;
     }
 
-    @Override // rwb
-    public final void c(bub bubVar, ik1 ik1Var) {
-        rtb rtbVar = bubVar.n;
-        char d = ik1Var.d();
-        qvb qvbVar = rwb.k0;
-        if (d == 0) {
-            bubVar.m(this);
-            StringBuilder sb = rtbVar.e;
-            sb.append('-');
-            sb.append((char) 65533);
-            bubVar.c = qvbVar;
-            return;
-        }
-        if (d == '-') {
-            bubVar.c = rwb.m0;
-            return;
-        }
-        if (d == 65535) {
-            bubVar.l(this);
-            bubVar.i();
-            bubVar.c = rwb.a;
-        } else {
-            StringBuilder sb2 = rtbVar.e;
-            sb2.append('-');
-            sb2.append(d);
-            bubVar.c = qvbVar;
-        }
+    public String toString() {
+        StringBuilder sb = new StringBuilder(this.c);
+        sb.append(": ");
+        sb.append(this.b < 0 ? "not done" : ow6.p(new StringBuilder(), this.b - this.a, "ms"));
+        return sb.toString();
     }
 }

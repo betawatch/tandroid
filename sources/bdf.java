@@ -1,41 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class bdf extends ljf {
-    private static final bdf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private int zzi;
-    private int zzj;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    static {
-        bdf bdfVar = new bdf();
-        zzb = bdfVar;
-        ljf.e(bdf.class, bdfVar);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class bdf extends c4 {
+    public static final Parcelable.Creator<bdf> CREATOR = new c8f((byte) 14);
+    public final String a;
+    public final String b;
+    public final zte c;
+    public final String d;
+    public final String e;
+    public final Float f;
+    public final wkf h;
+
+    public bdf(String str, String str2, zte zteVar, String str3, String str4, Float f, wkf wkfVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = zteVar;
+        this.d = str3;
+        this.e = str4;
+        this.f = f;
+        this.h = wkfVar;
     }
 
-    @Override // ljf
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (i2 == 2) {
-            return new ilf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006ဆ\u0005", new Object[]{"zzd", "zze", "zzf", sae.r, "zzg", "zzh", "zzi", faf.r, "zzj"});
+        if (obj != null && bdf.class == obj.getClass()) {
+            bdf bdfVar = (bdf) obj;
+            if (ubf.a(this.a, bdfVar.a) && ubf.a(this.b, bdfVar.b) && ubf.a(this.c, bdfVar.c) && ubf.a(this.d, bdfVar.d) && ubf.a(this.e, bdfVar.e) && ubf.a(this.f, bdfVar.f) && ubf.a(this.h, bdfVar.h)) {
+                return true;
+            }
         }
-        if (i2 == 3) {
-            return new bdf();
-        }
-        if (i2 == 4) {
-            return new lde(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h});
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.h);
+        String valueOf2 = String.valueOf(this.c);
+        StringBuilder l = yqb.l("AppParcelable{title='", this.b, "', developerName='", this.d, "', formattedPrice='");
+        l.append(this.e);
+        l.append("', starRating=");
+        l.append(this.f);
+        l.append(", wearDetails=");
+        ow6.u(l, valueOf, ", deepLinkUri='", this.a, "', icon=");
+        return b10.k(l, valueOf2, "}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.l(parcel, 1, this.a);
+        m1f.l(parcel, 2, this.b);
+        m1f.k(parcel, 3, this.c, i);
+        m1f.l(parcel, 4, this.d);
+        m1f.l(parcel, 5, this.e);
+        m1f.e(parcel, 6, this.f);
+        m1f.k(parcel, 7, this.h, i);
+        m1f.s(parcel, r);
     }
 }

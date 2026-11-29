@@ -1,6 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class swb {
+public final class swb extends ew5 {
+    public final StringBuilder e;
+
+    public swb() {
+        super(4, (byte) 2);
+        this.e = new StringBuilder();
+    }
+
+    @Override // ew5
+    public final ew5 s() {
+        ew5.t(this.e);
+        return this;
+    }
+
+    @Override // ew5
+    public final String toString() {
+        return "<!--" + this.e.toString() + "-->";
+    }
 }

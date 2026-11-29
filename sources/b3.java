@@ -5,20 +5,20 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class b3 implements Iterator {
     public final Iterator a;
     public Object b = null;
     public Collection c = null;
-    public Iterator d = pu5.a;
-    public final /* synthetic */ gj7 e;
+    public Iterator d = lw5.a;
+    public final /* synthetic */ kl7 e;
     public final /* synthetic */ byte f;
 
-    public b3(gj7 gj7Var, byte b) {
+    public b3(kl7 kl7Var, byte b) {
         this.f = b;
-        this.e = gj7Var;
-        this.a = gj7Var.e.entrySet().iterator();
+        this.e = kl7Var;
+        this.a = kl7Var.e.entrySet().iterator();
     }
 
     @Override // java.util.Iterator
@@ -41,7 +41,7 @@ public final class b3 implements Iterator {
             case 0:
                 return next;
             default:
-                return new ko5(obj, next);
+                return new fq5(obj, next);
         }
     }
 
@@ -53,7 +53,7 @@ public final class b3 implements Iterator {
         if (collection.isEmpty()) {
             this.a.remove();
         }
-        gj7 gj7Var = this.e;
-        gj7Var.f--;
+        kl7 kl7Var = this.e;
+        kl7Var.f--;
     }
 }

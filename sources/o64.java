@@ -1,48 +1,30 @@
 // default package
 
-import android.media.MediaFormat;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class o64 implements sec, lg8 {
-    public sec a;
-    public o64 b;
+public final class o64 {
+    public final double a;
+    public double b;
+    public double c;
 
-    public final void a() {
-        o64 o64Var = this.b;
-        if (o64Var != null) {
-            o64Var.a();
-        }
+    public o64(double d) {
+        this.a = d != 0.0d ? Math.exp((-0.6931471805599453d) / d) : 0.0d;
     }
 
-    @Override // sec
-    public final void b(long j, long j2, ko4 ko4Var, MediaFormat mediaFormat) {
-        sec secVar = this.a;
-        if (secVar != null) {
-            secVar.b(j, j2, ko4Var, mediaFormat);
-        }
-    }
-
-    public final void c() {
-        o64 o64Var = this.b;
-        if (o64Var != null) {
-            o64Var.c();
-        }
-    }
-
-    @Override // lg8
-    public final void d(int i, Object obj) {
-        if (i == 7) {
-            this.a = (sec) obj;
-            return;
-        }
-        if (i == 8) {
-            this.b = (o64) obj;
-        } else {
-            if (i != 10000 || obj == null) {
-                return;
+    public final double a() {
+        double d = this.a;
+        if (d != 0.0d) {
+            double pow = 1.0d - Math.pow(d, this.c);
+            if (pow != 0.0d) {
+                return this.b / pow;
             }
-            grb.o();
         }
+        return this.b;
+    }
+
+    public final void b(double d, double d2) {
+        double pow = Math.pow(this.a, d);
+        this.b = (pow * this.b) + ((1.0d - pow) * d2);
+        this.c += d;
     }
 }

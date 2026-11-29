@@ -1,35 +1,38 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class iy3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jy3 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class iy3 extends ene {
+    public final /* synthetic */ tk a;
 
-    public /* synthetic */ iy3(jy3 jy3Var, byte b) {
-        this.a = b;
-        this.b = jy3Var;
+    public iy3(tk tkVar) {
+        this.a = tkVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jy3 jy3Var = this.b;
-        switch (b) {
-            case 0:
-                jy3Var.f.dismiss();
-                break;
-            default:
-                ly3 ly3Var = jy3Var.f;
-                ly3Var.dismiss();
-                e eVar = ly3Var.m1;
-                if (eVar != null && eVar.getParentActivity() != null) {
-                    xnb.x(null, 2131754428, d31.b0(eVar), null);
-                    break;
-                }
-                break;
+    @Override // ene
+    public final void a(Throwable th) {
+        ((my3) this.a.b).d(th);
+    }
+
+    @Override // ene
+    public final void b(nba nbaVar) {
+        tk tkVar = this.a;
+        tkVar.c = nbaVar;
+        tkVar.a = new si2((nba) tkVar.c, new yk2((byte) 19), ((my3) tkVar.b).h);
+        my3 my3Var = (my3) tkVar.b;
+        ArrayList arrayList = new ArrayList();
+        my3Var.a.writeLock().lock();
+        try {
+            my3Var.c = (byte) 1;
+            arrayList.addAll(my3Var.b);
+            my3Var.b.clear();
+            my3Var.a.writeLock().unlock();
+            my3Var.d.post(new ky3(arrayList, my3Var.c, null));
+        } catch (Throwable th) {
+            my3Var.a.writeLock().unlock();
+            throw th;
         }
     }
 }

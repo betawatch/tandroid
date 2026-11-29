@@ -1,43 +1,48 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class r62 extends y46 {
-    public final /* synthetic */ q22 r;
+public final class r62 extends TextView {
+    public float a;
+    public boolean b;
+    public final /* synthetic */ Paint c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r62(q22 q22Var, Context context) {
+    public r62(Context context, Paint paint) {
         super(context);
-        this.r = q22Var;
+        this.c = paint;
+        this.a = 0.0f;
     }
 
-    @Override // y46
-    public final int k(int i, View view) {
-        int i2;
-        a72 a72Var = (a72) this.r.V;
-        if (a72Var.W0) {
-            i = -1;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i = (int) ((this.a * 130.0f) + 125.0f);
+        Paint paint = this.c;
+        paint.setAlpha(i);
+        boolean z = this.b;
+        float f = this.a;
+        if (z) {
+            float f2 = f + 0.026666667f;
+            this.a = f2;
+            if (f2 >= 1.0f) {
+                this.a = 1.0f;
+                this.b = false;
+            }
+        } else {
+            float f3 = f - 0.026666667f;
+            this.a = f3;
+            if (f3 <= 0.0f) {
+                this.a = 0.0f;
+                this.b = true;
+            }
         }
-        int k = super.k(i, view);
-        if (a72Var.W0) {
-            k += hl.L(160.0f);
-        }
-        if (!a72Var.W0) {
-            k = uh9.f(7.0f, a72Var.S0 - hl.m, k);
-        }
-        if (a72Var.W0 && k == 0 && (i2 = a72Var.X0) >= 0) {
-            a72Var.j0(i2);
-            a72Var.X0 = -1;
-        }
-        a72Var.W0 = false;
-        return k;
-    }
-
-    @Override // y46
-    public final int m(int i) {
-        return super.m(i) << 1;
+        super.onDraw(canvas);
+        canvas.drawCircle(hm.L(14.0f), getMeasuredHeight() / 2, hm.L(4.0f), paint);
+        invalidate();
     }
 }

@@ -1,27 +1,27 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class o4c implements ez5, dz5 {
-    public final /* synthetic */ a5c a;
-    public final /* synthetic */ TL_stories.StoryItem b;
-    public final /* synthetic */ y4c c;
+public abstract class o4c {
+    public static final /* synthetic */ int a = 0;
 
-    public /* synthetic */ o4c(a5c a5cVar, TL_stories.StoryItem storyItem, y4c y4cVar) {
-        this.a = a5cVar;
-        this.b = storyItem;
-        this.c = y4cVar;
-    }
-
-    @Override // ez5
-    public final void a(String str) {
-        hl.c3(new kta((Object) this.a, (Object) this.b, (Object) str, (Object) this.c, (byte) 17));
-    }
-
-    @Override // dz5
-    public final void l(Exception exc) {
-        hl.c3(new pwa(this.a, this.b, this.c, (byte) 29));
+    static {
+        if (Build.VERSION.SDK_INT < 29) {
+            try {
+                Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                Class cls = Long.TYPE;
+                Trace.class.getMethod("isTagEnabled", cls);
+                Class cls2 = Integer.TYPE;
+                Trace.class.getMethod("asyncTraceBegin", cls, String.class, cls2);
+                Trace.class.getMethod("asyncTraceEnd", cls, String.class, cls2);
+                Trace.class.getMethod("traceCounter", cls, String.class, cls2);
+            } catch (Exception e) {
+                Log.i("TraceCompat", "Unable to initialize via reflection.", e);
+            }
+        }
     }
 }

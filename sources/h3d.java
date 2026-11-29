@@ -1,32 +1,7 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class h3d {
-    public static final h3d b;
-    public di4 a;
-
-    static {
-        h3d h3dVar = new h3d();
-        h3dVar.a = null;
-        b = h3dVar;
-    }
-
-    public static di4 a(Context context) {
-        di4 di4Var;
-        h3d h3dVar = b;
-        synchronized (h3dVar) {
-            di4Var = h3dVar.a;
-            if (di4Var == null) {
-                if (context.getApplicationContext() != null) {
-                    context = context.getApplicationContext();
-                }
-                di4Var = new di4(context);
-                h3dVar.a = di4Var;
-            }
-        }
-        return di4Var;
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public interface h3d {
+    void a(byte[] bArr);
 }

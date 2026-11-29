@@ -1,138 +1,79 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.os.Build;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class a62 {
-    public long i;
-    public w52 k;
-    public float n;
-    public float o;
-    public float p;
-    public float q;
-    public float r;
-    public float s;
-    public pkb u;
-    public long v;
-    public final t37 x;
-    public final c34 y;
-    public final /* synthetic */ b62 z;
-    public float a = 0.0f;
-    public int b = 0;
-    public long c = 0;
-    public float d = 0.0f;
-    public float e = 0.0f;
-    public float f = 0.0f;
-    public float g = 0.0f;
-    public final ArrayList h = new ArrayList();
-    public final k43 j = k43.j;
-    public final int l = hl.L(4.0f);
-    public final int m = hl.L(2.0f) / 2;
-    public final RectF t = new RectF();
-    public final Paint w = new Paint(1);
+public final /* synthetic */ class a62 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
 
-    public a62(b62 b62Var) {
-        this.z = b62Var;
-        vnb vnbVar = b62Var.Q.n;
-        Drawable drawable = vnbVar != null ? vnbVar.getDrawable("drawableMsgOutMedia") : null;
-        this.x = (t37) (drawable == null ? aob.P0("drawableMsgOutMedia") : drawable);
-        this.y = new c34();
+    public /* synthetic */ a62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
+        this.a = b;
+        this.b = chatAttachAlertPhotoLayout;
     }
 
-    public final float a() {
-        Point point = hl.q;
-        return this.z.Q.getPreviewScale() * hl.R1(this.g, this.e, this.j.getInterpolation(Math.min(1.0f, (SystemClock.elapsedRealtime() - this.c) / 200.0f))) * Math.max(point.x, point.y) * 0.5f;
-    }
-
-    public final void b(w52 w52Var, boolean z) {
-        ArrayList arrayList;
-        this.k = w52Var;
-        if (w52Var == null) {
-            return;
-        }
-        HashMap hashMap = (HashMap) w52Var.g;
-        w52Var.a();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        long j2 = 200;
-        if (j < 200) {
-            float f = j / 200.0f;
-            this.g = hl.R1(this.g, this.e, f);
-            this.f = hl.R1(this.f, this.d, f);
-        } else {
-            this.g = this.e;
-            this.f = this.d;
-        }
-        this.d = w52Var.b / 1000.0f;
-        this.e = w52Var.a;
-        this.c = z ? elapsedRealtime : 0L;
-        this.i = 0L;
-        ArrayList arrayList2 = new ArrayList(hashMap.keySet());
-        int size = arrayList2.size();
-        int i = 0;
-        while (true) {
-            z52 z52Var = null;
-            arrayList = this.h;
-            if (i >= size) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        switch (b) {
+            case 0:
+                boolean z = ChatAttachAlertPhotoLayout.x1;
+                chatAttachAlertPhotoLayout.b.c.removeView(chatAttachAlertPhotoLayout.Q);
+                chatAttachAlertPhotoLayout.Q = null;
                 break;
-            }
-            no6 no6Var = (no6) arrayList2.get(i);
-            j47 j47Var = (j47) hashMap.get(no6Var);
-            long j3 = j2;
-            int i2 = i;
-            this.i = Math.max(this.i, no6Var.N);
-            int size2 = arrayList.size();
-            int i3 = 0;
-            while (true) {
-                if (i3 >= size2) {
+            case 1:
+                boolean z2 = ChatAttachAlertPhotoLayout.x1;
+                chatAttachAlertPhotoLayout.x.setVisibility(8);
+                break;
+            case 2:
+                boolean z3 = ChatAttachAlertPhotoLayout.x1;
+                chatAttachAlertPhotoLayout.x0(false);
+                chatAttachAlertPhotoLayout.o0 = null;
+                break;
+            case 3:
+                boolean z4 = ChatAttachAlertPhotoLayout.x1;
+                chatAttachAlertPhotoLayout.x0(false);
+                chatAttachAlertPhotoLayout.o0 = null;
+                break;
+            case 4:
+                boolean z5 = ChatAttachAlertPhotoLayout.x1;
+                chatAttachAlertPhotoLayout.H.f();
+                break;
+            case 5:
+                boolean z6 = ChatAttachAlertPhotoLayout.x1;
+                chatAttachAlertPhotoLayout.S();
+                break;
+            case 6:
+                boolean z7 = ChatAttachAlertPhotoLayout.x1;
+                o22 o22Var = chatAttachAlertPhotoLayout.b;
+                if (rs.b(o22Var.Z1.getParentActivity(), "android.permission.CAMERA") == 0) {
+                    chatAttachAlertPhotoLayout.m0();
                     break;
-                }
-                z52 z52Var2 = (z52) arrayList.get(i3);
-                if (z52Var2.b == no6Var) {
-                    z52Var = z52Var2;
-                    break;
-                }
-                i3++;
-            }
-            if (z52Var == null) {
-                z52 z52Var3 = new z52(this);
-                z52Var3.f(no6Var);
-                z52Var3.d(w52Var, j47Var, z);
-                arrayList.add(z52Var3);
-            } else {
-                z52Var.d(w52Var, j47Var, z);
-            }
-            i = i2 + 1;
-            j2 = j3;
-        }
-        long j4 = j2;
-        int size3 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size3) {
-            z52 z52Var4 = (z52) arrayList.get(i4);
-            if (!hashMap.containsKey(z52Var4.b)) {
-                if (z52Var4.k > 0.0f || z52Var4.h + j4 > elapsedRealtime) {
-                    z52Var4.d(null, null, z);
                 } else {
-                    mpa mpaVar = z52Var4.s;
-                    if (mpaVar != null) {
-                        mpaVar.b(z52Var4.O.z);
-                        z52Var4.s = null;
+                    try {
+                        o22Var.Z1.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 18);
+                        break;
+                    } catch (Exception unused) {
+                        return;
                     }
-                    arrayList.remove(i4);
-                    i4--;
-                    size3--;
                 }
-            }
-            i4++;
+            default:
+                boolean z8 = ChatAttachAlertPhotoLayout.x1;
+                try {
+                    int i = Build.VERSION.SDK_INT;
+                    o22 o22Var2 = chatAttachAlertPhotoLayout.b;
+                    if (i >= 33) {
+                        o22Var2.Z1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_MEDIA_VIDEO", "android.permission.READ_MEDIA_IMAGES"}, 4);
+                    } else {
+                        o22Var2.Z1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 4);
+                    }
+                    break;
+                } catch (Exception unused2) {
+                    return;
+                }
         }
-        this.z.invalidate();
     }
 }

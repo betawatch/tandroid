@@ -1,34 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class by6 implements py6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qy6 b;
-    public final /* synthetic */ long c;
+public abstract class by6 {
+    public abstract void e(gy6 gy6Var);
 
-    public /* synthetic */ by6(qy6 qy6Var, long j, byte b) {
-        this.a = b;
-        this.b = qy6Var;
-        this.c = j;
+    public void h(iy6 iy6Var, gy6 gy6Var, int i) {
+        g(gy6Var);
     }
 
-    @Override // py6
-    public final void a(xw6 xw6Var) {
-        byte b = this.a;
-        long j = this.c;
-        qy6 qy6Var = this.b;
-        switch (b) {
-            case 0:
-                yx6 yx6Var = qy6Var.j;
-                yx6Var.t();
-                yx6Var.t.W((int) j);
-                break;
-            default:
-                yx6 yx6Var2 = qy6Var.j;
-                yx6Var2.t();
-                yx6Var2.t.g(j);
-                break;
-        }
+    public void j(iy6 iy6Var, gy6 gy6Var, int i) {
+        i();
+    }
+
+    public void a() {
+    }
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void i() {
+    }
+
+    public void d(gy6 gy6Var) {
+    }
+
+    public void f(gy6 gy6Var) {
+    }
+
+    public void g(gy6 gy6Var) {
+    }
+
+    public void k(gy6 gy6Var) {
+    }
+
+    public void l(ky6 ky6Var) {
     }
 }

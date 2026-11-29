@@ -1,33 +1,60 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class n5d extends j5d {
-    public final /* synthetic */ TaskCompletionSource h;
-    public final /* synthetic */ j5d n;
-    public final /* synthetic */ y3d r;
+public class n5d extends m5d {
+    public gs5 o;
+    public gs5 p;
+    public gs5 q;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n5d(y3d y3dVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, j5d j5dVar) {
-        super(taskCompletionSource);
-        this.h = taskCompletionSource2;
-        this.n = j5dVar;
-        this.r = y3dVar;
+    public n5d(t5d t5dVar, WindowInsets windowInsets) {
+        super(t5dVar, windowInsets);
+        this.o = null;
+        this.p = null;
+        this.q = null;
     }
 
-    @Override // j5d
-    public final void b() {
-        synchronized (this.r.f) {
-            y3d y3dVar = this.r;
-            TaskCompletionSource taskCompletionSource = this.h;
-            y3dVar.e.add(taskCompletionSource);
-            taskCompletionSource.getTask().addOnCompleteListener(new k7b(y3dVar, taskCompletionSource, (byte) 9));
-            if (this.r.l.getAndIncrement() > 0) {
-                this.r.b.b("Already connected to the service.", new Object[0]);
-            }
-            y3d.b(this.r, this.n);
+    @Override // q5d
+    public gs5 h() {
+        gs5 gs5Var = this.p;
+        if (gs5Var != null) {
+            return gs5Var;
         }
+        gs5 c = gs5.c(this.c.getMandatorySystemGestureInsets());
+        this.p = c;
+        return c;
+    }
+
+    @Override // q5d
+    public gs5 j() {
+        gs5 gs5Var = this.o;
+        if (gs5Var != null) {
+            return gs5Var;
+        }
+        gs5 c = gs5.c(this.c.getSystemGestureInsets());
+        this.o = c;
+        return c;
+    }
+
+    @Override // q5d
+    public gs5 l() {
+        gs5 gs5Var = this.q;
+        if (gs5Var != null) {
+            return gs5Var;
+        }
+        gs5 c = gs5.c(this.c.getTappableElementInsets());
+        this.q = c;
+        return c;
+    }
+
+    @Override // k5d, q5d
+    public t5d m(int i, int i2, int i3, int i4) {
+        return t5d.h(null, this.c.inset(i, i2, i3, i4));
+    }
+
+    @Override // l5d, q5d
+    public void s(gs5 gs5Var) {
     }
 }

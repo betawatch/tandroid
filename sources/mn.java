@@ -1,389 +1,194 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorInflater;
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.Animatable;
-import android.graphics.drawable.AnimatedVectorDrawable;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.util.AttributeSet;
-import android.util.Xml;
-import java.io.IOException;
-import java.util.ArrayList;
-import org.xmlpull.v1.XmlPullParser;
-import org.xmlpull.v1.XmlPullParserException;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class mn extends rp2 implements Animatable {
-    public final Context d;
-    public final jn e = new jn(this, (byte) 0);
-    public final kn c = new kn();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class mn {
+    public View a;
+    public final Runnable b;
+    public float c;
+    public float d;
+    public boolean e;
+    public short f;
+    public long g;
+    public Interpolator h;
+    public boolean i;
+    public long j;
+    public float k;
 
-    public mn(Context context) {
-        this.d = context;
+    /* JADX WARN: Type inference failed for: r4v1, types: [int, short] */
+    public mn(float f, View view, long j, long j2, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        r53 r53Var = r53.f;
+        this.a = view;
+        this.d = f;
+        this.c = f;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = interpolator;
+        this.e = false;
     }
 
-    @Override // rp2, android.graphics.drawable.Drawable
-    public final void applyTheme(Resources.Theme theme) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.applyTheme(theme);
+    public final void a(boolean z) {
+        e(true, z ? 1.0f : 0.0f);
+    }
+
+    public final float b() {
+        if (this.i) {
+            return owe.a(((SystemClock.elapsedRealtime() - this.j) - this.f) / this.g, 0.0f, 1.0f);
         }
+        return 0.0f;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final boolean canApplyTheme() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.canApplyTheme();
-        }
-        return false;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.draw(canvas);
-            return;
-        }
-        kn knVar = this.c;
-        knVar.a.draw(canvas);
-        if (knVar.b.isStarted()) {
-            invalidateSelf();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.getAlpha() : this.c.a.getAlpha();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getChangingConfigurations() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.getChangingConfigurations();
-        }
-        int changingConfigurations = super.getChangingConfigurations();
-        this.c.getClass();
-        return changingConfigurations;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final ColorFilter getColorFilter() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.getColorFilter() : this.c.a.getColorFilter();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable.ConstantState getConstantState() {
-        if (((Drawable) this.b) == null || Build.VERSION.SDK_INT < 24) {
-            return null;
-        }
-        return new ln(((Drawable) this.b).getConstantState());
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.getIntrinsicHeight() : this.c.a.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.getIntrinsicWidth() : this.c.a.getIntrinsicWidth();
-    }
-
-    @Override // rp2, android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.getOpacity() : this.c.a.getOpacity();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x012b, code lost:
-    
-        r0 = r8.b;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x012d, code lost:
-    
-        if (r0 != null) goto L64;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x012f, code lost:
-    
-        r0 = new android.animation.AnimatorSet();
-        r8.b = r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0136, code lost:
-    
-        r0.playTogether(r8.c);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x013b, code lost:
-    
-        return;
-     */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        XmlResourceParser animation;
-        Animator a;
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.inflate(resources, xmlPullParser, attributeSet, theme);
-            return;
-        }
-        int eventType = xmlPullParser.getEventType();
-        int i = 1;
-        int depth = xmlPullParser.getDepth() + 1;
-        while (true) {
-            kn knVar = this.c;
-            if (eventType == i || (xmlPullParser.getDepth() < depth && eventType == 3)) {
-                break;
-            }
-            if (eventType == 2) {
-                String name = xmlPullParser.getName();
-                XmlResourceParser xmlResourceParser = null;
-                if ("animated-vector".equals(name)) {
-                    TypedArray d = m1f.d(resources, theme, attributeSet, rd0.f);
-                    int resourceId = d.getResourceId(0, 0);
-                    if (resourceId != 0) {
-                        rdc c = rdc.c(resources, resourceId, theme);
-                        c.h = false;
-                        c.setCallback(this.e);
-                        rdc rdcVar = knVar.a;
-                        if (rdcVar != null) {
-                            rdcVar.setCallback(null);
-                        }
-                        knVar.a = c;
-                    }
-                    d.recycle();
-                } else if ("target".equals(name)) {
-                    TypedArray obtainAttributes = resources.obtainAttributes(attributeSet, rd0.g);
-                    String string = obtainAttributes.getString(0);
-                    int resourceId2 = obtainAttributes.getResourceId(i, 0);
-                    if (resourceId2 != 0) {
-                        Context context = this.d;
-                        if (context == null) {
-                            obtainAttributes.recycle();
-                            grb.i("Context can't be null when inflating animators");
-                            return;
-                        }
-                        if (Build.VERSION.SDK_INT >= 24) {
-                            a = AnimatorInflater.loadAnimator(context, resourceId2);
-                        } else {
-                            Resources resources2 = context.getResources();
-                            Resources.Theme theme2 = context.getTheme();
-                            try {
-                                try {
-                                    animation = resources2.getAnimation(resourceId2);
-                                } catch (Throwable th) {
-                                    th = th;
-                                }
-                                try {
-                                    a = nqd.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
-                                    animation.close();
-                                } catch (IOException e) {
-                                    e = e;
-                                    Resources.NotFoundException notFoundException = new Resources.NotFoundException("Can't load animation resource ID #0x" + Integer.toHexString(resourceId2));
-                                    notFoundException.initCause(e);
-                                    throw notFoundException;
-                                } catch (XmlPullParserException e2) {
-                                    e = e2;
-                                    Resources.NotFoundException notFoundException2 = new Resources.NotFoundException("Can't load animation resource ID #0x" + Integer.toHexString(resourceId2));
-                                    notFoundException2.initCause(e);
-                                    throw notFoundException2;
-                                } catch (Throwable th2) {
-                                    th = th2;
-                                    xmlResourceParser = animation;
-                                    if (xmlResourceParser != null) {
-                                        xmlResourceParser.close();
-                                    }
-                                    throw th;
-                                }
-                            } catch (IOException e3) {
-                                e = e3;
-                            } catch (XmlPullParserException e4) {
-                                e = e4;
-                            }
-                        }
-                        a.setTarget(knVar.a.c.b.o.get(string));
-                        if (knVar.c == null) {
-                            knVar.c = new ArrayList();
-                            knVar.d = new qs(0);
-                        }
-                        knVar.c.add(a);
-                        knVar.d.put(a, string);
-                    }
-                    obtainAttributes.recycle();
+    public final float c() {
+        if (this.i) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            float a = owe.a(((elapsedRealtime - this.j) - this.f) / this.g, 0.0f, 1.0f);
+            if (elapsedRealtime - this.j >= this.f) {
+                Interpolator interpolator = this.h;
+                float f = this.k;
+                float f2 = this.d;
+                if (interpolator == null) {
+                    this.c = hm.R1(f, f2, a);
                 } else {
-                    continue;
+                    this.c = hm.R1(f, f2, interpolator.getInterpolation(a));
                 }
             }
-            eventType = xmlPullParser.next();
-            i = 1;
+            if (a >= 1.0f) {
+                this.i = false;
+            } else {
+                View view = this.a;
+                if (view != null) {
+                    view.invalidate();
+                }
+                Runnable runnable = this.b;
+                if (runnable != null) {
+                    runnable.run();
+                }
+            }
         }
+        return this.c;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final boolean isAutoMirrored() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.isAutoMirrored() : this.c.a.isAutoMirrored();
+    public final float d(boolean z) {
+        return e(false, z ? 1.0f : 0.0f);
     }
 
-    @Override // android.graphics.drawable.Animatable
-    public final boolean isRunning() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? ((AnimatedVectorDrawable) drawable).isRunning() : this.c.b.isRunning();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean isStateful() {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.isStateful() : this.c.a.isStateful();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable mutate() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.mutate();
+    public final float e(boolean z, float f) {
+        if (z || this.g <= 0 || this.e) {
+            this.d = f;
+            this.c = f;
+            this.i = false;
+            this.e = false;
+        } else if (Math.abs(this.d - f) > 1.0E-4f) {
+            this.i = true;
+            this.d = f;
+            this.k = this.c;
+            this.j = SystemClock.elapsedRealtime();
         }
-        return this;
+        return c();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setBounds(rect);
-        } else {
-            this.c.a.setBounds(rect);
-        }
+    public final float f(boolean z, boolean z2) {
+        return e(z2, z ? 1.0f : 0.0f);
     }
 
-    @Override // rp2, android.graphics.drawable.Drawable
-    public final boolean onLevelChange(int i) {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.setLevel(i) : this.c.a.setLevel(i);
+    /* JADX WARN: Type inference failed for: r3v1, types: [int, short] */
+    public mn(long j, long j2, r53 r53Var) {
+        this.f = (short) 0;
+        this.g = 200L;
+        r53 r53Var2 = r53.f;
+        this.a = null;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = r53Var;
+        this.e = true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final boolean onStateChange(int[] iArr) {
-        Drawable drawable = (Drawable) this.b;
-        return drawable != null ? drawable.setState(iArr) : this.c.a.setState(iArr);
+    public mn(View view) {
+        this.f = (short) 0;
+        this.g = 200L;
+        this.h = r53.f;
+        this.a = view;
+        this.e = true;
     }
 
-    @Override // rp2, android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setAlpha(i);
-        } else {
-            this.c.a.setAlpha(i);
-        }
+    public mn(long j, View view, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        r53 r53Var = r53.f;
+        this.a = view;
+        this.g = j;
+        this.h = interpolator;
+        this.e = true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAutoMirrored(boolean z) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setAutoMirrored(z);
-        } else {
-            this.c.a.setAutoMirrored(z);
-        }
+    /* JADX WARN: Type inference failed for: r3v1, types: [int, short] */
+    public mn(View view, long j, long j2, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        r53 r53Var = r53.f;
+        this.a = view;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = interpolator;
+        this.e = true;
     }
 
-    @Override // rp2, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setColorFilter(colorFilter);
-        } else {
-            this.c.a.setColorFilter(colorFilter);
-        }
+    public mn(Runnable runnable) {
+        this.f = (short) 0;
+        this.g = 200L;
+        this.h = r53.f;
+        this.b = runnable;
+        this.e = true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setTint(int i) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setTint(i);
-        } else {
-            this.c.a.setTint(i);
-        }
+    public mn(Runnable runnable, long j, r53 r53Var) {
+        this.f = (short) 0;
+        this.g = 200L;
+        r53 r53Var2 = r53.f;
+        this.b = runnable;
+        this.g = j;
+        this.h = r53Var;
+        this.e = true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setTintList(ColorStateList colorStateList) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setTintList(colorStateList);
-        } else {
-            this.c.a.setTintList(colorStateList);
-        }
+    public mn(Runnable runnable, long j, r53 r53Var, int i) {
+        this.f = (short) 0;
+        this.g = 200L;
+        r53 r53Var2 = r53.f;
+        this.b = runnable;
+        this.f = (short) 0;
+        this.g = j;
+        this.h = r53Var;
+        this.e = true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setTintMode(PorterDuff.Mode mode) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setTintMode(mode);
-        } else {
-            this.c.a.setTintMode(mode);
-        }
+    public mn(long j, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        r53 r53Var = r53.f;
+        this.a = null;
+        this.g = j;
+        this.h = interpolator;
+        this.e = true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final boolean setVisible(boolean z, boolean z2) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.setVisible(z, z2);
-        }
-        this.c.a.setVisible(z, z2);
-        return super.setVisible(z, z2);
-    }
-
-    @Override // android.graphics.drawable.Animatable
-    public final void start() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            ((AnimatedVectorDrawable) drawable).start();
-            return;
-        }
-        kn knVar = this.c;
-        if (knVar.b.isStarted()) {
-            return;
-        }
-        knVar.b.start();
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Animatable
-    public final void stop() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            ((AnimatedVectorDrawable) drawable).stop();
-        } else {
-            this.c.b.end();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet) {
-        inflate(resources, xmlPullParser, attributeSet, null);
+    /* JADX WARN: Type inference failed for: r4v1, types: [int, short] */
+    public mn(float f, Runnable runnable, long j, long j2, r53 r53Var) {
+        this.f = (short) 0;
+        this.g = 200L;
+        r53 r53Var2 = r53.f;
+        this.b = runnable;
+        this.d = f;
+        this.c = f;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = r53Var;
+        this.e = false;
     }
 }

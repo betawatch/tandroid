@@ -1,40 +1,24 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.TimeUnit;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class x7d implements r68 {
-    public final /* synthetic */ BasePendingResult a;
-    public final /* synthetic */ TaskCompletionSource b;
-    public final /* synthetic */ s68 c;
+public final class x7d extends c4 {
+    public static final Parcelable.Creator<x7d> CREATOR = new jz6((byte) 21);
+    public final String a;
 
-    public x7d(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, s68 s68Var) {
-        this.a = basePendingResult;
-        this.b = taskCompletionSource;
-        this.c = s68Var;
+    public x7d(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    @Override // r68
-    public final void a(Status status) {
-        if (!status.b()) {
-            this.b.setException(sqd.a(status));
-            return;
-        }
-        BasePendingResult basePendingResult = this.a;
-        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-        xve.j("Result has already been consumed.", !basePendingResult.j);
-        try {
-            if (!basePendingResult.d.await(0L, timeUnit)) {
-                basePendingResult.e(Status.n);
-            }
-        } catch (InterruptedException unused) {
-            basePendingResult.e(Status.f);
-        }
-        xve.j("Result is not ready.", basePendingResult.g());
-        this.b.setResult(this.c.J(basePendingResult.j()));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = m1f.r(parcel, 20293);
+        m1f.l(parcel, 1, this.a);
+        m1f.s(parcel, r);
     }
 }

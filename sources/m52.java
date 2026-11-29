@@ -1,51 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class m52 extends s7 {
-    public final /* synthetic */ byte A0;
-    public final /* synthetic */ Object B0;
+public final /* synthetic */ class m52 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t52 b;
+    public final /* synthetic */ rl5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ m52(FrameLayout frameLayout, Context context, s6 s6Var, vnb vnbVar, byte b) {
-        super(context, s6Var, 0, 0, false, vnbVar);
-        this.A0 = b;
-        this.B0 = frameLayout;
+    public /* synthetic */ m52(t52 t52Var, rl5 rl5Var, byte b) {
+        this.a = b;
+        this.b = t52Var;
+        this.c = rl5Var;
     }
 
-    @Override // s7, android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        byte b = this.A0;
-        Object obj = this.B0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rl5 rl5Var = this.c;
+        t52 t52Var = this.b;
         switch (b) {
             case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) obj).y.getText());
-                break;
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((c62) obj).y.getText());
-                break;
-            case 2:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((wt4) obj).E.getText());
+                try {
+                    ((hn2) rl5Var).w();
+                } catch (Exception unused) {
+                }
+                hm.c3(new m52(t52Var, rl5Var, (byte) 1));
                 break;
             default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((pqb) obj).h.getText());
+                t52Var.T(rl5Var);
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m52(pqb pqbVar, Context context, s6 s6Var) {
-        super(context, s6Var, 0);
-        this.A0 = (byte) 3;
-        this.B0 = pqbVar;
     }
 }

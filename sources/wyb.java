@@ -1,18 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class wyb extends lu5 {
-    public final /* synthetic */ tzb T;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wyb(tzb tzbVar, szb szbVar) {
-        super(szbVar);
-        this.T = tzbVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public enum wyb extends szb {
+    public wyb() {
+        super("Doctype", 50);
     }
 
-    @Override // lu5
-    public final boolean r() {
-        return this.T.y > 0;
+    @Override // szb
+    public final void c(cxb cxbVar, il1 il1Var) {
+        char d = il1Var.d();
+        xyb xybVar = szb.p0;
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            cxbVar.c = xybVar;
+            return;
+        }
+        if (d != '>') {
+            if (d != 65535) {
+                cxbVar.m(this);
+                cxbVar.c = xybVar;
+                return;
+            }
+            cxbVar.l(this);
+        }
+        cxbVar.m(this);
+        cxbVar.m.s();
+        cxbVar.j();
+        cxbVar.c = szb.a;
     }
 }

@@ -1,66 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ws1 extends yc8 {
-    public final /* synthetic */ r47 a;
-    public final /* synthetic */ no6 b;
-    public final /* synthetic */ zu1 c;
-
-    public ws1(zu1 zu1Var, r47 r47Var, no6 no6Var) {
-        this.c = zu1Var;
-        this.a = r47Var;
-        this.b = no6Var;
-    }
-
-    @Override // yc8, ed8
-    public final void L(int i, oec oecVar, boolean z, int i2, int i3, boolean z2) {
-        zu1 zu1Var = this.c;
-        if (zu1Var.H5 != this.a) {
-            return;
+public final class ws1 extends og8 {
+    @Override // og8
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        if (f > 0.0f) {
+            ViewGroup viewGroup = this.e;
+            if (viewGroup instanceof bd2) {
+                bd2 bd2Var = (bd2) viewGroup;
+                int max = (int) Math.max(f4, f3);
+                int min = (int) Math.min(f5, bd2Var.getMeasuredHeight() + f3);
+                RectF rectF = hm.P;
+                rectF.set(f2, max, bd2Var.getMeasuredWidth() + f2, min);
+                canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
+                canvas.translate(f2, f3 + bd2Var.getPaddingTop());
+                bd2Var.Zb = true;
+                bd2Var.j1(canvas);
+                if (bd2Var.I3() && bd2Var.getCurrentMessagesGroup() == null) {
+                    bd2Var.A1(1.0f, canvas, false);
+                }
+                bd2Var.Zb = false;
+                canvas.restore();
+            }
         }
-        no6 no6Var = this.b;
-        if (no6Var.w || no6Var.v || no6Var.u || oecVar != null) {
-            zu1Var.G(no6Var, oecVar, z, i2, z2, 0L);
-        } else {
-            zu1Var.a0.w0();
-        }
-    }
-
-    @Override // yc8, ed8
-    public final fd8 M(r47 r47Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.c.d7(this.a, null, i, z, true);
-    }
-
-    @Override // yc8, ed8
-    public final boolean P() {
-        zu1 zu1Var = this.c;
-        if (zu1Var.a0 == null || !zu1Var.Y7()) {
-            return false;
-        }
-        zu1Var.a0.U();
-        return true;
-    }
-
-    @Override // yc8, ed8
-    public final r47 V() {
-        r47 r47Var = this.c.H5;
-        r47 r47Var2 = this.a;
-        if (r47Var == r47Var2) {
-            return r47Var2;
-        }
-        return null;
-    }
-
-    @Override // yc8, ed8
-    public final void f(CharSequence charSequence) {
-        this.c.a0.Q1(charSequence, false);
-    }
-
-    @Override // yc8, ed8
-    public final boolean h() {
-        return false;
     }
 }

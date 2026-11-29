@@ -1,15 +1,22 @@
 // default package
 
-import android.widget.FrameLayout;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public abstract class iw3 extends FrameLayout {
-    public int a;
+public final class iw3 implements DialogInterface.OnShowListener {
+    public final /* synthetic */ nw3 a;
 
-    public abstract void a(int i);
+    public iw3(nw3 nw3Var) {
+        this.a = nw3Var;
+    }
 
-    public abstract float b();
-
-    public abstract void c();
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
+        nw3 nw3Var = this.a;
+        p1d p1dVar = nw3Var.m1;
+        if (nw3Var.I0() && p1dVar.f()) {
+            p1dVar.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 2));
+        }
+    }
 }

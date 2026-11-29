@@ -1,44 +1,49 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ro1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ zu1 b;
-    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
-    public final /* synthetic */ TLRPC.TL_error d;
-    public final /* synthetic */ TLRPC.User e;
+public final /* synthetic */ class ro1 implements View.OnLongClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zv1 b;
 
-    public /* synthetic */ ro1(zu1 zu1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.TL_error tL_error, TLRPC.User user) {
-        this.b = zu1Var;
-        this.c = tL_attachMenuBot;
-        this.d = tL_error;
-        this.e = user;
+    public /* synthetic */ ro1(zv1 zv1Var, byte b) {
+        this.a = b;
+        this.b = zv1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        s67 s67Var;
+        s67 s67Var2;
         byte b = this.a;
-        TLRPC.User user = this.e;
-        TLRPC.TL_error tL_error = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        zu1 zu1Var = this.b;
+        zv1 zv1Var = this.b;
         switch (b) {
             case 0:
-                zu1Var.l9(tL_attachMenuBot, tL_error, user);
-                break;
+                return zv1Var.N9();
+            case 1:
+                zv1 zv1Var2 = this.b;
+                byte b2 = zv1Var2.ec;
+                if (b2 == 1 && (s67Var2 = zv1Var2.H5) != null) {
+                    zv1Var2.J(s67Var2.e1(), 0, 0, 0, true, true);
+                    return true;
+                }
+                if (zv1Var2.x5 == null || b2 != 2 || (s67Var = zv1Var2.F5) == null) {
+                    return false;
+                }
+                zv1Var2.J(s67Var.e1(), 0, 0, 0, true, true);
+                return true;
             default:
-                zu1Var.j9(tL_attachMenuBot, tL_error, user);
-                break;
+                s67 s67Var3 = zv1Var.v5;
+                if (s67Var3 == null) {
+                    return false;
+                }
+                if (!hm.g(s67Var3.T0)) {
+                    return true;
+                }
+                new d41(o21.a(zv1Var.getParentActivity()), zv1Var.Ca).k(false).j();
+                return true;
         }
-    }
-
-    public /* synthetic */ ro1(zu1 zu1Var, TLRPC.TL_error tL_error, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user) {
-        this.b = zu1Var;
-        this.d = tL_error;
-        this.c = tL_attachMenuBot;
-        this.e = user;
     }
 }

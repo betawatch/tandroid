@@ -1,48 +1,74 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.WindowManager;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class tb8 extends kea {
-    public final /* synthetic */ FrameLayout U2;
-    public final /* synthetic */ boolean V2;
-    public final /* synthetic */ PhotoViewer W2;
+public final class tb8 extends FrameLayout {
+    public final df0 a;
+    public final TextView b;
+    public final TextView c;
+    public final View d;
+    public final /* synthetic */ vb8 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tb8(PhotoViewer photoViewer, Context context, zu1 zu1Var, ArrayList arrayList, String str, Integer num, FrameLayout frameLayout, boolean z) {
-        super(context, zu1Var, arrayList, null, null, false, str, null, false, true, false, num, null);
-        this.W2 = photoViewer;
-        this.U2 = frameLayout;
-        this.V2 = z;
+    public tb8(vb8 vb8Var, Context context) {
+        super(context);
+        this.e = vb8Var;
+        df0 df0Var = new df0(context);
+        this.a = df0Var;
+        addView(df0Var, dve.c(-1.0f, -1));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setBackgroundResource(R.drawable.album_shadow);
+        addView(linearLayout, dve.e(-1, 60, 83));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 13.0f);
+        textView.setTextColor(-1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setMaxLines(1);
+        textView.setGravity(80);
+        TextView m = um8.m(linearLayout, textView, dve.m(1.0f, 0, -1, 8, 0, 5), context);
+        this.c = m;
+        m.setTextSize(1, 13.0f);
+        m.setTextColor(-1);
+        m.setSingleLine(true);
+        m.setEllipsize(truncateAt);
+        m.setMaxLines(1);
+        m.setGravity(80);
+        linearLayout.addView(m, dve.k(4.0f, 0.0f, 7.0f, 5.0f, -2, -1));
+        View view = new View(context);
+        this.d = view;
+        view.setBackgroundDrawable(brb.L0(false));
+        addView(view, dve.c(-1.0f, -1));
     }
 
-    @Override // kea, nx0
-    public final void H() {
-        super.H();
-        if (this.V2) {
-            hl.d3(new x38(this, (byte) 12), 50L);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.e.e;
+        df0 df0Var = this.a;
+        if (df0Var.getImageReceiver().E() && df0Var.getImageReceiver().i1 == 1.0f) {
+            return;
         }
-        Drawable[] drawableArr = PhotoViewer.d9;
-        PhotoViewer photoViewer = this.W2;
-        photoViewer.e0.softInputMode = jn7.u4;
-        try {
-            ((WindowManager) photoViewer.E.getSystemService("window")).updateViewLayout(photoViewer.h0, photoViewer.e0);
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
+        paint.setColor(brb.w0(null, brb.X9, false));
+        canvas.drawRect(0.0f, 0.0f, df0Var.getMeasuredWidth(), df0Var.getMeasuredHeight(), paint);
     }
 
-    @Override // kea
-    public final void M0(zh6 zh6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            hl.d3(new y36((Object) this, (Object) this.U2, (Object) zh6Var, i, (byte) 20), 250L);
-        }
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.d.drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
+        return super.onTouchEvent(motionEvent);
     }
 }

@@ -1,48 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ab6 implements bca {
-    public final Bundle a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class ab6 extends hd3 {
+    public final /* synthetic */ k78 F;
 
-    public ab6(Context context) {
-        context.getClass();
-        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
-        this.a = bundle == null ? Bundle.EMPTY : bundle;
+    public ab6(k78 k78Var) {
+        this.F = k78Var;
     }
 
-    @Override // bca
-    public final Object a(zw2 zw2Var) {
-        return g9c.a;
+    @Override // hd3
+    public final float A(View view) {
+        return 0.5f;
     }
 
-    @Override // bca
-    public final Boolean b() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_enabled")) {
-            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
-        }
-        return null;
+    @Override // hd3
+    public final void M() {
+        this.F.c.invalidate();
     }
 
-    @Override // bca
-    public final bs3 c() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
-            return new bs3(mje.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), fs3.d));
-        }
-        return null;
-    }
-
-    @Override // bca
-    public final Double d() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
-            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
-        }
-        return null;
+    @Override // hd3
+    public final void P(xa9 xa9Var) {
+        this.F.c.invalidate();
     }
 }

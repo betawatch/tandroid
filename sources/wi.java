@@ -1,21 +1,33 @@
 // default package
 
 import android.content.Context;
+import android.os.Vibrator;
+import android.text.Spanned;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class wi extends hq7 {
-    public final /* synthetic */ int[] z0;
+public final class wi extends fm2 {
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ NumberTextView c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wi(Context context, vnb vnbVar, int[] iArr) {
-        super(context, vnbVar);
-        this.z0 = iArr;
+    public wi(int i, Context context, NumberTextView numberTextView) {
+        super(i);
+        this.b = context;
+        this.c = numberTextView;
     }
 
-    @Override // hq7
-    public final CharSequence d(int i) {
-        int i2 = this.z0[i];
-        return i2 == 0 ? ob6.M0(2131748061, null) : i2 < 60 ? ob6.G(i2, "Minutes", new Object[0]) : i2 < 1440 ? ob6.G(i2 / 60, "Hours", new Object[0]) : i2 < 10080 ? ob6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? ob6.G(i2 / 10080, "Weeks", new Object[0]) : i2 < 525600 ? ob6.G(i2 / 44640, "Months", new Object[0]) : ob6.G(i2 / 525600, "Years", new Object[0]);
+    @Override // fm2, android.text.InputFilter
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
+        if (filter != null && charSequence != null && filter.length() != charSequence.length()) {
+            Vibrator vibrator = (Vibrator) this.b.getSystemService("vibrator");
+            if (vibrator != null) {
+                vibrator.vibrate(200L);
+            }
+            hm.z3(this.c);
+        }
+        return filter;
     }
 }

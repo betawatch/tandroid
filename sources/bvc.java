@@ -1,94 +1,53 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class bvc {
-    public static final Rect f = new Rect();
-    public final oz4 a = new oz4();
-    public final nz4 b = new nz4();
-    public final rx6 c = new rx6(new grb((byte) 25));
-    public final rx6 d = new rx6(new grb((byte) 26));
-    public final rx6 e = new rx6(new grb((byte) 27));
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class bvc extends ku4 {
+    public final /* synthetic */ evc j0;
 
-    public final int a(mz4 mz4Var) {
-        if (mz4Var instanceof oz4) {
-            return ((oz4) mz4Var).b;
-        }
-        if (mz4Var instanceof nz4) {
-            return ((Integer) this.d.H(((nz4) mz4Var).d)).intValue();
-        }
-        if (mz4Var instanceof sz4) {
-            return a(((sz4) mz4Var).a);
-        }
-        return 0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bvc(evc evcVar, Context context) {
+        super(context, 1, 4);
+        this.j0 = evcVar;
     }
 
-    public final int b(mz4 mz4Var) {
-        if (mz4Var instanceof oz4) {
-            return ((oz4) mz4Var).b;
+    @Override // ku4
+    public final void h() {
+        evc evcVar = this.j0;
+        if (evcVar.e == this) {
+            evcVar.h();
         }
-        if (mz4Var instanceof nz4) {
-            return ((Integer) this.e.H(((nz4) mz4Var).d)).intValue();
-        }
-        if (mz4Var instanceof sz4) {
-            return b(((sz4) mz4Var).a);
-        }
-        return 0;
     }
 
-    public final mz4 c(Drawable drawable) {
-        boolean z = drawable instanceof ColorDrawable;
-        oz4 oz4Var = this.a;
-        if (z) {
-            oz4Var.a(((ColorDrawable) drawable).getColor());
-            return oz4Var;
+    @Override // ku4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
+    }
+
+    @Override // ku4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        this.E = round;
+        this.y = round;
+    }
+
+    @Override // ku4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
+        if (round > 0) {
+            surfaceTexture.setDefaultBufferSize(round, round);
         }
-        boolean z2 = drawable instanceof ih7;
-        nz4 nz4Var = this.b;
-        if (z2) {
-            ih7 ih7Var = (ih7) drawable;
-            if (ih7Var.q < 0) {
-                oz4Var.a(-16777216);
-                return oz4Var;
-            }
-            nz4Var.a(ih7Var.k);
-            return nz4Var;
-        }
-        boolean z3 = drawable instanceof BitmapDrawable;
-        rx6 rx6Var = this.c;
-        if (z3) {
-            nz4Var.a((Bitmap) rx6Var.H(((BitmapDrawable) drawable).getBitmap()));
-            return nz4Var;
-        }
-        if (drawable instanceof g82) {
-            return c(((g82) drawable).c(false));
-        }
-        if (drawable != null) {
-            Bitmap bitmap = nz4Var.f;
-            if (bitmap == null || bitmap.isRecycled() || nz4Var.f.getWidth() != 120 || nz4Var.f.getHeight() != 120) {
-                nz4Var.f = Bitmap.createBitmap(jn7.E1, jn7.E1, Bitmap.Config.ARGB_8888);
-            } else {
-                nz4Var.f.eraseColor(0);
-            }
-            Canvas canvas = new Canvas(nz4Var.f);
-            canvas.scale(1.0f, 1.3333334f);
-            Rect bounds = drawable.getBounds();
-            Rect rect = f;
-            rect.set(bounds);
-            drawable.setBounds(0, 0, jn7.E1, jn7.p2);
-            drawable.draw(canvas);
-            drawable.setBounds(rect);
-            nz4Var.a(nz4Var.f);
-            nz4Var.f = null;
-            nz4Var.a((Bitmap) rx6Var.H(nz4Var.d));
-        }
-        return nz4Var;
+    }
+
+    @Override // ku4, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.j0.y && super.onTouchEvent(motionEvent);
     }
 }

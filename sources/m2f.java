@@ -1,21 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class m2f implements zq7 {
-    public static final m2f a = new m2f();
-    public static final sa4 b = new sa4("width", c00.n(xnb.p(xmd.class, new skd(1))));
-    public static final sa4 c = new sa4("height", c00.n(xnb.p(xmd.class, new skd(2))));
-    public static final sa4 d = new sa4("startX", c00.n(xnb.p(xmd.class, new skd(3))));
-    public static final sa4 e = new sa4("startY", c00.n(xnb.p(xmd.class, new skd(4))));
+import com.google.android.recaptcha.internal.zzqv;
+import java.util.ArrayList;
 
-    @Override // l34
-    public final void a(Object obj, Object obj2) {
-        bhf bhfVar = (bhf) obj;
-        ar7 ar7Var = (ar7) obj2;
-        ar7Var.a(b, bhfVar.a);
-        ar7Var.a(c, bhfVar.b);
-        ar7Var.a(d, bhfVar.c);
-        ar7Var.a(e, bhfVar.d);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class m2f {
+    public static int a(int i, int i2, int i3) {
+        return (lre.m(i) * i2) + i3;
+    }
+
+    public static int b(int i, int i2, int i3, int i4) {
+        return lre.t(i) + i2 + i3 + i4;
+    }
+
+    public static int c(int i, int i2, long j, ArrayList arrayList) {
+        arrayList.add(Long.valueOf(j));
+        return i + i2;
+    }
+
+    public static int d(int i, int i2, int i3) {
+        return zzqv.zzA(i) + i2 + i3;
+    }
+
+    public static int e(int i, int i2, int i3) {
+        return gmf.o(i) + i2 + i3;
     }
 }

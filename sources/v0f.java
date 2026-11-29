@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class v0f implements zq7 {
-    public static final v0f a = new v0f();
+public final class v0f implements d2f {
+    public d2f[] a;
 
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    @Override // d2f
+    public final boolean zza(Class cls) {
+        for (d2f d2fVar : this.a) {
+            if (d2fVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // d2f
+    public final s4f zzb(Class cls) {
+        for (d2f d2fVar : this.a) {
+            if (d2fVar.zza(cls)) {
+                return d2fVar.zzb(cls);
+            }
         }
-        throw null;
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

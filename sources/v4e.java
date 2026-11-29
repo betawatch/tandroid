@@ -1,34 +1,19 @@
 // default package
 
-import java.io.PrintStream;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class v4e {
-    public static final m6f a;
+public final class v4e implements et7 {
+    public static final v4e a = new v4e();
 
     static {
-        m6f p4eVar;
-        Integer num = null;
-        try {
-            try {
-                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
-            } catch (Exception e) {
-                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
-                e.printStackTrace(System.err);
-            }
-            p4eVar = (num == null || num.intValue() < 19) ? !Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic") ? new l5e() : new p4e((byte) 0) : new p4e((byte) 1);
-        } catch (Throwable th) {
-            PrintStream printStream = System.err;
-            String name = p4e.class.getName();
-            StringBuilder sb = new StringBuilder(name.length() + jn7.Q1);
-            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
-            sb.append(name);
-            sb.append("will be used. The error is: ");
-            printStream.println(sb.toString());
-            th.printStackTrace(System.err);
-            p4eVar = new p4e((byte) 0);
+        yqb.y(yqb.o(kgd.class, new dfd(1)));
+    }
+
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        a = p4eVar;
+        throw null;
     }
 }

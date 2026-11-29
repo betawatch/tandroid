@@ -1,43 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
 /* loaded from: classes.dex */
-public abstract class wpd {
-    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
-        synchronized (b4Var) {
-            if (b4Var.b != w3Var) {
-                return false;
-            }
-            b4Var.b = w3Var2;
-            return true;
+public abstract /* synthetic */ class wpd {
+    public static final /* synthetic */ int[] a;
+    public static final /* synthetic */ int[] b;
+
+    static {
+        int[] iArr = new int[gtd.values().length];
+        b = iArr;
+        try {
+            iArr[gtd.r.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-    }
-
-    public boolean b(b4 b4Var, Object obj, Object obj2) {
-        synchronized (b4Var) {
-            if (b4Var.a != obj) {
-                return false;
-            }
-            b4Var.a = obj2;
-            return true;
+        try {
+            b[gtd.w.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-    }
-
-    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
-        synchronized (b4Var) {
-            if (b4Var.c != a4Var) {
-                return false;
-            }
-            b4Var.c = a4Var2;
-            return true;
+        try {
+            int[] iArr2 = b;
+            gtd gtdVar = gtd.b;
+            iArr2[6] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
-    }
-
-    public void d(a4 a4Var, a4 a4Var2) {
-        a4Var.b = a4Var2;
-    }
-
-    public void e(a4 a4Var, Thread thread) {
-        a4Var.a = thread;
+        int[] iArr3 = new int[um8.G(4).length];
+        a = iArr3;
+        try {
+            iArr3[3] = 1;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[1] = 2;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 3;
+        } catch (NoSuchFieldError unused6) {
+        }
     }
 }

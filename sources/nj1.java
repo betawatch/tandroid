@@ -1,31 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class nj1 extends oj1 {
-    public final Throwable a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-    public nj1(Throwable th) {
-        this.a = th;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nj1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jk1 b;
+
+    public /* synthetic */ nj1(jk1 jk1Var, byte b) {
+        this.a = b;
+        this.b = jk1Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof nj1) {
-            return ur5.a(this.a, ((nj1) obj).a);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = 0;
+        jk1 jk1Var = this.b;
+        switch (b) {
+            case 0:
+                m11.u(jk1Var.getContext(), nd6.M0(2131748126, null));
+                break;
+            case 1:
+                m11.u(jk1Var.getContext(), nd6.M0(2131748092, null));
+                break;
+            case 2:
+                scc sccVar = jk1Var.X0;
+                if (sccVar != null) {
+                    boolean z = jk1Var.f0;
+                    sccVar.g3.O((jk1Var.R0 != -1) == jk1Var.a1.a());
+                    if (z && jk1Var.R0 != -1) {
+                        jk1Var.a();
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                jk1Var.k1 = jk1Var.j1;
+                break;
+            case 4:
+                jk1Var.J0.setLoading(false);
+                break;
+            case 5:
+                jk1Var.Y0.setVisibility(8);
+                break;
+            case 6:
+                jk1Var.Y0.setVisibility(8);
+                break;
+            default:
+                int i = jk1Var.o0;
+                hm.r(jk1Var.s1);
+                if (jk1Var.j1 != jk1Var.k1) {
+                    TLRPC.TL_channels_restrictSponsoredMessages tL_channels_restrictSponsoredMessages = new TLRPC.TL_channels_restrictSponsoredMessages();
+                    tL_channels_restrictSponsoredMessages.channel = ye7.t1(i).i1(-jk1Var.p0);
+                    tL_channels_restrictSponsoredMessages.restricted = jk1Var.j1;
+                    ConnectionsManager.getInstance(i).sendRequest(tL_channels_restrictSponsoredMessages, new rj1(jk1Var, objArr == true ? 1 : 0));
+                    break;
+                }
+                break;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        Throwable th = this.a;
-        if (th != null) {
-            return th.hashCode();
-        }
-        return 0;
-    }
-
-    @Override // oj1
-    public final String toString() {
-        return "Closed(" + this.a + ')';
     }
 }

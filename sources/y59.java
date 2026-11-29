@@ -1,22 +1,29 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class y59 implements ut9 {
-    public final LinkedHashSet a = new LinkedHashSet();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class y59 extends na9 {
+    public final /* synthetic */ v66 a;
+    public final /* synthetic */ e69 b;
 
-    public y59(po poVar) {
-        poVar.f("androidx.savedstate.Restarter", this);
+    public y59(e69 e69Var, v66 v66Var) {
+        this.b = e69Var;
+        this.a = v66Var;
     }
 
-    @Override // ut9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putStringArrayList("classes_to_restore", new ArrayList<>(this.a));
-        return bundle;
+    @Override // na9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int loadCount;
+        e69 e69Var = this.b;
+        if (e69Var.x && e69Var.y && !e69Var.w) {
+            int M0 = this.a.M0();
+            int b = e69Var.f.b() - 1;
+            loadCount = e69Var.getLoadCount();
+            if (M0 >= b - loadCount) {
+                e69Var.c();
+            }
+        }
     }
 }

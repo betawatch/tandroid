@@ -1,15 +1,14 @@
 // default package
 
-import android.content.Intent;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class d3d {
-    public final Intent a;
-    public final TaskCompletionSource b = new TaskCompletionSource();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public interface d3d {
+    Bitmap canvasBitmap(int i);
 
-    public d3d(Intent intent) {
-        this.a = intent;
-    }
+    Paint font(int i);
+
+    Bitmap image(int i);
 }

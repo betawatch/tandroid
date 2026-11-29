@@ -1,115 +1,34 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.PointF;
-import android.text.TextUtils;
-import android.util.SparseArray;
-import android.view.TextureView;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class ly8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oy8 b;
+    public final /* synthetic */ ry8 b;
 
-    public /* synthetic */ ly8(oy8 oy8Var, byte b) {
+    public /* synthetic */ ly8(ry8 ry8Var, byte b) {
         this.a = b;
-        this.b = oy8Var;
+        this.b = ry8Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        int i;
-        af0 af0Var;
         byte b = this.a;
-        my8 my8Var = null;
-        oy8 oy8Var = this.b;
+        ry8 ry8Var = this.b;
         switch (b) {
             case 0:
-                if (oy8Var.a.get() != null && ((xab) oy8Var.f) != null && !((AtomicBoolean) oy8Var.b).get()) {
-                    TextureView textureView = ((xab) oy8Var.f).getTextureView();
-                    if (textureView != null) {
-                        int width = textureView.getWidth();
-                        int height = textureView.getHeight();
-                        if (width > 720 || height > 720) {
-                            float f = width;
-                            float f2 = height;
-                            float min = Math.min(720.0f / f, 720.0f / f2);
-                            width = (int) (f * min);
-                            height = (int) (f2 * min);
-                        }
-                        int max = Math.max(1, width);
-                        int max2 = Math.max(1, height);
-                        Bitmap bitmap = (Bitmap) oy8Var.g;
-                        if (bitmap == null || max != bitmap.getWidth() || max2 != ((Bitmap) oy8Var.g).getHeight()) {
-                            oy8Var.g = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
-                        }
-                        textureView.getBitmap((Bitmap) oy8Var.g);
-                        Bitmap bitmap2 = (Bitmap) oy8Var.g;
-                        String str = (String) oy8Var.e;
-                        if (bitmap2 != null && (af0Var = (af0) oy8Var.a.get()) != null && af0Var.b.k()) {
-                            int width2 = bitmap2.getWidth();
-                            int height2 = bitmap2.getHeight();
-                            pm3 pm3Var = new pm3((byte) 4);
-                            int width3 = bitmap2.getWidth();
-                            int height3 = bitmap2.getHeight();
-                            pm3Var.d = bitmap2;
-                            rc0 rc0Var = (rc0) pm3Var.b;
-                            rc0Var.a = width3;
-                            rc0Var.b = height3;
-                            SparseArray h = af0Var.h(pm3Var);
-                            for (int i2 = 0; i2 < h.size(); i2++) {
-                                ze0 ze0Var = (ze0) h.valueAt(i2);
-                                String str2 = ze0Var.b;
-                                Point[] pointArr = ze0Var.e;
-                                if (str2 != null) {
-                                    String trim = str2.trim();
-                                    if (!trim.startsWith(str)) {
-                                        if (!trim.startsWith("https://" + str)) {
-                                            if (!trim.startsWith("http://" + str)) {
-                                            }
-                                        }
-                                    }
-                                    PointF[] pointFArr = new PointF[pointArr.length];
-                                    for (int i3 = 0; i3 < pointArr.length; i3++) {
-                                        Point point = pointArr[i3];
-                                        pointFArr[i3] = new PointF(point.x / width2, point.y / height2);
-                                    }
-                                    my8Var = new my8(trim, pointFArr);
-                                }
-                            }
-                        }
-                        my8 my8Var2 = (my8) oy8Var.d;
-                        if ((my8Var2 != null) == (my8Var != null)) {
-                            if (my8Var != null && my8Var2 != null) {
-                                PointF[] pointFArr2 = my8Var.b;
-                                PointF[] pointFArr3 = my8Var2.b;
-                                if (TextUtils.equals(my8Var.a, my8Var2.a)) {
-                                    if (pointFArr2 != pointFArr3) {
-                                        if (pointFArr2.length == pointFArr3.length) {
-                                            while (i < pointFArr2.length) {
-                                                i = (Math.abs(pointFArr2[i].x - pointFArr3[i].x) <= 0.001f && Math.abs(pointFArr2[i].y - pointFArr3[i].y) <= 0.001f) ? i + 1 : 0;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        oy8Var.d = my8Var;
-                        hl.c3(new ep8(oy8Var, my8Var, (byte) 20));
-                    }
-                    if (!((AtomicBoolean) oy8Var.b).get()) {
-                        Utilities.e.a((ly8) oy8Var.h);
-                        Utilities.e.d((ly8) oy8Var.h, oy8Var.d());
-                        break;
-                    }
-                }
+                ry8Var.e0 = true;
+                break;
+            case 1:
+                ry8Var.r();
                 break;
             default:
-                ((dab) oy8Var.c).a(null);
+                if (!ry8Var.k0) {
+                    uv6 uv6Var = ry8Var.J;
+                    uv6Var.getClass();
+                    uv6Var.r(ry8Var);
+                    break;
+                }
                 break;
         }
     }

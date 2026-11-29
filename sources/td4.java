@@ -1,165 +1,35 @@
 // default package
 
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public class td4 extends x46 {
-    public final SparseArray I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public final d79 N;
-    public boolean O;
-    public boolean P;
-    public final boolean Q;
-    public boolean R;
-    public int S;
-    public final boolean T;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class td4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ae4 b;
+    public final /* synthetic */ TLRPC.TL_messages_sendMedia c;
+    public final /* synthetic */ Object[] d;
 
-    public td4(int i, int i2, d79 d79Var) {
-        super(1, false);
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = d79Var;
-        this.M = i;
+    public /* synthetic */ td4(ae4 ae4Var, TLRPC.TL_messages_sendMedia tL_messages_sendMedia, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = ae4Var;
+        this.c = tL_messages_sendMedia;
+        this.d = objArr;
     }
 
-    @Override // q79
-    public final void O(View view) {
-        if (this.T) {
-            d79 d79Var = this.N;
-            View G = d79Var.G(view);
-            if ((G == null ? null : d79Var.U(G)).b() == A() - 1) {
-                ((ViewGroup.MarginLayoutParams) ((r79) view.getLayoutParams())).height = Math.max(this.J, 0);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        ae4 ae4Var = this.b;
+        switch (b) {
+            case 0:
+                ae4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (v9a) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
+            default:
+                ae4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (v9a) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
         }
-        super.O(view);
-    }
-
-    @Override // q79
-    public final void P() {
-        this.I.clear();
-        o1();
-    }
-
-    @Override // q79
-    public final void U(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // q79
-    public final void V(RecyclerView recyclerView) {
-        this.I.clear();
-        o1();
-    }
-
-    @Override // q79
-    public final void W(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // q79
-    public final void X(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // q79
-    public final void Y() {
-        o1();
-    }
-
-    @Override // q79
-    public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
-        o1();
-        o1();
-    }
-
-    @Override // q79
-    public final void c0(oh2 oh2Var, c89 c89Var, int i, int i2) {
-        int i3 = this.K;
-        this.L = View.MeasureSpec.getSize(i);
-        int size = View.MeasureSpec.getSize(i2);
-        this.K = size;
-        if (i3 != size) {
-            o1();
-        }
-        super.c0(oh2Var, c89Var, i, i2);
-    }
-
-    @Override // x46, q79
-    public final boolean e() {
-        return this.Q;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void o1() {
-        d79 d79Var;
-        j79 adapter;
-        if (this.K <= 0 || (adapter = (d79Var = this.N).getAdapter()) == null) {
-            return;
-        }
-        int b = adapter.b() - 1;
-        int i = 0;
-        int i2 = 0;
-        for (int i3 = this.O; i3 < b; i3++) {
-            int d = adapter.d(i3);
-            SparseArray sparseArray = this.I;
-            f89 f89Var = (f89) sparseArray.get(d, null);
-            if (f89Var == null) {
-                f89Var = adapter.a(d79Var, d);
-                View view = f89Var.a;
-                sparseArray.put(d, f89Var);
-                if (view.getLayoutParams() == null) {
-                    view.setLayoutParams(n());
-                }
-            }
-            View view2 = f89Var.a;
-            if (this.P) {
-                adapter.t(f89Var, i3);
-            }
-            r79 r79Var = (r79) view2.getLayoutParams();
-            view2.measure(q79.s(d(), this.L, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) r79Var).leftMargin + ((ViewGroup.MarginLayoutParams) r79Var).rightMargin, ((ViewGroup.MarginLayoutParams) r79Var).width), q79.s(this.Q, this.K, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) r79Var).topMargin + ((ViewGroup.MarginLayoutParams) r79Var).bottomMargin, ((ViewGroup.MarginLayoutParams) r79Var).height));
-            i += view2.getMeasuredHeight();
-            if (i3 == 0) {
-                i2 = view2.getMeasuredHeight();
-            }
-            boolean z = this.R;
-            int i4 = this.K;
-            if (!z) {
-                if (i >= i4) {
-                    break;
-                }
-            } else {
-                if (i >= i4 + i2) {
-                    break;
-                }
-            }
-        }
-        boolean z2 = this.R;
-        int i5 = this.S;
-        int i6 = this.K - i;
-        if (z2) {
-            this.J = Math.max(i5, ((i6 - this.M) - d79Var.getPaddingBottom()) + i2);
-        } else {
-            this.J = Math.max(i5, (i6 - this.M) - d79Var.getPaddingBottom());
-        }
-    }
-
-    public td4(int i, d79 d79Var) {
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = d79Var;
-        this.M = i;
     }
 }

@@ -1,33 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class qkf implements tkf {
-    public final tkf[] a;
+public final class qkf extends c4 {
+    public static final Parcelable.Creator<qkf> CREATOR = new c8f(26);
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final int d;
+    public final boolean e;
+    public final String f;
+    public final w7f[] h;
+    public final String n;
+    public final hnf r;
 
-    public qkf(tkf... tkfVarArr) {
-        this.a = tkfVarArr;
+    public qkf(String str, String str2, boolean z, int i, boolean z2, String str3, w7f[] w7fVarArr, String str4, hnf hnfVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = z;
+        this.d = i;
+        this.e = z2;
+        this.f = str3;
+        this.h = w7fVarArr;
+        this.n = str4;
+        this.r = hnfVar;
     }
 
-    @Override // tkf
-    public final ilf zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            tkf tkfVar = this.a[i];
-            if (tkfVar.zzc(cls)) {
-                return tkfVar.zzb(cls);
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        qyc.c("No factory is available for message type: ".concat(cls.getName()));
-        return null;
+        if (!(obj instanceof qkf)) {
+            return false;
+        }
+        qkf qkfVar = (qkf) obj;
+        return this.c == qkfVar.c && this.d == qkfVar.d && this.e == qkfVar.e && fye.a(this.a, qkfVar.a) && fye.a(this.b, qkfVar.b) && fye.a(this.f, qkfVar.f) && fye.a(this.n, qkfVar.n) && fye.a(this.r, qkfVar.r) && Arrays.equals(this.h, qkfVar.h);
     }
 
-    @Override // tkf
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (this.a[i].zzc(cls)) {
-                return true;
-            }
-        }
-        return false;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, Boolean.valueOf(this.c), Integer.valueOf(this.d), Boolean.valueOf(this.e), this.f, Integer.valueOf(Arrays.hashCode(this.h)), this.n, this.r});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.l(parcel, 1, this.a);
+        m1f.l(parcel, 2, this.b);
+        m1f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        m1f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        m1f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        m1f.l(parcel, 6, this.f);
+        m1f.o(parcel, 7, this.h, i);
+        m1f.l(parcel, 11, this.n);
+        m1f.k(parcel, 12, this.r, i);
+        m1f.s(parcel, r);
     }
 }

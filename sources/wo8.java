@@ -1,112 +1,146 @@
 // default package
 
-import android.text.TextUtils;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class wo8 {
-    public final String a;
-    public final JSONObject b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final ArrayList h;
-    public final ArrayList i;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class wo8 extends FrameLayout {
+    public View a;
+    public ArrayList b;
+    public vo8 c;
+    public String d;
+    public boolean e;
+    public rfc f;
+    public boolean h;
+    public float n;
+    public boolean r;
+    public ValueAnimator s;
 
-    public wo8(String str) {
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject;
-        String optString = jSONObject.optString("productId");
-        this.c = optString;
-        String optString2 = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
-        this.d = optString2;
-        if (TextUtils.isEmpty(optString)) {
-            lq5.j("Product id cannot be empty.");
-            throw null;
-        }
-        if (TextUtils.isEmpty(optString2)) {
-            lq5.j("Product type cannot be empty.");
-            throw null;
-        }
-        this.e = jSONObject.optString("title");
-        jSONObject.optString("name");
-        jSONObject.optString("description");
-        jSONObject.optString("packageDisplayName");
-        jSONObject.optString("iconUrl");
-        this.f = jSONObject.optString("skuDetailsToken");
-        this.g = jSONObject.optString("serializedDocid");
-        JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
-        if (optJSONArray != null) {
-            ArrayList arrayList = new ArrayList();
-            for (int i = 0; i < optJSONArray.length(); i++) {
-                arrayList.add(new vo8(optJSONArray.getJSONObject(i)));
-            }
-            this.h = arrayList;
-        } else {
-            this.h = (optString2.equals("subs") || optString2.equals("play_pass_subs")) ? new ArrayList() : null;
-        }
-        JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
-        JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
-        ArrayList arrayList2 = new ArrayList();
-        if (optJSONArray2 != null) {
-            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
-                arrayList2.add(new to8(optJSONArray2.getJSONObject(i2)));
-            }
-            this.i = arrayList2;
+    public final void a(int i, int i2, String str) {
+        to8 to8Var = new to8(this, getContext(), i, i2);
+        to8Var.setContentDescription(str);
+        this.b.add(to8Var);
+        addView(to8Var);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        if (this.r == z) {
             return;
         }
-        if (optJSONObject == null) {
-            this.i = null;
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.r = z;
+        if (!z2) {
+            this.n = z ? 1.0f : 0.0f;
+            e();
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, z ? 1.0f : 0.0f);
+        this.s = ofFloat;
+        ofFloat.addUpdateListener(new fx7(this, (byte) 14));
+        boolean z3 = this.r;
+        ValueAnimator valueAnimator2 = this.s;
+        if (z3) {
+            valueAnimator2.setDuration(450L);
+            this.s.setInterpolator(new LinearInterpolator());
         } else {
-            arrayList2.add(new to8(optJSONObject));
-            this.i = arrayList2;
+            valueAnimator2.setDuration(350L);
+            this.s.setInterpolator(r53.h);
         }
+        this.s.start();
     }
 
-    public final to8 a() {
-        ArrayList arrayList = this.i;
-        if (arrayList == null || arrayList.isEmpty()) {
-            return null;
-        }
-        return (to8) arrayList.get(0);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof wo8) {
-            return TextUtils.equals(this.a, ((wo8) obj).a);
+    public final boolean c() {
+        ArrayList arrayList = this.b;
+        int i = 0;
+        while (true) {
+            if (i >= arrayList.size()) {
+                break;
+            }
+            to8 to8Var = (to8) arrayList.get(i);
+            if (to8Var.a != 4) {
+                i++;
+            } else if (to8Var.getVisibility() == 0) {
+                return true;
+            }
         }
         return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public final void d(int i, boolean z) {
+        ArrayList arrayList = this.b;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            to8 to8Var = (to8) arrayList.get(i2);
+            if (to8Var.a == i) {
+                to8Var.setVisibility(z ? 0 : 8);
+            }
+        }
     }
 
-    public final String toString() {
-        String obj = this.b.toString();
-        String valueOf = String.valueOf(this.h);
-        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
-        qu6.u(sb, this.a, "', parsedJson=", obj, ", productId='");
-        sb.append(this.c);
-        sb.append("', productType='");
-        sb.append(this.d);
-        sb.append("', title='");
-        sb.append(this.e);
-        sb.append("', productDetailsToken='");
-        sb.append(this.f);
-        sb.append("', subscriptionOfferDetails=");
-        sb.append(valueOf);
-        sb.append("}");
-        return sb.toString();
+    public final void e() {
+        View view = this.a;
+        view.setAlpha(this.n);
+        view.setTranslationY((1.0f - this.n) * hm.L(16.0f));
+        for (int i = 1; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            float f = this.n;
+            if (this.r) {
+                f = r53.h.getInterpolation(hm.s(f, i - 1, getChildCount() - 1, 3.0f));
+            }
+            childAt.setAlpha(f);
+            childAt.setTranslationY((1.0f - f) * hm.L(24.0f));
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        ArrayList arrayList = this.b;
+        int i5 = i3 - i;
+        int i6 = i4 - i2;
+        this.a.layout(0, 0, i5, i6);
+        vo8 vo8Var = this.c;
+        vo8Var.layout(i5 - vo8Var.getMeasuredWidth(), (i6 - this.c.getMeasuredHeight()) / 2, i5, (this.c.getMeasuredHeight() + i6) / 2);
+        int L = (i5 - hm.L(32.33f)) - this.c.getMeasuredWidth();
+        int i7 = 0;
+        for (int i8 = 0; i8 < arrayList.size(); i8++) {
+            if (((to8) arrayList.get(i8)).getVisibility() == 0) {
+                i7++;
+            }
+        }
+        int min = Math.min(hm.L(c() ? 20.0f : 30.0f), i7 < 2 ? 0 : (L - (hm.L(40.0f) * i7)) / (i7 - 1));
+        int D = um8.D(40.0f, i6, 2);
+        int L2 = (hm.L(40.0f) + i6) / 2;
+        int L3 = hm.L(12.33f) + (!c() ? ((L - (hm.L(40.0f) * i7)) - ((i7 - 1) * min)) / 2 : 0);
+        for (int i9 = 0; i9 < arrayList.size(); i9++) {
+            if (((to8) arrayList.get(i9)).getVisibility() == 0) {
+                ((to8) arrayList.get(i9)).layout(L3, D, hm.L(40.0f) + L3, L2);
+                L3 = mk9.w(40.0f, min, L3);
+            }
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(52.0f), TLObject.FLAG_30));
+    }
+
+    public void setOnClickListener(rfc rfcVar) {
+        this.f = rfcVar;
+    }
+
+    public void setShareEnabled(boolean z) {
+        if (this.h != z) {
+            this.h = z;
+            vo8 vo8Var = this.c;
+            vo8Var.s = z;
+            vo8Var.invalidate();
+        }
     }
 }

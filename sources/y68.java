@@ -1,56 +1,34 @@
 // default package
 
-import android.app.Activity;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.RtpCapabilities;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y68 implements pcc {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class y68 implements NativeLifecycleLock.NativePointerCallable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ String[] b;
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ pcc d;
+    public final /* synthetic */ MediaStreamTrack.MediaType b;
 
-    public /* synthetic */ y68(String[] strArr, Activity activity, pcc pccVar, byte b) {
+    public /* synthetic */ y68(MediaStreamTrack.MediaType mediaType, byte b) {
         this.a = b;
-        this.b = strArr;
-        this.c = activity;
-        this.d = pccVar;
+        this.b = mediaType;
     }
 
-    @Override // pcc
-    public final void a(Object obj) {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        RtpCapabilities lambda$getRtpReceiverCapabilities$8;
+        RtpCapabilities lambda$getRtpSenderCapabilities$9;
         byte b = this.a;
-        boolean z = false;
-        pcc pccVar = this.d;
-        Activity activity = this.c;
-        String[] strArr = this.b;
+        MediaStreamTrack.MediaType mediaType = this.b;
         switch (b) {
             case 0:
-                int length = strArr.length;
-                int i = 0;
-                while (true) {
-                    if (i < length) {
-                        if (activity.checkSelfPermission(strArr[i]) == 0) {
-                            z = true;
-                        } else {
-                            i++;
-                        }
-                    }
-                }
-                pccVar.a(Boolean.valueOf(z));
-                break;
+                lambda$getRtpReceiverCapabilities$8 = PeerConnectionFactory.lambda$getRtpReceiverCapabilities$8(mediaType, j);
+                return lambda$getRtpReceiverCapabilities$8;
             default:
-                int length2 = strArr.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= length2) {
-                        z = true;
-                    } else if (activity.checkSelfPermission(strArr[i2]) == 0) {
-                        i2++;
-                    }
-                }
-                pccVar.a(Boolean.valueOf(z));
-                break;
+                lambda$getRtpSenderCapabilities$9 = PeerConnectionFactory.lambda$getRtpSenderCapabilities$9(mediaType, j);
+                return lambda$getRtpSenderCapabilities$9;
         }
     }
 }

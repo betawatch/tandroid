@@ -1,129 +1,74 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.Process;
-import java.util.Arrays;
-import java.util.List;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class srd extends c4 {
-    public static final Parcelable.Creator<srd> CREATOR = new hud(14);
-    public final int a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final int e;
-    public final String f;
-    public final srd h;
-    public final dwd n;
-
-    static {
-        Process.myUid();
-        Process.myPid();
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public srd(int i, int i2, String str, String str2, String str3, int i3, List list, srd srdVar) {
-        iwd iwdVar;
-        iwd iwdVar2;
-        dwd dwdVar;
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
-        this.f = str3;
-        this.e = i3;
-        vvd vvdVar = dwd.b;
-        if (list instanceof qvd) {
-            dwdVar = (dwd) ((qvd) list);
-            if (dwdVar.k()) {
-                Object[] array = dwdVar.toArray(qvd.a);
-                int length = array.length;
-                if (length == 0) {
-                    iwdVar2 = iwd.e;
-                    dwdVar = iwdVar2;
-                } else {
-                    iwdVar = new iwd(length, array);
-                    dwdVar = iwdVar;
-                }
-            }
-        } else {
-            Object[] array2 = list.toArray();
-            int length2 = array2.length;
-            for (int i4 = 0; i4 < length2; i4++) {
-                if (array2[i4] == null) {
-                    p3d.h(uh9.k(i4, "at index "));
-                    throw null;
-                }
-            }
-            if (length2 == 0) {
-                iwdVar2 = iwd.e;
-                dwdVar = iwdVar2;
-            } else {
-                iwdVar = new iwd(length2, array2);
-                dwdVar = iwdVar;
+public final class srd extends y8f {
+    @Override // y8f
+    public final mrd a(twd twdVar) {
+        mrd mrdVar;
+        mrd mrdVar2 = mrd.d;
+        synchronized (twdVar) {
+            mrdVar = twdVar.b;
+            if (mrdVar != mrdVar2) {
+                twdVar.b = mrdVar2;
             }
         }
-        this.n = dwdVar;
-        this.h = srdVar;
+        return mrdVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof srd)) {
-            return false;
-        }
-        srd srdVar = (srd) obj;
-        return this.a == srdVar.a && this.b == srdVar.b && this.e == srdVar.e && this.c.equals(srdVar.c) && z5f.a(this.d, srdVar.d) && z5f.a(this.f, srdVar.f) && z5f.a(this.h, srdVar.h) && this.n.equals(srdVar.n);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.c, this.d, this.f});
-    }
-
-    public final String toString() {
-        String str = this.c;
-        int length = str.length() + 18;
-        String str2 = this.d;
-        if (str2 != null) {
-            length += str2.length();
-        }
-        StringBuilder sb = new StringBuilder(length);
-        sb.append(this.a);
-        sb.append("/");
-        sb.append(str);
-        if (str2 != null) {
-            sb.append("[");
-            if (str2.startsWith(str)) {
-                sb.append((CharSequence) str2, str.length(), str2.length());
-            } else {
-                sb.append(str2);
+    @Override // y8f
+    public final urd b(twd twdVar) {
+        urd urdVar;
+        urd urdVar2 = urd.c;
+        synchronized (twdVar) {
+            urdVar = twdVar.c;
+            if (urdVar != urdVar2) {
+                twdVar.c = urdVar2;
             }
-            sb.append("]");
         }
-        String str3 = this.f;
-        if (str3 != null) {
-            sb.append("/");
-            sb.append(Integer.toHexString(str3.hashCode()));
-        }
-        return sb.toString();
+        return urdVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        bye.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        bye.l(parcel, 3, this.c);
-        bye.l(parcel, 4, this.d);
-        bye.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        bye.l(parcel, 6, this.f);
-        bye.k(parcel, 7, this.h, i);
-        bye.p(parcel, 8, this.n);
-        bye.s(parcel, r);
+    @Override // y8f
+    public final void c(urd urdVar, urd urdVar2) {
+        urdVar.b = urdVar2;
+    }
+
+    @Override // y8f
+    public final void d(urd urdVar, Thread thread) {
+        urdVar.a = thread;
+    }
+
+    @Override // y8f
+    public final boolean e(twd twdVar, mrd mrdVar, mrd mrdVar2) {
+        synchronized (twdVar) {
+            if (twdVar.b != mrdVar) {
+                return false;
+            }
+            twdVar.b = mrdVar2;
+            return true;
+        }
+    }
+
+    @Override // y8f
+    public final boolean f(asd asdVar, Object obj, Object obj2) {
+        synchronized (asdVar) {
+            if (asdVar.a != obj) {
+                return false;
+            }
+            asdVar.a = obj2;
+            return true;
+        }
+    }
+
+    @Override // y8f
+    public final boolean g(asd asdVar, urd urdVar, urd urdVar2) {
+        synchronized (asdVar) {
+            if (asdVar.c != urdVar) {
+                return false;
+            }
+            asdVar.c = urdVar2;
+            return true;
+        }
     }
 }

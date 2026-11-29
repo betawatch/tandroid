@@ -1,295 +1,174 @@
 // default package
 
-import android.os.AsyncTask;
-import java.net.URLEncoder;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.webrtc.MediaStreamTrack;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class byc extends AsyncTask {
-    public final /* synthetic */ byte a;
-    public String b;
-    public final String[] c;
-    public final /* synthetic */ hyc d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class byc extends pcc implements kp7 {
+    @Override // pcc
+    public final void Z(ArrayList arrayList, ncc nccVar) {
+        s65 s65Var = c.C(this.currentAccount).g;
+        if (!s65Var.d.isEmpty()) {
+            bq1.o(2131742825, null, arrayList);
+        }
+        ArrayList arrayList2 = s65Var.d;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            int i2 = zxc.b;
+            ebc K = ebc.K(zxc.class);
+            K.H = (TL_wallet.tonConnectSession) obj;
+            arrayList.add(K);
+        }
+        arrayList.add(ebc.C(nd6.M0(2131742774, null)));
+    }
 
-    public byc(hyc hycVar, String str, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = hycVar;
-                this.c = new String[4];
-                this.b = str;
-                break;
-            case 2:
-                this.d = hycVar;
-                this.c = new String[2];
-                this.b = str;
-                break;
-            case 3:
-                this.d = hycVar;
-                this.c = new String[2];
-                this.b = str;
-                break;
-            case 4:
-                this.d = hycVar;
-                this.c = new String[2];
-                this.b = str;
-                break;
-            default:
-                this.d = hycVar;
-                this.c = new String[2];
-                this.b = str;
-                break;
+    @Override // pcc
+    public final CharSequence a0() {
+        return nd6.M0(2131742775, null);
+    }
+
+    @Override // pcc
+    public final void b0(ebc ebcVar, View view) {
+        TLRPC.WebDocument webDocument;
+        Object obj = ebcVar.H;
+        if (obj instanceof TL_wallet.tonConnectSession) {
+            TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) obj;
+            Activity parentActivity = getParentActivity();
+            wqb resourceProvider = getResourceProvider();
+            xt9 xt9Var = new xt9(this, tonconnectsession, (byte) 25);
+            LinearLayout m = ht2.m(parentActivity, 1);
+            FrameLayout frameLayout = new FrameLayout(parentActivity);
+            ImageView imageView = new ImageView(parentActivity);
+            imageView.setImageResource(R.drawable.ic_ab_close);
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            int i = brb.i6;
+            hg0 f0 = brb.f0(brb.v0(i, resourceProvider), 1, -1);
+            wrb M = asb.M(i);
+            imageView.setBackground(f0);
+            asb.j(imageView, f0, null, M, resourceProvider);
+            int i2 = brb.G6;
+            asb.s(imageView, i2, resourceProvider, PorterDuff.Mode.SRC_IN);
+            s1f.a(imageView);
+            frameLayout.addView(imageView, dve.d(48, 48.0f, 51, 4.0f, 0.0f, 0.0f, 0.0f));
+            df0 df0Var = new df0(parentActivity);
+            df0Var.setRoundRadius(hm.L(38.0f));
+            TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
+            if (tonconnectmanifest != null && (webDocument = tonconnectmanifest.icon) != null) {
+                df0Var.q(ep5.p(r0d.c(webDocument)), "76_76", null, tonconnectsession.manifest);
+            }
+            frameLayout.addView(df0Var, dve.d(76, 76.0f, 49, 0.0f, 32.0f, 0.0f, 0.0f));
+            m.addView(frameLayout, dve.o(-1, -2));
+            TextView textView = new TextView(parentActivity);
+            textView.setTypeface(hm.o());
+            textView.setTextSize(1, 20.0f);
+            textView.setGravity(17);
+            TL_wallet.tonConnectManifest tonconnectmanifest2 = tonconnectsession.manifest;
+            textView.setText(tonconnectmanifest2 != null ? tonconnectmanifest2.name : nd6.M0(2131742777, null));
+            asb.X(textView, i2, resourceProvider);
+            m.addView(textView, dve.t(-2, -2, 49, 36, 16, 36, 0));
+            TL_wallet.tonConnectManifest tonconnectmanifest3 = tonconnectsession.manifest;
+            String J0 = hm.J0(tonconnectmanifest3 != null ? tonconnectmanifest3.url : null, false);
+            if (!TextUtils.isEmpty(J0)) {
+                TextView textView2 = new TextView(parentActivity);
+                um8.v(textView2, 1, 14.0f);
+                asb.X(textView2, brb.Fi, resourceProvider);
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                spannableStringBuilder.append((CharSequence) J0);
+                textView2.setText(spannableStringBuilder);
+                m.addView(textView2, dve.t(-2, -2, 49, 36, 6, 36, 0));
+            }
+            TextView textView3 = new TextView(parentActivity);
+            textView3.setTextSize(1, 14.0f);
+            textView3.setGravity(17);
+            textView3.setText(nd6.M0(2131742776, null));
+            asb.X(textView3, i2, resourceProvider);
+            m.addView(textView3, dve.t(-2, -2, 49, 36, 16, 36, 28));
+            c61 c61Var = new c61(resourceProvider, parentActivity, true);
+            c61Var.setRoundRadius(24);
+            c61Var.setText(nd6.M0(2131742749, null));
+            int i3 = brb.q7;
+            c61Var.setColor(brb.v0(i3, resourceProvider));
+            if (c61Var.getBackground() != null) {
+                Drawable background = c61Var.getBackground();
+                wrb M2 = asb.M(i3);
+                c61Var.setBackground(background);
+                asb.j(c61Var, background, M2, null, resourceProvider);
+            }
+            m.addView(c61Var, dve.t(-1, 44, 1, 16, 0, 16, 16));
+            pn7 pn7Var = new pn7(parentActivity, m, resourceProvider);
+            pn7Var.show();
+            imageView.setOnClickListener(new w55(pn7Var, (byte) 1));
+            c61Var.setOnClickListener(new ch(c61Var, xt9Var, pn7Var, resourceProvider, (byte) 21));
         }
     }
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        byte b = this.a;
-        hyc hycVar = this.d;
-        String[] strArr = this.c;
-        switch (b) {
-            case 0:
-                Locale locale = Locale.US;
-                String str = "http://www.aparat.com/video/video/embed/vt/frame/showvideo/yes/videohash/" + this.b;
-                hycVar.getClass();
-                String c = hyc.c(this, str, null, true);
-                if (!isCancelled()) {
-                    try {
-                        Matcher matcher = hyc.s0.matcher(c);
-                        if (matcher.find()) {
-                            JSONArray jSONArray = new JSONArray(matcher.group(1));
-                            for (int i = 0; i < jSONArray.length(); i++) {
-                                JSONArray jSONArray2 = jSONArray.getJSONArray(i);
-                                if (jSONArray2.length() != 0) {
-                                    JSONObject jSONObject = jSONArray2.getJSONObject(0);
-                                    if (jSONObject.has("file")) {
-                                        strArr[0] = jSONObject.getString("file");
-                                        strArr[1] = "other";
-                                    }
-                                }
-                            }
-                        }
-                    } catch (Exception e) {
-                        cc4.g(e, true);
-                    }
-                    if (!isCancelled()) {
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                Locale locale2 = Locale.US;
-                String str2 = "https://coub.com/api/v2/coubs/" + this.b + ".json";
-                hycVar.getClass();
-                String c2 = hyc.c(this, str2, null, true);
-                if (!isCancelled()) {
-                    try {
-                        JSONObject jSONObject2 = new JSONObject(c2).getJSONObject("file_versions").getJSONObject("mobile");
-                        String string = jSONObject2.getString(MediaStreamTrack.VIDEO_TRACK_KIND);
-                        String string2 = jSONObject2.getJSONArray(MediaStreamTrack.AUDIO_TRACK_KIND).getString(0);
-                        if (string != null && string2 != null) {
-                            strArr[0] = string;
-                            strArr[1] = "other";
-                            strArr[2] = string2;
-                            strArr[3] = "other";
-                        }
-                    } catch (Exception e2) {
-                        cc4.g(e2, true);
-                    }
-                    if (!isCancelled()) {
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                String str3 = this.b;
-                hycVar.getClass();
-                String c3 = hyc.c(this, str3, null, false);
-                if (!isCancelled()) {
-                    try {
-                        Matcher matcher2 = hyc.t0.matcher(c3);
-                        if (matcher2.find()) {
-                            strArr[0] = new JSONObject(matcher2.group(1)).getJSONArray("quality_options").getJSONObject(0).getString("source");
-                            strArr[1] = "other";
-                        }
-                    } catch (Exception e3) {
-                        cc4.g(e3, true);
-                    }
-                    if (!isCancelled()) {
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                HashMap hashMap = new HashMap();
-                hashMap.put("Client-ID", "jzkbprff40iqj646a697cyrvl0zt2m6");
-                int indexOf = this.b.indexOf(38);
-                if (indexOf > 0) {
-                    this.b = this.b.substring(0, indexOf);
-                }
-                Locale locale3 = Locale.US;
-                String str4 = "https://api.twitch.tv/kraken/streams/" + this.b + "?stream_type=all";
-                hycVar.getClass();
-                String c4 = hyc.c(this, str4, hashMap, false);
-                if (!isCancelled()) {
-                    try {
-                        new JSONObject(c4).getJSONObject("stream");
-                        JSONObject jSONObject3 = new JSONObject(hyc.c(this, "https://api.twitch.tv/api/channels/" + this.b + "/access_token", hashMap, false));
-                        String encode = URLEncoder.encode(jSONObject3.getString("sig"), "UTF-8");
-                        String encode2 = URLEncoder.encode(jSONObject3.getString("token"), "UTF-8");
-                        URLEncoder.encode("https://youtube.googleapis.com/v/" + this.b, "UTF-8");
-                        String str5 = "allow_source=true&allow_audio_only=true&allow_spectre=true&player=twitchweb&segment_preference=4&p=" + ((int) (Math.random() * 1.0E7d)) + "&sig=" + encode + "&token=" + encode2;
-                        strArr[0] = "https://usher.ttvnw.net/api/channel/hls/" + this.b + ".m3u8?" + str5;
-                        strArr[1] = "hls";
-                    } catch (Exception e4) {
-                        cc4.g(e4, true);
-                    }
-                    if (!isCancelled()) {
-                        break;
-                    }
-                }
-                break;
-            default:
-                Locale locale4 = Locale.US;
-                String str6 = "https://player.vimeo.com/video/" + this.b + "/config";
-                hycVar.getClass();
-                String c5 = hyc.c(this, str6, null, true);
-                if (!isCancelled()) {
-                    try {
-                        JSONObject jSONObject4 = new JSONObject(c5).getJSONObject("request").getJSONObject("files");
-                        if (jSONObject4.has("hls")) {
-                            JSONObject jSONObject5 = jSONObject4.getJSONObject("hls");
-                            try {
-                                strArr[0] = jSONObject5.getString("url");
-                            } catch (Exception unused) {
-                                strArr[0] = jSONObject5.getJSONObject("cdns").getJSONObject(jSONObject5.getString("default_cdn")).getString("url");
-                            }
-                            strArr[1] = "hls";
-                        } else if (jSONObject4.has("progressive")) {
-                            strArr[1] = "other";
-                            strArr[0] = jSONObject4.getJSONArray("progressive").getJSONObject(0).getString("url");
-                        }
-                    } catch (Exception e5) {
-                        cc4.g(e5, true);
-                    }
-                    if (!isCancelled()) {
-                        break;
-                    }
-                }
-                break;
-        }
-        return strArr[0];
+    @Override // pcc
+    public final boolean c0(ebc ebcVar, View view) {
+        return false;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        byte b = this.a;
-        String[] strArr = this.c;
-        hyc hycVar = this.d;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                if (str == null) {
-                    if (!isCancelled()) {
-                        hycVar.h();
-                        break;
-                    }
-                } else {
-                    hycVar.x = true;
-                    hycVar.y = str;
-                    hycVar.E = strArr[1];
-                    if (hycVar.s) {
-                        hycVar.i();
-                    }
-                    hycVar.j(false, true);
-                    hycVar.g0.d(true, true);
-                    break;
-                }
-                break;
-            case 1:
-                String str2 = (String) obj;
-                if (str2 == null) {
-                    if (!isCancelled()) {
-                        hycVar.h();
-                        break;
-                    }
-                } else {
-                    hycVar.x = true;
-                    hycVar.y = str2;
-                    hycVar.E = strArr[1];
-                    hycVar.F = strArr[2];
-                    hycVar.G = strArr[3];
-                    if (hycVar.s) {
-                        hycVar.i();
-                    }
-                    hycVar.j(false, true);
-                    hycVar.g0.d(true, true);
-                    break;
-                }
-                break;
-            case 2:
-                String str3 = (String) obj;
-                if (str3 == null) {
-                    if (!isCancelled()) {
-                        hycVar.h();
-                        break;
-                    }
-                } else {
-                    hycVar.x = true;
-                    hycVar.y = str3;
-                    hycVar.E = strArr[1];
-                    if (hycVar.s) {
-                        hycVar.i();
-                    }
-                    hycVar.j(false, true);
-                    hycVar.g0.d(true, true);
-                    break;
-                }
-                break;
-            case 3:
-                String str4 = (String) obj;
-                if (str4 == null) {
-                    if (!isCancelled()) {
-                        hycVar.h();
-                        break;
-                    }
-                } else {
-                    hycVar.x = true;
-                    hycVar.y = str4;
-                    hycVar.E = strArr[1];
-                    if (hycVar.s) {
-                        hycVar.i();
-                    }
-                    hycVar.j(false, true);
-                    hycVar.g0.d(true, true);
-                    break;
-                }
-                break;
-            default:
-                String str5 = (String) obj;
-                if (str5 == null) {
-                    if (!isCancelled()) {
-                        hycVar.h();
-                        break;
-                    }
-                } else {
-                    hycVar.x = true;
-                    hycVar.y = str5;
-                    hycVar.E = strArr[1];
-                    if (hycVar.s) {
-                        hycVar.i();
-                    }
-                    hycVar.j(false, true);
-                    hycVar.g0.d(true, true);
-                    break;
-                }
-                break;
+    @Override // pcc, org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.fragmentView = super.createView(context);
+        this.actionBar.setAdaptiveBackground(this.a);
+        this.a.t1();
+        this.a.setClipToPadding(false);
+        return this.fragmentView;
+    }
+
+    public final void d0(TL_wallet.tonConnectSession tonconnectsession, rfc rfcVar) {
+        s65 s65Var = c.C(this.currentAccount).g;
+        s65Var.getClass();
+        hm.c3(new wf4((Object) s65Var, (Object) tonconnectsession, (Object) rfcVar, (byte) 15));
+    }
+
+    @Override // kp7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        wa waVar;
+        if (i != op7.d4 || (waVar = this.a) == null) {
+            return;
         }
+        waVar.g3.O(true);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, op7.d4);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, op7.d4);
+        super.onFragmentDestroy();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onInsets(int i, int i2, int i3, int i4) {
+        this.a.setPadding(0, 0, 0, i4);
+        this.a.setClipToPadding(false);
     }
 }

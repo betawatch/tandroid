@@ -1,128 +1,88 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.view.KeyEvent;
+import android.view.TextureView;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class om2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public float d;
-    public float e;
-    public final Drawable f;
-    public final float[] h;
-    public final /* synthetic */ sm2 n;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class om2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public om2(sm2 sm2Var, Context context) {
-        super(context);
-        this.n = sm2Var;
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.h = new float[3];
-        setPadding(hl.L(14.0f), hl.L(3.0f), hl.L(14.0f), hl.L(3.0f));
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(hl.L(3.0f));
-        this.f = context.getDrawable(R.drawable.knob_shadow);
+    public /* synthetic */ om2(Object obj, int i, int i2, int i3, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    public final void a(MotionEvent motionEvent) {
-        float f;
-        this.d = (motionEvent.getX() - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
-        float y = (motionEvent.getY() - getPaddingTop()) / ((getHeight() - getPaddingTop()) - getPaddingBottom());
-        this.e = y;
-        float[] fArr = this.h;
-        fArr[0] = y * 360.0f;
-        float f2 = this.d;
-        if (f2 <= 0.22f) {
-            f = 1.0f - (f2 / 0.22f);
-        } else {
-            if (f2 < 0.78f) {
-                fArr[1] = 1.0f;
-                fArr[2] = 1.0f;
-                int HSVToColor = Color.HSVToColor(fArr);
-                sm2 sm2Var = this.n;
-                sm2Var.p1 = HSVToColor;
-                sm2Var.E0(HSVToColor, 0);
-                invalidate();
-            }
-            f = (f2 - 0.78f) / 0.22000003f;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        int i2 = this.c;
+        int i3 = this.b;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                qm2 qm2Var = (qm2) ((pm2) obj).b;
+                zab zabVar = qm2Var.n;
+                if (zabVar != null) {
+                    if (zabVar.k0 == i3 && zabVar.l0 == i2 && zabVar.Q == i) {
+                        return;
+                    }
+                    zabVar.k0 = i3;
+                    zabVar.l0 = i2;
+                    zabVar.Q = i;
+                    TextureView textureView = qm2Var.e;
+                    if (textureView != null) {
+                        textureView.requestLayout();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                nh7 nh7Var = (nh7) obj;
+                SQLitePreparedStatement sQLitePreparedStatement = null;
+                try {
+                    try {
+                        sQLitePreparedStatement = nh7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        sQLitePreparedStatement.bindInteger(1, i3);
+                        sQLitePreparedStatement.bindInteger(2, i2);
+                        sQLitePreparedStatement.bindInteger(3, i);
+                        sQLitePreparedStatement.step();
+                    } catch (Exception e) {
+                        nh7Var.p(e, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    sQLitePreparedStatement.dispose();
+                    return;
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
+                }
+            case 2:
+                hl9 hl9Var = (hl9) obj;
+                KeyEvent.Callback E4 = hl9Var.E4(i3);
+                if (E4 instanceof bpb) {
+                    hl9Var.v3.a0(i2, i, (bpb) E4);
+                    return;
+                }
+                return;
+            default:
+                ((xk9) obj).b.A4(i3, i2, i);
+                return;
         }
-        fArr[1] = hl.R1(1.0f, 0.0f, f);
-        float f3 = this.d;
-        fArr[2] = f3 > 0.22f ? hl.R1(1.0f, 0.0f, (f3 - 0.78f) / 0.22000003f) : 1.0f;
-        int HSVToColor2 = Color.HSVToColor(fArr);
-        sm2 sm2Var2 = this.n;
-        sm2Var2.p1 = HSVToColor2;
-        sm2Var2.E0(HSVToColor2, 0);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        RectF rectF = hl.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        canvas.drawRoundRect(rectF, hl.L(8.0f), hl.L(8.0f), this.a);
-        canvas.drawRoundRect(rectF, hl.L(8.0f), hl.L(8.0f), this.b);
-        float L = hl.L(13.0f);
-        Paint paint = this.c;
-        float strokeWidth = L - (paint.getStrokeWidth() / 2.0f);
-        float L2 = hl.L(16.0f);
-        int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
-        int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
-        float f = width;
-        float a = ete.a(this.d * f, L2, f - L2) + getPaddingLeft();
-        float f2 = height;
-        float a2 = ete.a(this.e * f2, L2, f2 - L2) + getPaddingTop();
-        Rect rect = hl.Q;
-        Drawable drawable = this.f;
-        drawable.getPadding(rect);
-        int i = (int) ((a - L) - rect.left);
-        int i2 = (int) ((a2 - L) - rect.top);
-        float f3 = rect.bottom;
-        drawable.setBounds(i, i2, (int) (a + L + f3), (int) (a2 + L + f3));
-        drawable.draw(canvas);
-        canvas.drawCircle(a, a2, L, paint);
-        gv7.B1(a, a2, strokeWidth, vm2.o(this.n.p1, jn7.d4), canvas);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setShader(new LinearGradient(0.0f, getPaddingTop(), 0.0f, i2 - getPaddingBottom(), new int[]{-65536, -256, -16711936, -16711681, -16776961, -65281, -65536}, (float[]) null, Shader.TileMode.CLAMP));
-        this.b.setShader(new LinearGradient(getPaddingLeft(), 0.0f, i - getPaddingRight(), 0.0f, new int[]{-1, 0, 0, -16777216}, new float[]{0.06f, 0.22f, 0.78f, 0.94f}, Shader.TileMode.MIRROR));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            a(motionEvent);
-        } else if (actionMasked == 1) {
-            getParent().requestDisallowInterceptTouchEvent(false);
-            a(motionEvent);
-        } else if (actionMasked == 2) {
-            a(motionEvent);
-        } else if (actionMasked == 3) {
-            getParent().requestDisallowInterceptTouchEvent(false);
-        }
-        return true;
     }
 }

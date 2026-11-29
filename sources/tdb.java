@@ -1,10 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class tdb extends nye {
-    public static final tdb b = new tdb();
-    public static final tdb c = new tdb();
-    public static final tdb d = new tdb();
-    public static final tdb e = new tdb();
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class tdb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ seb c;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public tdb(seb sebVar, int i, int i2) {
+        this.c = sebVar;
+        this.a = i;
+        this.b = i2;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.c.M(this.a, this.b);
+    }
 }

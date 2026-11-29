@@ -1,6 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public interface cq0 {
+public final class cq0 extends LinearLayout {
+    public TextView a;
+    public xb b;
+    public String c;
+
+    public String getCommand() {
+        return this.c;
+    }
 }

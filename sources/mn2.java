@@ -1,69 +1,45 @@
 // default package
 
-import java.util.ArrayList;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
+import org.telegram.ui.Components.ColorPicker$RadioButton;
+import org.telegram.ui.Components.p;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class mn2 implements icc {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class mn2 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qn2 b;
+    public final /* synthetic */ p b;
 
-    public /* synthetic */ mn2(qn2 qn2Var, byte b) {
+    public /* synthetic */ mn2(p pVar, byte b) {
         this.a = b;
-        this.b = qn2Var;
+        this.b = pVar;
     }
 
-    @Override // icc
-    public final void a(Object obj, Object obj2) {
-        String M0;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        qn2 qn2Var = this.b;
+        p pVar = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                arrayList.add(b8c.l(0, qn2Var.h));
-                b8c c = b8c.c(1, R.drawable.msg_groups_create, ob6.M0(2131751904, null));
-                c.r = true;
-                arrayList.add(c);
-                arrayList.add(b8c.E(2, hl.L(14.0f)));
-                ArrayList arrayList2 = qn2Var.n;
-                if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    arrayList.add(b8c.t(3, ob6.M0(2131751934, null)));
-                    ArrayList arrayList3 = qn2Var.n;
-                    int size = arrayList3.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj3 = arrayList3.get(i);
-                        i++;
-                        TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                        TLRPC.ChatFull N0 = qn2Var.getMessagesController().N0(chat.id);
-                        b8c w = b8c.w(chat);
-                        long j = chat.id;
-                        w.d = (int) (j ^ (j >>> 32));
-                        if (N0 != null) {
-                            ArrayList<TL_communities.CommunityPeer> arrayList4 = N0.linked_peers;
-                            M0 = ob6.G(arrayList4 != null ? arrayList4.size() : 0, "Chats", new Object[0]);
-                        } else {
-                            M0 = ob6.M0(2131748533, null);
-                        }
-                        w.n = M0;
-                        arrayList.add(w);
-                    }
-                    break;
+                if (pVar.L == pVar.M) {
+                    pVar.H.setVisibility(4);
                 }
+                pVar.E = null;
                 break;
             default:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error == null) {
-                    gp2.d(0, qn2Var.b, qn2Var);
-                    break;
-                } else {
-                    d31.b0(qn2Var).g0(tL_error, false);
-                    break;
+                ColorPicker$RadioButton[] colorPicker$RadioButtonArr = pVar.w;
+                if (pVar.L == 1) {
+                    pVar.G.setVisibility(4);
                 }
+                for (int i = 0; i < colorPicker$RadioButtonArr.length; i++) {
+                    if (colorPicker$RadioButtonArr[i].getTag(R.id.index_tag) == null) {
+                        colorPicker$RadioButtonArr[i].setVisibility(4);
+                    }
+                }
+                pVar.E = null;
+                break;
         }
     }
 }

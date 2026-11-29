@@ -1,233 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tgnet.tl.TL_iv;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ue9 extends ny0 {
-    public final int S1;
-    public final pcc T1;
-    public l9c U1;
-    public final FrameLayout V1;
-    public final FrameLayout W1;
-    public final zj9 X1;
-    public final FrameLayout Y1;
-    public final zt3 Z1;
-    public final c51 a2;
-    public boolean b2;
-    public int c2;
-    public TL_iv.RichMessage d2;
+public abstract class ue9 {
+    public static final long[] a;
 
-    public ue9(int i, vnb vnbVar, pcc pccVar, Context context) {
-        super(context, null, true, false, vnbVar);
-        this.S1 = i;
-        this.T1 = pccVar;
-        int i2 = aob.a7;
-        t0(i2);
-        L(i2);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.V1 = frameLayout;
-        TextView textView = new TextView(context);
-        textView.setText(ob6.M0(2131754053, null));
-        final byte b = 1;
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(hl.o());
-        int i3 = aob.G6;
-        yob.X(textView, i3, vnbVar);
-        textView.setGravity(19);
-        frameLayout.addView(textView, tre.d(-1, 56.0f, 51, 22.0f, 6.0f, 56.0f, 0.0f));
-        this.C1 = hl.L(-8.0f);
-        ImageView k = qd4.k(context, R.drawable.ic_close_white);
-        k.setScaleType(ImageView.ScaleType.CENTER);
-        yob.s(k, i3, vnbVar, PorterDuff.Mode.SRC_IN);
-        iye.a(k);
-        final byte b2 = 0;
-        k.setOnClickListener(new View.OnClickListener(this) { // from class: se9
-            public final /* synthetic */ ue9 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                ue9 ue9Var = this.b;
-                switch (b3) {
-                    case 0:
-                        ue9Var.dismiss();
-                        break;
-                    default:
-                        zt3 zt3Var = ue9Var.Z1;
-                        if (!ue9Var.b2) {
-                            TL_iv.RichMessage richMessage = ue9Var.d2;
-                            if (richMessage == null) {
-                                String trim = zt3Var.d.getText().toString().trim();
-                                if (!TextUtils.isEmpty(trim)) {
-                                    ue9Var.b2 = true;
-                                    ue9Var.a2.setLoading(true);
-                                    TLRPC.TL_messages_composeRichMessageWithAI tL_messages_composeRichMessageWithAI = new TLRPC.TL_messages_composeRichMessageWithAI();
-                                    TL_aicompose.inputAiComposeToneSingleUse inputaicomposetonesingleuse = new TL_aicompose.inputAiComposeToneSingleUse();
-                                    inputaicomposetonesingleuse.custom_prompt = trim;
-                                    tL_messages_composeRichMessageWithAI.tone = inputaicomposetonesingleuse;
-                                    ue9Var.c2 = ConnectionsManager.getInstance(ue9Var.S1).sendRequest(tL_messages_composeRichMessageWithAI, new w15(ue9Var, (byte) 26));
-                                    hl.t1(zt3Var.d);
-                                    break;
-                                }
-                            } else {
-                                pcc pccVar2 = ue9Var.T1;
-                                if (pccVar2 != null) {
-                                    pccVar2.a(richMessage);
-                                }
-                                ue9Var.dismiss();
-                                break;
-                            }
-                        }
-                        break;
+    static {
+        try {
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
+            try {
+                int available = bufferedInputStream.available();
+                if (available % 8 != 0) {
+                    throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
                 }
-            }
-        });
-        frameLayout.addView(k, tre.d(48, 48.0f, 53, 0.0f, 10.0f, 12.0f, 0.0f));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.W1 = frameLayout2;
-        zj9 zj9Var = new zj9(i, vnbVar, context);
-        this.X1 = zj9Var;
-        zj9Var.setPadding(hl.L(14.0f), hl.L(12.0f), hl.L(14.0f), hl.L(12.0f));
-        int L = hl.L(12.0f);
-        int i4 = aob.d6;
-        ShapeDrawable b0 = aob.b0(L, aob.v0(i4, vnbVar));
-        uob M = yob.M(i4);
-        zj9Var.setBackground(b0);
-        yob.j(zj9Var, b0, M, null, vnbVar);
-        frameLayout2.addView(zj9Var, tre.c(-2.0f, -1));
-        frameLayout2.setPadding(hl.L(12.0f), hl.L(12.0f), hl.L(12.0f), 0);
-        FrameLayout frameLayout3 = new FrameLayout(context);
-        this.Y1 = frameLayout3;
-        zt3 zt3Var = new zt3(context, ob6.M0(2131754051, null), true, false, uc7.s1(i).l4.c0.f(), vnbVar);
-        this.Z1 = zt3Var;
-        yt3 yt3Var = zt3Var.d;
-        yt3Var.setImeOptions(6);
-        yt3Var.setMaxLines(5);
-        ShapeDrawable b02 = aob.b0(hl.L(20.0f), aob.v0(i4, vnbVar));
-        uob M2 = yob.M(i4);
-        zt3Var.setBackground(b02);
-        yob.j(zt3Var, b02, M2, null, vnbVar);
-        yt3Var.addTextChangedListener(new te9(this));
-        frameLayout3.addView(zt3Var, tre.c(-2.0f, -1));
-        frameLayout3.setPadding(hl.L(12.0f), 0, hl.L(12.0f), 0);
-        c51 i5 = xnb.i(24, vnbVar, context, true);
-        this.a2 = i5;
-        i5.i(ob6.M0(2131754052, null), false, true);
-        i5.setOnClickListener(new View.OnClickListener(this) { // from class: se9
-            public final /* synthetic */ ue9 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                ue9 ue9Var = this.b;
-                switch (b3) {
-                    case 0:
-                        ue9Var.dismiss();
-                        break;
-                    default:
-                        zt3 zt3Var2 = ue9Var.Z1;
-                        if (!ue9Var.b2) {
-                            TL_iv.RichMessage richMessage = ue9Var.d2;
-                            if (richMessage == null) {
-                                String trim = zt3Var2.d.getText().toString().trim();
-                                if (!TextUtils.isEmpty(trim)) {
-                                    ue9Var.b2 = true;
-                                    ue9Var.a2.setLoading(true);
-                                    TLRPC.TL_messages_composeRichMessageWithAI tL_messages_composeRichMessageWithAI = new TLRPC.TL_messages_composeRichMessageWithAI();
-                                    TL_aicompose.inputAiComposeToneSingleUse inputaicomposetonesingleuse = new TL_aicompose.inputAiComposeToneSingleUse();
-                                    inputaicomposetonesingleuse.custom_prompt = trim;
-                                    tL_messages_composeRichMessageWithAI.tone = inputaicomposetonesingleuse;
-                                    ue9Var.c2 = ConnectionsManager.getInstance(ue9Var.S1).sendRequest(tL_messages_composeRichMessageWithAI, new w15(ue9Var, (byte) 26));
-                                    hl.t1(zt3Var2.d);
-                                    break;
-                                }
-                            } else {
-                                pcc pccVar2 = ue9Var.T1;
-                                if (pccVar2 != null) {
-                                    pccVar2.a(richMessage);
-                                }
-                                ue9Var.dismiss();
-                                break;
-                            }
-                        }
-                        break;
+                int i = available / 8;
+                long[] jArr = new long[i];
+                SerializedData serializedData = new SerializedData(bufferedInputStream);
+                for (int i2 = 0; i2 < i; i2++) {
+                    jArr[i2] = serializedData.readInt64(true);
                 }
+                bufferedInputStream.close();
+                a = jArr;
+            } catch (Throwable th) {
+                try {
+                    bufferedInputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
             }
-        });
-        this.b.addView(i5, tre.d(-1, 48.0f, 87, 12.0f, 12.0f, 12.0f, 12.0f));
-        ((ViewGroup.MarginLayoutParams) i5.getLayoutParams()).leftMargin += this.u0;
-        ((ViewGroup.MarginLayoutParams) i5.getLayoutParams()).rightMargin += this.u0;
-        zb3 zb3Var = new zb3();
-        zb3Var.m = false;
-        zb3Var.C = false;
-        zb3Var.o(k43.h);
-        zb3Var.n(350L);
-        this.n1.setItemAnimator(zb3Var);
-        d79 d79Var = this.n1;
-        int i6 = this.u0;
-        d79Var.setPadding(i6, 0, i6, hl.L(72.0f));
-        this.n1.setClipToPadding(false);
-        this.U1.O(false);
-        Z0();
-    }
-
-    @Override // ny0
-    public final c79 H0(d79 d79Var) {
-        l9c l9cVar = new l9c(d79Var, getContext(), this.S1, 0, true, new hj8(this, (byte) 11), this.J0);
-        this.U1 = l9cVar;
-        return l9cVar;
-    }
-
-    @Override // ny0
-    public final CharSequence K0() {
-        return ob6.M0(2131754053, null);
-    }
-
-    public final void Z0() {
-        TL_iv.RichMessage richMessage = this.d2;
-        c51 c51Var = this.a2;
-        if (richMessage != null) {
-            c51Var.setEnabled(true);
-        } else {
-            c51Var.setEnabled(!TextUtils.isEmpty(this.Z1.d.getText().toString().trim()));
+        } catch (IOException e) {
+            okb.h("Unable to load lottie_meta.bin", e);
+        } catch (RuntimeException e2) {
+            if (f21.a) {
+                fd4.e("Unable to load lottie_meta.bin", e2);
+            }
+            throw e2;
         }
-    }
-
-    @Override // nx0, android.app.Dialog, android.content.DialogInterface, ag0
-    public final void dismiss() {
-        if (this.c2 != 0) {
-            ConnectionsManager.getInstance(this.S1).cancelRequest(this.c2, true);
-            this.c2 = 0;
-        }
-        hl.t1(this.Z1.d);
-        super.dismiss();
-    }
-
-    @Override // nx0, android.app.Dialog
-    public final void show() {
-        super.show();
-        hl.d3(new v59(this, (byte) 4), 200L);
     }
 }

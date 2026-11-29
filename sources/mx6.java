@@ -1,364 +1,71 @@
 // default package
 
-import android.app.PendingIntent;
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.support.v4.media.RatingCompat;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-import android.support.v4.media.session.ParcelableVolumeInfo;
-import android.support.v4.media.session.PlaybackStateCompat;
-import androidx.versionedparcelable.ParcelImpl;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ImageButton;
+import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class mx6 implements Parcelable.Creator {
-    public final /* synthetic */ byte a;
+public abstract class mx6 extends xa9 {
+    public gy6 v;
+    public final ImageButton w;
+    public final MediaRouteVolumeSlider x;
+    public final /* synthetic */ ux6 y;
 
-    public /* synthetic */ mx6(byte b) {
-        this.a = b;
-    }
-
-    @Override // android.os.Parcelable.Creator
-    public final Object createFromParcel(Parcel parcel) {
-        int i = 0;
-        boolean z = false;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        PendingIntent pendingIntent = null;
-        String str = null;
-        ArrayList arrayList = null;
-        String str2 = null;
-        ArrayList arrayList2 = null;
-        String str3 = null;
-        cl5 cl5Var = null;
-        Bundle bundle = null;
-        PendingIntent pendingIntent2 = null;
-        switch (this.a) {
-            case 0:
-                return new ox6(parcel);
-            case 1:
-                return new MediaSessionCompat$QueueItem(parcel);
-            case 2:
-                MediaSession.Token token = (MediaSession.Token) parcel.readParcelable(null);
-                token.getClass();
-                return new px6(token, null);
-            case 3:
-                return new MediaSessionCompat$Token(parcel.readParcelable(null), null);
-            case 4:
-                zk7 zk7Var = new zk7(parcel);
-                zk7Var.a = parcel.readInt();
-                return zk7Var;
-            case 5:
-                return new ParcelImpl(parcel);
-            case 6:
-                ParcelableVolumeInfo parcelableVolumeInfo = new ParcelableVolumeInfo();
-                parcelableVolumeInfo.a = parcel.readInt();
-                parcelableVolumeInfo.c = parcel.readInt();
-                parcelableVolumeInfo.d = parcel.readInt();
-                parcelableVolumeInfo.e = parcel.readInt();
-                parcelableVolumeInfo.b = parcel.readInt();
-                return parcelableVolumeInfo;
-            case 7:
-                int z2 = aye.z(parcel);
-                while (parcel.dataPosition() < z2) {
-                    int readInt = parcel.readInt();
-                    if (((char) readInt) != 1) {
-                        aye.y(parcel, readInt);
-                    } else {
-                        pendingIntent = (PendingIntent) aye.g(parcel, readInt, PendingIntent.CREATOR);
-                    }
-                }
-                aye.m(parcel, z2);
-                return new p68(pendingIntent);
-            case 8:
-                int z3 = aye.z(parcel);
-                while (parcel.dataPosition() < z3) {
-                    int readInt2 = parcel.readInt();
-                    if (((char) readInt2) != 1) {
-                        aye.y(parcel, readInt2);
-                    } else {
-                        pendingIntent2 = (PendingIntent) aye.g(parcel, readInt2, PendingIntent.CREATOR);
-                    }
-                }
-                aye.m(parcel, z3);
-                return new q68(pendingIntent2);
-            case 9:
-                return new sf8(parcel);
-            case 10:
-                return new PlaybackStateCompat(parcel);
-            case 11:
-                return new rf8(parcel);
-            case 12:
-                return new u29(parcel.readInt(), parcel.readFloat());
-            case 13:
-                return new RatingCompat(parcel.readInt(), parcel.readFloat());
-            case 14:
-                int z4 = aye.z(parcel);
-                while (parcel.dataPosition() < z4) {
-                    aye.y(parcel, parcel.readInt());
-                }
-                aye.m(parcel, z4);
-                return new v89();
-            case 15:
-                int z5 = aye.z(parcel);
-                while (parcel.dataPosition() < z5) {
-                    aye.y(parcel, parcel.readInt());
-                }
-                aye.m(parcel, z5);
-                return new w89();
-            case 16:
-                int z6 = aye.z(parcel);
-                while (parcel.dataPosition() < z6) {
-                    aye.y(parcel, parcel.readInt());
-                }
-                aye.m(parcel, z6);
-                return new h99();
-            case 17:
-                int z7 = aye.z(parcel);
-                while (parcel.dataPosition() < z7) {
-                    int readInt3 = parcel.readInt();
-                    if (((char) readInt3) != 2) {
-                        aye.y(parcel, readInt3);
-                    } else {
-                        bundle = aye.a(parcel, readInt3);
-                    }
-                }
-                aye.m(parcel, z7);
-                return new w99(bundle);
-            case 18:
-                me9 me9Var = new me9();
-                IBinder readStrongBinder = parcel.readStrongBinder();
-                int i5 = le9.b;
-                if (readStrongBinder != null) {
-                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface(cl5.h);
-                    if (queryLocalInterface == null || !(queryLocalInterface instanceof cl5)) {
-                        bl5 bl5Var = new bl5();
-                        bl5Var.a = readStrongBinder;
-                        cl5Var = bl5Var;
-                    } else {
-                        cl5Var = (cl5) queryLocalInterface;
-                    }
-                }
-                me9Var.a = cl5Var;
-                return me9Var;
-            case 19:
-                int z8 = aye.z(parcel);
-                while (parcel.dataPosition() < z8) {
-                    aye.y(parcel, parcel.readInt());
-                }
-                aye.m(parcel, z8);
-                return new dla();
-            case 20:
-                return new scb(parcel);
-            case 21:
-                int z9 = aye.z(parcel);
-                while (parcel.dataPosition() < z9) {
-                    int readInt4 = parcel.readInt();
-                    if (((char) readInt4) != 1) {
-                        aye.y(parcel, readInt4);
-                    } else {
-                        str3 = aye.h(parcel, readInt4);
-                    }
-                }
-                aye.m(parcel, z9);
-                return new o4d(str3);
-            case 22:
-                int z10 = aye.z(parcel);
-                String str4 = null;
-                int i6 = 0;
-                while (parcel.dataPosition() < z10) {
-                    int readInt5 = parcel.readInt();
-                    char c = (char) readInt5;
-                    if (c == 1) {
-                        i = aye.u(parcel, readInt5);
-                    } else if (c == 2) {
-                        str4 = aye.h(parcel, readInt5);
-                    } else if (c != 3) {
-                        aye.y(parcel, readInt5);
-                    } else {
-                        i6 = aye.u(parcel, readInt5);
-                    }
-                }
-                aye.m(parcel, z10);
-                return new s4d(i, i6, str4);
-            case 23:
-                int z11 = aye.z(parcel);
-                String str5 = null;
-                int i7 = 0;
-                while (parcel.dataPosition() < z11) {
-                    int readInt6 = parcel.readInt();
-                    char c2 = (char) readInt6;
-                    if (c2 == 1) {
-                        i4 = aye.u(parcel, readInt6);
-                    } else if (c2 == 2) {
-                        str5 = aye.h(parcel, readInt6);
-                    } else if (c2 != 3) {
-                        aye.y(parcel, readInt6);
-                    } else {
-                        i7 = aye.u(parcel, readInt6);
-                    }
-                }
-                aye.m(parcel, z11);
-                return new vdc(i4, i7, str5);
-            case 24:
-                int z12 = aye.z(parcel);
-                while (parcel.dataPosition() < z12) {
-                    int readInt7 = parcel.readInt();
-                    if (((char) readInt7) != 1) {
-                        aye.y(parcel, readInt7);
-                    } else {
-                        arrayList2 = aye.l(parcel, readInt7, s4d.CREATOR);
-                    }
-                }
-                aye.m(parcel, z12);
-                return new w4d(arrayList2);
-            case 25:
-                int z13 = aye.z(parcel);
-                while (parcel.dataPosition() < z13) {
-                    int readInt8 = parcel.readInt();
-                    if (((char) readInt8) != 1) {
-                        aye.y(parcel, readInt8);
-                    } else {
-                        str2 = aye.h(parcel, readInt8);
-                    }
-                }
-                aye.m(parcel, z13);
-                return new a5d(str2);
-            case 26:
-                int z14 = aye.z(parcel);
-                while (parcel.dataPosition() < z14) {
-                    int readInt9 = parcel.readInt();
-                    if (((char) readInt9) != 1) {
-                        aye.y(parcel, readInt9);
-                    } else {
-                        arrayList = aye.e(parcel, readInt9);
-                    }
-                }
-                aye.m(parcel, z14);
-                return new f5d(arrayList);
-            case 27:
-                int z15 = aye.z(parcel);
-                Bundle bundle2 = null;
-                int i8 = 0;
-                while (parcel.dataPosition() < z15) {
-                    int readInt10 = parcel.readInt();
-                    char c3 = (char) readInt10;
-                    if (c3 == 1) {
-                        i3 = aye.u(parcel, readInt10);
-                    } else if (c3 == 2) {
-                        i8 = aye.u(parcel, readInt10);
-                    } else if (c3 != 3) {
-                        aye.y(parcel, readInt10);
-                    } else {
-                        bundle2 = aye.a(parcel, readInt10);
-                    }
-                }
-                aye.m(parcel, z15);
-                return new e15(i3, i8, bundle2);
-            case 28:
-                int z16 = aye.z(parcel);
-                while (parcel.dataPosition() < z16) {
-                    int readInt11 = parcel.readInt();
-                    char c4 = (char) readInt11;
-                    if (c4 == 1) {
-                        i2 = aye.u(parcel, readInt11);
-                    } else if (c4 != 2) {
-                        aye.y(parcel, readInt11);
-                    } else {
-                        str = aye.h(parcel, readInt11);
-                    }
-                }
-                aye.m(parcel, z16);
-                return new fj2(i2, str);
-            default:
-                int z17 = aye.z(parcel);
-                int i9 = 0;
-                while (parcel.dataPosition() < z17) {
-                    int readInt12 = parcel.readInt();
-                    char c5 = (char) readInt12;
-                    if (c5 == 1) {
-                        z = aye.n(parcel, readInt12);
-                    } else if (c5 != 2) {
-                        aye.y(parcel, readInt12);
-                    } else {
-                        i9 = aye.u(parcel, readInt12);
-                    }
-                }
-                aye.m(parcel, z17);
-                return new wg7(i9, z);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mx6(ux6 ux6Var, View view, ImageButton imageButton, MediaRouteVolumeSlider mediaRouteVolumeSlider) {
+        super(view);
+        int color;
+        int color2;
+        this.y = ux6Var;
+        this.w = imageButton;
+        this.x = mediaRouteVolumeSlider;
+        Context context = ux6Var.E;
+        Drawable a = lud.a(context, R.drawable.mr_cast_mute_button);
+        if (xwe.h(context)) {
+            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
         }
+        imageButton.setImageDrawable(a);
+        if (xwe.h(context)) {
+            color = context.getColor(R.color.mr_cast_progressbar_progress_and_thumb_light);
+            color2 = context.getColor(R.color.mr_cast_progressbar_background_light);
+        } else {
+            color = context.getColor(R.color.mr_cast_progressbar_progress_and_thumb_dark);
+            color2 = context.getColor(R.color.mr_cast_progressbar_background_dark);
+        }
+        mediaRouteVolumeSlider.a(color, color2);
     }
 
-    @Override // android.os.Parcelable.Creator
-    public final Object[] newArray(int i) {
-        switch (this.a) {
-            case 0:
-                return new ox6[i];
-            case 1:
-                return new MediaSessionCompat$QueueItem[i];
-            case 2:
-                return new px6[i];
-            case 3:
-                return new MediaSessionCompat$Token[i];
-            case 4:
-                return new zk7[i];
-            case 5:
-                return new ParcelImpl[i];
-            case 6:
-                return new ParcelableVolumeInfo[i];
-            case 7:
-                return new p68[i];
-            case 8:
-                return new q68[i];
-            case 9:
-                return new sf8[i];
-            case 10:
-                return new PlaybackStateCompat[i];
-            case 11:
-                return new rf8[i];
-            case 12:
-                return new u29[i];
-            case 13:
-                return new RatingCompat[i];
-            case 14:
-                return new v89[i];
-            case 15:
-                return new w89[i];
-            case 16:
-                return new h99[i];
-            case 17:
-                return new w99[i];
-            case 18:
-                return new me9[i];
-            case 19:
-                return new dla[i];
-            case 20:
-                return new scb[i];
-            case 21:
-                return new o4d[i];
-            case 22:
-                return new s4d[i];
-            case 23:
-                return new vdc[i];
-            case 24:
-                return new w4d[i];
-            case 25:
-                return new a5d[i];
-            case 26:
-                return new f5d[i];
-            case 27:
-                return new e15[i];
-            case 28:
-                return new fj2[i];
-            default:
-                return new wg7[i];
+    public final void t(gy6 gy6Var) {
+        this.v = gy6Var;
+        int i = gy6Var.p;
+        boolean z = i == 0;
+        ImageButton imageButton = this.w;
+        imageButton.setActivated(z);
+        imageButton.setOnClickListener(new g6(this, (byte) 10));
+        gy6 gy6Var2 = this.v;
+        MediaRouteVolumeSlider mediaRouteVolumeSlider = this.x;
+        mediaRouteVolumeSlider.setTag(gy6Var2);
+        mediaRouteVolumeSlider.setMax(gy6Var.q);
+        mediaRouteVolumeSlider.setProgress(i);
+        mediaRouteVolumeSlider.setOnSeekBarChangeListener(this.y.L);
+    }
+
+    public final void u(boolean z) {
+        ImageButton imageButton = this.w;
+        if (imageButton.isActivated() == z) {
+            return;
+        }
+        imageButton.setActivated(z);
+        HashMap hashMap = this.y.O;
+        if (z) {
+            hashMap.put(this.v.c, Integer.valueOf(this.x.getProgress()));
+        } else {
+            hashMap.remove(this.v.c);
         }
     }
 }

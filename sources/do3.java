@@ -1,24 +1,36 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class do3 extends CharacterStyle implements UpdateAppearance {
-    public long a;
+public final /* synthetic */ class do3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ io3 b;
+    public final /* synthetic */ String c;
 
-    public final float a(long j) {
-        if (this.a == 0) {
-            return 0.5f;
-        }
-        return (ho3.b(Math.max(0.0f, Math.min(1.0f, (j - r0) / 300.0f))) * 0.5f) + 0.5f;
+    public /* synthetic */ do3(io3 io3Var, String str, byte b) {
+        this.a = b;
+        this.b = io3Var;
+        this.c = str;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (a(SystemClock.uptimeMillis()) * textPaint.getAlpha()));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        io3 io3Var = this.b;
+        switch (b) {
+            case 0:
+                io3Var.D(str);
+                break;
+            default:
+                io3Var.L = str;
+                jn3 jn3Var = new jn3(s6c.F0(s6c.K0(str, null, null)), 0L, null, false);
+                jn3Var.e = str;
+                jn3Var.f = R.drawable.outline_ai_translate2;
+                io3Var.c(jn3Var);
+                break;
+        }
     }
 }

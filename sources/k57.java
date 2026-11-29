@@ -1,43 +1,163 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class k57 extends wb2 {
-    public final /* synthetic */ kr Ld;
+public final class k57 extends Drawable {
+    public Paint a;
+    public Paint b;
+    public long c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public long l;
+    public bd2 m;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k57(kr krVar, Context context, int i, rx6 rx6Var, vnb vnbVar) {
-        super(context, i, false, rx6Var, vnbVar);
-        this.Ld = krVar;
+    public final void a() {
+        Rect bounds = getBounds();
+        float centerX = bounds.centerX();
+        float centerY = bounds.centerY();
+        int i = bounds.left;
+        float f = (i - centerX) * (i - centerX);
+        int i2 = bounds.top;
+        this.g = (float) Math.ceil(Math.sqrt(te4.A(i2, centerY, i2 - centerY, f)));
     }
 
-    @Override // wb2, jf0, android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        ((m57) this.Ld.d).f.invalidate();
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x0049, code lost:
+    
+        if (r7 < 0.0f) goto L18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:47:0x0055, code lost:
+    
+        if (r7 < 0.0f) goto L22;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x00b4  */
+    /* JADX WARN: Removed duplicated region for block: B:26:? A[RETURN, SYNTHETIC] */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        float f;
+        bd2 bd2Var;
+        Paint paint = this.a;
+        float f2 = this.d;
+        if (f2 == 1.0f) {
+            Rect bounds = getBounds();
+            Paint paint2 = this.b;
+            if (paint2 != null) {
+                paint = paint2;
+            }
+            canvas.drawRect(bounds, paint);
+        } else if (f2 != 0.0f) {
+            float interpolation = this.e ? r53.h.getInterpolation(f2) : 1.0f - r53.h.getInterpolation(1.0f - f2);
+            Rect bounds2 = getBounds();
+            float centerX = bounds2.centerX();
+            float centerY = bounds2.centerY();
+            float f3 = this.j;
+            if (f3 >= 0.0f) {
+                f = this.k;
+            }
+            f3 = this.h;
+            if (f3 >= 0.0f) {
+                f = this.i;
+            }
+            f = centerY;
+            f3 = centerX;
+            float f4 = 1.0f - interpolation;
+            float A = te4.A(f3, centerX, f4, centerX);
+            float A2 = te4.A(f, centerY, f4, centerY);
+            float f5 = this.g * interpolation;
+            Paint paint3 = this.b;
+            if (paint3 != null) {
+                paint = paint3;
+            }
+            canvas.drawCircle(A, A2, f5, paint);
+        }
+        if (!this.f) {
+            return;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.c;
+        if (j > 20) {
+            j = 17;
+        }
+        this.c = elapsedRealtime;
+        boolean z = this.e;
+        float f6 = this.d;
+        if (z) {
+            float f7 = (j / 240.0f) + f6;
+            this.d = f7;
+            if (f7 >= 1.0f) {
+                this.d = 1.0f;
+                this.h = -1.0f;
+                this.i = -1.0f;
+                this.j = -1.0f;
+                this.k = -1.0f;
+                this.f = false;
+            }
+            bd2Var = this.m;
+            if (bd2Var == null) {
+                bd2Var.invalidate();
+                if (bd2Var.getParent() != null) {
+                    ((ViewGroup) bd2Var.getParent()).invalidate();
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        float f8 = f6 - (j / 240.0f);
+        this.d = f8;
+        if (f8 <= 0.0f) {
+            this.d = 0.0f;
+            this.h = -1.0f;
+            this.i = -1.0f;
+            this.j = -1.0f;
+            this.k = -1.0f;
+            this.f = false;
+        }
+        bd2Var = this.m;
+        if (bd2Var == null) {
+        }
     }
 
-    @Override // wb2, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        m57 m57Var = (m57) this.Ld.d;
-        int i5 = m57.e0;
-        m57Var.h(this);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // wb2
-    public final void z3(r47 r47Var, m47 m47Var, boolean z, boolean z2, boolean z3, boolean z4) {
-        super.z3(r47Var, m47Var, z, z2, z3, z4);
-        m57 m57Var = (m57) this.Ld.d;
-        int i = m57.e0;
-        m57Var.h(this);
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
     }
 
-    @Override // wb2, android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        super.invalidate(i, i2, i3, i4);
-        ((m57) this.Ld.d).f.invalidate();
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        a();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(Rect rect) {
+        super.setBounds(rect);
+        a();
     }
 }

@@ -1,22 +1,57 @@
 // default package
 
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class b39 {
-    public final TLObject a;
-    public final long b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public class b39 {
+    public static final b39 d;
+    public final /* synthetic */ byte a;
+    public int b;
     public int c;
 
-    public b39(int i, TLObject tLObject) {
-        this.a = tLObject;
-        this.c = i;
-        if (tLObject instanceof TLRPC.User) {
-            this.b = ((TLRPC.User) tLObject).id;
-        } else if (tLObject instanceof TLRPC.Chat) {
-            this.b = -((TLRPC.Chat) tLObject).id;
+    static {
+        int i = 0;
+        d = new b39(i, i, (byte) 0);
+    }
+
+    public /* synthetic */ b39(int i, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+    }
+
+    public final int a() {
+        int i = this.c;
+        if (i == 2) {
+            return 10;
+        }
+        if (i == 5) {
+            return 11;
+        }
+        if (i == 29) {
+            return 12;
+        }
+        if (i != 42) {
+            return i != 22 ? i != 23 ? 0 : 15 : TLObject.FLAG_30;
+        }
+        return 16;
+    }
+
+    public final int b() {
+        return this.b | this.c;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder(b39.class.getSimpleName());
+                sb.append("[position = ");
+                sb.append(this.b);
+                sb.append(", length = ");
+                return mk9.l(sb, this.c, "]");
+            default:
+                return super.toString();
         }
     }
 }

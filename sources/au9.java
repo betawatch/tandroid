@@ -1,45 +1,63 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class au9 extends cu9 {
-    public final /* synthetic */ TLRPC.User b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class au9 extends FrameLayout {
+    public final kpc a;
+    public boolean b;
+    public boolean c;
+    public final long d;
+    public final pk7 e;
+    public final /* synthetic */ bu9 f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public au9(String str, TLRPC.User user) {
-        super(str);
-        this.b = user;
-    }
-
-    @Override // cu9
-    public final String b() {
-        return lbc.r(this.b);
-    }
-
-    @Override // cu9
-    public final void c(e eVar) {
-        TLRPC.User user = this.b;
-        if (user.id != yac.h(yac.t0).e()) {
-            eVar.presentFragment(ProfileActivity.Q2(user.id));
+    public au9(bu9 bu9Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.f = bu9Var;
+        this.c = true;
+        this.d = SystemClock.elapsedRealtime();
+        this.e = new pk7(this, (byte) 23);
+        setBackgroundColor(-16777216);
+        na1 na1Var = new na1(launchActivity);
+        addView(na1Var, dve.c(-1.0f, -1));
+        kpc kpcVar = new kpc(launchActivity, false, false, false, false);
+        this.a = kpcVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
+        jpc jpcVar = kpcVar.d;
+        jpcVar.setScalingType(scalingType);
+        kpcVar.b0 = (byte) 0;
+        jpcVar.setRotateTextureWithScreen(true);
+        jpcVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        View view = kpcVar.h;
+        if (view != null) {
+            view.setVisibility(8);
+        }
+        addView(kpcVar, dve.c(-1.0f, -1));
+        be2 c = bu9.c();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (c == null || sharedInstance == null || sharedInstance.getChat() == null) {
             return;
         }
-        Bundle bundle = new Bundle();
-        bundle.putLong("user_id", user.id);
-        bundle.putBoolean("my_profile", true);
-        eVar.presentFragment(new ProfileActivity(bundle, null));
+        sharedInstance.getAccount();
+        na1Var.a(sharedInstance.getChat());
     }
 
-    @Override // cu9
-    public final void d(ImageReceiver imageReceiver) {
-        rb0 rb0Var = new rb0((vnb) null);
-        TLRPC.User user = this.b;
-        rb0Var.q(user);
-        imageReceiver.U(user, rb0Var, null);
+    public final void a() {
+        boolean a = this.f.b.a(this.d);
+        if (this.c == a) {
+            return;
+        }
+        this.c = a;
+        kpc kpcVar = this.a;
+        kpcVar.animate().cancel();
+        um8.s(kpcVar.animate(), a ? 1.0f : 0.0f, 200L);
     }
 }

@@ -1,27 +1,30 @@
 // default package
 
 import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class k3f implements g2f {
-    public final i26 a;
-    public final y0f b;
-
-    public k3f(Context context, y0f y0fVar) {
-        this.b = y0fVar;
-        q51 q51Var = q51.e;
-        h5c.b(context);
-        f5c c = h5c.a().c(q51Var);
-        if (q51.d.contains(new n34("json"))) {
-            new i26(new a3f(c, (byte) 0));
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public abstract class k3f {
+    public static n86 a(Context context, float f, int i, boolean z, wqb wqbVar) {
+        int i2 = brb.Xc;
+        n86 n86Var = new n86(context, null);
+        n86Var.setTextSize(1, f);
+        asb.X(n86Var, i, wqbVar);
+        asb.G(n86Var, i2, wqbVar);
+        if (z) {
+            n86Var.setTypeface(hm.o());
         }
-        this.a = new i26(new a3f(c, (byte) 1));
+        return n86Var;
     }
 
-    @Override // g2f
-    public final void a(rx rxVar) {
-        this.b.getClass();
-        ((g5c) this.a.get()).a(rxVar.b ? p90.a(rxVar.k()) : new p90(null, rxVar.k(), pm8.b, null), new grb((byte) 10));
+    public static TextView b(Context context, float f, int i, boolean z, wqb wqbVar) {
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, f);
+        asb.X(textView, i, wqbVar);
+        if (z) {
+            textView.setTypeface(hm.o());
+        }
+        return textView;
     }
 }

@@ -1,29 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t08 implements fd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x08 b;
+public final class t08 extends ig0 {
+    public static final /* synthetic */ int w = 0;
+    public byte s;
 
-    public /* synthetic */ t08(x08 x08Var, byte b) {
-        this.a = b;
-        this.b = x08Var;
+    @Override // ig0
+    public final boolean b() {
+        return true;
     }
 
-    @Override // fd
-    public final void w(id idVar, int i) {
-        byte b = this.a;
-        x08 x08Var = this.b;
-        switch (b) {
-            case 0:
-                x08Var.c(true);
-                x08Var.R.N1(null, 0, true);
-                break;
-            default:
-                x08Var.c(true);
-                x08Var.R.finishFragment();
-                break;
-        }
+    public int getSelectedType() {
+        return this.s;
     }
 }

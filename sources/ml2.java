@@ -1,9 +1,79 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public interface ml2 {
-    void onActionViewCollapsed();
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import java.util.HashMap;
 
-    void onActionViewExpanded();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ml2 extends CharacterStyle {
+    public final int a;
+
+    public ml2(int i) {
+        this.a = i;
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int i;
+        HashMap hashMap = lp8.b;
+        int i2 = this.a & op7.d4;
+        switch (i2) {
+            case 8:
+            case 18:
+                i2 = 1;
+                break;
+            case 9:
+            case 10:
+            case 14:
+            case 15:
+                i2 = 3;
+                break;
+            case 11:
+            case 13:
+                i2 = 7;
+                break;
+            case 12:
+            case 16:
+            case 17:
+            case 19:
+                i2 = 4;
+                break;
+            case 20:
+                i2 = 6;
+                break;
+            case 21:
+                i2 = 2;
+                break;
+        }
+        switch (i2) {
+            case 1:
+                i = brb.zl;
+                break;
+            case 2:
+                i = brb.Al;
+                break;
+            case 3:
+                i = brb.Bl;
+                break;
+            case 4:
+                i = brb.Cl;
+                break;
+            case 5:
+                i = brb.Dl;
+                break;
+            case 6:
+                i = brb.El;
+                break;
+            case 7:
+                i = brb.Fl;
+                break;
+            default:
+                i = -1;
+                break;
+        }
+        if (i >= 0) {
+            textPaint.setColor(brb.w0(null, i, false));
+        }
+    }
 }

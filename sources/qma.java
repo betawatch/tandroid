@@ -1,14 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
 public final class qma {
-    public float a;
-    public float b;
-    public boolean c;
+    public static final qma a;
+    public static final qma b;
+    public static final /* synthetic */ qma[] c;
 
-    public qma(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+    static {
+        qma qmaVar = new qma("GENERAL", 0);
+        a = qmaVar;
+        qma qmaVar2 = new qma("FALLBACK", 1);
+        b = qmaVar2;
+        c = new qma[]{qmaVar, qmaVar2};
+    }
+
+    public static qma valueOf(String str) {
+        return (qma) Enum.valueOf(qma.class, str);
+    }
+
+    public static qma[] values() {
+        return (qma[]) c.clone();
     }
 }

@@ -1,23 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class jr5 implements hx5 {
-    public static final jr5 a = new jr5();
-    public static final om8 b = new om8("kotlin.Int", nm8.d);
+import android.graphics.Paint;
+import android.graphics.RectF;
 
-    @Override // hx5
-    public final void b(d30 d30Var, Object obj) {
-        d30Var.d(((Number) obj).intValue());
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class jr5 {
+    public long a;
+    public float b;
+    public float c;
+    public boolean d;
+    public float e;
+    public final RectF f = new RectF();
+    public int g;
+    public final Paint h;
+    public final int i;
 
-    @Override // hx5
-    public final Object c(ykf ykfVar) {
-        return Integer.valueOf(ykfVar.d());
-    }
-
-    @Override // hx5
-    public final o8a d() {
-        return b;
+    public jr5(int i) {
+        this.i = i;
+        Paint paint = new Paint(1);
+        this.h = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 }

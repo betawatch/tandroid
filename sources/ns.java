@@ -1,95 +1,78 @@
 // default package
 
-import java.util.Iterator;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ns implements Iterator {
-    public int a;
-    public int b;
-    public boolean c;
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ns extends LinearLayout implements tqb {
+    public static final /* synthetic */ int h = 0;
+    public Paint a;
+    public Paint b;
+    public ms c;
+    public TextView d;
+    public float e;
+    public boolean f;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public ns(qs qsVar, byte b) {
-        this(qsVar.c);
-        this.d = b;
-        switch (b) {
-            case 1:
-                this.e = qsVar;
-                this(qsVar.c);
-                break;
-            default:
-                this.e = qsVar;
-                break;
-        }
+    public final void a(float f) {
+        this.e = f;
+        this.f = true;
+        TextView textView = this.d;
+        int w0 = brb.w0(null, brb.G6, false);
+        int i = brb.I6;
+        textView.setTextColor(co2.f(f, w0, brb.w0(null, i, false)));
+        Paint paint = this.a;
+        paint.setColor(co2.f(f, co2.p(brb.w0(null, brb.M6, false), 63), brb.w0(null, i, false)));
+        paint.setStrokeWidth(Math.max(2, hm.L(hm.R1(0.5f, 2.0f, f))));
+        invalidate();
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b < this.a;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        Object f;
-        if (!hasNext()) {
-            lq5.n();
-            return null;
-        }
-        int i = this.b;
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                f = ((qs) obj).f(i);
-                break;
-            case 1:
-                f = ((qs) obj).i(i);
-                break;
-            default:
-                f = ((ss) obj).b[i];
-                break;
-        }
-        this.b++;
-        this.c = true;
-        return f;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        if (!this.c) {
-            grb.i("Call next() before removing an element.");
+    public final void b(boolean z, boolean z2) {
+        float f = z ? 1.0f : 0.0f;
+        float f2 = this.e;
+        if (f == f2 && z2) {
             return;
         }
-        int i = this.b - 1;
-        this.b = i;
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                ((qs) obj).g(i);
-                break;
-            case 1:
-                ((qs) obj).g(i);
-                break;
-            default:
-                ((ss) obj).h(i);
-                break;
+        if (!z2) {
+            a(f);
+            return;
         }
-        this.a--;
-        this.c = false;
+        ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
+        duration.setInterpolator(mu3.e);
+        duration.addUpdateListener(new g0(this, (byte) 7));
+        duration.start();
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public ns(ss ssVar) {
-        this(ssVar.c);
-        this.d = (byte) 2;
-        this.e = ssVar;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        Paint paint = this.a;
+        float strokeWidth = paint.getStrokeWidth();
+        RectF rectF = hm.P;
+        ms msVar = this.c;
+        rectF.set(msVar.getLeft() + strokeWidth, msVar.getTop() + strokeWidth, msVar.getRight() - strokeWidth, msVar.getBottom() - strokeWidth);
+        canvas.drawRoundRect(rectF, hm.L(18.0f), hm.L(18.0f), this.b);
+        super.draw(canvas);
+        canvas.drawRoundRect(rectF, hm.L(18.0f), hm.L(18.0f), paint);
     }
 
-    public ns(int i) {
-        this.a = i;
+    @Override // tqb
+    public final void updateColors() {
+        try {
+            if (!this.f || this.d == null) {
+                return;
+            }
+            a(this.e);
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
+    }
+
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

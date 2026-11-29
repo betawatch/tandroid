@@ -1,57 +1,107 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class xle {
-    /* JADX WARN: Removed duplicated region for block: B:18:0x002e  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final Object a(irb irbVar, x73 x73Var, Throwable th, zw2 zw2Var) {
-        pm4 pm4Var;
-        int i;
+public final class xle extends sne {
+    public final otd a;
+    public final int b;
+
+    public xle(otd otdVar) {
+        otdVar.getClass();
+        this.a = otdVar;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            otd otdVar2 = this.a;
+            if (i >= otdVar2.s) {
+                break;
+            }
+            int a = ((sne) otdVar2.get(i)).a();
+            if (i2 < a) {
+                i2 = a;
+            }
+            i++;
+        }
+        int i3 = i2 + 1;
+        this.b = i3;
+        if (i3 > 8) {
+            throw new dm2("Exceeded cutoff limit for max depth of cbor value");
+        }
+    }
+
+    @Override // sne
+    public final int a() {
+        return this.b;
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        otd otdVar = this.a;
+        int i = otdVar.s;
+        sne sneVar = (sne) obj;
+        int zza = sneVar.zza();
+        int c = sne.c(Byte.MIN_VALUE);
+        if (c != zza) {
+            return c - sneVar.zza();
+        }
+        otd otdVar2 = ((xle) sneVar).a;
+        int i2 = otdVar2.s;
+        if (i != i2) {
+            return i - i2;
+        }
+        for (int i3 = 0; i3 < i; i3++) {
+            int compareTo = ((sne) otdVar.get(i3)).compareTo((sne) otdVar2.get(i3));
+            if (compareTo != 0) {
+                return compareTo;
+            }
+        }
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || xle.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((xle) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(sne.c(Byte.MIN_VALUE)), this.a});
+    }
+
+    public final String toString() {
+        otd otdVar = this.a;
+        if (otdVar.isEmpty()) {
+            return "[]";
+        }
+        ArrayList arrayList = new ArrayList();
+        int i = otdVar.s;
+        for (int i2 = 0; i2 < i; i2++) {
+            arrayList.add(((sne) otdVar.get(i2)).toString().replace("\n", "\n  "));
+        }
+        StringBuilder sb = new StringBuilder("[\n  ");
+        Iterator it = arrayList.iterator();
         try {
-            if (zw2Var instanceof pm4) {
-                pm4Var = (pm4) zw2Var;
-                int i2 = pm4Var.c;
-                if ((i2 & TLObject.FLAG_31) != 0) {
-                    pm4Var.c = i2 - TLObject.FLAG_31;
-                    Object obj = pm4Var.b;
-                    i = pm4Var.c;
-                    if (i != 0) {
-                        ixe.b(obj);
-                        pm4Var.a = th;
-                        pm4Var.c = 1;
-                        Object a = x73Var.a(irbVar, th, pm4Var);
-                        Object obj2 = vx2.a;
-                        if (a == obj2) {
-                            return obj2;
-                        }
-                    } else {
-                        if (i != 1) {
-                            grb.i("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        th = pm4Var.a;
-                        ixe.b(obj);
-                    }
-                    return g9c.a;
+            if (it.hasNext()) {
+                sb.append(jkd.a(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) ",\n  ");
+                    sb.append(jkd.a(it.next()));
                 }
             }
-            if (i != 0) {
-            }
-            return g9c.a;
-        } catch (Throwable th2) {
-            if (th != null && th != th2) {
-                kke.a(th2, th);
-            }
-            throw th2;
+            sb.append("\n]");
+            return sb.toString();
+        } catch (IOException e) {
+            c17.c(e);
+            return null;
         }
-        pm4Var = new pm4(zw2Var);
-        Object obj3 = pm4Var.b;
-        i = pm4Var.c;
     }
 }

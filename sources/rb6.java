@@ -1,137 +1,60 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class rb6 implements sb6 {
-    public static final Locale[] c = new Locale[0];
-    public final Locale[] a;
-    public final String b;
+public abstract class rb6 {
+    public final ht7 a;
+    public boolean b;
+    public int c = -1;
+    public final /* synthetic */ vl7 d;
 
-    static {
-        new Locale("en", "XA");
-        new Locale("ar", "XB");
-        qb6 qb6Var = qb6.b;
-        String[] split = "en-Latn".split("-", -1);
-        if (split.length > 2) {
-            new Locale(split[0], split[1], split[2]);
-            return;
-        }
-        if (split.length > 1) {
-            new Locale(split[0], split[1]);
-        } else if (split.length == 1) {
-            new Locale(split[0]);
-        } else {
-            lq5.j("Can not parse language tag: [en-Latn]");
-        }
+    public rb6(vl7 vl7Var, ht7 ht7Var) {
+        this.d = vl7Var;
+        this.a = ht7Var;
     }
 
-    public rb6(Locale... localeArr) {
-        if (localeArr.length == 0) {
-            this.a = c;
-            this.b = "";
-            return;
-        }
-        ArrayList arrayList = new ArrayList();
-        HashSet hashSet = new HashSet();
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < localeArr.length; i++) {
-            Locale locale = localeArr[i];
-            if (locale == null) {
-                p3d.h(qd4.n(i, "list[", "] is null"));
-                throw null;
-            }
-            if (!hashSet.contains(locale)) {
-                Locale locale2 = (Locale) locale.clone();
-                arrayList.add(locale2);
-                sb.append(locale2.getLanguage());
-                String country = locale2.getCountry();
-                if (country != null && !country.isEmpty()) {
-                    sb.append('-');
-                    sb.append(locale2.getCountry());
+    public final void a(boolean z) {
+        if (z != this.b) {
+            this.b = z;
+            int i = z ? 1 : -1;
+            vl7 vl7Var = this.d;
+            int i2 = vl7Var.c;
+            vl7Var.c = i + i2;
+            if (!vl7Var.d) {
+                vl7Var.d = true;
+                while (true) {
+                    try {
+                        int i3 = vl7Var.c;
+                        if (i2 == i3) {
+                            break;
+                        }
+                        boolean z2 = i2 == 0 && i3 > 0;
+                        boolean z3 = i2 > 0 && i3 == 0;
+                        if (z2) {
+                            vl7Var.e();
+                        } else if (z3) {
+                            vl7Var.f();
+                        }
+                        i2 = i3;
+                    } finally {
+                        vl7Var.d = false;
+                    }
                 }
-                if (i < localeArr.length - 1) {
-                    sb.append(',');
-                }
-                hashSet.add(locale2);
+            }
+            if (this.b) {
+                vl7Var.c(this);
             }
         }
-        this.a = (Locale[]) arrayList.toArray(new Locale[0]);
-        this.b = sb.toString();
     }
 
-    @Override // sb6
-    public final String a() {
-        return this.b;
+    public boolean d(f56 f56Var) {
+        return false;
     }
 
-    @Override // sb6
-    public final Object b() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof rb6)) {
-            return false;
-        }
-        Locale[] localeArr = ((rb6) obj).a;
-        Locale[] localeArr2 = this.a;
-        if (localeArr2.length != localeArr.length) {
-            return false;
-        }
-        for (int i = 0; i < localeArr2.length; i++) {
-            if (!localeArr2[i].equals(localeArr[i])) {
-                return false;
-            }
-        }
+    public boolean e() {
         return true;
     }
 
-    @Override // sb6
-    public final Locale get(int i) {
-        if (i < 0) {
-            return null;
-        }
-        Locale[] localeArr = this.a;
-        if (i < localeArr.length) {
-            return localeArr[i];
-        }
-        return null;
-    }
-
-    public final int hashCode() {
-        int i = 1;
-        for (Locale locale : this.a) {
-            i = (i * 31) + locale.hashCode();
-        }
-        return i;
-    }
-
-    @Override // sb6
-    public final int size() {
-        return this.a.length;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        int i = 0;
-        while (true) {
-            Locale[] localeArr = this.a;
-            if (i >= localeArr.length) {
-                sb.append("]");
-                return sb.toString();
-            }
-            sb.append(localeArr[i]);
-            if (i < localeArr.length - 1) {
-                sb.append(',');
-            }
-            i++;
-        }
+    public void c() {
     }
 }

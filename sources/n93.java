@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public interface n93 {
-    void a(long j);
+public final class n93 extends gy2 {
+    public w93 a;
+    public int b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ w93 d;
+    public int e;
 
-    Object c();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n93(w93 w93Var, gy2 gy2Var) {
+        super(gy2Var);
+        this.d = w93Var;
+    }
 
-    Object d();
-
-    void e(Object obj);
-
-    void flush();
-
-    String getName();
-
-    void release();
+    @Override // qg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.f(this);
+    }
 }

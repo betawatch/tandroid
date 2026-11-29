@@ -1,86 +1,34 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ap3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jp3 b;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class ap3 extends vjb {
-    public int c;
-
-    public ap3(int i) {
-        super(0L, false);
-        this.c = i;
+    public /* synthetic */ ap3(jp3 jp3Var, byte b) {
+        this.a = b;
+        this.b = jp3Var;
     }
-
-    public abstract zw2 d();
-
-    public Throwable f(Object obj) {
-        yp2 yp2Var = obj instanceof yp2 ? (yp2) obj : null;
-        if (yp2Var != null) {
-            return yp2Var.a;
-        }
-        return null;
-    }
-
-    public final void h(Throwable th) {
-        sde.a(d().getContext(), new yx2("Fatal exception in coroutines machinery for " + this + ". Please read KDoc to 'handleFatalException' method and report this incident to maintainers", th));
-    }
-
-    public abstract Object i();
 
     @Override // java.lang.Runnable
     public final void run() {
-        try {
-            zw2 d = d();
-            d.getClass();
-            yo3 yo3Var = (yo3) d;
-            ax2 ax2Var = yo3Var.e;
-            Object obj = yo3Var.h;
-            mx2 context = ax2Var.getContext();
-            Object c = xhd.c(context, obj);
-            ev5 ev5Var = null;
-            x8c c2 = c != xhd.a ? g4e.c(ax2Var, context, c) : null;
-            try {
-                mx2 context2 = ax2Var.getContext();
-                Object i = i();
-                Throwable f = f(i);
-                if (f == null) {
-                    int i2 = this.c;
-                    boolean z = true;
-                    if (i2 != 1 && i2 != 2) {
-                        z = false;
-                    }
-                    if (z) {
-                        ev5Var = (ev5) context2.get(qf5.c);
-                    }
-                }
-                if (ev5Var != null && !ev5Var.isActive()) {
-                    CancellationException cancellationException = ev5Var.getCancellationException();
-                    c(cancellationException);
-                    ax2Var.resumeWith(ixe.a(cancellationException));
-                } else if (f != null) {
-                    ax2Var.resumeWith(new ge9(f));
-                } else {
-                    ax2Var.resumeWith(g(i));
-                }
-                if (c2 == null || c2.S()) {
-                    xhd.a(context, c);
-                }
-            } catch (Throwable th) {
-                if (c2 == null || c2.S()) {
-                    xhd.a(context, c);
-                }
-                throw th;
-            }
-        } catch (Throwable th2) {
-            h(th2);
+        byte b = this.a;
+        jp3 jp3Var = this.b;
+        switch (b) {
+            case 0:
+                jp3Var.d(null);
+                break;
+            case 1:
+                jp3Var.g = true;
+                jp3Var.d(null);
+                break;
+            case 2:
+                jp3Var.d(null);
+                break;
+            default:
+                jp3Var.f(2, "I recorded it this morning on my way to the office.");
+                break;
         }
-    }
-
-    public void c(CancellationException cancellationException) {
-    }
-
-    public Object g(Object obj) {
-        return obj;
     }
 }

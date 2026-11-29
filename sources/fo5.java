@@ -1,41 +1,34 @@
 // default package
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Set;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class fo5 extends to5 {
-    public static fo5 g(HashMap hashMap) {
-        Set entrySet = hashMap.entrySet();
-        eo5 eo5Var = new eo5(entrySet != null ? entrySet.size() : 4);
-        eo5Var.G(entrySet);
-        return eo5Var.D();
+public final class fo5 {
+    public static final fo5 b;
+    public final float a;
+
+    static {
+        bm4 bm4Var = new bm4();
+        bm4Var.a = 0.5f;
+        b = new fo5(bm4Var);
     }
 
-    @Override // to5
-    /* renamed from: f */
-    public final jo5 values() {
-        i99 i99Var = ((i99) this).n;
-        bp5 bp5Var = i99Var.b;
-        if (bp5Var != null) {
-            return bp5Var;
-        }
-        m99 d = i99Var.d();
-        i99Var.b = d;
-        return d;
+    public fo5(bm4 bm4Var) {
+        this.a = bm4Var.a;
     }
 
-    @Override // to5, java.util.Map
-    public final Collection values() {
-        i99 i99Var = ((i99) this).n;
-        bp5 bp5Var = i99Var.b;
-        if (bp5Var != null) {
-            return bp5Var;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        m99 d = i99Var.d();
-        i99Var.b = d;
-        return d;
+        if (obj instanceof fo5) {
+            return fo5.class.equals(fo5.class) && Float.compare(this.a, ((fo5) obj).a) == 0 && fye.a(null, null);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{fo5.class, Float.valueOf(this.a), null});
     }
 }

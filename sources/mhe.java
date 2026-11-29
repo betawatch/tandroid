@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class mhe implements zq7 {
-    public static final mhe a = new mhe();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)));
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class mhe extends c4 {
+    public static final Parcelable.Creator<mhe> CREATOR = new q6e((byte) 14);
+    public final int a;
+    public final omd b;
+
+    public mhe(int i, omd omdVar) {
+        this.a = i;
+        this.b = omdVar;
     }
 
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m1f.k(parcel, 3, this.b, i);
+        m1f.s(parcel, r);
     }
 }

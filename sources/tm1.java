@@ -1,61 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tm1 implements pt2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zu1 b;
+public final /* synthetic */ class tm1 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ zv1 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ s67 d;
 
-    public /* synthetic */ tm1(zu1 zu1Var, byte b) {
-        this.a = b;
-        this.b = zu1Var;
+    public /* synthetic */ tm1(zv1 zv1Var, int i, s67 s67Var) {
+        this.b = zv1Var;
+        this.c = i;
+        this.d = s67Var;
     }
 
-    @Override // pt2
-    public final void accept(Object obj) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        s67 s67Var = this.d;
+        int i = this.c;
+        zv1 zv1Var = this.b;
+        switch (b) {
             case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                zu1 zu1Var = this.b;
-                if (intValue != 0) {
-                    zu1Var.jd(true);
-                    zu1Var.J(num.intValue(), 0, 0, 0, false, true);
-                    break;
-                } else {
-                    zu1Var.A1 = 0;
-                    zu1Var.jd(true);
-                    zu1Var.getMessagesController().B3(zu1Var.l6, zu1Var.c());
-                    break;
-                }
-            case 1:
-                Integer num2 = (Integer) obj;
-                int intValue2 = num2.intValue();
-                zu1 zu1Var2 = this.b;
-                if (intValue2 != 0) {
-                    int i = zu1Var2.B1 - 1;
-                    zu1Var2.B1 = i;
-                    if (i <= 0) {
-                        zu1Var2.getMessagesController().A3(zu1Var2.l6, zu1Var2.c());
-                    }
-                    zu1Var2.id(true);
-                    zu1Var2.J(num2.intValue(), 0, 0, 0, false, true);
-                    break;
-                } else {
-                    zu1Var2.B1 = 0;
-                    zu1Var2.id(true);
-                    zu1Var2.getMessagesController().A3(zu1Var2.l6, zu1Var2.c());
-                    break;
-                }
+                zv1Var.D4 = null;
+                s67Var.k.replies.read_max_id = i;
+                break;
             default:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                zu1 zu1Var3 = this.b;
-                zu1Var3.x7 = booleanValue;
-                if (!booleanValue) {
-                    zu1Var3.N6();
-                    break;
-                }
+                d41.b0(zv1Var).c(nd6.M0(2131754481, null)).j();
+                ye7.t1(i).n0(false);
+                zv1Var.ab(s67Var);
+                zv1Var.cb(s67Var);
                 break;
         }
+    }
+
+    public /* synthetic */ tm1(zv1 zv1Var, s67 s67Var, int i) {
+        this.b = zv1Var;
+        this.d = s67Var;
+        this.c = i;
     }
 }

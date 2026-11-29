@@ -1,77 +1,62 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.MediaController;
+import android.media.AudioRecord;
+import android.os.SystemClock;
+import org.telegram.utils.recorder.audio.d;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v00 implements n7, t69 {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class v00 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ j20 b;
+    public final /* synthetic */ d b;
 
-    public /* synthetic */ v00(j20 j20Var, byte b) {
+    public /* synthetic */ v00(d dVar, byte b) {
         this.a = b;
-        this.b = j20Var;
+        this.b = dVar;
     }
 
-    @Override // t69
-    public final boolean e(int i, View view) {
-        if (!(view instanceof k20)) {
-            return false;
-        }
-        j20 j20Var = this.b;
-        if (j20Var.J0()) {
-            return false;
-        }
-        k20 k20Var = (k20) view;
-        j20Var.S0(k20Var, k20Var.getMessageObject());
-        return true;
-    }
-
-    @Override // n7
-    public final void g(int i) {
-        byte b = this.a;
-        j20 j20Var = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                if (i >= 0) {
-                    float[] fArr = j20.T2;
-                    if (i < 6) {
-                        MediaController.z().o0(true, fArr[i]);
-                        j20Var.W0(true);
-                        break;
+                d dVar = this.b;
+                try {
+                    if (dVar.n) {
+                        dVar.f(null);
+                        return;
                     }
+                    byte b = 2;
+                    int minBufferSize = AudioRecord.getMinBufferSize(48000, 16, 2);
+                    if (minBufferSize <= 0) {
+                        minBufferSize = 7680;
+                    }
+                    int max = Math.max(minBufferSize << 1, 7680);
+                    AudioRecord audioRecord = new AudioRecord(0, 48000, 16, 2, max);
+                    dVar.p = audioRecord;
+                    if (audioRecord.getState() != 1) {
+                        throw new IllegalStateException("Unable to initialize AudioRecord");
+                    }
+                    dVar.p.startRecording();
+                    if (dVar.p.getRecordingState() != 3) {
+                        throw new IllegalStateException("Unable to start AudioRecord");
+                    }
+                    dVar.f.b("AudioRecord started: minBufferBytes=" + minBufferSize + ", bufferBytes=" + max + ", sessionId=" + dVar.p.getAudioSessionId());
+                    dVar.r = SystemClock.elapsedRealtime();
+                    m30 m30Var = dVar.g;
+                    ((h40) m30Var.c).i.post(new ju(m30Var, m30Var.a, (byte) 1));
+                    dVar.i.post(new v00(dVar, b));
+                    return;
+                } catch (Throwable th) {
+                    dVar.f(d.a(th));
+                    return;
                 }
-                break;
             case 1:
-                if (i == 1 || i == 2) {
-                    boolean z = xea.K0;
-                    if ((z && i == 1) || (xea.J0 && i == 2)) {
-                        MediaController.z().n0(0);
-                    } else {
-                        MediaController.z().n0(i);
-                    }
-                    j20Var.t1.f();
-                    if (z != xea.K0) {
-                        j20Var.r1.E0();
-                        j20Var.N0(false);
-                    }
-                } else if (i == 4) {
-                    if (xea.O0 == 1) {
-                        xea.D(0);
-                    } else {
-                        xea.D(1);
-                    }
-                } else if (xea.O0 == 2) {
-                    xea.D(0);
-                } else {
-                    xea.D(2);
-                }
-                j20Var.Y0();
-                break;
+                this.b.f(null);
+                return;
+            case 2:
             default:
-                j20Var.K0(i);
-                break;
+                this.b.c();
+                return;
         }
     }
 }

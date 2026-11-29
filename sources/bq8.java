@@ -1,54 +1,43 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.PrivacySettingsActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class bq8 extends x46 {
-    public final /* synthetic */ ProfileActivity I;
+public final /* synthetic */ class bq8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PrivacySettingsActivity b;
 
-    public bq8(ProfileActivity profileActivity) {
-        this.I = profileActivity;
+    public /* synthetic */ bq8(PrivacySettingsActivity privacySettingsActivity, byte b) {
+        this.a = b;
+        this.b = privacySettingsActivity;
     }
 
-    @Override // x46, q79
-    public final int n0(int i, oh2 oh2Var, c89 c89Var) {
-        ProfileActivity profileActivity = this.I;
-        View m = profileActivity.c.m(0);
-        if (m != null && !profileActivity.G0) {
-            int top = m.getTop() - profileActivity.d2();
-            if (profileActivity.p2) {
-                if (i >= top) {
-                    profileActivity.p2 = false;
-                    i = top;
-                } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.q2) {
-                    i /= 2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                privacySettingsActivity.a.f();
+                privacySettingsActivity.S = true;
+                break;
+            case 1:
+                privacySettingsActivity.c.dismiss();
+                break;
+            default:
+                privacySettingsActivity.getClass();
+                c31 c31Var = new c31(privacySettingsActivity.getParentActivity(), null);
+                c31Var.h(R.raw.email_check_inbox, new String[0]);
+                c31Var.b.setText(nd6.M0(2131742410, null));
+                v31.g(privacySettingsActivity, c31Var, 1500).j();
+                try {
+                    privacySettingsActivity.fragmentView.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
                 }
-            } else if (top > i) {
-                if (!profileActivity.o0.Y0.isEmpty() && profileActivity.f0.getImageReceiver().E() && !hl.A1() && ((!profileActivity.o2 && !hl.O1()) || profileActivity.J0)) {
-                    profileActivity.p2 = profileActivity.K2 == null;
-                }
-                i = top;
-            }
+                privacySettingsActivity.E0();
+                break;
         }
-        if (!profileActivity.O1 || profileActivity.a.Q0) {
-            return super.n0(i, oh2Var, c89Var);
-        }
-        return 0;
-    }
-
-    @Override // x46, q79
-    public final boolean x0() {
-        return this.I.r0 != null;
-    }
-
-    @Override // x46
-    public final void y0(c89 c89Var, int[] iArr) {
-        super.y0(c89Var, iArr);
-        int i = iArr[0];
-        RectF rectF = ProfileActivity.Z6;
-        iArr[0] = Math.max(i, this.I.c2());
     }
 }

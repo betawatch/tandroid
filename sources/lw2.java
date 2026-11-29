@@ -1,26 +1,43 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class lw2 extends n8 {
-    public final /* synthetic */ nw2 o;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lw2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rw2 b;
+    public final /* synthetic */ HashMap c;
+    public final /* synthetic */ HashMap d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lw2(nw2 nw2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.o = nw2Var;
+    public /* synthetic */ lw2(rw2 rw2Var, HashMap hashMap, HashMap hashMap2, byte b) {
+        this.a = b;
+        this.b = rw2Var;
+        this.c = hashMap;
+        this.d = hashMap2;
     }
 
-    @Override // n8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        rw2 rw2Var = this.o.a;
-        rw2Var.k = null;
-        rw2Var.K = false;
-        if (rw2Var.R) {
-            rw2Var.b();
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                rw2 rw2Var = this.b;
+                Utilities.e.c(new lw2(rw2Var, this.c, this.d, (byte) 1));
+                if (!rw2Var.e) {
+                    rw2Var.e = true;
+                    nh7 messagesStorage = rw2Var.getMessagesStorage();
+                    messagesStorage.a.c(new ng7(messagesStorage, false, (byte) 0));
+                    break;
+                }
+                break;
+            default:
+                rw2 rw2Var2 = this.b;
+                HashMap hashMap = this.c;
+                HashMap hashMap2 = this.d;
+                rw2Var2.l0 = hashMap;
+                rw2Var2.m0 = hashMap2;
+                break;
         }
     }
 }

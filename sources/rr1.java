@@ -1,21 +1,18 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class rr1 extends fv1 {
-    public final /* synthetic */ zu1 N;
+public final class rr1 extends d6d {
+    public final /* synthetic */ zv1 I;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rr1(zu1 zu1Var, Context context, vnb vnbVar, kq1 kq1Var, ll0 ll0Var) {
-        super(context, vnbVar, kq1Var, ll0Var);
-        this.N = zu1Var;
+    public rr1(zv1 zv1Var, hn1 hn1Var) {
+        super(hn1Var);
+        this.I = zv1Var;
     }
 
-    @Override // fv1, android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        this.N.xd.s(3, i == 0, getMeasuredWidth() > 0);
+    @Override // d6d
+    public final t5d b(t5d t5dVar) {
+        return this.I.Q6(t5dVar);
     }
 }

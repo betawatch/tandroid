@@ -1,45 +1,45 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import android.widget.ViewSwitcher;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class xpb extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ pqb e;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public xpb(pqb pqbVar, boolean z, int i, int i2, boolean z2) {
-        this.e = pqbVar;
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = z2;
+public class xpb extends ViewSwitcher {
+    public final void a(CharSequence charSequence, boolean z, boolean z2) {
+        if (z2 || !TextUtils.equals(charSequence, getCurrentView().getText())) {
+            if (!z) {
+                getCurrentView().setText(charSequence);
+            } else {
+                getNextView().setText(charSequence);
+                showNext();
+            }
+        }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        pqb pqbVar = this.e;
-        pqbVar.t1 = null;
-        FrameLayout[] frameLayoutArr = pqbVar.N0;
-        int i = this.c;
-        boolean z = this.b;
-        if (!this.a) {
-            frameLayoutArr[i].setVisibility(4);
-        } else if (frameLayoutArr[z ? 1 : 0].getVisibility() == 0) {
-            frameLayoutArr[z ? 1 : 0].setAlpha(1.0f);
-            frameLayoutArr[z ? 1 : 0].setVisibility(4);
+    @Override // android.widget.ViewSwitcher, android.widget.ViewAnimator, android.view.ViewGroup
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        if (view instanceof TextView) {
+            super.addView(view, i, layoutParams);
+        } else {
+            vr8.c();
         }
-        byte b = pqbVar.b;
-        if (b == 1 || b == 2) {
-            pqbVar.L0[this.d ? (char) 0 : (char) 2].setVisibility(4);
-        } else if (i == 1) {
-            frameLayoutArr[z ? 1 : 0].setAlpha(0.0f);
-        }
+    }
+
+    @Override // android.widget.ViewAnimator
+    public TextView getCurrentView() {
+        return (TextView) super.getCurrentView();
+    }
+
+    @Override // android.widget.ViewSwitcher
+    public TextView getNextView() {
+        return (TextView) super.getNextView();
+    }
+
+    public void setText(CharSequence charSequence) {
+        a(charSequence, true, false);
     }
 }

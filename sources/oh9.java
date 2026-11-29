@@ -1,112 +1,233 @@
 // default package
 
-import android.text.Editable;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class oh9 implements ul9, bg9 {
-    public final /* synthetic */ pi9 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class oh9 extends nz0 {
+    public final int S1;
+    public final rfc T1;
+    public ncc U1;
+    public final FrameLayout V1;
+    public final FrameLayout W1;
+    public final rm9 X1;
+    public final FrameLayout Y1;
+    public final iv3 Z1;
+    public final c61 a2;
+    public boolean b2;
+    public int c2;
+    public TL_iv.RichMessage d2;
 
-    public /* synthetic */ oh9(pi9 pi9Var) {
-        this.a = pi9Var;
+    public oh9(int i, wqb wqbVar, rfc rfcVar, Context context) {
+        super(context, null, true, false, wqbVar);
+        this.S1 = i;
+        this.T1 = rfcVar;
+        int i2 = brb.a7;
+        u0(i2);
+        L(i2);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.V1 = frameLayout;
+        TextView textView = new TextView(context);
+        textView.setText(nd6.M0(2131754021, null));
+        final byte b = 1;
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(hm.o());
+        int i3 = brb.G6;
+        asb.X(textView, i3, wqbVar);
+        textView.setGravity(19);
+        frameLayout.addView(textView, dve.d(-1, 56.0f, 51, 22.0f, 6.0f, 56.0f, 0.0f));
+        this.C1 = hm.L(-8.0f);
+        ImageView k = te4.k(context, R.drawable.ic_close_white);
+        k.setScaleType(ImageView.ScaleType.CENTER);
+        asb.s(k, i3, wqbVar, PorterDuff.Mode.SRC_IN);
+        s1f.a(k);
+        final byte b2 = 0;
+        k.setOnClickListener(new View.OnClickListener(this) { // from class: mh9
+            public final /* synthetic */ oh9 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                oh9 oh9Var = this.b;
+                switch (b3) {
+                    case 0:
+                        oh9Var.dismiss();
+                        break;
+                    default:
+                        iv3 iv3Var = oh9Var.Z1;
+                        if (!oh9Var.b2) {
+                            TL_iv.RichMessage richMessage = oh9Var.d2;
+                            if (richMessage == null) {
+                                String trim = iv3Var.d.getText().toString().trim();
+                                if (!TextUtils.isEmpty(trim)) {
+                                    oh9Var.b2 = true;
+                                    oh9Var.a2.setLoading(true);
+                                    TLRPC.TL_messages_composeRichMessageWithAI tL_messages_composeRichMessageWithAI = new TLRPC.TL_messages_composeRichMessageWithAI();
+                                    TL_aicompose.inputAiComposeToneSingleUse inputaicomposetonesingleuse = new TL_aicompose.inputAiComposeToneSingleUse();
+                                    inputaicomposetonesingleuse.custom_prompt = trim;
+                                    tL_messages_composeRichMessageWithAI.tone = inputaicomposetonesingleuse;
+                                    oh9Var.c2 = ConnectionsManager.getInstance(oh9Var.S1).sendRequest(tL_messages_composeRichMessageWithAI, new o35(oh9Var, (byte) 26));
+                                    hm.t1(iv3Var.d);
+                                    break;
+                                }
+                            } else {
+                                rfc rfcVar2 = oh9Var.T1;
+                                if (rfcVar2 != null) {
+                                    rfcVar2.a(richMessage);
+                                }
+                                oh9Var.dismiss();
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        });
+        frameLayout.addView(k, dve.d(48, 48.0f, 53, 0.0f, 10.0f, 12.0f, 0.0f));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.W1 = frameLayout2;
+        rm9 rm9Var = new rm9(i, wqbVar, context);
+        this.X1 = rm9Var;
+        rm9Var.setPadding(hm.L(14.0f), hm.L(12.0f), hm.L(14.0f), hm.L(12.0f));
+        int L = hm.L(12.0f);
+        int i4 = brb.d6;
+        ShapeDrawable b0 = brb.b0(L, brb.v0(i4, wqbVar));
+        wrb M = asb.M(i4);
+        rm9Var.setBackground(b0);
+        asb.j(rm9Var, b0, M, null, wqbVar);
+        frameLayout2.addView(rm9Var, dve.c(-2.0f, -1));
+        frameLayout2.setPadding(hm.L(12.0f), hm.L(12.0f), hm.L(12.0f), 0);
+        FrameLayout frameLayout3 = new FrameLayout(context);
+        this.Y1 = frameLayout3;
+        iv3 iv3Var = new iv3(context, nd6.M0(2131754019, null), true, false, ye7.t1(i).m4.c0.f(), wqbVar);
+        this.Z1 = iv3Var;
+        hv3 hv3Var = iv3Var.d;
+        hv3Var.setImeOptions(6);
+        hv3Var.setMaxLines(5);
+        ShapeDrawable b02 = brb.b0(hm.L(20.0f), brb.v0(i4, wqbVar));
+        wrb M2 = asb.M(i4);
+        iv3Var.setBackground(b02);
+        asb.j(iv3Var, b02, M2, null, wqbVar);
+        hv3Var.addTextChangedListener(new nh9(this));
+        frameLayout3.addView(iv3Var, dve.c(-2.0f, -1));
+        frameLayout3.setPadding(hm.L(12.0f), 0, hm.L(12.0f), 0);
+        c61 i5 = yqb.i(24, wqbVar, context, true);
+        this.a2 = i5;
+        i5.i(nd6.M0(2131754020, null), false, true);
+        i5.setOnClickListener(new View.OnClickListener(this) { // from class: mh9
+            public final /* synthetic */ oh9 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                oh9 oh9Var = this.b;
+                switch (b3) {
+                    case 0:
+                        oh9Var.dismiss();
+                        break;
+                    default:
+                        iv3 iv3Var2 = oh9Var.Z1;
+                        if (!oh9Var.b2) {
+                            TL_iv.RichMessage richMessage = oh9Var.d2;
+                            if (richMessage == null) {
+                                String trim = iv3Var2.d.getText().toString().trim();
+                                if (!TextUtils.isEmpty(trim)) {
+                                    oh9Var.b2 = true;
+                                    oh9Var.a2.setLoading(true);
+                                    TLRPC.TL_messages_composeRichMessageWithAI tL_messages_composeRichMessageWithAI = new TLRPC.TL_messages_composeRichMessageWithAI();
+                                    TL_aicompose.inputAiComposeToneSingleUse inputaicomposetonesingleuse = new TL_aicompose.inputAiComposeToneSingleUse();
+                                    inputaicomposetonesingleuse.custom_prompt = trim;
+                                    tL_messages_composeRichMessageWithAI.tone = inputaicomposetonesingleuse;
+                                    oh9Var.c2 = ConnectionsManager.getInstance(oh9Var.S1).sendRequest(tL_messages_composeRichMessageWithAI, new o35(oh9Var, (byte) 26));
+                                    hm.t1(iv3Var2.d);
+                                    break;
+                                }
+                            } else {
+                                rfc rfcVar2 = oh9Var.T1;
+                                if (rfcVar2 != null) {
+                                    rfcVar2.a(richMessage);
+                                }
+                                oh9Var.dismiss();
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        });
+        this.b.addView(i5, dve.d(-1, 48.0f, 87, 12.0f, 12.0f, 12.0f, 12.0f));
+        ((ViewGroup.MarginLayoutParams) i5.getLayoutParams()).leftMargin += this.u0;
+        ((ViewGroup.MarginLayoutParams) i5.getLayoutParams()).rightMargin += this.u0;
+        hd3 hd3Var = new hd3();
+        hd3Var.m = false;
+        hd3Var.C = false;
+        hd3Var.o(r53.h);
+        hd3Var.n(350L);
+        this.n1.setItemAnimator(hd3Var);
+        u99 u99Var = this.n1;
+        int i6 = this.u0;
+        u99Var.setPadding(i6, 0, i6, hm.L(72.0f));
+        this.n1.setClipToPadding(false);
+        this.U1.O(false);
+        Z0();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0046  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x004f  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0056  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x005d  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0058  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0051  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(dg9 dg9Var, dj9 dj9Var, boolean z) {
-        int spanEnd;
-        int i;
-        char c;
-        Editable text;
-        pi9 pi9Var = this.a;
-        ni9 ni9Var = pi9Var.p3;
-        Editable text2 = dg9Var.getText();
-        if (text2 == null) {
-            i = -1;
-            spanEnd = -1;
+    @Override // nz0
+    public final t99 H0(u99 u99Var) {
+        ncc nccVar = new ncc(u99Var, getContext(), this.S1, 0, true, new tl8(this, (byte) 11), this.J0);
+        this.U1 = nccVar;
+        return nccVar;
+    }
+
+    @Override // nz0
+    public final CharSequence K0() {
+        return nd6.M0(2131754021, null);
+    }
+
+    public final void Z0() {
+        TL_iv.RichMessage richMessage = this.d2;
+        c61 c61Var = this.a2;
+        if (richMessage != null) {
+            c61Var.setEnabled(true);
         } else {
-            int spanStart = text2.getSpanStart(dj9Var);
-            spanEnd = text2.getSpanEnd(dj9Var);
-            i = spanStart;
+            c61Var.setEnabled(!TextUtils.isEmpty(this.Z1.d.getText().toString().trim()));
         }
-        if (i < 0 || spanEnd <= i) {
-            return;
+    }
+
+    @Override // my0, android.app.Dialog, android.content.DialogInterface, bh0
+    public final void dismiss() {
+        if (this.c2 != 0) {
+            ConnectionsManager.getInstance(this.S1).cancelRequest(this.c2, true);
+            this.c2 = 0;
         }
-        if (z) {
-            pi9Var.l3(false);
-            ni9Var.K(new oi9(pi9Var, dg9Var, i, spanEnd, dj9Var), dg9Var);
-            return;
-        }
-        TL_iv.textButton textbutton = dj9Var.a;
-        if (textbutton != null) {
-            ch9 ch9Var = pi9Var.R3;
-            if (ch9Var != null) {
-                ch9Var.d();
-            }
-            TL_keyboard.RichButtonStyle richButtonStyle = textbutton.style;
-            if (richButtonStyle != null) {
-                if (richButtonStyle.bg_primary) {
-                    c = 2;
-                } else if (richButtonStyle.bg_danger) {
-                    c = 3;
-                } else if (richButtonStyle.bg_success) {
-                    c = 0;
-                }
-                if (richButtonStyle == null) {
-                    richButtonStyle = new TL_keyboard.RichButtonStyle();
-                }
-                richButtonStyle.flags = 0;
-                richButtonStyle.bg_primary = c != 1;
-                richButtonStyle.bg_danger = c != 2;
-                richButtonStyle.bg_success = c != 3;
-                richButtonStyle.link = false;
-                textbutton.style = richButtonStyle;
-                text = dg9Var.getText();
-                if (text != null || text.getSpanStart(dj9Var) < 0) {
-                }
-                gk9 gk9Var = dj9Var.b;
-                if (gk9Var != null && dj9Var.c == dg9Var) {
-                    gk9Var.h = null;
-                    gk9Var.a.a.f(dg9Var);
-                    dj9Var.c = null;
-                }
-                text.removeSpan(dj9Var);
-                dj9 dj9Var2 = new dj9(textbutton);
-                dj9Var2.a(pi9Var.n3, pi9Var.o3, dg9Var);
-                text.setSpan(dj9Var2, i, spanEnd, 33);
-                vt3 vt3Var = dg9Var.U1;
-                if (vt3Var != null) {
-                    vt3Var.c();
-                }
-                dg9Var.w2 = true;
-                dg9Var.invalidate();
-                dg9Var.requestLayout();
-                dg9Var.f();
-                ni9Var.onContentChanged();
-                return;
-            }
-            c = 1;
-            if (richButtonStyle == null) {
-            }
-            richButtonStyle.flags = 0;
-            richButtonStyle.bg_primary = c != 1;
-            richButtonStyle.bg_danger = c != 2;
-            richButtonStyle.bg_success = c != 3;
-            richButtonStyle.link = false;
-            textbutton.style = richButtonStyle;
-            text = dg9Var.getText();
-            if (text != null) {
-            }
-        }
+        hm.t1(this.Z1.d);
+        super.dismiss();
+    }
+
+    @Override // my0, android.app.Dialog
+    public final void show() {
+        super.show();
+        hm.d3(new j89(this, (byte) 6), 200L);
     }
 }

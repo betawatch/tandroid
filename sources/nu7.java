@@ -1,33 +1,55 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.animation.Interpolator;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nu7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ru7 b;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class nu7 {
-    public final BitmapDrawable a;
-    public final Rect c;
-    public Interpolator d;
-    public long e;
-    public final Rect f;
-    public int g;
-    public long i;
-    public boolean j;
-    public boolean k;
-    public um4 l;
-    public float b = 1.0f;
-    public float h = 1.0f;
+    public /* synthetic */ nu7(ru7 ru7Var, byte b) {
+        this.a = b;
+        this.b = ru7Var;
+    }
 
-    public nu7(BitmapDrawable bitmapDrawable, Rect rect) {
-        this.a = bitmapDrawable;
-        this.f = rect;
-        Rect rect2 = new Rect(rect);
-        this.c = rect2;
-        if (bitmapDrawable != null) {
-            bitmapDrawable.setAlpha((int) (this.b * 255.0f));
-            bitmapDrawable.setBounds(rect2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ru7 ru7Var = this.b;
+        switch (b) {
+            case 0:
+                if (ru7Var.k2) {
+                    ru7Var.k2 = false;
+                    ru7Var.c2.setLoading(false);
+                    ru7Var.b1();
+                    break;
+                }
+                break;
+            case 1:
+                if (!ru7Var.i2) {
+                    ru7Var.i2 = true;
+                    ru7Var.h2 = false;
+                    ru7Var.g2 = false;
+                    ru7Var.dismiss();
+                    Runnable runnable = ru7Var.q2;
+                    if (runnable != null) {
+                        runnable.run();
+                    }
+                }
+                if (!ru7Var.j2) {
+                    ru7Var.j2 = true;
+                    d85 d85Var = ru7Var.s2;
+                    if (d85Var != null) {
+                        d85Var.run();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                ru7Var.a1();
+                break;
+            default:
+                ru7Var.dismiss();
+                break;
         }
     }
 }

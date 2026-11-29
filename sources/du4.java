@@ -1,86 +1,55 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class du4 {
-    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
-    public int a = -1;
-    public int b = -1;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class du4 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ Object e;
 
-    public final boolean a(String str) {
-        Matcher matcher = c.matcher(str);
-        if (!matcher.find()) {
-            return false;
-        }
-        try {
-            String group = matcher.group(1);
-            String str2 = gcc.a;
-            int parseInt = Integer.parseInt(group, 16);
-            int parseInt2 = Integer.parseInt(matcher.group(2), 16);
-            if (parseInt <= 0 && parseInt2 <= 0) {
-                return false;
-            }
-            this.a = parseInt;
-            this.b = parseInt2;
-            return true;
-        } catch (NumberFormatException unused) {
-            return false;
-        }
+    public /* synthetic */ du4(Object obj, float f, float f2, float f3, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x007e, code lost:
-    
-        if (r0.apply(r6) == false) goto L25;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(vf7 vf7Var) {
-        tf7 tf7Var;
-        vf7Var.getClass();
-        mo5 p = po5.p();
-        tf7[] tf7VarArr = vf7Var.a;
-        int length = tf7VarArr.length;
-        int i = 0;
-        while (true) {
-            tf7 tf7Var2 = null;
-            if (i >= length) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.d;
+        float f2 = this.c;
+        float f3 = this.b;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                au4 au4Var = ((ku4) obj).b;
+                au4Var.d = f3 * floatValue;
+                au4Var.e = f2 * floatValue;
+                au4Var.i = floatValue * f;
                 break;
-            }
-            tf7 tf7Var3 = tf7VarArr[i];
-            if (en2.class.isAssignableFrom(tf7Var3.getClass())) {
-                tf7 tf7Var4 = (tf7) en2.class.cast(tf7Var3);
-                if (((en2) tf7Var4).c.equals("iTunSMPB")) {
-                    tf7Var2 = tf7Var4;
-                }
-            }
-            if (tf7Var2 != null) {
-                p.c(tf7Var2);
-            }
-            i++;
-        }
-        no5 listIterator = p.f().listIterator(0);
-        while (listIterator.hasNext()) {
-            if (a(((en2) listIterator.next()).d)) {
-                return;
-            }
-        }
-        nb3 nb3Var = new nb3((byte) 2);
-        mo5 p2 = po5.p();
-        for (tf7 tf7Var5 : vf7Var.a) {
-            if (qr5.class.isAssignableFrom(tf7Var5.getClass())) {
-                tf7Var = (tf7) qr5.class.cast(tf7Var5);
-            }
-            tf7Var = null;
-            if (tf7Var != null) {
-                p2.c(tf7Var);
-            }
-        }
-        no5 listIterator2 = p2.f().listIterator(0);
-        while (listIterator2.hasNext() && !a(((qr5) listIterator2.next()).d)) {
+            case 1:
+                gd5 gd5Var = (gd5) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gd5Var.z0 = te4.A(1.0f, floatValue2, 1.0f, f3 * floatValue2);
+                gd5Var.s0 = f2 * floatValue2;
+                gd5Var.t0 = f * floatValue2;
+                gd5Var.invalidate();
+                break;
+            default:
+                pnc pncVar = (pnc) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pncVar.f1 = te4.A(1.0f, floatValue3, 1.0f, f3 * floatValue3);
+                pncVar.Y0 = f2 * floatValue3;
+                pncVar.Z0 = f * floatValue3;
+                pncVar.s.invalidate();
+                break;
         }
     }
 }

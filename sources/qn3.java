@@ -1,362 +1,257 @@
 // default package
 
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.BatteryManager;
+import android.os.Looper;
 import android.os.SystemClock;
-import android.text.TextUtils;
-import android.util.Base64;
-import android.util.Log;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.InputStream;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import java.util.zip.GZIPInputStream;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.CallReceiver;
+import org.telegram.messenger.KeepAliveJob;
+import org.telegram.messenger.LocationSharingService;
 import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.support.JobIntentService;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.webrtc.EglBase10Impl;
+import org.webrtc.EglBase14Impl;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public abstract class qn3 {
-    public static ArrayList a;
-    public static long b;
-    public static CountDownLatch c;
-    public static long d;
+public final /* synthetic */ class qn3 implements Runnable {
+    public final /* synthetic */ byte a;
 
-    public static synchronized ArrayList a() {
-        synchronized (qn3.class) {
-            if (a == null) {
-                String string = uc7.e1().getString("speech_models", null);
-                if (string == null) {
-                    return null;
-                }
-                try {
-                    SerializedData serializedData = new SerializedData(Base64.decode(string, 0));
-                    int readInt32 = serializedData.readInt32(true);
-                    ArrayList arrayList = new ArrayList(readInt32);
-                    for (int i = 0; i < readInt32; i++) {
-                        arrayList.add(TLRPC.TL_transcriptionModel.TLdeserialize(serializedData, serializedData.readInt32(true), true));
-                    }
-                    serializedData.cleanup();
-                    a = arrayList;
-                } catch (Throwable th) {
-                    Log.d("Dictation", "speech models: cached list unreadable: " + th);
-                    uc7.e1().edit().remove("speech_models").apply();
-                }
-            }
-            return a;
-        }
+    public /* synthetic */ qn3(byte b) {
+        this.a = b;
     }
 
-    public static boolean b() {
-        lq3 q = lq3.q(yac.k());
-        int e = a.e();
-        kq3 p = e == 1 ? q.p() : e == 2 ? q.o() : q.n();
-        return p != null && p.g;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:101:0x00ea, code lost:
-    
-        android.util.Log.d("Dictation", "speech models: " + r17 + " download stalled");
-     */
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0137  */
-    /* JADX WARN: Removed duplicated region for block: B:89:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r4v11 */
-    /* JADX WARN: Type inference failed for: r4v4, types: [java.lang.String] */
-    /* JADX WARN: Type inference failed for: r4v5 */
-    /* JADX WARN: Type inference failed for: r4v6, types: [java.io.File] */
-    /* JADX WARN: Type inference failed for: r4v7 */
-    /* JADX WARN: Type inference failed for: r4v8 */
-    /* JADX WARN: Type inference failed for: r4v9 */
+    /* JADX WARN: Removed duplicated region for block: B:133:0x01bb  */
+    /* JADX WARN: Removed duplicated region for block: B:136:0x01c0  */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static int c(TLRPC.TL_transcriptionModel tL_transcriptionModel, File file, boolean z, pn3 pn3Var) {
-        int i;
-        int i2;
-        int i3;
-        bf7 bf7Var;
-        File file2;
-        BufferedInputStream bufferedInputStream;
-        int i4 = 0;
-        if (tL_transcriptionModel != null) {
-            TLRPC.Document document = tL_transcriptionModel.document;
-            String str = "speech_doc_" + file.getName();
-            if (file.exists()) {
-                if (uc7.e1().getLong(str, 0L) != document.id) {
-                    if (!z && (!a.o() || !lq3.q(yac.k()).p().g)) {
-                        Log.d("Dictation", "speech models: " + file.getName() + " has an update, not on Wi-Fi / auto-download");
-                        return 0;
+    public final void run() {
+        byte b = 0;
+        switch (this.a) {
+            case 0:
+                un3[] un3VarArr = DictationAsr.a;
+                ArrayList arrayList = new ArrayList(DictationAsr.g);
+                int size = arrayList.size();
+                while (b < size) {
+                    ((Runnable) arrayList.get(b)).run();
+                    b++;
+                }
+                return;
+            case 1:
+                DictationAsr.c0(true);
+                return;
+            case 2:
+                DictationLid.c();
+                return;
+            case 3:
+                return;
+            case 4:
+                EglBase10Impl.EglConnection.lambda$new$1();
+                return;
+            case 5:
+                EglBase14Impl.EglConnection.lambda$new$1();
+                return;
+            case 6:
+                op7.e().k(op7.l4, new Object[0]);
+                return;
+            case 7:
+                rha.z1 = !rha.z1;
+                a.b.getSharedPreferences("mainconfig", 0).edit().putBoolean("drawActionBarShadow", rha.z1);
+                hm.c0(LaunchActivity.H1.y0.getRootView(), new bn0((byte) 12));
+                return;
+            case 8:
+                String str = "Dark Blue";
+                SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
+                String str2 = "Blue";
+                String string = sharedPreferences.getString("lastDayTheme", "Blue");
+                if (brb.O0(string) == null || brb.O0(string).o()) {
+                    string = "Blue";
+                }
+                String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
+                if (brb.O0(string2) == null || !brb.O0(string2).o()) {
+                    string2 = "Dark Blue";
+                }
+                arb arbVar = brb.I;
+                if (!string.equals(string2)) {
+                    str = string2;
+                } else if (arbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
+                    str = string2;
+                    hm.d3(new jm4(brb.I.o() ? brb.O0(str) : brb.O0(str2), b), 200L);
+                    return;
+                }
+                str2 = string;
+                hm.d3(new jm4(brb.I.o() ? brb.O0(str) : brb.O0(str2), b), 200L);
+                return;
+            case 9:
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    ch0 ch0Var = new ch0();
+                    ch0Var.a = true;
+                    Q.showAsSheet(new PremiumPreviewFragment(0, "gifts"), ch0Var);
+                    return;
+                }
+                return;
+            case 10:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    v31 I = d41.b0(S).I(R.raw.contact_check, nd6.M0(2131742810, null), nd6.M0(2131742808, null));
+                    I.j = 5000;
+                    I.j();
+                    return;
+                }
+                return;
+            case 11:
+                CopyOnWriteArrayList copyOnWriteArrayList = d55.j;
+                Iterator it = copyOnWriteArrayList.iterator();
+                while (it.hasNext()) {
+                    WeakReference weakReference = (WeakReference) it.next();
+                    Runnable runnable = (Runnable) weakReference.get();
+                    if (runnable == null) {
+                        copyOnWriteArrayList.remove(weakReference);
+                    } else {
+                        runnable.run();
                     }
                 }
-            }
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            int k = yac.k();
-            xb4 G = xb4.G(k);
-            File J = xb4.J(document, null, true, true);
-            if (J.exists()) {
-                i3 = 0;
-                i = 1;
-                file2 = J;
-                i2 = -1;
-            } else {
-                String r = xb4.r(null, document);
-                CountDownLatch countDownLatch = new CountDownLatch(1);
-                File[] fileArr = new File[1];
-                long[] jArr = {SystemClock.elapsedRealtime()};
-                on3 on3Var = new on3(r, jArr, pn3Var, fileArr, J, countDownLatch);
-                int[] iArr = {jn7.X1, jn7.Y1, jn7.Z1};
-                i = 1;
-                i2 = -1;
-                hl.c3(new l77(k, (Object) iArr, (Object) on3Var, (Object) G, (Object) document, (byte) 13));
-                while (true) {
-                    try {
-                        try {
-                            i3 = i4;
-                            try {
-                                if (countDownLatch.await(10L, TimeUnit.SECONDS)) {
-                                    break;
-                                }
-                                if (SystemClock.elapsedRealtime() - jArr[i3] > 120000) {
-                                    break;
-                                }
-                                i4 = i3;
-                            } catch (InterruptedException unused) {
-                                bf7Var = new bf7(k, (Object) iArr, (Object) on3Var, (byte) 21);
-                                hl.c3(bf7Var);
-                                File file3 = fileArr[i3];
-                                if (file3 == null) {
-                                }
-                                if (file2 != null) {
-                                }
-                            }
-                        } catch (Throwable th) {
-                            hl.c3(new bf7(k, (Object) iArr, (Object) on3Var, (byte) 21));
-                            throw th;
-                        }
-                    } catch (InterruptedException unused2) {
-                        i3 = i4;
-                    }
+                return;
+            case 12:
+                db5 db5Var = db5.s5;
+                if (db5Var != null) {
+                    db5Var.show();
+                    return;
                 }
-                bf7Var = new bf7(k, (Object) iArr, (Object) on3Var, (byte) 21);
-                hl.c3(bf7Var);
-                File file32 = fileArr[i3];
-                file2 = (file32 == null && file32.exists()) ? fileArr[i3] : null;
-            }
-            if (file2 != null) {
-                return i2;
-            }
-            File parentFile = file.getParentFile();
-            StringBuilder sb = new StringBuilder();
-            sb.append(file.getName());
-            ?? r4 = ".part";
-            sb.append(".part");
-            File file4 = new File(parentFile, sb.toString());
-            try {
+                return;
+            case 13:
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService.getSharedInstance().setMicMute(false, true, false);
+                    return;
+                }
+                return;
+            case 14:
+                op7.e().k(op7.E2, new Object[0]);
+                return;
+            case 15:
+                if (VoIPService.getSharedInstance() == null || !VoIPService.getSharedInstance().isMicMute()) {
+                    return;
+                }
+                VoIPService.getSharedInstance().setMicMute(false, true, false);
+                return;
+            case 16:
+                wc5.e();
+                return;
+            case 17:
+                return;
+            case 18:
+                KeepAliveJob.a();
+                return;
+            case 19:
+                if (KeepAliveJob.b || KeepAliveJob.a != null) {
+                    return;
+                }
                 try {
-                    file.getParentFile().mkdirs();
-                    bufferedInputStream = new BufferedInputStream(new FileInputStream(file2));
-                } catch (Throwable th2) {
-                    th = th2;
-                    try {
-                        Log.d("Dictation", "speech models: " + r4.getName() + " unzip failed: " + th);
-                        return i2;
-                    } finally {
-                        file4.delete();
-                        file2.delete();
+                    if (f21.a) {
+                        fd4.b("starting keep-alive job");
                     }
+                    synchronized (KeepAliveJob.c) {
+                        KeepAliveJob.b = true;
+                    }
+                    JobIntentService.enqueueWork(a.b, KeepAliveJob.class, 1000, new Intent());
+                    return;
+                } catch (Exception unused) {
+                    return;
                 }
-            } catch (Throwable th3) {
-                th = th3;
-                r4 = file;
-                Log.d("Dictation", "speech models: " + r4.getName() + " unzip failed: " + th);
-                return i2;
-            }
-            try {
-                FileOutputStream fileOutputStream = new FileOutputStream(file4);
+            case 20:
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    return;
+                }
+                return;
+            case 21:
+                String str3 = LaunchActivity.C1;
+                a.F = false;
+                a.H = System.currentTimeMillis();
+                return;
+            case 22:
+                return;
+            case 23:
+                int i = -1;
                 try {
-                    bufferedInputStream.mark(2);
-                    int i5 = (bufferedInputStream.read() == 31 && bufferedInputStream.read() == 139) ? i : i3;
-                    bufferedInputStream.reset();
-                    InputStream gZIPInputStream = i5 != 0 ? new GZIPInputStream(bufferedInputStream, 65536) : bufferedInputStream;
-                    byte[] bArr = new byte[65536];
-                    while (true) {
-                        int read = gZIPInputStream.read(bArr);
-                        if (read <= 0) {
-                            break;
-                        }
-                        fileOutputStream.write(bArr, i3, read);
+                    BatteryManager batteryManager = (BatteryManager) a.b.getSystemService("batterymanager");
+                    if (batteryManager != null) {
+                        i = batteryManager.getIntProperty(4);
                     }
-                    fileOutputStream.close();
-                    bufferedInputStream.close();
-                    if (!file4.renameTo(file)) {
-                        Log.d("Dictation", "speech models: couldn't store " + file.getName());
-                        return i2;
-                    }
-                    uc7.e1().edit().putLong(str, document.id).apply();
-                    Log.d("Dictation", "speech models: " + file.getName() + " (" + TextUtils.join(",", tL_transcriptionModel.languages) + " v" + tL_transcriptionModel.version + "), " + file2.length() + " → " + file.length() + " bytes in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
-                    return i;
-                } catch (Throwable th4) {
-                    r4 = file;
-                    try {
-                        try {
-                            fileOutputStream.close();
-                            throw th4;
-                        } catch (Throwable th5) {
-                            th = th5;
-                            Throwable th6 = th;
-                            try {
-                                bufferedInputStream.close();
-                                throw th6;
-                            } catch (Throwable th7) {
-                                th6.addSuppressed(th7);
-                                throw th6;
-                            }
-                        }
-                    } catch (Throwable th8) {
-                        th4.addSuppressed(th8);
-                        throw th4;
-                    }
+                } catch (Throwable th) {
+                    fd4.g(th, true);
                 }
-            } catch (Throwable th9) {
-                th = th9;
-                r4 = file;
-            }
-        } else if (!file.exists()) {
-            return -1;
-        }
-        return 0;
-    }
-
-    public static boolean d() {
-        ArrayList a2 = a();
-        long currentTimeMillis = System.currentTimeMillis() - uc7.e1().getLong("speech_models_checked", 0L);
-        if (a2 == null) {
-            return true;
-        }
-        if (currentTimeMillis > (a2.isEmpty() ? 3600000L : 86400000L)) {
-            return true;
-        }
-        if (a2.isEmpty() && b == 0) {
-            return true;
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append(f11.c);
-        sb.append("/");
-        sb.append(DictationAsr.j0());
-        return !sb.toString().equals(uc7.e1().getString("speech_models_build", null));
-    }
-
-    public static synchronized CountDownLatch e() {
-        synchronized (qn3.class) {
-            CountDownLatch countDownLatch = c;
-            if (countDownLatch != null) {
-                return countDownLatch;
-            }
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = b;
-            if (j != 0 && elapsedRealtime - j < 60000) {
-                return null;
-            }
-            int k = yac.k();
-            if (!yac.q(k)) {
-                return null;
-            }
-            b = elapsedRealtime;
-            CountDownLatch countDownLatch2 = new CountDownLatch(1);
-            c = countDownLatch2;
-            TLRPC.TL_messages_getTranscriptionModels tL_messages_getTranscriptionModels = new TLRPC.TL_messages_getTranscriptionModels();
-            tL_messages_getTranscriptionModels.version = DictationAsr.j0();
-            ConnectionsManager.getInstance(k).sendRequest(tL_messages_getTranscriptionModels, new ye(countDownLatch2, (byte) 20));
-            return countDownLatch2;
-        }
-    }
-
-    public static TLRPC.TL_transcriptionModel f(ArrayList arrayList, String... strArr) {
-        if (arrayList == null) {
-            return null;
-        }
-        String[] strArr2 = (String[]) strArr.clone();
-        Arrays.sort(strArr2);
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TLRPC.TL_transcriptionModel tL_transcriptionModel = (TLRPC.TL_transcriptionModel) obj;
-            String[] strArr3 = (String[]) tL_transcriptionModel.languages.toArray(new String[0]);
-            Arrays.sort(strArr3);
-            if (Arrays.equals(strArr2, strArr3)) {
-                return tL_transcriptionModel;
-            }
-        }
-        return null;
-    }
-
-    public static void g(File file) {
-        uc7.e1().edit().remove("speech_doc_" + file.getName()).apply();
-    }
-
-    public static boolean h() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = d;
-        if (j == 0 || elapsedRealtime - j > 60000) {
-            d = elapsedRealtime;
-            if (d()) {
-                e();
-            }
-        }
-        ArrayList a2 = a();
-        if (a2 != null) {
-            int size = a2.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = a2.get(i);
-                i++;
-                TLRPC.TL_transcriptionModel tL_transcriptionModel = (TLRPC.TL_transcriptionModel) obj;
-                if (!tL_transcriptionModel.languages.isEmpty() && !tL_transcriptionModel.languages.contains("tinylid") && !tL_transcriptionModel.languages.contains("silero-vad")) {
-                    return true;
+                ga6.l = SystemClock.elapsedRealtime();
+                ga6.m = false;
+                if (i < 0 || i > 100) {
+                    return;
                 }
-            }
+                ga6.l = SystemClock.elapsedRealtime();
+                if (ga6.k != i) {
+                    ga6.k = i;
+                    hm.c3(new qn3((byte) 24));
+                    return;
+                }
+                return;
+            case 24:
+                ga6.d(false);
+                return;
+            case 25:
+                op7.e().k(op7.A4, new Object[0]);
+                return;
+            case 26:
+                op7.e().k(op7.H4, new Object[0]);
+                return;
+            case 27:
+                int i2 = LocationSharingService.d;
+                for (int i3 = 0; i3 < 4; i3++) {
+                    hf6.f(i3).t();
+                }
+                return;
+            case 28:
+                return;
+            default:
+                CallReceiver.a();
+                return;
         }
-        return false;
     }
 
-    public static boolean i(TLRPC.TL_transcriptionModel tL_transcriptionModel, File file) {
-        if (tL_transcriptionModel == null || !file.exists()) {
-            return false;
-        }
-        SharedPreferences e1 = uc7.e1();
-        StringBuilder sb = new StringBuilder("speech_doc_");
-        sb.append(file.getName());
-        return e1.getLong(sb.toString(), 0L) != tL_transcriptionModel.document.id;
+    public /* synthetic */ qn3(View view, o86 o86Var, ClickableSpan clickableSpan, byte b) {
+        this.a = b;
     }
 
-    public static void j() {
-        CountDownLatch e = e();
-        if (e != null) {
-            new Thread(new nn3(e, (byte) 0), "DictationModels").start();
-        }
+    public /* synthetic */ qn3(Object obj, byte b) {
+        this.a = b;
     }
 
-    public static void k(ArrayList arrayList) {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((TLRPC.TL_transcriptionModel) obj).serializeToStream(serializedData);
-        }
-        uc7.e1().edit().putString("speech_models", Base64.encodeToString(serializedData.toByteArray(), 2)).putLong("speech_models_checked", System.currentTimeMillis()).putString("speech_models_build", f11.c + "/" + DictationAsr.j0()).apply();
-        serializedData.cleanup();
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
     }
 }

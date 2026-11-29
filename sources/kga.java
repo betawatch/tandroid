@@ -1,26 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class kga extends u55 {
-    public final /* synthetic */ eja Q;
+public final class kga implements ym3 {
+    public final /* synthetic */ dha a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kga(eja ejaVar) {
-        super(3);
-        this.Q = ejaVar;
+    public kga(dha dhaVar) {
+        this.a = dhaVar;
     }
 
-    @Override // u55, x46, q79
-    public final int n0(int i, oh2 oh2Var, c89 c89Var) {
-        if (this.Q.r1) {
-            i = 0;
+    @Override // ym3
+    public final void a(zj6 zj6Var, ArrayList arrayList) {
+        int i = 0;
+        while (i < arrayList.size()) {
+            TLObject tLObject = ((zm3) arrayList.get(i)).a;
+            if ((tLObject instanceof TLRPC.Chat) && !de2.B((TLRPC.Chat) tLObject)) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
         }
-        return super.n0(i, oh2Var, c89Var);
-    }
-
-    @Override // u55, x46, q79
-    public final boolean x0() {
-        return false;
+        dha dhaVar = this.a;
+        dhaVar.z2 = arrayList;
+        for (int i2 = 0; i2 < dhaVar.z2.size(); i2++) {
+            zm3 zm3Var = (zm3) dhaVar.z2.get(i2);
+            TLObject tLObject2 = zm3Var.a;
+            if (tLObject2 instanceof TLRPC.User) {
+                ye7.t1(dhaVar.a).j4((TLRPC.User) zm3Var.a, true, false);
+            } else if (tLObject2 instanceof TLRPC.Chat) {
+                ye7.t1(dhaVar.a).b4((TLRPC.Chat) zm3Var.a, true);
+            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
+                ye7.t1(dhaVar.a).g4((TLRPC.EncryptedChat) zm3Var.a, true);
+            }
+        }
+        dhaVar.H1.f();
     }
 }

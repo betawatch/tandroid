@@ -1,52 +1,43 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class vyb extends v79 {
-    public int a;
-    public int b;
-    public final /* synthetic */ tzb c;
-
-    public vyb(tzb tzbVar) {
-        this.c = tzbVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public enum vyb extends szb {
+    public vyb() {
+        super("CommentEndBang", 49);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0038  */
-    @Override // v79
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        boolean z2;
-        tzb tzbVar = this.c;
-        int K0 = tzbVar.G.K0();
-        if (K0 != -1) {
-            f89 L = recyclerView.L(K0);
-            int top = L != null ? L.a.getTop() : 0;
-            int i3 = this.a;
-            if (i3 == K0) {
-                int i4 = this.b;
-                int i5 = i4 - top;
-                z = top < i4;
-                if (Math.abs(i5) <= 1) {
-                    z2 = false;
-                    if (z2) {
-                        tzbVar.H0(z || !tzbVar.L, true);
-                    }
-                    this.a = K0;
-                    this.b = top;
-                }
-            } else {
-                z = K0 > i3;
-            }
-            z2 = true;
-            if (z2) {
-            }
-            this.a = K0;
-            this.b = top;
+    @Override // szb
+    public final void c(cxb cxbVar, il1 il1Var) {
+        swb swbVar = cxbVar.n;
+        char d = il1Var.d();
+        ryb rybVar = szb.k0;
+        if (d == 0) {
+            cxbVar.m(this);
+            StringBuilder sb = swbVar.e;
+            sb.append("--!");
+            sb.append((char) 65533);
+            cxbVar.c = rybVar;
+            return;
+        }
+        if (d == '-') {
+            swbVar.e.append("--!");
+            cxbVar.c = szb.l0;
+            return;
+        }
+        nxb nxbVar = szb.a;
+        if (d == '>') {
+            cxbVar.i();
+            cxbVar.c = nxbVar;
+        } else if (d == 65535) {
+            cxbVar.l(this);
+            cxbVar.i();
+            cxbVar.c = nxbVar;
+        } else {
+            StringBuilder sb2 = swbVar.e;
+            sb2.append("--!");
+            sb2.append(d);
+            cxbVar.c = rybVar;
         }
     }
 }

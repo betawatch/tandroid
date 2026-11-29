@@ -1,61 +1,87 @@
 // default package
 
-import java.io.UnsupportedEncodingException;
-import java.nio.ByteBuffer;
-import org.telegram.tgnet.ConnectionsManager;
+import java.io.Serializable;
+import java.util.concurrent.CancellationException;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class zpe {
-    public static int a(byte b) {
-        return b < 0 ? b + ConnectionsManager.USE_IPV4_ONLY : b;
-    }
-
-    public static String b(ByteBuffer byteBuffer) {
-        byte[] bArr = new byte[4];
-        byteBuffer.get(bArr);
-        try {
-            return new String(bArr, "ISO-8859-1");
-        } catch (UnsupportedEncodingException e) {
-            grb.m(e);
-            return null;
+    /* JADX WARN: Removed duplicated region for block: B:30:0x007c A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x007d  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0030  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final Serializable a(pn4 pn4Var, qn4 qn4Var, fy2 fy2Var) {
+        xn4 xn4Var;
+        int i;
+        hb9 hb9Var;
+        Throwable th;
+        ax5 ax5Var;
+        CancellationException cancellationException;
+        if (fy2Var instanceof xn4) {
+            xn4Var = (xn4) fy2Var;
+            int i2 = xn4Var.c;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                xn4Var.c = i2 - TLObject.FLAG_31;
+                Object obj = xn4Var.b;
+                i = xn4Var.c;
+                if (i != 0) {
+                    w0f.b(obj);
+                    hb9 hb9Var2 = new hb9();
+                    try {
+                        qn4 zn4Var = new zn4(qn4Var, hb9Var2);
+                        xn4Var.a = hb9Var2;
+                        xn4Var.c = 1;
+                        Object j = pn4Var.j(zn4Var, xn4Var);
+                        bz2 bz2Var = bz2.a;
+                        if (j == bz2Var) {
+                            return bz2Var;
+                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                        hb9Var = hb9Var2;
+                        th = (Throwable) hb9Var.a;
+                        if (th == null) {
+                        }
+                        if (th != null) {
+                        }
+                    }
+                } else {
+                    if (i != 1) {
+                        okb.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    hb9Var = xn4Var.a;
+                    try {
+                        w0f.b(obj);
+                    } catch (Throwable th3) {
+                        th = th3;
+                        th = (Throwable) hb9Var.a;
+                        if ((th == null && th.equals(th)) || ((ax5Var = (ax5) xn4Var.getContext().get(jh5.c)) != null && ax5Var.isCancelled() && (cancellationException = ax5Var.getCancellationException()) != null && cancellationException.equals(th))) {
+                            throw th;
+                        }
+                        if (th != null) {
+                            return th;
+                        }
+                        if (th instanceof CancellationException) {
+                            une.a(th, th);
+                            throw th;
+                        }
+                        une.a(th, th);
+                        throw th;
+                    }
+                }
+                return null;
+            }
         }
-    }
-
-    public static double c(ByteBuffer byteBuffer) {
-        byteBuffer.get(new byte[4]);
-        return (((((r0[0] << 24) & (-16777216)) | ((r0[1] << 16) & 16711680)) | ((r0[2] << 8) & 65280)) | (r0[3] & 255)) / 1.073741824E9d;
-    }
-
-    public static double d(ByteBuffer byteBuffer) {
-        byteBuffer.get(new byte[4]);
-        return (((((r0[0] << 24) & (-16777216)) | ((r0[1] << 16) & 16711680)) | ((r0[2] << 8) & 65280)) | (r0[3] & 255)) / 65536.0d;
-    }
-
-    public static float e(ByteBuffer byteBuffer) {
-        byteBuffer.get(new byte[2]);
-        return ((short) (((short) ((r0[0] << 8) & 65280)) | (r0[1] & 255))) / 256.0f;
-    }
-
-    public static int f(ByteBuffer byteBuffer) {
-        return a(byteBuffer.get()) + (a(byteBuffer.get()) << 8);
-    }
-
-    public static long g(ByteBuffer byteBuffer) {
-        long j = byteBuffer.getInt();
-        return j < 0 ? j + 4294967296L : j;
-    }
-
-    public static long h(ByteBuffer byteBuffer) {
-        long g = g(byteBuffer) << 32;
-        if (g >= 0) {
-            return g(byteBuffer) + g;
+        xn4Var = new xn4(fy2Var);
+        Object obj2 = xn4Var.b;
+        i = xn4Var.c;
+        if (i != 0) {
         }
-        xi4.l("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
-        return 0L;
-    }
-
-    public static int i(ByteBuffer byteBuffer) {
-        return a(byteBuffer.get());
+        return null;
     }
 }

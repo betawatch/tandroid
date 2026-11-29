@@ -1,38 +1,28 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class hg3 extends zm2 {
-    public int E;
-    public final /* synthetic */ Drawable F;
-    public final /* synthetic */ Drawable G;
-    public final /* synthetic */ ii3 H;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class hg3 {
+    public final String a;
+    public final String b;
+    public final long c;
+    public long d = 0;
+    public int e;
+    public final int f;
+    public final int g;
+    public int[] h;
+    public final TreeMap i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hg3(ii3 ii3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super(drawable, drawable2);
-        this.H = ii3Var;
-        this.F = drawable3;
-        this.G = drawable4;
-    }
-
-    @Override // zm2, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        ii3 ii3Var = this.H;
-        int i = ii3Var.b;
-        int f = ii3Var.f(i == 0 ? aob.s8 : aob.M8);
-        if (this.E != f) {
-            this.E = f;
-            int f2 = vm2.f(0.1f, ii3Var.f(i == 0 ? aob.A8 : aob.P8), f);
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            this.F.setColorFilter(new PorterDuffColorFilter(f2, mode));
-            this.G.setColorFilter(new PorterDuffColorFilter(f, mode));
-        }
-        super.draw(canvas);
+    public hg3(String str, String str2, long j, int i, int i2, int i3, int[] iArr, TreeMap treeMap) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.e = i;
+        this.f = i2;
+        this.g = i3;
+        this.h = iArr;
+        this.i = treeMap;
     }
 }

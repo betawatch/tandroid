@@ -1,11 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public interface dia {
-    void H();
+public final /* synthetic */ class dia implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uka b;
+    public final /* synthetic */ int c;
 
-    b8 K(String str);
+    public /* synthetic */ dia(uka ukaVar, int i, byte b) {
+        this.a = b;
+        this.b = ukaVar;
+        this.c = i;
+    }
 
-    b8 Z(int i, Runnable runnable, String str, boolean z, boolean z2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        uka ukaVar = this.b;
+        switch (b) {
+            case 0:
+                ukaVar.h.scrollBy(0, i);
+                break;
+            case 1:
+                ukaVar.h.scrollBy(0, i);
+                break;
+            default:
+                ukaVar.h.scrollBy(0, i);
+                break;
+        }
+    }
 }

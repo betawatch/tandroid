@@ -1,150 +1,26 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import j$.util.function.BiFunction$-CC;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class y01 implements noc {
-    public Object a = b11.p;
-    public va1 b;
-    public final /* synthetic */ z01 c;
+public final /* synthetic */ class y01 implements BiFunction {
+    public final /* synthetic */ byte a;
 
-    public y01(z01 z01Var) {
-        this.c = z01Var;
+    public final /* synthetic */ BiFunction andThen(Function function) {
+        byte b = this.a;
+        return BiFunction$-CC.$default$andThen(this, function);
     }
 
-    @Override // noc
-    public final void a(hz9 hz9Var, int i) {
-        va1 va1Var = this.b;
-        if (va1Var != null) {
-            va1Var.a(hz9Var, i);
+    @Override // java.util.function.BiFunction
+    public final Object apply(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
+            default:
+                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
         }
-    }
-
-    public final Object b(om4 om4Var) {
-        qj1 qj1Var;
-        qj1 qj1Var2;
-        Object obj = this.a;
-        boolean z = true;
-        if (obj == b11.p || obj == b11.l) {
-            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = z01.f;
-            z01 z01Var = this.c;
-            qj1 qj1Var3 = (qj1) atomicReferenceFieldUpdater.get(z01Var);
-            while (true) {
-                if (z01Var.s()) {
-                    this.a = b11.l;
-                    Throwable k = z01Var.k();
-                    if (k != null) {
-                        int i = lqa.a;
-                        throw k;
-                    }
-                    z = false;
-                } else {
-                    long andIncrement = z01.c.getAndIncrement(z01Var);
-                    long j = b11.b;
-                    long j2 = andIncrement / j;
-                    int i2 = (int) (andIncrement % j);
-                    if (qj1Var3.d != j2) {
-                        qj1 h = z01Var.h(j2, qj1Var3);
-                        if (h != null) {
-                            qj1Var = h;
-                        } else {
-                            continue;
-                        }
-                    } else {
-                        qj1Var = qj1Var3;
-                    }
-                    Object C = z01Var.C(qj1Var, i2, andIncrement, null);
-                    ow5 ow5Var = b11.m;
-                    if (C == ow5Var) {
-                        grb.i("unreachable");
-                        return null;
-                    }
-                    ow5 ow5Var2 = b11.o;
-                    if (C == ow5Var2) {
-                        if (andIncrement < z01Var.o()) {
-                            qj1Var.b();
-                        }
-                        qj1Var3 = qj1Var;
-                    } else {
-                        if (C == b11.n) {
-                            va1 a = yud.a(xpe.a(om4Var));
-                            try {
-                                this.b = a;
-                                Object C2 = z01Var.C(qj1Var, i2, andIncrement, this);
-                                if (C2 == ow5Var) {
-                                    a(qj1Var, i2);
-                                } else {
-                                    if (C2 == ow5Var2) {
-                                        if (andIncrement < z01Var.o()) {
-                                            qj1Var.b();
-                                        }
-                                        qj1 qj1Var4 = (qj1) z01.f.get(z01Var);
-                                        while (true) {
-                                            if (z01Var.s()) {
-                                                va1 va1Var = this.b;
-                                                va1Var.getClass();
-                                                this.b = null;
-                                                this.a = b11.l;
-                                                Throwable k2 = z01Var.k();
-                                                if (k2 == null) {
-                                                    va1Var.resumeWith(Boolean.FALSE);
-                                                } else {
-                                                    va1Var.resumeWith(new ge9(k2));
-                                                }
-                                            } else {
-                                                long andIncrement2 = z01.c.getAndIncrement(z01Var);
-                                                long j3 = b11.b;
-                                                long j4 = andIncrement2 / j3;
-                                                int i3 = (int) (andIncrement2 % j3);
-                                                if (qj1Var4.d != j4) {
-                                                    qj1 h2 = z01Var.h(j4, qj1Var4);
-                                                    if (h2 != null) {
-                                                        qj1Var2 = h2;
-                                                    } else {
-                                                        continue;
-                                                    }
-                                                } else {
-                                                    qj1Var2 = qj1Var4;
-                                                }
-                                                C2 = z01Var.C(qj1Var2, i3, andIncrement2, this);
-                                                qj1 qj1Var5 = qj1Var2;
-                                                if (C2 == b11.m) {
-                                                    a(qj1Var5, i3);
-                                                    break;
-                                                }
-                                                if (C2 == b11.o) {
-                                                    if (andIncrement2 < z01Var.o()) {
-                                                        qj1Var5.b();
-                                                    }
-                                                    qj1Var4 = qj1Var5;
-                                                } else {
-                                                    if (C2 == b11.n) {
-                                                        throw new IllegalStateException("unexpected");
-                                                    }
-                                                    qj1Var5.b();
-                                                }
-                                            }
-                                        }
-                                    } else {
-                                        qj1Var.b();
-                                    }
-                                    this.a = C2;
-                                    this.b = null;
-                                    a.A(Boolean.TRUE, null);
-                                }
-                                return a.q();
-                            } catch (Throwable th) {
-                                a.z();
-                                throw th;
-                            }
-                        }
-                        qj1Var.b();
-                        this.a = C;
-                    }
-                }
-            }
-        }
-        return Boolean.valueOf(z);
     }
 }

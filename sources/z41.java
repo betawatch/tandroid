@@ -1,65 +1,32 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.SpannableString;
-import android.text.style.ReplacementSpan;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class z41 extends ReplacementSpan {
-    public final vnb a;
-    public final Paint b = new Paint(1);
-    public final pkb c;
-    public final Runnable d;
-    public v41 e;
-    public Integer f;
+public final /* synthetic */ class z41 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g51 b;
 
-    public z41(String str, Runnable runnable, vnb vnbVar) {
-        this.a = vnbVar;
-        this.d = runnable;
-        this.c = new pkb(str, 12.0f, null);
+    public /* synthetic */ z41(g51 g51Var, byte b) {
+        this.a = b;
+        this.b = g51Var;
     }
 
-    public static SpannableString b(String str, Runnable runnable, vnb vnbVar, Integer num) {
-        SpannableString spannableString = new SpannableString("btn");
-        z41 z41Var = new z41(str, runnable, vnbVar);
-        spannableString.setSpan(z41Var, 0, spannableString.length(), 33);
-        z41Var.f = num;
-        return spannableString;
-    }
-
-    public final int a() {
-        return (int) (this.c.c + hl.L(14.0f));
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float N = hl.N(17.0f);
-        float f2 = (i3 + i5) / 2.0f;
-        RectF rectF = hl.P;
-        float f3 = N / 2.0f;
-        rectF.set(f, f2 - f3, a() + f, f2 + f3);
-        v41 v41Var = this.e;
-        float a = v41Var == null ? 1.0f : v41Var.a(0.025f);
-        canvas.save();
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        Integer num = this.f;
-        int intValue = num != null ? num.intValue() : aob.v0(aob.Fi, this.a);
-        int p1 = aob.p1(0.15f, intValue);
-        Paint paint2 = this.b;
-        paint2.setColor(p1);
-        canvas.drawRoundRect(rectF, f3, f3, paint2);
-        this.c.c(f + hl.L(7.0f), f2, 1.0f, intValue, canvas);
-        canvas.restore();
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        g51 g51Var = this.b;
+        switch (b) {
+            case 0:
+                g51Var.j0();
+                break;
+            case 1:
+                g51Var.n0();
+                break;
+            default:
+                z41 z41Var = g51Var.e;
+                hm.r(z41Var);
+                hm.d3(z41Var, 5000L);
+                break;
         }
-        return a();
     }
 }

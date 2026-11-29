@@ -1,70 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import android.widget.AdapterView;
+import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class l96 extends FrameLayout {
-    public final i96 a;
-    public final de0 b;
-    public final rb0 c;
-    public final ImageView d;
-    public final j96 e;
-    public n96 f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class l96 implements AdapterView.OnItemSelectedListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public l96(Context context) {
-        super(context);
-        iye.a(this);
-        i96 i96Var = new i96(this, context);
-        this.a = i96Var;
-        i96Var.setOrientation(0);
-        addView(i96Var, tre.d(-2, -2.0f, jn7.D1, 0.0f, 0.0f, 6.0f, 0.0f));
-        this.c = new rb0((vnb) null);
-        de0 de0Var = new de0(context);
-        this.b = de0Var;
-        de0Var.setRoundRadius(hl.L(11.0f));
-        i96Var.addView(de0Var, tre.q(22, 22, 0.0f, 51, 3, 2, 7, 2));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setVisibility(8);
-        i96Var.addView(imageView, tre.t(18, 18, 19, 0, 0, 3, 0));
-        j96 j96Var = new j96(context);
-        this.e = j96Var;
-        j96Var.setLines(1);
-        j96Var.setSingleLine();
-        j96Var.setTextColor(-1);
-        j96Var.setTextSize(1, 14.0f);
-        j96Var.setTypeface(hl.o());
-        i96Var.addView(j96Var, tre.t(-2, -2, 16, 0, 0, 7, 0));
+    public /* synthetic */ l96(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public void set(n96 n96Var) {
-        this.f = n96Var;
-        long j = n96Var.b;
-        int i = yac.t0;
-        de0 de0Var = this.b;
-        rb0 rb0Var = this.c;
-        if (j >= 0) {
-            TLRPC.User X1 = uc7.s1(i).X1(Long.valueOf(n96Var.b));
-            rb0Var.q(X1);
-            de0Var.f(X1, rb0Var);
-        } else {
-            TLRPC.Chat M0 = uc7.s1(i).M0(Long.valueOf(-n96Var.b));
-            rb0Var.p(M0);
-            de0Var.f(M0, rb0Var);
+    @Override // android.widget.AdapterView.OnItemSelectedListener
+    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
+        dt3 dt3Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (i != -1 && (dt3Var = ((q96) obj).c) != null) {
+                    dt3Var.setListSelectionHidden(false);
+                    break;
+                }
+                break;
+            default:
+                ((SearchView) obj).n(i);
+                break;
         }
-        int i2 = n96Var.e;
-        ImageView imageView = this.d;
-        if (i2 > 0) {
-            imageView.setImageDrawable(new ee1(getContext(), n96Var.e));
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(8);
-        }
-        this.e.setText(wf3.k(yac.t0, n96Var.b));
-        this.a.invalidate();
+    }
+
+    @Override // android.widget.AdapterView.OnItemSelectedListener
+    public final void onNothingSelected(AdapterView adapterView) {
+        byte b = this.a;
+    }
+
+    private final void a(AdapterView adapterView) {
+    }
+
+    private final void b(AdapterView adapterView) {
     }
 }

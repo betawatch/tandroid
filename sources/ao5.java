@@ -1,124 +1,96 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import java.io.Closeable;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
+import java.util.ArrayDeque;
+import java.util.concurrent.Future;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ao5 {
-    public float a;
-    public float b;
-    public float c;
-    public boolean e;
-    public final coc f;
-    public final coc g;
-    public ValueAnimator j;
-    public int k;
-    public float d = 0.0f;
-    public boolean h = false;
-    public float i = 1.0f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ao5 implements Closeable {
+    public final URL a;
+    public volatile Future b;
+    public Task c;
 
-    public ao5(int i, int i2, int i3, int i4) {
-        coc cocVar = new coc(i4 - 1);
-        this.f = cocVar;
-        coc cocVar2 = new coc(i4);
-        this.g = cocVar2;
-        cocVar.a = i;
-        cocVar.b = i2;
-        cocVar2.a = i - i3;
-        cocVar2.b = i2 - i3;
-        cocVar.b();
-        cocVar2.b();
-        cocVar.d.setColor(-1);
-        cocVar.d.setAlpha(20);
-        cocVar2.d.setColor(-1);
-        cocVar2.d.setAlpha(36);
+    public ao5(URL url) {
+        this.a = url;
     }
 
-    public final void a(Canvas canvas, float f, float f2, View view) {
-        coc cocVar = this.f;
-        Paint paint = cocVar.d;
-        float f3 = (this.a * 0.4f) + 0.8f;
-        if (this.e || this.d != 0.0f) {
-            canvas.save();
-            float interpolation = k43.f.getInterpolation(this.d) * f3;
-            canvas.scale(interpolation, interpolation, f, f2);
-            cocVar.g(this.a, this.i);
-            cocVar.a(f, f2, canvas, paint);
-            float f4 = this.a;
-            float f5 = this.i;
-            coc cocVar2 = this.g;
-            cocVar2.g(f4, f5);
-            cocVar2.a(f, f2, canvas, paint);
-            canvas.restore();
+    public final Bitmap a() {
+        byte[] a;
+        boolean isLoggable = Log.isLoggable("FirebaseMessaging", 4);
+        URL url = this.a;
+        if (isLoggable) {
+            Log.i("FirebaseMessaging", "Starting download of: " + url);
         }
-        if (this.h && this.k == 0) {
-            return;
+        URLConnection openConnection = url.openConnection();
+        if (openConnection.getContentLength() > 1048576) {
+            et3.d("Content-Length exceeds max size of 1048576");
+            return null;
         }
-        int i = this.k;
-        if (i != 0) {
-            this.k = i - 1;
-        }
-        if (this.d != 0.0f) {
-            view.invalidate();
-        }
-    }
-
-    public final void b(double d) {
-        float f = ((float) d) / 80.0f;
-        float f2 = 0.0f;
-        if (!this.e) {
-            f = 0.0f;
-        }
-        if (f > 1.0f) {
-            f2 = 1.0f;
-        } else if (f >= 0.0f) {
-            f2 = f;
-        }
-        this.b = f2;
-        this.c = (f2 - this.a) / 200.0f;
-    }
-
-    public final void c() {
-        float f = this.b;
-        float f2 = this.a;
-        if (f != f2) {
-            float f3 = this.c;
-            float f4 = (16.0f * f3) + f2;
-            this.a = f4;
-            if (f3 > 0.0f) {
-                if (f4 > f) {
-                    this.a = f;
+        InputStream inputStream = openConnection.getInputStream();
+        try {
+            i61 i61Var = new i61(inputStream);
+            ArrayDeque arrayDeque = new ArrayDeque(20);
+            int i = 128;
+            int i2 = 0;
+            loop0: while (true) {
+                if (i2 < 2147483639) {
+                    int min = Math.min(i, 2147483639 - i2);
+                    byte[] bArr = new byte[min];
+                    arrayDeque.add(bArr);
+                    int i3 = 0;
+                    while (i3 < min) {
+                        int read = i61Var.read(bArr, i3, min - i3);
+                        if (read == -1) {
+                            a = cyd.a(arrayDeque, i2);
+                            break loop0;
+                        }
+                        i3 += read;
+                        i2 += read;
+                    }
+                    long j = i * (i < 4096 ? 4 : 2);
+                    i = j > 2147483647L ? ConnectionsManager.DEFAULT_DATACENTER_ID : j < -2147483648L ? TLObject.FLAG_31 : (int) j;
+                } else {
+                    if (i61Var.read() != -1) {
+                        throw new OutOfMemoryError("input is too large to fit in a byte array");
+                    }
+                    a = cyd.a(arrayDeque, 2147483639);
                 }
-            } else if (f4 < f) {
-                this.a = f;
             }
-        }
-        boolean z = this.e;
-        if (z) {
-            float f5 = this.d;
-            if (f5 != 1.0f) {
-                float f6 = f5 + 0.045714285f;
-                this.d = f6;
-                if (f6 > 1.0f) {
-                    this.d = 1.0f;
-                    return;
-                }
-                return;
+            if (inputStream != null) {
+                inputStream.close();
             }
-        }
-        if (z) {
-            return;
-        }
-        float f7 = this.d;
-        if (f7 != 0.0f) {
-            float f8 = f7 - 0.045714285f;
-            this.d = f8;
-            if (f8 < 0.0f) {
-                this.d = 0.0f;
+            if (Log.isLoggable("FirebaseMessaging", 2)) {
+                Log.v("FirebaseMessaging", "Downloaded " + a.length + " bytes from " + url);
             }
+            if (a.length > 1048576) {
+                et3.d("Image exceeds max size of 1048576");
+                return null;
+            }
+            Bitmap decodeByteArray = BitmapFactory.decodeByteArray(a, 0, a.length);
+            if (decodeByteArray == null) {
+                bh.f(url, "Failed to decode image: ");
+                return null;
+            }
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "Successfully downloaded image: " + url);
+            }
+            return decodeByteArray;
+        } finally {
         }
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        this.b.cancel(true);
     }
 }

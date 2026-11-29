@@ -1,65 +1,15 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.drawable.Drawable;
-import android.window.OnBackInvokedCallback;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vo implements OnBackInvokedCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public abstract class vo {
+    public static final DecelerateInterpolator a = new DecelerateInterpolator();
 
-    public /* synthetic */ vo(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    public final void onBackInvoked() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((cp) obj).r();
-                break;
-            case 1:
-                ((sr4) obj).invoke();
-                break;
-            case 2:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.d9;
-                Activity activity = photoViewer.E;
-                if (!(activity instanceof LaunchActivity)) {
-                    if (photoViewer.V0()) {
-                        photoViewer.A(true, false);
-                        break;
-                    }
-                } else {
-                    ((LaunchActivity) activity).onBackPressed();
-                    break;
-                }
-                break;
-            case 3:
-                ((sbb) obj).K();
-                break;
-            case 4:
-                lcb lcbVar = (lcb) obj;
-                LaunchActivity launchActivity = LaunchActivity.H1;
-                if (launchActivity == null) {
-                    lcbVar.p();
-                    break;
-                } else {
-                    launchActivity.onBackPressed();
-                    break;
-                }
-            case 5:
-                ((Runnable) obj).run();
-                break;
-            default:
-                ((xjc) obj).run();
-                break;
-        }
+    static {
+        new DecelerateInterpolator(1.78f);
+        new OvershootInterpolator(3.2f);
     }
 }

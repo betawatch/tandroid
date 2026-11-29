@@ -1,38 +1,121 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.MotionEvent;
 import android.view.View;
-import java.io.Serializable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class un2 implements ncc, occ, nr7, cf7 {
-    public final /* synthetic */ xn2 a;
+public final class un2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public byte c;
+    public int d;
+    public final /* synthetic */ zn2 e;
 
-    public /* synthetic */ un2(xn2 xn2Var) {
-        this.a = xn2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public un2(zn2 zn2Var, Context context) {
+        super(context);
+        this.e = zn2Var;
+        this.a = new Paint(1);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(hm.L(3.0f));
     }
 
-    @Override // cf7
-    public final void A(boolean z) {
-        xn2 xn2Var = this.a;
-        xn2Var.finishFragment();
-        xn2Var.getNotificationCenter().k(jn7.K2, Long.valueOf(-xn2Var.c), null, xn2Var.J, Boolean.valueOf(z));
+    public final void a() {
+        int argb;
+        int argb2;
+        byte b = this.c;
+        zn2 zn2Var = this.e;
+        if (b != 1) {
+            int i = zn2Var.p1;
+            if (b != 2) {
+                argb = Color.argb(op7.d4, 0, Color.green(i), Color.blue(zn2Var.p1));
+                argb2 = Color.argb(op7.d4, op7.d4, Color.green(zn2Var.p1), Color.blue(zn2Var.p1));
+            } else {
+                argb = Color.argb(op7.d4, Color.red(i), Color.green(zn2Var.p1), 0);
+                argb2 = Color.argb(op7.d4, Color.red(zn2Var.p1), Color.green(zn2Var.p1), op7.d4);
+            }
+        } else {
+            argb = Color.argb(op7.d4, Color.red(zn2Var.p1), 0, Color.blue(zn2Var.p1));
+            argb2 = Color.argb(op7.d4, Color.red(zn2Var.p1), op7.d4, Color.blue(zn2Var.p1));
+        }
+        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{argb, argb2}, (float[]) null, Shader.TileMode.CLAMP));
     }
 
-    @Override // nr7
-    public final l2d S(View view, l2d l2dVar) {
-        mq5 f = l2dVar.a.f(519);
-        this.a.e.setPadding(0, f.b, 0, f.d);
-        return l2d.b;
+    public final void b(float f) {
+        int argb;
+        float L = hm.L(6.0f);
+        float a = owe.a(((f - L) + (hm.L(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (L * 2.0f)), 0.0f, 1.0f);
+        byte b = this.c;
+        zn2 zn2Var = this.e;
+        if (b != 1) {
+            int i = zn2Var.p1;
+            argb = b != 2 ? Color.argb(op7.d4, (int) (a * 255.0f), Color.green(i), Color.blue(zn2Var.p1)) : Color.argb(op7.d4, Color.red(i), Color.green(zn2Var.p1), (int) (a * 255.0f));
+        } else {
+            argb = Color.argb(op7.d4, Color.red(zn2Var.p1), (int) (a * 255.0f), Color.blue(zn2Var.p1));
+        }
+        zn2Var.F0(co2.p(argb, Color.alpha(zn2Var.p1)), 4);
+        invalidate();
     }
 
-    @Override // occ
-    public final Boolean e(b8c b8cVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.c0(b8cVar, view));
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int green;
+        super.onDraw(canvas);
+        float height = getHeight() / 2.0f;
+        float L = hm.L(6.0f);
+        RectF rectF = hm.P;
+        rectF.set(L, height - L, getWidth() - L, height + L);
+        canvas.drawRoundRect(rectF, hm.L(16.0f), hm.L(16.0f), this.a);
+        byte b = this.c;
+        zn2 zn2Var = this.e;
+        if (b != 1) {
+            int i = zn2Var.p1;
+            green = b != 2 ? Color.red(i) : Color.blue(i);
+        } else {
+            green = Color.green(zn2Var.p1);
+        }
+        float f = green / 255.0f;
+        float L2 = hm.L(13.0f);
+        Paint paint = this.b;
+        float strokeWidth = L2 - (paint.getStrokeWidth() / 2.0f);
+        float max = Math.max(L + strokeWidth, (((getWidth() - (2.0f * L)) * f) + L) - strokeWidth);
+        canvas.drawCircle(max, height, L2, paint);
+        nx7.C1(max, height, strokeWidth, this.d, canvas);
     }
 
-    @Override // ncc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.b0((b8c) obj);
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 0) {
+            if (actionMasked == 1) {
+                b(motionEvent.getX());
+                getParent().requestDisallowInterceptTouchEvent(false);
+            } else if (actionMasked != 2) {
+                if (actionMasked == 3) {
+                    getParent().requestDisallowInterceptTouchEvent(false);
+                }
+            }
+            return true;
+        }
+        getParent().requestDisallowInterceptTouchEvent(true);
+        b(motionEvent.getX());
+        return true;
     }
 }

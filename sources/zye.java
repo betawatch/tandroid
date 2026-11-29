@@ -1,18 +1,35 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
+import j$.util.DesugarCollections;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
 public abstract class zye {
-    public static ArrayList a(zob zobVar, int... iArr) {
-        ArrayList arrayList = new ArrayList(iArr.length);
-        for (int i : iArr) {
-            arrayList.add(new apb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, zobVar, i));
+    public static final jze a = new jze();
+    public static final xze b = new xze();
+
+    public abstract void a(nve nveVar, nve nveVar2, long j);
+
+    public void b(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) j8f.l(obj, j);
+        if (list instanceof eze) {
+            unmodifiableList = ((eze) list).zze();
+        } else {
+            if (jze.c.isAssignableFrom(list.getClass())) {
+                return;
+            }
+            if ((list instanceof y3f) && (list instanceof kxe)) {
+                kxe kxeVar = (kxe) list;
+                if (kxeVar.zza()) {
+                    kxeVar.zzb();
+                    return;
+                }
+                return;
+            }
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        return arrayList;
+        j8f.d(j, obj, unmodifiableList);
     }
 }

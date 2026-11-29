@@ -1,77 +1,267 @@
 // default package
 
-import android.text.Editable;
-import android.text.Selection;
-import android.text.Spannable;
-import android.text.TextWatcher;
-import android.widget.EditText;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class bz3 implements TextWatcher {
-    public final EditText a;
-    public az3 b;
-    public boolean c = true;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class bz3 implements vx2 {
+    public final /* synthetic */ qz3 a;
 
-    public bz3(EditText editText) {
-        this.a = editText;
+    public bz3(qz3 qz3Var) {
+        this.a = qz3Var;
     }
 
-    public static void a(EditText editText, int i) {
-        int length;
-        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
-            Editable editableText = editText.getEditableText();
-            int selectionStart = Selection.getSelectionStart(editableText);
-            int selectionEnd = Selection.getSelectionEnd(editableText);
-            gx3 a = gx3.a();
-            if (editableText == null) {
-                length = 0;
-            } else {
-                a.getClass();
-                length = editableText.length();
-            }
-            a.e(0, length, editableText);
-            if (selectionStart < 0) {
-                if (selectionEnd >= 0) {
-                    Selection.setSelection(editableText, selectionEnd);
-                }
-            } else if (selectionEnd >= 0) {
-                Selection.setSelection(editableText, selectionStart, selectionEnd);
-            } else {
-                Selection.setSelection(editableText, selectionStart);
-            }
+    @Override // vx2
+    public final void A(TLRPC.Document document) {
+        qz3 qz3Var = this.a;
+        e eVar = qz3Var.m1;
+        if (eVar instanceof zv1) {
+            ((zv1) eVar).yb(document);
+        }
+        qz3Var.H0();
+        qz3Var.dismiss();
+    }
+
+    @Override // vx2
+    public final boolean B() {
+        return false;
+    }
+
+    @Override // vx2
+    public final boolean D(TLRPC.Document document) {
+        return aec.h(aec.t0).p() && s67.H2(document);
+    }
+
+    @Override // vx2
+    public final String F(boolean z) {
+        return null;
+    }
+
+    @Override // vx2
+    public final void H(TLRPC.Document document) {
+        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(s67.U(document));
+        valueOf.setSpan(new hn(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
+        if (hm.g(valueOf)) {
+            qz3 qz3Var = this.a;
+            new d41((FrameLayout) qz3Var.b, qz3Var.J0).i(nd6.M0(2131751117, null)).j();
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        EditText editText = this.a;
-        if (editText.isInEditMode() || !this.c || gx3.j == null || i2 > i3 || !(charSequence instanceof Spannable)) {
+    @Override // vx2
+    public final boolean I() {
+        return false;
+    }
+
+    @Override // vx2
+    public final bw5 J(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override // vx2
+    public final boolean M() {
+        return false;
+    }
+
+    @Override // vx2
+    public final boolean R(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // vx2
+    public final Boolean T(TLRPC.Document document) {
+        TLRPC.User f;
+        if (!aec.h(aec.t0).p() || !s67.H2(document) || (f = aec.h(aec.t0).f()) == null) {
+            return null;
+        }
+        Long i = nec.i(f);
+        return Boolean.valueOf(document != null && (i == null || i.longValue() != document.id));
+    }
+
+    @Override // vx2
+    public final boolean U() {
+        return true;
+    }
+
+    @Override // vx2
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // vx2
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // vx2
+    public final boolean c() {
+        e eVar = this.a.m1;
+        if (eVar instanceof zv1) {
+            return ((zv1) eVar).X7();
+        }
+        return false;
+    }
+
+    @Override // vx2
+    public final TLRPC.TL_messageMediaPoll d() {
+        return null;
+    }
+
+    @Override // vx2
+    public final boolean e(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // vx2
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // vx2
+    public final TLRPC.PollAnswer g() {
+        return null;
+    }
+
+    @Override // vx2
+    public final boolean h() {
+        return true;
+    }
+
+    @Override // vx2
+    public final boolean i() {
+        return false;
+    }
+
+    @Override // vx2
+    public final boolean j(int i) {
+        e eVar = this.a.m1;
+        if (!(eVar instanceof zv1) || !((zv1) eVar).N4()) {
+            return false;
+        }
+        if (aec.h(aec.t0).p()) {
+            return true;
+        }
+        return ((zv1) eVar).i() != null && nec.D(((zv1) eVar).i());
+    }
+
+    @Override // vx2
+    public final boolean o() {
+        return false;
+    }
+
+    @Override // vx2
+    public final void t(TLRPC.Document document) {
+        TLRPC.EmojiStatus emojiStatus;
+        if (document == null) {
+            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
+        } else {
+            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+            tL_emojiStatus.document_id = document.id;
+            emojiStatus = tL_emojiStatus;
+        }
+        TLRPC.User f = aec.h(aec.t0).f();
+        Object tL_emojiStatusEmpty = f == null ? new TLRPC.TL_emojiStatusEmpty() : f.emoji_status;
+        qz3 qz3Var = this.a;
+        ye7.t1(qz3Var.a).w5(emojiStatus, null);
+        lx3 lx3Var = new lx3(this, tL_emojiStatusEmpty, (byte) 1);
+        if (document != null) {
+            new d41((FrameLayout) qz3Var.b, qz3Var.J0).r(document, nd6.M0(2131745241, null), nd6.M0(2131743508, null), lx3Var).j();
             return;
         }
-        int b = gx3.a().b();
-        if (b != 0) {
-            if (b == 1) {
-                gx3.a().e(i, i3 + i, (Spannable) charSequence);
-                return;
-            } else if (b != 3) {
-                return;
-            }
-        }
-        gx3 a = gx3.a();
-        az3 az3Var = this.b;
-        if (az3Var == null) {
-            az3Var = new az3(editText);
-            this.b = az3Var;
-        }
-        a.f(az3Var);
+        n31 n31Var = new n31(qz3Var.getContext(), qz3Var.J0);
+        n31Var.b.setText(nd6.M0(2131745982, null));
+        n31Var.a.setImageResource(R.drawable.msg_settings_premium);
+        t31 t31Var = new t31(qz3Var.J0, qz3Var.getContext(), true);
+        t31Var.b = lx3Var;
+        n31Var.setButton(t31Var);
+        v31.f((FrameLayout) qz3Var.b, n31Var, 1500).j();
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
+    @Override // vx2
+    public final boolean v() {
+        return true;
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // vx2
+    public final s67 y() {
+        return null;
+    }
+
+    @Override // vx2
+    public final boolean z() {
+        return false;
+    }
+
+    @Override // vx2
+    public final void N() {
+    }
+
+    @Override // vx2
+    public final void P() {
+    }
+
+    @Override // vx2
+    public final void q() {
+    }
+
+    @Override // vx2
+    public final void r() {
+    }
+
+    @Override // vx2
+    public final void E(TLRPC.Document document) {
+    }
+
+    @Override // vx2
+    public final void K(caa caaVar) {
+    }
+
+    @Override // vx2
+    public final void S(String str) {
+    }
+
+    @Override // vx2
+    public final void l(String str) {
+    }
+
+    @Override // vx2
+    public final void n(TLRPC.Document document) {
+    }
+
+    @Override // vx2
+    public final void p(TLRPC.Document document) {
+    }
+
+    @Override // vx2
+    public final void x(String str) {
+    }
+
+    @Override // vx2
+    public final void L(Object obj, Object obj2) {
+    }
+
+    @Override // vx2
+    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override // vx2
+    public final void u(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override // vx2
+    public final void m(CharSequence charSequence, String str, ox1 ox1Var) {
+    }
+
+    @Override // vx2
+    public final void w(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override // vx2
+    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

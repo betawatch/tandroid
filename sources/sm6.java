@@ -1,32 +1,68 @@
 // default package
 
-import android.text.TextUtils;
+import java.util.AbstractMap;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class sm6 {
-    public final String a;
-    public final boolean b;
-    public final boolean c;
+public final class sm6 extends AbstractMap {
+    public final Map a;
+    public final rm6 b;
 
-    public sm6(String str, boolean z, boolean z2) {
-        this.a = str;
-        this.b = z;
-        this.c = z2;
+    public sm6(Map map, rm6 rm6Var) {
+        map.getClass();
+        this.a = map;
+        this.b = rm6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || obj.getClass() != sm6.class) {
-            return false;
-        }
-        sm6 sm6Var = (sm6) obj;
-        return TextUtils.equals(this.a, sm6Var.a) && this.b == sm6Var.b && this.c == sm6Var.c;
+    @Override // java.util.AbstractMap, java.util.Map
+    public final void clear() {
+        this.a.clear();
     }
 
-    public final int hashCode() {
-        return ((bs2.j(31, 31, this.a) + (this.b ? 1231 : 1237)) * 31) + (this.c ? 1231 : 1237);
+    @Override // java.util.AbstractMap, java.util.Map
+    public final boolean containsKey(Object obj) {
+        return this.a.containsKey(obj);
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Set entrySet() {
+        return new c3(this, (byte) 1);
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Object get(Object obj) {
+        Map map = this.a;
+        Object obj2 = map.get(obj);
+        if (obj2 != null || map.containsKey(obj)) {
+            return this.b.e(obj, obj2);
+        }
+        return null;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Set keySet() {
+        return this.a.keySet();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Object remove(Object obj) {
+        Map map = this.a;
+        if (map.containsKey(obj)) {
+            return this.b.e(obj, map.remove(obj));
+        }
+        return null;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final int size() {
+        return this.a.size();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Collection values() {
+        return new q3((AbstractMap) this, (byte) 3);
     }
 }

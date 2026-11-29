@@ -1,68 +1,68 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class i24 implements Runnable {
-    public String a;
-    public int b;
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final HashMap f = new HashMap();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList n = new ArrayList();
-    public final ArrayList r = new ArrayList(0);
-    public final ArrayList s = new ArrayList(0);
-    public final LongSparseArray w = new LongSparseArray(0);
-    public final /* synthetic */ j24 x;
+public final class i24 extends FrameLayout implements tqb {
+    public int a;
+    public boolean b;
+    public final FrameLayout c;
+    public final /* synthetic */ t34 d;
 
-    public i24(j24 j24Var) {
-        this.x = j24Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i24(t34 t34Var, Context context) {
+        super(context);
+        this.d = t34Var;
+        zrb zrbVar = asb.a;
+        jo joVar = new jo(getContext(), false, false, false);
+        joVar.b(0.3f, 250L, r53.h);
+        joVar.setTextSize(hm.L(14.0f));
+        joVar.setTypeface(hm.o());
+        int i = brb.Ji;
+        wqb wqbVar = t34Var.a2;
+        asb.U(joVar, i, wqbVar);
+        joVar.setGravity(17);
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.c = frameLayout;
+        frameLayout.setBackground(sqb.e(t34Var.x(brb.Fi), 8.0f));
+        frameLayout.addView(joVar, dve.e(-1, -2, 17));
+        addView(frameLayout, dve.c(-1.0f, -1));
+        an8 an8Var = new an8(wqbVar, getContext(), false);
+        an8Var.setIcon(R.raw.unlock_icon);
+        addView(an8Var, dve.c(-1.0f, -1));
     }
 
-    public final void a(Runnable runnable, boolean z) {
-        String[] F0 = hl.F0();
-        ls6.d0(this.x.R.d1).b2(false, F0.length == 0 ? "" : F0[0], this.a, new e52((Object) this, z, (Object) runnable, (byte) 1), z);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(hm.L(6.0f), hm.L(11.0f), hm.L(6.0f), hm.L(11.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + hm.L(44.0f), TLObject.FLAG_30));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        j24 j24Var = this.x;
-        o24 o24Var = j24Var.R;
-        if (TextUtils.isEmpty(j24Var.O)) {
-            j79 adapter = o24Var.E0.getAdapter();
-            g24 g24Var = o24Var.z0;
-            if (adapter != g24Var) {
-                o24Var.E0.setAdapter(g24Var);
+    @Override // tqb
+    public final void updateColors() {
+        try {
+            int x = this.d.x(brb.Fi);
+            FrameLayout frameLayout = this.c;
+            if (frameLayout != null && (x != this.a || this.b != brb.I.o())) {
+                this.b = brb.I.o();
+                this.a = x;
+                brb.F1(frameLayout.getBackground(), x, false);
+                brb.F1(frameLayout.getBackground(), sqb.b(x), true);
+                frameLayout.invalidate();
             }
-            j24Var.f();
-            return;
+            invalidate();
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
-        byte b = 1;
-        int i = j24Var.N + 1;
-        j24Var.N = i;
-        this.b = i;
-        this.a = j24Var.O;
-        j24Var.E = false;
-        this.c.clear();
-        this.d.clear();
-        this.e.clear();
-        this.f.clear();
-        this.h.clear();
-        this.r.clear();
-        this.s.clear();
-        this.w.clear();
-        o24Var.H0.d(true);
-        if ("premium".equalsIgnoreCase(this.a)) {
-            Utilities.B(new vz3(this, b), new h24(this, b));
-        } else {
-            Utilities.B(new vz3(this, b), new h24(this, (byte) 2), new h24(this, (byte) 3), new h24(this, (byte) 4), new h24(this, (byte) 5), new h24(this, (byte) 6), new h24(this, (byte) 7));
-        }
+    }
+
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

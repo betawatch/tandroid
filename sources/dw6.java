@@ -1,66 +1,18 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$ControllerCallback;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class dw6 {
-    public static final dw6 c = new dw6(new Bundle(), null);
-    public final Bundle a;
-    public List b;
+public final class dw6 extends MediaRouter2$ControllerCallback {
+    public final /* synthetic */ iw6 a;
 
-    public dw6(Bundle bundle, ArrayList arrayList) {
-        this.a = bundle;
-        this.b = arrayList;
+    public dw6(iw6 iw6Var) {
+        this.a = iw6Var;
     }
 
-    public static dw6 b(Bundle bundle) {
-        if (bundle != null) {
-            return new dw6(bundle, null);
-        }
-        return null;
-    }
-
-    public final void a() {
-        if (this.b == null) {
-            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
-            this.b = stringArrayList;
-            if (stringArrayList == null || stringArrayList.isEmpty()) {
-                this.b = Collections.EMPTY_LIST;
-            }
-        }
-    }
-
-    public final ArrayList c() {
-        a();
-        return new ArrayList(this.b);
-    }
-
-    public final boolean d() {
-        a();
-        return this.b.isEmpty();
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof dw6)) {
-            return false;
-        }
-        dw6 dw6Var = (dw6) obj;
-        a();
-        dw6Var.a();
-        return this.b.equals(dw6Var.b);
-    }
-
-    public final int hashCode() {
-        a();
-        return this.b.hashCode();
-    }
-
-    public final String toString() {
-        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
+    public final void onControllerUpdated(MediaRouter2.RoutingController routingController) {
+        this.a.r(routingController);
     }
 }

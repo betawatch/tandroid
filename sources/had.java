@@ -1,13 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class had {
-    public final byte a;
-    public final long b = System.currentTimeMillis();
-    public long c;
+    public final y96 a;
+    public final da4[] b;
+    public final boolean c;
+    public final short d;
+    public final /* synthetic */ yb9 e;
 
-    public had(e00 e00Var) {
-        this.a = e00Var.a;
+    /* JADX WARN: Multi-variable type inference failed */
+    public had(yb9 yb9Var, y96 y96Var, da4[] da4VarArr, boolean z, int i) {
+        this.e = yb9Var;
+        this.a = y96Var;
+        this.b = da4VarArr;
+        this.c = z;
+        this.d = i;
     }
 }

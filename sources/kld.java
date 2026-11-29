@@ -1,57 +1,34 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.util.Log;
 
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class kld extends c4 {
-    public static final Parcelable.Creator<kld> CREATOR = new zkd((byte) 18);
-    public final boolean a;
-    public final long b;
-    public final long c;
+public final /* synthetic */ class kld implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yld b;
 
-    public kld(long j, long j2, boolean z) {
-        this.a = z;
-        this.b = j;
-        this.c = j2;
+    public /* synthetic */ kld(yld yldVar, byte b) {
+        this.a = b;
+        this.b = yldVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yld yldVar = this.b;
+        switch (b) {
+            case 0:
+                hg6 hg6Var = yld.i;
+                Log.i(hg6Var.a, hg6Var.d("transfer with type = %d has timed out", Integer.valueOf(yldVar.e)));
+                yldVar.b(101);
+                break;
+            default:
+                obd obdVar = new obd((Object) yldVar, (byte) 3);
+                uca ucaVar = yldVar.f;
+                hze.h(ucaVar);
+                ucaVar.a(obdVar);
+                break;
         }
-        if (obj instanceof kld) {
-            kld kldVar = (kld) obj;
-            if (this.a == kldVar.a && this.b == kldVar.b && this.c == kldVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("CollectForDebugParcelable[skipPersistentStorage: ");
-        sb.append(this.a);
-        sb.append(",collectForDebugStartTimeMillis: ");
-        sb.append(this.b);
-        sb.append(",collectForDebugExpiryTimeMillis: ");
-        return qu6.p(sb, this.c, "]");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        bye.q(parcel, 2, 8);
-        parcel.writeLong(this.c);
-        bye.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        bye.s(parcel, r);
     }
 }

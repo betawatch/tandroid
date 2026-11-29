@@ -1,124 +1,75 @@
 // default package
 
-import android.os.Handler;
-import android.os.SystemClock;
-import android.view.Choreographer;
-import java.util.ArrayList;
+import java.util.Map;
+import java.util.function.ToIntFunction;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class nn implements Choreographer.FrameCallback {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nn implements ToIntFunction {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
 
-    public /* synthetic */ nn(Object obj, byte b) {
+    public /* synthetic */ nn(byte b) {
         this.a = b;
-        this.b = obj;
     }
 
-    @Override // android.view.Choreographer.FrameCallback
-    public final void doFrame(long j) {
-        boolean z;
-        float f;
-        boolean z2;
+    @Override // java.util.function.ToIntFunction
+    public final int applyAsInt(Object obj) {
         switch (this.a) {
             case 0:
-                on onVar = (on) ((wz4) ((rx6) this.b).b).a;
-                long uptimeMillis = SystemClock.uptimeMillis();
-                ArrayList arrayList = onVar.b;
-                long uptimeMillis2 = SystemClock.uptimeMillis();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    vpa vpaVar = (vpa) arrayList.get(i);
-                    if (vpaVar != null) {
-                        vla vlaVar = onVar.a;
-                        Long l = (Long) vlaVar.get(vpaVar);
-                        if (l != null) {
-                            if (l.longValue() < uptimeMillis2) {
-                                vlaVar.remove(vpaVar);
-                            }
-                        }
-                        long j2 = vpaVar.i;
-                        if (j2 == 0) {
-                            vpaVar.i = uptimeMillis;
-                            vpaVar.g(vpaVar.b);
-                        } else {
-                            long j3 = uptimeMillis - j2;
-                            vpaVar.i = uptimeMillis;
-                            float f2 = vpaVar.n;
-                            wpa wpaVar = vpaVar.m;
-                            if (f2 != Float.MAX_VALUE) {
-                                double d = wpaVar.i;
-                                z = true;
-                                long j4 = j3 / 2;
-                                s1 c = wpaVar.c(vpaVar.b, vpaVar.a, j4);
-                                wpa wpaVar2 = vpaVar.m;
-                                wpaVar2.i = vpaVar.n;
-                                vpaVar.n = Float.MAX_VALUE;
-                                s1 c2 = wpaVar2.c(c.a, c.b, j4);
-                                f = c2.a;
-                                vpaVar.b = f;
-                                vpaVar.a = c2.b;
-                            } else {
-                                z = true;
-                                s1 c3 = wpaVar.c(vpaVar.b, vpaVar.a, j3);
-                                f = c3.a;
-                                vpaVar.b = f;
-                                vpaVar.a = c3.b;
-                            }
-                            float max = Math.max(f, vpaVar.h);
-                            vpaVar.b = max;
-                            vpaVar.b = Math.min(max, vpaVar.g);
-                            float f3 = vpaVar.a;
-                            wpa wpaVar3 = vpaVar.m;
-                            if (Math.abs(f3) >= wpaVar3.e || Math.abs(r9 - ((float) wpaVar3.i)) >= wpaVar3.d) {
-                                z2 = false;
-                            } else {
-                                vpaVar.b = (float) vpaVar.m.i;
-                                vpaVar.a = 0.0f;
-                                z2 = z;
-                            }
-                            float min = Math.min(vpaVar.b, vpaVar.g);
-                            vpaVar.b = min;
-                            float max2 = Math.max(min, vpaVar.h);
-                            vpaVar.b = max2;
-                            vpaVar.g(max2);
-                            if (z2) {
-                                vpaVar.e(false);
-                            }
-                        }
-                    }
-                }
-                if (onVar.e) {
-                    for (int size = arrayList.size() - 1; size >= 0; size--) {
-                        if (arrayList.get(size) == null) {
-                            arrayList.remove(size);
-                        }
-                    }
-                    onVar.e = false;
-                }
-                if (arrayList.size() > 0) {
-                    rx6 rx6Var = onVar.d;
-                    if (rx6Var == null) {
-                        rx6Var = new rx6(onVar.c);
-                        onVar.d = rx6Var;
-                    }
-                    ((Choreographer) rx6Var.c).postFrameCallback((nn) rx6Var.d);
-                    break;
-                }
-                break;
+                return ((on) obj).d;
+            case 1:
+                return ((on) obj).e;
+            case 2:
+                return ((dl0) obj).a;
+            case 3:
+                return ((s67) obj).e1();
+            case 4:
+                return -((TLRPC.TL_forumTopic) obj).top_message;
+            case 5:
+                return ((cx4) obj).e.bid_date;
+            case 6:
+                return ((String) ((Map.Entry) obj).getKey()).hashCode();
+            case 7:
+                dk5 dk5Var = (dk5) obj;
+                return dk5Var.d - dk5Var.b;
+            case 8:
+                return Integer.parseInt((String) obj);
+            case 9:
+                return ((TLRPC.Message) obj).id;
+            case 10:
+                return ((TLRPC.Message) obj).id;
+            case 11:
+                TLRPC.MessagePeerReaction messagePeerReaction = (TLRPC.MessagePeerReaction) obj;
+                int i = messagePeerReaction.date;
+                return (i <= 0 || messagePeerReaction.reaction != null) ? TLObject.FLAG_31 : -i;
+            case 12:
+                TLRPC.MessagePeerReaction messagePeerReaction2 = (TLRPC.MessagePeerReaction) obj;
+                int i2 = messagePeerReaction2.date;
+                return (i2 <= 0 || messagePeerReaction2.reaction != null) ? TLObject.FLAG_31 : -i2;
+            case 13:
+                return -((TL_stories.StoryView) obj).date;
+            case 14:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 15:
+                return ((TL_stars.StarGift) obj).birthday ? -1 : 0;
+            case 16:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 17:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 18:
+                return ((TL_stars.StarGift) obj).birthday ? -1 : 0;
+            case 19:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 20:
+                return ((TL_stories.StoryItem) obj).date;
+            case 21:
+                return -((TL_stories.StoryItem) b10.g(1, ((TL_stories.PeerStories) obj).stories)).date;
             default:
-                fnb fnbVar = ((hnb) this.b).a;
-                if (fnbVar != null) {
-                    Handler handler = fnbVar.getHandler();
-                    if (handler != null && fnbVar.b.get()) {
-                        handler.sendMessage(handler.obtainMessage(0));
-                    }
-                    if (((hnb) this.b).a.T) {
-                        Choreographer.getInstance().postFrameCallback(this);
-                        break;
-                    }
-                }
-                break;
+                return ((Integer) ((Object[]) obj)[1]).intValue();
         }
     }
 }

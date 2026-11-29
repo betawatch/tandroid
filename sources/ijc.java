@@ -1,56 +1,47 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ijc extends d4 {
-    public int f;
-    public int h;
-    public String n;
-    public final long[] r;
+public final class ijc {
+    public static final ijc d = new ijc(0, 0);
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final int b;
+    public final float c;
 
-    public ijc(String str) {
-        super(str);
-        this.n = "";
-        this.r = new long[3];
+    static {
+        String str = ifc.a;
+        e = "0";
+        f = "1";
+        g = "3";
     }
 
-    @Override // b2, qy0
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(d());
-        ByteBuffer allocate = ByteBuffer.allocate(78);
-        allocate.position(6);
-        aqe.d(1, allocate);
-        aqe.d(0, allocate);
-        aqe.d(0, allocate);
-        long[] jArr = this.r;
-        allocate.putInt((int) jArr[0]);
-        allocate.putInt((int) jArr[1]);
-        allocate.putInt((int) jArr[2]);
-        aqe.d(this.f, allocate);
-        aqe.d(this.h, allocate);
-        aqe.b(allocate, 72.0d);
-        aqe.b(allocate, 72.0d);
-        allocate.putInt(0);
-        aqe.d(1, allocate);
-        allocate.put((byte) (h2f.b(this.n) & jn7.d4));
-        allocate.put(h2f.a(this.n));
-        int b = h2f.b(this.n);
-        while (b < 31) {
-            b++;
-            allocate.put((byte) 0);
+    public ijc(float f2, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        aqe.d(24, allocate);
-        aqe.d(65535, allocate);
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        c(writableByteChannel);
+        if (obj instanceof ijc) {
+            ijc ijcVar = (ijc) obj;
+            if (this.a == ijcVar.a && this.b == ijcVar.b && this.c == ijcVar.c) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // b2, qy0
-    public final long getSize() {
-        long b = b();
-        return 78 + b + (b + 86 >= 4294967296L ? 16 : 8);
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.c) + ((((op7.t3 + this.a) * 31) + this.b) * 31);
+    }
+
+    public ijc(int i, int i2) {
+        this(1.0f, i, i2);
     }
 }

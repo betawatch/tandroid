@@ -1,82 +1,63 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.view.View;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ux1 implements View.OnKeyListener {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class ux1 extends h02 {
+    public final /* synthetic */ ChatActivityEnterView G;
 
-    public ux1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ux1(ChatActivityEnterView chatActivityEnterView, Activity activity) {
+        super(activity);
+        this.G = chatActivityEnterView;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x00d3, code lost:
-    
-        if (r7.getAction() != 0) goto L70;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x00d7, code lost:
-    
-        if (r4.O2 != null) goto L70;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:66:0x00d9, code lost:
-    
-        r4.E1();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x00dc, code lost:
-    
-        return true;
-     */
-    @Override // android.view.View.OnKeyListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        if (keyEvent != null) {
-            chatActivityEnterView.E0 = keyEvent.isShiftPressed();
-            chatActivityEnterView.D0 = keyEvent.isCtrlPressed();
+    @Override // h02, android.widget.ImageView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        ChatActivityEnterView chatActivityEnterView = this.G;
+        Paint paint = chatActivityEnterView.F2;
+        float[] fArr = chatActivityEnterView.f7;
+        float[] fArr2 = chatActivityEnterView.e7;
+        int i = ChatActivityEnterView.f8;
+        if (!chatActivityEnterView.r0()) {
+            super.onDraw(canvas);
+            if (getTag() == null || chatActivityEnterView.e2 == null || chatActivityEnterView.X0 || this.x || iu6.d0(chatActivityEnterView.R).v0[0].isEmpty() || paint == null) {
+                return;
+            }
+            canvas.drawCircle(hm.L(9.0f) + (getWidth() / 2), (getHeight() / 2) - hm.L(8.0f), hm.L(5.0f), paint);
+            return;
         }
-        if (i == 4 && !chatActivityEnterView.o3 && chatActivityEnterView.U0() && keyEvent.getAction() == 1) {
-            if (rw2.g0 != null && rw2.e().E) {
-                rw2.e().c();
-                return true;
-            }
-            if (chatActivityEnterView.U2 != 1 || chatActivityEnterView.b3 == null) {
-                if (keyEvent.getAction() == 1) {
-                    if (chatActivityEnterView.U2 == 1 && chatActivityEnterView.b3 != null) {
-                        uc7.s1(chatActivityEnterView.R).Y3.edit().putInt("hidekeyboard_" + chatActivityEnterView.F3, chatActivityEnterView.b3.e1()).commit();
-                    }
-                    if (chatActivityEnterView.G2 != 0) {
-                        chatActivityEnterView.Z1(0, true);
-                        my1 my1Var = chatActivityEnterView.V0;
-                        if (my1Var != null) {
-                            my1Var.r(true);
-                        }
-                        chatActivityEnterView.F0.requestFocus();
-                        return true;
-                    }
-                    if (chatActivityEnterView.o4) {
-                        chatActivityEnterView.a2(false, true, false, true);
-                        return true;
-                    }
-                    if (chatActivityEnterView.q4 == null) {
-                        if (chatActivityEnterView.b3 != null && chatActivityEnterView.U2 != 1 && TextUtils.isEmpty(chatActivityEnterView.F0.getTextToUse())) {
-                            chatActivityEnterView.i2(1, 1, true, true);
-                            return true;
-                        }
-                        chatActivityEnterView.i2(0, 0, true, false);
-                    }
-                }
-                return true;
-            }
-        } else if (i == 66 && !keyEvent.isShiftPressed()) {
-            if (chatActivityEnterView.q3) {
-            }
+        if (chatActivityEnterView.d7 == null) {
+            q49 q49Var = new q49(R.raw.chat_audio_record_delete_outline, hm.L(28.0f), hm.L(28.0f), false, null);
+            chatActivityEnterView.d7 = q49Var;
+            q49Var.E(true);
+            chatActivityEnterView.d7.p0 = false;
+            int J0 = chatActivityEnterView.J0(brb.Vf);
+            q49 q49Var2 = chatActivityEnterView.d7;
+            q49Var2.a0 = true;
+            q49Var2.L(J0, "Cup Grey");
+            chatActivityEnterView.d7.L(J0, "Box_Grey 2");
+            chatActivityEnterView.d7.L(J0, "Box Grey");
+            chatActivityEnterView.d7.j();
+            chatActivityEnterView.d7.M(this);
+            chatActivityEnterView.d7.O(true, 0.0f);
         }
-        return false;
+        q49 q49Var3 = chatActivityEnterView.d7;
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float scaleX = getScaleX() != 0.0f ? getScaleX() : 1.0f;
+        float scaleY = getScaleY() != 0.0f ? getScaleY() : 1.0f;
+        if (chatActivityEnterView.l0(chatActivityEnterView.a2, fArr2) && chatActivityEnterView.l0(this, fArr)) {
+            width = bq1.z(fArr2[0], fArr[0], scaleX, width);
+        }
+        float L = hm.L(14.0f) / scaleX;
+        float L2 = hm.L(14.0f) / scaleY;
+        q49Var3.setBounds(Math.round(width - L), Math.round(height - L2), Math.round(width + L), Math.round(height + L2));
+        q49Var3.draw(canvas);
     }
 }

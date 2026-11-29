@@ -1,70 +1,30 @@
 // default package
 
-import android.app.Dialog;
-import android.content.Context;
-import android.content.res.Configuration;
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public class pu6 extends tf3 {
-    public boolean B0 = false;
-    public ep C0;
-    public dw6 D0;
+public final class pu6 {
+    public static final String b;
+    public final Uri a;
 
-    public pu6() {
-        this.r0 = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
-        }
+    static {
+        String str = ifc.a;
+        b = "0";
     }
 
-    @Override // tf3
-    public final Dialog P() {
-        if (this.B0) {
-            lv6 lv6Var = new lv6(n());
-            this.C0 = lv6Var;
-            Q();
-            lv6Var.f(this.D0);
-        } else {
-            ou6 ou6Var = new ou6(n());
-            this.C0 = ou6Var;
-            Q();
-            ou6Var.h(this.D0);
-        }
-        return this.C0;
+    public pu6(tk3 tk3Var) {
+        this.a = (Uri) tk3Var.b;
     }
 
-    public final void Q() {
-        dw6 dw6Var = this.D0;
-        if (dw6Var == null) {
-            Bundle bundle = this.f;
-            if (bundle != null) {
-                dw6Var = dw6.b(bundle.getBundle("selector"));
-                this.D0 = dw6Var;
-            }
-            if (dw6Var == null) {
-                this.D0 = dw6.c;
-            }
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            return (obj instanceof pu6) && this.a.equals(((pu6) obj).a);
         }
+        return true;
     }
 
-    @Override // gp4, android.content.ComponentCallbacks
-    public final void onConfigurationChanged(Configuration configuration) {
-        this.V = true;
-        ep epVar = this.C0;
-        if (epVar == null) {
-            return;
-        }
-        if (!this.B0) {
-            ou6 ou6Var = (ou6) epVar;
-            ou6Var.getWindow().setLayout(mte.a(ou6Var.getContext()), -2);
-        } else {
-            lv6 lv6Var = (lv6) epVar;
-            Context context = lv6Var.n;
-            lv6Var.getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : mte.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
-        }
+    public final int hashCode() {
+        return this.a.hashCode() * 31;
     }
 }

@@ -1,82 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class gza extends LinearLayout {
-    public final int a;
-    public final vnb b;
-    public final de0 c;
-    public final ema d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public final TextView n;
-    public boolean r;
-    public boolean s;
+public final /* synthetic */ class gza implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e0b b;
 
-    public gza(int i, vnb vnbVar, Context context) {
-        super(context);
-        this.a = i;
-        this.b = vnbVar;
-        setOrientation(0);
-        de0 de0Var = new de0(context);
-        this.c = de0Var;
-        de0Var.setRoundRadius(hl.L(46.0f));
-        addView(de0Var, tre.q(46, 46, 0.0f, 19, 13, 0, 13, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, tre.q(-1, -2, 1.0f, 16, 0, 0, 0, 0));
-        ema emaVar = new ema(context);
-        this.d = emaVar;
-        int i2 = aob.G6;
-        yob.W(emaVar, i2, vnbVar);
-        emaVar.setTextSize(16);
-        emaVar.setTypeface(hl.o());
-        jn7.i(emaVar);
-        linearLayout.addView(emaVar, tre.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        yob.X(textView, i2, vnbVar);
-        textView.setTextSize(1, 13.0f);
-        textView.setVisibility(8);
-        TextView m = ik8.m(linearLayout, textView, tre.k(0.0f, 0.0f, 0.0f, 1.0f, -1, -2), context);
-        this.f = m;
-        int i3 = aob.z6;
-        yob.X(m, i3, vnbVar);
-        m.setTextSize(1, 14.0f);
-        linearLayout.addView(m, tre.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(1);
-        addView(linearLayout2, tre.q(-2, -2, 0.0f, 16, 0, 0, 18, 0));
-        TextView textView2 = new TextView(context);
-        this.h = textView2;
-        qd4.w(textView2, i2, vnbVar, 1, 16.0f);
-        textView2.setGravity(5);
-        TextView m2 = ik8.m(linearLayout2, textView2, tre.t(-1, -2, 5, 0, 0, 0, 1), context);
-        this.n = m2;
-        yob.X(m2, i3, vnbVar);
-        m2.setTextSize(1, 13.0f);
-        m2.setGravity(5);
-        linearLayout2.addView(m2, tre.t(-1, -2, 5, 0, 0, 0, 0));
+    public /* synthetic */ gza(e0b e0bVar, byte b) {
+        this.a = b;
+        this.b = e0bVar;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.s) {
-            canvas.drawRect(hl.L(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), aob.j0);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        e0b e0bVar = this.b;
+        switch (b) {
+            case 0:
+                hm.c3(new jya(e0bVar, tLObject, (byte) 1));
+                break;
+            case 1:
+                hm.c3(new jya(e0bVar, tLObject, (byte) 2));
+                break;
+            case 2:
+                hm.c3(new jya(e0bVar, tLObject, (byte) 3));
+                break;
+            case 3:
+                hm.c3(new jya(e0bVar, tLObject, (byte) 4));
+                break;
+            default:
+                hm.c3(new jya(e0bVar, tLObject, (byte) 0));
+                break;
         }
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(this.r ? 68.0f : 58.0f), TLObject.FLAG_30));
     }
 }

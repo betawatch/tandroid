@@ -1,24 +1,44 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class n5b implements RequestDelegate {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ pcc b;
-    public final /* synthetic */ c6b c;
-
-    public n5b(c6b c6bVar, long j, pcc pccVar) {
-        this.c = c6bVar;
-        this.a = j;
-        this.b = pccVar;
+public final class n5b extends b81 {
+    @Override // b81
+    public final void e(int i, Object obj, kfc kfcVar) {
+        nh7.a0(i).a.c(new p59(i, obj, kfcVar, (byte) 16));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        hl.c3(new z09((Object) this, (Object) tLObject, this.a, (Object) this.b, (byte) 12));
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // b81
+    public final void f(int i, Object obj, long j, a81 a81Var) {
+        TLRPC.TL_messages_getEmojiGroups tL_messages_getEmojiGroups;
+        Integer num = (Integer) obj;
+        byte b = 2;
+        if (num.intValue() == 1) {
+            TLRPC.TL_messages_getEmojiStatusGroups tL_messages_getEmojiStatusGroups = new TLRPC.TL_messages_getEmojiStatusGroups();
+            tL_messages_getEmojiStatusGroups.hash = (int) j;
+            tL_messages_getEmojiGroups = tL_messages_getEmojiStatusGroups;
+        } else if (num.intValue() == 2) {
+            TLRPC.TL_messages_getEmojiProfilePhotoGroups tL_messages_getEmojiProfilePhotoGroups = new TLRPC.TL_messages_getEmojiProfilePhotoGroups();
+            tL_messages_getEmojiProfilePhotoGroups.hash = (int) j;
+            tL_messages_getEmojiGroups = tL_messages_getEmojiProfilePhotoGroups;
+        } else if (num.intValue() == 3) {
+            TLRPC.TL_messages_getEmojiStickerGroups tL_messages_getEmojiStickerGroups = new TLRPC.TL_messages_getEmojiStickerGroups();
+            tL_messages_getEmojiStickerGroups.hash = (int) j;
+            tL_messages_getEmojiGroups = tL_messages_getEmojiStickerGroups;
+        } else {
+            TLRPC.TL_messages_getEmojiGroups tL_messages_getEmojiGroups2 = new TLRPC.TL_messages_getEmojiGroups();
+            tL_messages_getEmojiGroups2.hash = (int) j;
+            tL_messages_getEmojiGroups = tL_messages_getEmojiGroups2;
+        }
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getEmojiGroups, new vd7(a81Var, b));
+    }
+
+    @Override // b81
+    public final void g(int i, Object obj, Object obj2) {
+        nh7.a0(i).a.c(new p59(i, obj2, obj, (byte) 17));
     }
 }

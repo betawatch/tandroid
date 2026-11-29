@@ -1,26 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.media.MediaDescription;
+import android.media.session.MediaSession;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kz6 implements pz6, ot2 {
-    public final /* synthetic */ bn2 a;
-
-    public /* synthetic */ kz6(bn2 bn2Var) {
-        this.a = bn2Var;
+public abstract class kz6 {
+    public static MediaSession.QueueItem a(MediaDescription mediaDescription, long j) {
+        return new MediaSession.QueueItem(mediaDescription, j);
     }
 
-    @Override // ot2
-    public final void accept(Object obj) {
-        this.a.e((og8) obj);
+    public static MediaDescription b(MediaSession.QueueItem queueItem) {
+        return queueItem.getDescription();
     }
 
-    @Override // pz6
-    public final Object j(yx6 yx6Var, xw6 xw6Var, int i) {
-        Object obj = this.a.g;
-        obj.getClass();
-        sjf sjfVar = yx6Var.e;
-        yx6Var.q(xw6Var);
-        sjfVar.getClass();
-        return fne.c(new gaa(-6));
+    public static long c(MediaSession.QueueItem queueItem) {
+        return queueItem.getQueueId();
     }
 }

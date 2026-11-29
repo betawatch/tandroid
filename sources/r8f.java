@@ -1,15 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class r8f {
-    public final Long a;
-    public final daf b;
-    public final Boolean c;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 
-    public /* synthetic */ r8f(htd htdVar) {
-        this.a = (Long) htdVar.b;
-        this.b = (daf) htdVar.c;
-        this.c = (Boolean) htdVar.d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class r8f {
+    public static boolean a(yda ydaVar, Collection collection) {
+        collection.getClass();
+        if (collection instanceof nld) {
+            collection = ((nld) collection).zza();
+        }
+        boolean z = false;
+        if (!(collection instanceof Set) || collection.size() <= ydaVar.size()) {
+            Iterator it = collection.iterator();
+            while (it.hasNext()) {
+                z |= ydaVar.remove(it.next());
+            }
+            return z;
+        }
+        Iterator<E> it2 = ydaVar.iterator();
+        while (it2.hasNext()) {
+            if (collection.contains(it2.next())) {
+                it2.remove();
+                z = true;
+            }
+        }
+        return z;
     }
 }

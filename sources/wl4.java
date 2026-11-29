@@ -1,65 +1,129 @@
 // default package
 
-import android.app.Activity;
+import android.animation.ValueAnimator;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class wl4 extends ViewGroup {
-    public final /* synthetic */ xl4 a;
+public final class wl4 extends View {
+    public int E;
+    public int F;
+    public RectF G;
+    public float H;
+    public ValueAnimator I;
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public String d;
+    public TextPaint e;
+    public Paint f;
+    public Paint h;
+    public Paint n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wl4(xl4 xl4Var, Activity activity) {
-        super(activity);
-        this.a = xl4Var;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        xl4 xl4Var = this.a;
-        boolean z = xl4Var.d;
-        if (z && aob.k3 != null) {
-            int L = z ? hl.L(3.0f) : 0;
-            aob.k3.setAlpha(jn7.d4);
-            aob.k3.setBounds(L - hl.L(2.0f), L - hl.L(1.0f), hl.L(2.0f) + (xl4Var.A - L), hl.L(2.0f) + (xl4Var.B - L));
-            aob.k3.draw(canvas);
-            Paint paint = aob.S1;
-            if (paint != null) {
-                paint.setColor(aob.w0(null, aob.ra, false));
-                canvas.drawCircle(xl4Var.A / 2.0f, xl4Var.B / 2.0f, ((r2 - (L << 1)) / 2.0f) - hl.L(0.5f), aob.S1);
-            }
+    public final void a(boolean z, boolean z2) {
+        this.b = z;
+        if (!this.a || !z2) {
+            this.H = z ? 1.0f : 0.0f;
+            return;
         }
-        super.dispatchDraw(canvas);
+        ValueAnimator valueAnimator = this.I;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.I.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.H, z ? 1.0f : 0.0f);
+        this.I = ofFloat;
+        ofFloat.addUpdateListener(new ah4(this, (byte) 3));
+        this.I.setDuration(300L);
+        this.I.start();
     }
 
     @Override // android.view.View
     public final void draw(Canvas canvas) {
-        if (this.a.d) {
-            super.draw(canvas);
-            return;
-        }
-        canvas.save();
-        canvas.scale(r0.A / r0.k.getWidth(), r0.B / r0.k.getHeight());
+        float f;
+        Canvas canvas2;
+        int i = this.x;
+        RectF rectF = this.G;
+        Paint paint = this.h;
+        Paint paint2 = this.n;
+        Paint paint3 = this.f;
+        TextPaint textPaint = this.e;
         super.draw(canvas);
-        canvas.restore();
+        float f2 = this.H;
+        if (f2 <= 0.5f) {
+            f = f2 / 0.5f;
+            paint3.setColor(Color.rgb(Color.red(this.r) + ((int) ((Color.red(this.s) - Color.red(this.r)) * f)), Color.green(this.r) + ((int) ((Color.green(this.s) - Color.green(this.r)) * f)), Color.blue(this.r) + ((int) ((Color.blue(this.s) - Color.blue(this.r)) * f))));
+            textPaint.setColor(Color.rgb(Color.red(this.s) + ((int) ((Color.red(this.w) - Color.red(this.s)) * f)), Color.green(this.s) + ((int) ((Color.green(this.w) - Color.green(this.s)) * f)), Color.blue(this.s) + ((int) ((Color.blue(this.w) - Color.blue(this.s)) * f))));
+        } else {
+            textPaint.setColor(this.w);
+            paint3.setColor(this.s);
+            f = 1.0f;
+        }
+        int measuredHeight = getMeasuredHeight() >> 1;
+        paint.setColor(this.s);
+        canvas.drawRoundRect(rectF, i / 2.0f, i / 2.0f, paint3);
+        canvas.drawRoundRect(rectF, i / 2.0f, i / 2.0f, paint);
+        String str = this.d;
+        if (str != null) {
+            canvas.drawText(str, (f * this.E) + (getMeasuredWidth() >> 1), (textPaint.getTextSize() * 0.35f) + measuredHeight, textPaint);
+        }
+        float f3 = 2.0f - (this.H / 0.5f);
+        canvas.save();
+        canvas.scale(0.9f, 0.9f, hm.N(7.0f), measuredHeight);
+        canvas.translate(hm.L(12.0f), measuredHeight - hm.L(9.0f));
+        if (this.H > 0.5f) {
+            paint2.setColor(this.w);
+            float f4 = 1.0f - f3;
+            canvas2 = canvas;
+            canvas2.drawLine(hm.N(7.0f), (int) hm.N(13.0f), (int) (hm.N(7.0f) - (hm.L(4.0f) * f4)), (int) (hm.N(13.0f) - (hm.L(4.0f) * f4)), paint2);
+            canvas2.drawLine((int) hm.N(7.0f), (int) hm.N(13.0f), (int) ((hm.L(8.0f) * f4) + hm.N(7.0f)), (int) (hm.N(13.0f) - (hm.L(8.0f) * f4)), paint2);
+        } else {
+            canvas2 = canvas;
+        }
+        canvas2.restore();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        xl4 xl4Var = this.a;
-        int L = xl4Var.d ? hl.L(3.0f) : 0;
-        xl4Var.k.layout(L, L, xl4Var.A - L, xl4Var.B - L);
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a = true;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a = false;
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        xl4 xl4Var = this.a;
-        int L = (xl4Var.d ? hl.L(3.0f) : 0) << 1;
-        xl4Var.k.measure(View.MeasureSpec.makeMeasureSpec(xl4Var.A - L, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(xl4Var.B - L, TLObject.FLAG_30));
+        Paint paint = this.h;
+        RectF rectF = this.G;
+        int i3 = this.F;
+        String str = this.d;
+        setMeasuredDimension((str == null ? 0 : (int) this.e.measureText(str)) + (this.y << 1) + (i3 << 1), hm.L(4.0f) + this.x);
+        if (getMeasuredWidth() != 0) {
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            rectF.inset((paint.getStrokeWidth() / 2.0f) + i3, (paint.getStrokeWidth() / 2.0f) + i3);
+        }
+    }
+
+    public void setChecked(boolean z) {
+        a(z, true);
+    }
+
+    public void setText(String str) {
+        this.d = str;
+        requestLayout();
     }
 }

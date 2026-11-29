@@ -1,16 +1,19 @@
 // default package
 
-import java.nio.ByteBuffer;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class yye {
-    public final vf7 a(xf7 xf7Var) {
-        ByteBuffer byteBuffer = xf7Var.c;
-        byteBuffer.getClass();
-        yve.f(byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0);
-        return b(xf7Var, byteBuffer);
+public final class yye implements et7 {
+    public static final yye a = new yye();
+
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)));
     }
 
-    public abstract vf7 b(xf7 xf7Var, ByteBuffer byteBuffer);
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

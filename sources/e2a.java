@@ -1,16 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class e2a implements d2a {
-    public final Object a;
+public final class e2a {
+    public final long a;
+    public final long b;
 
-    public final Object a() {
-        if (yid.b == null) {
-            yid.b = new w30();
+    public e2a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        synchronized (yid.a) {
+        if (obj != null && e2a.class == obj.getClass()) {
+            e2a e2aVar = (e2a) obj;
+            if (this.a == e2aVar.a && this.b == e2aVar.b) {
+                return true;
+            }
         }
-        throw new IllegalStateException("Must call PhenotypeContext.setContext() first");
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

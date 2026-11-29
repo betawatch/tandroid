@@ -1,41 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class nfe extends ljf {
-    private static final nfe zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private nee zzi;
-    private int zzj;
+public final class nfe implements et7 {
+    public static final nfe a = new nfe();
 
     static {
-        nfe nfeVar = new nfe();
-        zzb = nfeVar;
-        ljf.e(nfe.class, nfeVar);
+        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)));
     }
 
-    @Override // ljf
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i2 == 2) {
-            return new ilf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002\u0004င\u0003\u0005ဉ\u0004\u0006᠌\u0005", new Object[]{"zzd", "zze", "zzf", qf5.h, "zzg", "zzh", "zzi", "zzj", rj2.h});
-        }
-        if (i2 == 3) {
-            return new nfe();
-        }
-        if (i2 == 4) {
-            return new lde(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        throw null;
     }
 }

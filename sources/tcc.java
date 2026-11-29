@@ -1,25 +1,23 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.regex.Pattern;
+import java.nio.ByteBuffer;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class tcc {
-    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
-    public static tcc c;
-    public final sae a;
+public final class tcc extends tg0 {
+    public ByteBuffer d;
 
-    public tcc(sae saeVar) {
-        this.a = saeVar;
+    static {
+        Logger.getLogger(tcc.class.getName());
     }
 
-    public final boolean a(ia0 ia0Var) {
-        if (TextUtils.isEmpty(ia0Var.c)) {
-            return true;
-        }
-        long j = ia0Var.f + ia0Var.e;
-        this.a.getClass();
-        return j < (System.currentTimeMillis() / 1000) + 3600;
+    @Override // tg0
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
+    }
+
+    public final String toString() {
+        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
     }
 }

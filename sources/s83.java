@@ -1,54 +1,28 @@
 // default package
 
-import android.text.TextUtils;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class s83 extends ka {
-    public final int c;
-    public final int d;
-    public final int e;
-    public final CharSequence f;
-    public final String g;
-    public final int h;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public class s83 extends IOException {
+    public final int a;
 
-    public s83(int i, int i2, int i3, int i4, CharSequence charSequence, String str) {
-        super(2, false);
-        this.h = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = charSequence;
-        this.g = str;
+    public s83(int i) {
+        this.a = i;
     }
 
-    public static s83 b(CharSequence charSequence, String str) {
-        return new s83(-1, 0, 0, 0, charSequence, str);
+    public s83(Exception exc, int i) {
+        super(exc);
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof s83)) {
-            return false;
-        }
-        s83 s83Var = (s83) obj;
-        CharSequence charSequence = s83Var.f;
-        int i = s83Var.a;
-        int i2 = this.a;
-        if (i != i2) {
-            return false;
-        }
-        CharSequence charSequence2 = this.f;
-        if (i2 == 1 || i2 == 4 || i2 == 3 || i2 == 5) {
-            return TextUtils.equals(charSequence2, charSequence);
-        }
-        if (i2 == 2) {
-            return s83Var.h == this.h && TextUtils.equals(charSequence2, charSequence) && s83Var.d == this.d && s83Var.e == this.e && s83Var.c == this.c;
-        }
-        return true;
+    public s83(String str, int i) {
+        super(str);
+        this.a = i;
     }
 
-    public s83(int i, String str) {
-        super(i, false);
-        this.f = str;
+    public s83(String str, Exception exc, int i) {
+        super(str, exc);
+        this.a = i;
     }
 }

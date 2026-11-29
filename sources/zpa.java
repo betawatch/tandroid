@@ -1,31 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class zpa {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final int k;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-    public zpa(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-        this.g = i7;
-        this.h = i8;
-        this.i = i9;
-        this.j = i10;
-        this.k = i11;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class zpa extends FrameLayout {
+    public final upa a;
+    public final View b;
+
+    public zpa(Context context, wqb wqbVar) {
+        super(context);
+        View view = new View(context);
+        this.b = view;
+        addView(view, dve.o(-1, -1));
+        asb.h(brb.h5, wqbVar, view);
+        upa upaVar = new upa(context, wqbVar);
+        this.a = upaVar;
+        addView(upaVar, dve.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+        asb.Z(this, getContext(), R.drawable.greydivider_top, brb.b7);
+    }
+
+    public void setCallBack(tpa tpaVar) {
+        this.a.setCallback(tpaVar);
     }
 }

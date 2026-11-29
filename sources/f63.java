@@ -1,66 +1,42 @@
 // default package
 
-import java.io.IOException;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class f63 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l63 b;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class f63 implements la6 {
-    public final /* synthetic */ i63 a;
-
-    public /* synthetic */ f63(i63 i63Var) {
-        this.a = i63Var;
+    public /* synthetic */ f63(l63 l63Var, byte b) {
+        this.a = b;
+        this.b = l63Var;
     }
 
-    public final void a() {
-        long j;
-        i63 i63Var = this.a;
-        synchronized (rhd.b) {
-            j = rhd.c ? rhd.d : -9223372036854775807L;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        l63 l63Var = this.b;
+        switch (b) {
+            case 0:
+                l63Var.a.invalidate();
+                break;
+            default:
+                su suVar = l63Var.c;
+                if (suVar.getParent() != null) {
+                    if (l63Var.d) {
+                        hm.B2(suVar);
+                    } else {
+                        try {
+                            l63Var.b.removeView(suVar);
+                        } catch (Exception unused) {
+                        }
+                    }
+                    aj8 aj8Var = l63Var.q;
+                    if (aj8Var != null) {
+                        aj8Var.run();
+                        break;
+                    }
+                }
+                break;
         }
-        i63Var.N = j;
-        i63Var.z(true);
-    }
-
-    @Override // la6
-    public final ma6 c2(oa6 oa6Var, long j, long j2, IOException iOException, int i) {
-        jy7 jy7Var = (jy7) oa6Var;
-        i63 i63Var = this.a;
-        lp lpVar = i63Var.r;
-        ia6 ia6Var = new ia6(jy7Var.a, jy7Var.b, j);
-        b2b b2bVar = jy7Var.d;
-        ia6Var.d = b2bVar.c;
-        ia6Var.e = b2bVar.d;
-        ia6Var.f = j2;
-        ia6Var.g = b2bVar.b;
-        lpVar.s(new ja6(ia6Var), jy7Var.c, iOException, true);
-        i63Var.n.getClass();
-        i63Var.y(iOException);
-        return rx6.y;
-    }
-
-    @Override // la6
-    public final void f(oa6 oa6Var, long j, long j2, boolean z) {
-        this.a.x((jy7) oa6Var, j, j2);
-    }
-
-    @Override // la6
-    public final void f0(oa6 oa6Var, long j, long j2) {
-        jy7 jy7Var = (jy7) oa6Var;
-        i63 i63Var = this.a;
-        ia6 ia6Var = new ia6(jy7Var.a, jy7Var.b, j);
-        b2b b2bVar = jy7Var.d;
-        ia6Var.d = b2bVar.c;
-        ia6Var.e = b2bVar.d;
-        ia6Var.f = j2;
-        ia6Var.g = b2bVar.b;
-        ja6 ja6Var = new ja6(ia6Var);
-        i63Var.n.getClass();
-        i63Var.r.p(ja6Var, jy7Var.c);
-        i63Var.N = ((Long) jy7Var.f).longValue() - j;
-        i63Var.z(true);
-    }
-
-    @Override // la6
-    public final void R0(oa6 oa6Var, long j, long j2, int i) {
     }
 }

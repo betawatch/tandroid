@@ -1,89 +1,75 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class m68 {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public final ColorDrawable f;
-    public final fp g = new fp((byte) 1);
-    public final RectF h = new RectF();
-    public final RectF i = new RectF();
-    public final RectF j = new RectF();
-    public final RectF k = new RectF();
-    public final Paint l = new Paint();
-    public final Drawable m;
-    public final Drawable n;
-    public final Drawable o;
-    public final Drawable p;
-    public final Drawable q;
-    public final Drawable r;
-    public final Drawable s;
-    public final b29 t;
-    public final b29 u;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class m68 extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public int b;
+    public final Object c;
 
-    public m68(Context context) {
-        this.m = context.getDrawable(R.drawable.media_share);
-        this.o = context.getDrawable(R.drawable.media_like);
-        this.n = context.getDrawable(R.drawable.media_repost);
-        Drawable drawable = context.getDrawable(R.drawable.media_like_active);
-        this.p = drawable;
-        drawable.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
-        this.q = context.getDrawable(R.drawable.media_more);
-        this.r = context.getDrawable(R.drawable.menu_stream_pip);
-        this.s = context.getDrawable(R.drawable.msg_delete);
-        this.u = new b29(R.raw.media_mute_unmute, hl.L(28.0f), hl.L(28.0f), true, null);
-        b29 b29Var = new b29(R.raw.media_mute_unmute, hl.L(28.0f), hl.L(28.0f), true, null);
-        this.t = b29Var;
-        b29Var.I(20, false, true);
-        b29Var.stop();
+    public m68(int i) {
+        this.a = (byte) 1;
         Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(1442840575);
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        paint2.setColor(-1);
-        int o = vm2.o(-16777216, jn7.m1);
-        this.d = context.getDrawable(R.drawable.shadow_story_top);
-        this.e = context.getDrawable(R.drawable.shadow_story_bottom);
-        Paint paint3 = new Paint();
-        this.c = paint3;
-        paint3.setColor(o);
-        this.f = new ColorDrawable(vm2.f(0.1f, -16777216, -1));
+        this.c = paint;
+        this.b = i;
+        paint.setColor(brb.p1(0.3f, brb.w0(null, brb.ee, false)));
     }
 
-    public final void a(boolean z, boolean z2) {
-        b29 b29Var = this.u;
-        if (!z2) {
-            b29Var.I(z ? 20 : 0, false, false);
-            b29Var.K(z ? 20 : 0);
-            return;
+    public final void a(int i) {
+        j68 j68Var = (j68) this.c;
+        if (j68Var != null) {
+            j68Var.a = i / 2.0f;
+            j68Var.d();
+            this.b = i;
         }
-        if (z) {
-            if (b29Var.b0 > 20) {
-                b29Var.I(0, false, false);
-            }
-            b29Var.K(20);
-            b29Var.start();
-            return;
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                j68 j68Var = (j68) obj;
+                if (j68Var != null) {
+                    int i6 = (i3 + i5) / 2;
+                    int i7 = this.b;
+                    j68Var.setBounds((int) (hm.L(3.0f) + f), i6 - this.b, (int) (f + hm.L(5.0f) + i7), i6 + i7);
+                    j68Var.draw(canvas);
+                    break;
+                }
+                break;
+            default:
+                float L = ((i3 + i5) / 2.0f) + hm.L(1.33f);
+                float L2 = hm.L(6.66f);
+                RectF rectF = hm.P;
+                float f2 = L2 / 2.0f;
+                rectF.set(f, L - f2, this.b + f, L + f2);
+                Paint paint2 = (Paint) obj;
+                paint2.setColor(brb.p1(0.3f, brb.w0(null, brb.ee, false)));
+                canvas.drawRoundRect(rectF, f2, f2, paint2);
+                break;
         }
-        int i = b29Var.b0;
-        if (i == 0 || i >= 43) {
-            return;
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return hm.L(3.0f) + hm.L(3.0f) + this.b;
+            default:
+                return this.b;
         }
-        b29Var.K(43);
-        b29Var.start();
+    }
+
+    public m68(boolean z, int i, int i2) {
+        this.a = (byte) 0;
+        this.b = hm.L(21.0f);
+        this.c = z ? j68.c(i, i2) : j68.a(i, i2);
     }
 }

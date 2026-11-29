@@ -1,39 +1,71 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
+import android.text.TextUtils;
 import android.view.MotionEvent;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ij3 extends fg4 {
-    public final /* synthetic */ uj3 I0;
+public final class ij3 extends ChatActivityEnterView {
+    public final /* synthetic */ bl3 g8;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ij3(uj3 uj3Var, Context context, vnb vnbVar) {
-        super(context, vnbVar);
-        this.I0 = uj3Var;
+    public ij3(bl3 bl3Var, Activity activity, uk3 uk3Var) {
+        super(activity, uk3Var, null, false, null);
+        this.g8 = bl3Var;
     }
 
-    @Override // fg4
-    public final void g() {
-        uj3 uj3Var = this.I0;
-        if (uj3Var.getMessagesController().M3()) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int i;
+        if (motionEvent.getAction() == 0) {
+            bl3 bl3Var = this.g8;
+            Activity parentActivity = bl3Var.getParentActivity();
+            i = ((e) bl3Var).classGuid;
+            hm.V2(parentActivity, i);
         }
-        try {
-            performHapticFeedback(3, 1);
-        } catch (Exception unused) {
-        }
-        v21 J = d31.b0(uj3Var).J(R.raw.filter_reorder, hl.S2(ob6.a0(null, null, 2131748698, ob6.M0(2131750772, null))), ob6.M0(2131746762, null), 5000, false, new zg3(this, (byte) 7));
-        J.k(true);
-        uj3Var.q3 = J;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        this.I0.p3 = false;
-        return super.onInterceptTouchEvent(motionEvent);
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final int getMessagesCount() {
+        bl3 bl3Var = this.g8;
+        int i = bl3Var.U0;
+        ij3 ij3Var = bl3Var.D1;
+        return Math.max(1, i + (!TextUtils.isEmpty(ij3Var == null ? "" : ij3Var.getFieldText()) ? 1 : 0));
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final long getStarsPrice() {
+        bl3 bl3Var = this.g8;
+        ArrayList arrayList = bl3Var.K2;
+        if (arrayList == null) {
+            return 0L;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        long j = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            long longValue = ((Long) obj).longValue();
+            long N1 = bl3Var.getMessagesController().N1(longValue);
+            if (N1 <= 0 && longValue > 0) {
+                N1 = fh3.j(bl3Var.getMessagesController().Q2(longValue));
+            }
+            j += N1;
+        }
+        return j;
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void h1(float f) {
+        bl3 bl3Var = this.g8;
+        bl3Var.A1.setInputBubbleHeight(f);
+        bl3Var.O2();
+        bl3Var.P2();
     }
 }

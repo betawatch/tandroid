@@ -1,68 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
+import java.io.ByteArrayOutputStream;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gz8 implements Runnable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class gz8 implements r44 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jz8 b;
+    public final HashMap b;
+    public final HashMap c;
 
-    public /* synthetic */ gz8(jz8 jz8Var, byte b) {
+    public gz8(byte b) {
         this.a = b;
-        this.b = jz8Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jz8 jz8Var = this.b;
         switch (b) {
-            case 0:
-                jz8Var.g();
-                jz8Var.a.A(jz8Var);
-                break;
-            case 1:
-                af0 af0Var = jz8Var.j0;
-                if (af0Var != null) {
-                    af0Var.d();
-                    jz8Var.j0 = null;
-                }
-                Bitmap bitmap = jz8Var.l0;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    jz8Var.l0 = null;
-                }
-                jz8Var.g0.quitSafely();
-                break;
             case 2:
-                try {
-                    Context context = a.b;
-                    qwe qweVar = new qwe();
-                    qweVar.a = 256;
-                    jz8Var.j0 = new af0(new cgd(context, qweVar));
-                } catch (Throwable th) {
-                    cc4.g(th, true);
-                }
-                jz8Var.k0 = new aj3((byte) 29);
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
+            case 3:
+                this.b = new HashMap();
+                this.c = new HashMap();
                 break;
             default:
-                if (!jz8Var.W && !jz8Var.V && jz8Var.b == null && CameraView.isCameraAllowed()) {
-                    CameraController.getInstance().initCamera(null);
-                    CameraView cameraView = new CameraView(jz8Var.getContext(), false);
-                    cameraView.setUseMaxPreview(true);
-                    cameraView.setOptimizeForBarcode(true);
-                    cameraView.setAlpha(0.0f);
-                    cameraView.setDelegate(new m88((Object) jz8Var, (Object) cameraView, (byte) 17));
-                    jz8Var.b = cameraView;
-                    jz8Var.addView(cameraView, 0, tre.c(-1.0f, -1));
-                    break;
-                }
+                this.b = new HashMap();
+                this.c = new HashMap();
                 break;
         }
+    }
+
+    @Override // r44
+    public final /* bridge */ /* synthetic */ r44 a(Class cls, et7 et7Var) {
+        byte b = this.a;
+        HashMap hashMap = this.c;
+        HashMap hashMap2 = this.b;
+        switch (b) {
+            case 1:
+                hashMap2.put(cls, et7Var);
+                hashMap.remove(cls);
+                break;
+            case 2:
+                hashMap2.put(cls, et7Var);
+                hashMap.remove(cls);
+                break;
+            default:
+                hashMap2.put(cls, et7Var);
+                hashMap.remove(cls);
+                break;
+        }
+        return this;
+    }
+
+    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
+        HashMap hashMap = this.c;
+        HashMap hashMap2 = this.b;
+        fz8 fz8Var = new fz8(byteArrayOutputStream, hashMap2, hashMap);
+        if (obj == null) {
+            return;
+        }
+        et7 et7Var = (et7) hashMap2.get(obj.getClass());
+        if (et7Var != null) {
+            et7Var.a(obj, fz8Var);
+            return;
+        }
+        throw new t44("No encoder for " + obj.getClass());
+    }
+
+    public gz8(HashMap hashMap, HashMap hashMap2) {
+        this.a = (byte) 0;
+        this.b = hashMap;
+        this.c = hashMap2;
     }
 }

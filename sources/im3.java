@@ -1,76 +1,34 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class im3 implements om3 {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ float[] c;
-    public final /* synthetic */ pm3 d;
-    public final /* synthetic */ mm3 e;
+public final class im3 extends LinearLayout {
+    Path a;
+    public Paint b;
 
-    public /* synthetic */ im3(boolean[] zArr, pm3 pm3Var, s2c s2cVar, float[] fArr) {
-        this.b = zArr;
-        this.d = pm3Var;
-        this.e = s2cVar;
-        this.c = fArr;
-    }
-
-    @Override // om3
-    public final void a(boolean z) {
-        switch (this.a) {
-            case 0:
-                boolean[] zArr = this.b;
-                pm3 pm3Var = this.d;
-                s2c s2cVar = (s2c) this.e;
-                float[] fArr = this.c;
-                nm3[] nm3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    if (!z) {
-                        nm3 nm3Var = (nm3) pm3Var.b;
-                        if (nm3Var != null && nm3Var.f == 0 && !DictationAsr.z(nm3Var) && !qn3.b()) {
-                            HashMap hashMap = u2c.S;
-                            Integer num = s2cVar.a;
-                            hashMap.remove(num);
-                            u2c.R.remove(num);
-                            u2c.o(s2cVar.b);
-                            break;
-                        } else {
-                            s2cVar.a(null, null, true);
-                            break;
-                        }
-                    } else {
-                        new Thread(new fm3(fArr, pm3Var, s2cVar, zArr), "DictationAsrFile").start();
-                        break;
-                    }
-                }
-                break;
-            default:
-                boolean[] zArr2 = this.b;
-                j7b j7bVar = (j7b) this.e;
-                float[] fArr2 = this.c;
-                pm3 pm3Var2 = this.d;
-                nm3[] nm3VarArr2 = DictationAsr.a;
-                if (!zArr2[0]) {
-                    if (!z) {
-                        j7bVar.a(null, null, true);
-                        break;
-                    } else {
-                        new Thread(new ao1(fArr2, pm3Var2, j7bVar, zArr2, (byte) 13), "DictationAsrFile").start();
-                        break;
-                    }
-                }
-                break;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int w0 = brb.w0(null, brb.d6, false);
+        Paint paint = this.b;
+        if (paint.getColor() != w0) {
+            paint.setColor(w0);
         }
+        canvas.drawPath(this.a, paint);
+        super.onDraw(canvas);
     }
 
-    public /* synthetic */ im3(boolean[] zArr, j7b j7bVar, float[] fArr, pm3 pm3Var) {
-        this.b = zArr;
-        this.e = j7bVar;
-        this.c = fArr;
-        this.d = pm3Var;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.rewind();
+        RectF rectF = hm.P;
+        rectF.set(hm.L(12.0f), hm.L(6.0f), getMeasuredWidth() - hm.L(12.0f), getMeasuredHeight() - hm.L(12.0f));
+        this.a.addRoundRect(rectF, hm.L(10.0f), hm.L(10.0f), Path.Direction.CW);
     }
 }

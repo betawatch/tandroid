@@ -1,56 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class by8 extends c4 {
-    public static final Parcelable.Creator<by8> CREATOR = new ced(2);
-    public final gfe a;
-    public final String b;
-    public final String c;
-    public final String d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class by8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ TL_wallet.card c;
 
-    public by8(String str, byte[] bArr, String str2, String str3) {
-        xve.h(bArr);
-        this.a = gfe.o(bArr.length, bArr);
-        xve.h(str);
-        this.b = str;
-        this.c = str2;
-        xve.h(str3);
-        this.d = str3;
+    public /* synthetic */ by8(e eVar, TL_wallet.card cardVar, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = cardVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof by8)) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_wallet.card cardVar = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(new jxc(eVar.getCurrentAccount(), cardVar.address));
+                break;
+            default:
+                eVar.presentFragment(new jxc(eVar.getCurrentAccount(), cardVar.address));
+                break;
         }
-        by8 by8Var = (by8) obj;
-        return vue.a(this.a, by8Var.a) && vue.a(this.b, by8Var.b) && vue.a(this.c, by8Var.c) && vue.a(this.d, by8Var.d);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d});
-    }
-
-    public final String toString() {
-        StringBuilder p = ik8.p("PublicKeyCredentialUserEntity{\n id=", lsd.b(this.a.p()), ", \n name='");
-        p.append(this.b);
-        p.append("', \n icon='");
-        p.append(this.c);
-        p.append("', \n displayName='");
-        return c00.k(p, this.d, "'}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.c(parcel, 2, this.a.p());
-        bye.l(parcel, 3, this.b);
-        bye.l(parcel, 4, this.c);
-        bye.l(parcel, 5, this.d);
-        bye.s(parcel, r);
     }
 }

@@ -1,229 +1,154 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class rv7 extends LinearLayout {
-    public final e29[] a;
-    public qv7 b;
-    public final Paint c;
-    public final int d;
-    public boolean e;
-    public int f;
-    public int h;
-    public float n;
-    public ValueAnimator r;
+public final /* synthetic */ class rv7 implements rfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ KeyEvent.Callback d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public rv7(Context context, boolean z) {
-        super(context);
-        List list = v01.a;
-        this.a = new e29[list.size() + 2];
-        final byte b = 1;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.f = 1;
-        this.h = -1;
-        this.n = 0.0f;
-        final byte b2 = 0;
-        setOrientation(0);
-        setGravity(16);
-        setWillNotDraw(false);
-        setClipToPadding(false);
-        paint.setColor(822083583);
-        this.d = list.size() - (!z ? 1 : 0);
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            List list2 = v01.a;
-            if (i >= list2.size() + 2) {
-                return;
-            }
-            e29[] e29VarArr = this.a;
-            Object[] objArr = i == 0;
-            Object[] objArr2 = i == list2.size() + 1;
-            e29 e29Var = new e29(getContext());
-            e29Var.setPadding(hl.L(objArr != false ? 0.0f : 8.0f), hl.L(8.0f), hl.L(objArr2 != false ? 0.0f : 8.0f), hl.L(8.0f));
-            e29Var.setLayoutParams(tre.l(1.0f, 0, 40));
-            e29Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            e29VarArr[i2] = e29Var;
-            if (i == 0) {
-                this.a[i2].setOnClickListener(new View.OnClickListener(this) { // from class: ov7
-                    public final /* synthetic */ rv7 b;
+    public /* synthetic */ rv7(KeyEvent.Callback callback, long j, int i, byte b) {
+        this.a = b;
+        this.d = callback;
+        this.b = j;
+        this.c = i;
+    }
 
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b3 = b2;
-                        rv7 rv7Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                rv7Var.b.a();
-                                break;
-                            default:
-                                rv7Var.b.z();
-                                break;
+    @Override // rfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        int i = this.c;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                tv7 tv7Var = (tv7) callback;
+                Long l = (Long) obj;
+                if (!tv7Var.J) {
+                    final Context context = tv7Var.getContext();
+                    final int i2 = tv7Var.a;
+                    final TL_stars.TL_starGiftUnique tL_starGiftUnique = tv7Var.l1;
+                    final long j = tv7Var.m1;
+                    long longValue = l.longValue();
+                    final wqb wqbVar = tv7Var.J0;
+                    c61 c61Var = tv7Var.v1;
+                    Objects.requireNonNull(c61Var);
+                    final nk7 nk7Var = new nk7(c61Var, (byte) 7);
+                    final d41 d41Var = new d41(tv7Var.c, tv7Var.J0);
+                    final qv7 qv7Var = new qv7(tv7Var, (byte) 1);
+                    final qv7 qv7Var2 = new qv7(tv7Var, (byte) 2);
+                    HashMap hashMap = av7.a;
+                    TL_stars.sendStarGiftOnchainOffer sendstargiftonchainoffer = new TL_stars.sendStarGiftOnchainOffer();
+                    sendstargiftonchainoffer.slug = tL_starGiftUnique.slug;
+                    final long j2 = this.b;
+                    sendstargiftonchainoffer.amount = j2;
+                    sendstargiftonchainoffer.duration = i;
+                    sendstargiftonchainoffer.random_id = longValue;
+                    nv7.i(tL_starGiftUnique);
+                    nk7Var.a(Boolean.TRUE);
+                    ConnectionsManager.getInstance(i2).sendRequestTyped(sendstargiftonchainoffer, new lc((byte) 0), new kfc() { // from class: wu7
+                        /* JADX WARN: Multi-variable type inference failed */
+                        /* JADX WARN: Type inference failed for: r13v0 */
+                        /* JADX WARN: Type inference failed for: r13v1, types: [gmb[], java.lang.String, y51[]] */
+                        /* JADX WARN: Type inference failed for: r13v5 */
+                        @Override // kfc
+                        public final void a(Object obj2, Object obj3) {
+                            ru7 ru7Var;
+                            TL_stars.TL_payments_starGiftOnchainOfferTx tL_payments_starGiftOnchainOfferTx = (TL_stars.TL_payments_starGiftOnchainOfferTx) obj2;
+                            TLRPC.TL_error tL_error = (TLRPC.TL_error) obj3;
+                            nk7.this.a(Boolean.FALSE);
+                            int i3 = i2;
+                            TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
+                            Context context2 = context;
+                            wqb wqbVar2 = wqbVar;
+                            d41 d41Var2 = d41Var;
+                            if (tL_payments_starGiftOnchainOfferTx == null || tL_payments_starGiftOnchainOfferTx.message == null) {
+                                if (tL_error != null && "STARGIFT_ONCHAIN_OFFER_INTENT_CONFLICT".equals(tL_error.text)) {
+                                    String str = tL_starGiftUnique2.slug;
+                                    nh7 a0 = nh7.a0(i3);
+                                    a0.a.c(new sa7(a0, str, (byte) 24));
+                                }
+                                nv7.u(context2, i3, wqbVar2, d41Var2, tL_error, null);
+                                return;
+                            }
+                            t45 p = av7.p(context2, wqbVar2, d41Var2, i3, tL_payments_starGiftOnchainOfferTx);
+                            if (p == null) {
+                                return;
+                            }
+                            String i4 = nv7.i(tL_starGiftUnique2);
+                            ru7 ru7Var2 = new ru7(context2, i3, tL_starGiftUnique2, wqbVar2);
+                            long j3 = j;
+                            String r = j3 != 0 ? fh3.r(i3, j3) : null;
+                            ru7Var2.h1(hm.S2(!TextUtils.isEmpty(r) ? nd6.a0(null, null, 2131749536, r, i4) : nd6.a0(null, null, 2131749537, i4)), nd6.M0(2131749535, null));
+                            int g = nv7.g(tL_starGiftUnique2);
+                            long j4 = j2;
+                            long p2 = nv7.p(g, j4);
+                            long j5 = p.b;
+                            long j6 = ((j5 + 99999) / 100000) * 100000;
+                            long max = Math.max(0L, j6 - j4);
+                            ?? r13 = 0;
+                            String M0 = nd6.M0(2131749502, null);
+                            SpannableStringBuilder j7 = nv7.j(j4 - p2);
+                            hmb hmbVar = ru7Var2.Y1;
+                            hmbVar.g(M0, j7, null, null);
+                            if (p2 > 0) {
+                                r13 = 0;
+                                hmbVar.g(nd6.M0(2131749504, null), TextUtils.concat(nv7.j(p2), " ", z51.b(nv7.h(g), null, wqbVar2, null)), null, null);
+                            }
+                            if (j5 > j4) {
+                                hmbVar.g(nd6.M0(2131749469, r13), nv7.j(max), r13, r13);
+                            }
+                            hmbVar.g(nd6.M0(2131749503, r13), nv7.j(j6), r13, r13);
+                            hmbVar.g(nd6.M0(2131749461, r13), i4, r13, r13);
+                            int i5 = tL_payments_starGiftOnchainOfferTx.expires_at;
+                            if (i5 > 0) {
+                                ru7Var = ru7Var2;
+                                hmbVar.g(nd6.M0(2131749505, r13), nd6.x(i5, true), r13, r13);
+                            } else {
+                                ru7Var = ru7Var2;
+                            }
+                            TL_wallet.walletOnchainGiftActionOfferCreate walletonchaingiftactionoffercreate = new TL_wallet.walletOnchainGiftActionOfferCreate();
+                            walletonchaingiftactionoffercreate.offer_address = tL_payments_starGiftOnchainOfferTx.offer_address;
+                            if (!TextUtils.isEmpty(tL_starGiftUnique2.owner_address)) {
+                                walletonchaingiftactionoffercreate.flags |= 1;
+                                walletonchaingiftactionoffercreate.counterparty_address = tL_starGiftUnique2.owner_address;
+                            }
+                            walletonchaingiftactionoffercreate.price = j4;
+                            walletonchaingiftactionoffercreate.amount = j5;
+                            walletonchaingiftactionoffercreate.service_fee = p2;
+                            if (i5 > 0) {
+                                walletonchaingiftactionoffercreate.flags |= 2;
+                                walletonchaingiftactionoffercreate.expires_at = i5;
+                            }
+                            p.h = walletonchaingiftactionoffercreate;
+                            p.i = tL_starGiftUnique2;
+                            ru7 ru7Var3 = ru7Var;
+                            ru7Var3.g1(hm.S2(nd6.M0(2131749508, null)));
+                            ru7Var3.p2 = 2131749543;
+                            ru7Var3.f1(p);
+                            ru7Var3.s2 = new d85(qv7Var2, p, i5, (byte) 18);
+                            ru7Var3.d1(new c97(qv7Var, (byte) 16), new nk7(tL_starGiftUnique2, (byte) 6), new su7(context2, i3, wqbVar2, ru7Var3, (byte) 1));
+                            ru7Var3.show();
                         }
-                    }
-                });
-            } else if (i > 0 && i <= list2.size()) {
-                v01 v01Var = (v01) list2.get(i - 1);
-                if (z || !(v01Var instanceof p01)) {
-                    this.a[i2].f(v01Var.d(), 28, 28, null);
-                    this.a[i2].setOnClickListener(new ae((Object) this, i2, (Object) v01Var, (byte) 11));
-                } else {
-                    i++;
+                    });
+                    break;
                 }
-            } else if (i == list2.size() + 1) {
-                this.a[i2].setImageResource(R.drawable.msg_add);
-                this.a[i2].setOnClickListener(new View.OnClickListener(this) { // from class: ov7
-                    public final /* synthetic */ rv7 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b3 = b;
-                        rv7 rv7Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                rv7Var.b.a();
-                                break;
-                            default:
-                                rv7Var.b.z();
-                                break;
-                        }
-                    }
-                });
-            }
-            addView(this.a[i2]);
-            i2++;
-            i++;
+                break;
+            default:
+                ((zla) callback).D0(i, this.b, (ArrayList) obj);
+                break;
         }
-    }
-
-    public final void a(int i) {
-        if (i >= 0) {
-            e29[] e29VarArr = this.a;
-            if (i < e29VarArr.length) {
-                if (this.r == null || this.h != i) {
-                    e29 e29Var = e29VarArr[i];
-                    byte b = 0;
-                    if (e29Var != null) {
-                        Drawable drawable = e29Var.getDrawable();
-                        if (drawable instanceof b29) {
-                            b29 b29Var = (b29) drawable;
-                            b29Var.H(0);
-                            b29Var.start();
-                        }
-                    }
-                    ValueAnimator valueAnimator = this.r;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    if (this.f != i) {
-                        if (this.e) {
-                            this.e = false;
-                            hl.L3(e29VarArr[this.d + 1], R.drawable.msg_add);
-                        }
-                        this.h = i;
-                        this.n = 0.0f;
-                        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(250L);
-                        this.r = duration;
-                        duration.setInterpolator(k43.f);
-                        this.r.addUpdateListener(new pv7(this, b));
-                        this.r.addListener(new ad5(this, (byte) 21));
-                        this.r.start();
-                    }
-                }
-            }
-        }
-    }
-
-    public final void b(int i) {
-        a(i);
-        this.b.w().i(i - 1, true);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2 || motionEvent.getAction() == 1) {
-            float x = motionEvent.getX();
-            motionEvent.getY();
-            for (int i = 1; i < getChildCount() - 1; i++) {
-                View childAt = getChildAt(i);
-                if (x >= childAt.getLeft() && x <= childAt.getRight()) {
-                    if (this.r != null) {
-                        if (this.h != i) {
-                            a(i);
-                            post(new vc(childAt, (byte) 3));
-                            return true;
-                        }
-                    } else if (this.f != i) {
-                        a(i);
-                        post(new vc(childAt, (byte) 3));
-                        return true;
-                    }
-                }
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int i = this.f;
-        e29[] e29VarArr = this.a;
-        e29 e29Var = e29VarArr[i];
-        int i2 = this.h;
-        e29 e29Var2 = i2 != -1 ? e29VarArr[i2] : null;
-        float f = 0.0f;
-        float f2 = e29Var2 != null ? this.n : 0.0f;
-        float f3 = 1.0f;
-        if (f2 > 0.25f && f2 < 0.75f) {
-            f3 = (f2 <= 0.25f || f2 >= 0.5f) ? qd4.x(0.75f, f2, 0.25f, 1.0f) : (0.5f - f2) / 0.25f;
-        }
-        float L = (hl.L(3.0f) * f3) + (Math.min((e29Var.getWidth() - e29Var.getPaddingLeft()) - e29Var.getPaddingRight(), (e29Var.getHeight() - e29Var.getPaddingTop()) - e29Var.getPaddingBottom()) / 2.0f) + hl.L(3.0f);
-        float width = (e29Var.getWidth() / 2.0f) + e29Var.getX();
-        int i3 = this.f;
-        int i4 = this.d;
-        float L2 = (i3 == i4 + 1 ? hl.L(4.0f) : 0.0f) + width;
-        float width2 = e29Var2 != null ? (e29Var2.getWidth() / 2.0f) + e29Var2.getX() : 0.0f;
-        int i5 = this.h;
-        if (i5 != -1 && i5 == i4 + 1) {
-            f = hl.L(4.0f);
-        }
-        canvas.drawCircle(hl.R1(L2, width2 + f, f2), (e29Var.getHeight() / 2.0f) + e29Var.getY(), L, this.c);
-    }
-
-    public void setDelegate(qv7 qv7Var) {
-        this.b = qv7Var;
-    }
-
-    public void setSelectedIndex(int i) {
-        this.f = i;
-        if (this.e) {
-            this.e = false;
-            hl.L3(this.a[this.d + 1], R.drawable.msg_add);
-        }
-        invalidate();
     }
 }

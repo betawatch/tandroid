@@ -1,25 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class ek2 {
-    public final String a;
-    public final String b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ek2 implements tpa {
+    public final /* synthetic */ ck2 a;
+    public final /* synthetic */ gk2 b;
 
-    public ek2(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public ek2(gk2 gk2Var, ck2 ck2Var) {
+        this.b = gk2Var;
+        this.a = ck2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ek2)) {
-            return false;
-        }
-        ek2 ek2Var = (ek2) obj;
-        return this.a.equals(ek2Var.a) && this.b.equals(ek2Var.b);
+    @Override // tpa
+    public final void l(int i) {
+        gk2 gk2Var = this.b;
+        gk2Var.t1 = i;
+        gk2Var.F0(true);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    @Override // tpa
+    public final void n() {
+        int measuredHeight = this.b.n1.getMeasuredHeight();
+        ck2 ck2Var = this.a;
+        ck2Var.z(0 - ck2Var.getScrollX(), measuredHeight - ck2Var.getScrollY(), false);
     }
 }

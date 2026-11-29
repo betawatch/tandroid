@@ -1,50 +1,107 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ez8 implements fn7 {
-    public final int a;
-    public final TLRPC.Document b;
-    public final int c;
-    public final v35 d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ez8 extends t3 implements RandomAccess {
+    public static final ez8 d = new ez8(new Object[0], 0, false);
+    public Object[] b;
+    public int c;
 
-    public ez8(int i, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, int i2, v35 v35Var) {
-        this.a = i;
-        this.b = document;
-        this.c = i2;
-        this.d = v35Var;
-        jn7.f(i).a(this, jn7.Y1);
-        xb4.G(i);
-        if (!xb4.J(document, null, true, true).exists()) {
-            xb4.G(i).X(document, tL_starGiftUnique, 3, 1);
-        }
-        a();
+    public ez8(Object[] objArr, int i, boolean z) {
+        this.a = z;
+        this.b = objArr;
+        this.c = i;
     }
 
-    public final void a() {
-        if (this.e || this.f) {
+    @Override // java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        int i2;
+        h();
+        if (i < 0 || i > (i2 = this.c)) {
+            no5.g(this.c, mk9.m(i, "Index:", ", Size:"));
             return;
         }
-        xb4.G(this.a);
-        if (xb4.J(this.b, null, true, true).exists()) {
-            this.f = true;
-            jn7.f(this.a).n(this, jn7.Y1);
-            xb4.G(this.a);
-            Utilities.e.c(new ep8(this, xb4.J(this.b, null, true, true), (byte) 21));
+        Object[] objArr = this.b;
+        if (i2 < objArr.length) {
+            System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
+        } else {
+            Object[] objArr2 = new Object[ow6.y(i2, 3, 2, 1)];
+            System.arraycopy(objArr, 0, objArr2, 0, i);
+            System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
+            this.b = objArr2;
+        }
+        this.b[i] = obj;
+        this.c++;
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        i(i);
+        return this.b[i];
+    }
+
+    public final void i(int i) {
+        if (i < 0 || i >= this.c) {
+            no5.g(this.c, mk9.m(i, "Index:", ", Size:"));
         }
     }
 
-    @Override // fn7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == jn7.Y1) {
-            a();
+    public final ez8 j(int i) {
+        if (i >= this.c) {
+            return new ez8(Arrays.copyOf(this.b, i), this.c, true);
         }
+        vr8.c();
+        return null;
+    }
+
+    @Override // t3, java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return obj;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i];
+        objArr[i] = obj;
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c;
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean add(Object obj) {
+        h();
+        int i = this.c;
+        Object[] objArr = this.b;
+        if (i == objArr.length) {
+            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
+            this.b = objArr;
+        }
+        int i2 = this.c;
+        this.c = i2 + 1;
+        objArr[i2] = obj;
+        ((AbstractList) this).modCount++;
+        return true;
     }
 }

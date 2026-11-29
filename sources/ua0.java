@@ -1,10 +1,32 @@
 // default package
 
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ua0 extends wp5 {
-    public static final Pattern e = Pattern.compile("^<([a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*)>");
-    public static final Pattern f = Pattern.compile("^<[a-zA-Z][a-zA-Z0-9.+-]{1,31}:[^<>\u0000- ]*>");
+public final class ua0 extends f94 {
+    public final Integer a;
+
+    public ua0(Integer num) {
+        this.a = num;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof f94)) {
+            return false;
+        }
+        Integer num = this.a;
+        ua0 ua0Var = (ua0) ((f94) obj);
+        return num == null ? ua0Var.a == null : num.equals(ua0Var.a);
+    }
+
+    public final int hashCode() {
+        Integer num = this.a;
+        return 1000003 ^ (num == null ? 0 : num.hashCode());
+    }
+
+    public final String toString() {
+        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
+    }
 }

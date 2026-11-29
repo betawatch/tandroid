@@ -1,6 +1,102 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public interface j88 {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class j88 implements ofc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r88 b;
+    public final /* synthetic */ v88 c;
+
+    public /* synthetic */ j88(r88 r88Var, v88 v88Var, byte b) {
+        this.a = b;
+        this.b = r88Var;
+        this.c = v88Var;
+    }
+
+    @Override // ofc
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        v88 v88Var = this.c;
+        r88 r88Var = this.b;
+        switch (b) {
+            case 0:
+                Long l = (Long) obj;
+                Runnable runnable = (Runnable) obj2;
+                Boolean bool = (Boolean) obj3;
+                long currentTimeMillis = System.currentTimeMillis();
+                x88 x88Var = r88Var.x;
+                c40 c40Var = x88Var.C2;
+                kfb kfbVar = (kfb) c40Var.c;
+                if (kfbVar != null) {
+                    kfbVar.firstFrameRendered = false;
+                    c40Var.a = false;
+                    kfbVar.setOnReadyListener(new i78(runnable, currentTimeMillis, (byte) 1));
+                    ((cfb) x88Var.G1).g(false);
+                    t49 t49Var = x88Var.p0;
+                    if (t49Var != null) {
+                        t49Var.setAnimation(v88Var.u);
+                    }
+                    if (x88Var.H2 > 0 && l.longValue() > x88Var.H2 - 1400) {
+                        l = 0L;
+                    }
+                    x88Var.O0(l.longValue(), true);
+                    x88Var.J3 = false;
+                    hm.d3(runnable, 400L);
+                    if (bool.booleanValue()) {
+                        x88Var.c1(false);
+                        break;
+                    }
+                } else {
+                    ((cfb) x88Var.G1).g(false);
+                    x88Var.setActive(true);
+                    x88Var.J3 = false;
+                    x88Var.Y0 = new ju2(runnable, (byte) 6);
+                    if (bool.booleanValue()) {
+                        x88Var.c1(false);
+                    }
+                    hm.d3(runnable, 400L);
+                    break;
+                }
+                break;
+            default:
+                Long l2 = (Long) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                Boolean bool2 = (Boolean) obj3;
+                long currentTimeMillis2 = System.currentTimeMillis();
+                x88 x88Var2 = r88Var.x;
+                c40 c40Var2 = x88Var2.C2;
+                kfb kfbVar2 = (kfb) c40Var2.c;
+                if (kfbVar2 != null) {
+                    kfbVar2.firstFrameRendered = false;
+                    c40Var2.a = false;
+                    kfbVar2.setOnReadyListener(new i78(runnable2, currentTimeMillis2, (byte) 2));
+                    ((cfb) x88Var2.G1).g(false);
+                    t49 t49Var2 = x88Var2.p0;
+                    if (t49Var2 != null) {
+                        t49Var2.setAnimation(v88Var.u);
+                    }
+                    if (x88Var2.H2 > 0 && l2.longValue() > x88Var2.H2 - 1400) {
+                        l2 = 0L;
+                    }
+                    x88Var2.O0(l2.longValue(), true);
+                    x88Var2.J3 = false;
+                    hm.d3(runnable2, 400L);
+                    if (bool2.booleanValue()) {
+                        x88Var2.c1(false);
+                        break;
+                    }
+                } else {
+                    ((cfb) x88Var2.G1).g(false);
+                    x88Var2.setActive(true);
+                    x88Var2.J3 = false;
+                    x88Var2.Y0 = new ju2(runnable2, (byte) 7);
+                    if (bool2.booleanValue()) {
+                        x88Var2.c1(false);
+                    }
+                    hm.d3(runnable2, 400L);
+                    break;
+                }
+                break;
+        }
+    }
 }

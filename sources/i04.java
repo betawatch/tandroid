@@ -1,39 +1,53 @@
 // default package
 
-import android.content.Context;
+import android.util.SparseIntArray;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class i04 extends ly3 {
-    public final /* synthetic */ TLRPC.StickerSet Q1;
-    public final /* synthetic */ o24 R1;
+public final class i04 implements bn5 {
+    public arb a;
+    public TLRPC.TL_theme b;
+    public TLRPC.TL_chatThemeUniqueGift c;
+    public int d;
+    public int e = -1;
+    public SparseIntArray f;
+    public String g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i04(o24 o24Var, e eVar, Context context, vnb vnbVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
-        super(eVar, context, vnbVar, arrayList);
-        this.R1 = o24Var;
-        this.Q1 = stickerSet;
-    }
-
-    @Override // ly3
-    public final void G0(boolean z) {
-        o24 o24Var = this.R1;
-        ArrayList arrayList = o24Var.q1;
-        TLRPC.StickerSet stickerSet = this.Q1;
-        if (!z) {
-            arrayList.remove(Long.valueOf(stickerSet.id));
-        } else if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
-            arrayList.add(Long.valueOf(stickerSet.id));
+    public final long a() {
+        TLRPC.TL_theme tL_theme = this.b;
+        if (tL_theme != null) {
+            return tL_theme.id;
         }
-        o24Var.T();
+        TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
+        if (tL_chatThemeUniqueGift != null) {
+            return tL_chatThemeUniqueGift.gift.gift_id;
+        }
+        return 0L;
     }
 
-    @Override // ly3, nx0, android.app.Dialog, android.content.DialogInterface, ag0
-    public final void dismiss() {
-        this.R1.w2 = false;
-        super.dismiss();
+    public final TLRPC.ThemeSettings b(int i) {
+        ArrayList<TLRPC.ThemeSettings> arrayList;
+        TLRPC.TL_theme tL_theme = this.b;
+        if (tL_theme == null) {
+            TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
+            if (tL_chatThemeUniqueGift != null) {
+                arrayList = tL_chatThemeUniqueGift.theme_settings;
+            }
+            return null;
+        }
+        arrayList = tL_theme.settings;
+        if (arrayList != null && i >= 0 && arrayList.size() > i) {
+            return arrayList.get(i);
+        }
+        return null;
     }
 }

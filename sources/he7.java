@@ -1,167 +1,271 @@
 // default package
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLitePreparedStatement;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class he7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kf7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
+public final class he7 {
+    public final long a;
+    public boolean e;
+    public final /* synthetic */ ye7 h;
+    public final ArrayList b = new ArrayList();
+    public boolean c = true;
+    public boolean d = false;
+    public int f = -1;
+    public int g = -1;
 
-    public /* synthetic */ he7(kf7 kf7Var, long j, boolean z, byte b) {
-        this.a = b;
-        this.b = kf7Var;
-        this.c = j;
-        this.d = z;
+    public he7(ye7 ye7Var, long j) {
+        this.h = ye7Var;
+        this.a = j;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x003c, code lost:
-    
-        if (r0 == null) goto L18;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:12:0x00a9 A[Catch: Exception -> 0x00ca, all -> 0x00d4, TryCatch #4 {Exception -> 0x00ca, blocks: (B:10:0x0093, B:12:0x00a9, B:13:0x00ad, B:17:0x00ab, B:23:0x00a3, B:31:0x00c6, B:32:0x00c9), top: B:2:0x0010, outer: #1 }] */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x00ab A[Catch: Exception -> 0x00ca, all -> 0x00d4, TryCatch #4 {Exception -> 0x00ca, blocks: (B:10:0x0093, B:12:0x00a9, B:13:0x00ad, B:17:0x00ab, B:23:0x00a3, B:31:0x00c6, B:32:0x00c9), top: B:2:0x0010, outer: #1 }] */
-    /* JADX WARN: Type inference failed for: r0v0, types: [byte] */
-    /* JADX WARN: Type inference failed for: r0v13 */
-    /* JADX WARN: Type inference failed for: r0v19 */
-    /* JADX WARN: Type inference failed for: r0v20 */
-    /* JADX WARN: Type inference failed for: r0v21 */
-    /* JADX WARN: Type inference failed for: r0v9, types: [org.telegram.SQLite.SQLiteCursor] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        SQLiteCursor sQLiteCursor;
-        SQLiteCursor sQLiteCursor2;
-        int i;
-        SQLiteCursor sQLiteCursor3 = this.a;
-        int i2 = 0;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        boolean z = this.d;
-        long j = this.c;
-        kf7 kf7Var = this.b;
-        try {
-            try {
-                try {
-                    try {
-                    } catch (Throwable th) {
-                        th = th;
-                    }
-                } catch (Exception e) {
-                    kf7Var.p(e, true);
-                    if (0 == 0) {
-                        return;
-                    }
+    public final void a(final int i, final int i2) {
+        if (this.e || i2 <= 0 || i < 0) {
+            return;
+        }
+        if (i2 == this.g && i == this.f) {
+            return;
+        }
+        final byte b = 1;
+        this.e = true;
+        this.f = i;
+        this.g = i2;
+        long j = this.a;
+        final byte b2 = 0;
+        ye7 ye7Var = this.h;
+        if (j < 0) {
+            TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
+            tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterChatPhotos();
+            tL_messages_search.add_offset = i;
+            tL_messages_search.limit = i2;
+            tL_messages_search.offset_id = 0;
+            tL_messages_search.q = "";
+            tL_messages_search.peer = ye7Var.k1(j);
+            ye7Var.getConnectionsManager().sendRequest(tL_messages_search, new RequestDelegate(this) { // from class: ge7
+                public final /* synthetic */ he7 b;
+
+                {
+                    this.b = this;
                 }
-                switch (sQLiteCursor3) {
-                    case 0:
-                        try {
-                            sQLiteCursor2 = kf7Var.b.queryFinalized("SELECT flags FROM dialogs WHERE did = " + j, new Object[0]);
-                            try {
-                                i = sQLiteCursor2.next() ? sQLiteCursor2.intValue(0) : 0;
-                                sQLiteCursor2.dispose();
-                            } catch (Exception e2) {
-                                e = e2;
-                                kf7Var.p(e, true);
-                                if (sQLiteCursor2 != null) {
-                                    sQLiteCursor2.dispose();
-                                }
-                                i = 0;
-                                if (!z) {
-                                }
-                                sQLitePreparedStatement = kf7Var.b.executeFast("UPDATE dialogs SET flags = ? WHERE did = ?");
-                                sQLitePreparedStatement.bindInteger(1, r5);
-                                sQLitePreparedStatement.bindLong(2, j);
-                                sQLitePreparedStatement.step();
-                                sQLitePreparedStatement.dispose();
-                                kf7Var.u1(false);
-                                sQLitePreparedStatement.dispose();
-                                return;
-                            }
-                        } catch (Exception e3) {
-                            e = e3;
-                            sQLiteCursor2 = null;
-                        } catch (Throwable th2) {
-                            th = th2;
-                            sQLiteCursor3 = 0;
-                            if (sQLiteCursor3 != 0) {
-                                sQLiteCursor3.dispose();
-                            }
-                            throw th;
-                        }
-                        int i3 = !z ? i | 1 : i & (-2);
-                        sQLitePreparedStatement = kf7Var.b.executeFast("UPDATE dialogs SET flags = ? WHERE did = ?");
-                        sQLitePreparedStatement.bindInteger(1, i3);
-                        sQLitePreparedStatement.bindLong(2, j);
-                        sQLitePreparedStatement.step();
-                        sQLitePreparedStatement.dispose();
-                        kf7Var.u1(false);
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    default:
-                        try {
-                            sQLiteCursor = kf7Var.b.queryFinalized("SELECT flags FROM dialogs WHERE did = " + j, new Object[0]);
-                            try {
-                                boolean next = sQLiteCursor.next();
-                                sQLiteCursor3 = sQLiteCursor;
-                                if (next) {
-                                    i2 = sQLiteCursor.intValue(0);
-                                    sQLiteCursor3 = sQLiteCursor;
-                                }
-                            } catch (Exception e4) {
-                                e = e4;
-                                kf7Var.p(e, true);
-                                sQLiteCursor3 = sQLiteCursor;
+
+                @Override // org.telegram.tgnet.RequestDelegate
+                public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                    switch (b) {
+                        case 0:
+                            if (tL_error == null) {
+                                TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
+                                he7 he7Var = this.b;
+                                he7Var.h.getMessagesStorage().n1(photos_photos.users, null, true, true);
+                                hm.c3(new ar1(he7Var, photos_photos, i, i2, (byte) 8));
                                 break;
                             }
-                        } catch (Exception e5) {
-                            e = e5;
-                            sQLiteCursor = null;
-                        } catch (Throwable th3) {
-                            th = th3;
-                            sQLiteCursor3 = 0;
-                            if (sQLiteCursor3 != 0) {
-                                sQLiteCursor3.dispose();
+                            break;
+                        default:
+                            if (tL_error == null) {
+                                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                                he7 he7Var2 = this.b;
+                                he7Var2.h.getMessagesStorage().n1(messages_messages.users, messages_messages.chats, true, true);
+                                hm.c3(new ar1(he7Var2, messages_messages, i, i2, (byte) 9));
+                                break;
                             }
-                            throw th;
-                        }
-                        try {
-                            try {
-                                sQLiteCursor3.dispose();
-                                int i4 = z ? i2 | 64 : i2 & (-65);
-                                sQLitePreparedStatement = kf7Var.b.executeFast("UPDATE dialogs SET flags = ? WHERE did = ?");
-                                sQLitePreparedStatement.bindInteger(1, i4);
-                                sQLitePreparedStatement.bindLong(2, j);
-                                sQLitePreparedStatement.step();
-                                sQLitePreparedStatement.dispose();
-                            } catch (Exception e6) {
-                                kf7Var.p(e6, true);
-                                if (0 == 0) {
-                                    return;
-                                }
-                            }
-                            sQLitePreparedStatement.dispose();
-                            return;
-                        } catch (Throwable th4) {
-                            if (0 != 0) {
-                                sQLitePreparedStatement.dispose();
-                            }
-                            throw th4;
-                        }
+                            break;
+                    }
                 }
-            } catch (Throwable th5) {
-                if (0 != 0) {
-                    sQLitePreparedStatement.dispose();
-                }
-                throw th5;
-            }
-        } catch (Throwable th6) {
-            th = th6;
+            });
+            return;
         }
+        TLRPC.User Y1 = ye7Var.Y1(Long.valueOf(j));
+        if (Y1 == null) {
+            this.e = false;
+            return;
+        }
+        TLRPC.TL_photos_getUserPhotos tL_photos_getUserPhotos = new TLRPC.TL_photos_getUserPhotos();
+        tL_photos_getUserPhotos.offset = i;
+        tL_photos_getUserPhotos.limit = i2;
+        tL_photos_getUserPhotos.max_id = 0L;
+        tL_photos_getUserPhotos.user_id = ye7Var.r1(Y1);
+        ye7Var.getConnectionsManager().sendRequest(tL_photos_getUserPhotos, new RequestDelegate(this) { // from class: ge7
+            public final /* synthetic */ he7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // org.telegram.tgnet.RequestDelegate
+            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                switch (b2) {
+                    case 0:
+                        if (tL_error == null) {
+                            TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
+                            he7 he7Var = this.b;
+                            he7Var.h.getMessagesStorage().n1(photos_photos.users, null, true, true);
+                            hm.c3(new ar1(he7Var, photos_photos, i, i2, (byte) 8));
+                            break;
+                        }
+                        break;
+                    default:
+                        if (tL_error == null) {
+                            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                            he7 he7Var2 = this.b;
+                            he7Var2.h.getMessagesStorage().n1(messages_messages.users, messages_messages.chats, true, true);
+                            hm.c3(new ar1(he7Var2, messages_messages, i, i2, (byte) 9));
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+    }
+
+    public final void b(int i, boolean z) {
+        ArrayList arrayList = this.b;
+        int i2 = 0;
+        if (arrayList.isEmpty()) {
+            a(0, 80);
+            return;
+        }
+        if (i < 0) {
+            i += arrayList.size();
+        }
+        if (i >= arrayList.size()) {
+            i -= arrayList.size();
+        }
+        if (i < 0 || i >= arrayList.size()) {
+            return;
+        }
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            if (arrayList.get(i3) == null) {
+                if (z) {
+                    while (arrayList.get(i) != null) {
+                        i++;
+                        if (i >= arrayList.size()) {
+                            i = 0;
+                        }
+                    }
+                    while (i2 <= 80) {
+                        int i4 = i + i2;
+                        if (i4 >= arrayList.size() || arrayList.get(i4) != null) {
+                            break;
+                        } else {
+                            i2++;
+                        }
+                    }
+                    if (i2 > 0) {
+                        a(i, i2);
+                        return;
+                    }
+                    return;
+                }
+                while (arrayList.get(i) != null) {
+                    i--;
+                    if (i < 0) {
+                        i = arrayList.size() - 1;
+                    }
+                }
+                while (i2 <= 80) {
+                    int i5 = i - i2;
+                    if (i5 < 0 || arrayList.get(i5) != null) {
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+                if (i2 > 0) {
+                    a(i - i2, i2);
+                    return;
+                }
+                return;
+            }
+        }
+    }
+
+    public final void c(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                arrayList.add(0, (TLRPC.Photo) arrayList.remove(i));
+                g();
+                this.h.getNotificationCenter().k(op7.f3, this);
+            }
+        }
+    }
+
+    public final void d(int i, int i2, TLRPC.photos_Photos photos_photos) {
+        boolean z = this.d;
+        this.e = false;
+        this.d = true;
+        this.c = false;
+        int max = Math.max(photos_photos.count, photos_photos.photos.size());
+        photos_photos.count = max;
+        ArrayList arrayList = this.b;
+        boolean z2 = max != arrayList.size() || i + i2 > arrayList.size();
+        if (!z2) {
+            int i3 = 0;
+            while (true) {
+                if (i3 >= photos_photos.photos.size()) {
+                    break;
+                }
+                int i4 = i + i3;
+                if (arrayList.get(i4) != null && ((TLRPC.Photo) arrayList.get(i4)).id != photos_photos.photos.get(i3).id) {
+                    z2 = true;
+                    break;
+                }
+                i3++;
+            }
+        }
+        if (z2) {
+            arrayList.clear();
+            for (int i5 = 0; i5 < photos_photos.count; i5++) {
+                int i6 = i5 - i;
+                arrayList.add((i6 < 0 || i6 >= photos_photos.photos.size()) ? null : photos_photos.photos.get(i6));
+            }
+        } else {
+            for (int i7 = 0; i7 < photos_photos.photos.size(); i7++) {
+                arrayList.set(i + i7, photos_photos.photos.get(i7));
+            }
+        }
+        g();
+        this.h.getNotificationCenter().k(op7.f3, this);
+        if (z || i != 0 || i2 >= arrayList.size() || arrayList.size() - i2 <= 80) {
+            return;
+        }
+        a(arrayList.size() - 80, 80);
+    }
+
+    public final void e(long j) {
+        int i = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i);
+            if (photo != null && photo.id == j) {
+                arrayList.remove(i);
+                i--;
+                z = true;
+            }
+            i++;
+        }
+        if (z) {
+            g();
+            this.h.getNotificationCenter().k(op7.f3, this);
+        }
+    }
+
+    public final void f() {
+        this.b.clear();
+        this.f = -1;
+        this.g = -1;
+        this.c = true;
+        g();
+    }
+
+    public final void g() {
+        this.h.getMessagesStorage().a.c(new fe7(this, (byte) 1));
     }
 }

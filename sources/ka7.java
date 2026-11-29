@@ -1,38 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ka7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uc7 b;
+    public final /* synthetic */ ye7 b;
     public final /* synthetic */ long c;
-    public final /* synthetic */ Runnable d;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ boolean f;
 
-    public /* synthetic */ ka7(uc7 uc7Var, long j, Runnable runnable, byte b) {
+    public /* synthetic */ ka7(ye7 ye7Var, long j, int i, int i2, boolean z, byte b) {
         this.a = b;
-        this.b = uc7Var;
+        this.b = ye7Var;
         this.c = j;
-        this.d = runnable;
+        this.d = i;
+        this.e = i2;
+        this.f = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.d;
-        long j = this.c;
-        uc7 uc7Var = this.b;
-        switch (b) {
+        long j;
+        int i;
+        switch (this.a) {
             case 0:
-                uc7Var.e3(0, j, true);
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
+                hm.c3(new ka7(this.b, this.c, this.d, this.e, this.f, (byte) 1));
                 break;
             default:
-                uc7Var.e3(0, j, true);
-                if (runnable != null) {
-                    runnable.run();
+                ye7 ye7Var = this.b;
+                zj6 zj6Var = ye7Var.R;
+                long j2 = this.c;
+                TLRPC.Dialog dialog = (TLRPC.Dialog) zj6Var.f(j2);
+                int i2 = this.e;
+                if (dialog != null) {
+                    int i3 = dialog.unread_count;
+                    int i4 = this.d;
+                    if (i4 == 0 || i2 >= dialog.top_message) {
+                        dialog.unread_count = 0;
+                    } else {
+                        int max = Math.max(i3 - i4, 0);
+                        dialog.unread_count = max;
+                        if (i2 != Integer.MIN_VALUE && max > (i = dialog.top_message - i2)) {
+                            dialog.unread_count = i;
+                        }
+                    }
+                    boolean z = dialog.unread_mark;
+                    if (z) {
+                        dialog.unread_mark = false;
+                        ye7Var.getMessagesStorage().H1(dialog.id, false);
+                    }
+                    if ((i3 != 0 || z) && dialog.unread_count == 0) {
+                        j = j2;
+                        ye7Var.q2(j, 0L, null);
+                        if (ye7Var.l0()) {
+                            ye7Var.i5(null);
+                            ye7Var.getNotificationCenter().k(3, new Object[0]);
+                        }
+                    } else {
+                        j = j2;
+                    }
+                    ye7Var.getNotificationCenter().k(2, 256);
+                } else {
+                    j = j2;
+                }
+                long j3 = j;
+                if (!this.f) {
+                    ye7Var.getNotificationsController().L(null, j3, 0, i2, false);
+                    LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                    longSparseIntArray.put(j3, 0);
+                    ye7Var.getNotificationsController().J(longSparseIntArray);
+                    break;
+                } else {
+                    ye7Var.getNotificationsController().L(null, j3, 0, i2, true);
+                    LongSparseIntArray longSparseIntArray2 = new LongSparseIntArray(1);
+                    longSparseIntArray2.put(j3, -1);
+                    ye7Var.getNotificationsController().J(longSparseIntArray2);
                     break;
                 }
                 break;

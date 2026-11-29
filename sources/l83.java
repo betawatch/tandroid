@@ -1,37 +1,42 @@
 // default package
 
-import java.io.File;
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import org.telegram.ui.DataSettingsActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class l83 extends az5 implements ur4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l83 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ DataSettingsActivity a;
+    public final /* synthetic */ SharedPreferences b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ l83(Object obj, byte b) {
-        super(1);
-        this.b = b;
-        this.c = obj;
+    public /* synthetic */ l83(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
+        this.a = dataSettingsActivity;
+        this.b = sharedPreferences;
+        this.c = i;
     }
 
-    @Override // ur4
-    public final Object invoke(Object obj) {
-        switch (this.b) {
-            case 0:
-                Throwable th = (Throwable) obj;
-                o83 o83Var = (o83) this.c;
-                if (th != null) {
-                    o83Var.h.H(new sh4(th));
-                }
-                if (o83Var.j.b != qf5.d) {
-                    ((ed4) o83Var.j.getValue()).close();
-                }
-                return g9c.a;
-            default:
-                File file = (File) obj;
-                file.getClass();
-                return new bj7(((xw2) this.c).a, file);
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        int i2;
+        DataSettingsActivity dataSettingsActivity = this.a;
+        dataSettingsActivity.getClass();
+        if (i != 0) {
+            i2 = 3;
+            if (i != 1) {
+                i2 = i != 2 ? i != 3 ? -1 : 2 : 1;
+            }
+        } else {
+            i2 = 0;
+        }
+        if (i2 != -1) {
+            this.b.edit().putInt("VoipDataSaving", i2).commit();
+            dataSettingsActivity.V = true;
+        }
+        s30 s30Var = dataSettingsActivity.a;
+        if (s30Var != null) {
+            s30Var.g(this.c);
         }
     }
 }

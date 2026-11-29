@@ -1,57 +1,38 @@
 // default package
 
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class syb implements oz1, gc7, nr7, u69 {
-    public final /* synthetic */ tzb a;
-
-    public /* synthetic */ syb(tzb tzbVar) {
-        this.a = tzbVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public enum syb extends szb {
+    public syb() {
+        super("CommentEndDash", 47);
     }
 
-    @Override // nr7
-    public final l2d S(View view, l2d l2dVar) {
-        int i = l2dVar.a.f(519).d;
-        tzb tzbVar = this.a;
-        tzbVar.h1 = i;
-        ozb ozbVar = tzbVar.s0;
-        if (ozbVar != null) {
-            ozbVar.setPadding(0, 0, 0, i);
+    @Override // szb
+    public final void c(cxb cxbVar, il1 il1Var) {
+        swb swbVar = cxbVar.n;
+        char d = il1Var.d();
+        ryb rybVar = szb.k0;
+        if (d == 0) {
+            cxbVar.m(this);
+            StringBuilder sb = swbVar.e;
+            sb.append('-');
+            sb.append((char) 65533);
+            cxbVar.c = rybVar;
+            return;
         }
-        uxb uxbVar = tzbVar.n;
-        if (uxbVar != null) {
-            ((TextView) uxbVar.d).setTranslationY((-tzbVar.h1) - tzbVar.g1);
+        if (d == '-') {
+            cxbVar.c = szb.m0;
+            return;
         }
-        tzbVar.h.setTranslationY(((-tzbVar.Y0) - tzbVar.h1) - tzbVar.g1);
-        tzbVar.C0();
-        return l2d.b;
-    }
-
-    @Override // gc7
-    public final boolean b(TLRPC.TL_error tL_error) {
-        return this.a.K0(tL_error);
-    }
-
-    @Override // u69
-    public final boolean d(float f, float f2, int i, View view) {
-        return this.a.J0(view, f);
-    }
-
-    @Override // oz1
-    public final void g(boolean z, boolean z2) {
-        tzb tzbVar = this.a;
-        tzbVar.V0.j(tzbVar.S0.b(), z, z2);
-    }
-
-    @Override // u69
-    public final void f() {
-    }
-
-    @Override // u69
-    public final void h(float f) {
+        if (d == 65535) {
+            cxbVar.l(this);
+            cxbVar.i();
+            cxbVar.c = szb.a;
+        } else {
+            StringBuilder sb2 = swbVar.e;
+            sb2.append('-');
+            sb2.append(d);
+            cxbVar.c = rybVar;
+        }
     }
 }

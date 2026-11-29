@@ -1,52 +1,32 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.ArrayMap;
-import android.util.Log;
-import java.util.ArrayDeque;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class h31 implements Parcelable {
-    public static final Parcelable.Creator<h31> CREATOR = new g31(0);
-    public final Bundle a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public class h31 extends q21 {
+    public final df0 a;
+    public final TextView b;
 
-    public h31(Object obj) {
-        ArrayMap arrayMap = v31.a;
-        String i = v31.i(obj.getClass());
-        if (Log.isLoggable("CarApp.Bun", 3)) {
-            Log.d("CarApp.Bun", "Bundling ".concat(i));
-        }
-        this.a = v31.o(obj, i, new t31(null, "", new ArrayDeque()));
+    public h31(Context context, wqb wqbVar) {
+        super(context, wqbVar);
+        df0 df0Var = new df0(getContext());
+        this.a = df0Var;
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        addView(df0Var, dve.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
+        textView.setGravity(8388611);
+        textView.setPadding(0, hm.L(8.0f), 0, hm.L(8.0f));
+        asb.X(textView, brb.yj, wqbVar);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(Typeface.SANS_SERIF);
+        addView(textView, dve.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
     }
 
-    public final Object a() {
-        ArrayMap arrayMap = v31.a;
-        boolean isLoggable = Log.isLoggable("CarApp.Bun", 3);
-        Bundle bundle = this.a;
-        if (isLoggable) {
-            String str = (String) v31.b.get(Integer.valueOf(bundle.getInt("tag_class_type")));
-            if (str == null) {
-                str = "unknown";
-            }
-            Log.d("CarApp.Bun", "Unbundling ".concat(str));
-        }
-        return v31.f(bundle, new t31(null, "", new ArrayDeque()));
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeBundle(this.a);
-    }
-
-    public h31(Bundle bundle) {
-        this.a = bundle;
+    @Override // z21
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
     }
 }

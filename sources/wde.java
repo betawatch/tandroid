@@ -1,200 +1,48 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class wde {
-    public static final char[] a;
+public final class wde extends c4 {
+    public static final Parcelable.Creator<wde> CREATOR = new q6e(19);
+    public final f0f[] a;
+    public final String b;
+    public final boolean c;
+    public final Account d;
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+    public wde(f0f[] f0fVarArr, String str, boolean z, Account account) {
+        this.a = f0fVarArr;
+        this.b = str;
+        this.c = z;
+        this.d = account;
     }
 
-    public static void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            Iterator it = ((List) obj).iterator();
-            while (it.hasNext()) {
-                a(sb, i, str, it.next());
+    public final boolean equals(Object obj) {
+        if (obj instanceof wde) {
+            wde wdeVar = (wde) obj;
+            if (fye.a(this.b, wdeVar.b) && fye.a(Boolean.valueOf(this.c), Boolean.valueOf(wdeVar.c)) && fye.a(this.d, wdeVar.d) && Arrays.equals(this.a, wdeVar.a)) {
+                return true;
             }
-            return;
         }
-        if (obj instanceof Map) {
-            Iterator it2 = ((Map) obj).entrySet().iterator();
-            while (it2.hasNext()) {
-                a(sb, i, str, (Map.Entry) it2.next());
-            }
-            return;
-        }
-        sb.append('\n');
-        b(i, sb);
-        if (!str.isEmpty()) {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append(Character.toLowerCase(str.charAt(0)));
-            for (int i2 = 1; i2 < str.length(); i2++) {
-                char charAt = str.charAt(i2);
-                if (Character.isUpperCase(charAt)) {
-                    sb2.append("_");
-                }
-                sb2.append(Character.toLowerCase(charAt));
-            }
-            str = sb2.toString();
-        }
-        sb.append(str);
-        if (obj instanceof String) {
-            sb.append(": \"");
-            pzd pzdVar = pzd.c;
-            sb.append(x6f.a(new pzd(((String) obj).getBytes(x7e.a))));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof pzd) {
-            sb.append(": \"");
-            sb.append(x6f.a((pzd) obj));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof s6e) {
-            sb.append(" {");
-            c((s6e) obj, sb, i + 2);
-            sb.append("\n");
-            b(i, sb);
-            sb.append("}");
-            return;
-        }
-        if (!(obj instanceof Map.Entry)) {
-            sb.append(": ");
-            sb.append(obj);
-            return;
-        }
-        int i3 = i + 2;
-        sb.append(" {");
-        Map.Entry entry = (Map.Entry) obj;
-        a(sb, i3, "key", entry.getKey());
-        a(sb, i3, "value", entry.getValue());
-        sb.append("\n");
-        b(i, sb);
-        sb.append("}");
+        return false;
     }
 
-    public static void b(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
     }
 
-    public static void c(s6e s6eVar, StringBuilder sb, int i) {
-        int i2;
-        int i3;
-        boolean equals;
-        Method method;
-        Method method2;
-        HashSet hashSet = new HashSet();
-        HashMap hashMap = new HashMap();
-        TreeMap treeMap = new TreeMap();
-        Method[] declaredMethods = s6eVar.getClass().getDeclaredMethods();
-        int length = declaredMethods.length;
-        int i4 = 0;
-        while (true) {
-            i2 = 3;
-            if (i4 >= length) {
-                break;
-            }
-            Method method3 = declaredMethods[i4];
-            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
-                if (method3.getName().startsWith("set")) {
-                    hashSet.add(method3.getName());
-                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
-                    if (method3.getName().startsWith("has")) {
-                        hashMap.put(method3.getName(), method3);
-                    } else if (method3.getName().startsWith("get")) {
-                        treeMap.put(method3.getName(), method3);
-                    }
-                }
-            }
-            i4++;
-        }
-        for (Map.Entry entry : treeMap.entrySet()) {
-            String substring = ((String) entry.getKey()).substring(i2);
-            if (!substring.endsWith("List") || substring.endsWith("OrBuilderList") || substring.equals("List") || (method2 = (Method) entry.getValue()) == null) {
-                i3 = i2;
-            } else {
-                i3 = i2;
-                if (method2.getReturnType().equals(List.class)) {
-                    a(sb, i, substring.substring(0, substring.length() - 4), s6e.i(method2, s6eVar, new Object[0]));
-                    i2 = i3;
-                }
-            }
-            if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
-                a(sb, i, substring.substring(0, substring.length() - 3), s6e.i(method, s6eVar, new Object[0]));
-            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
-                Method method4 = (Method) entry.getValue();
-                Method method5 = (Method) hashMap.get("has".concat(substring));
-                if (method4 != null) {
-                    Object i5 = s6e.i(method4, s6eVar, new Object[0]);
-                    if (method5 != null) {
-                        if (!((Boolean) s6e.i(method5, s6eVar, new Object[0])).booleanValue()) {
-                        }
-                        a(sb, i, substring, i5);
-                    } else if (i5 instanceof Boolean) {
-                        if (!((Boolean) i5).booleanValue()) {
-                        }
-                        a(sb, i, substring, i5);
-                    } else if (i5 instanceof Integer) {
-                        if (((Integer) i5).intValue() == 0) {
-                        }
-                        a(sb, i, substring, i5);
-                    } else if (i5 instanceof Float) {
-                        if (Float.floatToRawIntBits(((Float) i5).floatValue()) == 0) {
-                        }
-                        a(sb, i, substring, i5);
-                    } else if (i5 instanceof Double) {
-                        if (Double.doubleToRawLongBits(((Double) i5).doubleValue()) == 0) {
-                        }
-                        a(sb, i, substring, i5);
-                    } else {
-                        if (i5 instanceof String) {
-                            equals = i5.equals("");
-                        } else if (i5 instanceof pzd) {
-                            equals = i5.equals(pzd.c);
-                        } else if (i5 instanceof hwd) {
-                            if (i5 == ((s6e) ((s6e) ((hwd) i5)).d(6))) {
-                            }
-                            a(sb, i, substring, i5);
-                        } else {
-                            if ((i5 instanceof Enum) && ((Enum) i5).ordinal() == 0) {
-                            }
-                            a(sb, i, substring, i5);
-                        }
-                        if (equals) {
-                        }
-                        a(sb, i, substring, i5);
-                    }
-                }
-            }
-            i2 = i3;
-        }
-        zie zieVar = s6eVar.zzc;
-        if (zieVar != null) {
-            for (int i6 = 0; i6 < zieVar.a; i6++) {
-                a(sb, i, String.valueOf(zieVar.b[i6] >>> 3), zieVar.c[i6]);
-            }
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.o(parcel, 1, this.a, i);
+        m1f.l(parcel, 2, this.b);
+        m1f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        m1f.k(parcel, 4, this.d, i);
+        m1f.s(parcel, r);
     }
 }

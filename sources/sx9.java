@@ -1,61 +1,44 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sx9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wx9 b;
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ id d;
+public final class sx9 extends gn {
+    public final mn d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ ScrollSlidingTextTabStrip f;
 
-    public /* synthetic */ sx9(wx9 wx9Var, Activity activity, id idVar, byte b) {
-        this.a = b;
-        this.b = wx9Var;
-        this.c = activity;
-        this.d = idVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sx9(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
+        super(context);
+        this.f = scrollSlidingTextTabStrip;
+        this.e = i;
+        this.d = new mn(360L, this, r53.h);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        id idVar = this.d;
-        Activity activity = this.c;
-        wx9 wx9Var = this.b;
-        switch (b) {
-            case 0:
-                wx9Var.n = false;
-                if (!activity.isFinishing()) {
-                    try {
-                        idVar.dismiss();
-                        break;
-                    } catch (Exception e) {
-                        cc4.g(e, true);
-                        return;
-                    }
-                }
-                break;
-            default:
-                if (!activity.isFinishing()) {
-                    wx9Var.n = false;
-                    try {
-                        idVar.dismiss();
-                    } catch (Exception e2) {
-                        cc4.g(e2, true);
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M0 = ob6.M0(R.string.AppName, null);
-                    id idVar2 = alertDialog$Builder.a;
-                    idVar2.S = M0;
-                    idVar2.U = ob6.M0(2131751715, null);
-                    alertDialog$Builder.j(ob6.M0(2131747558, null), null);
-                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
-                    break;
-                }
-                break;
+    @Override // gn, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.d.d(this.f.o0);
+        if (d > 0.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (hm.R1(1.0f, 0.5f, d) * 255.0f));
+        } else {
+            canvas2 = canvas;
         }
+        super.onDraw(canvas2);
+        if (d > 0.0f) {
+            canvas2.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setSelected(this.f.r == this.e);
     }
 }

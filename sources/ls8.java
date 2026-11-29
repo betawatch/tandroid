@@ -1,41 +1,41 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.RectF;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class ls8 implements on5 {
-    public final /* synthetic */ Runnable[] a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ls8 implements fh7, gv2 {
+    public final /* synthetic */ ProfileActivity a;
+    public final /* synthetic */ TLRPC.User b;
 
-    public ls8(Runnable[] runnableArr) {
-        this.a = runnableArr;
+    public /* synthetic */ ls8(ProfileActivity profileActivity, TLRPC.User user) {
+        this.a = profileActivity;
+        this.b = user;
     }
 
-    @Override // on5
-    public final void v(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if (imageReceiver.B()) {
-            Runnable[] runnableArr = this.a;
-            if (runnableArr[0] != null) {
-                b29 y = imageReceiver.y();
-                if (y == null) {
-                    runnableArr[0].run();
-                    runnableArr[0] = null;
-                } else if (y.t()) {
-                    y.B0 = new uk8(runnableArr, (byte) 13);
-                } else {
-                    runnableArr[0].run();
-                    runnableArr[0] = null;
-                }
+    @Override // fh7
+    public final void A(boolean z) {
+        RectF rectF = ProfileActivity.e7;
+        ProfileActivity profileActivity = this.a;
+        if (profileActivity.getParentLayout() != null) {
+            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
+            if (((fragmentStack == null || fragmentStack.size() < 2) ? null : (e) bq1.m(2, fragmentStack)) instanceof zv1) {
+                ((ActionBarLayout) profileActivity.getParentLayout()).a0(fragmentStack.size() - 2);
             }
         }
+        profileActivity.N1 = true;
+        profileActivity.finishFragment();
+        profileActivity.getNotificationCenter().k(op7.J2, Long.valueOf(profileActivity.i1), this.b, profileActivity.F2, Boolean.valueOf(z));
     }
 
-    @Override // on5
-    public final void r(ImageReceiver imageReceiver) {
-    }
-
-    @Override // on5
-    public final void z(int i, Drawable drawable) {
+    @Override // gv2
+    public final void a() {
+        RectF rectF = ProfileActivity.e7;
+        this.a.J2(this.b);
     }
 }

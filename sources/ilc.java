@@ -1,44 +1,19 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ilc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ilc {
+    public final e a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public float f;
+    public float g;
 
-    public /* synthetic */ ilc(VoIPService voIPService, int i, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = i;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startGroupCall$28(i);
-                break;
-            case 1:
-                voIPService.lambda$onSignalBarCountChanged$119(i);
-                break;
-            case 2:
-                voIPService.lambda$onConnectionStateChanged$116(i);
-                break;
-            case 3:
-                voIPService.lambda$startConferenceGroupCall$39(i);
-                break;
-            case 4:
-                voIPService.lambda$startScreenCapture$60(i);
-                break;
-            default:
-                voIPService.lambda$updateConnectionState$78(i);
-                break;
-        }
+    public ilc(e eVar) {
+        this.a = eVar;
     }
 }

@@ -1,54 +1,53 @@
 // default package
 
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ibc {
-    public static final ibc[] f = new ibc[4];
-    public final int a;
-    public final LongSparseLongArray b = new LongSparseLongArray();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final hbc e = new hbc(this);
+public class ibc extends URLSpan {
+    public final boolean a;
+    public final spb b;
+    public TLObject c;
+    public String d;
 
-    public ibc(int i) {
-        this.a = i;
+    public ibc(String str, spb spbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = false;
+        this.b = spbVar;
     }
 
-    public final void a(d79 d79Var) {
-        TLRPC.UserStatus userStatus;
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        for (int i = 0; i < d79Var.getChildCount(); i++) {
-            View childAt = d79Var.getChildAt(i);
-            long dialogId = childAt instanceof of3 ? ((of3) childAt).getDialogId() : childAt instanceof vac ? ((vac) childAt).getDialogId() : 0L;
-            LongSparseLongArray longSparseLongArray = this.b;
-            int i2 = this.a;
-            if (dialogId > 0) {
-                TLRPC.User X1 = uc7.s1(i2).X1(Long.valueOf(dialogId));
-                if (X1 != null && !X1.bot && !X1.self && !X1.contact && (userStatus = X1.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
-                    longSparseLongArray.put(dialogId, currentTimeMillis);
-                    arrayList.add(Long.valueOf(dialogId));
-                }
-            } else {
-                TLRPC.Chat M0 = uc7.s1(i2).M0(Long.valueOf(-dialogId));
-                if (xc2.T(M0) && !xc2.p0(M0) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
-                    longSparseLongArray.put(dialogId, currentTimeMillis);
-                    arrayList.add(Long.valueOf(dialogId));
-                }
-            }
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public void onClick(View view) {
+        String url = getURL();
+        if (!url.startsWith("@")) {
+            m11.u(view.getContext(), url);
+        } else {
+            m11.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
         }
-        if (arrayList.isEmpty()) {
-            return;
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public void updateDrawState(TextPaint textPaint) {
+        int i = textPaint.linkColor;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        spb spbVar = this.b;
+        if (spbVar != null) {
+            spbVar.a(textPaint);
         }
-        this.d.addAll(arrayList);
-        hbc hbcVar = this.e;
-        hl.r(hbcVar);
-        hl.d3(hbcVar, 300L);
+        textPaint.setUnderlineText(i == color && !this.a);
+    }
+
+    public ibc(String str, int i) {
+        this(str, (spb) null);
+        this.a = true;
+    }
+
+    public ibc(String str) {
+        this(str, (spb) null);
     }
 }

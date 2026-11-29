@@ -1,212 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class r7e {
-    public static final r7e b = new r7e(0);
-    public static final r7e c = new r7e(1);
-    public static final r7e d = new r7e(2);
-    public static final r7e e = new r7e(3);
-    public static final r7e f = new r7e(4);
-    public static final r7e g = new r7e(5);
-    public static final r7e h = new r7e(6);
-    public static final r7e i = new r7e(7);
-    public final /* synthetic */ byte a;
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-    public /* synthetic */ r7e(byte b2) {
-        this.a = b2;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class r7e {
+    public static qy2 a(qy2 qy2Var, ry2 ry2Var) {
+        ry2Var.getClass();
+        if (pt5.a(qy2Var.getKey(), ry2Var)) {
+            return qy2Var;
+        }
+        return null;
     }
 
-    public final boolean a(int i2) {
-        sse sseVar = null;
-        switch (this.a) {
-            case 0:
-                if (i2 == 0) {
-                    sseVar = t5e.b;
-                } else if (i2 == 1) {
-                    sseVar = t5e.c;
-                } else if (i2 == 2) {
-                    sseVar = t5e.d;
-                } else if (i2 == 3) {
-                    sseVar = t5e.e;
-                }
-                if (sseVar != null) {
-                    break;
-                }
-                break;
-            case 1:
-                if (i2 == 0) {
-                    sseVar = v5e.b;
-                } else if (i2 == 1) {
-                    sseVar = v5e.c;
-                } else if (i2 == 2) {
-                    sseVar = v5e.d;
-                } else if (i2 == 3) {
-                    sseVar = v5e.e;
-                }
-                if (sseVar != null) {
-                    break;
-                }
-                break;
-            case 2:
-                if (i2 == 0) {
-                    sseVar = y5e.b;
-                } else if (i2 == 1) {
-                    sseVar = y5e.c;
-                } else if (i2 == 2) {
-                    sseVar = y5e.d;
-                }
-                if (sseVar != null) {
-                    break;
-                }
-                break;
-            case 3:
-                if (i2 == 0) {
-                    sseVar = z5e.b;
-                } else if (i2 == 1) {
-                    sseVar = z5e.c;
-                } else if (i2 == 2) {
-                    sseVar = z5e.d;
-                } else if (i2 == 3) {
-                    sseVar = z5e.e;
-                }
-                if (sseVar != null) {
-                    break;
-                }
-                break;
-            case 4:
-                if (i2 == 0) {
-                    sseVar = a6e.b;
-                } else if (i2 == 1) {
-                    sseVar = a6e.c;
-                } else if (i2 == 2) {
-                    sseVar = a6e.d;
-                } else if (i2 == 3) {
-                    sseVar = a6e.e;
-                }
-                if (sseVar != null) {
-                    break;
-                }
-                break;
-            case 5:
-                if (i2 == 0) {
-                    sseVar = f6e.b;
-                } else if (i2 == 1) {
-                    sseVar = f6e.c;
-                } else if (i2 == 2) {
-                    sseVar = f6e.d;
-                } else if (i2 == 3) {
-                    sseVar = f6e.e;
-                }
-                if (sseVar != null) {
-                    break;
-                }
-                break;
-            case 6:
-                switch (i2) {
-                    case 0:
-                        sseVar = qge.b;
-                        break;
-                    case 1:
-                        sseVar = qge.c;
-                        break;
-                    case 2:
-                        sseVar = qge.d;
-                        break;
-                    case 3:
-                        sseVar = qge.e;
-                        break;
-                    case 4:
-                        sseVar = qge.f;
-                        break;
-                    case 5:
-                        sseVar = qge.h;
-                        break;
-                    case 6:
-                        sseVar = qge.n;
-                        break;
-                    case 7:
-                        sseVar = qge.r;
-                        break;
-                    case 8:
-                        sseVar = qge.s;
-                        break;
-                    case 9:
-                        sseVar = qge.w;
-                        break;
-                    case 10:
-                        sseVar = qge.x;
-                        break;
-                    case 11:
-                        sseVar = qge.y;
-                        break;
-                    case 12:
-                        sseVar = qge.E;
-                        break;
-                    case 13:
-                        sseVar = qge.F;
-                        break;
-                    case 14:
-                        sseVar = qge.G;
-                        break;
-                    case 16:
-                        sseVar = qge.H;
-                        break;
-                }
-                if (sseVar != null) {
-                    break;
-                }
-                break;
-            default:
-                switch (i2) {
-                    case 0:
-                        sseVar = ihe.b;
-                        break;
-                    case 1:
-                        sseVar = ihe.c;
-                        break;
-                    case 2:
-                        sseVar = ihe.d;
-                        break;
-                    case 3:
-                        sseVar = ihe.e;
-                        break;
-                    case 4:
-                        sseVar = ihe.f;
-                        break;
-                    case 5:
-                        sseVar = ihe.h;
-                        break;
-                    case 6:
-                        sseVar = ihe.n;
-                        break;
-                    case 7:
-                        sseVar = ihe.r;
-                        break;
-                    case 8:
-                        sseVar = ihe.s;
-                        break;
-                    case 9:
-                        sseVar = ihe.w;
-                        break;
-                    case 10:
-                        sseVar = ihe.x;
-                        break;
-                    case 11:
-                        sseVar = ihe.y;
-                        break;
-                    case 12:
-                        sseVar = ihe.E;
-                        break;
-                    case 13:
-                        sseVar = ihe.F;
-                        break;
-                }
-                if (sseVar != null) {
-                    break;
-                }
-                break;
+    public static sy2 b(qy2 qy2Var, ry2 ry2Var) {
+        ry2Var.getClass();
+        return pt5.a(qy2Var.getKey(), ry2Var) ? z34.a : qy2Var;
+    }
+
+    public static sy2 c(qy2 qy2Var, sy2 sy2Var) {
+        sy2Var.getClass();
+        return sy2Var == z34.a ? qy2Var : (sy2) sy2Var.fold(qy2Var, new eo2((byte) 1));
+    }
+
+    public static n5e d() {
+        String str;
+        ClassLoader classLoader = r7e.class.getClassLoader();
+        if (n5e.class.equals(n5e.class)) {
+            str = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
+        } else {
+            if (!n5e.class.getPackage().equals(r7e.class.getPackage())) {
+                no5.i(n5e.class.getName());
+                return null;
+            }
+            str = n5e.class.getPackage().getName() + ".BlazeGenerated" + n5e.class.getSimpleName() + "Loader";
         }
-        return true;
+        try {
+            try {
+                try {
+                    ht2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
+                    throw null;
+                } catch (IllegalAccessException e) {
+                    throw new IllegalStateException(e);
+                } catch (InstantiationException e2) {
+                    throw new IllegalStateException(e2);
+                }
+            } catch (NoSuchMethodException e3) {
+                throw new IllegalStateException(e3);
+            } catch (InvocationTargetException e4) {
+                throw new IllegalStateException(e4);
+            }
+        } catch (ClassNotFoundException unused) {
+            try {
+                Iterator it = Arrays.asList(new r7e[0]).iterator();
+                ArrayList arrayList = new ArrayList();
+                while (it.hasNext()) {
+                    try {
+                        if (it.next() == null) {
+                            throw null;
+                        }
+                        throw new ClassCastException();
+                    } catch (ServiceConfigurationError e5) {
+                        Logger.getLogger(c4e.class.getName()).logp(Level.SEVERE, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", "Unable to load ".concat(n5e.class.getSimpleName()), (Throwable) e5);
+                    }
+                }
+                if (arrayList.size() == 1) {
+                    return (n5e) arrayList.get(0);
+                }
+                if (arrayList.size() == 0) {
+                    return null;
+                }
+                try {
+                    return (n5e) n5e.class.getMethod("combine", Collection.class).invoke(null, arrayList);
+                } catch (IllegalAccessException e6) {
+                    ou9.i(e6);
+                    return null;
+                } catch (NoSuchMethodException e7) {
+                    ou9.i(e7);
+                    return null;
+                } catch (InvocationTargetException e8) {
+                    ou9.i(e8);
+                    return null;
+                }
+            } catch (Throwable th) {
+                throw new ServiceConfigurationError(th.getMessage(), th);
+            }
+        }
     }
 }

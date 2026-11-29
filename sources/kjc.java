@@ -1,158 +1,78 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
+import android.app.Activity;
+import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.animation.LinearInterpolator;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class kjc {
-    public final fp a;
-    public final fp b;
-    public fp c;
-    public fp d;
-    public boolean e;
-    public int f;
-    public int g;
-    public int h;
-    public boolean i;
-    public final Paint j;
-    public final Paint k;
-    public final Paint l;
-    public final ArrayList m;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class kjc extends View {
+    public final Paint a;
+    public final io b;
+    public boolean c;
 
-    public kjc() {
-        fp fpVar = new fp(80, 80);
-        this.a = fpVar;
-        fp fpVar2 = new fp(80, 80);
-        this.b = fpVar2;
-        this.f = 0;
-        this.g = 0;
+    public kjc(Activity activity) {
+        super(activity);
         Paint paint = new Paint(1);
-        this.j = paint;
-        Paint paint2 = new Paint(1);
-        this.k = paint2;
-        Paint paint3 = new Paint(1);
-        this.l = paint3;
-        this.m = new ArrayList();
-        fpVar2.i(0.0f, 0.0f, 80.0f, 80.0f);
-        fpVar.i(0.0f, 0.0f, 80.0f, 80.0f);
-        paint.setColor(-1);
-        paint.setAlpha(35);
-        paint2.setColor(-16777216);
-        paint2.setAlpha(jn7.m1);
-        paint3.setColor(-16777216);
-        paint3.setAlpha(35);
-        ((Paint) fpVar2.a).setAlpha(jn7.J2);
+        this.a = paint;
+        this.c = true;
+        paint.setColor(TLObject.FLAG_31);
+        io ioVar = new io(false, true, true);
+        this.b = ioVar;
+        ioVar.n(0.2f, 200L, r53.h);
+        ioVar.w(hm.L(13.0f));
+        ioVar.u(-1);
+        ioVar.x(hm.o());
+        ioVar.setCallback(this);
+        ioVar.b = 1;
+        StringBuilder sb = new StringBuilder(8);
+        sb.append("00:00:00");
+        if (TextUtils.equals(sb, ioVar.i)) {
+            return;
+        }
+        ioVar.a();
+        ioVar.t(sb, false, true);
     }
 
-    public final void a(View view) {
-        this.m.add(view);
-    }
-
-    public final Paint b() {
-        return this.i ? this.k : (Paint) this.b.a;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).invalidate();
+    public final void a(boolean z) {
+        if (this.c || !z) {
+            this.c = false;
+            animate().cancel();
+            if (z) {
+                um8.t(animate().translationY(hm.L(6.0f)).alpha(0.0f).scaleX(0.8f).scaleY(0.8f), r53.h, 220L);
+                return;
+            }
+            setTranslationY(hm.L(6.0f));
+            setScaleX(0.8f);
+            setScaleY(0.8f);
+            setAlpha(0.0f);
         }
     }
 
-    public final void d(float f, float f2) {
-        float f3 = this.g * 1.12f;
-        float f4 = -f;
-        float f5 = -f2;
-        this.b.k(f4 - ((f3 - this.f) / 2.0f), f5 - ((f3 - this.g) / 2.0f), f3 / ((Bitmap) r1.c).getHeight(), this.h);
-        this.d.i(f4, f5, this.f - f, this.g - f2);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        io ioVar = this.b;
+        float c = ioVar.c();
+        RectF rectF = hm.P;
+        rectF.set(((getWidth() - c) / 2.0f) - hm.L(6.0f), hm.L(2.0f), ((getWidth() + c) / 2.0f) + hm.L(6.0f), hm.L(23.0f));
+        canvas.drawRoundRect(rectF, hm.L(5.0f), hm.L(5.0f), this.a);
+        ioVar.setBounds((int) rectF.left, ((int) rectF.top) - hm.L(1.0f), (int) rectF.right, (int) rectF.bottom);
+        ioVar.draw(canvas);
     }
 
-    public final void e(boolean z) {
-        if (!this.i || z) {
-            this.i = z;
-        } else {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-            final byte b = 0;
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: jjc
-                public final /* synthetic */ kjc b;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(25.0f), TLObject.FLAG_30));
+    }
 
-                {
-                    this.b = this;
-                }
-
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b2 = b;
-                    kjc kjcVar = this.b;
-                    kjcVar.getClass();
-                    switch (b2) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            kjcVar.l.setAlpha(i);
-                            kjcVar.k.setAlpha((int) (floatValue * 102.0f));
-                            kjcVar.j.setAlpha(i);
-                            kjcVar.c();
-                            break;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) kjcVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) kjcVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            kjcVar.c();
-                            break;
-                    }
-                }
-            });
-            ofFloat.setInterpolator(new LinearInterpolator());
-            ofFloat.setDuration(80L);
-            ofFloat.addListener(new omb(this, (byte) 17));
-            ofFloat.start();
-            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-            final byte b2 = 1;
-            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: jjc
-                public final /* synthetic */ kjc b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b22 = b2;
-                    kjc kjcVar = this.b;
-                    kjcVar.getClass();
-                    switch (b22) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            kjcVar.l.setAlpha(i);
-                            kjcVar.k.setAlpha((int) (floatValue * 102.0f));
-                            kjcVar.j.setAlpha(i);
-                            kjcVar.c();
-                            break;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) kjcVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) kjcVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            kjcVar.c();
-                            break;
-                    }
-                }
-            });
-            ofFloat2.setInterpolator(new LinearInterpolator());
-            ofFloat2.setStartDelay(80L);
-            ofFloat2.setDuration(80L);
-            ofFloat2.start();
-        }
-        c();
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.b == drawable || super.verifyDrawable(drawable);
     }
 }

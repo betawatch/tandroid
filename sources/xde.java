@@ -1,17 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class xde {
-    public static final xw2 a(mx2 mx2Var) {
-        if (mx2Var.get(qf5.c) == null) {
-            mx2Var = mx2Var.plus(new gv5());
-        }
-        return new xw2(mx2Var);
+public final class xde extends c4 implements ch9 {
+    public static final Parcelable.Creator<xde> CREATOR = new q6e(20);
+    public final Status a;
+
+    public xde(Status status) {
+        this.a = status;
     }
 
-    public static final Object b(is4 is4Var, zw2 zw2Var) {
-        ju9 ju9Var = new ju9(zw2Var, zw2Var.getContext());
-        return x1f.a(ju9Var, ju9Var, is4Var);
+    @Override // ch9
+    public final Status a() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.k(parcel, 1, this.a, i);
+        m1f.s(parcel, r);
     }
 }

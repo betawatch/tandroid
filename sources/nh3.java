@@ -1,93 +1,36 @@
 // default package
 
-import android.graphics.Point;
-import android.graphics.RectF;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nh3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ fn7 e;
-    public final /* synthetic */ TLObject f;
-    public final /* synthetic */ TLObject h;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yh3 b;
 
-    public /* synthetic */ nh3(uj3 uj3Var, TLRPC.Chat chat, long j, boolean z, TLRPC.User user, boolean z2) {
-        this.e = uj3Var;
-        this.f = chat;
-        this.c = j;
-        this.b = z;
-        this.h = user;
-        this.d = z2;
+    public /* synthetic */ nh3(yh3 yh3Var, byte b) {
+        this.a = b;
+        this.b = yh3Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLObject tLObject = this.h;
-        TLObject tLObject2 = this.f;
-        fn7 fn7Var = this.e;
+        yh3 yh3Var = this.b;
         switch (b) {
             case 0:
-                uj3 uj3Var = (uj3) fn7Var;
-                TLRPC.Chat chat = (TLRPC.Chat) tLObject2;
-                TLRPC.User user = (TLRPC.User) tLObject;
-                long j = this.c;
-                boolean z = this.b;
-                if (chat == null) {
-                    uj3Var.getMessagesController().V(0, j, z);
-                    if (user != null && user.bot && this.d) {
-                        uj3Var.getMessagesController().u(user.id);
-                    }
-                } else if (xc2.r0(chat)) {
-                    uj3Var.getMessagesController().V(0, j, z);
-                } else {
-                    uj3Var.getMessagesController().e0(-j, uj3Var.getMessagesController().X1(Long.valueOf(uj3Var.getUserConfig().e())), null, z, z);
+                yh3Var.p(true, false);
+                break;
+            case 1:
+                ei5 ei5Var = yh3Var.K;
+                if (ei5Var != null) {
+                    ei5Var.f(true);
                 }
-                uj3Var.getMessagesController().H(uj3Var.Y2);
+                yh3Var.f0.presentFragment(new PremiumPreviewFragment(0, "stories"));
                 break;
             default:
-                sbb sbbVar = (sbb) fn7Var;
-                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) tLObject2;
-                TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) tLObject;
-                boolean z2 = this.b;
-                long j2 = this.c;
-                if (!z2) {
-                    w96.N = w96.g(sbbVar.b, sbbVar.c, storyItem, j2, storyItem.id, z2, inputGroupCall, true, this.d);
-                }
-                nbb nbbVar = sbbVar.G;
-                if (nbbVar != null) {
-                    nbbVar.f(false);
-                }
-                sbbVar.G = null;
-                sbbVar.K = false;
-                RectF rectF = sbbVar.I;
-                Point point = hl.q;
-                rectF.set(0.0f, 0.0f, point.x, point.y);
-                sbbVar.H = hl.L(8.0f);
-                sbbVar.o(true);
-                e S = LaunchActivity.S();
-                storyItem.dialogId = j2;
-                storyItem.justUploaded = true;
-                S.getOrCreateStoryViewer().J(sbbVar.b, storyItem, null);
-                jn7.f(sbbVar.c).k(jn7.G2, Long.valueOf(inputGroupCall.id));
+                yh3Var.c();
                 break;
         }
-    }
-
-    public /* synthetic */ nh3(sbb sbbVar, boolean z, TL_stories.StoryItem storyItem, long j, TLRPC.InputGroupCall inputGroupCall, boolean z2) {
-        this.e = sbbVar;
-        this.b = z;
-        this.f = storyItem;
-        this.c = j;
-        this.h = inputGroupCall;
-        this.d = z2;
     }
 }

@@ -1,33 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ecd extends c4 {
-    public static final Parcelable.Creator<ecd> CREATOR = new m9d(20);
-    public final String a;
-    public final String b;
-    public final int c;
-    public final int d;
+public final class ecd extends fcd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ fcd w;
 
-    public ecd(int i, int i2, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ecd(fcd fcdVar, int i, int i2) {
+        super((byte) 1);
+        this.w = fcdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.l(parcel, 2, this.a);
-        bye.l(parcel, 3, this.b);
-        bye.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        bye.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        bye.s(parcel, r);
+    @Override // java.util.List
+    public final Object get(int i) {
+        b7f.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override // k7d
+    public final int m() {
+        return this.w.n() + this.r + this.s;
+    }
+
+    @Override // k7d
+    public final int n() {
+        return this.w.n() + this.r;
+    }
+
+    @Override // k7d
+    public final Object[] o() {
+        return this.w.o();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // fcd, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final fcd subList(int i, int i2) {
+        b7f.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

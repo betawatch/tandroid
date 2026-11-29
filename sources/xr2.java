@@ -1,80 +1,146 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
+import android.app.Dialog;
+import android.content.Context;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.window.OnBackInvokedDispatcher;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class xr2 extends yr2 {
-    public final double d;
-    public final double e;
-    public final double f;
-    public final double g;
-    public final int h;
-    public volatile double i;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public class xr2 extends Dialog implements f56, ow9 {
+    public h56 a;
+    public final ry b;
+    public final au7 c;
 
-    public xr2(String str, double d, double d2, double d3, double d4, int i) {
-        super(str);
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.g = d4;
-        this.h = i;
-        this.i = d;
+    public xr2(Context context, int i) {
+        super(context, i);
+        this.b = new ry(this);
+        this.c = new au7(new rd2(this, (byte) 13));
     }
 
-    @Override // yr2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
-            return false;
-        }
-        double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
-        if (Double.isNaN(d) || Double.isInfinite(d)) {
-            return false;
-        }
-        double max = Math.max(this.e, Math.min(this.f, d));
-        if (max == this.i || Math.abs(max - this.i) < this.g) {
-            return false;
-        }
-        this.i = max;
-        editor.putLong(e(), Double.doubleToRawLongBits(max));
-        return true;
+    public static final void b(xr2 xr2Var) {
+        super.onBackPressed();
     }
 
-    @Override // yr2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.h != 2) {
-            return false;
-        }
-        double d = this.i;
-        double d2 = this.d;
-        if (d == d2) {
-            return false;
-        }
-        this.i = d2;
-        editor.remove(e());
-        return true;
+    public final void a() {
+        Window window = getWindow();
+        window.getClass();
+        View decorView = window.getDecorView();
+        decorView.getClass();
+        decorView.setTag(R.id.view_tree_lifecycle_owner, this);
+        Window window2 = getWindow();
+        window2.getClass();
+        View decorView2 = window2.getDecorView();
+        decorView2.getClass();
+        decorView2.setTag(R.id.view_tree_on_back_pressed_dispatcher_owner, this);
+        Window window3 = getWindow();
+        window3.getClass();
+        View decorView3 = window3.getDecorView();
+        decorView3.getClass();
+        decorView3.setTag(R.id.view_tree_saved_state_registry_owner, this);
     }
 
-    @Override // yr2
-    public final void d(SharedPreferences sharedPreferences) {
-        if (!sharedPreferences.contains(e())) {
-            this.i = this.d;
-            return;
-        }
-        try {
-            try {
-                this.i = Math.max(this.e, Math.min(this.f, Double.longBitsToDouble(sharedPreferences.getLong(e(), 0L))));
-            } catch (ClassCastException e) {
-                cc4.g(e, true);
-                this.i = this.d;
-            }
-        } catch (ClassCastException unused) {
-            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getFloat(e(), (float) this.d)));
-        }
+    @Override // android.app.Dialog
+    public void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        view.getClass();
+        a();
+        super.addContentView(view, layoutParams);
     }
 
-    public final String toString() {
-        return this.a + "=" + this.i;
+    @Override // ow9
+    public final op g() {
+        return (op) this.b.d;
+    }
+
+    @Override // f56
+    public final h56 m() {
+        h56 h56Var = this.a;
+        if (h56Var != null) {
+            return h56Var;
+        }
+        h56 h56Var2 = new h56(this);
+        this.a = h56Var2;
+        return h56Var2;
+    }
+
+    @Override // android.app.Dialog
+    public final void onBackPressed() {
+        this.c.a();
+    }
+
+    @Override // android.app.Dialog
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        if (Build.VERSION.SDK_INT >= 33) {
+            OnBackInvokedDispatcher onBackInvokedDispatcher = getOnBackInvokedDispatcher();
+            onBackInvokedDispatcher.getClass();
+            au7 au7Var = this.c;
+            au7Var.getClass();
+            au7Var.e = onBackInvokedDispatcher;
+            au7Var.b(au7Var.g);
+        }
+        this.b.g(bundle);
+        h56 h56Var = this.a;
+        if (h56Var == null) {
+            h56Var = new h56(this);
+            this.a = h56Var;
+        }
+        h56Var.e(v46.ON_CREATE);
+    }
+
+    @Override // android.app.Dialog
+    public final Bundle onSaveInstanceState() {
+        Bundle onSaveInstanceState = super.onSaveInstanceState();
+        onSaveInstanceState.getClass();
+        this.b.h(onSaveInstanceState);
+        return onSaveInstanceState;
+    }
+
+    @Override // android.app.Dialog
+    public final void onStart() {
+        super.onStart();
+        h56 h56Var = this.a;
+        if (h56Var == null) {
+            h56Var = new h56(this);
+            this.a = h56Var;
+        }
+        h56Var.e(v46.ON_RESUME);
+    }
+
+    @Override // android.app.Dialog
+    public void onStop() {
+        h56 h56Var = this.a;
+        if (h56Var == null) {
+            h56Var = new h56(this);
+            this.a = h56Var;
+        }
+        h56Var.e(v46.ON_DESTROY);
+        this.a = null;
+        super.onStop();
+    }
+
+    @Override // android.app.Dialog
+    public void setContentView(View view) {
+        view.getClass();
+        a();
+        super.setContentView(view);
+    }
+
+    @Override // android.app.Dialog
+    public void setContentView(int i) {
+        a();
+        super.setContentView(i);
+    }
+
+    @Override // android.app.Dialog
+    public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        view.getClass();
+        a();
+        super.setContentView(view, layoutParams);
     }
 }

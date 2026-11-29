@@ -1,64 +1,44 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cp2 implements icc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fp2 b;
+public final class cp2 extends FrameLayout implements tqb {
+    public final df0 a;
 
-    public /* synthetic */ cp2(fp2 fp2Var, byte b) {
-        this.a = b;
-        this.b = fp2Var;
+    public cp2(Context context) {
+        super(context);
+        df0 df0Var = new df0(context);
+        this.a = df0Var;
+        df0Var.setRoundRadius(hm.L(20.0f));
+        addView(df0Var, dve.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
     }
 
-    @Override // icc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        fp2 fp2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                fp2Var.q.dismiss();
-                fp2Var.q = null;
-                fp2Var.r = 0;
-                if (tL_error == null) {
-                    ep2 ep2Var = fp2Var.h;
-                    if (ep2Var != null) {
-                        ep2Var.close();
-                        break;
-                    }
-                } else {
-                    fp2Var.c.g0(tL_error, false);
-                    break;
-                }
-                break;
-            case 1:
-                TL_communities.PeerLinkRequests peerLinkRequests = (TL_communities.PeerLinkRequests) obj;
-                fp2Var.m = false;
-                if (peerLinkRequests != null) {
-                    fp2Var.j.addAll(peerLinkRequests.requests);
-                    String str = peerLinkRequests.next_offset;
-                    fp2Var.k = str;
-                    fp2Var.l = peerLinkRequests.total_count;
-                    fp2Var.n = str == null;
-                    fp2Var.a();
-                    ep2 ep2Var2 = fp2Var.h;
-                    if (ep2Var2 != null) {
-                        ep2Var2.W();
-                        break;
-                    }
-                }
-                break;
-            default:
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 != null) {
-                    fp2Var.c.g0(tL_error2, false);
-                    break;
-                }
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Drawable drawable = brb.R0;
+        df0 df0Var = this.a;
+        is3.a(canvas, drawable, (df0Var.getWidth() / 2.0f) + df0Var.getLeft(), (df0Var.getHeight() / 2.0f) + df0Var.getTop(), df0Var.getHeight());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(136.0f), TLObject.FLAG_30));
+    }
+
+    @Override // tqb
+    public final void updateColors() {
+    }
+
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

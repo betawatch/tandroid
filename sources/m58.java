@@ -1,53 +1,39 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m58 implements rfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p68 b;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class m58 implements k32 {
-    public final /* synthetic */ o68 a;
-
-    public m58(o68 o68Var) {
-        this.a = o68Var;
+    public /* synthetic */ m58(p68 p68Var, byte b) {
+        this.a = b;
+        this.b = p68Var;
     }
 
-    @Override // k32
-    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        k5 accountInstance;
-        o68 o68Var = this.a;
-        TL_stories.StoryItem storyItem = o68Var.y1.a;
-        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            return;
+    @Override // rfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        p68 p68Var = this.b;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                is1 is1Var = p68Var.J;
+                if (is1Var != null) {
+                    is1Var.F(num.intValue());
+                    break;
+                }
+                break;
+            default:
+                p68Var.r = false;
+                p68Var.R.setLoading(false);
+                if (((Boolean) obj).booleanValue()) {
+                    p68Var.A0();
+                    p68Var.finishFragment();
+                    p68Var.I0();
+                    break;
+                }
+                break;
         }
-        accountInstance = o68Var.getAccountInstance();
-        r7a.U(i, o68Var.l1, 0L, j2, 0L, accountInstance, null, null, null, null, null, null, null, null, str, null, arrayList, arrayList, null, null, null, null, storyItem, z, false);
-        o68Var.a0(j2 <= 0);
-    }
-
-    @Override // k32
-    public final void z() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
-            intent.setType("*/*");
-            e eVar = this.a.t0.f;
-            if (eVar.getParentActivity() == null) {
-                return;
-            }
-            eVar.getParentActivity().startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
-    }
-
-    @Override // k32
-    public final void S() {
-    }
-
-    @Override // k32
-    public final void m(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

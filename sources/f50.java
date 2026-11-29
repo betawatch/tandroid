@@ -1,84 +1,55 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.media.AudioDeviceInfo;
+import android.media.AudioRouting;
+import android.media.AudioTrack;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class f50 extends c4 {
-    public static final Parcelable.Creator<f50> CREATOR = new t4f(2);
-    public final cy a;
-    public final Boolean b;
-    public final ubc c;
-    public final pd9 d;
+public final class f50 {
+    public final AudioTrack a;
+    public final rk6 b;
+    public final Handler c;
+    public d50 d;
 
-    public f50(String str, Boolean bool, String str2, String str3) {
-        cy a;
-        if (str == null) {
-            a = null;
-        } else {
-            try {
-                a = cy.a(str);
-            } catch (ay | od9 | xgd e) {
-                throw new IllegalArgumentException(e);
-            }
-        }
-        this.a = a;
-        this.b = bool;
-        this.c = str2 == null ? null : ubc.a(str2);
-        this.d = str3 != null ? pd9.a(str3) : null;
-    }
-
-    public final pd9 b() {
-        pd9 pd9Var = this.d;
-        if (pd9Var == null) {
-            pd9Var = null;
-            Boolean bool = this.b;
-            if (bool != null) {
-                if (bool.booleanValue()) {
-                    return pd9.b;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v0, types: [android.media.AudioRouting$OnRoutingChangedListener, d50] */
+    public f50(AudioTrack audioTrack, rk6 rk6Var) {
+        this.a = audioTrack;
+        this.b = rk6Var;
+        Handler q = ifc.q(null);
+        this.c = q;
+        ?? r0 = new AudioRouting.OnRoutingChangedListener() { // from class: d50
+            @Override // android.media.AudioRouting.OnRoutingChangedListener
+            public final void onRoutingChanged(final AudioRouting audioRouting) {
+                final f50 f50Var = f50.this;
+                if (f50Var.d == null) {
+                    return;
                 }
-                return null;
+                re0.a().execute(new Runnable() { // from class: e50
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        f50.this.a(audioRouting);
+                    }
+                });
             }
+        };
+        this.d = r0;
+        audioTrack.addOnRoutingChangedListener((AudioRouting.OnRoutingChangedListener) r0, q);
+    }
+
+    public final /* synthetic */ void a(AudioRouting audioRouting) {
+        AudioDeviceInfo routedDevice = audioRouting.getRoutedDevice();
+        if (routedDevice != null) {
+            this.c.post(new x30(this, routedDevice, (byte) 4));
         }
-        return pd9Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof f50)) {
-            return false;
-        }
-        f50 f50Var = (f50) obj;
-        return vue.a(this.a, f50Var.a) && vue.a(this.b, f50Var.b) && vue.a(this.c, f50Var.c) && vue.a(b(), f50Var.b());
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, b()});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String valueOf2 = String.valueOf(this.c);
-        String valueOf3 = String.valueOf(this.d);
-        StringBuilder p = ik8.p("AuthenticatorSelectionCriteria{\n attachment=", valueOf, ", \n requireResidentKey=");
-        p.append(this.b);
-        p.append(", \n requireUserVerification=");
-        p.append(valueOf2);
-        p.append(", \n residentKeyRequirement=");
-        return c00.k(p, valueOf3, "\n }");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        cy cyVar = this.a;
-        bye.l(parcel, 2, cyVar == null ? null : cyVar.a);
-        bye.a(parcel, 3, this.b);
-        ubc ubcVar = this.c;
-        bye.l(parcel, 4, ubcVar == null ? null : ubcVar.a);
-        pd9 b = b();
-        bye.l(parcel, 5, b != null ? b.a : null);
-        bye.s(parcel, r);
+    public final void b() {
+        d50 d50Var = this.d;
+        d50Var.getClass();
+        this.a.removeOnRoutingChangedListener(d50Var);
+        this.d = null;
     }
 }

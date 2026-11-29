@@ -1,54 +1,12 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class s2f {
-    public static int a(int i) {
-        int i2 = 0;
-        while (i > 0) {
-            i2++;
-            i >>>= 1;
+    public static String a(String str) {
+        if ("null".equals(str) || "".equals(str)) {
+            return null;
         }
-        return i2;
-    }
-
-    public static j09 b(ey7 ey7Var, boolean z, boolean z2) {
-        if (z) {
-            c(3, ey7Var, false);
-        }
-        ey7Var.y((int) ey7Var.r(), StandardCharsets.UTF_8);
-        long r = ey7Var.r();
-        String[] strArr = new String[(int) r];
-        for (int i = 0; i < r; i++) {
-            strArr[i] = ey7Var.y((int) ey7Var.r(), StandardCharsets.UTF_8);
-        }
-        if (z2 && (ey7Var.A() & 1) == 0) {
-            throw hy7.a("framing bit expected to be set", null);
-        }
-        return new j09(strArr, (byte) 22);
-    }
-
-    public static boolean c(int i, ey7 ey7Var, boolean z) {
-        if (ey7Var.a() < 7) {
-            if (z) {
-                return false;
-            }
-            throw hy7.a("too short header: " + ey7Var.a(), null);
-        }
-        if (ey7Var.A() != i) {
-            if (z) {
-                return false;
-            }
-            throw hy7.a("expected header type " + Integer.toHexString(i), null);
-        }
-        if (ey7Var.A() == 118 && ey7Var.A() == 111 && ey7Var.A() == 114 && ey7Var.A() == 98 && ey7Var.A() == 105 && ey7Var.A() == 115) {
-            return true;
-        }
-        if (z) {
-            return false;
-        }
-        throw hy7.a("expected characters 'vorbis'", null);
+        return str;
     }
 }

@@ -1,28 +1,9 @@
 // default package
 
-import android.media.MediaCodec;
+import java.util.Map;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public class mm6 extends q93 {
-    public final int a;
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public mm6(IllegalStateException illegalStateException, nm6 nm6Var) {
-        super(r0.toString(), illegalStateException);
-        int i;
-        StringBuilder sb = new StringBuilder("Decoder failed: ");
-        sb.append(nm6Var == null ? null : nm6Var.a);
-        if (illegalStateException instanceof MediaCodec.CodecException) {
-            MediaCodec.CodecException codecException = (MediaCodec.CodecException) illegalStateException;
-            codecException.getDiagnosticInfo();
-            i = codecException.getErrorCode();
-        } else {
-            i = 0;
-        }
-        this.a = i;
-    }
+public interface mm6 extends Map {
+    Object a();
 }

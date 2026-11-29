@@ -1,273 +1,133 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
-import j$.util.Objects;
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public class x53 implements vnb {
-    public final HashSet a = new HashSet();
-    public final SparseIntArray b;
-    public final Paint c;
-    public Paint d;
-    public PorterDuffColorFilter e;
-    public t37 f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class x53 implements ihb {
+    public static final d61 c = new d61(new p41(3), vm7.b);
+    public final kq5 a;
+    public final long[] b;
 
-    public x53() {
-        SparseIntArray sparseIntArray = new SparseIntArray();
-        this.b = sparseIntArray;
-        Paint paint = new Paint();
-        this.c = paint;
-        sparseIntArray.put(aob.og, -1308622848);
-        sparseIntArray.put(aob.pg, -1056964608);
-        sparseIntArray.put(aob.Pj, -1214008894);
-        sparseIntArray.put(aob.Qj, -1946157057);
-        sparseIntArray.put(aob.Rj, 452984831);
-        sparseIntArray.put(aob.Sj, -665229191);
-        sparseIntArray.put(aob.Tj, -667862461);
-        sparseIntArray.put(aob.Uj, -665229191);
-        sparseIntArray.put(aob.Fj, -1);
-        sparseIntArray.put(aob.J5, -1);
-        sparseIntArray.put(aob.q7, -2406842);
-        sparseIntArray.put(aob.H5, -10177041);
-        sparseIntArray.put(aob.hg, vm2.f(0.2f, -16777216, -1));
-        int i = aob.P5;
-        sparseIntArray.put(i, vm2.f(0.5f, -16777216, -1));
-        sparseIntArray.put(aob.Q5, vm2.f(0.5f, -16777216, -1));
-        int i2 = aob.O5;
-        sparseIntArray.put(i2, vm2.o(-1, 17));
-        sparseIntArray.put(aob.E8, -1);
-        sparseIntArray.put(aob.F8, -1);
-        sparseIntArray.put(aob.p7, -1152913);
-        sparseIntArray.put(aob.i6, 385875967);
-        int i3 = aob.I5;
-        sparseIntArray.put(i3, 436207615);
-        sparseIntArray.put(aob.Kf, -1);
-        sparseIntArray.put(aob.Ri, -1711276033);
-        sparseIntArray.put(aob.H6, vm2.f(0.5f, -16777216, -1));
-        sparseIntArray.put(aob.t5, vm2.f(0.5f, -16777216, -1));
-        sparseIntArray.put(aob.zj, vm2.f(0.2f, -16777216, -1));
-        sparseIntArray.put(aob.j5, -592138);
-        sparseIntArray.put(aob.r5, -8553091);
-        sparseIntArray.put(aob.v6, -1);
-        sparseIntArray.put(aob.Lf, 1946157055);
-        sparseIntArray.put(aob.Nf, 1946157055);
-        sparseIntArray.put(aob.mg, -1);
-        sparseIntArray.put(aob.Di, -1);
-        sparseIntArray.put(aob.s8, -1);
-        sparseIntArray.put(aob.gg, -1);
-        sparseIntArray.put(aob.Af, vm2.o(-1, 30));
-        sparseIntArray.put(aob.zf, -14670806);
-        sparseIntArray.put(aob.y8, -1);
-        sparseIntArray.put(i, vm2.f(0.5f, -16777216, -1));
-        sparseIntArray.put(i2, vm2.o(-1, 17));
-        sparseIntArray.put(aob.y6, vm2.o(-1, jn7.K1));
-        sparseIntArray.put(aob.Re, -14606046);
-        sparseIntArray.put(aob.Qe, -1);
-        sparseIntArray.put(aob.ag, -1221292);
-        sparseIntArray.put(aob.Vf, -1);
-        sparseIntArray.put(aob.bg, -15033089);
-        sparseIntArray.put(aob.Wf, -1);
-        sparseIntArray.put(aob.eg, 2030043135);
-        sparseIntArray.put(aob.dg, -10638868);
-        sparseIntArray.put(aob.Ne, -1);
-        sparseIntArray.put(aob.Me, aob.p1(0.6f, -1));
-        sparseIntArray.put(aob.lg, -1515107571);
-        sparseIntArray.put(aob.Yc, -5316609);
-        sparseIntArray.put(aob.Le, -1);
-        sparseIntArray.put(aob.Oe, aob.p1(0.9f, -1));
-        sparseIntArray.put(aob.Nl, aob.p1(0.8f, -1));
-        sparseIntArray.put(aob.Je, -14670806);
-        sparseIntArray.put(aob.h5, -14737633);
-        sparseIntArray.put(aob.i5, -16777216);
-        sparseIntArray.put(aob.M5, -15393241);
-        sparseIntArray.put(aob.d6, -15198183);
-        sparseIntArray.put(aob.Pl, -15198183);
-        sparseIntArray.put(aob.Tl, -1);
-        sparseIntArray.put(aob.G6, -1);
-        sparseIntArray.put(aob.Df, -8553090);
-        sparseIntArray.put(aob.h6, -10177027);
-        sparseIntArray.put(aob.Hf, 181267199);
-        sparseIntArray.put(aob.Bf, vm2.o(-1, jn7.I1));
-        sparseIntArray.put(aob.Ef, -2130706433);
-        sparseIntArray.put(aob.Ff, vm2.o(-1, jn7.I1));
-        sparseIntArray.put(aob.Gf, -1);
-        sparseIntArray.put(aob.If, -10177041);
-        sparseIntArray.put(aob.Cf, vm2.o(-16777216, 30));
-        sparseIntArray.put(aob.Jf, vm2.o(-1, jn7.I1));
-        int i4 = aob.d7;
-        sparseIntArray.put(i4, -16777216);
-        sparseIntArray.put(aob.qg, -15033089);
-        sparseIntArray.put(aob.U5, -1);
-        sparseIntArray.put(aob.e7, -14079703);
-        sparseIntArray.put(aob.f7, -8158332);
-        sparseIntArray.put(aob.a7, -16777216);
-        sparseIntArray.put(aob.L6, -15033089);
-        sparseIntArray.put(aob.l6, -10177041);
-        sparseIntArray.put(aob.k6, -10177041);
-        sparseIntArray.put(aob.A6, vm2.f(0.3f, -1, -16777216));
-        sparseIntArray.put(aob.wj, -14605274);
-        sparseIntArray.put(aob.xj, -7616267);
-        sparseIntArray.put(aob.yj, -1);
-        sparseIntArray.put(aob.H8, -233499371);
-        sparseIntArray.put(aob.Mf, -1);
-        sparseIntArray.put(aob.B6, -8355712);
-        sparseIntArray.put(aob.eh, -1);
-        sparseIntArray.put(aob.Wg, -14538189);
-        sparseIntArray.put(aob.A5, -14538189);
-        sparseIntArray.put(aob.Z8, -9316522);
-        sparseIntArray.put(aob.X8, -1446156);
-        sparseIntArray.put(aob.cd, -2110438831);
-        sparseIntArray.put(aob.M6, -10263709);
-        sparseIntArray.put(aob.N6, -15033089);
-        sparseIntArray.put(aob.B5, -15033089);
-        sparseIntArray.put(aob.E5, -15033089);
-        sparseIntArray.put(aob.n5, -15033089);
-        sparseIntArray.put(aob.nk, -832444);
-        sparseIntArray.put(aob.i7, -12692893);
-        int i5 = aob.j7;
-        sparseIntArray.put(i5, -10329502);
-        sparseIntArray.put(aob.C5, -1);
-        sparseIntArray.put(i3, 436207615);
-        sparseIntArray.put(aob.Ti, -13816531);
-        sparseIntArray.put(aob.Ui, -1);
-        sparseIntArray.put(aob.Si, -657931);
-        sparseIntArray.put(aob.J7, -1);
-        sparseIntArray.put(aob.Oi, -8553091);
-        sparseIntArray.put(aob.Pi, -10177041);
-        sparseIntArray.put(aob.G8, -232841441);
-        sparseIntArray.put(aob.t8, 385875967);
-        sparseIntArray.put(aob.m7, -12500671);
-        sparseIntArray.put(aob.l7, -13133079);
-        sparseIntArray.put(aob.n7, -1);
-        sparseIntArray.put(aob.Fi, -15033089);
-        sparseIntArray.put(aob.k5, -10177041);
-        sparseIntArray.put(aob.R5, -1);
-        sparseIntArray.put(aob.Xc, -12147733);
-        sparseIntArray.put(aob.q5, -8553091);
-        sparseIntArray.put(aob.lj, -592138);
-        sparseIntArray.put(aob.nj, -14737633);
-        sparseIntArray.put(aob.oj, -12632257);
-        sparseIntArray.put(aob.mj, -8796932);
-        sparseIntArray.put(aob.Aj, 1140850687);
-        sparseIntArray.put(aob.rb, vm2.f(0.4f, -16777216, -1));
-        sparseIntArray.put(aob.ub, 0);
-        sparseIntArray.put(aob.vb, 0);
-        sparseIntArray.put(aob.wb, 0);
-        sparseIntArray.put(aob.De, vm2.o(-1, 75));
-        sparseIntArray.put(aob.h7, -10177041);
-        sparseIntArray.put(i5, -12237499);
-        sparseIntArray.put(aob.k7, -1);
-        sparseIntArray.put(aob.K7, -10703370);
-        sparseIntArray.put(aob.L7, -12547121);
-        sparseIntArray.put(aob.Ml, -1);
-        sparseIntArray.put(aob.Kl, -1207959553);
-        sparseIntArray.put(aob.Ll, 352321535);
-        sparseIntArray.put(aob.Jj, -8553091);
-        sparseIntArray.put(aob.Mj, -11292689);
-        sparseIntArray.put(aob.Kj, -12829636);
-        sparseIntArray.put(aob.Lj, -11184811);
-        sparseIntArray.put(aob.Ql, -15198183);
-        k();
-        paint.setColor(h(i4));
-    }
-
-    @Override // vnb
-    public final boolean a() {
-        return aob.I.o();
-    }
-
-    @Override // vnb
-    public final void b(float f, float f2, int i, int i2) {
-        aob.q(f, f2, i, i2);
-    }
-
-    @Override // vnb
-    public final ColorFilter c() {
-        PorterDuffColorFilter porterDuffColorFilter = this.e;
-        if (porterDuffColorFilter != null) {
-            return porterDuffColorFilter;
+    /* JADX WARN: Removed duplicated region for block: B:45:0x0104  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0110 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public x53(bc9 bc9Var) {
+        long j;
+        int i = bc9Var.d;
+        long j2 = -9223372036854775807L;
+        int i2 = 0;
+        if (i == 1) {
+            iq5 listIterator = bc9Var.listIterator(0);
+            Object next = listIterator.next();
+            if (listIterator.hasNext()) {
+                StringBuilder sb = new StringBuilder("expected one element but was: <");
+                sb.append(next);
+                while (i2 < 4 && listIterator.hasNext()) {
+                    sb.append(", ");
+                    sb.append(listIterator.next());
+                    i2++;
+                }
+                if (listIterator.hasNext()) {
+                    sb.append(", ...");
+                }
+                sb.append('>');
+                throw new IllegalArgumentException(sb.toString());
+            }
+            w53 w53Var = (w53) next;
+            long j3 = w53Var.b;
+            long j4 = w53Var.c;
+            long j5 = j3 == -9223372036854775807L ? 0L : j3;
+            kq5 kq5Var = w53Var.a;
+            if (j4 == -9223372036854775807L) {
+                this.a = kq5.u(kq5Var);
+                this.b = new long[]{j5};
+                return;
+            } else {
+                iq5 iq5Var = kq5.b;
+                this.a = kq5.v(kq5Var, bc9.e);
+                this.b = new long[]{j5, j4 + j5};
+                return;
+            }
         }
-        PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(h(aob.G6), PorterDuff.Mode.SRC_IN);
-        this.e = porterDuffColorFilter2;
-        return porterDuffColorFilter2;
-    }
-
-    @Override // vnb
-    public final Paint d(String str) {
-        if (str.equals("paintDivider")) {
-            return this.c;
+        long[] jArr = new long[i << 1];
+        this.b = jArr;
+        Arrays.fill(jArr, Long.MAX_VALUE);
+        ArrayList arrayList = new ArrayList();
+        bc9 w = kq5.w(c, bc9Var);
+        int i3 = 0;
+        while (i2 < w.d) {
+            w53 w53Var2 = (w53) w.get(i2);
+            long j6 = w53Var2.b;
+            long j7 = w53Var2.c;
+            kq5 kq5Var2 = w53Var2.a;
+            j6 = j6 == j2 ? 0L : j6;
+            long j8 = j6 + j7;
+            if (i3 != 0) {
+                int i4 = i3 - 1;
+                long j9 = this.b[i4];
+                if (j9 >= j6) {
+                    if (j9 == j6 && ((kq5) arrayList.get(i4)).isEmpty()) {
+                        arrayList.set(i4, kq5Var2);
+                        j = j2;
+                    } else {
+                        j = j2;
+                        rid.f("CuesWithTimingSubtitle", "Truncating unsupported overlapping cues.");
+                        this.b[i4] = j6;
+                        arrayList.set(i4, kq5Var2);
+                    }
+                    if (j7 == j) {
+                        this.b[i3] = j8;
+                        arrayList.add(bc9.e);
+                        i3++;
+                    }
+                    i2++;
+                    j2 = j;
+                }
+            }
+            j = j2;
+            this.b[i3] = j6;
+            arrayList.add(kq5Var2);
+            i3++;
+            if (j7 == j) {
+            }
+            i2++;
+            j2 = j;
         }
-        if (!str.equals("paintChatActionBackground")) {
-            return aob.T0(str);
+        this.a = kq5.q(arrayList);
+    }
+
+    @Override // ihb
+    public final int b(long j) {
+        int b = ifc.b(this.b, j, false);
+        if (b < this.a.size()) {
+            return b;
         }
-        if (this.d == null) {
-            Paint paint = new Paint(1);
-            this.d = paint;
-            paint.setColor(vm2.f(0.1f, -16777216, -1));
+        return -1;
+    }
+
+    @Override // ihb
+    public final long i(int i) {
+        kze.f(i < this.a.size());
+        return this.b[i];
+    }
+
+    @Override // ihb
+    public final List m(long j) {
+        int f = ifc.f(this.b, j, false);
+        if (f != -1) {
+            return (kq5) this.a.get(f);
         }
-        return this.d;
+        iq5 iq5Var = kq5.b;
+        return bc9.e;
     }
 
-    @Override // vnb
-    public final boolean e() {
-        return xea.D0;
-    }
-
-    @Override // vnb
-    public final int f(int i) {
-        return h(i);
-    }
-
-    @Override // vnb
-    public final boolean g() {
-        return false;
-    }
-
-    @Override // vnb
-    public final Drawable getDrawable(String str) {
-        if (!Objects.equals(str, "drawableMsgOutMedia")) {
-            return null;
-        }
-        t37 t37Var = this.f;
-        if (t37Var != null) {
-            return t37Var;
-        }
-        t37 t37Var2 = new t37(1, true, false, this);
-        this.f = t37Var2;
-        return t37Var2;
-    }
-
-    @Override // vnb
-    public final int h(int i) {
-        SparseIntArray sparseIntArray = this.b;
-        int indexOfKey = sparseIntArray.indexOfKey(i);
-        if (indexOfKey >= 0) {
-            return sparseIntArray.valueAt(indexOfKey);
-        }
-        Integer valueOf = Integer.valueOf(i);
-        HashSet hashSet = this.a;
-        if (!hashSet.contains(valueOf)) {
-            hashSet.add(Integer.valueOf(i));
-        }
-        return aob.u0(i);
-    }
-
-    @Override // vnb
-    public final int j(int i) {
-        return h(i);
-    }
-
-    public void k() {
-    }
-
-    @Override // vnb
-    public final void i(int i, int i2) {
+    @Override // ihb
+    public final int q() {
+        return this.a.size();
     }
 }

@@ -1,42 +1,31 @@
 // default package
 
+import android.os.BadParcelableException;
 import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class y7d implements k05, l05 {
-    public final zn a;
-    public final boolean b;
-    public i6d c;
+public abstract class y7d {
+    public static final /* synthetic */ int a = 0;
 
-    public y7d(zn znVar, boolean z) {
-        this.a = znVar;
-        this.b = z;
+    static {
+        y7d.class.getClassLoader();
     }
 
-    @Override // k05
-    public final void onConnected(Bundle bundle) {
-        xve.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnected(bundle);
-    }
-
-    @Override // l05
-    public final void onConnectionFailed(ws2 ws2Var) {
-        zn znVar = this.a;
-        boolean z = this.b;
-        xve.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        i6d i6dVar = this.c;
-        i6dVar.a.lock();
-        try {
-            i6dVar.m.x1(ws2Var, znVar, z);
-        } finally {
-            i6dVar.a.unlock();
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
         }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    @Override // k05
-    public final void onConnectionSuspended(int i) {
-        xve.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnectionSuspended(i);
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail > 0) {
+            throw new BadParcelableException(mk9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+        }
     }
 }

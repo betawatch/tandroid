@@ -1,25 +1,27 @@
 // default package
 
-import java.util.TimerTask;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class w08 extends TimerTask {
-    public final /* synthetic */ x08 a;
+public final /* synthetic */ class w08 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vl2 b;
 
-    public w08(x08 x08Var) {
-        this.a = x08Var;
+    public /* synthetic */ w08(vl2 vl2Var, byte b) {
+        this.a = b;
+        this.b = vl2Var;
     }
 
-    @Override // java.util.TimerTask, java.lang.Runnable
+    @Override // java.lang.Runnable
     public final void run() {
-        x08 x08Var = this.a;
-        if (x08Var.w == null) {
-            return;
+        byte b = this.a;
+        vl2 vl2Var = this.b;
+        switch (b) {
+            case 0:
+                vl2Var.D(1.0f);
+                break;
+            default:
+                vl2Var.D(1.0f);
+                break;
         }
-        double currentTimeMillis = System.currentTimeMillis();
-        x08Var.E = (int) (x08Var.E - (currentTimeMillis - x08Var.G));
-        x08Var.G = currentTimeMillis;
-        hl.c3(new ge7(this, (byte) 25));
     }
 }

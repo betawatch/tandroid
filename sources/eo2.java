@@ -1,79 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class eo2 implements kt4 {
+    public final /* synthetic */ byte a;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class eo2 extends a8c {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        a8c.h(new eo2());
+    public /* synthetic */ eo2(byte b) {
+        this.a = b;
     }
 
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        fo2 fo2Var = (fo2) view;
-        do2 do2Var = (do2) b8cVar.H;
-        TLRPC.User user = do2Var.b;
-        long j = do2Var.a;
-        co2 co2Var = (co2) b8cVar.I;
-        boolean z2 = do2Var.c;
-        boolean z3 = !b8cVar.j;
-        int i = fo2.I;
-        TextView textView = fo2Var.d;
-        fo2Var.F = co2Var;
-        fo2Var.G = j;
-        fo2Var.H = user.id;
-        int i2 = fo2Var.b;
-        TLRPC.Chat M0 = uc7.s1(i2).M0(Long.valueOf(-j));
-        TLRPC.User X1 = uc7.s1(i2).X1(Long.valueOf(j));
-        fo2Var.f.setText(wf3.k(yac.t0, j));
-        fo2Var.h.setText(hl.M2(ob6.a0(null, null, X1 != null ? 2131751863 : xc2.V(M0) ? 2131751862 : 2131751861, wf3.t(user)), aob.Zl, null, new kc((byte) 10), false));
-        if (X1 != null) {
-            textView.setVisibility(8);
-        } else if (M0 == null || M0.participants_count <= 0) {
-            textView.setVisibility(8);
-        } else {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("* ");
-            spannableStringBuilder.setSpan(fo2Var.s, 0, 1, 33);
-            long j2 = M0.participants_count;
-            spannableStringBuilder.append((CharSequence) (j2 < 1000000 ? ob6.E(j2, ',') : hl.o0((int) j2, 1000000)));
-            textView.setText(spannableStringBuilder);
-            textView.setVisibility(0);
+    @Override // kt4
+    public final Object invoke(Object obj, Object obj2) {
+        fo2 fo2Var;
+        switch (this.a) {
+            case 0:
+                String str = (String) obj;
+                qy2 qy2Var = (qy2) obj2;
+                str.getClass();
+                qy2Var.getClass();
+                if (str.length() == 0) {
+                    return qy2Var.toString();
+                }
+                return str + ", " + qy2Var;
+            case 1:
+                sy2 sy2Var = (sy2) obj;
+                qy2 qy2Var2 = (qy2) obj2;
+                sy2Var.getClass();
+                qy2Var2.getClass();
+                sy2 minusKey = sy2Var.minusKey(qy2Var2.getKey());
+                z34 z34Var = z34.a;
+                if (minusKey == z34Var) {
+                    return qy2Var2;
+                }
+                yk2 yk2Var = yk2.b;
+                vy2 vy2Var = (vy2) minusKey.get(yk2Var);
+                if (vy2Var == null) {
+                    fo2Var = new fo2(qy2Var2, minusKey);
+                } else {
+                    sy2 minusKey2 = minusKey.minusKey(yk2Var);
+                    if (minusKey2 == z34Var) {
+                        return new fo2(vy2Var, qy2Var2);
+                    }
+                    fo2Var = new fo2(vy2Var, new fo2(qy2Var2, minusKey2));
+                }
+                return fo2Var;
+            case 2:
+                return Boolean.valueOf(((Boolean) obj).booleanValue());
+            case 3:
+                return ((sy2) obj).plus((qy2) obj2);
+            case 4:
+                return ((sy2) obj).plus((qy2) obj2);
+            case 5:
+                return Integer.valueOf(((Integer) obj).intValue() + 1);
+            case 6:
+                return obj;
+            case 7:
+                if (obj == null) {
+                    return null;
+                }
+                xjc.d();
+                return null;
+            default:
+                return (hub) obj;
         }
-        TextView textView2 = fo2Var.n;
-        if (z2) {
-            textView2.setVisibility(0);
-        } else {
-            textView2.setVisibility(8);
-        }
-        fo2Var.y = z3;
-        de0 de0Var = fo2Var.c;
-        if (X1 != null) {
-            de0Var.f(X1, new rb0(0, X1));
-        } else {
-            de0Var.f(M0, new rb0(M0));
-        }
-        fo2Var.e.f(user, new rb0(0, user));
-    }
-
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        fo2 fo2Var = new fo2(i, vnbVar, context);
-        fo2Var.setLayoutParams(new r79(-1, -2));
-        fo2Var.setClickable(false);
-        return fo2Var;
-    }
-
-    @Override // a8c
-    public final boolean e(b8c b8cVar, b8c b8cVar2) {
-        do2 do2Var = (do2) b8cVar.H;
-        do2 do2Var2 = (do2) b8cVar2.H;
-        return do2Var.a == do2Var2.a && wf3.d(do2Var.b) == wf3.d(do2Var2.b);
     }
 }

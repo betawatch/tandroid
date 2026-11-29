@@ -1,43 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class d7b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e7b b;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ d7b(e7b e7bVar, byte b) {
-        this.a = b;
-        this.b = e7bVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class d7b extends dha {
+    public final /* synthetic */ p7b U2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d7b(p7b p7bVar, Context context, String str, String str2, wqb wqbVar) {
+        super(context, null, str, false, str2, false, wqbVar);
+        this.U2 = p7bVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e7b e7bVar = this.b;
-        switch (b) {
-            case 0:
-                f7b f7bVar = e7bVar.v;
-                f7bVar.s = 0;
-                f7bVar.requestLayout();
-                g7b g7bVar = f7bVar.K;
-                g7bVar.L(g7bVar.getWidth(), g7bVar.getHeight());
-                g7bVar.requestLayout();
-                break;
-            case 1:
-                f7b f7bVar2 = e7bVar.v;
-                f7bVar2.s = 0;
-                f7bVar2.requestLayout();
-                g7b g7bVar2 = f7bVar2.K;
-                g7bVar2.L(g7bVar2.getWidth(), g7bVar2.getHeight());
-                g7bVar2.requestLayout();
-                break;
-            case 2:
-                e7bVar.v.post(new d7b(e7bVar, (byte) 3));
-                break;
-            default:
-                e7bVar.v.y = true;
-                break;
+    @Override // dha, my0
+    public final void H() {
+        super.H();
+        e eVar = this.U2.F1;
+        if (eVar instanceof zv1) {
+            hm.V2(eVar.getParentActivity(), eVar.getClassGuid());
+            if (((zv1) eVar).a0.getVisibility() == 0) {
+                eVar.getFragmentView().requestLayout();
+            }
+        }
+    }
+
+    @Override // dha
+    public final void M0(zj6 zj6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            hm.d3(new p59(this, zj6Var, i, (byte) 18), 100L);
         }
     }
 }

@@ -11,27 +11,27 @@ import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class nb implements h73 {
-    public final h73 a;
+public final class nb implements p83 {
+    public final p83 a;
     public final byte[] b;
     public final byte[] c;
     public CipherInputStream d;
 
-    public nb(h73 h73Var, byte[] bArr, byte[] bArr2) {
-        this.a = h73Var;
+    public nb(p83 p83Var, byte[] bArr, byte[] bArr2) {
+        this.a = p83Var;
         this.b = bArr;
         this.c = bArr2;
     }
 
-    @Override // h73
-    public final void addTransferListener(v2c v2cVar) {
-        v2cVar.getClass();
-        this.a.addTransferListener(v2cVar);
+    @Override // p83
+    public final void addTransferListener(w5c w5cVar) {
+        w5cVar.getClass();
+        this.a.addTransferListener(w5cVar);
     }
 
-    @Override // h73
+    @Override // p83
     public final void close() {
         if (this.d != null) {
             this.d = null;
@@ -39,41 +39,41 @@ public final class nb implements h73 {
         }
     }
 
-    @Override // h73
+    @Override // p83
     public final Map getResponseHeaders() {
         return this.a.getResponseHeaders();
     }
 
-    @Override // h73
+    @Override // p83
     public final Uri getUri() {
         return this.a.getUri();
     }
 
-    @Override // h73
-    public final long open(n73 n73Var) {
+    @Override // p83
+    public final long open(v83 v83Var) {
         try {
             Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
             try {
                 cipher.init(2, new SecretKeySpec(this.b, "AES"), new IvParameterSpec(this.c));
-                l73 l73Var = new l73(this.a, n73Var);
-                this.d = new CipherInputStream(l73Var, cipher);
-                if (l73Var.d) {
+                t83 t83Var = new t83(this.a, v83Var);
+                this.d = new CipherInputStream(t83Var, cipher);
+                if (t83Var.d) {
                     return -1L;
                 }
-                l73Var.a.open(l73Var.b);
-                l73Var.d = true;
+                t83Var.a.open(t83Var.b);
+                t83Var.d = true;
                 return -1L;
             } catch (InvalidAlgorithmParameterException | InvalidKeyException e) {
-                grb.m(e);
+                okb.i(e);
                 return 0L;
             }
         } catch (NoSuchAlgorithmException | NoSuchPaddingException e2) {
-            grb.m(e2);
+            okb.i(e2);
             return 0L;
         }
     }
 
-    @Override // z63
+    @Override // h83
     public final int read(byte[] bArr, int i, int i2) {
         this.d.getClass();
         int read = this.d.read(bArr, i, i2);

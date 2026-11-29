@@ -1,40 +1,204 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
 import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class w2b extends ImageReceiver {
-    public final /* synthetic */ vnb K1;
-    public final /* synthetic */ x2b L1;
+public final class w2b {
+    public int a;
+    public final RectF b = new RectF();
+    public final mn c;
+    public final mn d;
+    public final mn e;
+    public LinearGradient f;
+    public final Matrix g;
+    public final Paint h;
+    public final boolean i;
+    public long j;
+    public final ImageReceiver k;
+    public final rc0 l;
+    public final rc0 m;
+    public qnb n;
+    public qnb o;
+    public boolean p;
+    public final v51 q;
+    public int r;
+    public Drawable s;
+    public Drawable t;
+    public qnb u;
+    public int v;
+    public final /* synthetic */ x2b w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w2b(x2b x2bVar, vnb vnbVar) {
-        super(null);
-        this.L1 = x2bVar;
-        this.K1 = vnbVar;
+    public w2b(x2b x2bVar, boolean z, long j) {
+        String str;
+        this.w = x2bVar;
+        r53 r53Var = r53.h;
+        this.c = new mn(x2bVar, 0L, 600L, r53Var);
+        this.d = new mn(x2bVar, 0L, 200L, r53Var);
+        this.e = new mn(x2bVar, 0L, 350L, r53Var);
+        this.f = null;
+        this.g = new Matrix();
+        this.h = new Paint(1);
+        ImageReceiver imageReceiver = new ImageReceiver(x2bVar);
+        this.k = imageReceiver;
+        rc0 rc0Var = new rc0((wqb) null);
+        this.l = rc0Var;
+        rc0 rc0Var2 = new rc0((wqb) null);
+        this.m = rc0Var2;
+        this.q = new v51(x2bVar);
+        this.i = z;
+        this.j = j;
+        y2b y2bVar = x2bVar.w;
+        if (j >= 0) {
+            TLRPC.User Y1 = ye7.t1(y2bVar.m1).Y1(Long.valueOf(j));
+            str = nec.l(Y1);
+            rc0Var.q(Y1);
+            imageReceiver.U(Y1, rc0Var, null);
+        } else {
+            TLRPC.Chat N0 = ye7.t1(y2bVar.m1).N0(Long.valueOf(-j));
+            str = N0 == null ? "" : N0.title;
+            rc0Var.p(N0);
+            imageReceiver.U(N0, rc0Var, null);
+        }
+        imageReceiver.q0(hm.L(56.0f));
+        imageReceiver.I();
+        imageReceiver.B0 = true;
+        rc0Var2.f(21);
+        rc0Var2.g(brb.v0(brb.c8, y2bVar.l1));
+        this.n = new qnb(str, 12.0f, null);
     }
 
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        x2b x2bVar = this.L1;
-        ImageView imageView = x2bVar.K;
-        if ((drawable instanceof BitmapDrawable) && x2bVar.L == 0) {
-            int I0 = hl.I0(((BitmapDrawable) drawable).getBitmap());
-            x2bVar.L = I0;
-            if (I0 == -1 || I0 == 0) {
-                int i3 = aob.q5;
-                vnb vnbVar = this.K1;
-                x2bVar.L = aob.v0(i3, vnbVar);
-                yob.B(imageView, aob.b0(hl.L(12.0f), x2bVar.L), yob.M(i3), vnbVar);
-            } else {
-                imageView.setBackground(aob.b0(hl.L(12.0f), x2bVar.L));
-            }
-            invalidate();
+    public final void a(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        boolean z = false;
+        float e = this.c.e(false, this.a);
+        int i = this.a;
+        x2b x2bVar = this.w;
+        if (i >= 0 && i < x2bVar.d.size()) {
+            z = true;
         }
-        return super.h0(drawable, str, i, z, i2);
+        float d = this.d.d(z);
+        canvas.save();
+        float width = (x2bVar.getWidth() - hm.L(80.0f)) / Math.max(1.0f, x2bVar.n);
+        float L = ((x2bVar.n - (e + 0.5f)) * width) + hm.L(40.0f);
+        float L2 = hm.L(40.0f);
+        float f4 = width / 2.0f;
+        this.b.set(L - f4, L2 - hm.L(50.0f), f4 + L, hm.L(50.0f) + L2);
+        float f5 = (0.3f * d) + 0.7f;
+        canvas.scale(f5, f5, L, L2);
+        float a = this.q.a(0.04f);
+        canvas.scale(a, a, L, L2);
+        if (d > 0.0f) {
+            float d2 = this.e.d(this.p);
+            if (d2 < 1.0f) {
+                f3 = 255.0f;
+                float L3 = hm.L(56.0f);
+                f = 40.0f;
+                float L4 = hm.L(56.0f);
+                f2 = 2.0f;
+                ImageReceiver imageReceiver = this.k;
+                imageReceiver.i0(L - (hm.L(56.0f) / 2.0f), L2 - (hm.L(56.0f) / 2.0f), L3, L4);
+                imageReceiver.setAlpha(d);
+                imageReceiver.h(canvas, null);
+                imageReceiver.setAlpha(1.0f);
+            } else {
+                f = 40.0f;
+                f2 = 2.0f;
+                f3 = 255.0f;
+            }
+            if (d2 > 0.0f) {
+                int i2 = (int) L;
+                int L5 = i2 - (hm.L(56.0f) / 2);
+                int i3 = (int) L2;
+                int L6 = i3 - (hm.L(56.0f) / 2);
+                int L7 = (hm.L(56.0f) / 2) + i2;
+                int L8 = (hm.L(56.0f) / 2) + i3;
+                rc0 rc0Var = this.m;
+                rc0Var.setBounds(L5, L6, L7, L8);
+                rc0Var.y = (int) (d * f3 * d2);
+                rc0Var.draw(canvas);
+                rc0Var.y = op7.d4;
+            }
+        } else {
+            f = 40.0f;
+            f2 = 2.0f;
+            f3 = 255.0f;
+        }
+        RectF rectF = hm.P;
+        rectF.set((L - (this.o.c / f2)) - hm.L(5.66f), (hm.L(23.0f) + L2) - (hm.L(16.0f) / f2), (this.o.c / f2) + L + hm.L(5.66f), (hm.L(16.0f) / f2) + hm.L(23.0f) + L2);
+        canvas.drawRoundRect(rectF, rectF.height() / f2, rectF.height() / f2, x2bVar.f);
+        int i4 = (int) (d * f3);
+        Paint paint = this.h;
+        paint.setAlpha(i4);
+        if (this.f != null) {
+            Matrix matrix = this.g;
+            matrix.reset();
+            matrix.postTranslate(0.0f, rectF.top);
+            this.f.setLocalMatrix(matrix);
+        }
+        canvas.drawRoundRect(rectF, rectF.height() / f2, rectF.height() / f2, paint);
+        qnb qnbVar = this.o;
+        qnbVar.c(L - (qnbVar.c / f2), hm.L(23.0f) + L2, d, -1, canvas);
+        qnb qnbVar2 = this.n;
+        qnbVar2.p = width - hm.L(4.0f);
+        qnbVar2.c(L - (this.n.j() / f2), hm.L(42.0f) + L2, d, brb.v0(brb.G6, x2bVar.w.l1), canvas);
+        if (this.v > 0) {
+            int i5 = (int) L;
+            int i6 = (int) L2;
+            this.t.setBounds(i5 - hm.L(12.0f), i6 - hm.L(f), hm.L(12.0f) + i5, i6 - hm.L(16.0f));
+            this.s.setBounds(i5 - hm.L(12.0f), i6 - hm.L(f), hm.L(12.0f) + i5, i6 - hm.L(16.0f));
+            this.t.setAlpha(i4);
+            this.s.setAlpha(i4);
+            this.t.draw(canvas);
+            this.s.draw(canvas);
+            qnb qnbVar3 = this.u;
+            qnbVar3.c(L - (qnbVar3.c / f2), L2 - hm.L(27.0f), d, -1, canvas);
+        }
+        canvas.restore();
+    }
+
+    public final void b(long j) {
+        String str;
+        String str2;
+        x2b x2bVar = this.w;
+        y2b y2bVar = x2bVar.w;
+        if (this.i) {
+            if ((this.p ? 2666000L : this.j == aec.h(y2bVar.m1).e() ? 0L : this.j) != j) {
+                this.p = j == 2666000;
+                if (j == 0 || j == 2666000) {
+                    j = aec.h(y2bVar.m1).e();
+                }
+                this.j = j;
+                if (this.p) {
+                    str2 = nd6.M0(2131744673, null);
+                } else {
+                    ImageReceiver imageReceiver = this.k;
+                    rc0 rc0Var = this.l;
+                    if (j >= 0) {
+                        TLRPC.User Y1 = ye7.t1(y2bVar.m1).Y1(Long.valueOf(this.j));
+                        str = nec.l(Y1);
+                        rc0Var.q(Y1);
+                        imageReceiver.U(Y1, rc0Var, null);
+                    } else {
+                        TLRPC.Chat N0 = ye7.t1(y2bVar.m1).N0(Long.valueOf(-this.j));
+                        str = N0 == null ? "" : N0.title;
+                        rc0Var.p(N0);
+                        imageReceiver.U(N0, rc0Var, null);
+                    }
+                    str2 = str;
+                }
+                this.n = new qnb(str2, 12.0f, null);
+                x2bVar.invalidate();
+            }
+        }
     }
 }

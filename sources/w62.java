@@ -1,58 +1,24 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class w62 implements TextWatcher {
-    public final /* synthetic */ v62 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ t20 c;
+public final class w62 extends qc0 {
+    public final /* synthetic */ x62 F;
 
-    public w62(t20 t20Var, v62 v62Var, int i) {
-        this.c = t20Var;
-        this.a = v62Var;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w62(x62 x62Var, Context context) {
+        super(context);
+        this.F = x62Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        a72 a72Var = (a72) this.c.e;
-        v62 v62Var = this.a;
-        if (v62Var.getTag() != null) {
-            return;
-        }
-        int i = this.b;
-        int i2 = i == 11 ? a72Var.o0 : a72Var.n0;
-        f89 L = a72Var.s.L(i2);
-        if (L != null && a72Var.y != null) {
-            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                editable.removeSpan(imageSpan);
-            }
-            pv3.l(editable, v62Var.getEditField().getPaint().getFontMetricsInt(), false);
-            a72Var.y.setDirection(1);
-            a72Var.y.setDelegate(v62Var);
-            a72Var.y.setTranslationY(L.a.getY());
-            a72Var.y.d();
-        }
-        if (i == 11) {
-            a72Var.P = editable;
-        } else {
-            a72Var.O = editable;
-        }
-        if (L != null) {
-            a72Var.h0(i2, L.a);
-        }
-        a72Var.S();
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // qc0, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.F.w;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(chatAttachAlertPhotoLayout.L0, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(chatAttachAlertPhotoLayout.L0, TLObject.FLAG_30));
     }
 }

@@ -1,49 +1,39 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class qm9 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rm9 b;
+public final class qm9 extends dbc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ qm9(rm9 rm9Var, byte b) {
-        this.a = b;
-        this.b = rm9Var;
+    static {
+        dbc.h(new qm9());
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        rm9 rm9Var = this.b;
-        switch (b) {
-            case 0:
-                if (rm9Var.h != null) {
-                    rm9Var.h = null;
-                    rm9Var.e = 0.0f;
-                    rm9Var.g();
-                    rm9Var.n.e();
-                    si3 si3Var = rm9Var.a;
-                    if (si3Var != null) {
-                        si3Var.onPause();
-                        rm9Var.a.onFragmentDestroy();
-                        rm9Var.removeAllViews();
-                        rm9Var.a = null;
-                        jn7.e().k(jn7.u4, new Object[0]);
-                    }
-                    rm9Var.d(false);
-                    break;
-                }
-                break;
-            default:
-                if (rm9Var.h != null) {
-                    rm9Var.h = null;
-                    rm9Var.d(true);
-                    break;
-                }
-                break;
-        }
+    @Override // dbc
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        rm9 rm9Var = (rm9) view;
+        rm9Var.set((TL_iv.RichMessage) ebcVar.H);
+        rm9Var.setTranslationLoading(ebcVar.e);
+    }
+
+    @Override // dbc
+    public final boolean c(ebc ebcVar, ebc ebcVar2) {
+        return ebcVar.d == ebcVar2.d && ebcVar.H == ebcVar2.H && ebcVar.e == ebcVar2.e;
+    }
+
+    @Override // dbc
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        rm9 rm9Var = new rm9(i, wqbVar, context);
+        rm9Var.setPadding(hm.L(20.0f), 0, hm.L(20.0f), hm.L(16.0f));
+        return rm9Var;
+    }
+
+    @Override // dbc
+    public final boolean e(ebc ebcVar, ebc ebcVar2) {
+        return ebcVar.d == ebcVar2.d;
     }
 }

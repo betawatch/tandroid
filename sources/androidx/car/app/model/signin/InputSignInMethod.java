@@ -3,9 +3,9 @@ package androidx.car.app.model.signin;
 import androidx.car.app.model.CarText;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class InputSignInMethod implements bla {
+public final class InputSignInMethod implements wna {
     public static final int INPUT_TYPE_DEFAULT = 1;
     public static final int INPUT_TYPE_PASSWORD = 2;
     public static final int KEYBOARD_DEFAULT = 1;
@@ -15,7 +15,7 @@ public final class InputSignInMethod implements bla {
     private final CarText mDefaultValue;
     private final CarText mErrorMessage;
     private final CarText mHint;
-    private final dq5 mInputCallbackDelegate;
+    private final yr5 mInputCallbackDelegate;
     private final int mInputType;
     private final int mKeyboardType;
     private final boolean mShowKeyboardByDefault;
@@ -53,10 +53,10 @@ public final class InputSignInMethod implements bla {
         return this.mHint;
     }
 
-    public dq5 getInputCallbackDelegate() {
-        dq5 dq5Var = this.mInputCallbackDelegate;
-        Objects.requireNonNull(dq5Var);
-        return dq5Var;
+    public yr5 getInputCallbackDelegate() {
+        yr5 yr5Var = this.mInputCallbackDelegate;
+        Objects.requireNonNull(yr5Var);
+        return yr5Var;
     }
 
     public int getInputType() {
@@ -79,10 +79,10 @@ public final class InputSignInMethod implements bla {
         StringBuilder sb = new StringBuilder("[inputType:");
         sb.append(this.mInputType);
         sb.append(", keyboardType: ");
-        return uh9.l(sb, this.mKeyboardType, "]");
+        return mk9.l(sb, this.mKeyboardType, "]");
     }
 
-    public InputSignInMethod(kq5 kq5Var) {
+    public InputSignInMethod(fs5 fs5Var) {
         throw null;
     }
 }

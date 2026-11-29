@@ -1,198 +1,367 @@
 // default package
 
-import java.io.File;
-import java.io.IOException;
+import android.animation.Animator;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.TextPaint;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ar3 {
-    public final int a;
-    public final ArrayList b = new ArrayList();
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public File g;
-
-    public ar3(int i) {
-        this.a = i;
-        if (this.e || this.f) {
-            return;
-        }
-        this.f = true;
-        wq3 wq3Var = new wq3(this, (byte) 0);
-        kf7 a0 = kf7.a0(i);
-        a0.a.c(new ds6((Object) a0, true, (Object) wq3Var, (byte) 18));
-    }
-
-    public final void a(zq3 zq3Var) {
-        String str;
-        StringBuilder sb;
-        long j;
-        int i = this.a;
-        kf7 a0 = kf7.a0(i);
-        StringBuilder sb2 = new StringBuilder("StoryDraft append ");
-        sb2.append(zq3Var.a);
-        sb2.append(" (edit=");
-        sb2.append(zq3Var.G);
-        if (zq3Var.G) {
-            StringBuilder sb3 = new StringBuilder(", storyId=");
-            sb3.append(zq3Var.H);
-            sb3.append(", ");
-            if (zq3Var.J != 0) {
-                sb = new StringBuilder("documentId=");
-                j = zq3Var.J;
-            } else {
-                sb = new StringBuilder("photoId=");
-                j = zq3Var.K;
-            }
-            sb.append(j);
-            sb3.append(sb.toString());
-            sb3.append(", expireDate=");
-            sb3.append(zq3Var.L);
-            str = sb3.toString();
-        } else {
-            str = "";
-        }
-        sb2.append(str);
-        sb2.append(", now=");
-        sb2.append(System.currentTimeMillis());
-        sb2.append(")");
-        cc4.b(sb2.toString());
-        a0.a.c(new yq3(a0, zq3Var, (byte) 1));
-        jn7.f(i).k(jn7.B5, new Object[0]);
-    }
-
-    public final void b(c8b c8bVar) {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(c8bVar);
-        c(arrayList);
-    }
-
-    public final void c(ArrayList arrayList) {
-        byte b;
-        String str;
-        StringBuilder sb;
-        long j;
-        if (arrayList != null) {
-            ArrayList arrayList2 = new ArrayList();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ar3 extends pg0 {
+    @Override // pg0
+    public final void K() {
+        if (pg0.C1) {
+            ArrayList arrayList = this.d;
             int i = 0;
-            while (true) {
-                b = 1;
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                c8b c8bVar = (c8b) arrayList.get(i);
-                if (c8bVar != null) {
-                    StringBuilder sb2 = new StringBuilder("StoryDraft delete ");
-                    sb2.append(c8bVar.b);
-                    sb2.append(" (edit=");
-                    sb2.append(c8bVar.g);
-                    if (c8bVar.g) {
-                        StringBuilder sb3 = new StringBuilder(", storyId=");
-                        sb3.append(c8bVar.f);
-                        sb3.append(", ");
-                        if (c8bVar.H != 0) {
-                            sb = new StringBuilder("documentId=");
-                            j = c8bVar.H;
-                        } else {
-                            sb = new StringBuilder("photoId=");
-                            j = c8bVar.I;
-                        }
-                        sb.append(j);
-                        sb3.append(sb.toString());
-                        sb3.append(", expireDate=");
-                        sb3.append(c8bVar.J);
-                        str = sb3.toString();
-                    } else {
-                        str = "";
-                    }
-                    sb2.append(str);
-                    sb2.append(", now=");
-                    sb2.append(System.currentTimeMillis());
-                    sb2.append(")");
-                    cc4.b(sb2.toString());
-                    arrayList2.add(Long.valueOf(c8bVar.b));
-                    c8bVar.i(true);
-                }
-                i++;
-            }
-            if (arrayList2.isEmpty()) {
+            if (((m66) arrayList.get(0)).n) {
+                super.K();
                 return;
             }
-            this.b.removeAll(arrayList);
-            int i2 = this.a;
-            kf7 a0 = kf7.a0(i2);
-            a0.a.c(new q41(a0, arrayList2, b));
-            jn7.f(i2).k(jn7.B5, new Object[0]);
+            int size = arrayList.size();
+            long j = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                m66 m66Var = (m66) obj;
+                if (m66Var.n) {
+                    long j2 = m66Var.a.e;
+                    if (j2 > j) {
+                        j = j2;
+                    }
+                }
+            }
+            if (arrayList.size() > 1) {
+                j = (long) (j * ((zq3) this.i0).l[1]);
+            }
+            if (j > 0) {
+                float f = j;
+                if (f != this.m0) {
+                    this.m0 = f;
+                    Animator animator = this.e0;
+                    if (animator != null) {
+                        animator.cancel();
+                    }
+                    ValueAnimator e = pg0.e(this.k0, this.m0, new cf0(this, (byte) 5));
+                    this.e0 = e;
+                    e.start();
+                }
+            }
         }
     }
 
-    public final void d(c8b c8bVar) {
-        if (c8bVar == null) {
+    @Override // pg0
+    public final rl1 f(long j, int i, long j2) {
+        float[] fArr = ((zq3) this.i0).l;
+        float f = 1.0f;
+        if (fArr.length >= 2) {
+            f = fArr[fArr[0] == 1.0f ? (char) 1 : (char) 0];
+        }
+        return new rl1(j, j2, this.Q0, f, i, this.O, this.P);
+    }
+
+    @Override // pg0
+    public final m66 h(nl1 nl1Var) {
+        return new m66(nl1Var, false, this.X0);
+    }
+
+    @Override // pg0
+    public final void n(Canvas canvas) {
+        boolean z;
+        int i;
+        ArrayList arrayList;
+        int i2;
+        int i3;
+        ArrayList arrayList2;
+        int i4;
+        float f;
+        int measuredHeight = getMeasuredHeight();
+        int i5 = pg0.r1;
+        int i6 = measuredHeight - i5;
+        int measuredHeight2 = (getMeasuredHeight() - this.C0) - i5;
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        if (this.i0 != null) {
+            int i7 = 0;
+            while (i7 < size) {
+                m66 m66Var = (m66) arrayList3.get(i7);
+                boolean z2 = m66Var.n;
+                float[] fArr = m66Var.l;
+                Paint paint = m66Var.b;
+                float f2 = 0.0f;
+                if (z2 || m66Var.o != 0.0f) {
+                    m66Var.e.reset();
+                    int length = ((zq3) this.i0).b.length;
+                    long[] jArr = m66Var.a.a;
+                    m66Var.f.reset();
+                    int i8 = 0;
+                    int i9 = 0;
+                    while (true) {
+                        z = pg0.B1;
+                        if (i8 >= length) {
+                            break;
+                        }
+                        float f3 = f2;
+                        long[] jArr2 = jArr;
+                        long j = jArr2[i8];
+                        if (j < 0) {
+                            i3 = i6;
+                            arrayList2 = arrayList3;
+                            i4 = measuredHeight2;
+                        } else {
+                            zq3 zq3Var = (zq3) this.i0;
+                            i3 = i6;
+                            float f4 = this.D0 * zq3Var.b[i8];
+                            if (pg0.C1) {
+                                arrayList2 = arrayList3;
+                                f = this.k0;
+                                i4 = measuredHeight2;
+                            } else {
+                                arrayList2 = arrayList3;
+                                i4 = measuredHeight2;
+                                f = zq3Var.e;
+                            }
+                            float f5 = (1.0f - ((j * zq3Var.l[i7]) / f)) * (i3 - i4);
+                            if (z) {
+                                int i10 = i9 + 1;
+                                if (i9 == 0) {
+                                    fArr[i9] = f4;
+                                    i9 += 2;
+                                    fArr[i10] = f5;
+                                } else {
+                                    fArr[i9] = f4;
+                                    fArr[i10] = f5;
+                                    int i11 = i9 + 3;
+                                    fArr[i9 + 2] = f4;
+                                    i9 += 4;
+                                    fArr[i11] = f5;
+                                }
+                            } else {
+                                Path path = m66Var.e;
+                                if (i8 == 0) {
+                                    path.moveTo(f4, f5);
+                                } else {
+                                    path.lineTo(f4, f5);
+                                }
+                            }
+                        }
+                        i8++;
+                        f2 = f3;
+                        jArr = jArr2;
+                        i6 = i3;
+                        arrayList3 = arrayList2;
+                        measuredHeight2 = i4;
+                    }
+                    i = i6;
+                    arrayList = arrayList3;
+                    i2 = measuredHeight2;
+                    float f6 = f2;
+                    m66Var.j = i9;
+                    if (m66Var.n || m66Var.o != f6) {
+                        paint.setAlpha((int) (m66Var.o * 255.0f));
+                        if (z) {
+                            canvas.drawLines(fArr, 0, m66Var.j, paint);
+                        } else {
+                            canvas.drawPath(m66Var.e, paint);
+                        }
+                    }
+                } else {
+                    i = i6;
+                    arrayList = arrayList3;
+                    i2 = measuredHeight2;
+                }
+                i7++;
+                i6 = i;
+                arrayList3 = arrayList;
+                measuredHeight2 = i2;
+            }
+        }
+    }
+
+    @Override // pg0
+    public final void o(Canvas canvas) {
+        int i = this.t0;
+        if (i < 0 || !this.v0) {
             return;
         }
-        e(c8bVar);
-        ArrayList arrayList = this.b;
-        arrayList.remove(c8bVar);
-        byte b = 0;
-        if (!c8bVar.w) {
-            arrayList.add(0, c8bVar);
+        int i2 = (int) (this.r * this.w0);
+        float f = this.G0;
+        ul1 ul1Var = this.h0;
+        float f2 = ul1Var.l;
+        float f3 = ul1Var.k;
+        float f4 = f / (f2 - f3);
+        float f5 = (((zq3) this.i0).b[i] * f4) - ((f3 * f4) - pg0.l1);
+        Paint paint = this.N;
+        paint.setAlpha(i2);
+        canvas.drawLine(f5, 0.0f, f5, this.I0.bottom, paint);
+        ArrayList arrayList = this.d;
+        this.n0 = arrayList.size();
+        int i3 = 0;
+        while (true) {
+            this.o0 = i3;
+            int i4 = this.o0;
+            if (i4 >= this.n0) {
+                return;
+            }
+            m66 m66Var = (m66) arrayList.get(i4);
+            boolean z = m66Var.n;
+            Paint paint2 = m66Var.d;
+            if (z || m66Var.o != 0.0f) {
+                float f6 = m66Var.a.a[this.t0] * ((zq3) this.i0).l[this.o0];
+                float f7 = this.x;
+                float measuredHeight = (getMeasuredHeight() - this.s) - (((f6 - f7) / (this.w - f7)) * ((getMeasuredHeight() - this.s) - pg0.o1));
+                paint2.setAlpha((int) (m66Var.o * 255.0f * this.w0));
+                int i5 = (int) (m66Var.o * 255.0f * this.w0);
+                Paint paint3 = this.T;
+                paint3.setAlpha(i5);
+                canvas.drawPoint(f5, measuredHeight, paint2);
+                canvas.drawPoint(f5, measuredHeight, paint3);
+            }
+            i3 = this.o0 + 1;
         }
-        zq3 zq3Var = new zq3(c8bVar);
-        int i = this.a;
-        kf7 a0 = kf7.a0(i);
-        a0.a.c(new yq3(a0, zq3Var, b));
-        jn7.f(i).k(jn7.B5, new Object[0]);
     }
 
-    public final void e(c8b c8bVar) {
-        if (c8bVar == null) {
-            return;
-        }
-        if (c8bVar.b == 0) {
-            c8bVar.b = Utilities.b.nextLong();
-        }
-        c8bVar.d = System.currentTimeMillis();
-        c8bVar.c = true;
-        boolean z = c8bVar.M;
-        File file = c8bVar.L;
-        if (z) {
-            c8bVar.L = f(file);
-        } else if (file != null) {
-            File w = c8b.w(this.a, c8bVar.K ? "mp4" : "jpg");
-            try {
-                hl.E(c8bVar.L, w);
-                c8bVar.L = f(w);
-                c8bVar.M = true;
-            } catch (IOException e) {
-                cc4.g(e, true);
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0044  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x007a  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x004b  */
+    @Override // pg0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void p(Canvas canvas, rl1 rl1Var) {
+        float f;
+        byte b;
+        int i;
+        int i2;
+        TextPaint textPaint;
+        int i3;
+        int i4;
+        rl1 rl1Var2 = rl1Var;
+        long[] jArr = rl1Var2.a;
+        CharSequence[] charSequenceArr = rl1Var2.c;
+        int length = jArr.length;
+        int i5 = 0;
+        float f2 = 1.0f;
+        int i6 = ((zq3) this.i0).l[0] == 1.0f ? 1 : 0;
+        int i7 = (i6 + 1) % 2;
+        if (length > 2) {
+            float f3 = (jArr[1] - jArr[0]) / (this.w - this.x);
+            if (f3 < 0.1d) {
+                f = f3 / 0.1f;
+                b = this.z0;
+                if (b != 2) {
+                    f2 = 1.0f - this.A0.f;
+                } else if (b == 1) {
+                    f2 = this.A0.f;
+                } else if (b == 3) {
+                    f2 = this.A0.f;
+                }
+                float f4 = f2;
+                this.M.setAlpha((int) (rl1Var2.f * 0.1f * f4));
+                int measuredHeight = getMeasuredHeight() - this.s;
+                int i8 = pg0.o1;
+                int i9 = measuredHeight - i8;
+                TextPaint textPaint2 = this.O;
+                int textSize = (int) (i8 - textPaint2.getTextSize());
+                while (i5 < length) {
+                    float measuredHeight2 = getMeasuredHeight() - this.s;
+                    int i10 = i7;
+                    float f5 = rl1Var2.a[i5];
+                    float f6 = this.x;
+                    int i11 = (int) (measuredHeight2 - (((f5 - f6) / (this.w - f6)) * i9));
+                    CharSequence[] charSequenceArr2 = rl1Var2.b;
+                    ArrayList arrayList = this.d;
+                    if (charSequenceArr2 == null || arrayList.size() <= 0) {
+                        i = i9;
+                        i2 = textSize;
+                        textPaint = textPaint2;
+                        i3 = i10;
+                    } else {
+                        if (charSequenceArr == null || arrayList.size() < 2) {
+                            i4 = i10;
+                            textPaint2.setColor(brb.v0(brb.Pj, this.X0));
+                            textPaint2.setAlpha((int) yqb.C(rl1Var2.f, this.f, f4, f));
+                        } else {
+                            i4 = i10;
+                            textPaint2.setColor(((m66) arrayList.get(i4)).m);
+                            textPaint2.setAlpha((int) yqb.C(rl1Var2.f, ((m66) arrayList.get(i4)).o, f4, f));
+                        }
+                        i3 = i4;
+                        i2 = textSize;
+                        i = i9;
+                        rl1Var2.a(canvas, 0, i5, pg0.l1, i11 - textSize, textPaint2);
+                        textPaint = textPaint2;
+                    }
+                    if (charSequenceArr != null && arrayList.size() > 1) {
+                        int i12 = ((m66) arrayList.get(i6)).m;
+                        TextPaint textPaint3 = this.P;
+                        textPaint3.setColor(i12);
+                        textPaint3.setAlpha((int) yqb.C(rl1Var2.f, ((m66) arrayList.get(i6)).o, f4, f));
+                        rl1Var2.a(canvas, 1, i5, getMeasuredWidth() - pg0.l1, i11 - i2, textPaint3);
+                    }
+                    i5++;
+                    rl1Var2 = rl1Var;
+                    i9 = i;
+                    i7 = i3;
+                    textSize = i2;
+                    textPaint2 = textPaint;
+                }
             }
         }
-        c8bVar.Z0 = f(c8bVar.Z0);
-        c8bVar.P0 = f(c8bVar.P0);
-        c8bVar.O0 = f(c8bVar.O0);
+        f = 1.0f;
+        b = this.z0;
+        if (b != 2) {
+        }
+        float f42 = f2;
+        this.M.setAlpha((int) (rl1Var2.f * 0.1f * f42));
+        int measuredHeight3 = getMeasuredHeight() - this.s;
+        int i82 = pg0.o1;
+        int i92 = measuredHeight3 - i82;
+        TextPaint textPaint22 = this.O;
+        int textSize2 = (int) (i82 - textPaint22.getTextSize());
+        while (i5 < length) {
+        }
     }
 
-    public final File f(File file) {
-        if (file == null) {
-            return null;
+    @Override // pg0
+    public final long r(int i, int i2) {
+        ArrayList arrayList = this.d;
+        if (arrayList.isEmpty()) {
+            return 0L;
         }
-        if (this.g == null) {
-            File file2 = new File(xb4.z(4), "drafts");
-            this.g = file2;
-            if (!file2.exists()) {
-                this.g.mkdir();
+        int size = arrayList.size();
+        long j = 0;
+        for (int i3 = 0; i3 < size; i3++) {
+            long t = ((m66) arrayList.get(i3)).n ? (long) (((nl1) ((zq3) this.i0).d.get(i3)).b.t(i, i2) * ((zq3) this.i0).l[i3]) : 0L;
+            if (t > j) {
+                j = t;
             }
         }
-        if (!file.getAbsolutePath().startsWith(this.g.getAbsolutePath())) {
-            File file3 = new File(this.g, file.getName());
-            if (file.renameTo(file3)) {
-                return file3;
+        return j;
+    }
+
+    @Override // pg0
+    public final long s(int i, int i2) {
+        ArrayList arrayList = this.d;
+        if (arrayList.isEmpty()) {
+            return 0L;
+        }
+        int size = arrayList.size();
+        long j = Long.MAX_VALUE;
+        for (int i3 = 0; i3 < size; i3++) {
+            long v = ((m66) arrayList.get(i3)).n ? (int) (((nl1) ((zq3) this.i0).d.get(i3)).b.v(i, i2) * ((zq3) this.i0).l[i3]) : 2147483647L;
+            if (v < j) {
+                j = v;
             }
         }
-        return file;
+        return j;
+    }
+
+    @Override // pg0
+    public final void t() {
+        this.Q0 = true;
+        super.t();
     }
 }

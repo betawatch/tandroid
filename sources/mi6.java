@@ -1,42 +1,33 @@
 // default package
 
-import java.io.File;
-import java.io.FileInputStream;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mi6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vi6 b;
+    public final /* synthetic */ int c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class mi6 extends FileInputStream {
-    public final long a;
-
-    public mi6(long j, long j2, File file) {
-        super(file);
-        this.a = j2;
-        if (j <= 0 || skip(j) == j) {
-            return;
-        }
-        xi4.l("BoundedInputStream failed to skip");
-        throw null;
+    public /* synthetic */ mi6(vi6 vi6Var, int i, byte b) {
+        this.a = b;
+        this.b = vi6Var;
+        this.c = i;
     }
 
-    @Override // java.io.FileInputStream, java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        long position = getChannel().position();
-        long j = this.a;
-        if (position >= j) {
-            return -1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        vi6 vi6Var = this.b;
+        switch (b) {
+            case 0:
+                hm.c3(new mi6(vi6Var, i, (byte) 1));
+                break;
+            case 1:
+                vi6Var.z(i);
+                break;
+            default:
+                vi6Var.f.f[i].D(1.0f);
+                break;
         }
-        long position2 = j - getChannel().position();
-        if (i2 > position2) {
-            i2 = (int) position2;
-        }
-        return super.read(bArr, i, i2);
-    }
-
-    @Override // java.io.FileInputStream, java.io.InputStream
-    public final int read() {
-        if (getChannel().position() >= this.a) {
-            return -1;
-        }
-        return super.read();
     }
 }

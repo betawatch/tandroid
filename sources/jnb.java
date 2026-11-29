@@ -1,45 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jnb implements pcc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ String c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.List;
 
-    public /* synthetic */ jnb(boolean z, String str, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = str;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class jnb extends c4 {
+    public static final Parcelable.Creator<jnb> CREATOR = new b9d((byte) 0);
+    public final int a;
+    public List b;
+
+    public jnb(int i, List list) {
+        this.a = i;
+        this.b = list;
     }
 
-    @Override // pcc
-    public final void a(Object obj) {
-        byte b = this.a;
-        String str = this.c;
-        boolean z = this.b;
-        avc avcVar = (avc) obj;
-        switch (b) {
-            case 0:
-                if (avcVar != null && z && aob.Dm.add(str)) {
-                    znb znbVar = aob.I;
-                    ynb i = znbVar != null ? znbVar.i(false) : null;
-                    if (i != null && str.equals(i.o)) {
-                        aob.s1(true);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (avcVar != null && z && aob.Dm.add(str)) {
-                    znb znbVar2 = aob.I;
-                    unb unbVar = znbVar2 != null ? znbVar2.j0 : null;
-                    if (unbVar != null && str.equals(unbVar.c)) {
-                        aob.s1(true);
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        m1f.p(parcel, 2, this.b);
+        m1f.s(parcel, r);
     }
 }

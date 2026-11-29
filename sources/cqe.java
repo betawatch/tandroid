@@ -1,100 +1,163 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.NoSuchElementException;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class cqe extends s6e {
-    private static final cqe zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
-    private String zzg = "";
-    private int zzh;
-    private long zzi;
-    private long zzj;
-    private boolean zzk;
-    private int zzl;
-    private int zzm;
-    private long zzn;
-
-    static {
-        cqe cqeVar = new cqe();
-        zzb = cqeVar;
-        s6e.k(cqe.class, cqeVar);
-    }
-
-    public static /* synthetic */ void n(cqe cqeVar, int i) {
-        cqeVar.zzd |= 128;
-        cqeVar.zzl = i;
-    }
-
-    public static /* synthetic */ void o(cqe cqeVar, int i) {
-        cqeVar.zzd |= 256;
-        cqeVar.zzm = i;
-    }
-
-    public static /* synthetic */ void p(cqe cqeVar, int i) {
-        cqeVar.zzd |= 8;
-        cqeVar.zzh = i;
-    }
-
-    public static /* synthetic */ void q(cqe cqeVar, long j) {
-        cqeVar.zzd |= 16;
-        cqeVar.zzi = j;
-    }
-
-    public static /* synthetic */ void r(cqe cqeVar, long j) {
-        cqeVar.zzd |= 32;
-        cqeVar.zzj = j;
-    }
-
-    public static /* synthetic */ void s(cqe cqeVar) {
-        cqeVar.zzd |= 512;
-        cqeVar.zzn = 772604006L;
-    }
-
-    public static /* synthetic */ void t(cqe cqeVar, String str) {
-        str.getClass();
-        cqeVar.zzd |= 4;
-        cqeVar.zzg = str;
-    }
-
-    public static /* synthetic */ void u(cqe cqeVar) {
-        cqeVar.zzd |= 64;
-        cqeVar.zzk = false;
-    }
-
-    public static /* synthetic */ void v(cqe cqeVar) {
-        cqeVar.zzd |= 1;
-        cqeVar.zze = "8.0.0";
-    }
-
-    public static /* synthetic */ void w(cqe cqeVar, String str) {
-        cqeVar.zzd |= 2;
-        cqeVar.zzf = str;
-    }
-
-    public static rpe x() {
-        return (rpe) zzb.f();
-    }
-
-    @Override // s6e
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class cqe {
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0061 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x006a  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0034  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0021  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final Object a(pn4 pn4Var, gy2 gy2Var) {
+        go4 go4Var;
+        int i;
+        ky5 ky5Var;
+        hb9 hb9Var;
+        j1 e;
+        fo4 fo4Var;
+        Object obj;
+        if (gy2Var instanceof go4) {
+            go4Var = (go4) gy2Var;
+            int i2 = go4Var.d;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                go4Var.d = i2 - TLObject.FLAG_31;
+                Object obj2 = go4Var.c;
+                i = go4Var.d;
+                ky5Var = djd.c;
+                if (i != 0) {
+                    w0f.b(obj2);
+                    hb9 hb9Var2 = new hb9();
+                    hb9Var2.a = ky5Var;
+                    fo4 fo4Var2 = new fo4(hb9Var2, (byte) 0);
+                    try {
+                        go4Var.a = hb9Var2;
+                        go4Var.b = fo4Var2;
+                        go4Var.d = 1;
+                        Object j = pn4Var.j(fo4Var2, go4Var);
+                        Object obj3 = bz2.a;
+                        if (j == obj3) {
+                            return obj3;
+                        }
+                        hb9Var = hb9Var2;
+                    } catch (j1 e2) {
+                        hb9Var = hb9Var2;
+                        e = e2;
+                        fo4Var = fo4Var2;
+                        if (e.a != fo4Var) {
+                            throw e;
+                        }
+                        obj = hb9Var.a;
+                        if (obj == ky5Var) {
+                        }
+                    }
+                } else {
+                    if (i != 1) {
+                        okb.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    fo4Var = go4Var.b;
+                    hb9Var = go4Var.a;
+                    try {
+                        w0f.b(obj2);
+                    } catch (j1 e3) {
+                        e = e3;
+                        if (e.a != fo4Var) {
+                        }
+                        obj = hb9Var.a;
+                        if (obj == ky5Var) {
+                        }
+                    }
+                }
+                obj = hb9Var.a;
+                if (obj == ky5Var) {
+                    return obj;
+                }
+                throw new NoSuchElementException("Expected at least one element");
+            }
         }
-        if (i2 == 2) {
-            return new lfe(zzb, "\u0004\n\u0000\u0001\u0001\n\n\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0002\u0003င\u0003\u0004ဂ\u0004\u0005ဈ\u0001\u0006ဂ\u0005\u0007ဇ\u0006\bင\u0007\tင\b\nဂ\t", new Object[]{"zzd", "zze", "zzg", "zzh", "zzi", "zzf", "zzj", "zzk", "zzl", "zzm", "zzn"});
+        go4Var = new go4(gy2Var);
+        Object obj22 = go4Var.c;
+        i = go4Var.d;
+        ky5Var = djd.c;
+        if (i != 0) {
         }
-        if (i2 == 3) {
-            return new cqe();
+        obj = hb9Var.a;
+        if (obj == ky5Var) {
         }
-        if (i2 == 4) {
-            return new rpe(zzb);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:19:0x005b  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0032  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final Object b(pn4 pn4Var, gy2 gy2Var) {
+        ho4 ho4Var;
+        int i;
+        hb9 hb9Var;
+        j1 e;
+        fo4 fo4Var;
+        if (gy2Var instanceof ho4) {
+            ho4Var = (ho4) gy2Var;
+            int i2 = ho4Var.d;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                ho4Var.d = i2 - TLObject.FLAG_31;
+                Object obj = ho4Var.c;
+                i = ho4Var.d;
+                if (i != 0) {
+                    w0f.b(obj);
+                    hb9 hb9Var2 = new hb9();
+                    fo4 fo4Var2 = new fo4(hb9Var2, (byte) 1);
+                    try {
+                        ho4Var.a = hb9Var2;
+                        ho4Var.b = fo4Var2;
+                        ho4Var.d = 1;
+                        Object j = pn4Var.j(fo4Var2, ho4Var);
+                        Object obj2 = bz2.a;
+                        if (j == obj2) {
+                            return obj2;
+                        }
+                        hb9Var = hb9Var2;
+                    } catch (j1 e2) {
+                        hb9Var = hb9Var2;
+                        e = e2;
+                        fo4Var = fo4Var2;
+                        if (e.a != fo4Var) {
+                        }
+                        return hb9Var.a;
+                    }
+                } else {
+                    if (i != 1) {
+                        okb.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    fo4Var = ho4Var.b;
+                    hb9Var = ho4Var.a;
+                    try {
+                        w0f.b(obj);
+                    } catch (j1 e3) {
+                        e = e3;
+                        if (e.a != fo4Var) {
+                            throw e;
+                        }
+                        return hb9Var.a;
+                    }
+                }
+                return hb9Var.a;
+            }
         }
-        if (i2 == 5) {
-            return zzb;
+        ho4Var = new ho4(gy2Var);
+        Object obj3 = ho4Var.c;
+        i = ho4Var.d;
+        if (i != 0) {
         }
-        throw null;
+        return hb9Var.a;
     }
 }

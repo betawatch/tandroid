@@ -1,29 +1,35 @@
 // default package
 
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.messenger.voip.GroupCallMessagesController;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class y95 implements Runnable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y95 implements DialogInterface.OnShowListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ GroupCallMessage b;
+    public final /* synthetic */ ie b;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ y95(GroupCallMessage groupCallMessage, byte b) {
+    public /* synthetic */ y95(Object obj, ie ieVar, EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = groupCallMessage;
+        this.d = obj;
+        this.b = ieVar;
+        this.c = editTextBoldCursor;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        GroupCallMessage groupCallMessage = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        ie ieVar = this.b;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                groupCallMessage.notifyStateUpdate();
+                ((ea5) obj).b.l1(null, ieVar, editTextBoldCursor, true);
                 break;
             default:
-                GroupCallMessagesController.lambda$sendCallMessage$4(groupCallMessage);
+                ((z95) obj).r1.b.l1(null, ieVar, editTextBoldCursor, true);
                 break;
         }
     }

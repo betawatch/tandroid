@@ -1,109 +1,359 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.widget.TextView;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ThemeActivity;
+import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class kob extends d6 {
-    public final /* synthetic */ ThemeActivity a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class kob extends qn5 {
+    public final String b;
+    public final kq5 c;
 
-    public kob(ThemeActivity themeActivity) {
-        this.a = themeActivity;
+    public kob(String str, String str2, bc9 bc9Var) {
+        super(str);
+        kze.f(!bc9Var.isEmpty());
+        this.b = str2;
+        kq5 q = kq5.q(bc9Var);
+        this.c = q;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:53:0x014c  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x0151  */
-    @Override // d6
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(int i) {
-        if (i == -1) {
-            this.a.finishFragment();
-            return;
-        }
-        if (i == 1) {
-            this.a.u0();
-            return;
-        }
-        if (i == 2) {
-            ynb i2 = aob.B0().i(false);
-            TLRPC.TL_theme tL_theme = i2.r;
-            ThemeActivity themeActivity = this.a;
-            if (tL_theme == null) {
-                themeActivity.getMessagesController().J4(i2.b, i2);
-                jn7.e().k(jn7.v4, i2.b, i2);
-                return;
+    public static ArrayList d(String str) {
+        ArrayList arrayList = new ArrayList();
+        try {
+            if (str.length() >= 10) {
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(8, 10))));
+                return arrayList;
             }
-            String str = "https://" + themeActivity.getMessagesController().N2 + "/addtheme/" + i2.r.slug;
-            this.a.showDialog(new kea(this.a.getParentActivity(), null, str, false, str, false, null));
-            return;
+            if (str.length() >= 7) {
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
+                return arrayList;
+            }
+            if (str.length() >= 4) {
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
+            }
+            return arrayList;
+        } catch (NumberFormatException unused) {
+            return new ArrayList();
         }
-        if (i == 3) {
-            this.a.w0();
-            return;
-        }
-        if (i == 4) {
-            if (this.a.getParentActivity() != null) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.a.getParentActivity());
-                alertDialog$Builder.a.S = ob6.M0(2131743799, "ThemeResetToDefaultsTitle");
-                alertDialog$Builder.a.U = ob6.M0(2131743800, "ThemeResetToDefaultsText");
-                alertDialog$Builder.j(ob6.M0(2131745845, "Reset"), new hja(this, (byte) 27));
-                alertDialog$Builder.g(ob6.M0(2131752570, "Cancel"), null);
-                id idVar = alertDialog$Builder.a;
-                this.a.showDialog(idVar);
-                TextView textView = (TextView) idVar.c(-1);
-                if (textView != null) {
-                    yob.X(textView, aob.q7, null);
-                    return;
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    @Override // qn5, wh7
+    public final void b(jv6 jv6Var) {
+        char c;
+        Integer valueOf;
+        String str = this.a;
+        switch (str.hashCode()) {
+            case 82815:
+                if (str.equals("TAL")) {
+                    c = 0;
+                    break;
                 }
-                return;
-            }
-            return;
+                c = 65535;
+                break;
+            case 82878:
+                if (str.equals("TCM")) {
+                    c = 1;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 82897:
+                if (str.equals("TDA")) {
+                    c = 2;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83253:
+                if (str.equals("TP1")) {
+                    c = 3;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83254:
+                if (str.equals("TP2")) {
+                    c = 4;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83255:
+                if (str.equals("TP3")) {
+                    c = 5;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83341:
+                if (str.equals("TRK")) {
+                    c = 6;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83378:
+                if (str.equals("TT2")) {
+                    c = 7;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83536:
+                if (str.equals("TXT")) {
+                    c = '\b';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83552:
+                if (str.equals("TYE")) {
+                    c = '\t';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2567331:
+                if (str.equals("TALB")) {
+                    c = '\n';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2569357:
+                if (str.equals("TCOM")) {
+                    c = 11;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2569358:
+                if (str.equals("TCON")) {
+                    c = '\f';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2569891:
+                if (str.equals("TDAT")) {
+                    c = '\r';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2570401:
+                if (str.equals("TDRC")) {
+                    c = 14;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2570410:
+                if (str.equals("TDRL")) {
+                    c = 15;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2571565:
+                if (str.equals("TEXT")) {
+                    c = 16;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2575251:
+                if (str.equals("TIT2")) {
+                    c = 17;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581512:
+                if (str.equals("TPE1")) {
+                    c = 18;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581513:
+                if (str.equals("TPE2")) {
+                    c = 19;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581514:
+                if (str.equals("TPE3")) {
+                    c = 20;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581856:
+                if (str.equals("TPOS")) {
+                    c = 21;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2583398:
+                if (str.equals("TRCK")) {
+                    c = 22;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2584864:
+                if (str.equals("TSST")) {
+                    c = 23;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2590194:
+                if (str.equals("TYER")) {
+                    c = 24;
+                    break;
+                }
+                c = 65535;
+                break;
+            default:
+                c = 65535;
+                break;
         }
-        if (i == 5) {
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
-            String str2 = "Blue";
-            String string = sharedPreferences.getString("lastDayTheme", "Blue");
-            if (aob.O0(string) == null || aob.O0(string).o()) {
-                string = "Blue";
+        kq5 kq5Var = this.c;
+        try {
+            switch (c) {
+                case 0:
+                case '\n':
+                    jv6Var.c = (CharSequence) kq5Var.get(0);
+                    break;
+                case 1:
+                case 11:
+                    jv6Var.A = (CharSequence) kq5Var.get(0);
+                    break;
+                case 2:
+                case '\r':
+                    String str2 = (String) kq5Var.get(0);
+                    int parseInt = Integer.parseInt(str2.substring(2, 4));
+                    int parseInt2 = Integer.parseInt(str2.substring(0, 2));
+                    jv6Var.u = Integer.valueOf(parseInt);
+                    jv6Var.v = Integer.valueOf(parseInt2);
+                    break;
+                case 3:
+                case 18:
+                    jv6Var.b = (CharSequence) kq5Var.get(0);
+                    break;
+                case 4:
+                case 19:
+                    jv6Var.d = (CharSequence) kq5Var.get(0);
+                    break;
+                case 5:
+                case 20:
+                    jv6Var.B = (CharSequence) kq5Var.get(0);
+                    break;
+                case 6:
+                case 22:
+                    String str3 = (String) kq5Var.get(0);
+                    String str4 = ifc.a;
+                    String[] split = str3.split("/", -1);
+                    int parseInt3 = Integer.parseInt(split[0]);
+                    valueOf = split.length > 1 ? Integer.valueOf(Integer.parseInt(split[1])) : null;
+                    jv6Var.o = Integer.valueOf(parseInt3);
+                    jv6Var.p = valueOf;
+                    break;
+                case 7:
+                case 17:
+                    jv6Var.a = (CharSequence) kq5Var.get(0);
+                    break;
+                case '\b':
+                case 16:
+                    jv6Var.z = (CharSequence) kq5Var.get(0);
+                    break;
+                case '\t':
+                case 24:
+                    jv6Var.t = Integer.valueOf(Integer.parseInt((String) kq5Var.get(0)));
+                    break;
+                case '\f':
+                    Integer f = ite.f((String) kq5Var.get(0));
+                    if (f != null) {
+                        String a = rn5.a(f.intValue());
+                        if (a != null) {
+                            jv6Var.F = a;
+                            break;
+                        }
+                    } else {
+                        jv6Var.F = (CharSequence) kq5Var.get(0);
+                        break;
+                    }
+                    break;
+                case 14:
+                    ArrayList d = d((String) kq5Var.get(0));
+                    int size = d.size();
+                    if (size != 1) {
+                        if (size != 2) {
+                            if (size == 3) {
+                                jv6Var.v = (Integer) d.get(2);
+                            }
+                        }
+                        jv6Var.u = (Integer) d.get(1);
+                    }
+                    jv6Var.t = (Integer) d.get(0);
+                    break;
+                case 15:
+                    ArrayList d2 = d((String) kq5Var.get(0));
+                    int size2 = d2.size();
+                    if (size2 != 1) {
+                        if (size2 != 2) {
+                            if (size2 == 3) {
+                                jv6Var.y = (Integer) d2.get(2);
+                            }
+                        }
+                        jv6Var.x = (Integer) d2.get(1);
+                    }
+                    jv6Var.w = (Integer) d2.get(0);
+                    break;
+                case 21:
+                    String str5 = (String) kq5Var.get(0);
+                    String str6 = ifc.a;
+                    String[] split2 = str5.split("/", -1);
+                    int parseInt4 = Integer.parseInt(split2[0]);
+                    valueOf = split2.length > 1 ? Integer.valueOf(Integer.parseInt(split2[1])) : null;
+                    jv6Var.D = Integer.valueOf(parseInt4);
+                    jv6Var.E = valueOf;
+                    break;
+                case 23:
+                    jv6Var.C = (CharSequence) kq5Var.get(0);
+                    break;
             }
-            String str3 = "Dark Blue";
-            String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-            if (aob.O0(string2) == null || !aob.O0(string2).o()) {
-                string2 = "Dark Blue";
-            }
-            znb znbVar = aob.I;
-            if (!string.equals(string2)) {
-                str3 = string2;
-            } else if (znbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
-                str3 = string2;
-                boolean equals = str2.equals(znbVar.k());
-                znb O0 = !equals ? aob.O0(str3) : aob.O0(str2);
-                int[] iArr = {(this.a.s.getIconView().getMeasuredWidth() / 2) + r9, (this.a.s.getIconView().getMeasuredHeight() / 2) + r9};
-                this.a.s.getIconView().getLocationInWindow(iArr);
-                int i3 = iArr[0];
-                int i4 = iArr[1];
-                jn7.e().k(jn7.w4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), this.a.s.getIconView());
-                this.a.F0(true);
-                aob.K1(this.a);
-            }
-            str2 = string;
-            boolean equals2 = str2.equals(znbVar.k());
-            if (!equals2) {
-            }
-            int[] iArr2 = {(this.a.s.getIconView().getMeasuredWidth() / 2) + i3, (this.a.s.getIconView().getMeasuredHeight() / 2) + i4};
-            this.a.s.getIconView().getLocationInWindow(iArr2);
-            int i32 = iArr2[0];
-            int i42 = iArr2[1];
-            jn7.e().k(jn7.w4, O0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(equals2), this.a.s.getIconView());
-            this.a.F0(true);
-            aob.K1(this.a);
+        } catch (NumberFormatException | StringIndexOutOfBoundsException unused) {
         }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || kob.class != obj.getClass()) {
+            return false;
+        }
+        kob kobVar = (kob) obj;
+        return this.a.equals(kobVar.a) && Objects.equals(this.b, kobVar.b) && this.c.equals(kobVar.c);
+    }
+
+    public final int hashCode() {
+        int j = ht2.j(527, 31, this.a);
+        String str = this.b;
+        return this.c.hashCode() + ((j + (str != null ? str.hashCode() : 0)) * 31);
+    }
+
+    @Override // qn5
+    public final String toString() {
+        return this.a + ": description=" + this.b + ": values=" + this.c;
     }
 }

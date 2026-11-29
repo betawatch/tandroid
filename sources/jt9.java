@@ -1,23 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class jt9 {
-    public boolean a;
-    public boolean b;
-    public long c = 104857600;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 
-    public final boolean a() {
-        return this.a || this.b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jt9 implements fe, st7 {
+    public final /* synthetic */ wt9 a;
+
+    public /* synthetic */ jt9(wt9 wt9Var) {
+        this.a = wt9Var;
     }
 
-    public void b() {
-        if (a()) {
-            this.b = false;
-            this.a = false;
-        } else {
-            this.a = true;
-            this.b = true;
+    @Override // st7
+    public final t5d R(View view, t5d t5dVar) {
+        gs5 g = t5dVar.a.g(647);
+        wt9 wt9Var = this.a;
+        wt9Var.R = g;
+        wt9Var.f.requestLayout();
+        return t5d.b;
+    }
+
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
         }
+        this.a.dismiss();
+        op7.e().k(op7.u2, new Object[0]);
     }
 }

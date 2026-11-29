@@ -1,53 +1,58 @@
 // default package
 
-import j$.util.Objects;
-import org.telegram.tgnet.tl.TL_stories;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class sg1 extends ka {
-    public final String c;
-    public final TL_stories.Boost d;
-    public TL_stories.PrepaidGiveaway e;
-    public boolean f;
-    public final int g;
+public final class sg1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ View a;
+    public final /* synthetic */ xa9 b;
+    public final /* synthetic */ tg1 c;
 
-    public sg1(TL_stories.Boost boost, boolean z, int i) {
-        super(5, true);
-        this.d = boost;
-        this.f = z;
-        this.g = i;
+    public sg1(tg1 tg1Var, View view, xa9 xa9Var) {
+        this.c = tg1Var;
+        this.a = view;
+        this.b = xa9Var;
     }
 
-    public final boolean equals(Object obj) {
-        TL_stories.PrepaidGiveaway prepaidGiveaway;
-        boolean z = this.f;
-        if (this == obj) {
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        View view = this.a;
+        view.getViewTreeObserver().removeOnPreDrawListener(this);
+        wg1 wg1Var = this.c.n;
+        int measuredHeight = wg1Var.w.getMeasuredHeight();
+        int top = view.getTop();
+        view.getBottom();
+        int i = top >= 0 ? 0 : -top;
+        int measuredHeight2 = view.getMeasuredHeight();
+        if (measuredHeight2 > measuredHeight) {
+            measuredHeight2 = i + measuredHeight;
+        }
+        View view2 = this.b.a;
+        if (view2 instanceof bd2) {
+            int heightWithKeyboard = (wg1Var.Y.getHeightWithKeyboard() - hm.L(48.0f)) - wg1Var.w.getTop();
+            float y = view.getY();
+            aVar3 = ((e) wg1Var).actionBar;
+            ((bd2) view).D3(i, measuredHeight2 - i, heightWithKeyboard, 0.0f, (y + aVar3.getMeasuredHeight()) - wg1Var.Y.getBackgroundTranslationY(), wg1Var.Y.getMeasuredWidth(), wg1Var.Y.getBackgroundSizeY(), 0, 0, 0);
             return true;
         }
-        if (obj == null || sg1.class != obj.getClass()) {
-            return false;
-        }
-        sg1 sg1Var = (sg1) obj;
-        TL_stories.Boost boost = sg1Var.d;
-        boolean z2 = sg1Var.f;
-        TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
-        if (prepaidGiveaway2 != null && (prepaidGiveaway = sg1Var.e) != null) {
-            return prepaidGiveaway2.id == prepaidGiveaway.id && z == z2;
-        }
-        TL_stories.Boost boost2 = this.d;
-        if (boost2 == null || boost == null) {
+        if (!(view2 instanceof dm1)) {
             return true;
         }
-        return boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == sg1Var.g;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
-    }
-
-    public sg1(int i, String str) {
-        super(i, false);
-        this.c = str;
+        aVar = ((e) wg1Var).actionBar;
+        if (aVar == null || wg1Var.Y == null) {
+            return true;
+        }
+        dm1 dm1Var = (dm1) view;
+        float y2 = view.getY();
+        aVar2 = ((e) wg1Var).actionBar;
+        dm1Var.k0((y2 + aVar2.getMeasuredHeight()) - wg1Var.Y.getBackgroundTranslationY(), wg1Var.Y.getBackgroundSizeY());
+        return true;
     }
 }

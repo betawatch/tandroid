@@ -1,29 +1,44 @@
 // default package
 
-import android.content.Context;
+import android.os.Bundle;
+import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class i9d implements ihd, ts3, tq2, pjf {
-    @Override // ts3
-    public final int a(Context context, String str, boolean z) {
-        return vs3.d(context, str, z);
+public final class i9d implements c25, d25 {
+    public final /* synthetic */ j9d a;
+
+    public /* synthetic */ i9d(j9d j9dVar) {
+        this.a = j9dVar;
     }
 
-    @Override // ts3
-    public final int b(Context context, String str) {
-        return vs3.a(context, str);
+    @Override // c25
+    public final void onConnected(Bundle bundle) {
+        j9d j9dVar = this.a;
+        hze.h(j9dVar.I);
+        sna snaVar = j9dVar.w;
+        hze.h(snaVar);
+        snaVar.B(new h9d(j9dVar));
     }
 
-    @Override // tq2
-    public final Object b0(am2 am2Var) {
-        return new x99(am2Var.d(sae.class));
+    @Override // d25
+    public final void onConnectionFailed(cu2 cu2Var) {
+        j9d j9dVar = this.a;
+        ReentrantLock reentrantLock = j9dVar.b;
+        reentrantLock.lock();
+        try {
+            if (j9dVar.x && !cu2Var.b()) {
+                j9dVar.f();
+                j9dVar.b();
+            } else {
+                j9dVar.g(cu2Var);
+            }
+        } finally {
+            reentrantLock.unlock();
+        }
     }
 
-    @Override // ihd
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    @Override // c25
+    public final void onConnectionSuspended(int i) {
     }
 }

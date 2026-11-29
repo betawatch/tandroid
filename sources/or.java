@@ -1,78 +1,11 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.graphics.Typeface;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class or extends LinearLayout implements snb {
-    public static final /* synthetic */ int h = 0;
-    public Paint a;
-    public Paint b;
-    public nr c;
-    public TextView d;
-    public float e;
-    public boolean f;
-
-    public final void a(float f) {
-        this.e = f;
-        this.f = true;
-        TextView textView = this.d;
-        int w0 = aob.w0(null, aob.G6, false);
-        int i = aob.I6;
-        textView.setTextColor(vm2.f(f, w0, aob.w0(null, i, false)));
-        Paint paint = this.a;
-        paint.setColor(vm2.f(f, vm2.o(aob.w0(null, aob.M6, false), 63), aob.w0(null, i, false)));
-        paint.setStrokeWidth(Math.max(2, hl.L(hl.R1(0.5f, 2.0f, f))));
-        invalidate();
-    }
-
-    public final void b(boolean z, boolean z2) {
-        float f = z ? 1.0f : 0.0f;
-        float f2 = this.e;
-        if (f == f2 && z2) {
-            return;
-        }
-        if (!z2) {
-            a(f);
-            return;
-        }
-        ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
-        duration.setInterpolator(dt3.e);
-        duration.addUpdateListener(new g0(this, (byte) 6));
-        duration.start();
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        Paint paint = this.a;
-        float strokeWidth = paint.getStrokeWidth();
-        RectF rectF = hl.P;
-        nr nrVar = this.c;
-        rectF.set(nrVar.getLeft() + strokeWidth, nrVar.getTop() + strokeWidth, nrVar.getRight() - strokeWidth, nrVar.getBottom() - strokeWidth);
-        canvas.drawRoundRect(rectF, hl.L(18.0f), hl.L(18.0f), this.b);
-        super.draw(canvas);
-        canvas.drawRoundRect(rectF, hl.L(18.0f), hl.L(18.0f), paint);
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        try {
-            if (!this.f || this.d == null) {
-                return;
-            }
-            a(this.e);
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
-    }
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class or {
+    public static Typeface a(Typeface typeface, int i, boolean z) {
+        return Typeface.create(typeface, i, z);
     }
 }

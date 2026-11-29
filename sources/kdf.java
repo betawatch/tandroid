@@ -1,38 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class kdf extends ljf {
-    private static final kdf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
 
-    static {
-        kdf kdfVar = new kdf();
-        zzb = kdfVar;
-        ljf.e(kdf.class, kdfVar);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kdf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zv6 b;
+
+    public /* synthetic */ kdf(zv6 zv6Var, byte b) {
+        this.a = b;
+        this.b = zv6Var;
     }
 
-    @Override // ljf
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final void a(ch9 ch9Var) {
+        byte b = this.a;
+        zv6 zv6Var = this.b;
+        xkd xkdVar = (xkd) ch9Var;
+        switch (b) {
+            case 0:
+                Status a = xkdVar.a();
+                int i = a.a;
+                if (i != 0) {
+                    hg6 hg6Var = zv6Var.a;
+                    Log.w(hg6Var.a, hg6Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + a.b, new Object[0]));
+                }
+                zv6Var.l = null;
+                if (!zv6Var.h.isEmpty()) {
+                    tb9 tb9Var = zv6Var.i;
+                    by3 by3Var = zv6Var.j;
+                    tb9Var.removeCallbacks(by3Var);
+                    tb9Var.postDelayed(by3Var, 500L);
+                    break;
+                }
+                break;
+            default:
+                Status a2 = xkdVar.a();
+                int i2 = a2.a;
+                if (i2 != 0) {
+                    hg6 hg6Var2 = zv6Var.a;
+                    Log.w(hg6Var2.a, hg6Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + a2.b, new Object[0]));
+                }
+                zv6Var.k = null;
+                if (!zv6Var.h.isEmpty()) {
+                    tb9 tb9Var2 = zv6Var.i;
+                    by3 by3Var2 = zv6Var.j;
+                    tb9Var2.removeCallbacks(by3Var2);
+                    tb9Var2.postDelayed(by3Var2, 500L);
+                    break;
+                }
+                break;
         }
-        if (i2 == 2) {
-            return new ilf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new kdf();
-        }
-        if (i2 == 4) {
-            return new lde(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

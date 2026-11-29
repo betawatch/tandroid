@@ -1,74 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class jod extends o5f {
-    @Override // o5f
-    public final dod a(jtd jtdVar) {
-        dod dodVar;
-        dod dodVar2 = dod.d;
-        synchronized (jtdVar) {
-            dodVar = jtdVar.b;
-            if (dodVar != dodVar2) {
-                jtdVar.b = dodVar2;
-            }
+public abstract class jod {
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        jod.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return dodVar;
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    @Override // o5f
-    public final lod b(jtd jtdVar) {
-        lod lodVar;
-        lod lodVar2 = lod.c;
-        synchronized (jtdVar) {
-            lodVar = jtdVar.c;
-            if (lodVar != lodVar2) {
-                jtdVar.c = lodVar2;
-            }
-        }
-        return lodVar;
-    }
-
-    @Override // o5f
-    public final void c(lod lodVar, lod lodVar2) {
-        lodVar.b = lodVar2;
-    }
-
-    @Override // o5f
-    public final void d(lod lodVar, Thread thread) {
-        lodVar.a = thread;
-    }
-
-    @Override // o5f
-    public final boolean e(jtd jtdVar, dod dodVar, dod dodVar2) {
-        synchronized (jtdVar) {
-            if (jtdVar.b != dodVar) {
-                return false;
-            }
-            jtdVar.b = dodVar2;
-            return true;
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail > 0) {
+            throw new BadParcelableException(mk9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
         }
     }
 
-    @Override // o5f
-    public final boolean f(rod rodVar, Object obj, Object obj2) {
-        synchronized (rodVar) {
-            if (rodVar.a != obj) {
-                return false;
-            }
-            rodVar.a = obj2;
-            return true;
+    public static void c(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+        } else {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
         }
     }
 
-    @Override // o5f
-    public final boolean g(rod rodVar, lod lodVar, lod lodVar2) {
-        synchronized (rodVar) {
-            if (rodVar.c != lodVar) {
-                return false;
-            }
-            rodVar.c = lodVar2;
-            return true;
+    public static void d(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iInterface.asBinder());
         }
     }
 }

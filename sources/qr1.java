@@ -1,69 +1,58 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class qr1 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zu1 b;
+public final class qr1 extends i92 {
+    public final /* synthetic */ zv1 B0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qr1(zu1 zu1Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = zu1Var;
+    public qr1(zv1 zv1Var, Context context, zv1 zv1Var2, boolean z, wqb wqbVar) {
+        super(context, zv1Var2, z, wqbVar);
+        this.B0 = zv1Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                zu1 zu1Var = this.b;
-                if (view == zu1Var.j3) {
-                    ImageView imageView = zu1Var.h3;
-                    int i5 = (imageView == null || imageView.getVisibility() == 8) ? 18 : 66;
-                    ImageView imageView2 = zu1Var.i3;
-                    if (imageView2 != null && imageView2.getVisibility() != 8) {
-                        i5 += 48;
-                    }
-                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = hl.L(i5);
-                }
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                break;
-            default:
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                break;
+    @Override // i92
+    public final boolean a() {
+        boolean z;
+        zv1 zv1Var = this.B0;
+        if (zv1Var.nb || zv1Var.isInPreviewMode()) {
+            return false;
         }
+        z = ((e) zv1Var).inBubbleMode;
+        if (z || zv1Var.k0 == null || zv1Var.H3) {
+            return false;
+        }
+        return !zv1Var.k8() || zv1Var.x4;
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.a) {
-            case 2:
-                super.setTranslationY(f);
-                this.b.m1.invalidate();
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
+    @Override // i92
+    public final boolean d() {
+        zv1 zv1Var = this.B0;
+        TLRPC.User user = zv1Var.f;
+        if (user != null && user.linked_community_id != 0) {
+            zv1Var.showDialog(new dq2(zv1Var, zv1Var.f.linked_community_id, null, null));
+            return true;
         }
+        TLRPC.Chat chat = zv1Var.e;
+        if (chat == null || chat.linked_community_id == 0) {
+            return false;
+        }
+        zv1Var.showDialog(new dq2(zv1Var, zv1Var.e.linked_community_id, null, null));
+        return true;
     }
 
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                this.b.xd.s(2, i == 0, getMeasuredWidth() > 0);
-                break;
-            default:
-                super.setVisibility(i);
-                break;
-        }
+    @Override // i92
+    public final void f() {
+        zv1 zv1Var = this.B0;
+        zv1Var.Ca(zv1Var.j8() ? "" : null);
+    }
+
+    @Override // i92
+    public final boolean o() {
+        return this.B0.g4 == 3;
     }
 }

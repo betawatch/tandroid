@@ -1,64 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class sa6 extends rj7 {
-    public final m8d l;
-    public i36 m;
-    public n31 n;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import org.telegram.ui.Dictation.DictationAsr;
 
-    public sa6(m8d m8dVar) {
-        this.l = m8dVar;
-        if (m8dVar.a == null) {
-            m8dVar.a = this;
-        } else {
-            grb.i("There is already a listener registered");
-            throw null;
-        }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class sa6 {
+    public final h95 a;
+    public boolean c;
+    public volatile boolean d;
+    public Thread e;
+    public final ConcurrentLinkedQueue b = new ConcurrentLinkedQueue();
+    public long f = 1;
+
+    public sa6(h95 h95Var) {
+        this.a = h95Var;
     }
 
-    @Override // rj7
-    public final void e() {
-        m8d m8dVar = this.l;
-        m8dVar.b = true;
-        m8dVar.d = false;
-        m8dVar.c = false;
-        m8dVar.i.drainPermits();
-        m8dVar.c();
-    }
-
-    @Override // rj7
-    public final void f() {
-        this.l.b = false;
-    }
-
-    @Override // rj7
-    public final void h(cr7 cr7Var) {
-        super.h(cr7Var);
-        this.m = null;
-        this.n = null;
-    }
-
-    public final void j() {
-        i36 i36Var = this.m;
-        n31 n31Var = this.n;
-        if (i36Var == null || n31Var == null) {
-            return;
-        }
-        super.h(n31Var);
-        d(i36Var, n31Var);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        sb.append("LoaderInfo{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" #0 : ");
-        Class<?> cls = this.l.getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append("}}");
-        return sb.toString();
+    public static boolean a() {
+        return DictationAsr.G() && ye7.f1().getBoolean("asr_live_captions", false);
     }
 }

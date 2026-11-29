@@ -1,69 +1,69 @@
 // default package
 
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.Socket;
-import java.net.SocketException;
-import java.net.SocketTimeoutException;
-import java.util.List;
-import java.util.logging.Level;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class hk7 implements Runnable {
-    public final InputStream a;
-    public final Socket b;
-    public final /* synthetic */ ok7 c;
+public final class hk7 {
+    public int a;
+    public String b;
+    public int c;
+    public int d;
+    public byte e;
+    public int f;
+    public int g;
 
-    public hk7(ok7 ok7Var, InputStream inputStream, Socket socket) {
-        this.c = ok7Var;
-        this.a = inputStream;
-        this.b = socket;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        OutputStream outputStream;
-        InputStream inputStream = this.a;
-        ok7 ok7Var = this.c;
-        Socket socket = this.b;
-        OutputStream outputStream2 = null;
-        try {
-            try {
-                outputStream = socket.getOutputStream();
-            } catch (Throwable th) {
-                th = th;
-            }
-        } catch (Exception e) {
-            e = e;
+    public final boolean a(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
+            return false;
         }
-        try {
-            kk7 kk7Var = new kk7(ok7Var, new jk4((byte) 1), this.a, outputStream, socket.getInetAddress());
-            while (!socket.isClosed()) {
-                kk7Var.c();
-            }
-            ok7.c(outputStream);
-        } catch (Exception e2) {
-            e = e2;
-            outputStream2 = outputStream;
-            if ((!(e instanceof SocketException) || !"NanoHttpd Shutdown".equals(e.getMessage())) && !(e instanceof SocketTimeoutException)) {
-                ok7.d.log(Level.SEVERE, "Communication with the client broken, or an bug in the handler code", (Throwable) e);
-            }
-            ok7.c(outputStream2);
-            ok7.c(inputStream);
-            ok7.c(socket);
-            ((List) ok7Var.c.c).remove(this);
-        } catch (Throwable th2) {
-            th = th2;
-            outputStream2 = outputStream;
-            ok7.c(outputStream2);
-            ok7.c(inputStream);
-            ok7.c(socket);
-            ((List) ok7Var.c.c).remove(this);
-            throw th;
+        this.a = i2;
+        this.b = yid.a[3 - i3];
+        int i6 = yid.b[i5];
+        this.d = i6;
+        if (i2 == 2) {
+            i6 /= 2;
+            this.d = i6;
+        } else if (i2 == 0) {
+            i6 /= 4;
+            this.d = i6;
         }
-        ok7.c(inputStream);
-        ok7.c(socket);
-        ((List) ok7Var.c.c).remove(this);
+        int i7 = (i >>> 9) & 1;
+        int i8 = 1152;
+        if (i3 != 1) {
+            if (i3 != 2) {
+                if (i3 != 3) {
+                    vr8.c();
+                    return false;
+                }
+                i8 = 384;
+            }
+        } else if (i2 != 3) {
+            i8 = 576;
+        }
+        this.g = i8;
+        if (i3 == 3) {
+            int i9 = i2 == 3 ? yid.c[i4 - 1] : yid.d[i4 - 1];
+            this.f = i9;
+            this.c = ow6.y(i9, 12, i6, i7) << 2;
+        } else {
+            int i10 = op7.Z1;
+            if (i2 == 3) {
+                int i11 = i3 == 2 ? yid.e[i4 - 1] : yid.f[i4 - 1];
+                this.f = i11;
+                this.c = ow6.y(i11, op7.Z1, i6, i7);
+            } else {
+                int i12 = yid.g[i4 - 1];
+                this.f = i12;
+                if (i3 == 1) {
+                    i10 = 72;
+                }
+                this.c = ow6.y(i10, i12, i6, i7);
+            }
+        }
+        this.e = ((i >> 6) & 3) == 3 ? (byte) 1 : (byte) 2;
+        return true;
     }
 }

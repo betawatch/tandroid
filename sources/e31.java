@@ -1,79 +1,151 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
+import android.app.Activity;
+import android.graphics.Typeface;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class e31 {
-    public static final byte[] a = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 43, 47};
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class e31 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public static String a(byte[] bArr) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        if (bArr == 0) {
-            return null;
-        }
-        int length = (((((bArr.length << 3) + 5) / 6) + 3) / 4) << 2;
-        StringBuilder sb = new StringBuilder(length);
-        int i5 = 0;
-        while (true) {
-            int i6 = i5 / 8;
-            if (bArr.length <= i6) {
-                i2 = -1;
-            } else {
-                int i7 = bArr.length - 1 == i6 ? 0 : bArr[i6 + 1];
-                int i8 = (i5 % 24) / 6;
-                if (i8 != 0) {
-                    if (i8 == 1) {
-                        i3 = (bArr[i6] << 4) & 48;
-                        i4 = (i7 >> 4) & 15;
-                    } else if (i8 == 2) {
-                        i3 = (bArr[i6] << 2) & 60;
-                        i4 = (i7 >> 6) & 3;
-                    } else if (i8 != 3) {
-                        i2 = 0;
-                    } else {
-                        i = bArr[i6];
+    public /* synthetic */ e31(f31 f31Var, l79 l79Var, boolean z, int i, int i2) {
+        this.e = f31Var;
+        this.f = l79Var;
+        this.d = z;
+        this.b = i;
+        this.c = i2;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x00e4, code lost:
+    
+        if (android.text.TextUtils.isEmpty(r0) != false) goto L19;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        TLRPC.Document e;
+        byte b = this.a;
+        r2 = null;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = null;
+        boolean z = this.d;
+        int i = this.c;
+        int i2 = this.b;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                f31 f31Var = (f31) obj2;
+                l79 l79Var = (l79) obj;
+                e Q = LaunchActivity.Q();
+                long j = l79Var.g;
+                int i3 = aec.t0;
+                if (j == 0) {
+                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) iu6.d0(i3).r.get(l79Var.f);
+                    if (tL_availableReaction != null) {
+                        e = tL_availableReaction.activate_animation;
                     }
-                    i2 = i3 | i4;
                 } else {
-                    i = bArr[i6] >> 2;
+                    e = wm.e(i3, j);
                 }
-                i2 = i & 63;
-            }
-            if (i2 < 0) {
+                if (e != null && Q != null) {
+                    d41.b0(Q).y(f31Var.a.h, e, z ? new bu(i2, i, Q, b2) : null).k(true);
+                    break;
+                }
                 break;
-            }
-            sb.append((char) a[i2]);
-            i5 += 6;
+            case 1:
+                zv1 zv1Var = (zv1) obj2;
+                x69 x69Var = (x69) obj;
+                m8 m8Var = zv1Var.h9;
+                if (m8Var != null && zv1Var.fragmentView != null && !m8Var.isShowing()) {
+                    Activity parentActivity = zv1Var.getParentActivity();
+                    Typeface typeface = hm.a;
+                    if (parentActivity != null && !parentActivity.isDestroyed() && !parentActivity.isFinishing()) {
+                        zv1Var.h9.showAtLocation(zv1Var.A0, 51, i2, i);
+                        zv1Var.n8(zv1Var.h9);
+                        if (z && x69Var != null) {
+                            x69Var.p(true);
+                        }
+                        hm.d3(new go1(zv1Var, (byte) 16), 420L);
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                TLObject tLObject = (TLObject) obj2;
+                String str = (String) obj;
+                if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
+                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+                    ye7.t1(i2).k4(tL_payments_uniqueStarGift.users, false);
+                    ye7.t1(i2).d4(tL_payments_uniqueStarGift.chats, false);
+                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
+                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                        tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
+                    }
+                }
+                if (tL_starGiftUnique != null) {
+                    String str2 = tL_starGiftUnique.owner_address;
+                    if (!z) {
+                        break;
+                    } else if (c.b(str2, c.C(i2).x())) {
+                        c.C(i2).A().i(tL_starGiftUnique);
+                        e0b.v(i2, false).b0(tL_starGiftUnique);
+                        e0b.v(i2, false).M(aec.h(i2).e());
+                        break;
+                    }
+                }
+                int i4 = i + 1;
+                if (i4 < nv7.c.length) {
+                    hm.d3(new np1(i2, i4, str, z), r0[i4]);
+                    break;
+                }
+                break;
+            default:
+                jaa jaaVar = (jaa) obj2;
+                TLRPC.Message message = (TLRPC.Message) obj;
+                jaaVar.getMediaDataController().x0(message.dialog_id);
+                jaaVar.getNotificationCenter().k(21, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z));
+                jaaVar.getNotificationCenter().k(22, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z));
+                jaaVar.c0(i2);
+                jaaVar.h0(i2, z);
+                break;
         }
-        for (int length2 = sb.length(); length2 < length; length2++) {
-            sb.append('=');
-        }
-        return sb.toString();
     }
 
-    public static j99 b(es4 es4Var, ArrayList arrayList) {
-        mo5 p = po5.p();
-        for (int i = 0; i < arrayList.size(); i++) {
-            Bundle bundle = (Bundle) arrayList.get(i);
-            bundle.getClass();
-            p.c(es4Var.apply(bundle));
-        }
-        return p.f();
+    public /* synthetic */ e31(zv1 zv1Var, int i, int i2, boolean z, x69 x69Var) {
+        this.e = zv1Var;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+        this.f = x69Var;
     }
 
-    public static ArrayList c(Collection collection, es4 es4Var) {
-        ArrayList arrayList = new ArrayList(collection.size());
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            arrayList.add((Bundle) es4Var.apply(it.next()));
-        }
-        return arrayList;
+    public /* synthetic */ e31(jaa jaaVar, TLRPC.Message message, int i, int i2, boolean z) {
+        this.e = jaaVar;
+        this.f = message;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+    }
+
+    public /* synthetic */ e31(TLObject tLObject, int i, boolean z, int i2, String str) {
+        this.e = tLObject;
+        this.b = i;
+        this.d = z;
+        this.c = i2;
+        this.f = str;
     }
 }

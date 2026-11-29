@@ -1,30 +1,30 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class qk8 extends v79 {
+public final class qk8 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xk8 b;
+    public final /* synthetic */ bw5 b;
 
-    public /* synthetic */ qk8(xk8 xk8Var, byte b) {
+    public /* synthetic */ qk8(bw5 bw5Var, byte b) {
         this.a = b;
-        this.b = xk8Var;
+        this.b = bw5Var;
     }
 
-    @Override // v79
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        xk8 xk8Var = this.b;
+        bw5 bw5Var = this.b;
         switch (b) {
             case 0:
-                xk8Var.b.invalidate();
-                xk8Var.E0();
+                v31.e();
+                bw5Var.r();
                 break;
             default:
-                xk8Var.b.invalidate();
-                xk8Var.E0();
+                v31.e();
+                bw5Var.r();
                 break;
         }
     }

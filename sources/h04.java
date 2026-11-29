@@ -1,63 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class h04 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public boolean e;
-    public final /* synthetic */ byte g;
-    public final /* synthetic */ fn7 h;
-    public boolean d = false;
-    public long f = -1;
+import android.os.SystemClock;
+import android.util.Pair;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
 
-    public h04(fn7 fn7Var, int i, long j, long j2, byte b) {
-        this.g = b;
-        this.h = fn7Var;
-        this.a = i;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class h04 implements rfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ h04(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
         this.b = j;
-        this.c = j2;
     }
 
-    public final void a() {
-        boolean z;
-        byte b = this.g;
-        fn7 fn7Var = this.h;
+    @Override // rfc
+    public final void a(Object obj) {
+        int i;
+        long j;
+        byte b = this.a;
+        long j2 = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                o24 o24Var = (o24) fn7Var;
-                if (o24Var.u1 == null || o24Var.getVisibility() != 0 || !o24Var.L0) {
-                    z = false;
+                ResultCallback resultCallback = (ResultCallback) obj2;
+                fyc fycVar = (fyc) obj;
+                if (resultCallback != null) {
+                    resultCallback.onComplete(new Pair(Long.valueOf(j2), fycVar));
                     break;
-                } else {
-                    z = true;
+                }
+                break;
+            case 1:
+                p5b p5bVar = (p5b) obj2;
+                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
+                if (tL_messages_emojiGroups != null) {
+                    op7.f(aec.t0).d(new as6((Object) p5bVar, (Object) tL_messages_emojiGroups, this.b, (byte) 29));
+                    break;
+                }
+                break;
+            case 2:
+                rcb rcbVar = (rcb) obj2;
+                TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) obj;
+                ie ieVar = rcbVar.H;
+                if (ieVar != null) {
+                    ieVar.b(350L);
+                    rcbVar.H = null;
+                }
+                if (tL_channels_channelParticipants != null && !tL_channels_channelParticipants.participants.isEmpty()) {
+                    TLRPC.TL_chatParticipants tL_chatParticipants = new TLRPC.TL_chatParticipants();
+                    while (i < tL_channels_channelParticipants.participants.size()) {
+                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
+                        TLRPC.TL_chatParticipant tL_chatParticipant = new TLRPC.TL_chatParticipant();
+                        TLRPC.Peer peer = channelParticipant.peer;
+                        if (peer != null) {
+                            j = fh3.n(peer);
+                            i = j < 0 ? i + 1 : 0;
+                        } else {
+                            j = channelParticipant.user_id;
+                        }
+                        tL_chatParticipant.user_id = j;
+                        tL_chatParticipants.participants.add(tL_chatParticipant);
+                    }
+                    rcbVar.e(j2, tL_chatParticipants);
                     break;
                 }
                 break;
             default:
-                z = ((r17) fn7Var).N();
+                hm.d3(new xmc(obj2, obj, (byte) 7), Math.max(0L, (j2 + 1200) - SystemClock.uptimeMillis()));
                 break;
-        }
-        this.d = z;
-        if (z) {
-            return;
-        }
-        if (this.e) {
-            uc7.s1(this.a).P4(2, 0, this.b, this.c, null);
-        }
-        this.f = -1L;
-    }
-
-    public final void b() {
-        if (this.d) {
-            if (this.f == -1) {
-                this.f = System.currentTimeMillis();
-            } else if (System.currentTimeMillis() - this.f > 2000) {
-                this.e = true;
-                this.f = System.currentTimeMillis();
-                uc7.s1(this.a).P4(10, 0, this.b, this.c, null);
-            }
         }
     }
 }

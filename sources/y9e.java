@@ -1,51 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class y9e extends k8e {
-    public static final y9e w = new y9e(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+public final class y9e extends nve {
+    private static final y9e zzi;
+    private static volatile d4f zzj;
+    private int zzc;
+    private f9e zzd;
+    private t9e zze;
+    private p9e zzf;
+    private int zzg;
+    private boolean zzh;
 
-    public y9e(int i, Object[] objArr) {
-        super((byte) 5);
-        this.r = objArr;
-        this.s = i;
+    static {
+        y9e y9eVar = new y9e();
+        zzi = y9eVar;
+        nve.g(y9e.class, y9eVar);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        h6f.a(i, this.s);
-        Object obj = this.r[i];
-        obj.getClass();
-        return obj;
+    public static x9e k() {
+        return (x9e) ((jve) zzi.d(5));
     }
 
-    @Override // k8e, b4d
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    /* JADX WARN: Type inference failed for: r2v12, types: [d4f, java.lang.Object] */
+    @Override // nve
+    public final Object d(int i) {
+        d4f d4fVar;
+        switch (mae.a[i - 1]) {
+            case 1:
+                return new y9e();
+            case 2:
+                return new x9e(zzi);
+            case 3:
+                return new s4f(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003ဉ\u0002\u0004င\u0003\u0005ဇ\u0004", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh"});
+            case 4:
+                return zzi;
+            case 5:
+                d4f d4fVar2 = zzj;
+                if (d4fVar2 != null) {
+                    return d4fVar2;
+                }
+                synchronized (y9e.class) {
+                    d4f d4fVar3 = zzj;
+                    d4fVar = d4fVar3;
+                    if (d4fVar3 == null) {
+                        ?? iveVar = new ive();
+                        zzj = iveVar;
+                        d4fVar = iveVar;
+                    }
+                }
+                return d4fVar;
+            case 6:
+                return (byte) 1;
+            default:
+                w3d.b();
+            case 7:
+                return null;
+        }
     }
 
-    @Override // b4d
-    public final int q() {
-        return this.s;
-    }
-
-    @Override // b4d
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // b4d
-    public final Object[] x() {
-        return this.r;
+    public final void j(p9e p9eVar) {
+        this.zzf = p9eVar;
+        this.zzc |= 4;
     }
 }

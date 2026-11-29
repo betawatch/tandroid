@@ -1,79 +1,55 @@
 // default package
 
-import java.util.Map;
+import android.os.IInterface;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class dcd extends n3 {
-    public final Object b;
-    public int c;
-    public final /* synthetic */ lp2 d;
+public final class dcd extends d7d implements IInterface {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ gcd c;
 
-    public dcd(lp2 lp2Var, int i) {
-        super((byte) 2, false);
-        this.d = lp2Var;
-        Object[] objArr = lp2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dcd(gcd gcdVar, byte b) {
+        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
+        this.b = b;
+        this.c = gcdVar;
     }
 
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        lp2 lp2Var = this.d;
-        if (i != -1 && i < lp2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = lp2Var.d;
-            objArr.getClass();
-            if (e6f.a(obj, objArr[i2])) {
-                return;
-            }
+    @Override // d7d
+    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
+        gcd gcdVar = this.c;
+        byte b = this.b;
+        switch (i) {
+            case 101:
+                xbd.b(parcel);
+                w3d.b();
+                return false;
+            case op7.m1 /* 102 */:
+                Status status = (Status) xbd.a(parcel, Status.CREATOR);
+                xbd.b(parcel);
+                switch (b) {
+                    case 0:
+                        gcdVar.a(status);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            case op7.n1 /* 103 */:
+                Status status2 = (Status) xbd.a(parcel, Status.CREATOR);
+                xbd.b(parcel);
+                switch (b) {
+                    case 1:
+                        gcdVar.a(status2);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            default:
+                return false;
         }
-        Object obj2 = lp2.w;
-        this.c = lp2Var.s(obj);
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        lp2 lp2Var = this.d;
-        Map m = lp2Var.m();
-        if (m != null) {
-            return m.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        Object[] objArr = lp2Var.e;
-        objArr.getClass();
-        return objArr[i];
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        lp2 lp2Var = this.d;
-        Map m = lp2Var.m();
-        Object obj2 = this.b;
-        if (m != null) {
-            return m.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            lp2Var.put(obj2, obj);
-            return null;
-        }
-        Object[] objArr = lp2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        objArr[i] = obj;
-        return obj3;
+        parcel2.writeNoException();
+        return true;
     }
 }

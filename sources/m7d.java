@@ -1,97 +1,51 @@
 // default package
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Map;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class m7d extends t6d {
-    public final xjb b;
-    public final TaskCompletionSource c;
-    public final uif d;
+public final class m7d extends n7d {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ n7d w;
 
-    public m7d(int i, xjb xjbVar, TaskCompletionSource taskCompletionSource, uif uifVar) {
-        super(i);
-        this.c = taskCompletionSource;
-        this.b = xjbVar;
-        this.d = uifVar;
-        if (i == 2 && xjbVar.b) {
-            lq5.j("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
-            throw null;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m7d(n7d n7dVar, int i, int i2) {
+        super((byte) 0);
+        this.w = n7dVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    @Override // o7d
-    public final void a(Status status) {
-        Exception a;
-        switch (this.d.a) {
-            case 13:
-                a = sqd.a(status);
-                break;
-            default:
-                int i = status.a;
-                int i2 = status.a;
-                String str = status.b;
-                if (i != 8) {
-                    if (str == null) {
-                        str = qwd.a(i2);
-                    }
-                    a = new fi4(str);
-                    break;
-                } else {
-                    if (str == null) {
-                        str = qwd.a(i2);
-                    }
-                    a = new w30(str);
-                    break;
-                }
-        }
-        this.c.trySetException(a);
+    @Override // java.util.List
+    public final Object get(int i) {
+        u6f.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    @Override // o7d
-    public final void b(RuntimeException runtimeException) {
-        this.c.trySetException(runtimeException);
+    @Override // k7d
+    public final int i() {
+        return this.w.j() + this.r + this.s;
     }
 
-    @Override // o7d
-    public final void c(zhc zhcVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        Map map = (Map) zhcVar.c;
-        TaskCompletionSource taskCompletionSource = this.c;
-        map.put(taskCompletionSource, valueOf);
-        taskCompletionSource.getTask().addOnCompleteListener(new k7b(zhcVar, taskCompletionSource));
+    @Override // k7d
+    public final int j() {
+        return this.w.j() + this.r;
     }
 
-    @Override // o7d
-    public final void d(l6d l6dVar) {
-        TaskCompletionSource taskCompletionSource = this.c;
-        try {
-            this.b.c(l6dVar.b, taskCompletionSource);
-        } catch (DeadObjectException e) {
-            throw e;
-        } catch (RemoteException e2) {
-            a(o7d.e(e2));
-        } catch (RuntimeException e3) {
-            taskCompletionSource.trySetException(e3);
-        }
+    @Override // k7d
+    public final Object[] k() {
+        return this.w.k();
     }
 
-    @Override // t6d
-    public final a94[] f(l6d l6dVar) {
-        return this.b.a;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
     }
 
-    @Override // t6d
-    public final boolean g(l6d l6dVar) {
-        return this.b.b;
-    }
-
-    @Override // t6d
-    public final int h(l6d l6dVar) {
-        return this.b.c;
+    @Override // n7d, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final n7d subList(int i, int i2) {
+        u6f.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

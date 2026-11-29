@@ -1,54 +1,70 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class po4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tzb b;
+public final class po4 extends FrameLayout {
+    public final jo a;
+    public final jo b;
 
-    public /* synthetic */ po4(tzb tzbVar, byte b) {
-        this.a = b;
-        this.b = tzbVar;
+    public po4(Context context) {
+        super(context);
+        jo joVar = new jo(context, true, true, false);
+        this.a = joVar;
+        joVar.setTextSize(hm.L(15.0f));
+        joVar.setTypeface(hm.o());
+        int i = brb.L6;
+        asb.U(joVar, i, null);
+        joVar.setGravity(nd6.a0 ? 5 : 3);
+        addView(joVar, dve.d(-1, 20.0f, (nd6.a0 ? 5 : 3) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        jo joVar2 = new jo(context, true, true, true);
+        this.b = joVar2;
+        joVar2.b(0.45f, 250L, r53.h);
+        joVar2.setTextSize(hm.L(15.0f));
+        asb.U(joVar2, i, null);
+        joVar2.setGravity(nd6.a0 ? 3 : 5);
+        addView(joVar2, dve.d(-2, 20.0f, (nd6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        WeakHashMap weakHashMap = lkc.a;
+        new zjc(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tzb tzbVar = this.b;
-        switch (b) {
-            case 0:
-                if (tzbVar.getParentLayout() != null) {
-                    tzbVar.I = true;
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", tzbVar.a);
-                    zu1 zu1Var = new zu1(bundle);
-                    zu1Var.Ga = true;
-                    tzbVar.presentFragment(zu1Var);
-                    break;
-                }
-                break;
-            case 1:
-                tzbVar.y0();
-                tzbVar.C0();
-                break;
-            case 2:
-                tzbVar.y0();
-                break;
-            case 3:
-                tzbVar.S0(true);
-                break;
-            case 4:
-                tzbVar.B0 = null;
-                tzbVar.Z0(true, false);
-                break;
-            case 5:
-                tzbVar.finishPreviewFragment();
-                break;
-            default:
-                tzbVar.O.postOnAnimation(new po4(tzbVar, (byte) 2));
-                break;
+    public final void a(String str, Runnable runnable) {
+        boolean z = !nd6.a0;
+        jo joVar = this.b;
+        joVar.c(str, z, true);
+        joVar.setOnClickListener(new lm3(runnable, (byte) 2));
+    }
+
+    public final void b(String str, boolean z) {
+        boolean z2;
+        jo joVar = this.a;
+        if (z) {
+            joVar.a();
+            if (!nd6.a0) {
+                z2 = true;
+                joVar.c(str, z2, true);
+            }
         }
+        z2 = false;
+        joVar.c(str, z2, true);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setText(this.a.getText());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

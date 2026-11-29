@@ -1,122 +1,39 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
 /* loaded from: classes.dex */
-public final class qje extends cac {
-    public final /* synthetic */ byte b;
+public abstract /* synthetic */ class qje {
+    public static final /* synthetic */ int[] a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qje(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override // cac
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
+    static {
+        int[] iArr = new int[7];
+        a = iArr;
+        try {
+            iArr[3] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        return Double.longBitsToDouble(unsafe.getLong(obj, j));
-    }
-
-    @Override // cac
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
+        try {
+            a[4] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        return Float.intBitsToFloat(unsafe.getInt(obj, j));
-    }
-
-    @Override // cac
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!eke.g) {
-                    eke.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    eke.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!eke.g) {
-                    eke.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    eke.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
+        try {
+            a[2] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
-    }
-
-    @Override // cac
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!eke.g) {
-                    eke.d(obj, j, b);
-                    break;
-                } else {
-                    eke.c(obj, j, b);
-                    break;
-                }
-            default:
-                if (!eke.g) {
-                    eke.d(obj, j, b);
-                    break;
-                } else {
-                    eke.c(obj, j, b);
-                    break;
-                }
+        try {
+            a[5] = 4;
+        } catch (NoSuchFieldError unused4) {
         }
-    }
-
-    @Override // cac
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
+        try {
+            a[6] = 5;
+        } catch (NoSuchFieldError unused5) {
         }
-    }
-
-    @Override // cac
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
+        try {
+            a[0] = 6;
+        } catch (NoSuchFieldError unused6) {
         }
-    }
-
-    @Override // cac
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (!eke.g) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!eke.g) {
-                    break;
-                } else {
-                    break;
-                }
+        try {
+            a[1] = 7;
+        } catch (NoSuchFieldError unused7) {
         }
-        return eke.k(obj, j);
     }
 }

@@ -1,21 +1,69 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
+import android.os.Bundle;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class i75 extends et8 {
-    public final /* synthetic */ j95 t1;
+public final /* synthetic */ class i75 implements fe, pfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j75 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i75(j95 j95Var, LaunchActivity launchActivity, e85 e85Var, t85 t85Var, h75 h75Var) {
-        super(launchActivity, e85Var, t85Var, h75Var);
-        this.t1 = j95Var;
+    public /* synthetic */ i75(j75 j75Var, byte b) {
+        this.a = b;
+        this.b = j75Var;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.t1.b.invalidate();
+    @Override // pfc
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        ebc ebcVar = (ebc) obj;
+        j75 j75Var = this.b;
+        if (j75Var.c.h(ebcVar)) {
+            return;
+        }
+        int i = ebcVar.d;
+        if (i == 2 || ebcVar.a == 17) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("user_id", j75Var.getUserConfig().e());
+            bundle.putInt("chatMode", 5);
+            bundle.putString("quick_reply", "hello");
+            j75Var.presentFragment(new zv1(bundle));
+            return;
+        }
+        if (i == 1) {
+            j75Var.r = !j75Var.r;
+            j75Var.b.g3.O(true);
+            j75Var.Z(true);
+        } else {
+            if (i == 3) {
+                u51 u51Var = j75Var.c;
+                j75Var.s = true;
+                u51Var.h = true;
+                j75Var.b.g3.O(true);
+                j75Var.Z(true);
+                return;
+            }
+            if (i == 4) {
+                u51 u51Var2 = j75Var.c;
+                j75Var.s = false;
+                u51Var2.h = false;
+                j75Var.b.g3.O(true);
+                j75Var.Z(true);
+            }
+        }
+    }
+
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        byte b = this.a;
+        j75 j75Var = this.b;
+        switch (b) {
+            case 0:
+                j75Var.c0();
+                break;
+            default:
+                j75Var.finishFragment();
+                break;
+        }
     }
 }

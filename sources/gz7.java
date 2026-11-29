@@ -1,38 +1,28 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class gz7 extends fz7 {
-    public final /* synthetic */ hz7 k0;
+public final class gz7 extends hd9 {
+    public final /* synthetic */ wdb F;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gz7(hz7 hz7Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.k0 = hz7Var;
+    public gz7(wdb wdbVar, Context context, wz7 wz7Var, Bitmap bitmap, Bitmap bitmap2, tm0 tm0Var) {
+        super(context, wz7Var, bitmap, bitmap2, tm0Var);
+        this.F = wdbVar;
     }
 
-    @Override // fz7
-    public final void h(float f) {
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity == null) {
-            return;
+    @Override // hd9
+    public final void g(v11 v11Var) {
+        int indexOf = v11.a.indexOf(v11Var);
+        int i = indexOf + 1;
+        if (i <= 1) {
+            indexOf = i;
         }
-        dr3 dr3Var = launchActivity.y0;
-        dr3Var.setScaleX(hl.R1(1.0f, 1.25f, f));
-        dr3Var.setScaleY(hl.R1(1.0f, 1.25f, f));
-    }
-
-    @Override // fz7
-    public final void j() {
-        super/*android.app.Dialog*/.dismiss();
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity == null) {
-            return;
-        }
-        dr3 dr3Var = launchActivity.y0;
-        dr3Var.setScaleX(1.0f);
-        dr3Var.setScaleY(1.0f);
+        wdb wdbVar = this.F;
+        wdbVar.a1.b(indexOf);
+        wdbVar.s(v11Var);
     }
 }

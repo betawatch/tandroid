@@ -1,74 +1,12 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.StickersActivity;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class vi extends f8c {
-    public final /* synthetic */ byte e;
-    public Object f;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vi(Object obj, byte b) {
-        super("@stickers", (rmb) null);
-        this.e = b;
-        this.f = obj;
-    }
-
-    @Override // f8c, android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        int i;
-        int i2;
-        switch (this.e) {
-            case 0:
-                ((e) this.f).dismissCurrentDialog();
-                super.onClick(view);
-                break;
-            case 1:
-                nd5 nd5Var = ((ld5) this.f).d;
-                i = ((e) nd5Var).currentAccount;
-                uc7.s1(i).H3("stickers", nd5Var, 1, null);
-                break;
-            case 2:
-                ((m08) this.f).a.dismissCurrentDialog();
-                super.onClick(view);
-                break;
-            case 3:
-                StickersActivity stickersActivity = (StickersActivity) this.f;
-                i2 = ((e) stickersActivity).currentAccount;
-                uc7.s1(i2).H3("stickers", stickersActivity, 3, null);
-                break;
-            case 4:
-                s4b s4bVar = (s4b) this.f;
-                uc7.s1(s4bVar.a).H3(getURL(), s4bVar.F1, 1, null);
-                s4bVar.dismiss();
-                break;
-            default:
-                hl.g(getURL());
-                d31.b0((n41) this.f).k(false).j();
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vi(byte b, Object obj, String str) {
-        super(str, (rmb) null);
-        this.e = b;
-        this.f = obj;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vi(String str, rmb rmbVar) {
-        super(str, rmbVar);
-        this.e = (byte) 5;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vi(String str, e eVar) {
-        super(str, (rmb) null);
-        this.e = (byte) 0;
-        this.f = eVar;
+public final class vi extends TextView {
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

@@ -2,25 +2,24 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class hma extends ax2 {
-    public Object a;
-    public xj7 b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ kma d;
-    public int e;
+public final class hma extends gy2 {
+    public ima a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ ima c;
+    public int d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hma(kma kmaVar, zw2 zw2Var) {
-        super(zw2Var);
-        this.d = kmaVar;
+    public hma(ima imaVar, gy2 gy2Var) {
+        super(gy2Var);
+        this.c = imaVar;
     }
 
-    @Override // qf0
+    @Override // qg0
     public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.c(null, this);
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.a(null, this);
     }
 }

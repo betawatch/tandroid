@@ -1,40 +1,21 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class m3e extends c4 {
-    public static final Parcelable.Creator<m3e> CREATOR = new g3e((byte) 12);
-    public final gfe a;
-    public final gfe b;
+public final class m3e implements et7 {
+    public static final m3e a = new m3e();
+    public static final vb4 b = new vb4("errorCode", b10.n(yqb.q(ksd.class, new crd(1))));
+    public static final vb4 c = new vb4("isColdCall", b10.n(yqb.q(ksd.class, new crd(2))));
+    public static final vb4 d = new vb4("imageInfo", b10.n(yqb.q(ksd.class, new crd(3))));
+    public static final vb4 e = new vb4("detectorOptions", b10.n(yqb.q(ksd.class, new crd(4))));
 
-    public m3e(gfe gfeVar, gfe gfeVar2) {
-        this.a = gfeVar;
-        this.b = gfeVar2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof m3e)) {
-            return false;
-        }
-        m3e m3eVar = (m3e) obj;
-        return vue.a(this.a, m3eVar.a) && vue.a(this.b, m3eVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        gfe gfeVar = this.a;
-        bye.c(parcel, 1, gfeVar == null ? null : gfeVar.p());
-        gfe gfeVar2 = this.b;
-        bye.c(parcel, 2, gfeVar2 != null ? gfeVar2.p() : null);
-        bye.s(parcel, r);
+    @Override // q44
+    public final void a(Object obj, Object obj2) {
+        cxd cxdVar = (cxd) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, cxdVar.a);
+        ft7Var.a(c, cxdVar.b);
+        ft7Var.a(d, null);
+        ft7Var.a(e, cxdVar.c);
     }
 }

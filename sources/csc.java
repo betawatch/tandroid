@@ -1,35 +1,61 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class csc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ icc c;
+public final class csc extends xuc {
+    public final /* synthetic */ byte E = 0;
+    public final /* synthetic */ Object F;
 
-    public /* synthetic */ csc(WalletEngine2 walletEngine2, icc iccVar, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = iccVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public csc(owc owcVar, Context context, boc bocVar) {
+        super(context, bocVar, 0);
+        this.F = owcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        icc iccVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
+    @Override // xuc
+    public final void a() {
+        byte b = this.E;
+        Object obj = this.F;
         switch (b) {
             case 0:
-                walletEngine2.lambda$emulateRotateKey$33(iccVar);
-                break;
-            case 1:
-                walletEngine2.lambda$prepareSendNFT$27(iccVar);
+                dsc dscVar = (dsc) obj;
+                dscVar.o = true;
+                setPaused(true);
+                setVisibility(8);
+                dscVar.a.invalidate();
                 break;
             default:
-                walletEngine2.lambda$balance$17(iccVar);
+                setPaused(true);
+                setVisibility(8);
+                ((owc) obj).a.setVisibility(0);
                 break;
         }
+    }
+
+    @Override // xuc, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        switch (this.E) {
+            case 1:
+                ImageView imageView = ((owc) this.F).a;
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                if (this.n && imageView.getVisibility() == 0) {
+                    imageView.setVisibility(4);
+                    break;
+                }
+                break;
+            default:
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public csc(dsc dscVar, Context context, zrc zrcVar) {
+        super(context, zrcVar, 2);
+        this.F = dscVar;
     }
 }

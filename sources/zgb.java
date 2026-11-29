@@ -1,12 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.media.MediaRouter2;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class zgb {
-    public static MediaRouter2 a(Context context) {
-        return MediaRouter2.getInstance(context);
+public final class zgb extends IllegalStateException {
+    public final byte a;
+    public final int b;
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public zgb(int i, int i2) {
+        super(r0);
+        String n;
+        if (i == 0) {
+            n = te4.n(i2, "Player stuck buffering and not loading for ", " ms");
+        } else if (i == 1) {
+            n = te4.n(i2, "Player stuck buffering with no progress for ", " ms");
+        } else if (i == 2) {
+            n = te4.n(i2, "Player stuck playing with no progress for ", " ms");
+        } else if (i == 3) {
+            n = te4.n(i2, "Player stuck playing without ending for ", " ms");
+        } else {
+            if (i != 4) {
+                okb.c();
+                throw null;
+            }
+            n = te4.n(i2, "Player stuck suppressed for ", " ms");
+        }
+        this.a = i;
+        this.b = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || zgb.class != obj.getClass()) {
+            return false;
+        }
+        zgb zgbVar = (zgb) obj;
+        return this.a == zgbVar.a && this.b == zgbVar.b;
+    }
+
+    public final int hashCode() {
+        return ((527 + this.a) * 31) + this.b;
     }
 }

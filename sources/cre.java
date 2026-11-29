@@ -1,36 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class cre extends s6e {
-    private static final cre zzb;
-    private int zzd;
-    private int zze;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Looper;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 
-    static {
-        cre creVar = new cre();
-        zzb = creVar;
-        s6e.k(cre.class, creVar);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class cre {
+    public static tb4 a(Context context, GoogleSignInOptions googleSignInOptions) {
+        hze.h(googleSignInOptions);
+        return new tb4(context, p50.a, googleSignInOptions, new y15(new dmf((byte) 13), Looper.getMainLooper()));
     }
 
-    @Override // s6e
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static Task b(Intent intent) {
+        x25 x25Var;
+        GoogleSignInAccount googleSignInAccount;
+        mi0 mi0Var = icd.a;
+        Status status = Status.h;
+        if (intent == null) {
+            x25Var = new x25(null, status);
+        } else {
+            Status status2 = (Status) intent.getParcelableExtra("googleSignInStatus");
+            GoogleSignInAccount googleSignInAccount2 = (GoogleSignInAccount) intent.getParcelableExtra("googleSignInAccount");
+            if (googleSignInAccount2 == null) {
+                if (status2 != null) {
+                    status = status2;
+                }
+                x25Var = new x25(null, status);
+            } else {
+                x25Var = new x25(googleSignInAccount2, Status.e);
+            }
         }
-        if (i2 == 2) {
-            return new lfe(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", ovd.g});
-        }
-        if (i2 == 3) {
-            return new cre();
-        }
-        if (i2 == 4) {
-            return new utd(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        Status status3 = x25Var.a;
+        return (!status3.b() || (googleSignInAccount = x25Var.b) == null) ? Tasks.forException(gud.a(status3)) : Tasks.forResult(googleSignInAccount);
     }
 }

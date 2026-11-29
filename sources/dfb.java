@@ -1,13 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class dfb {
-    public final pkb a;
-    public final pkb b;
+import android.content.Context;
 
-    public dfb(pkb pkbVar, pkb pkbVar2) {
-        this.a = pkbVar;
-        this.b = pkbVar2;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class dfb extends ok5 {
+    public final /* synthetic */ lfb a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dfb(lfb lfbVar, Context context) {
+        super(context);
+        this.a = lfbVar;
+    }
+
+    @Override // ok5, android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        c40 c40Var = this.a.G0;
+        if (c40Var != null) {
+            c40Var.m();
+        }
     }
 }

@@ -1,162 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseLongArray;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class kec extends TextureView implements TextureView.SurfaceTextureListener {
-    public kfc a;
-    public rf4 b;
-    public final a69 c;
-    public int d;
-    public int e;
-    public b8b f;
-    public jec h;
-    public int n;
-    public int r;
-    public tl0 s;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class kec {
+    public static final kec[] f = new kec[4];
+    public final int a;
+    public final LongSparseLongArray b = new LongSparseLongArray();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public final jec e = new jec(this);
 
-    public kec(kfc kfcVar, Context context) {
-        super(context);
-        this.c = new a69();
-        this.a = kfcVar;
-        setSurfaceTextureListener(this);
+    public kec(int i) {
+        this.a = i;
     }
 
-    public final void a(float f, float f2, float f3, float f4) {
-        a69 a69Var = this.c;
-        a69Var.a = f;
-        a69Var.b = f2;
-        a69Var.c = f3;
-        a69Var.d = f4;
-    }
-
-    public Bitmap getUiBlurBitmap() {
-        yl0 yl0Var;
-        rf4 rf4Var = this.b;
-        if (rf4Var == null || (yl0Var = rf4Var.J) == null) {
-            return null;
-        }
-        synchronized (yl0Var.n) {
-            if (yl0Var.q) {
-                return yl0Var.p;
+    public final void a(u99 u99Var) {
+        TLRPC.UserStatus userStatus;
+        long currentTimeMillis = System.currentTimeMillis();
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        for (int i = 0; i < u99Var.getChildCount(); i++) {
+            View childAt = u99Var.getChildAt(i);
+            long dialogId = childAt instanceof xg3 ? ((xg3) childAt).getDialogId() : childAt instanceof xdc ? ((xdc) childAt).getDialogId() : 0L;
+            LongSparseLongArray longSparseLongArray = this.b;
+            int i2 = this.a;
+            if (dialogId > 0) {
+                TLRPC.User Y1 = ye7.t1(i2).Y1(Long.valueOf(dialogId));
+                if (Y1 != null && !Y1.bot && !Y1.self && !Y1.contact && (userStatus = Y1.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
+                    longSparseLongArray.put(dialogId, currentTimeMillis);
+                    arrayList.add(Long.valueOf(dialogId));
+                }
+            } else {
+                TLRPC.Chat N0 = ye7.t1(i2).N0(Long.valueOf(-dialogId));
+                if (de2.T(N0) && !de2.p0(N0) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
+                    longSparseLongArray.put(dialogId, currentTimeMillis);
+                    arrayList.add(Long.valueOf(dialogId));
+                }
             }
-            return null;
         }
-    }
-
-    public int getVideoHeight() {
-        return this.e;
-    }
-
-    public int getVideoWidth() {
-        return this.d;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int i3;
-        if (this.b != null || surfaceTexture == null || this.a == null) {
+        if (arrayList.isEmpty()) {
             return;
         }
-        rf4 rf4Var = new rf4(surfaceTexture, new ftb(this, (byte) 9), this.f, this.s, i, i2);
-        this.b = rf4Var;
-        rf4Var.f(this.n, this.r);
-        rf4 rf4Var2 = this.b;
-        tl0 tl0Var = this.s;
-        yl0 yl0Var = rf4Var2.J;
-        if (yl0Var != null) {
-            tl0 tl0Var2 = yl0Var.t;
-            if (tl0Var2 != null && tl0Var2.m != null) {
-                tl0Var2.m = null;
-            }
-            yl0Var.t = tl0Var;
-            if (tl0Var != null && tl0Var.m != yl0Var) {
-                tl0Var.m = yl0Var;
-                tl0Var.d();
-            }
-        }
-        int i4 = this.d;
-        byte b = 0;
-        if (i4 != 0 && (i3 = this.e) != 0) {
-            rf4 rf4Var3 = this.b;
-            rf4Var3.getClass();
-            rf4Var3.postRunnable(new of4(rf4Var3, i4, i3, b));
-        }
-        this.b.b(true, true, false);
-        jec jecVar = this.h;
-        if (jecVar != null) {
-            jecVar.a(this.b);
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        rf4 rf4Var = this.b;
-        if (rf4Var == null) {
-            return true;
-        }
-        rf4Var.postRunnable(new pf4(rf4Var, (byte) 0));
-        this.b = null;
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        rf4 rf4Var = this.b;
-        if (rf4Var != null) {
-            rf4Var.postRunnable(new of4(rf4Var, i, i2, (byte) 1));
-            this.b.b(false, true, false);
-            this.b.postRunnable(new azb(this, (byte) 12));
-        }
-    }
-
-    public void setDelegate(jec jecVar) {
-        this.h = jecVar;
-        rf4 rf4Var = this.b;
-        if (rf4Var != null) {
-            if (jecVar == null) {
-                rf4Var.c(null);
-            } else {
-                jecVar.a(rf4Var);
-            }
-        }
-    }
-
-    public void setHDRInfo(b8b b8bVar) {
-        this.f = b8bVar;
-        rf4 rf4Var = this.b;
-        if (rf4Var != null) {
-            rf4Var.postRunnable(new se4(rf4Var, b8bVar, (byte) 1));
-        }
-    }
-
-    @Override // android.view.TextureView
-    public void setTransform(Matrix matrix) {
-        super.setTransform(matrix);
-        rf4 rf4Var = this.b;
-        if (rf4Var != null) {
-            int width = getWidth();
-            int height = getHeight();
-            yl0 yl0Var = rf4Var.J;
-            if (yl0Var != null) {
-                Matrix matrix2 = yl0Var.v;
-                matrix.invert(matrix2);
-                float f = width;
-                float f2 = height;
-                matrix2.preScale(f, f2);
-                matrix2.postScale(1.0f / f, 1.0f / f2);
-                yl0Var.c(matrix2);
-                rf4Var.b(false, false, false);
-            }
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        this.d.addAll(arrayList);
+        jec jecVar = this.e;
+        hm.r(jecVar);
+        hm.d3(jecVar, 300L);
     }
 }

@@ -1,38 +1,6 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class e6d extends c4 {
-    public static final Parcelable.Creator<e6d> CREATOR = new s5d((byte) 4);
-    public final int a;
-    public final String b;
-    public final long c;
-    public final int d;
-    public final boolean e;
-
-    public e6d(int i, int i2, long j, String str, boolean z) {
-        this.a = i;
-        this.b = str;
-        this.c = j;
-        this.d = i2;
-        this.e = z;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        bye.l(parcel, 2, this.b);
-        bye.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        bye.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        bye.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        bye.s(parcel, r);
-    }
+public enum e6d extends i6d {
 }

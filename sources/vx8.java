@@ -1,368 +1,491 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.ResultReceiver;
-import android.util.Base64;
-import android.util.Log;
-import com.google.android.gms.fido.common.Transport;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import j$.util.Objects;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class vx8 extends c4 {
-    public static final Parcelable.Creator<vx8> CREATOR = new m9d((byte) 23);
-    public final yx8 a;
-    public final by8 b;
-    public final byte[] c;
-    public final ArrayList d;
-    public final Double e;
-    public final ArrayList f;
-    public final f50 h;
-    public final Integer n;
-    public final aub r;
-    public final ey s;
-    public final y40 w;
-    public final String x;
-    public final ResultReceiver y;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public abstract class vx8 extends FrameLayout implements kp7 {
+    public final ur0 a;
+    public final wlc b;
+    public final o8b c;
+    public final ux8 d;
+    public int e;
+    public boolean f;
+    public ValueAnimator h;
+    public float n;
+    public boolean r;
+    public final Rect s;
+    public final aj8 w;
 
-    public vx8(yx8 yx8Var, by8 by8Var, byte[] bArr, ArrayList arrayList, Double d, ArrayList arrayList2, f50 f50Var, Integer num, aub aubVar, String str, y40 y40Var, String str2, ResultReceiver resultReceiver) {
-        this.y = resultReceiver;
-        if (str2 != null) {
-            try {
-                vx8 b = b(new JSONObject(str2));
-                this.a = b.a;
-                this.b = b.b;
-                this.c = b.c;
-                this.d = b.d;
-                this.e = b.e;
-                this.f = b.f;
-                this.h = b.h;
-                this.n = b.n;
-                this.r = b.r;
-                this.s = b.s;
-                this.w = b.w;
-                this.x = str2;
-                return;
-            } catch (JSONException e) {
-                throw new IllegalArgumentException(e);
-            }
-        }
-        xve.h(yx8Var);
-        this.a = yx8Var;
-        xve.h(by8Var);
-        this.b = by8Var;
-        xve.h(bArr);
-        this.c = bArr;
-        xve.h(arrayList);
-        this.d = arrayList;
-        this.e = d;
-        this.f = arrayList2;
-        this.h = f50Var;
-        this.n = num;
-        this.r = aubVar;
-        if (str != null) {
-            try {
-                this.s = ey.a(str);
-            } catch (dy e2) {
-                throw new IllegalArgumentException(e2);
-            }
-        } else {
-            this.s = null;
-        }
-        this.w = y40Var;
-        this.x = null;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:101:0x0283  */
-    /* JADX WARN: Removed duplicated region for block: B:104:0x029f  */
-    /* JADX WARN: Removed duplicated region for block: B:107:0x02bc  */
-    /* JADX WARN: Removed duplicated region for block: B:110:0x02d8  */
-    /* JADX WARN: Removed duplicated region for block: B:113:0x02f3  */
-    /* JADX WARN: Removed duplicated region for block: B:116:0x030f  */
-    /* JADX WARN: Removed duplicated region for block: B:119:0x032b  */
-    /* JADX WARN: Removed duplicated region for block: B:136:0x0337  */
-    /* JADX WARN: Removed duplicated region for block: B:137:0x0321  */
-    /* JADX WARN: Removed duplicated region for block: B:138:0x0305  */
-    /* JADX WARN: Removed duplicated region for block: B:139:0x02e9  */
-    /* JADX WARN: Removed duplicated region for block: B:140:0x02ce  */
-    /* JADX WARN: Removed duplicated region for block: B:141:0x02b2  */
-    /* JADX WARN: Removed duplicated region for block: B:142:0x0295  */
-    /* JADX WARN: Removed duplicated region for block: B:143:0x0279  */
-    /* JADX WARN: Removed duplicated region for block: B:144:0x025d  */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x020f  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x0267  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static vx8 b(JSONObject jSONObject) {
-        ArrayList arrayList;
-        f50 f50Var;
-        y40 y40Var;
-        ey eyVar;
-        int i;
-        pcd pcdVar;
-        pcd b;
-        ohf ohfVar;
-        xjf xjfVar;
-        JSONArray jSONArray;
-        String str;
-        ArrayList arrayList2;
-        JSONArray jSONArray2;
-        String str2;
-        iid iidVar;
-        JSONObject jSONObject2 = jSONObject.getJSONObject("rp");
-        String str3 = "id";
-        yx8 yx8Var = new yx8(jSONObject2.getString("id"), jSONObject2.getString("name"), jSONObject2.has("icon") ? jSONObject2.optString("icon") : null);
-        JSONObject jSONObject3 = jSONObject.getJSONObject("user");
-        by8 by8Var = new by8(jSONObject3.getString("name"), lsd.a(jSONObject3.getString("id")), jSONObject3.has("icon") ? jSONObject3.optString("icon") : null, jSONObject3.optString("displayName"));
-        byte[] a = lsd.a(jSONObject.getString("challenge"));
-        xve.h(a);
-        JSONArray jSONArray3 = jSONObject.getJSONArray("pubKeyCredParams");
-        ArrayList arrayList3 = new ArrayList();
-        for (int i2 = 0; i2 < jSONArray3.length(); i2++) {
-            JSONObject jSONObject4 = jSONArray3.getJSONObject(i2);
-            try {
-                iidVar = new qid(new xx8(jSONObject4.getString(TeXSymbolParser.TYPE_ATTR), jSONObject4.getInt("alg")));
-            } catch (IllegalArgumentException unused) {
-                iidVar = qfd.a;
-            }
-            if (iidVar.b()) {
-                arrayList3.add(iidVar.a());
-            }
-        }
-        Double valueOf = jSONObject.has("timeout") ? Double.valueOf(jSONObject.getDouble("timeout") / 1000.0d) : null;
-        int i3 = 11;
-        if (jSONObject.has("excludeCredentials")) {
-            JSONArray jSONArray4 = jSONObject.getJSONArray("excludeCredentials");
-            ArrayList arrayList4 = new ArrayList();
-            int i4 = 0;
-            while (i4 < jSONArray4.length()) {
-                JSONObject jSONObject5 = jSONArray4.getJSONObject(i4);
-                Parcelable.Creator<wx8> creator = wx8.CREATOR;
-                String string = jSONObject5.getString(TeXSymbolParser.TYPE_ATTR);
-                byte[] decode = Base64.decode(jSONObject5.getString(str3), i3);
-                if (!jSONObject5.has("transports") || (jSONArray2 = jSONObject5.getJSONArray("transports")) == null) {
-                    jSONArray = jSONArray4;
-                    str = str3;
-                    arrayList2 = null;
-                } else {
-                    HashSet hashSet = new HashSet(jSONArray2.length());
-                    jSONArray = jSONArray4;
-                    int i5 = 0;
-                    while (i5 < jSONArray2.length()) {
-                        String string2 = jSONArray2.getString(i5);
-                        if (string2 == null || string2.isEmpty()) {
-                            str2 = str3;
-                        } else {
-                            str2 = str3;
-                            try {
-                                hashSet.add(Transport.a(string2));
-                            } catch (b5c unused2) {
-                                Log.w("Transport", "Ignoring unrecognized transport ".concat(string2));
+    public vx8(Context context, o8b o8bVar, final zia ziaVar) {
+        super(context);
+        this.s = new Rect();
+        this.c = o8bVar;
+        Objects.requireNonNull(o8bVar);
+        this.w = new aj8(o8bVar, (byte) 18);
+        final aja ajaVar = (aja) this;
+        ur0 ur0Var = new ur0(ajaVar, context, ziaVar, (byte) 2);
+        this.a = ur0Var;
+        final byte b = 1;
+        ur0Var.setAllowDisallowInterceptTouch(true);
+        ux8 ux8Var = new ux8(ajaVar);
+        this.d = ux8Var;
+        ux8Var.a = o8bVar.a();
+        ur0Var.setAdapter(ux8Var);
+        ur0Var.setTranslationY(hm.L(42.0f));
+        wlc l = ur0Var.l(10, true);
+        this.b = l;
+        l.h(brb.xi, brb.G6, brb.vi, brb.yi, brb.s8);
+        l.r = 12;
+        final byte b2 = 0;
+        l.setPreTabClick(new lfc() { // from class: sx8
+            @Override // lfc
+            public final Object i(Integer num, Object obj) {
+                z8b storiesController;
+                byte b3 = b2;
+                final byte b4 = 2;
+                final zia ziaVar2 = ziaVar;
+                aja ajaVar2 = ajaVar;
+                switch (b3) {
+                    case 0:
+                        if (!ajaVar2.f) {
+                            if (num.intValue() != -1) {
+                                break;
+                            } else {
+                                jk.P(ziaVar2.a, ziaVar2.b, ziaVar2.c, new eha(ziaVar2, (byte) 2));
+                                break;
                             }
+                        } else {
+                            break;
                         }
-                        i5++;
-                        str3 = str2;
-                    }
-                    str = str3;
-                    arrayList2 = new ArrayList(hashSet);
-                }
-                arrayList4.add(new wx8(string, decode, arrayList2));
-                i4++;
-                jSONArray4 = jSONArray;
-                str3 = str;
-                i3 = 11;
-            }
-            arrayList = arrayList4;
-        } else {
-            arrayList = null;
-        }
-        if (jSONObject.has("authenticatorSelection")) {
-            JSONObject jSONObject6 = jSONObject.getJSONObject("authenticatorSelection");
-            f50Var = new f50(jSONObject6.has("authenticatorAttachment") ? jSONObject6.optString("authenticatorAttachment") : null, jSONObject6.has("requireResidentKey") ? Boolean.valueOf(jSONObject6.optBoolean("requireResidentKey")) : null, jSONObject6.has("userVerification") ? jSONObject6.optString("userVerification") : null, jSONObject6.has("residentKey") ? jSONObject6.optString("residentKey") : null);
-        } else {
-            f50Var = null;
-        }
-        if (jSONObject.has("extensions")) {
-            JSONObject jSONObject7 = jSONObject.getJSONObject("extensions");
-            ra4 ra4Var = jSONObject7.has("fidoAppIdExtension") ? new ra4(jSONObject7.getJSONObject("fidoAppIdExtension").getString("appid")) : null;
-            if (jSONObject7.has("appid")) {
-                ra4Var = new ra4(jSONObject7.getString("appid"));
-            }
-            ra4 ra4Var2 = ra4Var;
-            if (!jSONObject7.has("prf")) {
-                i = 0;
-                if (jSONObject7.has("prfAlreadyHashed")) {
-                    b = pcd.b(jSONObject7.getJSONObject("prfAlreadyHashed"), true);
-                } else {
-                    pcdVar = null;
-                    if (jSONObject7.has("cableAuthenticationExtension")) {
-                        ohfVar = null;
-                    } else {
-                        JSONArray jSONArray5 = jSONObject7.getJSONArray("cableAuthenticationExtension");
-                        ArrayList arrayList5 = new ArrayList();
-                        while (i < jSONArray5.length()) {
-                            JSONObject jSONObject8 = jSONArray5.getJSONObject(i);
-                            arrayList5.add(new cef(jSONObject8.getLong("version"), Base64.decode(jSONObject8.getString("clientEid"), 11), Base64.decode(jSONObject8.getString("authenticatorEid"), 11), Base64.decode(jSONObject8.getString("sessionPreKey"), 11)));
-                            i++;
+                    default:
+                        View view = (View) obj;
+                        if (num.intValue() != -1 && num.intValue() != 0 && !ajaVar2.f) {
+                            final int intValue = num.intValue();
+                            zla zlaVar = ziaVar2.d;
+                            e eVar = zlaVar.y1;
+                            storiesController = zlaVar.getStoriesController();
+                            if (storiesController.h(zlaVar.m1)) {
+                                bw5 I = bw5.I(eVar, view);
+                                I.X(new cw8(ziaVar2));
+                                final byte b5 = 0;
+                                I.b(R.drawable.menu_add_stories, nd6.M0(2131744423, null), new Runnable() { // from class: yia
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        byte b6 = b5;
+                                        int i = intValue;
+                                        zia ziaVar3 = ziaVar2;
+                                        switch (b6) {
+                                            case 0:
+                                                zla zlaVar2 = ziaVar3.d;
+                                                zlaVar2.U0(i, zlaVar2.m1, zlaVar2.y1);
+                                                break;
+                                            case 1:
+                                                zla zlaVar3 = ziaVar3.d;
+                                                zlaVar3.W0(i, zlaVar3.m1, zlaVar3.y1);
+                                                break;
+                                            case 2:
+                                                ziaVar3.d.o1(i);
+                                                break;
+                                            default:
+                                                zla zlaVar4 = ziaVar3.d;
+                                                zlaVar4.V0(i, zlaVar4.m1, zlaVar4.y1);
+                                                break;
+                                        }
+                                    }
+                                }, false);
+                                zlaVar.g(new dr8(I, (byte) 16), eVar, zlaVar.m1, intValue);
+                                final byte b6 = 1;
+                                I.b(R.drawable.msg_edit, nd6.M0(2131744418, null), new Runnable() { // from class: yia
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        byte b62 = b6;
+                                        int i = intValue;
+                                        zia ziaVar3 = ziaVar2;
+                                        switch (b62) {
+                                            case 0:
+                                                zla zlaVar2 = ziaVar3.d;
+                                                zlaVar2.U0(i, zlaVar2.m1, zlaVar2.y1);
+                                                break;
+                                            case 1:
+                                                zla zlaVar3 = ziaVar3.d;
+                                                zlaVar3.W0(i, zlaVar3.m1, zlaVar3.y1);
+                                                break;
+                                            case 2:
+                                                ziaVar3.d.o1(i);
+                                                break;
+                                            default:
+                                                zla zlaVar4 = ziaVar3.d;
+                                                zlaVar4.V0(i, zlaVar4.m1, zlaVar4.y1);
+                                                break;
+                                        }
+                                    }
+                                }, false);
+                                I.b(R.drawable.tabs_reorder, nd6.M0(2131744415, null), new Runnable() { // from class: yia
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        byte b62 = b4;
+                                        int i = intValue;
+                                        zia ziaVar3 = ziaVar2;
+                                        switch (b62) {
+                                            case 0:
+                                                zla zlaVar2 = ziaVar3.d;
+                                                zlaVar2.U0(i, zlaVar2.m1, zlaVar2.y1);
+                                                break;
+                                            case 1:
+                                                zla zlaVar3 = ziaVar3.d;
+                                                zlaVar3.W0(i, zlaVar3.m1, zlaVar3.y1);
+                                                break;
+                                            case 2:
+                                                ziaVar3.d.o1(i);
+                                                break;
+                                            default:
+                                                zla zlaVar4 = ziaVar3.d;
+                                                zlaVar4.V0(i, zlaVar4.m1, zlaVar4.y1);
+                                                break;
+                                        }
+                                    }
+                                }, false);
+                                final byte b7 = 3;
+                                I.b(R.drawable.msg_delete, nd6.M0(2131744421, null), new Runnable() { // from class: yia
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        byte b62 = b7;
+                                        int i = intValue;
+                                        zia ziaVar3 = ziaVar2;
+                                        switch (b62) {
+                                            case 0:
+                                                zla zlaVar2 = ziaVar3.d;
+                                                zlaVar2.U0(i, zlaVar2.m1, zlaVar2.y1);
+                                                break;
+                                            case 1:
+                                                zla zlaVar3 = ziaVar3.d;
+                                                zlaVar3.W0(i, zlaVar3.m1, zlaVar3.y1);
+                                                break;
+                                            case 2:
+                                                ziaVar3.d.o1(i);
+                                                break;
+                                            default:
+                                                zla zlaVar4 = ziaVar3.d;
+                                                zlaVar4.V0(i, zlaVar4.m1, zlaVar4.y1);
+                                                break;
+                                        }
+                                    }
+                                }, true);
+                                I.a0();
+                            }
+                            break;
+                        } else {
+                            break;
                         }
-                        ohfVar = new ohf(arrayList5);
-                    }
-                    tbc tbcVar = !jSONObject7.has("userVerificationMethodExtension") ? new tbc(jSONObject7.getJSONObject("userVerificationMethodExtension").getBoolean("uvm")) : null;
-                    mmf mmfVar = !jSONObject7.has("google_multiAssertionExtension") ? new mmf(jSONObject7.getJSONObject("google_multiAssertionExtension").getBoolean("requestForMultiAssertion")) : null;
-                    gad gadVar = !jSONObject7.has("google_sessionIdExtension") ? new gad(jSONObject7.getJSONObject("google_sessionIdExtension").getInt("sessionId")) : null;
-                    sad sadVar = !jSONObject7.has("google_silentVerificationExtension") ? new sad(jSONObject7.getJSONObject("google_silentVerificationExtension").getBoolean("silentVerification")) : null;
-                    if (jSONObject7.has("devicePublicKeyExtension")) {
-                        xjfVar = null;
-                    } else {
-                        jSONObject7.getJSONObject("devicePublicKeyExtension").getBoolean("devicePublicKey");
-                        xjfVar = new xjf();
-                    }
-                    y40Var = new y40(ra4Var2, ohfVar, tbcVar, mmfVar, gadVar, sadVar, xjfVar, !jSONObject7.has("google_tunnelServerIdExtension") ? new lbd(jSONObject7.getJSONObject("google_tunnelServerIdExtension").getString("tunnelServerId")) : null, !jSONObject7.has("google_thirdPartyPaymentExtension") ? new h15(jSONObject7.getJSONObject("google_thirdPartyPaymentExtension").getBoolean("thirdPartyPayment")) : null, pcdVar, !jSONObject7.has("txAuthSimple") ? new afd(jSONObject7.getString("txAuthSimple")) : null, null);
+                        break;
                 }
-            } else {
-                if (jSONObject7.has("prfAlreadyHashed")) {
-                    throw new JSONException("both prf and prfAlreadyHashed extensions found");
+                return Boolean.FALSE;
+            }
+        });
+        l.setOnTabLongClick(new lfc() { // from class: sx8
+            @Override // lfc
+            public final Object i(Integer num, Object obj) {
+                z8b storiesController;
+                byte b3 = b;
+                final byte b4 = 2;
+                final zia ziaVar2 = ziaVar;
+                aja ajaVar2 = ajaVar;
+                switch (b3) {
+                    case 0:
+                        if (!ajaVar2.f) {
+                            if (num.intValue() != -1) {
+                                break;
+                            } else {
+                                jk.P(ziaVar2.a, ziaVar2.b, ziaVar2.c, new eha(ziaVar2, (byte) 2));
+                                break;
+                            }
+                        } else {
+                            break;
+                        }
+                    default:
+                        View view = (View) obj;
+                        if (num.intValue() != -1 && num.intValue() != 0 && !ajaVar2.f) {
+                            final int intValue = num.intValue();
+                            zla zlaVar = ziaVar2.d;
+                            e eVar = zlaVar.y1;
+                            storiesController = zlaVar.getStoriesController();
+                            if (storiesController.h(zlaVar.m1)) {
+                                bw5 I = bw5.I(eVar, view);
+                                I.X(new cw8(ziaVar2));
+                                final byte b5 = 0;
+                                I.b(R.drawable.menu_add_stories, nd6.M0(2131744423, null), new Runnable() { // from class: yia
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        byte b62 = b5;
+                                        int i = intValue;
+                                        zia ziaVar3 = ziaVar2;
+                                        switch (b62) {
+                                            case 0:
+                                                zla zlaVar2 = ziaVar3.d;
+                                                zlaVar2.U0(i, zlaVar2.m1, zlaVar2.y1);
+                                                break;
+                                            case 1:
+                                                zla zlaVar3 = ziaVar3.d;
+                                                zlaVar3.W0(i, zlaVar3.m1, zlaVar3.y1);
+                                                break;
+                                            case 2:
+                                                ziaVar3.d.o1(i);
+                                                break;
+                                            default:
+                                                zla zlaVar4 = ziaVar3.d;
+                                                zlaVar4.V0(i, zlaVar4.m1, zlaVar4.y1);
+                                                break;
+                                        }
+                                    }
+                                }, false);
+                                zlaVar.g(new dr8(I, (byte) 16), eVar, zlaVar.m1, intValue);
+                                final byte b6 = 1;
+                                I.b(R.drawable.msg_edit, nd6.M0(2131744418, null), new Runnable() { // from class: yia
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        byte b62 = b6;
+                                        int i = intValue;
+                                        zia ziaVar3 = ziaVar2;
+                                        switch (b62) {
+                                            case 0:
+                                                zla zlaVar2 = ziaVar3.d;
+                                                zlaVar2.U0(i, zlaVar2.m1, zlaVar2.y1);
+                                                break;
+                                            case 1:
+                                                zla zlaVar3 = ziaVar3.d;
+                                                zlaVar3.W0(i, zlaVar3.m1, zlaVar3.y1);
+                                                break;
+                                            case 2:
+                                                ziaVar3.d.o1(i);
+                                                break;
+                                            default:
+                                                zla zlaVar4 = ziaVar3.d;
+                                                zlaVar4.V0(i, zlaVar4.m1, zlaVar4.y1);
+                                                break;
+                                        }
+                                    }
+                                }, false);
+                                I.b(R.drawable.tabs_reorder, nd6.M0(2131744415, null), new Runnable() { // from class: yia
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        byte b62 = b4;
+                                        int i = intValue;
+                                        zia ziaVar3 = ziaVar2;
+                                        switch (b62) {
+                                            case 0:
+                                                zla zlaVar2 = ziaVar3.d;
+                                                zlaVar2.U0(i, zlaVar2.m1, zlaVar2.y1);
+                                                break;
+                                            case 1:
+                                                zla zlaVar3 = ziaVar3.d;
+                                                zlaVar3.W0(i, zlaVar3.m1, zlaVar3.y1);
+                                                break;
+                                            case 2:
+                                                ziaVar3.d.o1(i);
+                                                break;
+                                            default:
+                                                zla zlaVar4 = ziaVar3.d;
+                                                zlaVar4.V0(i, zlaVar4.m1, zlaVar4.y1);
+                                                break;
+                                        }
+                                    }
+                                }, false);
+                                final byte b7 = 3;
+                                I.b(R.drawable.msg_delete, nd6.M0(2131744421, null), new Runnable() { // from class: yia
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        byte b62 = b7;
+                                        int i = intValue;
+                                        zia ziaVar3 = ziaVar2;
+                                        switch (b62) {
+                                            case 0:
+                                                zla zlaVar2 = ziaVar3.d;
+                                                zlaVar2.U0(i, zlaVar2.m1, zlaVar2.y1);
+                                                break;
+                                            case 1:
+                                                zla zlaVar3 = ziaVar3.d;
+                                                zlaVar3.W0(i, zlaVar3.m1, zlaVar3.y1);
+                                                break;
+                                            case 2:
+                                                ziaVar3.d.o1(i);
+                                                break;
+                                            default:
+                                                zla zlaVar4 = ziaVar3.d;
+                                                zlaVar4.V0(i, zlaVar4.m1, zlaVar4.y1);
+                                                break;
+                                        }
+                                    }
+                                }, true);
+                                I.a0();
+                            }
+                            break;
+                        } else {
+                            break;
+                        }
+                        break;
                 }
-                i = 0;
-                b = pcd.b(jSONObject7.getJSONObject("prf"), false);
+                return Boolean.FALSE;
             }
-            pcdVar = b;
-            if (jSONObject7.has("cableAuthenticationExtension")) {
+        });
+        addView(l, dve.e(-1, 42, 48));
+        c(!o8bVar.h.isEmpty(), false, true);
+    }
+
+    public final void a() {
+        wlc wlcVar = this.b;
+        int currentTabId = wlcVar != null ? wlcVar.getCurrentTabId() : 0;
+        o8b o8bVar = this.c;
+        boolean a = o8bVar.a();
+        ux8 ux8Var = this.d;
+        ux8Var.a = a;
+        byte b = 1;
+        this.a.m(true);
+        c(!o8bVar.h.isEmpty(), true, false);
+        int i = this.e;
+        if (i > 0) {
+            if (ux8Var.i(i) != -1) {
+                hm.d3(new tx8(this, this.e, b), 500L);
+                this.e = 0;
+                return;
             }
-            if (!jSONObject7.has("userVerificationMethodExtension")) {
+            return;
+        }
+        if (wlcVar == null || currentTabId <= 0 || o8bVar.b(currentTabId) != null) {
+            return;
+        }
+        wlcVar.e(0, 0);
+    }
+
+    public abstract void b();
+
+    public final void c(boolean z, boolean z2, boolean z3) {
+        if (this.r != z || z3) {
+            this.r = z;
+            setEnabled(z);
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.h = null;
             }
-            if (!jSONObject7.has("google_multiAssertionExtension")) {
+            if (!z2) {
+                this.n = z ? 1.0f : 0.0f;
+                b();
+                return;
             }
-            if (!jSONObject7.has("google_sessionIdExtension")) {
-            }
-            if (!jSONObject7.has("google_silentVerificationExtension")) {
-            }
-            if (jSONObject7.has("devicePublicKeyExtension")) {
-            }
-            y40Var = new y40(ra4Var2, ohfVar, tbcVar, mmfVar, gadVar, sadVar, xjfVar, !jSONObject7.has("google_tunnelServerIdExtension") ? new lbd(jSONObject7.getJSONObject("google_tunnelServerIdExtension").getString("tunnelServerId")) : null, !jSONObject7.has("google_thirdPartyPaymentExtension") ? new h15(jSONObject7.getJSONObject("google_thirdPartyPaymentExtension").getBoolean("thirdPartyPayment")) : null, pcdVar, !jSONObject7.has("txAuthSimple") ? new afd(jSONObject7.getString("txAuthSimple")) : null, null);
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, z ? 1.0f : 0.0f);
+            this.h = ofFloat;
+            ofFloat.setDuration(480L);
+            this.h.setInterpolator(r53.h);
+            this.h.addUpdateListener(new fx7(this, (byte) 22));
+            this.h.start();
+        }
+    }
+
+    @Override // kp7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == op7.k3 && ((Long) objArr[0]).longValue() == this.c.b) {
+            a();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return this.r && super.dispatchTouchEvent(motionEvent);
+    }
+
+    public int getCurrentAlbumId() {
+        return this.d.f(this.b.getCurrentPosition());
+    }
+
+    public float getVisibilityFactor() {
+        return this.n;
+    }
+
+    public float getVisualHeight() {
+        return getMeasuredHeight() * this.n;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        o8b o8bVar = this.c;
+        op7.f(o8bVar.a).b(this, op7.k3);
+        if (this.r == o8bVar.h.isEmpty() || this.d.a != o8bVar.a()) {
+            a();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        op7.f(this.c.a).n(this, op7.k3);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int measuredWidth = getMeasuredWidth();
+        int visualHeight = (int) getVisualHeight();
+        Rect rect = this.s;
+        rect.set(0, 0, measuredWidth, visualHeight);
+        setClipBounds(rect);
+    }
+
+    public void setInitialTabId(int i) {
+        if (this.d.i(i) != -1) {
+            hm.d3(new tx8(this, i, (byte) 0), 500L);
         } else {
-            y40Var = null;
+            this.e = i;
         }
-        if (jSONObject.has("attestation")) {
-            try {
-                eyVar = ey.a(jSONObject.getString("attestation"));
-            } catch (dy e) {
-                Log.w("PKCCreationOptions", "Invalid AttestationConveyancePreference", e);
-                eyVar = ey.b;
+    }
+
+    public void setReorderingAlbums(boolean z) {
+        if (this.f != z) {
+            this.f = z;
+            wlc wlcVar = this.b;
+            wlcVar.setReordering(z);
+            boolean z2 = this.f;
+            aja ajaVar = (aja) this;
+            zla zlaVar = ajaVar.x;
+            TextView textView = zlaVar.t0;
+            textView.setVisibility(0);
+            textView.animate().alpha(z2 ? 1.0f : 0.0f).scaleX(z2 ? 1.0f : 0.4f).scaleY(z2 ? 1.0f : 0.4f).withEndAction(new z58((byte) 14, (Object) ajaVar, z2)).start();
+            byte b = 1;
+            zlaVar.G1(true);
+            zlaVar.Q0();
+            if (z) {
+                e S = LaunchActivity.S();
+                if (S instanceof ProfileActivity) {
+                    ProfileActivity profileActivity = (ProfileActivity) S;
+                    profileActivity.n3(false);
+                    hm.c3(new fw8(profileActivity, b));
+                }
             }
-        } else {
-            eyVar = null;
-        }
-        return new vx8(yx8Var, by8Var, a, arrayList3, valueOf, arrayList, f50Var, null, null, eyVar == null ? null : eyVar.a, y40Var, null, null);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof vx8)) {
-            return false;
-        }
-        vx8 vx8Var = (vx8) obj;
-        ArrayList arrayList = vx8Var.f;
-        ArrayList arrayList2 = vx8Var.d;
-        if (!vue.a(this.a, vx8Var.a) || !vue.a(this.b, vx8Var.b) || !Arrays.equals(this.c, vx8Var.c) || !vue.a(this.e, vx8Var.e)) {
-            return false;
-        }
-        ArrayList arrayList3 = this.d;
-        if (!arrayList3.containsAll(arrayList2) || !arrayList2.containsAll(arrayList3)) {
-            return false;
-        }
-        ArrayList arrayList4 = this.f;
-        if (arrayList4 == null) {
-            if (arrayList != null) {
-                return false;
+            if (z) {
+                return;
             }
-        } else if (arrayList == null || !arrayList4.containsAll(arrayList) || !arrayList.containsAll(arrayList4)) {
-            return false;
-        }
-        return vue.a(this.h, vx8Var.h) && vue.a(this.n, vx8Var.n) && vue.a(this.r, vx8Var.r) && vue.a(this.s, vx8Var.s) && vue.a(this.w, vx8Var.w) && vue.a(this.x, vx8Var.x);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(Arrays.hashCode(this.c)), this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String valueOf2 = String.valueOf(this.b);
-        String b = lsd.b(this.c);
-        String valueOf3 = String.valueOf(this.d);
-        String valueOf4 = String.valueOf(this.f);
-        String valueOf5 = String.valueOf(this.h);
-        String valueOf6 = String.valueOf(this.r);
-        String valueOf7 = String.valueOf(this.s);
-        String valueOf8 = String.valueOf(this.w);
-        StringBuilder l = xnb.l("PublicKeyCredentialCreationOptions{\n rp=", valueOf, ", \n user=", valueOf2, ", \n challenge=");
-        qu6.u(l, b, ", \n parameters=", valueOf3, ", \n timeoutSeconds=");
-        l.append(this.e);
-        l.append(", \n excludeList=");
-        l.append(valueOf4);
-        l.append(", \n authenticatorSelection=");
-        l.append(valueOf5);
-        l.append(", \n requestId=");
-        l.append(this.n);
-        l.append(", \n tokenBinding=");
-        l.append(valueOf6);
-        l.append(", \n attestationConveyancePreference=");
-        l.append(valueOf7);
-        l.append(", \n authenticationExtensions=");
-        l.append(valueOf8);
-        l.append("}");
-        return l.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.k(parcel, 2, this.a, i);
-        bye.k(parcel, 3, this.b, i);
-        bye.c(parcel, 4, this.c);
-        bye.p(parcel, 5, this.d);
-        Double d = this.e;
-        if (d != null) {
-            bye.q(parcel, 6, 8);
-            parcel.writeDouble(d.doubleValue());
-        }
-        bye.p(parcel, 7, this.f);
-        bye.k(parcel, 8, this.h, i);
-        bye.i(parcel, 9, this.n);
-        bye.k(parcel, 10, this.r, i);
-        ey eyVar = this.s;
-        bye.l(parcel, 11, eyVar == null ? null : eyVar.a);
-        bye.k(parcel, 12, this.w, i);
-        bye.l(parcel, 13, this.x);
-        bye.k(parcel, 14, this.y, i);
-        bye.s(parcel, r);
-    }
-
-    public vx8(String str) {
-        try {
-            vx8 b = b(new JSONObject(str));
-            this.a = b.a;
-            this.b = b.b;
-            this.c = b.c;
-            this.d = b.d;
-            this.e = b.e;
-            this.f = b.f;
-            this.h = b.h;
-            this.n = b.n;
-            this.r = b.r;
-            this.s = b.s;
-            this.w = b.w;
-            this.x = str;
-        } catch (JSONException e) {
-            throw new IllegalArgumentException(e);
+            hm.r(this.w);
+            o8b o8bVar = this.c;
+            o8bVar.e();
+            o8bVar.f(false);
+            int currentPosition = wlcVar.getCurrentPosition();
+            ux8 ux8Var = this.d;
+            int f = ux8Var.f(currentPosition);
+            this.a.m(true);
+            int i = ux8Var.i(f);
+            wlcVar.f(0.0f, i, i);
         }
     }
 }

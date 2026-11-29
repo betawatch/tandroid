@@ -1,23 +1,26 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class j93 extends kea {
-    public final /* synthetic */ k93 U2;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class j93 extends gy2 {
+    public w93 a;
+    public cm7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ w93 d;
+    public int e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j93(k93 k93Var, Activity activity, String str) {
-        super(activity, null, str, false, null, false, null);
-        this.U2 = k93Var;
+    public j93(w93 w93Var, gy2 gy2Var) {
+        super(gy2Var);
+        this.d = w93Var;
     }
 
-    @Override // kea
-    public final void M0(zh6 zh6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            hl.d3(new bv2(this, zh6Var, i), 250L);
-        }
+    @Override // qg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.b(this);
     }
 }

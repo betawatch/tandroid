@@ -1,8 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class cle {
-    public static final cle b = new cle();
-    public final mjd a = new mjd(new rle());
+public final class cle implements et7 {
+    public static final cle a = new cle();
+    public static final vb4 b = new vb4("maxLabels", b10.n(yqb.q(ksd.class, new crd(1))));
+    public static final vb4 c = new vb4("confidenceThreshold", b10.n(yqb.q(ksd.class, new crd(2))));
+    public static final vb4 d = new vb4("customLocalModelOptions", b10.n(yqb.q(ksd.class, new crd(3))));
+
+    @Override // q44
+    public final void a(Object obj, Object obj2) {
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, null);
+        ft7Var.a(c, ((k5f) obj).a);
+        ft7Var.a(d, null);
+    }
 }

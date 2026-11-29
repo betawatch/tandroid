@@ -1,7 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class c23 extends e23 {
-    public static final c23 b = new c23((byte) 0);
+public final class c23 extends c4 {
+    public static final Parcelable.Creator<c23> CREATOR = new g41((byte) 10);
+    public final PendingIntent a;
+    public final i23 b;
+
+    public c23(PendingIntent pendingIntent, i23 i23Var) {
+        this.a = pendingIntent;
+        this.b = i23Var;
+        if (pendingIntent == null && i23Var == null) {
+            no5.i("pendingIntent or createCredentialResponse must be specified.");
+            throw null;
+        }
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = m1f.r(parcel, 20293);
+        m1f.k(parcel, 1, this.a, i);
+        m1f.k(parcel, 2, this.b, i);
+        m1f.s(parcel, r);
+    }
 }

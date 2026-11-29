@@ -1,22 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ev4 extends yu4 {
-    public static final /* synthetic */ int b = 0;
-    public static final /* synthetic */ int c = 0;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ev4(i1 i1Var, String str) {
-        super(str, r2);
-        String concat = "androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(i1Var.a);
-        if (concat.length() > 0) {
-            return;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class ev4 extends AbstractList implements RandomAccess {
+    public final ou4[] a;
+    public final ci4 b;
+
+    public ev4(ou4[] ou4VarArr, ci4 ci4Var) {
+        this.a = ou4VarArr;
+        this.b = ci4Var;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        return this.b.M(this.a[i]);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int indexOf(Object obj) {
+        ou4 O = obj instanceof lq6 ? this.b.O((lq6) obj) : null;
+        if (O == null) {
+            return -1;
         }
-        lq5.j("type must not be empty");
-        throw null;
+        k13 k13Var = ou4.k;
+        ou4[] ou4VarArr = this.a;
+        int binarySearch = Arrays.binarySearch(ou4VarArr, O, k13Var);
+        if (binarySearch >= 0 && ou4VarArr[binarySearch] == O) {
+            return binarySearch;
+        }
+        for (int i = 0; i < ou4VarArr.length; i++) {
+            if (ou4VarArr[i].a == O.a) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int lastIndexOf(Object obj) {
+        return indexOf(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.length;
     }
 }

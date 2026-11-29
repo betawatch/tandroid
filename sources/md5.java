@@ -1,161 +1,154 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableString;
-import android.text.TextUtils;
+import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class md5 extends c79 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public se4 f;
-    public String h;
-    public int n;
-    public final /* synthetic */ nd5 r;
+public final class md5 extends t99 {
+    public be2 c;
+    public final int d;
+    public ArrayList f;
+    public y85 h;
+    public final db5 n;
+    public final ArrayList e = new ArrayList();
+    public boolean r = false;
 
-    public md5(nd5 nd5Var, Context context) {
-        this.r = nd5Var;
-        this.c = context;
-        C(true);
+    public md5(be2 be2Var, int i, db5 db5Var) {
+        this.c = be2Var;
+        this.d = i;
+        this.n = db5Var;
     }
 
-    @Override // c79
-    public final boolean D(f89 f89Var) {
-        return d(f89Var.b()) == 0;
+    @Override // t99
+    public final boolean D(xa9 xa9Var) {
+        return false;
     }
 
-    public final void E(String str) {
-        nd5 nd5Var = this.r;
-        if (nd5Var.O) {
-            boolean isEmpty = TextUtils.isEmpty(str);
-            d79 d79Var = nd5Var.d;
-            if (isEmpty) {
-                d79Var.setBackground(null);
-            } else {
-                yob.h(aob.d6, nd5Var.getResourceProvider(), d79Var);
+    public final void E(kb5 kb5Var, boolean z) {
+        if (z) {
+            if (kb5Var.getRenderer() == null) {
+                kb5Var.setRenderer(ec5.c(this.f, this.h, null, null, kb5Var, kb5Var.getParticipant(), this.c, this.n));
+            }
+        } else if (kb5Var.getRenderer() != null) {
+            kb5Var.getRenderer().setTabletGridView(null);
+            kb5Var.setRenderer(null);
+        }
+    }
+
+    public final int F() {
+        u99 u99Var = this.n.f4;
+        int size = this.e.size();
+        return size <= 1 ? u99Var.getMeasuredHeight() : size <= 4 ? u99Var.getMeasuredHeight() / 2 : (int) (u99Var.getMeasuredHeight() / 2.5f);
+    }
+
+    public final void G(ArrayList arrayList, y85 y85Var) {
+        this.f = arrayList;
+        this.h = y85Var;
+    }
+
+    public final void H(u99 u99Var, boolean z, boolean z2) {
+        this.r = z;
+        if (z2) {
+            for (int i = 0; i < u99Var.getChildCount(); i++) {
+                View childAt = u99Var.getChildAt(i);
+                if (childAt instanceof kb5) {
+                    kb5 kb5Var = (kb5) childAt;
+                    if (kb5Var.getParticipant() != null) {
+                        E(kb5Var, z);
+                    }
+                }
             }
         }
-        if (this.n != 0) {
-            nd5Var.getConnectionsManager().cancelRequest(this.n, true);
-            this.n = 0;
-        }
-        se4 se4Var = this.f;
-        if (se4Var != null) {
-            hl.r(se4Var);
-            this.f = null;
-        }
-        this.h = null;
-        int b = b();
-        if (b > 0) {
-            this.d.clear();
-            this.e.clear();
-            q(0, b);
-        }
-        boolean isEmpty2 = TextUtils.isEmpty(str);
-        z2b z2bVar = nd5Var.b;
-        if (isEmpty2) {
-            z2bVar.setVisibility(8);
-            nd5Var.b.e(false, true);
-            return;
-        }
-        int visibility = z2bVar.getVisibility();
-        z2b z2bVar2 = nd5Var.b;
-        if (visibility != 0) {
-            z2bVar2.setVisibility(0);
-            nd5Var.b.e(true, false);
-        } else {
-            z2bVar2.e(true, true);
-        }
-        se4 se4Var2 = new se4(this, str, (byte) 28);
-        this.f = se4Var2;
-        hl.d3(se4Var2, 300L);
     }
 
-    @Override // j79
+    public final void I(u99 u99Var, boolean z) {
+        if (this.c == null) {
+            return;
+        }
+        ArrayList arrayList = this.e;
+        if (!z) {
+            arrayList.clear();
+            arrayList.addAll(this.c.f);
+            f();
+        } else {
+            ArrayList arrayList2 = new ArrayList();
+            arrayList2.addAll(arrayList);
+            arrayList.clear();
+            arrayList.addAll(this.c.f);
+            l08.a(new l62(this, arrayList2, (byte) 3), true).c(this);
+            hm.V3(u99Var);
+        }
+    }
+
+    @Override // aa9
     public final int b() {
-        return this.e.size() + this.d.size() + (!this.e.isEmpty() ? 1 : 0);
+        return this.e.size();
     }
 
-    @Override // j79
-    public final long c(int i) {
-        if (d(i) != 0) {
-            return -1L;
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0027, code lost:
+    
+        if (r7 != 1) goto L10;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0038  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0066  */
+    /* JADX WARN: Removed duplicated region for block: B:27:? A[RETURN, SYNTHETIC] */
+    @Override // aa9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(xa9 xa9Var, int i) {
+        int i2;
+        kb5 kb5Var = (kb5) xa9Var.a;
+        ce2 participant = kb5Var.getParticipant();
+        ArrayList arrayList = this.e;
+        ce2 ce2Var = (ce2) arrayList.get(i);
+        TLRPC.GroupCallParticipant groupCallParticipant = ((ce2) arrayList.get(i)).a;
+        int size = arrayList.size();
+        if (size > 1 && size != 2) {
+            i2 = 3;
+            if (size == 3) {
+                if (i != 0) {
+                }
+            }
+            kb5Var.a = i2;
+            kb5Var.b = this;
+            if (kb5Var.getMeasuredHeight() != F()) {
+                kb5Var.requestLayout();
+            }
+            k5.a(this.d);
+            TLRPC.Peer peer = this.c.J;
+            kb5Var.d = ce2Var;
+            if (participant == null && !participant.equals(ce2Var) && kb5Var.e && kb5Var.getRenderer() != null) {
+                E(kb5Var, false);
+                E(kb5Var, true);
+                return;
+            } else {
+                if (kb5Var.getRenderer() == null) {
+                    kb5Var.getRenderer().j(true);
+                    return;
+                }
+                return;
+            }
         }
-        ArrayList arrayList = i > this.d.size() ? this.e : this.d;
-        if (i > this.d.size()) {
-            i = (i - this.d.size()) - 1;
+        i2 = 6;
+        kb5Var.a = i2;
+        kb5Var.b = this;
+        if (kb5Var.getMeasuredHeight() != F()) {
         }
-        return ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set.id;
+        k5.a(this.d);
+        TLRPC.Peer peer2 = this.c.J;
+        kb5Var.d = ce2Var;
+        if (participant == null) {
+        }
+        if (kb5Var.getRenderer() == null) {
+        }
     }
 
-    @Override // j79
-    public final int d(int i) {
-        return this.d.size() == i ? 1 : 0;
-    }
-
-    @Override // j79
-    public final void t(f89 f89Var, int i) {
-        ArrayList arrayList;
-        if (d(i) != 0) {
-            return;
-        }
-        boolean z = i > this.d.size();
-        if (z) {
-            arrayList = this.e;
-            i = (i - this.d.size()) - 1;
-        } else {
-            arrayList = this.d;
-        }
-        q3b q3bVar = (q3b) f89Var.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) arrayList.get(i);
-        q3bVar.d(tL_messages_stickerSet, i != arrayList.size() - 1, !z);
-        String str = this.h;
-        String lowerCase = str != null ? str.toLowerCase(Locale.ROOT) : "";
-        nd5 nd5Var = this.r;
-        vnb resourceProvider = nd5Var.getResourceProvider();
-        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-        String str2 = stickerSet.title;
-        Locale locale = Locale.ROOT;
-        int indexOf = str2.toLowerCase(locale).indexOf(lowerCase);
-        if (indexOf != -1) {
-            SpannableString spannableString = new SpannableString(stickerSet.title);
-            spannableString.setSpan(new ho4(aob.q6, resourceProvider), indexOf, lowerCase.length() + indexOf, 0);
-            q3bVar.b.setText(spannableString);
-        }
-        int indexOf2 = stickerSet.short_name.toLowerCase(locale).indexOf(lowerCase);
-        if (indexOf2 != -1) {
-            String str3 = stickerSet.emojis ? "t.me/addemoji/" : "t.me/addstickers/";
-            int length = str3.length() + indexOf2;
-            SpannableString spannableString2 = new SpannableString(str3 + stickerSet.short_name);
-            spannableString2.setSpan(new ho4(aob.q6, resourceProvider), length, lowerCase.length() + length, 0);
-            q3bVar.c.setText(spannableString2);
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = nd5Var.r;
-        q3bVar.b(tL_messages_stickerSet.set.id == (tL_messages_stickerSet2 != null ? tL_messages_stickerSet2.set.id : nd5Var.c0(nd5Var.w) != null ? nd5Var.c0(nd5Var.w).id : 0L), false);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // j79
-    public final f89 x(ViewGroup viewGroup, int i) {
-        q3b q3bVar;
-        if (i != 0) {
-            int i2 = aob.B6;
-            nd5 nd5Var = this.r;
-            mf5 mf5Var = new mf5(this.c, i2, 21, 0, 0, false, false, nd5Var.getResourceProvider());
-            mf5Var.setText(ob6.M0(nd5Var.O ? 2131752084 : 2131752083, null));
-            q3bVar = mf5Var;
-        } else {
-            q3b q3bVar2 = new q3b(this.c, 3);
-            yob.h(aob.d6, null, q3bVar2);
-            q3bVar = q3bVar2;
-        }
-        q3bVar.setLayoutParams(new r79(-1, -2));
-        return new n69(q3bVar);
+    @Override // aa9
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        return new e99(new xa5(this, viewGroup.getContext()));
     }
 }

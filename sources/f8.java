@@ -1,11 +1,158 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.content.Context;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.Calendar;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.FiltersSetupActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f8 implements ViewTreeObserver.OnScrollChangedListener {
-    @Override // android.view.ViewTreeObserver.OnScrollChangedListener
-    public final void onScrollChanged() {
+public final /* synthetic */ class f8 implements View.OnTouchListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ f8(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        boolean z;
+        int i;
+        int i2;
+        String M0;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        hw5 hw5Var;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                m8 m8Var = (m8) obj2;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj;
+                if (motionEvent.getAction() == 0) {
+                    Drawable backgroundDrawable = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundDrawable();
+                    RectF rectF = hm.P;
+                    rectF.set(backgroundDrawable.getBounds());
+                    rectF.offset(actionBarPopupWindow$ActionBarPopupWindowLayout.getX(), actionBarPopupWindow$ActionBarPopupWindowLayout.getY());
+                    if (!rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                        m8Var.dismiss();
+                        return true;
+                    }
+                }
+                return false;
+            case 1:
+                h30 h30Var = (h30) obj2;
+                j30 j30Var = (j30) obj;
+                if (motionEvent.getAction() == 0) {
+                    i30 i30Var = h30Var.n;
+                    i30Var.A1.s(i30Var.r1.U(j30Var));
+                }
+                return false;
+            case 2:
+                uv3 uv3Var = (uv3) obj2;
+                ue5 ue5Var = (ue5) obj;
+                if (motionEvent.getAction() == 0) {
+                    xv3 xv3Var = uv3Var.f;
+                    xv3Var.c.s(xv3Var.b.U(ue5Var));
+                }
+                return false;
+            case 3:
+                ox3 ox3Var = (ox3) obj2;
+                xx2 e = xx2.e();
+                fv fvVar = ox3Var.b;
+                kx3 kx3Var = ox3Var.f;
+                fy3 fy3Var = ox3Var.r;
+                int i7 = fy3.C1;
+                return e.i(motionEvent, fvVar, (u) obj, kx3Var, fy3Var.J0);
+            case 4:
+                qz3 qz3Var = (qz3) obj2;
+                return xx2.e().i(motionEvent, qz3Var.q1, (k72) obj, qz3Var.H1, qz3Var.J0);
+            case 5:
+                ni4 ni4Var = (ni4) obj2;
+                ji4 ji4Var = (ji4) obj;
+                if (motionEvent.getAction() == 0) {
+                    FiltersSetupActivity filtersSetupActivity = ni4Var.e;
+                    filtersSetupActivity.c.s(filtersSetupActivity.a.U(ji4Var));
+                }
+                return false;
+            case 6:
+                j38 j38Var = (j38) obj2;
+                Context context = (Context) obj;
+                if (j38Var.getParentActivity() == null) {
+                    return false;
+                }
+                if (motionEvent.getAction() != 1) {
+                    return true;
+                }
+                Calendar calendar = Calendar.getInstance();
+                calendar.get(1);
+                calendar.get(2);
+                calendar.get(5);
+                try {
+                    EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) view;
+                    int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
+                    if (intValue == 8) {
+                        try {
+                            i2 = 0;
+                            M0 = nd6.M0(2131747162, null);
+                            i3 = 20;
+                            i = 0;
+                        } catch (Exception e2) {
+                            e = e2;
+                            z = true;
+                            fd4.g(e, z);
+                            return z;
+                        }
+                    } else {
+                        i = -120;
+                        i2 = -18;
+                        M0 = nd6.M0(2131747163, null);
+                        i3 = 0;
+                    }
+                    String[] split = editTextBoldCursor.getText().toString().split("\\.");
+                    if (split.length == 3) {
+                        i4 = Utilities.z(split[0]).intValue();
+                        i6 = Utilities.z(split[1]).intValue();
+                        i5 = Utilities.z(split[2]).intValue();
+                    } else {
+                        i4 = -1;
+                        i5 = -1;
+                        i6 = -1;
+                    }
+                    byte b2 = 13;
+                    AlertDialog$Builder w = jk.w(context, i, i3, i2, i4, i6, i5, M0, intValue == 8, new cg(j38Var, intValue, editTextBoldCursor, b2));
+                    if (intValue == 8) {
+                        w.g(nd6.M0(2131747160, null), new qo6(j38Var, editTextBoldCursor, b2));
+                    }
+                    j38Var.showDialog(w.a);
+                    return true;
+                } catch (Exception e3) {
+                    e = e3;
+                    z = true;
+                }
+            case 7:
+                scc sccVar = (scc) obj2;
+                m6b m6bVar = (m6b) obj;
+                if (motionEvent.getAction() == 0 && (hw5Var = sccVar.h3) != null) {
+                    hw5Var.s(sccVar.U(m6bVar));
+                }
+                return false;
+            default:
+                return ((aib) obj2).g((u59) obj, motionEvent);
+        }
     }
 }

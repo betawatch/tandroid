@@ -1,30 +1,23 @@
 // default package
 
-import java.io.FileInputStream;
-import java.nio.channels.FileLock;
-import org.telegram.tgnet.TLObject;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class aj7 extends ax2 {
-    public xj7 a;
-    public FileInputStream b;
-    public FileLock c;
-    public boolean d;
-    public /* synthetic */ Object e;
-    public final /* synthetic */ bj7 f;
-    public int h;
+public final class aj7 extends c4 {
+    public static final Parcelable.Creator<aj7> CREATOR = new b9d((byte) 1);
+    public final PendingIntent a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aj7(bj7 bj7Var, zw2 zw2Var) {
-        super(zw2Var);
-        this.f = bj7Var;
+    public aj7(PendingIntent pendingIntent) {
+        this.a = pendingIntent;
     }
 
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.h |= TLObject.FLAG_31;
-        return this.f.e(null, this);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.k(parcel, 1, this.a, i);
+        m1f.s(parcel, r);
     }
 }

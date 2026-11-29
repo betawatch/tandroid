@@ -1,31 +1,37 @@
 // default package
 
-import java.util.Iterator;
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class nhc {
-    public final ohc a = new ohc();
+public final class nhc extends TLRPC.TL_messageEntityCustomEmoji {
+    public String a;
+    public ohc b;
+    public byte c;
 
-    public final void a() {
-        ohc ohcVar = this.a;
-        if (!ohcVar.d) {
-            ohcVar.d = true;
-            synchronized (ohcVar.a) {
-                Iterator it = ohcVar.b.values().iterator();
-                while (it.hasNext()) {
-                    ohc.a((AutoCloseable) it.next());
-                }
-                Iterator it2 = ohcVar.c.iterator();
-                while (it2.hasNext()) {
-                    ohc.a((AutoCloseable) it2.next());
-                }
-                ohcVar.c.clear();
-            }
+    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        super.readParams(inputSerializedData, z);
+        this.c = inputSerializedData.readByte(z);
+        if (inputSerializedData.readBool(z)) {
+            this.a = inputSerializedData.readString(z);
         }
-        b();
+        if (TextUtils.isEmpty(this.a)) {
+            this.a = null;
+        }
     }
 
-    public void b() {
+    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        super.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByte(this.c);
+        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
+        if (TextUtils.isEmpty(this.a)) {
+            return;
+        }
+        outputSerializedData.writeString(this.a);
     }
 }

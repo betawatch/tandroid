@@ -1,48 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class ndc extends mdc {
-    public q18[] a;
-    public String b;
-    public int c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
 
-    public ndc(ndc ndcVar) {
-        this.a = null;
-        this.c = 0;
-        this.b = ndcVar.b;
-        this.a = hve.e(ndcVar.a);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ndc extends ViewGroup {
+    public final Paint a;
+    public View b;
+    public boolean c;
+
+    public ndc(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        setClipToPadding(false);
     }
 
-    public q18[] getPathData() {
-        return this.a;
+    public final boolean a() {
+        View view = this.b;
+        return view != null && view.getVisibility() == 0;
     }
 
-    public String getPathName() {
-        return this.b;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float R1 = hm.R1(0.1f, 0.75f, hm.Q0(getPaddingBottom()));
+        int w0 = brb.w0(null, brb.Fi, false);
+        int l = co2.l(brb.p1(R1, brb.w0(null, brb.d6, false)), w0);
+        Paint paint = this.a;
+        paint.setColor(w0);
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - r0, paint);
+        paint.setColor(l);
+        canvas.drawRect(0.0f, getMeasuredHeight() - r0, getMeasuredWidth(), getMeasuredHeight(), paint);
+        super.dispatchDraw(canvas);
     }
 
-    public void setPathData(q18[] q18VarArr) {
-        if (!hve.a(this.a, q18VarArr)) {
-            this.a = hve.e(q18VarArr);
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
         }
-        q18[] q18VarArr2 = this.a;
-        for (int i = 0; i < q18VarArr.length; i++) {
-            q18VarArr2[i].a = q18VarArr[i].a;
-            int i2 = 0;
-            while (true) {
-                float[] fArr = q18VarArr[i].b;
-                if (i2 < fArr.length) {
-                    q18VarArr2[i].b[i2] = fArr[i2];
-                    i2++;
-                }
-            }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        boolean a = a();
+        int size = View.MeasureSpec.getSize(i);
+        int paddingBottom = a ? getPaddingBottom() + hm.L(44.0f) : 0;
+        setMeasuredDimension(size, paddingBottom);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(paddingBottom, TLObject.FLAG_30);
+        int childCount = getChildCount();
+        for (int i3 = 0; i3 < childCount; i3++) {
+            getChildAt(i3).measure(makeMeasureSpec, makeMeasureSpec2);
+        }
+        if (this.c != a) {
+            this.c = a;
+            WeakHashMap weakHashMap = lkc.a;
+            bkc.c(this);
         }
     }
 
-    public ndc() {
-        this.a = null;
-        this.c = 0;
+    @Override // android.view.ViewGroup
+    public final void onViewAdded(View view) {
+        super.onViewAdded(view);
+        this.b = view;
+    }
+
+    @Override // android.view.View
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        super.setPadding(i, i2, i3, i4);
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            getChildAt(i5).setPadding(i, i2, i3, i4);
+        }
     }
 }

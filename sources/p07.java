@@ -1,33 +1,42 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.os.Build;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
 public final class p07 {
-    public byte a = 0;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public String e;
-    public float f;
-    public TLRPC.Photo g;
-    public TLRPC.Document h;
-    public TLRPC.Document i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public boolean n;
+    public t07 a;
 
-    public final boolean a() {
-        return this.a == 1;
+    public p07(String str, int i, int i2) {
+        if (str == null) {
+            w3d.j("package shouldn't be null");
+            throw null;
+        }
+        if (TextUtils.isEmpty(str)) {
+            no5.i("packageName should be nonempty");
+            throw null;
+        }
+        if (Build.VERSION.SDK_INT < 28) {
+            this.a = new t07(str, i, i2);
+            return;
+        }
+        s07 s07Var = new s07(str, i, i2);
+        e55.b(i, i2, str);
+        this.a = s07Var;
     }
 
-    public final boolean b() {
-        if (this.a == 2) {
-            return (this.b || this.c || this.d) ? this.h != null : this.g != null;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof p07) {
+            return this.a.equals(((p07) obj).a);
         }
         return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

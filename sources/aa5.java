@@ -1,33 +1,36 @@
 // default package
 
-import android.graphics.RenderNode;
-import android.view.View;
-import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class aa5 extends w95 {
-    public final /* synthetic */ da5 h;
+public final class aa5 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ db5 b;
 
-    public aa5(da5 da5Var) {
-        this.h = da5Var;
-        this.e = -1;
+    public /* synthetic */ aa5(db5 db5Var, byte b) {
+        this.a = b;
+        this.b = db5Var;
     }
 
-    @Override // j79
-    public final f89 x(ViewGroup viewGroup, int i) {
-        v95 v95Var = new v95(viewGroup.getContext());
-        v95Var.setPadding(hl.L(22.0f), 0, hl.L(22.0f), 0);
-        u95 u95Var = new u95(v95Var);
-        da5 da5Var = this.h;
-        View view = da5Var.X0;
-        RenderNode renderNode = da5Var.V0;
-        float f = da5Var.W0;
-        v95 v95Var2 = u95Var.v;
-        v95Var2.H = view;
-        v95Var2.F = renderNode;
-        v95Var2.G = f;
-        v95Var2.setDelegate(da5Var.Z0);
-        return u95Var;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        db5 db5Var = this.b;
+        switch (b) {
+            case 0:
+                db5Var.J1.getViewTreeObserver().removeOnPreDrawListener(this);
+                db5Var.T3.h(null);
+                hm.V3(db5Var.e4);
+                db5Var.b.requestLayout();
+                break;
+            default:
+                db5Var.J1.getViewTreeObserver().removeOnPreDrawListener(this);
+                db5Var.T3.h(null);
+                hm.V3(db5Var.e4);
+                db5Var.b.requestLayout();
+                break;
+        }
+        return false;
     }
 }

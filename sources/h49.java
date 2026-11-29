@@ -1,21 +1,10 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import android.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public interface h49 {
-    void e(View view, w49 w49Var, boolean z, boolean z2);
-
-    boolean j();
-
-    boolean k();
-
-    void m(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
-
-    void n();
-
-    boolean p();
+/* loaded from: classes.dex */
+public abstract class h49 {
+    public static final int[] a = {R.attr.dither, R.attr.visible, R.attr.variablePadding, R.attr.constantSize, R.attr.enterFadeDuration, R.attr.exitFadeDuration};
+    public static final int[] b = {R.attr.id, R.attr.drawable};
+    public static final int[] c = {R.attr.drawable, R.attr.toId, R.attr.fromId, R.attr.reversible};
 }

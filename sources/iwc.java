@@ -1,60 +1,76 @@
 // default package
 
-import java.math.RoundingMode;
+import java.util.ArrayList;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class iwc implements zy9 {
-    public final go9 a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final long e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class iwc implements kfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mwc b;
+    public final /* synthetic */ l11 c;
+    public final /* synthetic */ c d;
 
-    public iwc(go9 go9Var, int i, long j, long j2) {
-        this.a = go9Var;
-        this.b = i;
-        this.c = j;
-        long j3 = (j2 - j) / go9Var.c;
-        this.d = j3;
-        this.e = i(j3);
+    public /* synthetic */ iwc(mwc mwcVar, l11 l11Var, c cVar, byte b) {
+        this.a = b;
+        this.b = mwcVar;
+        this.c = l11Var;
+        this.d = cVar;
     }
 
-    @Override // zy9
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // zy9
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // zy9
-    public final yy9 e(long j) {
-        go9 go9Var = this.a;
-        long j2 = this.d - 1;
-        long j3 = gcc.j((go9Var.b * j) / (this.b * 1000000), 0L, j2);
-        int i = go9Var.c;
-        long j4 = this.c;
-        long i2 = i(j3);
-        bz9 bz9Var = new bz9(i2, (i * j3) + j4);
-        if (i2 >= j || j3 == j2) {
-            return new yy9(bz9Var, bz9Var);
+    @Override // kfc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        c cVar = this.d;
+        l11 l11Var = this.c;
+        mwc mwcVar = this.b;
+        switch (b) {
+            case 0:
+                v45 v45Var = (v45) obj;
+                String str = (String) obj2;
+                l11Var.c(false);
+                if (v45Var != null) {
+                    vwc vwcVar = new vwc();
+                    vwcVar.h = true;
+                    ArrayList arrayList = vwcVar.a;
+                    arrayList.clear();
+                    if (!v45Var.d()) {
+                        arrayList.addAll(v45Var.f());
+                    }
+                    vwcVar.a0();
+                    vwcVar.f = new xmc((Object) mwcVar, (Object) cVar, (byte) 25);
+                    mwcVar.presentFragment(vwcVar);
+                    break;
+                } else {
+                    d41.b0(mwcVar).f0(str != null ? str : "NULL_ERROR", false);
+                    break;
+                }
+            default:
+                s45 s45Var = (s45) obj;
+                String str2 = (String) obj2;
+                l11Var.c(false);
+                if (s45Var != null) {
+                    if (!mwcVar.f) {
+                        mwcVar.e.add(s45Var);
+                        vwc vwcVar2 = new vwc();
+                        v45 v45Var2 = s45Var.b;
+                        ArrayList arrayList2 = vwcVar2.a;
+                        arrayList2.clear();
+                        if (!v45Var2.d()) {
+                            arrayList2.addAll(v45Var2.f());
+                        }
+                        vwcVar2.a0();
+                        vwcVar2.f = new c9c(mwcVar, cVar, s45Var, (byte) 28);
+                        mwcVar.presentFragment(vwcVar2);
+                        break;
+                    } else {
+                        s45Var.close();
+                        break;
+                    }
+                } else {
+                    d41.b0(mwcVar).f0(str2 != null ? str2 : "NULL_ERROR", false);
+                    break;
+                }
         }
-        long j5 = j3 + 1;
-        return new yy9(bz9Var, new bz9(i(j5), (i * j5) + j4));
-    }
-
-    @Override // zy9
-    public final long h() {
-        return this.e;
-    }
-
-    public final long i(long j) {
-        long j2 = j * this.b;
-        long j3 = this.a.b;
-        String str = gcc.a;
-        return gcc.b0(j2, 1000000L, j3, RoundingMode.DOWN);
     }
 }

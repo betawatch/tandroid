@@ -1,84 +1,36 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.view.View;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class wu8 extends d6 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ zu8 b;
+public final class wu8 extends TextView implements tqb {
+    public final /* synthetic */ ProfileActivity a;
 
-    public wu8(zu8 zu8Var, String str) {
-        this.b = zu8Var;
-        this.a = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wu8(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.a = profileActivity;
+        updateColors();
     }
 
-    @Override // d6
-    public final void b(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        zu8 zu8Var = this.b;
-        long j = zu8Var.h;
-        long j2 = zu8Var.f;
-        String str = this.a;
-        if (i == -1) {
-            if (!zu8Var.n && zu8Var.r) {
-                i8 = ((e) zu8Var).currentAccount;
-                uc7.s1(i8).X3.edit().putInt("notify2_" + str, 0).apply();
-            }
-        } else if (i == 1) {
-            i2 = ((e) zu8Var).currentAccount;
-            SharedPreferences sharedPreferences = uc7.s1(i2).X3;
-            SharedPreferences.Editor edit = sharedPreferences.edit();
-            edit.putBoolean("custom_" + str, true);
-            i3 = ((e) zu8Var).currentAccount;
-            TLRPC.Dialog dialog = (TLRPC.Dialog) uc7.s1(i3).R.f(j2);
-            if (zu8Var.r) {
-                edit.putInt("notify2_" + str, 0);
-                if (j == 0) {
-                    i7 = ((e) zu8Var).currentAccount;
-                    kf7.a0(i7).G1(j2, 0L);
-                    if (dialog != null) {
-                        dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
-                    }
-                }
-            } else {
-                edit.putInt("notify2_" + str, 2);
-                if (j == 0) {
-                    i4 = ((e) zu8Var).currentAccount;
-                    ip7.n(i4).N(j2);
-                    i5 = ((e) zu8Var).currentAccount;
-                    kf7.a0(i5).G1(j2, 1L);
-                    if (dialog != null) {
-                        TLRPC.TL_peerNotifySettings tL_peerNotifySettings = new TLRPC.TL_peerNotifySettings();
-                        dialog.notify_settings = tL_peerNotifySettings;
-                        tL_peerNotifySettings.mute_until = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                    }
-                }
-            }
-            edit.apply();
-            i6 = ((e) zu8Var).currentAccount;
-            ip7.n(i6).c0(zu8Var.f, zu8Var.h, true);
-            if (zu8Var.s != null) {
-                vp7 vp7Var = new vp7();
-                vp7Var.d = j2;
-                vp7Var.b = true;
-                int g = qu6.g("notify2_", str, sharedPreferences, 0);
-                vp7Var.c = g;
-                if (g != 0) {
-                    vp7Var.a = qu6.g("notifyuntil_", str, sharedPreferences, 0);
-                }
-                zu8Var.s.i(vp7Var);
-            }
-        }
-        zu8Var.finishFragment();
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(brb.G6));
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // tqb
+    public final void updateColors() {
+        setTextColor(brb.v0(brb.G6, this.a.A0));
     }
 }

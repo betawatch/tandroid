@@ -1,45 +1,28 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lt9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nt9 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class lt9 implements ju9 {
+    public final /* synthetic */ wt9 a;
 
-    public /* synthetic */ lt9(nt9 nt9Var, byte b) {
-        this.a = b;
-        this.b = nt9Var;
+    public lt9(wt9 wt9Var) {
+        this.a = wt9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nt9 nt9Var = this.b;
-        switch (b) {
-            case 0:
-                nt9Var.o = false;
-                nt9Var.l = false;
-                break;
-            case 1:
-                nt9Var.o = false;
-                break;
-            case 2:
-                nt9Var.k();
-                break;
-            case 3:
-                nt9Var.g(false);
-                break;
-            default:
-                if (!nt9Var.o) {
-                    nt9Var.o = true;
-                    ArrayList arrayList = new ArrayList(nt9Var.j);
-                    kf7 a0 = kf7.a0(nt9Var.a);
-                    a0.a.c(new jr9((Object) nt9Var, (Object) a0, (Object) arrayList, (byte) 1));
-                    break;
-                }
-                break;
-        }
+    @Override // ju9
+    public final void a(int i, int i2) {
+        hm.c3(new iu(this, i / i2, (byte) 4));
+    }
+
+    @Override // ju9
+    public final boolean b() {
+        return true;
+    }
+
+    @Override // ju9
+    public final Surface getSurface() {
+        return this.a.r0;
     }
 }

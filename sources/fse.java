@@ -1,80 +1,15 @@
 // default package
 
-import java.util.List;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class fse {
-    public static void a(heb hebVar, int i, ot2 ot2Var) {
-        long i2 = hebVar.i(i);
-        List l = hebVar.l(i2);
-        if (l.isEmpty()) {
-            return;
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        if (i == hebVar.q() - 1) {
-            grb.g();
-            return;
-        }
-        long i3 = hebVar.i(i + 1) - hebVar.i(i);
-        if (i3 > 0) {
-            ot2Var.accept(new p43(i2, i3, l));
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0059 A[LOOP:0: B:14:0x0053->B:16:0x0059, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0063  */
-    /* JADX WARN: Removed duplicated region for block: B:31:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void b(heb hebVar, qeb qebVar, ot2 ot2Var) {
-        int b;
-        boolean z;
-        int i;
-        long j = qebVar.a;
-        if (j == -9223372036854775807L) {
-            b = 0;
-        } else {
-            b = hebVar.b(j);
-            if (b == -1) {
-                b = hebVar.q();
-            }
-            if (b > 0 && hebVar.i(b - 1) == j) {
-                b--;
-            }
-        }
-        if (j != -9223372036854775807L && b < hebVar.q()) {
-            List l = hebVar.l(j);
-            long i2 = hebVar.i(b);
-            if (!l.isEmpty()) {
-                long j2 = qebVar.a;
-                if (j2 < i2) {
-                    ot2Var.accept(new p43(j2, i2 - j2, l));
-                    z = true;
-                    for (i = b; i < hebVar.q(); i++) {
-                        a(hebVar, i, ot2Var);
-                    }
-                    if (qebVar.b) {
-                        return;
-                    }
-                    if (z) {
-                        b--;
-                    }
-                    for (int i3 = 0; i3 < b; i3++) {
-                        a(hebVar, i3, ot2Var);
-                    }
-                    if (z) {
-                        ot2Var.accept(new p43(hebVar.i(b), j - hebVar.i(b), hebVar.l(j)));
-                        return;
-                    }
-                    return;
-                }
-            }
-        }
-        z = false;
-        while (i < hebVar.q()) {
-        }
-        if (qebVar.b) {
-        }
+        return null;
     }
 }

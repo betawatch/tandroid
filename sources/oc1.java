@@ -1,63 +1,33 @@
 // default package
 
-import androidx.car.app.g;
-import androidx.car.app.media.OpenMicrophoneResponse;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class oc1 {
-    public static final int AUDIO_CONTENT_BUFFER_SIZE = 512;
-    public static final String AUDIO_CONTENT_MIME = "audio/l16";
-    public static final int AUDIO_CONTENT_SAMPLING_RATE = 16000;
-    private static final int RECORDSTATE_RECORDING = 1;
-    private static final int RECORDSTATE_REMOTE_CLOSED = 2;
-    private static final int RECORDSTATE_STOPPED = 0;
-    private final g mCarContext;
-    private OpenMicrophoneResponse mOpenMicrophoneResponse;
-    private int mRecordingState = 0;
-    private final Object mRecordingStateLock = new Object();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class oc1 extends ImageView {
+    public final float a;
+    public final v51 b;
 
-    public static oc1 create(g gVar) {
-        throw null;
+    public oc1(Context context) {
+        super(context);
+        this.b = new v51(this);
+        this.a = 0.2f;
     }
 
-    public int read(byte[] bArr, int i, int i2) {
-        synchronized (this.mRecordingStateLock) {
-            int i3 = this.mRecordingState;
-            if (i3 == 0) {
-                throw new IllegalStateException("Called read before calling startRecording or after calling stopRecording");
-            }
-            if (i3 != 2) {
-                return readInternal(bArr, i, i2);
-            }
-            return -1;
-        }
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        float a = this.b.a(this.a);
+        canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
     }
 
-    public abstract int readInternal(byte[] bArr, int i, int i2);
-
-    public void startRecording() {
-        synchronized (this.mRecordingStateLock) {
-            if (this.mRecordingState == 0) {
-                throw null;
-            }
-            throw new IllegalStateException("Cannot start recording if it has started and not been stopped");
-        }
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.b.c(z);
     }
-
-    public void stopRecording() {
-        synchronized (this.mRecordingStateLock) {
-            OpenMicrophoneResponse openMicrophoneResponse = this.mOpenMicrophoneResponse;
-            if (openMicrophoneResponse != null) {
-                if (this.mRecordingState != 2) {
-                    openMicrophoneResponse.getCarAudioCallback().onStopRecording();
-                }
-                this.mOpenMicrophoneResponse = null;
-            }
-            stopRecordingInternal();
-            this.mRecordingState = 0;
-        }
-    }
-
-    public abstract void stopRecordingInternal();
 }

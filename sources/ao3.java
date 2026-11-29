@@ -1,49 +1,42 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.ui.Dictation.DictationLid;
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.d;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ao3 implements Runnable {
+public final /* synthetic */ class ao3 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ co3 b;
+    public final /* synthetic */ io3 b;
 
-    public /* synthetic */ ao3(co3 co3Var, byte b) {
+    public /* synthetic */ ao3(io3 io3Var, byte b) {
         this.a = b;
-        this.b = co3Var;
+        this.b = io3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        io3 io3Var = this.b;
+        switch (b) {
             case 0:
-                co3 co3Var = this.b;
-                if (!co3Var.h && !co3Var.g) {
-                    co3Var.e.postDelayed(this, 700L);
-                    if (!co3Var.r && DictationLid.c != 0) {
-                        int c = co3Var.k.c();
-                        if (c - co3Var.u >= 16000) {
-                            co3Var.u = c;
-                            co3Var.r = true;
-                            byte[] b = co3Var.k.b(0, c);
-                            DictationLid.a.execute(new wd3(b, new rx1(this, b, (byte) 14), (byte) 20));
-                            break;
-                        }
-                    }
-                }
+                d dVar = io3Var.f;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ChatActivityEnterView chatActivityEnterView = dVar.a;
+                chatActivityEnterView.A1 = floatValue;
+                chatActivityEnterView.B2();
+                break;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                io3Var.c0 = floatValue2;
+                io3Var.f.e(floatValue2);
                 break;
             default:
-                co3 co3Var2 = this.b;
-                if (!co3Var2.h) {
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    double d = elapsedRealtime - co3Var2.D;
-                    float sin = (((float) Math.sin(d / 90.0d)) * 0.03f) + 0.04f;
-                    if (elapsedRealtime < co3Var2.B) {
-                        sin = (((float) Math.random()) * 0.12f) + (((float) Math.sin(d / 61.0d)) * 0.28f * ((float) Math.sin((d / 173.0d) + 1.3d))) + 0.45f;
-                    }
-                    co3Var2.c.e(Math.max(0.0f, Math.min(1.0f, sin)));
-                    co3Var2.e.postDelayed(this, 50L);
+                io3Var.G0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ru1 ru1Var = io3Var.F0;
+                if (ru1Var != null && !ru1Var.e0()) {
+                    io3Var.F0.c0();
                     break;
                 }
                 break;

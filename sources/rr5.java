@@ -1,127 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class rr5 {
-    public final /* synthetic */ byte a;
+public abstract class rr5 {
+    public fn6 a;
+    public yk6 b;
+    public String c;
+    public int d;
 
-    public /* synthetic */ rr5(byte b) {
-        this.a = b;
+    public final String a(Pattern pattern) {
+        fn6 fn6Var = this.a;
+        fn6Var.g = this.d;
+        String c = fn6Var.c(pattern);
+        this.d = this.a.g;
+        return c;
     }
 
-    public final d05 a(Context context, Looper looper, oxb oxbVar, Object obj, k05 k05Var, l05 l05Var) {
-        byte b = this.a;
-        switch (b) {
-            case 2:
-                Object obj2 = oxbVar.f;
-                Integer num = (Integer) oxbVar.h;
-                Bundle bundle = new Bundle();
-                bundle.putParcelable("com.google.android.gms.signin.internal.clientRequestedAccount", null);
-                if (num != null) {
-                    bundle.putInt("com.google.android.gms.common.internal.ClientSettings.sessionId", num.intValue());
-                }
-                bundle.putBoolean("com.google.android.gms.signin.internal.offlineAccessRequested", false);
-                bundle.putBoolean("com.google.android.gms.signin.internal.idTokenRequested", false);
-                bundle.putString("com.google.android.gms.signin.internal.serverClientId", null);
-                bundle.putBoolean("com.google.android.gms.signin.internal.usePromptModeForAuthCode", true);
-                bundle.putBoolean("com.google.android.gms.signin.internal.forceCodeForRefreshToken", false);
-                bundle.putString("com.google.android.gms.signin.internal.hostedDomain", null);
-                bundle.putString("com.google.android.gms.signin.internal.logSessionId", null);
-                bundle.putBoolean("com.google.android.gms.signin.internal.waitForAccessTokenRefresh", false);
-                return new xka(context, looper, oxbVar, bundle, k05Var, l05Var);
-            case 3:
-                obj.getClass();
-                throw new ClassCastException();
-            case 4:
-            case 5:
-            case 6:
-            case 8:
-            case 11:
-            case 14:
-            case 15:
-            case 17:
-            case 19:
-            default:
-                switch (b) {
-                    case 0:
-                        context.getClass();
-                        looper.getClass();
-                        oxbVar.getClass();
-                        ((vn) obj).getClass();
-                        return new cm5(jn7.W5, k05Var, l05Var, oxbVar, context, looper);
-                    case 1:
-                        context.getClass();
-                        looper.getClass();
-                        oxbVar.getClass();
-                        ((vn) obj).getClass();
-                        return new b5d(429, k05Var, l05Var, oxbVar, context, looper);
-                    case 2:
-                    case 3:
-                    case 7:
-                    case 9:
-                    case 10:
-                    case 12:
-                    case 13:
-                    case 16:
-                    case 18:
-                    default:
-                        throw new UnsupportedOperationException("buildClient must be implemented");
-                    case 4:
-                        return new e8d(jn7.e5, k05Var, l05Var, oxbVar, context, looper);
-                    case 5:
-                        return new f6d(449, k05Var, l05Var, oxbVar, context, looper);
-                    case 6:
-                        return new z7d(context, looper, oxbVar, (jkb) obj, k05Var, l05Var);
-                    case 8:
-                        return new i8d(k05Var, l05Var, oxbVar, context, looper);
-                    case 11:
-                        return new qlf(jn7.J1, k05Var, l05Var, oxbVar, context, looper);
-                    case 14:
-                        return new hsd(k05Var, l05Var, oxbVar, context, looper);
-                    case 15:
-                        return new bbd(19, k05Var, l05Var, oxbVar, context, looper);
-                    case 17:
-                        return new rrd(457, k05Var, l05Var, oxbVar, context, looper);
-                    case 19:
-                        context.getClass();
-                        looper.getClass();
-                        oxbVar.getClass();
-                        ((vn) obj).getClass();
-                        return new q4f(380, k05Var, l05Var, oxbVar, context, looper);
-                }
-            case 7:
-                return new p8d(context, looper, oxbVar, (o8d) obj, k05Var, l05Var);
-            case 9:
-                return new q8d(context, looper, oxbVar, (GoogleSignInOptions) obj, k05Var, l05Var);
-            case 10:
-                return new qre(40, k05Var, l05Var, oxbVar, context, looper);
-            case 12:
-                roc rocVar = (roc) obj;
-                if (rocVar == null) {
-                    rocVar = new roc(new e00());
-                }
-                return new nad(rocVar.a, k05Var, l05Var, oxbVar, context, looper);
-            case 13:
-                gd1 gd1Var = (gd1) obj;
-                xve.i(gd1Var, "Setting the API options is required.");
-                return new bmf(context, looper, oxbVar, gd1Var.a, gd1Var.c, gd1Var.d, k05Var, l05Var);
-            case 16:
-                gd1 gd1Var2 = (gd1) obj;
-                xve.i(gd1Var2, "Setting the API options is required.");
-                return new olf(context, looper, oxbVar, gd1Var2.a, gd1Var2.b, gd1Var2.c, k05Var, l05Var);
-            case 18:
-                return new ape(k05Var, l05Var, oxbVar, context, looper);
-            case 20:
-                return new v9f(jn7.q2, k05Var, l05Var, oxbVar, context, looper);
-            case 21:
-                return new gbd(k05Var, l05Var, oxbVar, context, looper);
-            case 22:
-                return new gcf(jn7.d2, k05Var, l05Var, oxbVar, context, looper);
+    public yk6 b() {
+        String a = a(ub0.e);
+        String str = null;
+        byte b = 1;
+        if (a != null) {
+            String n = ht2.n(1, 1, a);
+            yn5 yn5Var = new yn5("mailto:".concat(n), str, b);
+            yn5Var.b(new rnb(n));
+            return yn5Var;
         }
+        String a2 = a(ub0.f);
+        if (a2 == null) {
+            return null;
+        }
+        String n2 = ht2.n(1, 1, a2);
+        yn5 yn5Var2 = new yn5(n2, str, b);
+        yn5Var2.b(new rnb(n2));
+        return yn5Var2;
+    }
+
+    public char c() {
+        return '<';
+    }
+
+    public final void d() {
+        fn6 fn6Var = this.a;
+        fn6Var.g = this.d;
+        fn6Var.c(fn6.k);
+        this.d = this.a.g;
+    }
+
+    public final rnb e(String str) {
+        this.a.getClass();
+        return new rnb(str);
     }
 }

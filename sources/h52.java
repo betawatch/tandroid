@@ -1,96 +1,70 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ObjectAnimator;
-import android.util.Property;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class h52 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
+public final class h52 implements TextWatcher {
+    public final /* synthetic */ byte a = 0;
+    public boolean b;
+    public final /* synthetic */ TextView c;
 
-    public /* synthetic */ h52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
-        this.a = b;
-        this.b = chatAttachAlertPhotoLayout;
+    public h52(g52 g52Var, TextView textView) {
+        this.c = textView;
+        this.b = TextUtils.isEmpty(g52Var.getText());
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        TextView textView = this.c;
         switch (b) {
             case 0:
-                ImageView imageView = chatAttachAlertPhotoLayout.s0;
-                r52 r52Var = chatAttachAlertPhotoLayout.Q;
-                imageView.setImageResource((r52Var == null || !r52Var.isFrontface()) ? R.drawable.camera_revert2 : R.drawable.camera_revert1);
-                ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) View.SCALE_X, 1.0f).setDuration(100L).start();
-                break;
-            case 1:
-                chatAttachAlertPhotoLayout.n0 = null;
-                break;
-            case 2:
-                chatAttachAlertPhotoLayout.g1.e();
-                chatAttachAlertPhotoLayout.e0 = false;
-                r52 r52Var2 = chatAttachAlertPhotoLayout.Q;
-                if (r52Var2 != null) {
-                    r52Var2.invalidateOutline();
-                    chatAttachAlertPhotoLayout.Q.invalidate();
-                }
-                if (chatAttachAlertPhotoLayout.c0) {
-                    chatAttachAlertPhotoLayout.b.W3.V();
-                }
-                r52 r52Var3 = chatAttachAlertPhotoLayout.Q;
-                if (r52Var3 != null) {
-                    r52Var3.setSystemUiVisibility(1028);
-                }
-                i52 i52Var = chatAttachAlertPhotoLayout.F;
-                if (i52Var != null) {
-                    i52Var.invalidate();
+                boolean isEmpty = TextUtils.isEmpty(editable);
+                if (isEmpty != this.b) {
+                    this.b = isEmpty;
+                    textView.setText(nd6.M0(isEmpty ? 2131746016 : 2131754479, null));
                     break;
                 }
                 break;
             default:
-                r3d r3dVar = chatAttachAlertPhotoLayout.m0;
-                chatAttachAlertPhotoLayout.g1.e();
-                chatAttachAlertPhotoLayout.j1 = false;
-                chatAttachAlertPhotoLayout.setAlertKeepScreenOn(false);
-                chatAttachAlertPhotoLayout.setCameraOpenProgress(0.0f);
-                chatAttachAlertPhotoLayout.e0 = false;
-                i52 i52Var2 = chatAttachAlertPhotoLayout.F;
-                if (i52Var2 != null) {
-                    i52Var2.invalidate();
-                }
-                r52 r52Var4 = chatAttachAlertPhotoLayout.Q;
-                if (r52Var4 != null) {
-                    r52Var4.invalidateOutline();
-                    chatAttachAlertPhotoLayout.Q.invalidate();
-                }
-                chatAttachAlertPhotoLayout.c0 = false;
-                zc zcVar = chatAttachAlertPhotoLayout.k0;
-                if (zcVar != null) {
-                    zcVar.setVisibility(8);
-                }
-                if (r3dVar != null) {
-                    r3dVar.setVisibility(8);
-                    r3dVar.setTag(null);
-                }
-                i52 i52Var3 = chatAttachAlertPhotoLayout.r;
-                if (i52Var3 != null) {
-                    i52Var3.setVisibility(8);
-                }
-                r52 r52Var5 = chatAttachAlertPhotoLayout.Q;
-                if (r52Var5 != null) {
-                    r52Var5.setFpsLimit(30);
-                    chatAttachAlertPhotoLayout.Q.setSystemUiVisibility(1024);
+                boolean isEmpty2 = TextUtils.isEmpty(editable);
+                if (isEmpty2 != this.b) {
+                    this.b = isEmpty2;
+                    textView.setText(nd6.M0(isEmpty2 ? 2131746016 : 2131754479, null));
                     break;
                 }
                 break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public h52(g52 g52Var, TextView textView, byte b) {
+        this.c = textView;
+        this.b = TextUtils.isEmpty(g52Var.getText());
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

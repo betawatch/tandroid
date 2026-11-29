@@ -1,121 +1,216 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ix1 extends b8a {
-    public final /* synthetic */ ChatActivityEnterView H;
+public final /* synthetic */ class ix1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ix1(ChatActivityEnterView chatActivityEnterView, final Context context, final zu1 zu1Var, uc7 uc7Var, final boolean z, TLRPC.Peer peer, TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers, final ie ieVar, vnb vnbVar) {
-        super(context);
-        this.H = chatActivityEnterView;
-        this.b = true;
-        this.c = (short) 150;
-        this.f = -1L;
-        this.j = new pn(null);
-        e();
-        this.z = new ArrayList();
-        this.G = new ArrayList();
-        this.r = peer;
-        this.s = tL_channels_sendAsPeers;
-        d26 d26Var = new d26((byte) 22, context, this);
-        this.t = d26Var;
-        d26Var.setLayoutParams(tre.c(-2.0f, -2));
-        setContentView(d26Var);
-        setWidth(-2);
-        setHeight(-2);
-        setBackgroundDrawable(null);
-        Drawable mutate = context.getDrawable(R.drawable.popup_fixed_alert4).mutate();
-        yob.x(d26Var, mutate, aob.G8, vnbVar, PorterDuff.Mode.MULTIPLY);
-        d26Var.setBackground(mutate);
-        Rect rect = new Rect();
-        mutate.getPadding(rect);
-        d26Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        int width = (int) ((zu1Var == null ? hl.q.x : zu1Var.m1.getWidth()) * 0.75f);
-        v7a v7aVar = new v7a(context, width, hl.L(450.0f));
-        this.o = v7aVar;
-        v7aVar.setOrientation(1);
-        TextView textView = new TextView(context);
-        this.p = textView;
-        yob.X(textView, aob.m5, vnbVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setText(ob6.M0(2131745328, null));
-        textView.setTypeface(hl.o(), 1);
-        int L = hl.L(18.0f);
-        textView.setPadding(L, hl.L(12.0f), L, hl.L(12.0f));
-        v7aVar.addView(textView);
-        FrameLayout frameLayout = new FrameLayout(context);
-        final ArrayList<TLRPC.TL_sendAsPeer> arrayList = tL_channels_sendAsPeers.peers;
-        d79 d79Var = new d79(context, null);
-        this.v = d79Var;
-        x46 x46Var = new x46();
-        this.w = x46Var;
-        d79Var.setLayoutManager(x46Var);
-        d79Var.setAdapter(new w7a(vnbVar, arrayList, uc7Var, width, peer));
-        d79Var.j(new x7a(this));
-        d79Var.setOnItemClickListener(new r69(arrayList, context, zu1Var, z, ieVar) { // from class: u7a
-            public final /* synthetic */ List b;
-            public final /* synthetic */ Context c;
-            public final /* synthetic */ zu1 d;
-            public final /* synthetic */ ie e;
-
-            {
-                this.e = ieVar;
-            }
-
-            @Override // r69
-            public final void e(int i, View view) {
-                ix1.this.k(this.b, this.c, this.d, this.e, view, i);
-            }
-        });
-        d79Var.setOverScrollMode(2);
-        frameLayout.addView(d79Var);
-        View view = new View(context);
-        this.u = view;
-        Drawable drawable = context.getDrawable(R.drawable.header_shadow);
-        drawable.setAlpha(jn7.i2);
-        view.setBackground(drawable);
-        view.setAlpha(0.0f);
-        frameLayout.addView(view, tre.c(4.0f, -1));
-        v7aVar.addView(frameLayout, tre.c(-2.0f, -1));
-        d26Var.addView(v7aVar);
+    public /* synthetic */ ix1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
-    @Override // b8a, n8, android.widget.PopupWindow
-    public final void dismiss() {
-        ArrayList arrayList = this.z;
-        ChatActivityEnterView chatActivityEnterView = this.H;
-        if (chatActivityEnterView.r0 != this) {
-            super.dismiss();
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                int i = ChatActivityEnterView.f8;
+                chatActivityEnterView.P2();
+                break;
+            case 1:
+                int i2 = ChatActivityEnterView.f8;
+                xz1 xz1Var = chatActivityEnterView.O3;
+                if (xz1Var != null) {
+                    xz1Var.o(0.0f);
+                }
+                chatActivityEnterView.requestLayout();
+                break;
+            case 2:
+            case 24:
+                chatActivityEnterView.u2();
+                break;
+            case 3:
+                int i3 = ChatActivityEnterView.f8;
+                hm.B2(chatActivityEnterView.O);
+                break;
+            case 4:
+                int i4 = ChatActivityEnterView.f8;
+                if (!chatActivityEnterView.Y2 && !chatActivityEnterView.N2 && chatActivityEnterView.Q3 != null) {
+                    chatActivityEnterView.E0().u();
+                    break;
+                }
+                break;
+            case 5:
+                int i5 = ChatActivityEnterView.f8;
+                chatActivityEnterView.a4 = false;
+                chatActivityEnterView.r1();
+                break;
+            case 6:
+                int i6 = ChatActivityEnterView.f8;
+                d41.b0(chatActivityEnterView.E3).T(nd6.M0(2131752660, null)).j();
+                break;
+            case 7:
+                int i7 = ChatActivityEnterView.f8;
+                if (chatActivityEnterView.s7 != 0 && !chatActivityEnterView.x1()) {
+                    chatActivityEnterView.P(true);
+                    break;
+                }
+                break;
+            case 8:
+                int i8 = ChatActivityEnterView.f8;
+                ty1 ty1Var = chatActivityEnterView.F0;
+                if (ty1Var != null) {
+                    ty1Var.setText("");
+                    break;
+                }
+                break;
+            case 9:
+                int i9 = ChatActivityEnterView.f8;
+                ty1 ty1Var2 = chatActivityEnterView.F0;
+                if (ty1Var2 != null) {
+                    ty1Var2.setText("");
+                }
+                chatActivityEnterView.P(true);
+                break;
+            case 10:
+                int i10 = ChatActivityEnterView.f8;
+                zv1 zv1Var = chatActivityEnterView.E3;
+                if (zv1Var == null || zv1Var.isLastFragment()) {
+                    chatActivityEnterView.U();
+                }
+                chatActivityEnterView.i7 = null;
+                break;
+            case 11:
+                int i11 = ChatActivityEnterView.f8;
+                r87 r87Var = chatActivityEnterView.M0;
+                if (r87Var != null) {
+                    r87Var.f(false);
+                    chatActivityEnterView.M0 = null;
+                }
+                hm.d3(new ow1(chatActivityEnterView, b2), 120L);
+                break;
+            case 12:
+                int i12 = ChatActivityEnterView.f8;
+                jk.J(chatActivityEnterView.D3, chatActivityEnterView.E3.a(), new gy1(chatActivityEnterView), chatActivityEnterView.K4);
+                break;
+            case 13:
+                int i13 = ChatActivityEnterView.f8;
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                chatActivityEnterView2.H1(true, 2147483646, 0, 0L, true);
+                r87 r87Var2 = chatActivityEnterView2.M0;
+                if (r87Var2 != null) {
+                    r87Var2.f(false);
+                    chatActivityEnterView2.M0 = null;
+                    break;
+                }
+                break;
+            case 14:
+                int i14 = ChatActivityEnterView.f8;
+                r87 r87Var3 = chatActivityEnterView.M0;
+                if (r87Var3 != null) {
+                    r87Var3.f(false);
+                    chatActivityEnterView.M0 = null;
+                }
+                hm.d3(new ow1(chatActivityEnterView, (byte) 5), 600L);
+                break;
+            case 15:
+                int i15 = ChatActivityEnterView.f8;
+                r87 r87Var4 = chatActivityEnterView.M0;
+                if (r87Var4 != null) {
+                    r87Var4.f(false);
+                    chatActivityEnterView.M0 = null;
+                }
+                gd.e(chatActivityEnterView.R, chatActivityEnterView.l(), null);
+                chatActivityEnterView.u2();
+                hm.d3(new ow1(chatActivityEnterView, (byte) 2), 320L);
+                break;
+            case 16:
+                int i16 = ChatActivityEnterView.f8;
+                zv1 zv1Var2 = chatActivityEnterView.E3;
+                TL_iv.RichMessage richMessage = chatActivityEnterView.t2;
+                if (richMessage != null && chatActivityEnterView.F0 != null && zv1Var2 != null) {
+                    ye7.t1(chatActivityEnterView.R);
+                    boolean z = f21.a;
+                    qj9 qj9Var = new qj9(richMessage);
+                    qj9Var.e = true;
+                    qj9Var.setResourceProvider(chatActivityEnterView.K4);
+                    qj9Var.K = zv1Var2;
+                    qj9Var.s = zv1Var2.U;
+                    qj9Var.w = zv1Var2.a0;
+                    qj9Var.M = new ix1(chatActivityEnterView, (byte) 22);
+                    qj9Var.L = new ix1(chatActivityEnterView, (byte) 23);
+                    zv1Var2.presentFragment(qj9Var);
+                    break;
+                }
+                break;
+            case 17:
+                int i17 = ChatActivityEnterView.f8;
+                zv1 zv1Var3 = chatActivityEnterView.E3;
+                if (zv1Var3 != null) {
+                    zv1Var3.showDialog(new jn8((e) zv1Var3, 43, true));
+                    break;
+                }
+                break;
+            case 18:
+                int i18 = ChatActivityEnterView.f8;
+                if (!chatActivityEnterView.N2 && !chatActivityEnterView.u3) {
+                    chatActivityEnterView.P(true);
+                    break;
+                }
+                break;
+            case 19:
+                int i19 = ChatActivityEnterView.f8;
+                chatActivityEnterView.p2(true, true);
+                chatActivityEnterView.W = null;
+                break;
+            case 20:
+                int i20 = ChatActivityEnterView.f8;
+                chatActivityEnterView.u1();
+                break;
+            case 21:
+                int i21 = ChatActivityEnterView.f8;
+                chatActivityEnterView.A0(false);
+                break;
+            case 22:
+                int i22 = ChatActivityEnterView.f8;
+                ty1 ty1Var3 = chatActivityEnterView.F0;
+                if (ty1Var3 != null) {
+                    ty1Var3.setText("");
+                    break;
+                }
+                break;
+            case 23:
+                int i23 = ChatActivityEnterView.f8;
+                ty1 ty1Var4 = chatActivityEnterView.F0;
+                if (ty1Var4 != null) {
+                    ty1Var4.setText("");
+                }
+                chatActivityEnterView.P(true);
+                break;
+            case 25:
+                int i24 = ChatActivityEnterView.f8;
+                chatActivityEnterView.removeView(chatActivityEnterView.M);
+                break;
+            case 26:
+                int i25 = ChatActivityEnterView.f8;
+                chatActivityEnterView.H();
+                break;
+            case 27:
+                int i26 = ChatActivityEnterView.f8;
+                chatActivityEnterView.m();
+                break;
+            default:
+                int i27 = ChatActivityEnterView.f8;
+                chatActivityEnterView.t0();
+                break;
         }
-        chatActivityEnterView.r0 = null;
-        int i = 0;
-        if (!this.q) {
-            l(new vpa[0]);
-            chatActivityEnterView.q0.a(true, true, 0.0f);
-            return;
-        }
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((vpa) obj).d();
-        }
-        arrayList.clear();
-        super.dismiss();
     }
 }

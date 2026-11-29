@@ -1,12 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class l29 {
-    public static final s3 a;
+import org.telegram.tgnet.TLRPC;
 
-    static {
-        Integer num = su5.a;
-        a = (num == null || num.intValue() >= 34) ? new lf8() : new w84();
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class l29 {
+    public TLRPC.ShareTheme a;
+    public long b;
 }

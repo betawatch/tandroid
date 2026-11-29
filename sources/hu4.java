@@ -1,58 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class hu4 implements Cloneable {
-    public final ju4 a;
-    public ju4 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public hu4(ju4 ju4Var) {
-        this.a = ju4Var;
-        if (ju4Var.g()) {
-            lq5.j("Default instance must be immutable.");
-            throw null;
-        }
-        this.b = ju4Var.i();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class hu4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ku4 b;
+
+    public /* synthetic */ hu4(ku4 ku4Var, byte b) {
+        this.a = b;
+        this.b = ku4Var;
     }
 
-    public final ju4 a() {
-        ju4 b = b();
-        b.getClass();
-        if (ju4.f(b, true)) {
-            return b;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ku4 ku4Var = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                ku4Var.b.d = 0.0f;
+                ku4Var.e0 = null;
+                ku4Var.j(ku4Var.M);
+                break;
+            case 1:
+                super.onAnimationEnd(animator);
+                ku4Var.b.d = 0.0f;
+                ku4Var.e0 = null;
+                ku4Var.j(ku4Var.M);
+                break;
+            case 2:
+                super.onAnimationEnd(animator);
+                ku4Var.b.d = 0.0f;
+                ku4Var.e0 = null;
+                ku4Var.j(ku4Var.M);
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                ku4Var.b.d = 0.0f;
+                ku4Var.e0 = null;
+                ku4Var.j(ku4Var.M);
+                break;
         }
-        throw new f9c();
-    }
-
-    public final ju4 b() {
-        boolean g = this.b.g();
-        ju4 ju4Var = this.b;
-        if (!g) {
-            return ju4Var;
-        }
-        ju4Var.getClass();
-        ow8 ow8Var = ow8.c;
-        ow8Var.getClass();
-        ow8Var.a(ju4Var.getClass()).c(ju4Var);
-        ju4Var.h();
-        return this.b;
-    }
-
-    public final void c() {
-        if (this.b.g()) {
-            return;
-        }
-        ju4 i = this.a.i();
-        ju4 ju4Var = this.b;
-        ow8 ow8Var = ow8.c;
-        ow8Var.getClass();
-        ow8Var.a(i.getClass()).b(i, ju4Var);
-        this.b = i;
-    }
-
-    public final Object clone() {
-        hu4 hu4Var = (hu4) this.a.c(5);
-        hu4Var.b = b();
-        return hu4Var;
     }
 }

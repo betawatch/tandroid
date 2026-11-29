@@ -1,40 +1,20 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class wn5 extends yc8 {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ zn5 b;
-
-    public wn5(zn5 zn5Var, ArrayList arrayList) {
-        this.b = zn5Var;
-        this.a = arrayList;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class wn5 extends w15 {
+    @Override // ih0
+    public final da4[] f() {
+        return pmd.c;
     }
 
-    @Override // yc8, ed8
-    public final void L(int i, oec oecVar, boolean z, int i2, int i3, boolean z2) {
-        this.b.s((no6) this.a.get(0));
+    @Override // ih0
+    public final boolean p() {
+        return true;
     }
 
-    @Override // yc8, ed8
-    public final fd8 M(r47 r47Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        yn5 yn5Var = this.b.b;
-        if (yn5Var == null) {
-            return null;
-        }
-        return yn5Var.getCloseIntoObject();
-    }
-
-    @Override // yc8, ed8
-    public final boolean T() {
-        return false;
-    }
-
-    @Override // yc8, ed8
-    public final boolean y() {
-        return false;
+    @Override // ih0
+    public final boolean x() {
+        return true;
     }
 }

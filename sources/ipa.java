@@ -1,78 +1,54 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Path;
-import android.text.Layout;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Stack;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ipa extends wq5 {
+    public final transient Object d;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ipa extends Path {
-    public final /* synthetic */ View a;
-    public final /* synthetic */ Layout b;
-    public final /* synthetic */ Stack c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ ArrayList g;
-
-    public ipa(View view, Layout layout, Stack stack, ArrayList arrayList, int i, int i2, ArrayList arrayList2) {
-        this.a = view;
-        this.b = layout;
-        this.c = stack;
-        this.d = arrayList;
-        this.e = i;
-        this.f = i2;
-        this.g = arrayList2;
+    public ipa(Object obj) {
+        obj.getClass();
+        this.d = obj;
     }
 
-    @Override // android.graphics.Path
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        Stack stack = this.c;
-        int i = 0;
-        npa npaVar = (stack == null || stack.isEmpty()) ? new npa() : (npa) stack.remove(0);
-        npaVar.y = false;
-        ArrayList arrayList = this.g;
-        if (arrayList != null) {
-            float f5 = (f2 + f4) / 2.0f;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                n19 n19Var = (n19) arrayList.get(i);
-                if (f5 >= n19Var.b && f5 <= n19Var.c) {
-                    npaVar.y = true;
-                    break;
-                }
-                i++;
-            }
-        }
-        npaVar.n = -1.0f;
-        ValueAnimator valueAnimator = npaVar.r;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        npaVar.p = true;
-        int max = (int) Math.max(f, this.e);
-        int i2 = (int) f2;
-        int i3 = this.f;
-        npaVar.setBounds(max, i2, (int) Math.min(f3, i3 <= 0 ? 2.1474836E9f : i3), (int) f4);
-        npaVar.h(this.b.getPaint().getColor());
-        npaVar.t = dt3.c;
-        int width = npaVar.getBounds().width() / hl.L(6.0f);
-        byte b = npa.B;
-        int b2 = ete.b(width * b, b, npa.A);
-        Stack stack2 = npaVar.c;
-        npaVar.d = b2;
-        while (npaVar.h.size() + stack2.size() < b2) {
-            stack2.push(new jpa());
-        }
-        View view = this.a;
-        if (view != null) {
-            npaVar.i = view;
-        }
-        this.d.add(npaVar);
+    @Override // eq5, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.d.equals(obj);
+    }
+
+    @Override // wq5, eq5
+    public final kq5 h() {
+        return kq5.u(this.d);
+    }
+
+    @Override // wq5, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.d.hashCode();
+    }
+
+    @Override // eq5
+    public final int i(int i, Object[] objArr) {
+        objArr[i] = this.d;
+        return i + 1;
+    }
+
+    @Override // eq5
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final xcc iterator() {
+        return new mw5(this.d);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return "[" + this.d.toString() + ']';
     }
 }

@@ -1,30 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ii7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qi7 b;
+public final class ii7 {
+    public final char a;
+    public final int b;
+    public final ii7 c;
+    public final int d;
 
-    public /* synthetic */ ii7(qi7 qi7Var, byte b) {
-        this.a = b;
-        this.b = qi7Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qi7 qi7Var = this.b;
-        switch (b) {
-            case 0:
-                qi7Var.dismiss();
-                break;
-            case 1:
-                qi7Var.c1(true, false);
-                break;
-            default:
-                qi7Var.c1(true, false);
-                break;
-        }
+    public ii7(char c, gu3 gu3Var, int i, ii7 ii7Var) {
+        char c2 = c == 65535 ? (char) 1000 : c;
+        this.a = c2;
+        this.b = i;
+        this.c = ii7Var;
+        int length = c2 == 1000 ? 1 : String.valueOf(c).getBytes(gu3Var.a[i].charset()).length;
+        length = (ii7Var == null ? 0 : ii7Var.b) != i ? length + 3 : length;
+        this.d = ii7Var != null ? length + ii7Var.d : length;
     }
 }

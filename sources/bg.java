@@ -1,153 +1,91 @@
 // default package
 
-import android.util.Log;
-import android.window.OnBackInvokedDispatcher;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.io.IOException;
-import java.util.Calendar;
-import java.util.ConcurrentModificationException;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bg implements dq7, fd, fq7, qd3, nu4, OnSuccessListener {
+public final /* synthetic */ class bg implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ie[] c;
+    public final /* synthetic */ View d;
+    public final /* synthetic */ EditTextBoldCursor e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ bg(tj tjVar) {
-        this.a = (byte) 19;
-    }
-
-    public static /* bridge */ /* synthetic */ OnBackInvokedDispatcher a(Object obj) {
-        return (OnBackInvokedDispatcher) obj;
-    }
-
-    public static /* synthetic */ void b() {
-        throw new ConcurrentModificationException();
-    }
-
-    public static /* synthetic */ void e(Object obj, String str) {
-        throw new IOException(str + obj);
-    }
-
-    @Override // dq7
-    public final String c(int i) {
-        switch (this.a) {
-            case 1:
-                if (i != 0) {
-                    Calendar calendar = Calendar.getInstance();
-                    int i2 = calendar.get(1);
-                    calendar.add(6, i);
-                    long timeInMillis = calendar.getTimeInMillis();
-                    if (calendar.get(1) != i2) {
-                        break;
-                    } else {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-            case 4:
-                if (i != 0) {
-                    Calendar calendar2 = Calendar.getInstance();
-                    int i3 = calendar2.get(1);
-                    calendar2.add(6, i);
-                    long timeInMillis2 = calendar2.getTimeInMillis();
-                    if (calendar2.get(1) != i3) {
-                        break;
-                    } else if (i >= 7) {
-                        break;
-                    } else {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-            case 8:
-                if (i != 0) {
-                    if (i >= 1 && i < 16) {
-                        break;
-                    } else if (i != 16) {
-                        if (i != 17) {
-                            if (i != 18) {
-                                if (i != 19) {
-                                    if (i == 20) {
-                                        break;
-                                    }
-                                } else {
-                                    break;
-                                }
-                            } else {
-                                break;
-                            }
-                        } else {
-                            break;
-                        }
-                    } else {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-            case 9:
-                boolean z = ob6.c0;
-                String format = String.format("%02d", Integer.valueOf((i % 12 != 0 || z) ? i % (z ? 24 : 12) : 12));
-                if (i >= 24) {
-                    break;
-                }
-                break;
-            case 12:
-                switch (i) {
-                }
-        }
-        return String.format("%02d", Integer.valueOf(i));
-    }
-
-    @Override // qd3
-    public final void f(vw8 vw8Var) {
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", "AnalyticsConnector now available.", null);
-        }
-        vw8Var.get().getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // nu4
-    public final Object h(Object obj) {
-        Integer num = (Integer) obj;
-        switch (this.a) {
-            case 22:
-                return "%s";
-            default:
-                return "%" + (num.intValue() + 1) + "$s";
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        boolean z = f11.a;
-        cc4.b("sms listener registered");
-    }
-
-    @Override // fd
-    public final void w(id idVar, int i) {
-        switch (this.a) {
-            case 7:
-                idVar.dismiss();
-                break;
-            case 17:
-                idVar.dismiss();
-                break;
-            default:
-                idVar.dismiss();
-                break;
-        }
-    }
-
-    public /* synthetic */ bg(byte b) {
+    public /* synthetic */ bg(EditTextBoldCursor editTextBoldCursor, int i, Object obj, ie[] ieVarArr, View view, byte b) {
         this.a = b;
+        this.e = editTextBoldCursor;
+        this.b = i;
+        this.f = obj;
+        this.c = ieVarArr;
+        this.d = view;
     }
 
-    @Override // fq7
-    public final void i(hq7 hq7Var, int i) {
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        View view = this.d;
+        ie[] ieVarArr = this.c;
+        Object obj = this.f;
+        int i2 = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.e;
+        switch (b) {
+            case 0:
+                ik ikVar = (ik) editTextBoldCursor;
+                lh7 lh7Var = (lh7) obj;
+                if (i == 6) {
+                    String obj2 = ikVar.getText().toString();
+                    if (obj2.length() > i2) {
+                        hm.z3(ikVar);
+                    } else {
+                        lh7Var.a(obj2);
+                        ie ieVar = ieVarArr[0];
+                        if (ieVar != null) {
+                            ieVar.dismiss();
+                        }
+                        if (view != null) {
+                            view.requestFocus();
+                        }
+                    }
+                    break;
+                }
+                break;
+            default:
+                k51 k51Var = (k51) editTextBoldCursor;
+                TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) obj;
+                if (i == 6) {
+                    String obj3 = k51Var.getText().toString();
+                    if (obj3.length() > 32) {
+                        hm.z3(k51Var);
+                    } else {
+                        r51 d = r51.d(i2);
+                        TL_account.TL_businessChatLink c = d.c(tL_businessChatLink.link);
+                        if (c != null) {
+                            TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
+                            tL_inputBusinessChatLink.message = c.message;
+                            tL_inputBusinessChatLink.entities = c.entities;
+                            tL_inputBusinessChatLink.title = obj3;
+                            d.b(c, tL_inputBusinessChatLink, null);
+                        }
+                        ie ieVar2 = ieVarArr[0];
+                        if (ieVar2 != null) {
+                            ieVar2.dismiss();
+                        }
+                        if (ieVarArr[0] == n51.e) {
+                            n51.e = null;
+                        }
+                        if (view != null) {
+                            view.requestFocus();
+                        }
+                    }
+                    break;
+                }
+                break;
+        }
+        return false;
     }
 }

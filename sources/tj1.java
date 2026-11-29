@@ -1,67 +1,32 @@
 // default package
 
-import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class tj1 implements rj1 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final xy5 d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tj1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.TL_error b;
 
-    public tj1(long j, long j2, boolean z, xy5 xy5Var) {
-        yve.f(j == -9223372036854775807L || j2 == -9223372036854775807L || j <= j2);
-        this.a = j;
-        this.b = j2;
-        this.c = z;
-        this.d = xy5Var;
+    public /* synthetic */ tj1(TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = tL_error;
     }
 
-    @Override // tf7
-    public final ko4 a() {
-        return null;
-    }
-
-    @Override // tf7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.b;
+        switch (b) {
+            case 0:
+                d41.e0(tL_error);
+                break;
+            default:
+                if (tL_error != null) {
+                    d41.e0(tL_error);
+                    break;
+                }
+                break;
         }
-        if (obj == null || tj1.class != obj.getClass()) {
-            return false;
-        }
-        tj1 tj1Var = (tj1) obj;
-        return this.a == tj1Var.a && this.b == tj1Var.b && this.c == tj1Var.c && Objects.equals(this.d, tj1Var.d);
-    }
-
-    public final int hashCode() {
-        int b = (((tse.b(this.b) + ((tse.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
-        xy5 xy5Var = this.d;
-        return b + (xy5Var != null ? xy5Var.hashCode() : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
-        long j = this.a;
-        sb.append(j == -9223372036854775807L ? "UNSET" : Long.valueOf(j));
-        long j2 = this.b;
-        String str = "";
-        sb.append(j2 == -9223372036854775807L ? "" : qu6.n(j2, ", endTimeMs="));
-        sb.append(this.c ? ", hidden" : "");
-        xy5 xy5Var = this.d;
-        if (xy5Var != null) {
-            str = ", title=" + xy5Var;
-        }
-        sb.append(str);
-        return sb.toString();
-    }
-
-    @Override // tf7
-    public final void b(lt6 lt6Var) {
     }
 }

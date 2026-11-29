@@ -1,62 +1,38 @@
 // default package
 
-import android.content.res.Resources;
-import android.os.Build;
-import android.util.Base64;
-import j$.util.Objects;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class m40 implements mfb {
+public final /* synthetic */ class m40 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ nz6 b;
+    public final /* synthetic */ jh5 c;
 
-    public /* synthetic */ m40(byte b) {
+    public /* synthetic */ m40(nz6 nz6Var, jh5 jh5Var, byte b) {
         this.a = b;
+        this.b = nz6Var;
+        this.c = jh5Var;
     }
 
-    @Override // mfb
-    public final Object get() {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jh5 jh5Var = this.c;
+        nz6 nz6Var = this.b;
+        switch (b) {
             case 0:
-                return Boolean.valueOf(Build.VERSION.SDK_INT > 37 && Objects.equals(gcc.J("persist.audio.compressed_offload_implicit_aac"), "false"));
-            case 1:
-                ExecutorService newSingleThreadExecutor = Executors.newSingleThreadExecutor();
-                if (newSingleThreadExecutor instanceof bh7) {
-                    return (bh7) newSingleThreadExecutor;
-                }
-                return newSingleThreadExecutor instanceof ScheduledExecutorService ? new eh7((ScheduledExecutorService) newSingleThreadExecutor) : new bh7(newSingleThreadExecutor);
-            case 2:
-                byte[] bArr = new byte[12];
-                nc3.i.nextBytes(bArr);
-                return Base64.encodeToString(bArr, 10);
-            case 3:
-                return new ec3(new cf0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, o99.h);
-            case 4:
-                String J = gcc.J("ro.vendor.api_level");
-                if (J == null) {
-                    J = "";
-                }
-                return ype.f(J);
-            case 5:
-                Resources system = Resources.getSystem();
-                int i = system.getDisplayMetrics().widthPixels;
-                try {
-                    i = system.getDimensionPixelSize(system.getIdentifier("config_mediaMetadataBitmapMaxSize", "dimen", "android"));
-                } catch (Resources.NotFoundException unused) {
-                }
-                return Integer.valueOf(i);
-            case 6:
-                try {
-                    return Class.forName("androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder");
-                } catch (Exception e) {
-                    vr9.l(e);
-                    return null;
-                }
+                o40 o40Var = (o40) nz6Var.c;
+                String str = ifc.a;
+                mb3 mb3Var = ((q74) o40Var).a.s;
+                uk U = mb3Var.U();
+                mb3Var.V(U, 1032, new lb3(U, jh5Var, (byte) 7));
+                break;
             default:
-                throw new IllegalStateException();
+                o40 o40Var2 = (o40) nz6Var.c;
+                String str2 = ifc.a;
+                mb3 mb3Var2 = ((q74) o40Var2).a.s;
+                uk U2 = mb3Var2.U();
+                mb3Var2.V(U2, 1031, new ib3(U2, jh5Var, (byte) 20));
+                break;
         }
     }
 }

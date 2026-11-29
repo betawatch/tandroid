@@ -1,19 +1,21 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class km5 extends pg7 implements jm5 {
-    public final a94 f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class km5 extends ActionBarLayout {
+    public final /* synthetic */ zg0 z1;
 
-    public km5(qi6 qi6Var, Executor executor, a94 a94Var) {
-        super(qi6Var, executor);
-        this.f = a94Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public km5(Activity activity, zg0 zg0Var) {
+        super(activity, false);
+        this.z1 = zg0Var;
     }
 
-    @Override // yt7
-    public final a94[] a() {
-        return new a94[]{this.f};
+    @Override // org.telegram.ui.ActionBar.ActionBarLayout, qm5
+    public final my0 getBottomSheet() {
+        return ((my0[]) this.z1.b)[0];
     }
 }

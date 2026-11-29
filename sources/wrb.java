@@ -1,30 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class wrb extends asb {
-    @Override // asb
-    public final int b(Object obj) {
-        return -1;
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class wrb {
+    public final int a;
+    public final int b;
+    public final byte c;
+    public final float d;
 
-    @Override // asb
-    public final xrb f(int i, xrb xrbVar, boolean z) {
-        throw new IndexOutOfBoundsException();
-    }
-
-    @Override // asb
-    public final int h() {
-        return 0;
-    }
-
-    @Override // asb
-    public final Object l(int i) {
-        throw new IndexOutOfBoundsException();
-    }
-
-    @Override // asb
-    public final int o() {
-        return 0;
+    /* JADX WARN: Multi-variable type inference failed */
+    public wrb(int i, int i2, float f, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = f;
     }
 }

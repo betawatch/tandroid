@@ -1,27 +1,39 @@
 // default package
 
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class o7d {
-    public final byte a;
+public final class o7d extends n7d {
+    public static final o7d s = new o7d(new Object[0]);
+    public final transient Object[] r;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public o7d(int i) {
-        this.a = i;
+    public o7d(Object[] objArr) {
+        super((byte) 0);
+        this.r = objArr;
     }
 
-    public static Status e(RemoteException remoteException) {
-        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
+    @Override // java.util.List
+    public final Object get(int i) {
+        u6f.a(i, 0);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    public abstract void a(Status status);
+    @Override // n7d, k7d
+    public final int h(Object[] objArr) {
+        System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
+    }
 
-    public abstract void b(RuntimeException runtimeException);
+    @Override // k7d
+    public final Object[] k() {
+        return this.r;
+    }
 
-    public abstract void c(zhc zhcVar, boolean z);
-
-    public abstract void d(l6d l6dVar);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return 0;
+    }
 }

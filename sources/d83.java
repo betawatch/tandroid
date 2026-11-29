@@ -1,26 +1,45 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class d83 extends ax2 {
-    public o83 a;
-    public xj7 b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ o83 d;
-    public int e;
+public final class d83 extends b2 {
+    public final /* synthetic */ byte f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d83(o83 o83Var, ax2 ax2Var) {
-        super(ax2Var);
-        this.d = o83Var;
+    public /* synthetic */ d83(String str, byte b) {
+        super(str);
+        this.f = b;
     }
 
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.e(this);
+    @Override // b2, qz0
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        switch (this.f) {
+            case 1:
+                writableByteChannel.write(d());
+                ByteBuffer allocate = ByteBuffer.allocate(8);
+                mte.f(0, allocate);
+                mte.e(0, allocate);
+                allocate.putInt(this.b.size());
+                writableByteChannel.write((ByteBuffer) allocate.rewind());
+                c(writableByteChannel);
+                break;
+            default:
+                super.getBox(writableByteChannel);
+                break;
+        }
+    }
+
+    @Override // b2, qz0
+    public final long getSize() {
+        switch (this.f) {
+            case 1:
+                long b = b();
+                return 8 + b + (b + 16 >= 4294967296L ? 16 : 8);
+            default:
+                return super.getSize();
+        }
     }
 }

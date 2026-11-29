@@ -1,23 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public interface fu9 {
-    ju4 a();
-
-    void b(Object obj, Object obj2);
-
-    void c(Object obj);
-
-    boolean d(Object obj);
-
-    boolean e(ju4 ju4Var, ju4 ju4Var2);
-
-    int f(ju4 ju4Var);
-
-    void g(Object obj, z8d z8dVar);
-
-    int h(ju4 ju4Var);
-
-    void i(Object obj, cf0 cf0Var, v74 v74Var);
+public final class fu9 extends bq4 {
+    @Override // bq4, y4c
+    public final void g(np4 np4Var) {
+        mp4 a = np4Var.a();
+        a.Q = 0;
+        a.R = 0;
+        a.t = TLObject.FLAG_13;
+        super.g(new np4(a));
+    }
 }

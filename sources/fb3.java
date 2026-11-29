@@ -1,32 +1,6 @@
 // default package
 
-import android.content.Context;
-import com.google.firebase.messaging.FirebaseMessaging;
-import com.google.firebase.messaging.FirebaseMessagingRegistrar;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fb3 implements tq2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i09 b;
-
-    public /* synthetic */ fb3(i09 i09Var, byte b) {
-        this.a = b;
-        this.b = i09Var;
-    }
-
-    @Override // tq2
-    public final Object b0(am2 am2Var) {
-        FirebaseMessaging lambda$getComponents$0;
-        byte b = this.a;
-        i09 i09Var = this.b;
-        switch (b) {
-            case 0:
-                return new hb3((Context) am2Var.a(Context.class), ((ji4) am2Var.a(ji4.class)).d(), am2Var.N(qf5.class), am2Var.d(md3.class), (Executor) am2Var.h(i09Var));
-            default:
-                lambda$getComponents$0 = FirebaseMessagingRegistrar.lambda$getComponents$0(i09Var, am2Var);
-                return lambda$getComponents$0;
-        }
-    }
+public abstract class fb3 extends tg0 {
 }

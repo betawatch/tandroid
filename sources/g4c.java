@@ -1,27 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class g4c implements ez5, dz5 {
-    public final /* synthetic */ a5c a;
-    public final /* synthetic */ r47 b;
-    public final /* synthetic */ v11 c;
-    public final /* synthetic */ zo2 d;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ g4c(a5c a5cVar, r47 r47Var, v11 v11Var, zo2 zo2Var) {
-        this.a = a5cVar;
-        this.b = r47Var;
-        this.c = v11Var;
-        this.d = zo2Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class g4c extends dbc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        dbc.h(new g4c());
     }
 
-    @Override // ez5
-    public final void a(String str) {
-        hl.c3(new uwa(this.a, this.b, str, this.c, this.d, (byte) 8));
+    @Override // dbc
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        h4c h4cVar = (h4c) view;
+        boolean z2 = false;
+        if (ebcVar.s) {
+            h4cVar.f();
+        } else {
+            Object obj = ebcVar.H;
+            if (obj == null) {
+                if (ebcVar.d == -2) {
+                    h4cVar.c();
+                } else {
+                    h4cVar.d((ebcVar.z & 1) != 0, ebcVar.r, ebcVar.e);
+                }
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                boolean z3 = ebcVar.J;
+                long j = ebcVar.y;
+                if (z3) {
+                    h4cVar.b(j, (TLRPC.TL_forumTopic) obj, ebcVar.e);
+                } else {
+                    h4cVar.g(j, (TLRPC.TL_forumTopic) obj, ebcVar.e);
+                }
+            }
+        }
+        h4cVar.M = nwd.a(ebcVar.z, 8) ? hm.L(10.0f) : 0;
+        if (sccVar != null && sccVar.k3 && h4cVar.s) {
+            z2 = true;
+        }
+        h4cVar.setReorder(z2);
     }
 
-    @Override // dz5
-    public final void l(Exception exc) {
-        hl.c3(new kta((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (byte) 16));
+    @Override // dbc
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new h4c(i, wqbVar, context);
     }
 }

@@ -1,35 +1,41 @@
 // default package
 
-import android.os.Build;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class hzb extends v79 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tzb b;
-
-    public /* synthetic */ hzb(tzb tzbVar, byte b) {
-        this.a = b;
-        this.b = tzbVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public enum hzb extends szb {
+    public hzb() {
+        super("AfterDoctypeSystemKeyword", 60);
     }
 
-    @Override // v79
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        tq3 tq3Var;
-        byte b = this.a;
-        tzb tzbVar = this.b;
-        switch (b) {
-            case 0:
-                tzbVar.z0();
-                break;
-            default:
-                if (Build.VERSION.SDK_INT >= 31 && (tq3Var = tzbVar.i1) != null) {
-                    tq3Var.f(i, i2);
-                    tzbVar.y0();
-                    break;
-                }
-                break;
+    @Override // szb
+    public final void c(cxb cxbVar, il1 il1Var) {
+        char d = il1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            cxbVar.c = szb.z0;
+            return;
+        }
+        if (d == '\"') {
+            cxbVar.m(this);
+            cxbVar.c = szb.A0;
+            return;
+        }
+        if (d == '\'') {
+            cxbVar.m(this);
+            cxbVar.c = szb.B0;
+            return;
+        }
+        nxb nxbVar = szb.a;
+        if (d == '>') {
+            cxbVar.m(this);
+            cxbVar.j();
+            cxbVar.c = nxbVar;
+        } else if (d != 65535) {
+            cxbVar.m(this);
+            cxbVar.j();
+        } else {
+            cxbVar.l(this);
+            cxbVar.j();
+            cxbVar.c = nxbVar;
         }
     }
 }

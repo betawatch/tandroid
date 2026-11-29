@@ -1,43 +1,59 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ContactsActivity;
+import java.util.concurrent.ExecutorService;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ju2 extends v79 {
-    public boolean a;
-    public boolean b;
-    public final /* synthetic */ ContactsActivity c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ju2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Runnable b;
 
-    public ju2(ContactsActivity contactsActivity) {
-        this.c = contactsActivity;
+    public /* synthetic */ ju2(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
-    @Override // v79
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i != 1) {
-            this.b = false;
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.lambda$cancelRequest$9(runnable);
+                break;
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                ExecutorService executorService = DictationLid.a;
+                DictationAsr.Q();
+                runnable.run();
+                break;
+            case 3:
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 4:
+                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
+                break;
+            case 5:
+                hm.r(runnable);
+                hm.c3(runnable);
+                break;
+            case 6:
+                hm.r(runnable);
+                hm.c3(runnable);
+                break;
+            default:
+                hm.r(runnable);
+                hm.c3(runnable);
+                break;
         }
-        ContactsActivity contactsActivity = this.c;
-        if (contactsActivity.E && contactsActivity.y) {
-            hl.t1(contactsActivity.getParentActivity().getCurrentFocus());
-        }
-        this.b = true;
-    }
-
-    @Override // v79
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ContactsActivity contactsActivity = this.c;
-        if (contactsActivity.s == null || contactsActivity.E) {
-            return;
-        }
-        boolean z = i2 > 0;
-        if (i2 != 0 && this.a && (z || this.b)) {
-            contactsActivity.w = !z;
-            contactsActivity.e0();
-        }
-        this.a = true;
     }
 }

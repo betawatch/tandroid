@@ -1,57 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class pa0 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final byte e;
-    public final qx6 f;
+    public final Integer a;
+    public final Object b;
+    public final dp8 c;
+    public final jb0 d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pa0(String str, String str2, String str3, String str4, int i, qx6 qx6Var) {
-        if (str == null) {
-            p3d.h("Null appIdentifier");
+    public pa0(Integer num, Object obj, dp8 dp8Var, jb0 jb0Var) {
+        this.a = num;
+        if (obj == null) {
+            w3d.j("Null payload");
             throw null;
         }
-        this.a = str;
-        if (str2 == null) {
-            p3d.h("Null versionCode");
-            throw null;
-        }
-        this.b = str2;
-        if (str3 == null) {
-            p3d.h("Null versionName");
-            throw null;
-        }
-        this.c = str3;
-        if (str4 == null) {
-            p3d.h("Null installUuid");
-            throw null;
-        }
-        this.d = str4;
-        this.e = i;
-        this.f = qx6Var;
+        this.b = obj;
+        this.c = dp8Var;
+        this.d = jb0Var;
+    }
+
+    public static pa0 a(Object obj) {
+        return new pa0(null, obj, dp8.a, null);
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof pa0) {
-            pa0 pa0Var = (pa0) obj;
-            return this.a.equals(pa0Var.a) && this.b.equals(pa0Var.b) && this.c.equals(pa0Var.c) && this.d.equals(pa0Var.d) && this.e == pa0Var.e && this.f == pa0Var.f;
+        if (!(obj instanceof pa0)) {
+            return false;
         }
-        return false;
+        pa0 pa0Var = (pa0) obj;
+        Integer num = pa0Var.a;
+        Integer num2 = this.a;
+        if (num2 == null) {
+            if (num != null) {
+                return false;
+            }
+        } else if (!num2.equals(num)) {
+            return false;
+        }
+        if (!this.b.equals(pa0Var.b) || !this.c.equals(pa0Var.c)) {
+            return false;
+        }
+        jb0 jb0Var = pa0Var.d;
+        jb0 jb0Var2 = this.d;
+        return jb0Var2 == null ? jb0Var == null : jb0Var2.equals(jb0Var);
     }
 
     public final int hashCode() {
-        return ((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e) * 1000003) ^ this.f.hashCode();
+        Integer num = this.a;
+        int hashCode = ((((((num == null ? 0 : num.hashCode()) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
+        jb0 jb0Var = this.d;
+        return (hashCode ^ (jb0Var != null ? jb0Var.hashCode() : 0)) * 1000003;
     }
 
     public final String toString() {
-        return "AppData{appIdentifier=" + this.a + ", versionCode=" + this.b + ", versionName=" + this.c + ", installUuid=" + this.d + ", deliveryMechanism=" + ((int) this.e) + ", developmentPlatformProvider=" + this.f + "}";
+        return "Event{code=" + this.a + ", payload=" + this.b + ", priority=" + this.c + ", productData=" + this.d + ", eventContext=null}";
     }
 }

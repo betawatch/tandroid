@@ -1,58 +1,52 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.BackupAgent;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class d87 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TLObject b;
+    public final /* synthetic */ r87 b;
+    public final /* synthetic */ EditText c;
 
-    public /* synthetic */ d87(TLObject tLObject, byte b) {
+    public /* synthetic */ d87(r87 r87Var, EditText editText, byte b) {
         this.a = b;
-        this.b = tLObject;
+        this.b = r87Var;
+        this.c = editText;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLObject tLObject = this.b;
+        EditText editText = this.c;
+        r87 r87Var = this.b;
         switch (b) {
             case 0:
-                if (tLObject instanceof TLRPC.TL_auth_loggedOut) {
-                    TLRPC.TL_auth_loggedOut tL_auth_loggedOut = (TLRPC.TL_auth_loggedOut) tLObject;
-                    if (tL_auth_loggedOut.future_auth_token != null) {
-                        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens", 0);
-                        int i = sharedPreferences.getInt("count", 0);
-                        SerializedData serializedData = new SerializedData(tL_auth_loggedOut.getObjectSize());
-                        tL_auth_loggedOut.serializeToStream(serializedData);
-                        sharedPreferences.edit().putString(uh9.k(i, "log_out_token_"), Utilities.f(serializedData.toByteArray())).putInt("count", i + 1).apply();
-                        BackupAgent.a();
-                        break;
+                byte b2 = 1;
+                if (!r87Var.t0) {
+                    try {
+                        Window window = r87Var.getWindow();
+                        WindowManager.LayoutParams attributes = window.getAttributes();
+                        attributes.flags &= -131073;
+                        window.setAttributes(attributes);
+                        r87Var.t0 = true;
+                    } catch (Exception e) {
+                        fd4.g(e, true);
                     }
                 }
+                hm.d3(new d87(r87Var, editText, b2), 100L);
                 break;
             default:
-                if (!(tLObject instanceof TLRPC.TL_help_passportConfig)) {
-                    xea.n();
-                    break;
-                } else {
-                    TLRPC.TL_help_passportConfig tL_help_passportConfig = (TLRPC.TL_help_passportConfig) tLObject;
-                    String str = tL_help_passportConfig.countries_langs.data;
-                    int i2 = tL_help_passportConfig.hash;
-                    xea.g0 = null;
-                    xea.f0 = str;
-                    xea.h0 = i2;
-                    xea.x();
-                    xea.n();
+                hm.E3(editText);
+                if (r87Var.W != null) {
+                    r87Var.b(r87Var.r0);
+                    r87Var.X.setScaleX(r87Var.W.getScaleX());
+                    r87Var.X.setScaleY(r87Var.W.getScaleY());
                     break;
                 }
+                break;
         }
     }
 }

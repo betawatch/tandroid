@@ -1,25 +1,38 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class bzb extends lt5 {
-    public final /* synthetic */ long u2;
-    public final /* synthetic */ dzb v2;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bzb(dzb dzbVar, Context context, int i, zh6 zh6Var, long j, e eVar, long j2) {
-        super(context, i, zh6Var, j, eVar, null);
-        this.v2 = dzbVar;
-        this.u2 = j2;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public enum bzb extends szb {
+    public bzb() {
+        super("BeforeDoctypePublicIdentifier", 55);
     }
 
-    @Override // lt5
-    public final boolean N0() {
-        TLRPC.Chat M0 = this.v2.b.getMessagesController().M0(Long.valueOf(this.u2));
-        return M0 != null && xc2.y(3, M0);
+    @Override // szb
+    public final void c(cxb cxbVar, il1 il1Var) {
+        char d = il1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
+        }
+        if (d == '\"') {
+            cxbVar.c = szb.u0;
+            return;
+        }
+        if (d == '\'') {
+            cxbVar.c = szb.v0;
+            return;
+        }
+        nxb nxbVar = szb.a;
+        if (d == '>') {
+            cxbVar.m(this);
+            cxbVar.j();
+            cxbVar.c = nxbVar;
+        } else if (d != 65535) {
+            cxbVar.m(this);
+            cxbVar.c = szb.D0;
+        } else {
+            cxbVar.l(this);
+            cxbVar.j();
+            cxbVar.c = nxbVar;
+        }
     }
 }

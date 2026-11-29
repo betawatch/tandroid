@@ -1,50 +1,27 @@
 // default package
 
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class m7c implements b16, a16 {
+    public final /* synthetic */ b8c a;
+    public final /* synthetic */ s67 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class m7c extends d6 {
-    public final /* synthetic */ o7c a;
-
-    public m7c(o7c o7cVar) {
-        this.a = o7cVar;
+    public /* synthetic */ m7c(b8c b8cVar, s67 s67Var, long j, int i) {
+        this.a = b8cVar;
+        this.b = s67Var;
+        this.c = j;
+        this.d = i;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        wk5 wk5Var;
-        o7c o7cVar = this.a;
-        if (i == -1) {
-            if (o7cVar.H >= 0) {
-                wk5Var = ((e) o7cVar).parentLayout;
-                if (wk5Var.getFragmentStack().size() == 1) {
-                    o7cVar.N0();
-                    return;
-                }
-            }
-            o7cVar.finishFragment();
-            return;
-        }
-        if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(o7cVar.getParentActivity());
-            TL_account.Password password = o7cVar.V;
-            String M0 = (password == null || !password.has_password) ? ob6.M0(2131752559, null) : ob6.M0(2131752567, null);
-            String M02 = ob6.M0(2131752566, null);
-            String M03 = ob6.M0(2131754946, null);
-            id idVar = alertDialog$Builder.a;
-            idVar.U = M0;
-            idVar.S = M02;
-            alertDialog$Builder.j(M03, new ftb(this, (byte) 3));
-            alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-            o7cVar.showDialog(idVar);
-            TextView textView = (TextView) idVar.c(-1);
-            if (textView != null) {
-                yob.X(textView, aob.q7, null);
-            }
-        }
+    @Override // b16
+    public final void a(String str) {
+        hm.c3(new i7c(this.a, str, this.b, this.c, this.d, (byte) 1));
+    }
+
+    @Override // a16
+    public final void n(Exception exc) {
+        hm.c3(new u97((Object) this.a, (Object) this.b, this.c, this.d, (byte) 20));
     }
 }

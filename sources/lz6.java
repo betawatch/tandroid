@@ -1,194 +1,47 @@
 // default package
 
-import android.os.Bundle;
+import android.media.session.MediaSession;
 import android.os.Parcel;
-import j$.util.Objects;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class lz6 implements ww6 {
-    public final gk5 a;
-    public final int b;
+public final class lz6 implements Parcelable {
+    public static final Parcelable.Creator<lz6> CREATOR = new jz6((byte) 0);
+    public final lu6 a;
+    public final long b;
+    public MediaSession.QueueItem c;
 
-    public lz6(gk5 gk5Var, int i) {
-        this.a = gk5Var;
-        this.b = i;
+    public lz6(lu6 lu6Var, long j) {
+        if (j == -1) {
+            no5.i("Id cannot be QueueItem.UNKNOWN_ID");
+            throw null;
+        }
+        this.a = lu6Var;
+        this.b = j;
+        this.c = null;
     }
 
-    @Override // ww6
-    public final void a(int i, h9a h9aVar) {
-        Bundle bundle = Bundle.EMPTY;
-        Bundle a = h9aVar.a();
-        fk5 fk5Var = (fk5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            qoe.a(obtain, a);
-            qoe.a(obtain, bundle);
-            fk5Var.a.transact(3005, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // ww6
-    public final void b(int i) {
-        fk5 fk5Var = (fk5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            fk5Var.a.transact(3011, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MediaSession.QueueItem { Description=");
+        sb.append(this.a);
+        sb.append(", Id=");
+        return ow6.p(sb, this.b, " }");
     }
 
-    @Override // ww6
-    public final void c(int i, int i2, int i3) {
-        fk5 fk5Var = (fk5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            obtain.writeInt(i2);
-            obtain.writeInt(i3);
-            fk5Var.a.transact(3018, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        this.a.writeToParcel(parcel, i);
+        parcel.writeLong(this.b);
     }
 
-    @Override // ww6
-    public final void d(int i, u26 u26Var) {
-        Bundle bundle = new Bundle();
-        bundle.putInt(u26.d, u26Var.a);
-        bundle.putLong(u26.e, u26Var.b);
-        bundle.putBundle(u26.g, u26Var.c.a());
-        bundle.putInt(u26.f, 4);
-        fk5 fk5Var = (fk5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            qoe.a(obtain, bundle);
-            fk5Var.a.transact(3003, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override // ww6
-    public final void e() {
-        pye.a(this.a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || obj.getClass() != lz6.class) {
-            return false;
-        }
-        return Objects.equals(this.a.asBinder(), ((lz6) obj).a.asBinder());
-    }
-
-    @Override // ww6
-    public final void f(int i, zf8 zf8Var) {
-        Bundle b = zf8Var.b();
-        fk5 fk5Var = (fk5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            qoe.a(obtain, b);
-            fk5Var.a.transact(3009, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override // ww6
-    public final void g(int i, gaa gaaVar) {
-        Bundle bundle = new Bundle();
-        bundle.putInt(gaa.e, gaaVar.a);
-        bundle.putBundle(gaa.f, gaaVar.b);
-        bundle.putLong(gaa.g, gaaVar.c);
-        t9a t9aVar = gaaVar.d;
-        if (t9aVar != null) {
-            bundle.putBundle(gaa.h, t9aVar.a());
-        }
-        fk5 fk5Var = (fk5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            qoe.a(obtain, bundle);
-            fk5Var.a.transact(3002, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v2 */
-    /* JADX WARN: Type inference failed for: r3v3, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r3v6 */
-    @Override // ww6
-    public final void h(int i, kg8 kg8Var, zf8 zf8Var, boolean z, boolean z2) {
-        Parcel obtain;
-        int i2 = this.b;
-        yve.p(i2 != 0);
-        ?? r3 = (z || !zf8Var.a(17)) ? 1 : 0;
-        boolean z3 = z2 || !zf8Var.a(30);
-        gk5 gk5Var = this.a;
-        if (i2 < 2) {
-            Bundle f = kg8Var.e(zf8Var, z, true).f(i2);
-            fk5 fk5Var = (fk5) gk5Var;
-            obtain = Parcel.obtain();
-            try {
-                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                obtain.writeInt(i);
-                qoe.a(obtain, f);
-                obtain.writeInt(r3);
-                fk5Var.a.transact(3007, obtain, null, 1);
-                return;
-            } finally {
-            }
-        }
-        Bundle f2 = kg8Var.e(zf8Var, z, z2).f(i2);
-        Bundle bundle = new Bundle();
-        bundle.putBoolean(jg8.a, r3);
-        bundle.putBoolean(jg8.b, z3);
-        fk5 fk5Var2 = (fk5) gk5Var;
-        obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            qoe.a(obtain, f2);
-            qoe.a(obtain, bundle);
-            fk5Var2.a.transact(3013, obtain, null, 1);
-        } finally {
-        }
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a.asBinder());
-    }
-
-    @Override // ww6
-    public final void i(int i, daa daaVar, boolean z, boolean z2, int i2) {
-        Bundle b = daaVar.a(z, z2).b(i2);
-        fk5 fk5Var = (fk5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            qoe.a(obtain, b);
-            fk5Var.a.transact(3008, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
+    public lz6(Parcel parcel) {
+        this.a = lu6.CREATOR.createFromParcel(parcel);
+        this.b = parcel.readLong();
     }
 }

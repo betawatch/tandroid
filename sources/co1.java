@@ -1,36 +1,45 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class co1 implements View.OnClickListener {
+public final /* synthetic */ class co1 implements hh7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public final /* synthetic */ zv1 b;
 
-    public /* synthetic */ co1(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
+    public /* synthetic */ co1(zv1 zv1Var, byte b) {
         this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.b = zv1Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // hh7
+    public final void a(int i) {
         byte b = this.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        zv1 zv1Var = this.b;
         switch (b) {
             case 0:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                if (zv1Var.getParentActivity() != null && zv1Var.fragmentView != null && i > 0) {
+                    d41.b0(zv1Var).m(c41.r, i, 0, 0, zv1Var.Ca).j();
+                    break;
+                }
                 break;
             case 1:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                break;
-            case 2:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                break;
+                zv1 zv1Var2 = this.b;
+                if (i != 0) {
+                    zv1Var2.J(i, 0, 0, 0, false, true);
+                    break;
+                } else {
+                    zv1Var2.E6 = false;
+                    zv1Var2.X9();
+                    break;
+                }
             default:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                break;
+                if (i != 0) {
+                    zv1Var.finishFragment();
+                    break;
+                } else {
+                    zv1Var.Ad(true);
+                    break;
+                }
         }
     }
 }

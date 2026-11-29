@@ -1,95 +1,31 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qkc implements zv5, fd {
-    public final /* synthetic */ TLRPC.User a;
-    public final /* synthetic */ TLRPC.Chat b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ Activity h;
-    public final /* synthetic */ e n;
-    public final /* synthetic */ k5 r;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class qkc {
+    public final rkc a = new rkc();
 
-    public /* synthetic */ qkc(TLRPC.User user, TLRPC.Chat chat, String str, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var) {
-        this.a = user;
-        this.b = chat;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
-        this.f = z3;
-        this.h = activity;
-        this.n = eVar;
-        this.r = k5Var;
-    }
-
-    @Override // zv5
-    public final void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3) {
-        boolean z4 = this.d;
-        Activity activity = this.h;
-        k5 k5Var = this.r;
-        TLRPC.Chat chat = this.b;
-        String str = this.c;
-        if (z4 && z2) {
-            j95.T0((LaunchActivity) activity, k5Var, chat, inputPeer, z, str);
-            return;
-        }
-        TLRPC.User user = this.a;
-        boolean z5 = this.e;
-        boolean z6 = this.f;
-        e eVar = this.n;
-        if (z || str == null) {
-            xkc.b(user, chat, str, inputPeer, z, z5, z6, z4, activity, eVar, k5Var, false, true, z3);
-            return;
-        }
-        wkc wkcVar = new wkc(activity, chat, user, chat, str, inputPeer, z5, z6, z4, activity, eVar, k5Var, z3);
-        if (eVar != null) {
-            eVar.showDialog(wkcVar);
-        }
-    }
-
-    @Override // fd
-    public final void w(id idVar, int i) {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        final TLRPC.User user = this.a;
-        final TLRPC.Chat chat = this.b;
-        final String str = this.c;
-        final boolean z = this.d;
-        final boolean z2 = this.e;
-        final boolean z3 = this.f;
-        final Activity activity = this.h;
-        final e eVar = this.n;
-        final k5 k5Var = this.r;
-        if (sharedInstance != null) {
-            VoIPService.getSharedInstance().hangUp(new Runnable() { // from class: skc
-                @Override // java.lang.Runnable
-                public final void run() {
-                    xkc.a = 0L;
-                    xkc.b(TLRPC.User.this, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
+    public final void a() {
+        rkc rkcVar = this.a;
+        if (!rkcVar.d) {
+            rkcVar.d = true;
+            synchronized (rkcVar.a) {
+                Iterator it = rkcVar.b.values().iterator();
+                while (it.hasNext()) {
+                    rkc.a((AutoCloseable) it.next());
                 }
-            });
-        } else {
-            xkc.b(user, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
+                Iterator it2 = rkcVar.c.iterator();
+                while (it2.hasNext()) {
+                    rkc.a((AutoCloseable) it2.next());
+                }
+                rkcVar.c.clear();
+            }
         }
+        b();
     }
 
-    public /* synthetic */ qkc(boolean z, Activity activity, k5 k5Var, TLRPC.Chat chat, String str, TLRPC.User user, boolean z2, boolean z3, e eVar) {
-        this.d = z;
-        this.h = activity;
-        this.r = k5Var;
-        this.b = chat;
-        this.c = str;
-        this.a = user;
-        this.e = z2;
-        this.f = z3;
-        this.n = eVar;
+    public void b() {
     }
 }

@@ -1,218 +1,130 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.VelocityTracker;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jj9 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mj9 b;
+public final class jj9 extends rpa {
+    public boolean m0;
+    public final Paint n0;
+    private final Path o0;
+    public final RectF p0;
+    public final /* synthetic */ qj9 q0;
 
-    public /* synthetic */ jj9(mj9 mj9Var, byte b) {
-        this.a = b;
-        this.b = mj9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jj9(qj9 qj9Var, Context context) {
+        super(context, null);
+        this.q0 = qj9Var;
+        this.n0 = new Paint(1);
+        this.o0 = new Path();
+        this.p0 = new RectF();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        int i;
-        int i2;
-        mk0 mk0Var;
-        mk0 mk0Var2;
-        TL_iv.pageBlockSlideshow pageblockslideshow;
-        byte b = this.a;
-        final byte b2 = 1;
-        final mj9 mj9Var = this.b;
-        final byte b3 = 0;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = mj9Var.F;
-                int indexOf = arrayList.indexOf(view);
-                if (mj9Var.O != null && mj9Var.a != null) {
-                    List o = mj9Var.o();
-                    if (indexOf >= 0 && indexOf < o.size() && indexOf < arrayList.size()) {
-                        final p07 p07Var = (p07) o.get(indexOf);
-                        fu5 O = mj9Var.O.a.p3.O((View) arrayList.get(indexOf));
-                        if (p07Var.n) {
-                            i = R.drawable.msg_spoiler_off;
-                            i2 = 2131751395;
-                        } else {
-                            i = R.drawable.msg_spoiler;
-                            i2 = 2131751119;
-                        }
-                        O.b(i, ob6.M0(i2, null), new Runnable() { // from class: kj9
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                mk0 mk0Var3;
-                                mk0 mk0Var4;
-                                byte b4 = b3;
-                                p07 p07Var2 = p07Var;
-                                mj9 mj9Var2 = mj9Var;
-                                switch (b4) {
-                                    case 0:
-                                        ii9 ii9Var = mj9Var2.O;
-                                        if (ii9Var != null && (mk0Var3 = mj9Var2.a) != null) {
-                                            pi9 pi9Var = ii9Var.a;
-                                            ch9 ch9Var = pi9Var.R3;
-                                            if (ch9Var != null) {
-                                                ch9Var.d();
-                                            }
-                                            p07Var2.n = !p07Var2.n;
-                                            TL_iv.PageBlock K3 = pi9.K3(mk0Var3, p07Var2);
-                                            if (K3 instanceof TL_iv.pageBlockPhoto) {
-                                                ((TL_iv.pageBlockPhoto) K3).spoiler = p07Var2.n;
-                                            } else if (K3 instanceof TL_iv.pageBlockVideo) {
-                                                ((TL_iv.pageBlockVideo) K3).spoiler = p07Var2.n;
-                                            }
-                                            pi9Var.p4(mk0Var3);
-                                            ch9 ch9Var2 = pi9Var.R3;
-                                            if (ch9Var2 != null) {
-                                                ch9Var2.h();
-                                            }
-                                            pi9Var.p3.onContentChanged();
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        ii9 ii9Var2 = mj9Var2.O;
-                                        if (ii9Var2 != null && (mk0Var4 = mj9Var2.a) != null) {
-                                            ii9Var2.a.o2(mk0Var4, p07Var2);
-                                            break;
-                                        }
-                                        break;
-                                }
-                            }
-                        }, false);
-                        O.b(R.drawable.msg_delete, ob6.M0(2131751563, null), new Runnable() { // from class: kj9
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                mk0 mk0Var3;
-                                mk0 mk0Var4;
-                                byte b4 = b2;
-                                p07 p07Var2 = p07Var;
-                                mj9 mj9Var2 = mj9Var;
-                                switch (b4) {
-                                    case 0:
-                                        ii9 ii9Var = mj9Var2.O;
-                                        if (ii9Var != null && (mk0Var3 = mj9Var2.a) != null) {
-                                            pi9 pi9Var = ii9Var.a;
-                                            ch9 ch9Var = pi9Var.R3;
-                                            if (ch9Var != null) {
-                                                ch9Var.d();
-                                            }
-                                            p07Var2.n = !p07Var2.n;
-                                            TL_iv.PageBlock K3 = pi9.K3(mk0Var3, p07Var2);
-                                            if (K3 instanceof TL_iv.pageBlockPhoto) {
-                                                ((TL_iv.pageBlockPhoto) K3).spoiler = p07Var2.n;
-                                            } else if (K3 instanceof TL_iv.pageBlockVideo) {
-                                                ((TL_iv.pageBlockVideo) K3).spoiler = p07Var2.n;
-                                            }
-                                            pi9Var.p4(mk0Var3);
-                                            ch9 ch9Var2 = pi9Var.R3;
-                                            if (ch9Var2 != null) {
-                                                ch9Var2.h();
-                                            }
-                                            pi9Var.p3.onContentChanged();
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        ii9 ii9Var2 = mj9Var2.O;
-                                        if (ii9Var2 != null && (mk0Var4 = mj9Var2.a) != null) {
-                                            ii9Var2.a.o2(mk0Var4, p07Var2);
-                                            break;
-                                        }
-                                        break;
-                                }
-                            }
-                        }, true);
-                        O.b0(0.0f, -hl.L(38.0f));
-                        if (mj9Var.I) {
-                            O.u = false;
-                            O.v = true;
-                            O.s = (short) 0;
-                        }
-                        O.a0();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                ii9 ii9Var = mj9Var.O;
-                if (ii9Var != null && (mk0Var = mj9Var.a) != null) {
-                    pi9 pi9Var = ii9Var.a;
-                    pi9Var.j4 = mk0Var;
-                    pi9Var.p3.d(0);
-                    break;
-                }
-                break;
-            default:
-                ii9 ii9Var2 = mj9Var.O;
-                if (ii9Var2 != null && (mk0Var2 = mj9Var.a) != null) {
-                    pi9 pi9Var2 = ii9Var2.a;
-                    if (pi9.y3(mk0Var2.b)) {
-                        ch9 ch9Var = pi9Var2.R3;
-                        if (ch9Var != null) {
-                            ch9Var.d();
-                        }
-                        ArrayList<TL_iv.PageBlock> d3 = pi9.d3(mk0Var2.b);
-                        TL_iv.PageBlock pageBlock = mk0Var2.b;
-                        TL_iv.PageCaption pageCaption = pageBlock.caption;
-                        if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
-                            TL_iv.pageBlockCollage pageblockcollage = new TL_iv.pageBlockCollage();
-                            if (d3 == null) {
-                                d3 = new ArrayList<>();
-                            }
-                            pageblockcollage.items = d3;
-                            pageblockcollage.caption = pageCaption;
-                            pageblockslideshow = pageblockcollage;
-                        } else {
-                            TL_iv.pageBlockSlideshow pageblockslideshow2 = new TL_iv.pageBlockSlideshow();
-                            if (d3 == null) {
-                                d3 = new ArrayList<>();
-                            }
-                            pageblockslideshow2.items = d3;
-                            pageblockslideshow2.caption = pageCaption;
-                            pageblockslideshow = pageblockslideshow2;
-                        }
-                        mk0Var2.b = pageblockslideshow;
-                        ch9 ch9Var2 = pi9Var2.R3;
-                        if (ch9Var2 != null) {
-                            ch9Var2.h();
-                        }
-                        View D1 = pi9Var2.D1(mk0Var2);
-                        if (D1 instanceof mj9) {
-                            mj9 mj9Var2 = (mj9) D1;
-                            ValueAnimator valueAnimator = mj9Var2.j0;
-                            if (valueAnimator != null) {
-                                valueAnimator.cancel();
-                                mj9Var2.j0 = null;
-                            }
-                            if (mj9Var2.getParent() != null) {
-                                mj9Var2.getParent().requestDisallowInterceptTouchEvent(false);
-                            }
-                            VelocityTracker velocityTracker = mj9Var2.i0;
-                            if (velocityTracker != null) {
-                                velocityTracker.recycle();
-                                mj9Var2.i0 = null;
-                            }
-                            mj9Var2.a0 = 0;
-                            mj9Var2.b0 = 0.0f;
-                            mj9Var2.q(true);
-                            mj9Var2.requestLayout();
-                            mj9Var2.invalidate();
-                            break;
-                        }
-                    }
-                }
-                break;
+    @Override // rpa, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        qj9 qj9Var = this.q0;
+        Rect rect = qj9Var.x;
+        int p1 = brb.p1(qj9Var.J, qj9Var.getThemedColor(brb.d6));
+        Paint paint = this.n0;
+        paint.setColor(p1);
+        if (!qj9Var.F || qj9Var.y == null) {
+            canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+            super.dispatchDraw(canvas);
+            return;
         }
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.p0;
+        rectF.set(0.0f, 0.0f, width, height);
+        rectF.inset(-hm.L(7.0f), -hm.L(7.0f));
+        float R1 = hm.R1(hm.N(22.0f), 0.0f, qj9Var.J);
+        hm.X1(qj9Var.E, rectF, qj9Var.J, rectF);
+        rect.set(qj9Var.y.getBounds());
+        qj9Var.y.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        qj9Var.y.s(R1);
+        qj9Var.y.setAlpha((int) ((1.0f - qj9Var.J) * 255.0f));
+        qj9Var.y.draw(canvas);
+        qj9Var.y.setBounds(rect);
+        rectF.inset(hm.L(7.0f), hm.L(7.0f));
+        canvas.drawRoundRect(rectF, R1, R1, paint);
+        if (qj9Var.w != null) {
+            canvas.save();
+            canvas.translate(hm.U1(qj9Var.J, qj9Var.H[0], qj9Var.I[0]), hm.U1(qj9Var.J, qj9Var.H[1], qj9Var.I[1]));
+            canvas.saveLayerAlpha(0.0f, 0.0f, qj9Var.w.getWidth(), qj9Var.w.getHeight(), (int) ((1.0f - qj9Var.J) * 255.0f), 31);
+            qj9Var.w.draw(canvas);
+            canvas.restore();
+            canvas.restore();
+            canvas.save();
+            canvas.translate(hm.R1(rectF.right, (qj9Var.z0.getX() + (qj9Var.b0.getX() + (qj9Var.a0.getX() + qj9Var.Z.getX()))) + qj9Var.z0.getWidth(), qj9Var.J) - qj9Var.w.p2.getWidth(), hm.R1(rectF.bottom, (qj9Var.z0.getY() + (qj9Var.b0.getY() + (qj9Var.a0.getY() + qj9Var.Z.getY()))) + qj9Var.z0.getHeight(), qj9Var.J) - qj9Var.w.p2.getHeight());
+            canvas.saveLayerAlpha(-hm.L(6.0f), -hm.L(6.0f), qj9Var.w.p2.getWidth(), qj9Var.w.p2.getHeight(), (int) ((1.0f - qj9Var.J) * 255.0f), 31);
+            qj9Var.w.p2.draw(canvas);
+            canvas.restore();
+            canvas.restore();
+        }
+        canvas.save();
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        int action = keyEvent.getAction();
+        qj9 qj9Var = this.q0;
+        if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
+            if (qj9Var.s0()) {
+                ht2.v(null, 2131745698, new d41(qj9Var.Y, qj9Var.getResourceProvider()), R.raw.contact_check, 36);
+                return true;
+            }
+        } else if (!qj9Var.Q.f3(keyEvent)) {
+            return super.dispatchKeyEvent(keyEvent);
+        }
+        return true;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0074, code lost:
+    
+        if (r8.getY() < r1) goto L25;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x008a  */
+    @Override // android.view.ViewGroup, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        t34 t34Var;
+        qj9 qj9Var = this.q0;
+        if (!qj9Var.Q.v3.w() || !qj9Var.Q.w3.onTouchEvent(motionEvent)) {
+            int height = (!qj9Var.D0 || (t34Var = qj9Var.B0) == null) ? (getHeight() - hm.L(60.0f)) - Math.max(Math.max(qj9Var.E0, qj9Var.U0), qj9Var.V0) : (int) t34Var.getY();
+            if (motionEvent.getAction() == 0 && qj9Var.C0 && motionEvent.getY() < height) {
+                qj9Var.h0(true);
+            }
+            if (motionEvent.getAction() == 0) {
+                if (motionEvent.getY() > hm.L(60.0f) + getPaddingTop()) {
+                }
+                if (motionEvent.getAction() == 0) {
+                    this.m0 = qj9Var.b0.getVisibility() == 0 && motionEvent.getY() >= ((float) ((getHeight() - hm.L(60.0f)) - Math.max(Math.max(qj9Var.E0, qj9Var.U0), qj9Var.V0)));
+                }
+                if (!this.m0 || !qj9Var.Q.g3(motionEvent)) {
+                    return super.dispatchTouchEvent(motionEvent);
+                }
+            }
+            if (qj9Var.Q.w3.b(motionEvent)) {
+                motionEvent.setAction(3);
+            }
+            if (motionEvent.getAction() == 0) {
+            }
+            if (!this.m0) {
+            }
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return true;
     }
 }

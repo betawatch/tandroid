@@ -1,78 +1,33 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class tg2 extends ReplacementSpan {
-    public final /* synthetic */ byte a;
-    public final Object b;
+public final class tg2 implements te2 {
+    public final /* synthetic */ TLObject a;
+    public final /* synthetic */ hh2 b;
 
-    public tg2(b29 b29Var) {
-        this.a = (byte) 0;
-        this.b = b29Var;
+    public tg2(hh2 hh2Var, TLObject tLObject) {
+        this.b = hh2Var;
+        this.a = tLObject;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        switch (this.a) {
-            case 0:
-                Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
-                int i6 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2) + i4;
-                b29 b29Var = (b29) this.b;
-                int i7 = (int) f;
-                b29Var.setBounds(i7, i6 - hl.L(12.0f), hl.L(24.0f) + i7, hl.L(12.0f) + i6);
-                b29Var.setAlpha(paint.getAlpha());
-                b29Var.draw(canvas);
-                break;
+    @Override // te2
+    public final void a(TLRPC.User user) {
+        this.b.w0(user);
+    }
+
+    @Override // te2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
+            this.b.E0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
         }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (fontMetricsInt != null) {
-                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
-                    int i3 = fontMetricsInt2.ascent;
-                    int i4 = (fontMetricsInt2.descent + i3) / 2;
-                    int y = c00.y(12.0f, i4, i3);
-                    fontMetricsInt.top = y;
-                    fontMetricsInt.ascent = y;
-                    int e = qu6.e(12.0f, i4, fontMetricsInt2.descent);
-                    fontMetricsInt.bottom = e;
-                    fontMetricsInt.descent = e;
-                }
-                return hl.L(32.0f);
-            case 1:
-                return ((q37) obj).y;
-            case 2:
-                return (int) ((qi7) obj).i2;
-            case 3:
-                return ((mv3) obj).getSize(paint, charSequence, i, i2, fontMetricsInt);
-            default:
-                return (int) ((sbc) obj).n2;
-        }
-    }
-
-    public /* synthetic */ tg2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    private final void a(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void b(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void c(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void d(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

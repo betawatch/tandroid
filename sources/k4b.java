@@ -1,190 +1,103 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class k4b extends FrameLayout {
-    public int a;
-    public final RectF b;
-    public boolean c;
-    public Boolean d;
-    public final /* synthetic */ s4b e;
+public final class k4b extends LinearLayout implements tqb {
+    public final TextView[] a;
+    public final TextView[] b;
+    public final TextView[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k4b(s4b s4bVar, Context context) {
+    public k4b(Context context, int i) {
         super(context);
-        this.e = s4bVar;
-        this.b = new RectF();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        s4b s4bVar = this.e;
-        int L = hl.L(6.0f) + (s4bVar.Y1 - s4bVar.t0);
-        int L2 = (s4bVar.Y1 - s4bVar.t0) - hl.L(13.0f);
-        int i2 = hl.m;
-        int i3 = L2 + i2;
-        int i4 = L + i2;
-        if (this.c) {
-            int i5 = s4bVar.t0;
-            int i6 = i2 << 1;
-            if (i3 + i5 < i6) {
-                i3 -= Math.min(i2, (i6 - i3) - i5);
-                f = 1.0f - Math.min(1.0f, (r3 << 1) / hl.m);
-            } else {
-                f = 1.0f;
+        int i2 = i << 1;
+        this.a = new TextView[i2];
+        this.b = new TextView[i2];
+        this.c = new TextView[i2];
+        setOrientation(1);
+        setPadding(hm.L(16.0f), 0, hm.L(16.0f), 0);
+        for (int i3 = 0; i3 < i; i3++) {
+            LinearLayout j = mk9.j(context, 0);
+            for (int i4 = 0; i4 < 2; i4++) {
+                LinearLayout j2 = mk9.j(context, 1);
+                LinearLayout j3 = mk9.j(context, 0);
+                int i5 = (i3 << 1) + i4;
+                this.a[i5] = new TextView(context);
+                this.b[i5] = new TextView(context);
+                this.c[i5] = new TextView(context);
+                this.a[i5].setTypeface(hm.o());
+                this.a[i5].setTextSize(1, 17.0f);
+                this.c[i5].setTextSize(1, 13.0f);
+                this.c[i5].setGravity(3);
+                this.b[i5].setTextSize(1, 13.0f);
+                this.b[i5].setPadding(hm.L(4.0f), 0, 0, 0);
+                j3.addView(this.a[i5]);
+                j3.addView(this.b[i5]);
+                j2.addView(j3);
+                j2.addView(this.c[i5]);
+                j.addView(j2, dve.l(1.0f, -1, -2));
             }
-            int i7 = s4bVar.t0;
-            int i8 = i3 + i7;
-            int i9 = hl.m;
-            i = i8 < i9 ? Math.min(i9, (i9 - i3) - i7) : 0;
-        } else {
-            i = 0;
-            f = 1.0f;
-        }
-        s4bVar.s0.setBounds(0, i3, getMeasuredWidth(), getMeasuredHeight());
-        s4bVar.s0.draw(canvas);
-        RectF rectF = this.b;
-        if (f != 1.0f) {
-            aob.s0.setColor(aob.v0(aob.h5, s4bVar.J0));
-            rectF.set(s4bVar.u0, s4bVar.t0 + i3, getMeasuredWidth() - s4bVar.u0, hl.L(24.0f) + s4bVar.t0 + i3);
-            canvas.drawRoundRect(rectF, hl.L(12.0f) * f, hl.L(12.0f) * f, aob.s0);
-        }
-        int L3 = hl.L(36.0f);
-        rectF.set((getMeasuredWidth() - L3) / 2, i4, (getMeasuredWidth() + L3) / 2, hl.L(4.0f) + i4);
-        aob.s0.setColor(aob.v0(aob.zj, s4bVar.J0));
-        aob.s0.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, (i4 - hl.m) / hl.L(16.0f))) * r1.getAlpha()));
-        canvas.drawRoundRect(rectF, hl.L(2.0f), hl.L(2.0f), aob.s0);
-        boolean z = i > hl.m / 2;
-        Boolean bool = this.d;
-        if (bool == null || bool.booleanValue() != z) {
-            boolean z2 = hl.B(aob.v0(aob.h5, s4bVar.J0)) > 0.721f;
-            boolean z3 = hl.B(aob.v(aob.v0(aob.s8, s4bVar.J0), 855638016)) > 0.721f;
-            this.d = Boolean.valueOf(z);
-            if (!z) {
-                z2 = z3;
-            }
-            hl.n3(s4bVar.getWindow(), z2);
-        }
-        if (i > 0) {
-            aob.s0.setColor(aob.v0(aob.h5, s4bVar.J0));
-            canvas.drawRect(s4bVar.u0, hl.m - i, getMeasuredWidth() - s4bVar.u0, hl.m, aob.s0);
+            addView(j, dve.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
         }
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            s4b s4bVar = this.e;
-            if (s4bVar.Y1 != 0 && motionEvent.getY() < s4bVar.Y1) {
-                s4bVar.dismiss();
-                return true;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
+    public final void a(String str, int i, String str2, String str3) {
+        this.a[i].setText(str);
+        this.b[i].setText(str2);
+        this.c[i].setText(str3);
+        updateColors();
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = this.a;
-        int i6 = i3 - i;
-        s4b s4bVar = this.e;
-        if (i5 != i6) {
-            this.a = i6;
-            o4b o4bVar = s4bVar.n1;
-            if (o4bVar != null && s4bVar.Q1 != null) {
-                o4bVar.f();
-            }
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        s4bVar.V0();
+    public void setData(m4b m4bVar) {
+        TextView[] textViewArr = this.a;
+        textViewArr[0].setText(m4bVar.b);
+        textViewArr[1].setText(m4bVar.f);
+        textViewArr[2].setText(m4bVar.j);
+        textViewArr[3].setText(m4bVar.n);
+        TextView[] textViewArr2 = this.b;
+        textViewArr2[0].setText(m4bVar.c);
+        textViewArr2[0].setTag(Integer.valueOf(m4bVar.d ? brb.x6 : brb.p7));
+        textViewArr2[1].setText(m4bVar.g);
+        textViewArr2[1].setTag(Integer.valueOf(m4bVar.h ? brb.x6 : brb.p7));
+        textViewArr2[2].setText(m4bVar.k);
+        textViewArr2[2].setTag(Integer.valueOf(m4bVar.l ? brb.x6 : brb.p7));
+        textViewArr2[3].setText(m4bVar.o);
+        textViewArr2[3].setTag(Integer.valueOf(m4bVar.p ? brb.x6 : brb.p7));
+        TextView[] textViewArr3 = this.c;
+        textViewArr3[0].setText(m4bVar.a);
+        textViewArr3[1].setText(m4bVar.e);
+        textViewArr3[2].setText(m4bVar.i);
+        textViewArr3[3].setText(m4bVar.m);
+        updateColors();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int max;
-        int i3;
-        int i4;
-        int size = View.MeasureSpec.getSize(i2);
-        s4b s4bVar = this.e;
-        ArrayList arrayList = s4bVar.R1;
-        s4bVar.a2 = true;
-        int i5 = s4bVar.u0;
-        setPadding(i5, hl.m, i5, 0);
-        s4bVar.a2 = false;
-        if (s4bVar.L0()) {
-            int measuredWidth = s4bVar.m1.getMeasuredWidth();
-            if (measuredWidth == 0) {
-                measuredWidth = hl.q.x;
-            }
-            s4bVar.n1.d = Math.max(1, measuredWidth / hl.L(hl.O1() ? 60.0f : 45.0f));
-            int size2 = (View.MeasureSpec.getSize(i) - hl.L(36.0f)) / s4bVar.n1.d;
-            s4bVar.I1 = size2;
-            s4bVar.J1 = size2;
-        } else {
-            s4bVar.n1.d = 5;
-            s4bVar.I1 = (View.MeasureSpec.getSize(i) - hl.L(36.0f)) / s4bVar.n1.d;
-            s4bVar.J1 = hl.L(82.0f);
-        }
-        float f = s4bVar.n1.d;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) s4bVar.m1.getLayoutParams();
-        if (arrayList != null) {
-            i4 = (Math.max(3, (int) Math.ceil(arrayList.size() / f)) * s4bVar.J1) + hl.L(48.0f) + marginLayoutParams.bottomMargin + s4bVar.t0 + hl.m;
-        } else {
-            if (s4bVar.Q1 != null) {
-                i3 = (s4bVar.n1.n * s4bVar.J1) + (s4bVar.Q1.size() * hl.L(60.0f)) + hl.L(8.0f) + marginLayoutParams.bottomMargin + s4bVar.t0;
-                max = hl.L(24.0f);
-            } else {
-                max = (Math.max(s4bVar.L0() ? 2 : 3, s4bVar.M1 != null ? (int) Math.ceil(r4.documents.size() / f) : 0) * s4bVar.J1) + hl.L(48.0f) + marginLayoutParams.bottomMargin + s4bVar.t0;
-                i3 = hl.m;
-            }
-            i4 = i3 + max;
-        }
-        if (s4bVar.L0()) {
-            i4 = (int) ((s4bVar.J1 * 0.15f) + i4);
-        }
-        float f2 = size / 5.0f;
-        int i6 = ((double) i4) < ((double) f2) * 3.2d ? 0 : (int) (f2 * 2.0f);
-        if (i6 != 0 && i4 < size) {
-            i6 -= size - i4;
-        }
-        if (i6 == 0) {
-            i6 = s4bVar.t0;
-        }
-        if (s4bVar.Q1 != null) {
-            i6 += hl.L(8.0f);
-        }
-        if (s4bVar.m1.getPaddingTop() != i6) {
-            s4bVar.a2 = true;
-            s4bVar.m1.setPadding(hl.L(10.0f), i6, hl.L(10.0f), hl.L(8.0f));
-            s4bVar.E1.setPadding(0, i6, 0, 0);
-            s4bVar.a2 = false;
-        }
-        this.c = i4 >= size;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(i4, size), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.e.J && super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.e.a2) {
+    @Override // tqb
+    public final void updateColors() {
+        TextView[] textViewArr;
+        TextView[] textViewArr2;
+        TextView[] textViewArr3 = this.a;
+        if (textViewArr3 == null || (textViewArr = this.b) == null || (textViewArr2 = this.c) == null) {
             return;
         }
-        super.requestLayout();
+        for (int i = 0; i < textViewArr3.length; i++) {
+            TextView textView = textViewArr3[i];
+            int i2 = brb.G6;
+            textView.setTextColor(brb.w0(null, i2, false));
+            textViewArr2[i].setTextColor(brb.w0(null, brb.z6, false));
+            Integer num = (Integer) textViewArr[i].getTag();
+            if (num != null) {
+                textViewArr[i].setTextColor(brb.w0(null, num.intValue(), false));
+            } else {
+                textViewArr[i].setTextColor(brb.w0(null, i2, false));
+            }
+        }
+    }
+
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,20 +1,34 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class sr1 extends y9c {
-    public final /* synthetic */ zu1 O;
+public final class sr1 implements o7, ju1 {
+    public final /* synthetic */ zv1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sr1(zu1 zu1Var, Context context) {
-        super(context);
-        this.O = zu1Var;
+    public /* synthetic */ sr1(zv1 zv1Var) {
+        this.a = zv1Var;
     }
 
-    @Override // y9c
-    public final vnb getResourceProvider() {
-        return this.O.Ba;
+    @Override // o7
+    public final void L() {
+        ex9.d(new pm1(this.a, (byte) 0));
+    }
+
+    @Override // ju1
+    public final void N(String str) {
+        this.a.ta(str, false);
+    }
+
+    @Override // ju1
+    public final void a0(int i) {
+        this.a.J(i, 0, 0, 0, true, true);
+    }
+
+    @Override // o7
+    public final void z() {
+    }
+
+    @Override // ju1
+    public final void E(boolean z, boolean z2) {
     }
 }

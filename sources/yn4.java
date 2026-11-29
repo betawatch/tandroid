@@ -1,54 +1,25 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class yn4 implements pt2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class yn4 extends gy2 {
+    public zn4 a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ zn4 c;
+    public int d;
 
-    public /* synthetic */ yn4(mt2 mt2Var, nt2 nt2Var) {
-        this.a = (byte) 3;
-        this.b = nt2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yn4(zn4 zn4Var, fy2 fy2Var) {
+        super(fy2Var);
+        this.c = zn4Var;
     }
 
-    @Override // pt2
-    public final void accept(Object obj) {
-        switch (this.a) {
-            case 0:
-                zn4 zn4Var = (zn4) obj;
-                if (zn4Var == null) {
-                    zn4Var = new zn4(-3);
-                }
-                ((qx6) this.b).F(zn4Var);
-                return;
-            case 1:
-                zn4 zn4Var2 = (zn4) obj;
-                synchronized (ao4.c) {
-                    vla vlaVar = ao4.d;
-                    ArrayList arrayList = (ArrayList) vlaVar.get((String) this.b);
-                    if (arrayList == null) {
-                        return;
-                    }
-                    vlaVar.remove((String) this.b);
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        ((pt2) arrayList.get(i)).accept(zn4Var2);
-                    }
-                    return;
-                }
-            case 2:
-                ArrayList arrayList2 = new ArrayList();
-                ((ci0) ((tg0) this.b).b).c((gi0) obj, arrayList2);
-                return;
-            default:
-                ((nt2) this.b).e((gi0) obj);
-                return;
-        }
-    }
-
-    public /* synthetic */ yn4(Object obj, byte b) {
-        this.a = b;
+    @Override // qg0
+    public final Object invokeSuspend(Object obj) {
         this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.c(null, this);
     }
 }

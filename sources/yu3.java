@@ -1,28 +1,28 @@
 // default package
 
-import org.webrtc.EglThread;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class yu3 extends io {
+    public final /* synthetic */ byte e0;
+    public final /* synthetic */ gv3 f0;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class yu3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ EglThread b;
-
-    public /* synthetic */ yu3(EglThread eglThread, byte b) {
-        this.a = b;
-        this.b = eglThread;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yu3(gv3 gv3Var, byte b) {
+        super(false, false, false);
+        this.e0 = b;
+        this.f0 = gv3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        EglThread eglThread = this.b;
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        gv3 gv3Var = this.f0;
         switch (b) {
             case 0:
-                eglThread.lambda$onRenderWindowOpen$2();
+                gv3Var.invalidate();
                 break;
             default:
-                eglThread.lambda$onRenderWindowClose$3();
+                gv3Var.invalidate();
                 break;
         }
     }

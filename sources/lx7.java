@@ -1,30 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lx7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nx7 b;
-    public final /* synthetic */ rx c;
+import android.content.Context;
+import android.view.ViewGroup;
 
-    public /* synthetic */ lx7(nx7 nx7Var, rx rxVar, byte b) {
-        this.a = b;
-        this.b = nx7Var;
-        this.c = rxVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class lx7 extends aa9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ nx7 d;
+
+    public lx7(nx7 nx7Var, Context context) {
+        this.d = nx7Var;
+        this.c = context;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rx rxVar = this.c;
-        nx7 nx7Var = this.b;
-        switch (b) {
-            case 0:
-                nx7Var.p(rxVar, true);
-                break;
-            default:
-                nx7Var.f.f(new lx7(nx7Var, rxVar, (byte) 0));
-                break;
+    @Override // aa9
+    public final void t(xa9 xa9Var, int i) {
+        mx7 mx7Var = (mx7) xa9Var.a;
+        ViewGroup.LayoutParams layoutParams = mx7Var.getLayoutParams();
+        nx7 nx7Var = this.d;
+        layoutParams.height = ((nx7Var.getHeight() - nx7Var.getPaddingTop()) - nx7Var.getPaddingBottom()) / 2;
+        j98 j98Var = nx7Var.i3;
+        if (j98Var != null) {
+            mx7Var.a = j98Var.b(i);
+            mx7Var.invalidate();
+            mx7Var.b = nx7Var.h3 == i ? 1.0f : 0.0f;
+            mx7Var.invalidate();
         }
+    }
+
+    @Override // aa9
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        return new e99(new mx7(this.d, this.c));
     }
 }

@@ -1,57 +1,137 @@
 // default package
 
-import android.net.Uri;
-import org.telegram.messenger.beta.R;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Process;
+import android.os.SystemClock;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class bq3 implements pcc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fq3 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public class bq3 extends Thread {
+    private static final int THREAD_PRIORITY_DEFAULT = -1000;
+    private static int indexPointer;
+    public final int index;
+    private long lastTaskTime;
+    private int threadPriority;
+    private volatile Handler handler = null;
+    private CountDownLatch syncLatch = new CountDownLatch(1);
 
-    public /* synthetic */ bq3(fq3 fq3Var, byte b) {
-        this.a = b;
-        this.b = fq3Var;
+    public bq3(String str, boolean z) {
+        int i = indexPointer;
+        indexPointer = i + 1;
+        this.index = i;
+        this.threadPriority = THREAD_PRIORITY_DEFAULT;
+        setName(str);
+        if (z) {
+            start();
+        }
     }
 
-    @Override // pcc
-    public final void a(Object obj) {
-        byte b = this.a;
-        fq3 fq3Var = this.b;
-        switch (b) {
-            case 0:
-                Float f = (Float) obj;
-                eq3 eq3Var = fq3Var.n;
-                if (eq3Var != null) {
-                    eq3Var.setProgress(f.floatValue());
-                    break;
-                }
-                break;
-            case 1:
-                Uri uri = (Uri) obj;
-                if (fq3Var.c && fq3Var.r != null) {
-                    fq3Var.n.b(R.raw.ic_save_to_gallery, 3500, ob6.N0("VideoSavedHint"));
-                    fq3Var.c = false;
-                    fq3Var.d();
-                    fq3Var.w = uri;
-                    break;
-                }
-                break;
-            default:
-                Uri uri2 = (Uri) obj;
-                fq3Var.c = false;
-                fq3Var.d();
-                eq3 eq3Var2 = fq3Var.n;
-                if (eq3Var2 != null) {
-                    eq3Var2.a();
-                    fq3Var.n = null;
-                }
-                eq3 eq3Var3 = new eq3(fq3Var.getContext());
-                fq3Var.n = eq3Var3;
-                eq3Var3.b(R.raw.ic_save_to_gallery, 2500, ob6.N0("PhotoSavedHint"));
-                fq3Var.b.addView(fq3Var.n);
-                fq3Var.w = uri2;
-                break;
+    public void cancelRunnable(Runnable runnable) {
+        try {
+            this.syncLatch.await();
+            this.handler.removeCallbacks(runnable);
+        } catch (Exception e) {
+            fd4.g(e, false);
         }
+    }
+
+    public void cancelRunnables(Runnable[] runnableArr) {
+        try {
+            this.syncLatch.await();
+            for (Runnable runnable : runnableArr) {
+                this.handler.removeCallbacks(runnable);
+            }
+        } catch (Exception e) {
+            fd4.g(e, false);
+        }
+    }
+
+    public void cleanupQueue() {
+        try {
+            this.syncLatch.await();
+            this.handler.removeCallbacksAndMessages(null);
+        } catch (Exception e) {
+            fd4.g(e, false);
+        }
+    }
+
+    public Handler getHandler() {
+        return this.handler;
+    }
+
+    public long getLastTaskTime() {
+        return this.lastTaskTime;
+    }
+
+    public boolean isReady() {
+        return this.syncLatch.getCount() == 0;
+    }
+
+    public boolean postRunnable(Runnable runnable, long j) {
+        try {
+            this.syncLatch.await();
+        } catch (Exception e) {
+            fd4.g(e, false);
+        }
+        Handler handler = this.handler;
+        return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
+    }
+
+    public boolean postToFrontRunnable(Runnable runnable) {
+        try {
+            this.syncLatch.await();
+        } catch (Exception e) {
+            fd4.g(e, false);
+        }
+        return this.handler.postAtFrontOfQueue(runnable);
+    }
+
+    public void recycle() {
+        this.handler.getLooper().quit();
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public void run() {
+        Looper.prepare();
+        this.handler = new Handler(Looper.myLooper(), new xp3(this, (byte) 0));
+        this.syncLatch.countDown();
+        int i = this.threadPriority;
+        if (i != THREAD_PRIORITY_DEFAULT) {
+            Process.setThreadPriority(i);
+        }
+        Looper.loop();
+    }
+
+    public void sendMessage(Message message, int i) {
+        try {
+            this.syncLatch.await();
+            Handler handler = this.handler;
+            if (i <= 0) {
+                handler.sendMessage(message);
+            } else {
+                handler.sendMessageDelayed(message, i);
+            }
+        } catch (Exception unused) {
+        }
+    }
+
+    public void handleMessage(Message message) {
+    }
+
+    public boolean postRunnable(Runnable runnable) {
+        this.lastTaskTime = SystemClock.elapsedRealtime();
+        return postRunnable(runnable, 0L);
+    }
+
+    public bq3(String str, int i) {
+        int i2 = indexPointer;
+        indexPointer = i2 + 1;
+        this.index = i2;
+        this.threadPriority = i;
+        setName(str);
+        start();
     }
 }

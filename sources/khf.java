@@ -1,17 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class khf extends p9f {
-    public final /* synthetic */ yif n;
+import android.os.Parcel;
 
-    public khf(yif yifVar) {
-        this.n = yifVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class khf extends e7d {
+    public final um5 Z(gt7 gt7Var, String str, int i, gt7 gt7Var2) {
+        Parcel R = R();
+        mod.b(R, gt7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        mod.b(R, gt7Var2);
+        Parcel P = P(R, 2);
+        um5 T = gt7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    @Override // p9f
-    public final String a() {
-        ybf ybfVar = (ybf) this.n.a.get();
-        return ybfVar == null ? "Completer object has been garbage collected, future will fail soon" : qd4.y("tag=[", String.valueOf(ybfVar.a), "]");
+    public final um5 a0(gt7 gt7Var, String str, int i, gt7 gt7Var2) {
+        Parcel R = R();
+        mod.b(R, gt7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        mod.b(R, gt7Var2);
+        Parcel P = P(R, 3);
+        um5 T = gt7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 }

@@ -1,39 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.widget.ImageView;
+import android.text.InputFilter;
+import android.text.Spanned;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class cx1 extends ImageView {
-    public float a;
-    public final /* synthetic */ ChatActivityEnterView b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cx1(ChatActivityEnterView chatActivityEnterView, Context context) {
-        super(context);
-        this.b = chatActivityEnterView;
-    }
-
-    @Override // android.view.View
-    public final float getTranslationX() {
-        return this.a;
-    }
-
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        this.a = f;
-        float L = hl.L(-44.0f) + this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        float f2 = L + chatActivityEnterView.E + chatActivityEnterView.y;
-        vw1 vw1Var = chatActivityEnterView.z2;
-        float L2 = hl.L((vw1Var == null || vw1Var.getVisibility() != 0) ? 0.0f : -44.0f);
-        vw1 vw1Var2 = chatActivityEnterView.z2;
-        float alpha = (L2 * (vw1Var2 == null ? 0.0f : vw1Var2.getAlpha())) + f2;
-        vw1 vw1Var3 = chatActivityEnterView.m2;
-        float L3 = hl.L((vw1Var3 == null || vw1Var3.getVisibility() != 0) ? 0.0f : -44.0f);
-        vw1 vw1Var4 = chatActivityEnterView.m2;
-        super.setTranslationX((L3 * (vw1Var4 != null ? vw1Var4.getAlpha() : 0.0f)) + alpha);
+public final /* synthetic */ class cx1 implements InputFilter {
+    @Override // android.text.InputFilter
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        int i5 = ChatActivityEnterView.f8;
+        for (int i6 = i; i6 < i2; i6++) {
+            char charAt = charSequence.charAt(i6);
+            if (charAt == '\n' || charAt == '\r') {
+                StringBuilder sb = new StringBuilder(i2 - i);
+                while (i < i2) {
+                    char charAt2 = charSequence.charAt(i);
+                    if (charAt2 != '\n' && charAt2 != '\r') {
+                        sb.append(charAt2);
+                    }
+                    i++;
+                }
+                return sb;
+            }
+        }
+        return null;
     }
 }

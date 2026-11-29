@@ -1,41 +1,7 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class qy2 extends a8c {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        a8c.h(new qy2());
-    }
-
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        v2a v2aVar = (v2a) view;
-        v2aVar.w = (TLRPC.TL_help_country) b8cVar.H;
-        v2aVar.f();
-        v2aVar.setDivider(z);
-        v2aVar.c(b8cVar.e, false);
-    }
-
-    @Override // a8c
-    public final boolean c(b8c b8cVar, b8c b8cVar2) {
-        return b8cVar.I(b8cVar2);
-    }
-
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        v2a v2aVar = new v2a(context, vnbVar);
-        v2aVar.setBackground(null);
-        return v2aVar;
-    }
-
-    @Override // a8c
-    public final boolean e(b8c b8cVar, b8c b8cVar2) {
-        return b8cVar.J(b8cVar2);
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public interface qy2 extends sy2 {
+    ry2 getKey();
 }

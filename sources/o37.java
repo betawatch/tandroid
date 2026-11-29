@@ -1,26 +1,15 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class o37 extends hm {
-    public final /* synthetic */ q37 a;
+public final class o37 {
+    public final TLRPC.Document a;
+    public final Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o37(q37 q37Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
-        super(document, fontMetricsInt);
-        this.a = q37Var;
-    }
-
-    @Override // hm, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        q37 q37Var = this.a;
-        int i6 = q37Var.E;
-        int i7 = i5 + i3;
-        int i8 = this.measuredSize;
-        q37Var.c.set((int) f, ik8.g(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
+    public o37(Object obj, TLRPC.Document document) {
+        this.a = document;
+        this.b = obj;
     }
 }

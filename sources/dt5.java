@@ -1,93 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class dt5 extends vbc {
-    public float f;
-    public float h;
-    public final Paint n;
-    public float r;
-    public ko9 s;
-    public final /* synthetic */ lt5 w;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class dt5 implements Iterable {
+    public static final dt5 d = new dt5(1, 0, 1);
+    public final int a;
+    public final int b;
+    public final int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dt5(lt5 lt5Var, Context context) {
-        super(lt5Var, context);
-        this.w = lt5Var;
-        this.n = new Paint();
+    public dt5(int i, int i2, int i3) {
+        if (i3 == 0) {
+            no5.i("Step must be non-zero.");
+            throw null;
+        }
+        if (i3 == Integer.MIN_VALUE) {
+            no5.i("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
+            throw null;
+        }
+        this.a = i;
+        this.b = sze.a(i, i2, i3);
+        this.c = i3;
     }
 
-    @Override // vbc, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        lt5 lt5Var = this.w;
-        lt5Var.P1.setTranslationY(hl.L(64.0f) + hl.L(6.0f) + (lt5Var.x1 - lt5Var.t0));
-        float f = lt5Var.i2 + lt5Var.o2;
-        z2b z2bVar = lt5Var.t1;
-        if (z2bVar.getVisibility() != 0) {
-            this.f = f;
-            this.h = f;
-        } else {
-            float f2 = this.h;
-            if (f2 != f) {
-                this.h = f;
-                this.r = (f - this.f) * 0.10666667f;
-            } else {
-                f = f2;
-            }
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof dt5)) {
+            return false;
         }
-        float f3 = this.f;
-        if (f3 != f) {
-            float f4 = this.r;
-            float f5 = f3 + f4;
-            this.f = f5;
-            if (f4 > 0.0f && f5 > f) {
-                this.f = f;
-            } else if (f4 >= 0.0f || f5 >= f) {
-                invalidate();
-            } else {
-                this.f = f;
-            }
+        if (isEmpty() && ((dt5) obj).isEmpty()) {
+            return true;
         }
-        z2bVar.setTranslationY(lt5Var.x1 + this.f);
-        super.dispatchDraw(canvas);
+        dt5 dt5Var = (dt5) obj;
+        return this.a == dt5Var.a && this.b == dt5Var.b;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        lt5 lt5Var = this.w;
-        if (view != lt5Var.P1) {
-            return super.drawChild(canvas, view, j);
+    public final int hashCode() {
+        if (isEmpty()) {
+            return -1;
         }
-        canvas.save();
-        canvas.clipRect(0.0f, view.getY() - hl.L(4.0f), getMeasuredWidth(), view.getY() + lt5Var.e2 + 1.0f);
-        canvas.drawColor(vm2.o(aob.w0(null, aob.d6, false), (int) (lt5Var.b2 * 255.0f)));
-        int o = vm2.o(aob.w0(null, aob.d7, false), (int) (lt5Var.b2 * 255.0f));
-        Paint paint = this.n;
-        paint.setColor(o);
-        canvas.drawRect(0.0f, view.getY() + lt5Var.e2, getMeasuredWidth(), view.getY() + lt5Var.e2 + 1.0f, paint);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
+        return (this.a * 31) + this.b;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ko9 ko9Var = this.s;
-        if (ko9Var != null) {
-            ((bec) ko9Var.b).b = true;
-        }
+    public final boolean isEmpty() {
+        return this.a > this.b;
     }
 
-    @Override // android.view.ViewGroup
-    public final void onViewAdded(View view) {
-        if (view == this.w.n2 && this.s == null) {
-            this.s = new ko9(view);
-        }
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new ct5(this.a, this.b, this.c);
+    }
+
+    public final String toString() {
+        return this.a + ".." + this.b;
     }
 }

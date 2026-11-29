@@ -1,33 +1,21 @@
 // default package
 
-import android.graphics.Canvas;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class yy8 extends d79 {
-    public vy2 f3;
-    public lz8 g3;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class yy8 {
+    public static final gz8 a;
 
-    @Override // d79, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        int i;
-        if (this.g3 != null) {
-            canvas2 = canvas;
-            i = canvas2.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
-        } else {
-            canvas2 = canvas;
-            i = -1;
-        }
-        vy2 vy2Var = this.f3;
-        if (vy2Var != null) {
-            vy2Var.x(canvas2);
-        }
-        super.dispatchDraw(canvas2);
-        lz8 lz8Var = this.g3;
-        if (lz8Var != null) {
-            lz8Var.x(canvas2);
-            canvas2.restoreToCount(i);
-        }
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(yy8.class, j80.a);
+        hashMap2.remove(yy8.class);
+        hashMap.put(sh7.class, i80.a);
+        hashMap2.remove(sh7.class);
+        hashMap.put(rh7.class, h80.a);
+        hashMap2.remove(rh7.class);
+        a = new gz8(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

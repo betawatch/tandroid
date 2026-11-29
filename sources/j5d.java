@@ -1,39 +1,73 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class j5d implements Runnable {
-    private final TaskCompletionSource a;
+public abstract class j5d {
+    public final t5d a;
+    public gs5[] b;
 
     public j5d() {
-        this.a = null;
+        this(new t5d());
     }
 
-    public void a(Exception exc) {
-        TaskCompletionSource taskCompletionSource = this.a;
-        if (taskCompletionSource != null) {
-            taskCompletionSource.trySetException(exc);
+    public final void a() {
+        gs5[] gs5VarArr = this.b;
+        if (gs5VarArr != null) {
+            gs5 gs5Var = gs5VarArr[0];
+            gs5 gs5Var2 = gs5VarArr[1];
+            t5d t5dVar = this.a;
+            if (gs5Var2 == null) {
+                gs5Var2 = t5dVar.a.f(2);
+            }
+            if (gs5Var == null) {
+                gs5Var = t5dVar.a.f(1);
+            }
+            g(gs5.a(gs5Var, gs5Var2));
+            gs5 gs5Var3 = this.b[l6f.a(16)];
+            if (gs5Var3 != null) {
+                f(gs5Var3);
+            }
+            gs5 gs5Var4 = this.b[l6f.a(32)];
+            if (gs5Var4 != null) {
+                d(gs5Var4);
+            }
+            gs5 gs5Var5 = this.b[l6f.a(64)];
+            if (gs5Var5 != null) {
+                h(gs5Var5);
+            }
         }
     }
 
-    public abstract void b();
+    public abstract t5d b();
 
-    public final TaskCompletionSource c() {
-        return this.a;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            b();
-        } catch (Exception e) {
-            a(e);
+    public void c(int i, gs5 gs5Var) {
+        if (this.b == null) {
+            this.b = new gs5[10];
+        }
+        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
+            if ((i & i2) != 0) {
+                this.b[l6f.a(i2)] = gs5Var;
+            }
         }
     }
 
-    public j5d(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
+    public abstract void e(gs5 gs5Var);
+
+    public abstract void g(gs5 gs5Var);
+
+    public j5d(t5d t5dVar) {
+        this.a = t5dVar;
+    }
+
+    public void d(gs5 gs5Var) {
+    }
+
+    public void f(gs5 gs5Var) {
+    }
+
+    public void h(gs5 gs5Var) {
+    }
+
+    public void i(int i, boolean z) {
     }
 }

@@ -1,96 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class uha extends c79 {
-    public final Context c;
-    public final /* synthetic */ eja d;
+public final /* synthetic */ class uha implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wha b;
 
-    public uha(eja ejaVar, Context context) {
-        this.d = ejaVar;
-        this.c = context;
+    public /* synthetic */ uha(wha whaVar, byte b) {
+        this.a = b;
+        this.b = whaVar;
     }
 
-    @Override // c79
-    public final boolean D(f89 f89Var) {
-        tia[] tiaVarArr = this.d.w1;
-        return tiaVarArr[5].a.size() != 0 || tiaVarArr[5].g;
-    }
-
-    @Override // j79
-    public final int b() {
-        tia[] tiaVarArr = this.d.w1;
-        if (tiaVarArr[5].a.size() != 0 || tiaVarArr[5].g) {
-            return tiaVarArr[5].a.size();
-        }
-        return 1;
-    }
-
-    @Override // j79
-    public final long c(int i) {
-        return i;
-    }
-
-    @Override // j79
-    public final int d(int i) {
-        tia[] tiaVarArr = this.d.w1;
-        return (tiaVarArr[5].a.size() != 0 || tiaVarArr[5].g) ? 12 : 11;
-    }
-
-    @Override // j79
-    public final void t(f89 f89Var, int i) {
-        if (f89Var.f == 12) {
-            eja ejaVar = this.d;
-            r47 r47Var = (r47) ejaVar.w1[5].a.get(i);
-            TLRPC.Document F0 = r47Var.F0();
-            if (F0 != null) {
-                View view = f89Var.a;
-                if (view instanceof vw2) {
-                    vw2 vw2Var = (vw2) view;
-                    vw2Var.d(r47Var.k.date, r47Var, F0);
-                    if (ejaVar.F1) {
-                        vw2Var.c(ejaVar.c1[(r47.B0(r47Var.k) > ejaVar.m1 ? 1 : (r47.B0(r47Var.k) == ejaVar.m1 ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(r47Var.e1()) >= 0, !ejaVar.e1);
-                    } else {
-                        vw2Var.c(false, !ejaVar.e1);
-                    }
-                }
-            }
-        }
-    }
-
-    @Override // j79
-    public final f89 x(ViewGroup viewGroup, int i) {
-        eja ejaVar = this.d;
-        vnb vnbVar = ejaVar.I1;
-        Context context = this.c;
-        if (i == 11) {
-            ci G = eja.G(5, ejaVar.m1, vnbVar, context);
-            G.setLayoutParams(new r79(-1, -1));
-            return new n69(G);
-        }
-        vw2 vw2Var = new vw2(vnbVar, context, true);
-        vw2Var.setCanPreviewGif(true);
-        return new n69(vw2Var);
-    }
-
-    @Override // j79
-    public final void y(f89 f89Var) {
-        View view = f89Var.a;
-        if (view instanceof vw2) {
-            ImageReceiver photoImage = ((vw2) view).getPhotoImage();
-            if (this.d.n0[0].F == 5) {
-                photoImage.u0 = true;
-                photoImage.w0(false);
-            } else {
-                photoImage.u0 = false;
-                photoImage.x0();
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        wha whaVar = this.b;
+        switch (b) {
+            case 0:
+                whaVar.post(new uha(whaVar, b2));
+                break;
+            default:
+                whaVar.c0.N0 = true;
+                whaVar.I.clear();
+                whaVar.J.clear();
+                whaVar.K.clear();
+                whaVar.invalidate();
+                break;
         }
     }
 }

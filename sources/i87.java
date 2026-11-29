@@ -1,90 +1,44 @@
 // default package
 
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class i87 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uc7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ int h;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class i87 extends a02 {
+    public final /* synthetic */ boolean A0;
+    public final /* synthetic */ r87 B0;
+    public final /* synthetic */ a02 z0;
 
-    public /* synthetic */ i87(uc7 uc7Var, long j, int i, boolean z, int i2, int i3, byte b) {
-        this.a = b;
-        this.b = uc7Var;
-        this.c = j;
-        this.d = i;
-        this.e = z;
-        this.f = i2;
-        this.h = i3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i87(r87 r87Var, Context context, int i, wqb wqbVar, a02 a02Var, boolean z) {
+        super(i, wqbVar, context, false);
+        this.B0 = r87Var;
+        this.z0 = a02Var;
+        this.A0 = z;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0068  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        boolean z;
-        int i;
-        switch (this.a) {
-            case 0:
-                hl.c3(new i87(this.b, this.c, this.d, this.e, this.f, this.h, (byte) 1));
-                break;
-            default:
-                uc7 uc7Var = this.b;
-                ip7 notificationsController = uc7Var.getNotificationsController();
-                long j = this.c;
-                notificationsController.L(null, j, this.d, 0, this.e);
-                TLRPC.Dialog dialog = (TLRPC.Dialog) uc7Var.R.f(j);
-                if (dialog != null) {
-                    int i2 = dialog.unread_count;
-                    int i3 = this.f;
-                    if (i3 != 0) {
-                        int i4 = dialog.top_message;
-                        int i5 = this.h;
-                        if (i5 > i4) {
-                            int max = Math.max(i2 - i3, 0);
-                            dialog.unread_count = max;
-                            if (i5 != Integer.MAX_VALUE && max > (i = i5 - dialog.top_message)) {
-                                dialog.unread_count = i;
-                            }
-                            z = dialog.unread_mark;
-                            if (z) {
-                                dialog.unread_mark = false;
-                                uc7Var.getMessagesStorage().H1(dialog.id, false);
-                            }
-                            if ((i2 == 0 || z) && dialog.unread_count == 0) {
-                                uc7Var.p2(j, 0L, null);
-                                if (uc7Var.l0()) {
-                                    uc7Var.h5(null);
-                                    uc7Var.getNotificationCenter().k(3, new Object[0]);
-                                }
-                            }
-                            uc7Var.getNotificationCenter().k(2, 256);
-                        }
-                    }
-                    dialog.unread_count = 0;
-                    z = dialog.unread_mark;
-                    if (z) {
-                    }
-                    if (i2 == 0) {
-                    }
-                    uc7Var.p2(j, 0L, null);
-                    if (uc7Var.l0()) {
-                    }
-                    uc7Var.getNotificationCenter().k(2, 256);
-                }
-                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                longSparseIntArray.put(j, 0);
-                uc7Var.getNotificationsController().J(longSparseIntArray);
-                break;
-        }
+    @Override // a02
+    public final boolean b() {
+        return this.z0.b();
+    }
+
+    @Override // a02
+    public final boolean c() {
+        return this.z0.c();
+    }
+
+    @Override // a02
+    public final boolean d() {
+        return (this.A0 && this.B0.u0 && this.w <= 0) ? false : true;
+    }
+
+    @Override // a02
+    public final int getFillColor() {
+        return this.z0.getFillColor();
+    }
+
+    @Override // a02
+    public final boolean j() {
+        return this.z0.j();
     }
 }

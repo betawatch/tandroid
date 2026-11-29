@@ -1,84 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.WeakHashMap;
-import org.telegram.tgnet.TLObject;
+import android.app.Dialog;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class lac extends ViewGroup {
-    public final Paint a;
-    public View b;
-    public boolean c;
+public final /* synthetic */ class lac implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rac b;
+    public final /* synthetic */ TLRPC.TL_error c;
 
-    public lac(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        setClipToPadding(false);
+    public /* synthetic */ lac(rac racVar, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = racVar;
+        this.c = tL_error;
     }
 
-    public final boolean a() {
-        View view = this.b;
-        return view != null && view.getVisibility() == 0;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float R1 = hl.R1(0.1f, 0.75f, hl.Q0(getPaddingBottom()));
-        int w0 = aob.w0(null, aob.Fi, false);
-        int k = vm2.k(aob.p1(R1, aob.w0(null, aob.d6, false)), w0);
-        Paint paint = this.a;
-        paint.setColor(w0);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - r0, paint);
-        paint.setColor(k);
-        canvas.drawRect(0.0f, getMeasuredHeight() - r0, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        boolean a = a();
-        int size = View.MeasureSpec.getSize(i);
-        int paddingBottom = a ? getPaddingBottom() + hl.L(44.0f) : 0;
-        setMeasuredDimension(size, paddingBottom);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(paddingBottom, TLObject.FLAG_30);
-        int childCount = getChildCount();
-        for (int i3 = 0; i3 < childCount; i3++) {
-            getChildAt(i3).measure(makeMeasureSpec, makeMeasureSpec2);
-        }
-        if (this.c != a) {
-            this.c = a;
-            WeakHashMap weakHashMap = ihc.a;
-            ygc.c(this);
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final void onViewAdded(View view) {
-        super.onViewAdded(view);
-        this.b = view;
-    }
-
-    @Override // android.view.View
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        super.setPadding(i, i2, i3, i4);
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            getChildAt(i5).setPadding(i, i2, i3, i4);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        rac racVar = this.b;
+        switch (b) {
+            case 0:
+                racVar.B0();
+                if (tL_error != null) {
+                    if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+                        racVar.L0(nd6.M0(2131743554, null), tL_error.text);
+                        break;
+                    } else {
+                        int intValue = Utilities.z(tL_error.text).intValue();
+                        racVar.L0(nd6.M0(2131743554, null), nd6.a0("FloodWaitTime", null, 2131750614, intValue < 60 ? nd6.G(intValue, "Seconds", new Object[0]) : nd6.G(intValue / 60, "Minutes", new Object[0])));
+                        break;
+                    }
+                } else {
+                    racVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(racVar.getParentActivity());
+                    alertDialog$Builder.j(nd6.M0(2131747526, null), new hac(racVar, (byte) 3));
+                    String M0 = nd6.M0(2131747131, null);
+                    ie ieVar = alertDialog$Builder.a;
+                    ieVar.U = M0;
+                    ieVar.S = nd6.M0(2131743554, null);
+                    Dialog showDialog = racVar.showDialog(ieVar);
+                    if (showDialog != null) {
+                        showDialog.setCanceledOnTouchOutside(false);
+                        showDialog.setCancelable(false);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                racVar.B0();
+                if (tL_error != null) {
+                    if (!tL_error.text.startsWith("CODE_INVALID")) {
+                        if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+                            racVar.L0(nd6.M0(R.string.AppName, null), tL_error.text);
+                            break;
+                        } else {
+                            int intValue2 = Utilities.z(tL_error.text).intValue();
+                            racVar.L0(nd6.M0(R.string.AppName, null), nd6.a0("FloodWaitTime", null, 2131750614, intValue2 < 60 ? nd6.G(intValue2, "Seconds", new Object[0]) : nd6.G(intValue2 / 60, "Minutes", new Object[0])));
+                            break;
+                        }
+                    } else {
+                        racVar.D0();
+                        break;
+                    }
+                } else if (racVar.getParentActivity() != null) {
+                    racVar.l0(new gac(racVar, (byte) 5));
+                    break;
+                }
+                break;
+            case 2:
+                racVar.w0(tL_error);
+                break;
+            default:
+                racVar.r0(tL_error);
+                break;
         }
     }
 }

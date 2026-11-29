@@ -1,51 +1,85 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.animation.Animator;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.util.Property;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class x89 extends c4 {
-    public static final Parcelable.Creator<x89> CREATOR = new nkf((byte) 10);
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public int f;
-    public final String h;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class x89 {
+    public final u99 a;
+    public boolean d;
+    public final boolean e;
+    public final SparseArray b = new SparseArray();
+    public final HashSet c = new HashSet();
+    public final boolean f = true;
+    public final ArrayList g = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    public x89(String str, String str2, String str3, String str4, String str5) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
-        this.h = "fcm-25.1.3";
+    public x89(u99 u99Var, boolean z) {
+        this.a = u99Var;
+        this.e = z;
+        u99Var.setItemsEnterAnimator(this);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.l(parcel, 1, this.a);
-        bye.l(parcel, 2, this.b);
-        bye.l(parcel, 3, this.c);
-        bye.l(parcel, 4, this.d);
-        bye.l(parcel, 5, this.e);
-        int i2 = this.f;
-        bye.q(parcel, 6, 4);
-        parcel.writeInt(i2);
-        bye.l(parcel, 7, this.h);
-        bye.s(parcel, r);
+    public final void a() {
+        ArrayList arrayList = this.g;
+        int i = 0;
+        if (!arrayList.isEmpty()) {
+            ArrayList arrayList2 = new ArrayList(arrayList);
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                ((AnimatorSet) arrayList2.get(i2)).end();
+                ((AnimatorSet) arrayList2.get(i2)).cancel();
+            }
+        }
+        arrayList.clear();
+        while (true) {
+            ArrayList arrayList3 = this.h;
+            int size = arrayList3.size();
+            u99 u99Var = this.a;
+            if (i >= size) {
+                arrayList3.clear();
+                this.b.clear();
+                u99Var.invalidate();
+                this.d = true;
+                return;
+            }
+            u99Var.getViewTreeObserver().removeOnPreDrawListener((ViewTreeObserver.OnPreDrawListener) arrayList3.get(i));
+            i++;
+        }
     }
 
-    public x89(String str, String str2, String str3, String str4, String str5, int i, String str6) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
-        this.f = i;
-        this.h = str6;
+    public final void b(int i) {
+        u99 u99Var = this.a;
+        int childCount = u99Var.getChildCount();
+        View view = null;
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = u99Var.getChildAt(i2);
+            if (RecyclerView.S(childAt) >= 0 && (childAt instanceof xl4)) {
+                view = childAt;
+            }
+        }
+        ia9 layoutManager = u99Var.getLayoutManager();
+        if (view != null && layoutManager != null) {
+            u99Var.removeView(view);
+            this.c.add(view);
+            u99Var.addView(view);
+            layoutManager.L(view);
+            Animator ofFloat = this.f ? ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, view.getAlpha(), 0.0f) : ValueAnimator.ofFloat(0.0f, 1.0f);
+            ofFloat.addListener(new gg8(this, (xl4) view, layoutManager));
+            ofFloat.start();
+            i--;
+        }
+        s42 s42Var = new s42(this, (xl4) view, i, (byte) 3);
+        this.h.add(s42Var);
+        u99Var.getViewTreeObserver().addOnPreDrawListener(s42Var);
     }
 }

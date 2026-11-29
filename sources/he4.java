@@ -1,128 +1,320 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class he4 extends ce4 {
-    public final /* synthetic */ ie4 F;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class he4 implements al2 {
+    public final File a;
+    public final lba b;
+    public final it5 c;
+    public final de4 d;
+    public final AtomicBoolean e;
+    public final cm7 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public he4(ie4 ie4Var, Activity activity, e eVar) {
-        super(activity);
-        this.F = ie4Var;
-        this.E = new float[2];
-        this.r = eVar;
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.a = frameLayout;
-        int L = hl.L(8.0f);
-        int i = aob.e7;
-        int w0 = aob.w0(null, i, false);
-        int w02 = aob.w0(null, i, false);
-        int i2 = aob.i6;
-        int v = aob.v(w02, aob.w0(null, i2, false));
-        Drawable i0 = aob.i0(L, L, L, L, w0, v, v);
-        uob M = yob.M(i);
-        uob p = yob.p(i, i2);
-        frameLayout.setBackground(i0);
-        yob.j(frameLayout, i0, M, p, null);
-        frameLayout.setOnClickListener(new zd4(this, (byte) 0));
-        addView(frameLayout, tre.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
-        ema emaVar = new ema(activity);
-        this.b = emaVar;
-        emaVar.setTextSize(16);
-        int i3 = aob.G6;
-        yob.W(emaVar, i3, null);
-        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
-        rmb rmbVar = new rmb();
-        rmbVar.a |= 256;
-        spannableString.setSpan(new smb(rmbVar, 0), 0, spannableString.length(), 33);
-        emaVar.l(spannableString, false);
-        emaVar.setAlpha(1.0f);
-        frameLayout.addView(emaVar, tre.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
-        ema emaVar2 = new ema(activity);
-        this.c = emaVar2;
-        emaVar2.setTextSize(16);
-        yob.W(emaVar2, i3, null);
-        emaVar2.l(spannableString, false);
-        emaVar2.setAlpha(0.0f);
-        frameLayout.addView(emaVar2, tre.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
-        ImageView imageView = new ImageView(activity);
-        this.d = imageView;
-        imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_ab_other));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        yob.s(imageView, aob.r5, null, PorterDuff.Mode.SRC_IN);
-        imageView.setAlpha(0.0f);
-        imageView.setVisibility(8);
-        imageView.setContentDescription(ob6.M0(2131754834, null));
-        imageView.setOnClickListener(new zd4(this, (byte) 1));
-        frameLayout.addView(imageView, tre.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
-        be4 be4Var = new be4(activity);
-        Paint paint = new Paint();
-        be4Var.a = paint;
-        be4Var.b = new float[8];
-        be4Var.c = new Path();
-        be4Var.setWillNotDraw(false);
-        paint.setColor(aob.w0(null, aob.Fi, false));
-        this.e = be4Var;
-        addView(be4Var, tre.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
-        xb xbVar = new xb(activity, (byte) 19);
-        this.f = xbVar;
-        xbVar.setGravity(17);
-        int i4 = aob.Ji;
-        yob.X(xbVar, i4, null);
-        xbVar.setBackground(aob.Y(822083583, 8, 8));
-        xbVar.setTypeface(hl.o());
-        xbVar.setTextSize(14.0f);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "..").setSpan(new wm2(0, activity.getDrawable(R.drawable.msg_copy_filled)), 0, 1, 0);
-        spannableStringBuilder.setSpan(new mf3(hl.L(8.0f)), 1, 2, 0);
-        spannableStringBuilder.append((CharSequence) ob6.M0(2131748680, null));
-        spannableStringBuilder.append((CharSequence) ".").setSpan(new mf3(hl.L(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-        xbVar.setText(spannableStringBuilder);
-        xbVar.setOnClickListener(new zd4(this, (byte) 2));
-        xbVar.setAlpha(0.0f);
-        xbVar.setVisibility(8);
-        be4Var.addView(xbVar, tre.e(-1, -1, 3));
-        xb xbVar2 = new xb(activity, (byte) 20);
-        this.h = xbVar2;
-        xbVar2.setGravity(17);
-        yob.X(xbVar2, i4, null);
-        xbVar2.setBackground(aob.Y(822083583, 8, 8));
-        xbVar2.setTypeface(hl.o());
-        xbVar2.setTextSize(14.0f);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-        spannableStringBuilder2.append((CharSequence) "..").setSpan(new wm2(0, activity.getDrawable(R.drawable.msg_share_filled)), 0, 1, 0);
-        spannableStringBuilder2.setSpan(new mf3(hl.L(8.0f)), 1, 2, 0);
-        spannableStringBuilder2.append((CharSequence) ob6.M0(2131748679, null));
-        spannableStringBuilder2.append((CharSequence) ".").setSpan(new mf3(hl.L(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
-        xbVar2.setText(spannableStringBuilder2);
-        xbVar2.setOnClickListener(new zd4(this, (byte) 3));
-        xbVar2.setAlpha(0.0f);
-        xbVar2.setVisibility(8);
-        be4Var.addView(xbVar2, tre.e(-1, -1, 5));
-        TextView textView = new TextView(activity);
-        this.n = textView;
-        textView.setGravity(17);
-        yob.X(textView, i4, null);
-        textView.setBackground(aob.Y(822083583, 8, 8));
-        textView.setTypeface(hl.o());
-        textView.setTextSize(14.0f);
-        textView.setText("Generate Invite Link");
-        textView.setOnClickListener(new y00(this, (byte) 6));
-        textView.setAlpha(1.0f);
-        textView.setVisibility(0);
-        be4Var.addView(textView, tre.c(-1.0f, -1));
+    public he4(File file, lba lbaVar, it5 it5Var, de4 de4Var) {
+        lbaVar.getClass();
+        it5Var.getClass();
+        this.a = file;
+        this.b = lbaVar;
+        this.c = it5Var;
+        this.d = de4Var;
+        this.e = new AtomicBoolean(false);
+        this.f = new cm7();
+    }
+
+    /* JADX WARN: Can't wrap try/catch for region: R(11:0|1|(2:3|(7:5|6|(1:(3:9|10|11)(2:42|43))(2:44|(7:46|47|48|49|50|51|(1:53)(1:54))(2:58|59))|12|13|14|(2:(1:17)|18)(2:20|21)))|60|6|(0)(0)|12|13|14|(0)(0)|(2:(0)|(1:40))) */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0070, code lost:
+    
+        r8 = th;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0073  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x007b A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x008f  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0038  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object a(f93 f93Var, gy2 gy2Var) {
+        fe4 fe4Var;
+        int i;
+        boolean e;
+        Throwable th;
+        od4 od4Var;
+        he4 he4Var;
+        boolean z;
+        if (gy2Var instanceof fe4) {
+            fe4Var = (fe4) gy2Var;
+            int i2 = fe4Var.f;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                fe4Var.f = i2 - TLObject.FLAG_31;
+                Object obj = fe4Var.d;
+                i = fe4Var.f;
+                if (i != 0) {
+                    w0f.b(obj);
+                    if (this.e.get()) {
+                        okb.g("StorageConnection has already been disposed.");
+                        return null;
+                    }
+                    e = this.f.e();
+                    try {
+                        od4 od4Var2 = new od4(this.a, this.b);
+                        try {
+                            Object valueOf = Boolean.valueOf(e);
+                            fe4Var.a = this;
+                            fe4Var.b = od4Var2;
+                            fe4Var.c = e;
+                            fe4Var.f = 1;
+                            Object a = f93Var.a(od4Var2, valueOf, fe4Var);
+                            Object obj2 = bz2.a;
+                            if (a == obj2) {
+                                return obj2;
+                            }
+                            he4Var = this;
+                            z = e;
+                            obj = a;
+                            od4Var = od4Var2;
+                        } catch (Throwable th2) {
+                            th = th2;
+                            od4Var = od4Var2;
+                            od4Var.close();
+                            throw th;
+                        }
+                    } catch (Throwable th3) {
+                        th = th3;
+                        if (e) {
+                            this.f.f(null);
+                        }
+                        throw th;
+                    }
+                } else {
+                    if (i != 1) {
+                        okb.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    z = fe4Var.c;
+                    od4Var = fe4Var.b;
+                    he4Var = fe4Var.a;
+                    try {
+                        w0f.b(obj);
+                    } catch (Throwable th4) {
+                        e = z;
+                        this = he4Var;
+                        th = th4;
+                        try {
+                            od4Var.close();
+                            throw th;
+                        } catch (Throwable th5) {
+                            une.a(th, th5);
+                            throw th;
+                        }
+                    }
+                }
+                od4Var.close();
+                th = null;
+                if (th != null) {
+                    if (z) {
+                        he4Var.f.f(null);
+                    }
+                    return obj;
+                }
+                try {
+                    throw th;
+                } catch (Throwable th6) {
+                    th = th6;
+                    e = z;
+                    this = he4Var;
+                    if (e) {
+                    }
+                    throw th;
+                }
+            }
+        }
+        fe4Var = new fe4(this, gy2Var);
+        Object obj3 = fe4Var.d;
+        i = fe4Var.f;
+        if (i != 0) {
+        }
+        od4Var.close();
+        th = null;
+        if (th != null) {
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x00cd A[Catch: IOException -> 0x011f, all -> 0x012c, TRY_ENTER, TryCatch #3 {IOException -> 0x011f, blocks: (B:18:0x00cd, B:20:0x00d3, B:22:0x00db, B:24:0x00e6, B:25:0x0106, B:27:0x00e0, B:30:0x0111, B:37:0x011e, B:40:0x011b), top: B:7:0x0023 }] */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0111 A[Catch: IOException -> 0x011f, all -> 0x012c, TRY_ENTER, TRY_LEAVE, TryCatch #3 {IOException -> 0x011f, blocks: (B:18:0x00cd, B:20:0x00d3, B:22:0x00db, B:24:0x00e6, B:25:0x0106, B:27:0x00e0, B:30:0x0111, B:37:0x011e, B:40:0x011b), top: B:7:0x0023 }] */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x00c2  */
+    /* JADX WARN: Removed duplicated region for block: B:65:0x0054  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0025  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object b(v93 v93Var, gy2 gy2Var) {
+        ge4 ge4Var;
+        int i;
+        bz2 bz2Var;
+        File file;
+        am7 am7Var;
+        kt4 kt4Var;
+        se4 se4Var;
+        Throwable th;
+        se4 se4Var2;
+        he4 he4Var;
+        File file2;
+        try {
+            try {
+                try {
+                    try {
+                        if (gy2Var instanceof ge4) {
+                            ge4Var = (ge4) gy2Var;
+                            int i2 = ge4Var.h;
+                            if ((i2 & TLObject.FLAG_31) != 0) {
+                                ge4Var.h = i2 - TLObject.FLAG_31;
+                                Object obj = ge4Var.e;
+                                i = ge4Var.h;
+                                bz2Var = bz2.a;
+                                if (i != 0) {
+                                    w0f.b(obj);
+                                    if (this.e.get()) {
+                                        okb.g("StorageConnection has already been disposed.");
+                                        return null;
+                                    }
+                                    File file3 = this.a;
+                                    File parentFile = file3.getCanonicalFile().getParentFile();
+                                    if (parentFile != null) {
+                                        parentFile.mkdirs();
+                                        if (!parentFile.isDirectory()) {
+                                            bh.f(file3, "Unable to create parent directories of ");
+                                            return null;
+                                        }
+                                    }
+                                    ge4Var.a = this;
+                                    ge4Var.b = v93Var;
+                                    cm7 cm7Var = this.f;
+                                    ge4Var.c = cm7Var;
+                                    ge4Var.h = 1;
+                                    if (cm7Var.d(ge4Var) != bz2Var) {
+                                        am7Var = cm7Var;
+                                        kt4Var = v93Var;
+                                    }
+                                    return bz2Var;
+                                }
+                                if (i != 1) {
+                                    if (i != 2) {
+                                        okb.g("call to 'resume' before 'invoke' with coroutine");
+                                        return null;
+                                    }
+                                    se4Var2 = ge4Var.d;
+                                    file2 = (File) ge4Var.c;
+                                    am7Var = (am7) ge4Var.b;
+                                    he4Var = ge4Var.a;
+                                    try {
+                                        w0f.b(obj);
+                                        try {
+                                            se4Var2.close();
+                                            th = null;
+                                        } catch (Throwable th2) {
+                                            th = th2;
+                                        }
+                                        if (th == null) {
+                                            throw th;
+                                        }
+                                        if (file2.exists()) {
+                                            File file4 = he4Var.a;
+                                            if (!(Build.VERSION.SDK_INT >= 26 ? i10.g(file2, file4) : file2.renameTo(file4))) {
+                                                throw new IOException("Unable to rename " + file2 + " to " + he4Var.a + ". This likely means that there are multiple instances of DataStore for this file. Ensure that you are only creating a single instance of datastore for this file.");
+                                            }
+                                        }
+                                        ((cm7) am7Var).f(null);
+                                        return icc.a;
+                                    } catch (Throwable th3) {
+                                        th = th3;
+                                        try {
+                                            se4Var2.close();
+                                        } catch (Throwable th4) {
+                                            une.a(th, th4);
+                                        }
+                                        throw th;
+                                    }
+                                }
+                                am7 am7Var2 = (am7) ge4Var.c;
+                                kt4 kt4Var2 = (kt4) ge4Var.b;
+                                he4 he4Var2 = ge4Var.a;
+                                w0f.b(obj);
+                                am7Var = am7Var2;
+                                this = he4Var2;
+                                kt4Var = kt4Var2;
+                                file = new File(this.a.getAbsolutePath() + ".tmp");
+                                lba lbaVar = this.b;
+                                lbaVar.getClass();
+                                se4Var = new se4(file, lbaVar);
+                                ge4Var.a = this;
+                                ge4Var.b = am7Var;
+                                ge4Var.c = file;
+                                ge4Var.d = se4Var;
+                                ge4Var.h = 2;
+                                if (kt4Var.invoke(se4Var, ge4Var) != bz2Var) {
+                                    he4Var = this;
+                                    file2 = file;
+                                    se4Var2 = se4Var;
+                                    se4Var2.close();
+                                    th = null;
+                                    if (th == null) {
+                                    }
+                                }
+                                return bz2Var;
+                            }
+                        }
+                        ge4Var.a = this;
+                        ge4Var.b = am7Var;
+                        ge4Var.c = file;
+                        ge4Var.d = se4Var;
+                        ge4Var.h = 2;
+                        if (kt4Var.invoke(se4Var, ge4Var) != bz2Var) {
+                        }
+                        return bz2Var;
+                    } catch (Throwable th5) {
+                        th = th5;
+                        se4Var2 = se4Var;
+                        se4Var2.close();
+                        throw th;
+                    }
+                    lba lbaVar2 = this.b;
+                    lbaVar2.getClass();
+                    se4Var = new se4(file, lbaVar2);
+                } catch (IOException e) {
+                    e = e;
+                    if (file.exists()) {
+                        file.delete();
+                    }
+                    throw e;
+                }
+                file = new File(this.a.getAbsolutePath() + ".tmp");
+            } catch (Throwable th6) {
+                ((cm7) am7Var).f(null);
+                throw th6;
+            }
+            if (i != 0) {
+            }
+        } catch (IOException e2) {
+            e = e2;
+            file = v93Var;
+        }
+        ge4Var = new ge4(this, gy2Var);
+        Object obj2 = ge4Var.e;
+        i = ge4Var.h;
+        bz2Var = bz2.a;
+    }
+
+    @Override // al2
+    public final void close() {
+        this.e.set(true);
+        this.d.invoke();
     }
 }

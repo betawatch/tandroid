@@ -1,33 +1,82 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class sx5 {
-    public static final sx5 a;
-    public static final sx5 b;
-    public static final sx5 c;
-    public static final sx5 d;
-    public static final /* synthetic */ sx5[] e;
+public final class sx5 extends FrameLayout {
+    public final /* synthetic */ xx5 a;
 
-    static {
-        sx5 sx5Var = new sx5("STATE_FULLY_HIDDEN", 0);
-        a = sx5Var;
-        sx5 sx5Var2 = new sx5("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
-        b = sx5Var2;
-        sx5 sx5Var3 = new sx5("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
-        c = sx5Var3;
-        sx5 sx5Var4 = new sx5("STATE_FULLY_VISIBLE", 3);
-        d = sx5Var4;
-        e = new sx5[]{sx5Var, sx5Var2, sx5Var3, sx5Var4};
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sx5(xx5 xx5Var, Context context) {
+        super(context);
+        this.a = xx5Var;
     }
 
-    public static sx5 valueOf(String str) {
-        return (sx5) Enum.valueOf(sx5.class, str);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        xx5 xx5Var = this.a;
+        Drawable drawable = xx5Var.l1;
+        drawable.setBounds(0, xx5Var.u1 - xx5Var.t0, getMeasuredWidth(), getMeasuredHeight());
+        drawable.draw(canvas);
     }
 
-    public static sx5[] values() {
-        return (sx5[]) e.clone();
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            xx5 xx5Var = this.a;
+            if (xx5Var.u1 != 0 && motionEvent.getY() < xx5Var.u1) {
+                xx5Var.dismiss();
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.I0();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2) - hm.m;
+        xx5 xx5Var = this.a;
+        TextView textView = xx5Var.r1;
+        measureChildWithMargins(textView, i, 0, i2, 0);
+        int measuredHeight = textView.getMeasuredHeight();
+        tx5 tx5Var = xx5Var.p1;
+        ((FrameLayout.LayoutParams) tx5Var.getLayoutParams()).topMargin = hm.L(65.0f) + measuredHeight;
+        getMeasuredWidth();
+        int w = mk9.w(55.0f, mk9.y(58.0f, xx5Var.s1.size(), hm.L(80.0f)) + xx5Var.t0, measuredHeight);
+        int i3 = size / 5;
+        int i4 = w < i3 * 3 ? size - w : i3 << 1;
+        if (tx5Var.getPaddingTop() != i4) {
+            xx5Var.t1 = true;
+            tx5Var.setPadding(0, i4, 0, 0);
+            xx5Var.t1 = false;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.a.J && super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a.t1) {
+            return;
+        }
+        super.requestLayout();
     }
 }

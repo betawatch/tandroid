@@ -1,89 +1,46 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.widget.LinearLayout;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public abstract class r95 extends FrameLayout implements snb {
-    public de0 a;
-    public ema b;
-    public ema c;
-    public ImageView d;
-    public rb0 e;
-    public TLRPC.User f;
-    public Paint h;
-    public int n;
-    public boolean r;
-    public int s;
+public final class r95 extends LinearLayout {
+    public boolean a;
+    public final /* synthetic */ ns7 b;
+    public final /* synthetic */ n95 c;
+    public final /* synthetic */ o95 d;
 
-    public final void a(int i, int i2) {
-        this.n = i;
-        ImageView imageView = this.d;
-        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
-        this.c.setTextColor(i2);
-        aob.F1(imageView.getDrawable(), i2 & 620756991, true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r95(LaunchActivity launchActivity, ns7 ns7Var, n95 n95Var, o95 o95Var) {
+        super(launchActivity);
+        this.b = ns7Var;
+        this.c = n95Var;
+        this.d = o95Var;
+        this.a = false;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.r) {
-            canvas2 = canvas;
-            canvas2.drawLine(ob6.a0 ? 0.0f : hl.L(68.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ob6.a0 ? hl.L(68.0f) : 0), getMeasuredHeight() - 1, this.h);
-        } else {
-            canvas2 = canvas;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        this.a = true;
+        ns7 ns7Var = this.b;
+        ns7Var.setItemCount(5);
+        n95 n95Var = this.c;
+        n95Var.setItemCount(5);
+        o95 o95Var = this.d;
+        o95Var.setItemCount(5);
+        ns7Var.getLayoutParams().height = hm.L(54.0f) * 5;
+        n95Var.getLayoutParams().height = hm.L(54.0f) * 5;
+        o95Var.getLayoutParams().height = hm.L(54.0f) * 5;
+        this.a = false;
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a) {
+            return;
         }
-        super.dispatchDraw(canvas2);
-    }
-
-    public CharSequence getName() {
-        return this.b.getText();
-    }
-
-    public TLRPC.User getUser() {
-        return this.f;
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(58.0f), TLObject.FLAG_30));
-    }
-
-    public void setDrawDivider(boolean z) {
-        this.r = z;
-        invalidate();
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        int w0;
-        try {
-            this.h.setColor(aob.w0(null, aob.Xg, false));
-            if (this.d != null && this.c != null && (w0 = aob.w0(null, this.n, false)) != this.s) {
-                this.s = w0;
-                a(this.n, w0);
-            }
-            invalidate();
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
-    }
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
+        super.requestLayout();
     }
 }

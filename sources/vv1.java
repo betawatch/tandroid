@@ -1,62 +1,20 @@
 // default package
 
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vv1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
-    public final /* synthetic */ boolean c;
+public final class vv1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ lj7 a;
 
-    public /* synthetic */ vv1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
-        this.c = z;
+    public vv1(lj7 lj7Var) {
+        this.a = lj7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        q67 q67Var;
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        boolean z = this.c;
-        switch (b) {
-            case 0:
-                int i = ChatActivityEnterView.X7;
-                chatActivityEnterView.e2(z);
-                break;
-            case 1:
-                int i2 = ChatActivityEnterView.X7;
-                if (!z) {
-                    chatActivityEnterView.i2.setVisibility(8);
-                    break;
-                }
-                break;
-            case 2:
-                int i3 = ChatActivityEnterView.X7;
-                if (!z) {
-                    chatActivityEnterView.j2.setVisibility(8);
-                    break;
-                }
-                break;
-            default:
-                int i4 = ChatActivityEnterView.X7;
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                mv1 mv1Var = chatActivityEnterView2.p6;
-                chatActivityEnterView2.N0 = System.currentTimeMillis();
-                boolean F1 = chatActivityEnterView2.F1(false, 0, 0, 0L, true);
-                if (!z && (q67Var = chatActivityEnterView2.M0) != null) {
-                    q67Var.f(!F1);
-                    chatActivityEnterView2.M0 = null;
-                    break;
-                } else {
-                    chatActivityEnterView2.o6 = !F1;
-                    hl.r(mv1Var);
-                    hl.d3(mv1Var, 500L);
-                    break;
-                }
-                break;
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        super.onAnimationEnd(animator);
+        this.a.q(1.0f);
     }
 }

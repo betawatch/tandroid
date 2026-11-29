@@ -1,11 +1,22 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class t40 {
-    public static BiometricPrompt$AuthenticationCallback a(v40 v40Var) {
-        return new s40(v40Var);
+public final class t40 extends Exception {
+    public final boolean a;
+    public final np4 b;
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public t40(int i, int i2, int i3, int i4, np4 np4Var, boolean z, p10 p10Var) {
+        super(r3.toString(), p10Var);
+        StringBuilder p = ht2.p("AudioTrack init failed 0 Config(", i, ", ", i2, ", ");
+        ht2.w(p, i3, ", ", i4, ") ");
+        p.append(np4Var);
+        p.append(z ? " (recoverable)" : "");
+        this.a = z;
+        this.b = np4Var;
     }
 }

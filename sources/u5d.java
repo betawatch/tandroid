@@ -1,80 +1,77 @@
 // default package
 
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import java.util.Set;
+import android.view.View;
+import android.view.Window;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class u5d implements g6d {
-    public final i6d a;
+public class u5d extends n6f {
+    public final Window a;
+    public final dr8 b;
 
-    public u5d(i6d i6dVar) {
-        this.a = i6dVar;
+    public u5d(Window window, dr8 dr8Var) {
+        this.a = window;
+        this.b = dr8Var;
     }
 
-    @Override // g6d
-    public final void F0(int i) {
-        i6d i6dVar = this.a;
-        i6dVar.h();
-        i6dVar.p.z0(i);
-    }
-
-    @Override // g6d
-    public final jg0 c(jg0 jg0Var) {
-        i6d i6dVar = this.a;
-        try {
-            d6d d6dVar = i6dVar.o;
-            qx6 qx6Var = d6dVar.N;
-            ((Set) qx6Var.b).add(jg0Var);
-            jg0Var.g.set((b7d) qx6Var.c);
-            xn xnVar = jg0Var.o;
-            d05 d05Var = (d05) d6dVar.F.get(xnVar);
-            xve.i(d05Var, "Appropriate Api was not requested.");
-            if (!d05Var.q() && i6dVar.i.containsKey(xnVar)) {
-                jg0Var.o(new Status(17, null, null, null));
-                return jg0Var;
+    @Override // n6f
+    public final void a() {
+        for (int i = 1; i <= 512; i <<= 1) {
+            if ((519 & i) != 0) {
+                if (i == 1) {
+                    f(4);
+                } else if (i == 2) {
+                    f(2);
+                } else if (i == 8) {
+                    ((et8) this.b.b).k();
+                }
             }
-            try {
-                jg0Var.n(d05Var);
-            } catch (DeadObjectException e) {
-                jg0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
-                throw e;
-            } catch (RemoteException e2) {
-                jg0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
-            }
-            return jg0Var;
-        } catch (DeadObjectException unused) {
-            t5d t5dVar = new t5d(this, this);
-            b6d b6dVar = i6dVar.e;
-            b6dVar.sendMessage(b6dVar.obtainMessage(1, t5dVar));
-            return jg0Var;
         }
     }
 
-    @Override // g6d
-    public final boolean m1() {
-        i6d i6dVar = this.a;
-        i6dVar.o.getClass();
-        i6dVar.h();
-        return true;
+    @Override // n6f
+    public final void c(boolean z) {
+        if (!z) {
+            g(TLObject.FLAG_13);
+            return;
+        }
+        Window window = this.a;
+        window.clearFlags(67108864);
+        window.addFlags(TLObject.FLAG_31);
+        f(TLObject.FLAG_13);
     }
 
-    @Override // g6d
-    public final void H1() {
+    @Override // n6f
+    public final void d() {
+        this.a.getDecorView().setTag(356039078, 2);
+        g(2048);
+        f(TLObject.FLAG_12);
     }
 
-    @Override // g6d
-    public final void a() {
+    @Override // n6f
+    public final void e() {
+        for (int i = 1; i <= 512; i <<= 1) {
+            if ((519 & i) != 0) {
+                if (i == 1) {
+                    g(4);
+                    this.a.clearFlags(1024);
+                } else if (i == 2) {
+                    g(2);
+                } else if (i == 8) {
+                    ((et8) this.b.b).p();
+                }
+            }
+        }
     }
 
-    @Override // g6d
-    public final void J(Bundle bundle) {
+    public final void f(int i) {
+        View decorView = this.a.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
     }
 
-    @Override // g6d
-    public final void x1(ws2 ws2Var, zn znVar, boolean z) {
+    public final void g(int i) {
+        View decorView = this.a.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

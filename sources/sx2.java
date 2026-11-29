@@ -1,36 +1,26 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class sx2 {
-    public static final sx2 a;
-    public static final sx2 b;
-    public static final sx2 c;
-    public static final sx2 d;
-    public static final sx2 e;
-    public static final /* synthetic */ sx2[] f;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-    static {
-        sx2 sx2Var = new sx2("CPU_ACQUIRED", 0);
-        a = sx2Var;
-        sx2 sx2Var2 = new sx2("BLOCKING", 1);
-        b = sx2Var2;
-        sx2 sx2Var3 = new sx2("PARKING", 2);
-        c = sx2Var3;
-        sx2 sx2Var4 = new sx2("DORMANT", 3);
-        d = sx2Var4;
-        sx2 sx2Var5 = new sx2("TERMINATED", 4);
-        e = sx2Var5;
-        f = new sx2[]{sx2Var, sx2Var2, sx2Var3, sx2Var4, sx2Var5};
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class sx2 extends m8 {
+    public final /* synthetic */ tx2 o;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sx2(tx2 tx2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.o = tx2Var;
     }
 
-    public static sx2 valueOf(String str) {
-        return (sx2) Enum.valueOf(sx2.class, str);
-    }
-
-    public static sx2[] values() {
-        return (sx2[]) f.clone();
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        xx2 xx2Var = this.o.a;
+        xx2Var.k = null;
+        xx2Var.K = false;
+        if (xx2Var.R) {
+            xx2Var.b();
+        }
     }
 }

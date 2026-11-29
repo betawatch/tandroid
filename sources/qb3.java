@@ -1,34 +1,16 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class qb3 extends o54 implements Executor {
-    public static final qb3 c = new qb3();
-    public static final px2 d;
+public final class qb3 {
+    public final zh8 a;
+    public final long b;
+    public final long c;
+    public long d;
 
-    static {
-        u9c u9cVar = u9c.c;
-        int i = chb.a;
-        if (64 >= i) {
-            i = 64;
-        }
-        d = u9cVar.e(rze.b(i, 12, "kotlinx.coroutines.io.parallelism"));
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        c(u24.a, runnable);
-    }
-
-    @Override // px2
-    public final String toString() {
-        return "Dispatchers.IO";
+    public qb3(zh8 zh8Var, long j, long j2) {
+        this.a = zh8Var;
+        this.b = j;
+        this.c = j2;
     }
 }

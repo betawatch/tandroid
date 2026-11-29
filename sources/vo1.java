@@ -1,88 +1,87 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vo1 implements hcc {
+public final /* synthetic */ class vo1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ bw5 b;
 
-    public /* synthetic */ vo1(Object obj, Object obj2, byte b) {
+    public /* synthetic */ vo1(bw5 bw5Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = bw5Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0047  */
-    /* JADX WARN: Removed duplicated region for block: B:23:? A[RETURN, SYNTHETIC] */
-    @Override // hcc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object run() {
-        View view;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        int i = 0;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        bw5 bw5Var = this.b;
         switch (b) {
             case 0:
-                return ((zu1) obj2).F8((Context) obj);
+                bw5Var.r();
+                break;
             case 1:
-                w1b w1bVar = (w1b) obj2;
-                i1b i1bVar = (i1b) obj;
-                int childCount = w1bVar.T.getChildCount();
-                while (true) {
-                    w0b w0bVar = w1bVar.T;
-                    if (i >= childCount) {
-                        w0bVar.setItemAnimator(null);
-                        w1bVar.C0.e();
-                        return null;
-                    }
-                    View childAt = w0bVar.getChildAt(i);
-                    if (childAt instanceof h1b) {
-                        h1b h1bVar = (h1b) childAt;
-                        if (h1bVar.r == i1bVar) {
-                            return h1bVar;
-                        }
-                    }
-                    i++;
+                bw5Var.r();
+                break;
+            case 2:
+                bw5Var.r();
+                break;
+            case 3:
+                vv5 vv5Var = bw5Var.m;
+                if (vv5Var != null) {
+                    hm.t1(vv5Var.getContentView());
+                    break;
                 }
+                break;
+            case 4:
+                vv5 vv5Var2 = bw5Var.m;
+                if (vv5Var2 != null) {
+                    hm.t1(vv5Var2.getContentView());
+                    break;
+                }
+                break;
+            case 5:
+                vv5 vv5Var3 = bw5Var.m;
+                if (vv5Var3 != null) {
+                    hm.t1(vv5Var3.getContentView());
+                    break;
+                }
+                break;
+            case 6:
+                vv5 vv5Var4 = bw5Var.m;
+                if (vv5Var4 != null) {
+                    hm.t1(vv5Var4.getContentView());
+                    break;
+                }
+                break;
+            case 7:
+                vv5 vv5Var5 = bw5Var.m;
+                if (vv5Var5 != null) {
+                    hm.t1(vv5Var5.getContentView());
+                    break;
+                }
+                break;
+            case 8:
+                vv5 vv5Var6 = bw5Var.m;
+                if (vv5Var6 != null) {
+                    hm.t1(vv5Var6.getContentView());
+                    break;
+                }
+                break;
+            case 9:
+                vv5 vv5Var7 = bw5Var.m;
+                if (vv5Var7 != null) {
+                    hm.t1(vv5Var7.getContentView());
+                    break;
+                }
+                break;
+            case 10:
+                bw5Var.r();
+                break;
+            case 11:
+                bw5Var.r();
+                break;
             default:
-                l9c l9cVar = (l9c) obj2;
-                Object obj3 = ((b8c) obj).H;
-                d79 d79Var = l9cVar.d;
-                int i2 = 0;
-                while (true) {
-                    if (i2 < l9cVar.E.size()) {
-                        b8c G = l9cVar.G(i2);
-                        if (G == null || G.H != obj3) {
-                            i2++;
-                        }
-                    } else {
-                        i2 = -1;
-                    }
-                }
-                if (i2 != -1) {
-                    while (i < d79Var.getChildCount()) {
-                        view = d79Var.getChildAt(i);
-                        int S = RecyclerView.S(view);
-                        if (S != -1 && S == i2) {
-                            if (view instanceof u1b) {
-                                return null;
-                            }
-                            return (u1b) view;
-                        }
-                        i++;
-                    }
-                }
-                view = null;
-                if (view instanceof u1b) {
-                }
+                bw5Var.u();
                 break;
         }
     }

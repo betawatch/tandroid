@@ -1,93 +1,20 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.util.HashMap;
-import java.util.Map;
+import android.content.ComponentName;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ni2 {
-    public static final ni2 c = new ni2();
-    public final HashMap a = new HashMap();
-    public final HashMap b = new HashMap();
+public final class ni2 implements Comparable {
+    public final cna a;
+    public final ComponentName b;
 
-    public static void b(HashMap hashMap, mi2 mi2Var, y26 y26Var, Class cls) {
-        y26 y26Var2 = (y26) hashMap.get(mi2Var);
-        if (y26Var2 == null) {
-            hashMap.put(mi2Var, y26Var);
-            return;
-        }
-        if (y26Var == y26Var2) {
-            return;
-        }
-        throw new IllegalArgumentException("Method " + mi2Var.b.getName() + " in " + cls.getName() + " already declared with different @OnLifecycleEvent value: previous value " + y26Var2 + ", new value " + y26Var);
+    public ni2(cna cnaVar, ComponentName componentName) {
+        this.a = cnaVar;
+        this.b = componentName;
     }
 
-    public final li2 a(Class cls, Method[] methodArr) {
-        int i;
-        Class superclass = cls.getSuperclass();
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = this.a;
-        if (superclass != null) {
-            li2 li2Var = (li2) hashMap2.get(superclass);
-            if (li2Var == null) {
-                li2Var = a(superclass, null);
-            }
-            hashMap.putAll(li2Var.b);
-        }
-        for (Class<?> cls2 : cls.getInterfaces()) {
-            li2 li2Var2 = (li2) hashMap2.get(cls2);
-            if (li2Var2 == null) {
-                li2Var2 = a(cls2, null);
-            }
-            for (Map.Entry entry : li2Var2.b.entrySet()) {
-                b(hashMap, (mi2) entry.getKey(), (y26) entry.getValue(), cls);
-            }
-        }
-        if (methodArr == null) {
-            try {
-                methodArr = cls.getDeclaredMethods();
-            } catch (NoClassDefFoundError e) {
-                throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e);
-            }
-        }
-        boolean z = false;
-        for (Method method : methodArr) {
-            es7 es7Var = (es7) method.getAnnotation(es7.class);
-            if (es7Var != null) {
-                Class<?>[] parameterTypes = method.getParameterTypes();
-                if (parameterTypes.length <= 0) {
-                    i = 0;
-                } else {
-                    if (!i36.class.isAssignableFrom(parameterTypes[0])) {
-                        lq5.j("invalid parameter type. Must be one and instanceof LifecycleOwner");
-                        return null;
-                    }
-                    i = 1;
-                }
-                y26 value = es7Var.value();
-                if (parameterTypes.length > 1) {
-                    if (!y26.class.isAssignableFrom(parameterTypes[1])) {
-                        lq5.j("invalid parameter type. second arg must be an event");
-                        return null;
-                    }
-                    if (value != y26.ON_ANY) {
-                        lq5.j("Second arg is supported only for ON_ANY value");
-                        return null;
-                    }
-                    i = 2;
-                }
-                if (parameterTypes.length > 2) {
-                    lq5.j("cannot have more than 2 params");
-                    return null;
-                }
-                b(hashMap, new mi2(i, method), value, cls);
-                z = true;
-            }
-        }
-        li2 li2Var3 = new li2(hashMap);
-        hashMap2.put(cls, li2Var3);
-        this.b.put(cls, Boolean.valueOf(z));
-        return li2Var3;
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return this.a.m - ((ni2) obj).a.m;
     }
 }

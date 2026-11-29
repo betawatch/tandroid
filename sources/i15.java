@@ -1,55 +1,149 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.RectF;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class i15 extends c51 {
-    public final RectF m0;
-    public boolean n0;
-    public float o0;
-    public final fe1 p0;
+public final class i15 implements f15, km0, p05 {
+    public final f15 a;
+    public final f15 b;
+    public final jb9 c = new jb9(0, false);
+    public float d;
 
-    public i15(Context context, vnb vnbVar) {
-        super(vnbVar, context, true);
-        this.m0 = new RectF();
-        fe1 fe1Var = new fe1();
-        this.p0 = fe1Var;
-        fe1Var.n = 1.2f;
-        fe1Var.k = false;
-        fe1Var.m = 4.0f;
+    public i15(f15 f15Var, f15 f15Var2) {
+        this.a = f15Var;
+        this.b = f15Var2;
     }
 
-    @Override // c51, android.view.View
-    public final void onDraw(Canvas canvas) {
-        boolean z = this.n0;
-        float f = this.o0;
-        if (z) {
-            float f2 = f + 0.016f;
-            this.o0 = f2;
-            if (f2 > 3.0f) {
-                this.n0 = false;
-            }
-        } else {
-            float f3 = f - 0.016f;
-            this.o0 = f3;
-            if (f3 < 1.0f) {
-                this.n0 = true;
+    public static p05 i(f15 f15Var) {
+        if (f15Var instanceof p05) {
+            p05 p05Var = (p05) f15Var;
+            if (p05Var.h()) {
+                return p05Var;
             }
         }
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.m0;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        bl8.d().f((-getMeasuredWidth()) * 0.1f * this.o0, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, hl.L(8.0f), hl.L(8.0f), bl8.d().e());
-        int measuredWidth2 = getMeasuredWidth();
-        fe1 fe1Var = this.p0;
-        fe1Var.f = measuredWidth2;
-        fe1Var.a(hl.L(8.0f), canvas, rectF, null);
-        super.onDraw(canvas);
-        invalidate();
+        return null;
+    }
+
+    @Override // p05
+    public final int a() {
+        return j().a();
+    }
+
+    @Override // km0
+    public final jm0 b() {
+        jm0 jm0Var = new jm0(this, this, this);
+        c(jm0Var);
+        return jm0Var;
+    }
+
+    @Override // km0
+    public final void c(jm0 jm0Var) {
+        this.c.add(jm0Var);
+    }
+
+    @Override // p05
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        float f3;
+        float f4;
+        int i2;
+        Canvas canvas2;
+        RectF rectF2;
+        if (this.d < 1.0f) {
+            f3 = f;
+            f4 = f2;
+            i2 = i;
+            canvas2 = canvas;
+            rectF2 = rectF;
+            i(this.a).d(f3, f4, i2, canvas2, rectF2);
+        } else {
+            f3 = f;
+            f4 = f2;
+            i2 = i;
+            canvas2 = canvas;
+            rectF2 = rectF;
+        }
+        float f5 = this.d;
+        if (f5 > 0.0f) {
+            if (f5 < 1.0f) {
+                canvas2.saveLayerAlpha(null, (int) (f5 * 255.0f));
+            }
+            RectF rectF3 = rectF2;
+            Canvas canvas3 = canvas2;
+            int i3 = i2;
+            i(this.b).d(f3, f4, i3, canvas3, rectF3);
+            if (this.d < 1.0f) {
+                canvas3.restore();
+            }
+        }
+    }
+
+    @Override // f15
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        Canvas canvas2;
+        if (this.d < 1.0f) {
+            this.a.e(f, f2, f3, f4, canvas);
+            f5 = f;
+            canvas2 = canvas;
+            f8 = f4;
+            f7 = f3;
+            f6 = f2;
+        } else {
+            f5 = f;
+            f6 = f2;
+            f7 = f3;
+            f8 = f4;
+            canvas2 = canvas;
+        }
+        float f9 = this.d;
+        if (f9 > 0.0f) {
+            if (f9 < 1.0f) {
+                canvas2.saveLayerAlpha(f5, f6, f7, f8, (int) (f9 * 255.0f));
+            }
+            Canvas canvas3 = canvas2;
+            this.b.e(f5, f6, f7, f8, canvas3);
+            if (this.d < 1.0f) {
+                canvas3.restore();
+            }
+        }
+    }
+
+    @Override // p05
+    public final int f() {
+        return j().f();
+    }
+
+    @Override // p05
+    public final int g() {
+        return j().g();
+    }
+
+    @Override // p05
+    public final boolean h() {
+        return (i(this.a) == null || i(this.b) == null) ? false : true;
+    }
+
+    public final p05 j() {
+        p05 i = i(this.a);
+        p05 i2 = i(this.b);
+        return i.f() <= i2.f() ? i : i2;
+    }
+
+    public final void k(float f) {
+        if (this.d != f) {
+            this.d = f;
+            Iterator it = this.c.iterator();
+            while (it.hasNext()) {
+                jm0 jm0Var = (jm0) it.next();
+                jm0Var.updateColors();
+                jm0Var.invalidateSelf();
+            }
+        }
     }
 }

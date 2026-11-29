@@ -1,57 +1,36 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ir5 implements Iterable {
-    public static final ir5 d = new ir5(1, 0, 1);
-    public final int a;
-    public final int b;
-    public final int c;
+public final class ir5 extends kq5 {
+    public final /* synthetic */ tq5 c;
 
-    public ir5(int i, int i2, int i3) {
-        if (i3 == 0) {
-            lq5.j("Step must be non-zero.");
-            throw null;
-        }
-        if (i3 == Integer.MIN_VALUE) {
-            lq5.j("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
-            throw null;
-        }
-        this.a = i;
-        this.b = gwe.a(i, i2, i3);
-        this.c = i3;
+    public ir5(tq5 tq5Var) {
+        this.c = tq5Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ir5)) {
-            return false;
+    @Override // java.util.List
+    public final Object get(int i) {
+        tq5 tq5Var = this.c;
+        switch (tq5Var.d) {
+            case 0:
+                bt7 bt7Var = ((hc9) tq5Var.e).e;
+                kze.j(i, bt7Var.c);
+                return new at7(bt7Var, i);
+            default:
+                bt7 bt7Var2 = ((hc9) tq5Var.e).e;
+                kze.j(i, bt7Var2.c);
+                return bt7Var2.a[i];
         }
-        if (isEmpty() && ((ir5) obj).isEmpty()) {
-            return true;
-        }
-        ir5 ir5Var = (ir5) obj;
-        return this.a == ir5Var.a && this.b == ir5Var.b;
     }
 
-    public final int hashCode() {
-        if (isEmpty()) {
-            return -1;
-        }
-        return (this.a * 31) + this.b;
+    @Override // eq5
+    public final boolean m() {
+        return this.c.m();
     }
 
-    public final boolean isEmpty() {
-        return this.a > this.b;
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new hr5(this.a, this.b, this.c);
-    }
-
-    public final String toString() {
-        return this.a + ".." + this.b;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c.size();
     }
 }

@@ -1,124 +1,200 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class kt3 implements Comparable {
+    public static final long b;
+    public static final long c;
+    public static final /* synthetic */ int d = 0;
+    public final long a;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public class kt3 extends View {
-    public final pkb a;
-    public final Drawable b;
-    public final ImageReceiver c;
-    public final Rect d;
-    public final RectF e;
-    public jl0 f;
-
-    public kt3(Context context, String str) {
-        super(context);
-        this.d = new Rect();
-        this.e = new RectF();
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.c = imageReceiver;
-        imageReceiver.q0(hl.L(22.66f));
-        this.a = new pkb(str, 14.0f, hl.o());
-        Drawable e = c00.e(context, R.drawable.arrow_newchat);
-        this.b = e;
-        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
+    static {
+        int i = mt3.a;
+        b = wme.a(4611686018427387903L);
+        c = wme.a(-4611686018427387903L);
     }
 
-    public final void a(TLRPC.Photo photo, Object obj) {
-        TLRPC.PhotoSize w = xb4.w(photo.sizes, hl.L(48.0f), false, null, true);
-        TLRPC.PhotoSize w2 = xb4.w(photo.sizes, hl.L(24.0f), false, w, false);
-        this.c.Z(jn5.i(w, photo), "24_24", jn5.i(w2, photo), "24_24", null, 0L, null, obj, 0);
+    public static final void a(StringBuilder sb, int i, int i2, int i3, String str, boolean z) {
+        CharSequence charSequence;
+        sb.append(i);
+        if (i2 != 0) {
+            sb.append('.');
+            String valueOf = String.valueOf(i2);
+            valueOf.getClass();
+            if (i3 < 0) {
+                no5.i(te4.n(i3, "Desired length ", " is less than zero."));
+                return;
+            }
+            if (i3 <= valueOf.length()) {
+                charSequence = valueOf.subSequence(0, valueOf.length());
+            } else {
+                StringBuilder sb2 = new StringBuilder(i3);
+                int length = i3 - valueOf.length();
+                int i4 = 1;
+                if (1 <= length) {
+                    while (true) {
+                        sb2.append('0');
+                        if (i4 == length) {
+                            break;
+                        } else {
+                            i4++;
+                        }
+                    }
+                }
+                sb2.append((CharSequence) valueOf);
+                charSequence = sb2;
+            }
+            String obj = charSequence.toString();
+            int i5 = -1;
+            int length2 = obj.length() - 1;
+            if (length2 >= 0) {
+                while (true) {
+                    int i6 = length2 - 1;
+                    if (obj.charAt(length2) == '0') {
+                        if (i6 < 0) {
+                            break;
+                        } else {
+                            length2 = i6;
+                        }
+                    } else {
+                        i5 = length2;
+                        break;
+                    }
+                }
+            }
+            int i7 = i5 + 1;
+            if (z || i7 >= 3) {
+                sb.append((CharSequence) obj, 0, ((i5 + 3) / 3) * 3);
+            } else {
+                sb.append((CharSequence) obj, 0, i7);
+            }
+        }
+        sb.append(str);
     }
 
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) || motionEvent.getAction() != 0) {
-            return super.dispatchTouchEvent(motionEvent);
+    public static int b(long j, long j2) {
+        long j3 = j ^ j2;
+        if (j3 >= 0 && (((int) j3) & 1) != 0) {
+            int i = (((int) j) & 1) - (((int) j2) & 1);
+            return j < 0 ? -i : i;
+        }
+        if (j < j2) {
+            return -1;
+        }
+        return j == j2 ? 0 : 1;
+    }
+
+    public static final boolean c(long j) {
+        return j == b || j == c;
+    }
+
+    public static final long d(long j, ot3 ot3Var) {
+        if (j == b) {
+            return Long.MAX_VALUE;
+        }
+        if (j == c) {
+            return Long.MIN_VALUE;
+        }
+        return ot3Var.a.convert(j >> 1, ((((int) j) & 1) == 0 ? ot3.b : ot3.c).a);
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return b(this.a, ((kt3) obj).a);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof kt3) {
+            return this.a == ((kt3) obj).a;
         }
         return false;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.I();
+    public final int hashCode() {
+        long j = this.a;
+        return (int) (j ^ (j >>> 32));
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.K();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ImageReceiver imageReceiver = this.c;
-        boolean B = imageReceiver.B();
-        int L = hl.L(19.0f) + ((int) Math.ceil(this.a.c)) + hl.L(B ? 30.33f : 11.33f);
-        int L2 = hl.L(24.0f);
-        int width = (getWidth() - L) / 2;
-        int height = getHeight() / 2;
-        int i = height - (L2 / 2);
-        int i2 = L + width;
-        Rect rect = this.d;
-        rect.set(width, i, i2, L2 + i);
-        rect.inset(-hl.L(4.0f), -hl.L(4.0f));
-        jl0 jl0Var = this.f;
-        if (jl0Var != null) {
-            jl0Var.setBounds(rect);
-            this.f.draw(canvas);
+    public final String toString() {
+        int i;
+        long j = this.a;
+        if (j == 0) {
+            return "0s";
         }
-        if (B) {
-            float L3 = hl.L(0.66f) + width;
-            float f = height;
-            float L4 = f - (hl.L(22.66f) / 2.0f);
-            float L5 = hl.L(23.32f) + width;
-            float L6 = (hl.L(22.66f) / 2.0f) + f;
-            RectF rectF = this.e;
-            rectF.set(L3, L4, L5, L6);
-            imageReceiver.k0(rectF);
-            imageReceiver.h(canvas, null);
+        if (j == b) {
+            return "Infinity";
         }
-        this.a.c(width + r2, height, 1.0f, -1, canvas);
-        int L7 = i2 - hl.L(17.0f);
-        int L8 = height - hl.L(6.0f);
-        int L9 = i2 - hl.L(5.0f);
-        int L10 = hl.L(6.0f) + height;
-        Drawable drawable = this.b;
-        drawable.setBounds(L7, L8, L9, L10);
-        drawable.draw(canvas);
-    }
-
-    public void setBlurredBackgroundDrawable(jl0 jl0Var) {
-        jl0Var.q(hl.L(4.0f));
-        jl0Var.r(hl.L(11.0f));
-        this.f = jl0Var;
-    }
-
-    public void setImage(String str) {
-        if (str == null) {
-            setImage((Bitmap) null);
+        if (j == c) {
+            return "-Infinity";
+        }
+        int i2 = 0;
+        boolean z = j < 0;
+        StringBuilder sb = new StringBuilder();
+        if (z) {
+            sb.append('-');
+        }
+        if (j < 0) {
+            j = (((int) j) & 1) + ((-(j >> 1)) << 1);
+            int i3 = mt3.a;
+        }
+        long d2 = d(j, ot3.h);
+        int d3 = c(j) ? 0 : (int) (d(j, ot3.f) % 24);
+        int d4 = c(j) ? 0 : (int) (d(j, ot3.e) % 60);
+        int d5 = c(j) ? 0 : (int) (d(j, ot3.d) % 60);
+        if (c(j)) {
+            i = 0;
         } else {
-            Utilities.e.c(new wd3(this, str, (byte) 23));
+            int i4 = ((int) j) & 1;
+            long j2 = j >> 1;
+            i = (int) (i4 == 1 ? (j2 % 1000) * 1000000 : j2 % 1000000000);
         }
-    }
-
-    public void setImage(Bitmap bitmap) {
-        this.c.f0(bitmap);
-        invalidate();
+        boolean z2 = d2 != 0;
+        boolean z3 = d3 != 0;
+        boolean z4 = d4 != 0;
+        boolean z5 = (d5 == 0 && i == 0) ? false : true;
+        if (z2) {
+            sb.append(d2);
+            sb.append('d');
+            i2 = 1;
+        }
+        if (z3 || (z2 && (z4 || z5))) {
+            int i5 = i2 + 1;
+            if (i2 > 0) {
+                sb.append(' ');
+            }
+            sb.append(d3);
+            sb.append('h');
+            i2 = i5;
+        }
+        if (z4 || (z5 && (z3 || z2))) {
+            int i6 = i2 + 1;
+            if (i2 > 0) {
+                sb.append(' ');
+            }
+            sb.append(d4);
+            sb.append('m');
+            i2 = i6;
+        }
+        if (z5) {
+            int i7 = i2 + 1;
+            if (i2 > 0) {
+                sb.append(' ');
+            }
+            if (d5 != 0 || z2 || z3 || z4) {
+                a(sb, d5, i, 9, "s", false);
+            } else if (i >= 1000000) {
+                a(sb, i / 1000000, i % 1000000, 6, "ms", false);
+            } else if (i >= 1000) {
+                a(sb, i / 1000, i % 1000, 3, "us", false);
+            } else {
+                sb.append(i);
+                sb.append("ns");
+            }
+            i2 = i7;
+        }
+        if (z && i2 > 1) {
+            sb.insert(1, '(').append(')');
+        }
+        return sb.toString();
     }
 }

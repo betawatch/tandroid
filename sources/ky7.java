@@ -1,17 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ky7 extends if0 {
-    public static final /* synthetic */ int w = 0;
-    public byte s;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ky7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wdb b;
 
-    @Override // if0
-    public final boolean b() {
-        return true;
+    public /* synthetic */ ky7(wdb wdbVar, byte b) {
+        this.a = b;
+        this.b = wdbVar;
     }
 
-    public int getSelectedType() {
-        return this.s;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wdb wdbVar = this.b;
+        switch (b) {
+            case 0:
+                az7 az7Var = wdbVar.e2;
+                if (az7Var != null) {
+                    az7Var.J0();
+                    break;
+                }
+                break;
+            default:
+                wdbVar.u2.q1.setVisibility(8);
+                break;
+        }
     }
 }

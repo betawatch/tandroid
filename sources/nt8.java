@@ -1,81 +1,19 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class nt8 extends Drawable {
-    public final /* synthetic */ byte a;
-    public final ShapeDrawable b;
-    public final Rect c;
+public final class nt8 extends te6 {
+    public final /* synthetic */ byte X0;
 
-    public nt8(ega egaVar) {
-        this.a = (byte) 1;
-        int L = hl.L(16.0f);
-        int L2 = hl.L(16.0f);
-        int i = aob.d6;
-        vnb vnbVar = egaVar.c;
-        this.b = aob.c0(L, L2, aob.v(aob.v0(i, vnbVar), aob.p1(0.04f, aob.v0(aob.G6, vnbVar))));
-        this.c = new Rect();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nt8(int i, byte b) {
+        super(i);
+        this.X0 = b;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        ShapeDrawable shapeDrawable = this.b;
-        Rect rect = this.c;
-        switch (b) {
-            case 0:
-                rect.set(getBounds());
-                rect.inset(hl.L(2.0f), hl.L(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
-                break;
-            default:
-                rect.set(getBounds());
-                rect.inset(hl.L(2.0f), hl.L(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                break;
-            default:
-                this.b.setAlpha(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public nt8(cga cgaVar) {
-        this.a = (byte) 0;
-        this.b = aob.c0(hl.L(16.0f), hl.L(16.0f), 0);
-        this.c = new Rect();
+    @Override // te6
+    public final boolean j0() {
+        byte b = this.X0;
+        return true;
     }
 }

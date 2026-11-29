@@ -1,239 +1,237 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class pbb extends tu4 {
-    public final /* synthetic */ rbb a;
+public final class pbb extends nz0 implements kp7 {
+    public l84 S1;
+    public final iv3 T1;
+    public final iv3 U1;
+    public final FrameLayout V1;
+    public final c61 W1;
+    public boolean X1;
+    public boolean Y1;
+    public i45 Z1;
+    public long a2;
+    public TLRPC.WebPage b2;
+    public boolean c2;
+    public int d2;
+    public String e2;
+    public final lbb f2;
+    public Pattern g2;
+    public boolean h2;
+    public boolean i2;
+    public boolean j2;
 
-    public pbb(rbb rbbVar) {
-        this.a = rbbVar;
+    public pbb(Context context, om5 om5Var, heb hebVar, i45 i45Var) {
+        super(context, null, true, true, 2, om5Var);
+        this.f2 = new lbb(this, (byte) 0);
+        this.Z1 = i45Var;
+        J();
+        U0();
+        this.C1 = hm.L(4.0f);
+        this.D1 = hm.L(-15.0f);
+        iv3 iv3Var = new iv3(context, nd6.M0(2131744254, null), true, false, -1, om5Var);
+        this.T1 = iv3Var;
+        byte b = 1;
+        iv3Var.d(new lbb(this, b));
+        hv3 hv3Var = iv3Var.d;
+        hv3Var.setHandlesColor(-12476440);
+        hv3Var.setCursorColor(-11230757);
+        hv3Var.setText("https://");
+        hv3Var.setSelection(8);
+        TextView textView = new TextView(getContext());
+        textView.setTextSize(1, 12.0f);
+        textView.setTypeface(hm.o());
+        textView.setText(nd6.M0(2131747130, null));
+        textView.setPadding(hm.L(10.0f), 0, hm.L(10.0f), 0);
+        textView.setGravity(17);
+        int i = brb.o6;
+        int v0 = brb.v0(i, this.J0);
+        asb.X(textView, i, om5Var);
+        int L = hm.L(6.0f);
+        int p1 = brb.p1(0.12f, v0);
+        int p12 = brb.p1(0.15f, v0);
+        hg0 i0 = brb.i0(L, L, L, L, p1, p12, p12);
+        wrb K = asb.K(0.12f, i);
+        wrb K2 = asb.K(0.15f, i);
+        textView.setBackground(i0);
+        asb.j(textView, i0, K, K2, om5Var);
+        s1f.b(textView, 0.1f, 1.5f);
+        iv3Var.addView(textView, dve.d(-2, 26.0f, 21, 0.0f, 4.0f, 24.0f, 3.0f));
+        e5b e5bVar = new e5b(this, textView, (byte) 26);
+        textView.setOnClickListener(new y09(this, e5bVar, (byte) 25));
+        e5bVar.run();
+        hv3Var.addTextChangedListener(new qz(this, e5bVar, (byte) 18));
+        iv3 iv3Var2 = new iv3(context, nd6.M0(2131744258, null), true, false, -1, om5Var);
+        this.U1 = iv3Var2;
+        iv3Var2.d(new lbb(this, b));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.V1 = frameLayout;
+        c61 c61Var = new c61(om5Var, context, true);
+        this.W1 = c61Var;
+        c61Var.i(nd6.M0(2131744267, null), false, true);
+        c61Var.setOnClickListener(new kbb(this, (byte) 1));
+        c61Var.setEnabled(b1(iv3Var.getText().toString()));
+        frameLayout.addView(c61Var, dve.d(-1, 48.0f, op7.D1, 10.0f, 10.0f, 10.0f, 10.0f));
+        this.u1 = 0.2f;
+        this.I1 = true;
+        this.Q0 = true;
+        this.R0 = true;
+        mbb mbbVar = new mbb(this);
+        mbbVar.m = false;
+        mbbVar.C = false;
+        mbbVar.o(r53.h);
+        mbbVar.n(350L);
+        this.n1.setItemAnimator(mbbVar);
+        u99 u99Var = this.n1;
+        int i2 = this.u0;
+        u99Var.setPadding(i2, 0, i2, 0);
+        this.n1.setOnItemClickListener(new is((kp7) this, context, (Object) hebVar, (byte) 5));
+        l84 l84Var = this.S1;
+        if (l84Var != null) {
+            l84Var.O(false);
+        }
     }
 
-    @Override // tu4
-    public final boolean a() {
-        xab xabVar;
-        sbb sbbVar = this.a.o0;
-        if (sbbVar.g0 != 0 || (xabVar = sbbVar.C0) == null || sbbVar.T1 || !xabVar.isInited() || sbbVar.Q1 || sbbVar.P0.y0) {
-            return false;
-        }
-        du9 du9Var = sbbVar.E0;
-        return (du9Var == null || !(du9Var.y.i || du9Var.M)) && !sbbVar.H() && sbbVar.q2 == null;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        sbb sbbVar = this.a.o0;
-        xab xabVar = sbbVar.C0;
-        if (xabVar == null || sbbVar.T1 || sbbVar.Q1 || !xabVar.isInited() || sbbVar.g0 != 0 || sbbVar.P1 == -1) {
-            return false;
-        }
-        sbbVar.C0.switchCamera();
-        sbbVar.P0.d(180.0f);
-        uc7.e1().edit().putBoolean("stories_camera", sbbVar.C0.isFrontface()).apply();
-        if (sbbVar.p0()) {
-            sbbVar.s.c(null);
+    public static boolean c1(TLRPC.WebPage webPage) {
+        if (webPage instanceof TLRPC.TL_webPagePending) {
             return true;
         }
-        sbbVar.s.d();
-        return true;
+        return TextUtils.isEmpty(webPage.title) && TextUtils.isEmpty(webPage.description);
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onDoubleTapEvent(MotionEvent motionEvent) {
-        xab xabVar = this.a.o0.C0;
-        if (xabVar == null) {
-            return false;
+    @Override // nz0
+    public final t99 H0(u99 u99Var) {
+        l84 l84Var = new l84(this.n1, getContext(), this.a, 0, true, new jbb(this, (byte) 0), this.J0, (byte) 1);
+        this.S1 = l84Var;
+        return l84Var;
+    }
+
+    @Override // nz0
+    public final CharSequence K0() {
+        return nd6.M0(2131744264, null);
+    }
+
+    public final void Z0(String str) {
+        if (str == null || TextUtils.equals(str, this.e2)) {
+            return;
         }
-        xabVar.O = null;
-        xabVar.L = -1L;
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        rbb rbbVar = this.a;
-        rbbVar.m0 = 0.0f;
-        rbbVar.n0 = 0.0f;
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        du9 du9Var;
-        xab xabVar;
-        r3d r3dVar;
-        gbb gbbVar;
-        rbb rbbVar = this.a;
-        sbb sbbVar = rbbVar.o0;
-        ValueAnimator valueAnimator = sbbVar.F;
-        if ((valueAnimator != null && valueAnimator.isRunning()) || (((du9Var = sbbVar.E0) != null && (du9Var.y.i || du9Var.M)) || sbbVar.P0.y0 || (((xabVar = sbbVar.C0) != null && xabVar.s) || rbbVar.k0 || (((r3dVar = sbbVar.W0) != null && (r3dVar.G || r3dVar.H)) || sbbVar.G())))) {
-            return false;
-        }
-        boolean z = true;
-        rbbVar.i0 = true;
-        if (sbbVar.X) {
-            if (Math.abs(sbbVar.r.a) >= hl.L(1.0f)) {
-                if ((f2 <= 0.0f || Math.abs(f2) <= 2000.0f || Math.abs(f2) <= Math.abs(f)) && sbbVar.L <= 0.4f) {
-                    sbbVar.b();
-                } else {
-                    sbbVar.o(true);
-                }
-            } else if (sbbVar.N0 != null && !sbbVar.M0 && sbbVar.P1 != -1) {
-                if (Math.abs(f2) <= 200.0f || (sbbVar.N0.d.canScrollVertically(-1) && sbbVar.L0)) {
-                    sbbVar.c(!sbbVar.R1 && sbbVar.N0.getTranslationY() < ((float) sbbVar.N0.getPadding()));
-                } else {
-                    sbbVar.c(!sbbVar.R1 && f2 < 0.0f);
+        this.e2 = str;
+        boolean b1 = b1(str);
+        lbb lbbVar = this.f2;
+        hm.r(lbbVar);
+        boolean z = this.c2;
+        if (b1) {
+            if (!z || this.b2 != null) {
+                this.c2 = true;
+                this.b2 = null;
+                l84 l84Var = this.S1;
+                if (l84Var != null) {
+                    l84Var.O(true);
                 }
             }
-            sbbVar.M0 = false;
-            sbbVar.X = false;
-            sbbVar.Y = false;
-            if (z && (gbbVar = sbbVar.B0) != null) {
-                gbbVar.a();
+            hm.d3(lbbVar, 700L);
+        } else if (z || this.b2 != null) {
+            this.c2 = false;
+            this.b2 = null;
+            if (this.d2 != 0) {
+                ConnectionsManager.getInstance(this.a).cancelRequest(this.d2, true);
+                this.d2 = 0;
             }
-            return z;
+            l84 l84Var2 = this.S1;
+            if (l84Var2 != null) {
+                l84Var2.O(true);
+            }
         }
-        z = false;
-        sbbVar.M0 = false;
-        sbbVar.X = false;
-        sbbVar.Y = false;
-        if (z) {
-            gbbVar.a();
-        }
-        return z;
+        this.W1.setEnabled(b1);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:65:0x00d5  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x00df  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x00ed  */
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        du9 du9Var;
-        xab xabVar;
-        r3d r3dVar;
-        zt4 zt4Var;
-        float max;
-        rbb rbbVar = this.a;
-        sbb sbbVar = rbbVar.o0;
-        ValueAnimator valueAnimator = sbbVar.F;
-        if ((valueAnimator != null && valueAnimator.isRunning()) || sbbVar.p2 != null || sbbVar.o2 != null || (((du9Var = sbbVar.E0) != null && (du9Var.y.i || du9Var.M)) || sbbVar.P0.y0 || (((xabVar = sbbVar.C0) != null && xabVar.s) || rbbVar.k0 || (((r3dVar = sbbVar.W0) != null && (r3dVar.G || r3dVar.H)) || sbbVar.G() || sbbVar.R1 || sbbVar.Q1 || sbbVar.g0 != 0)))) {
+    public final void a1() {
+        this.c2 = false;
+        this.b2 = null;
+        if (this.d2 != 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.d2, true);
+            this.d2 = 0;
+        }
+        l84 l84Var = this.S1;
+        if (l84Var != null) {
+            l84Var.O(true);
+        }
+    }
+
+    public final boolean b1(String str) {
+        if (TextUtils.isEmpty(str)) {
             return false;
         }
-        if (!sbbVar.Y) {
-            float f3 = rbbVar.m0 + f2;
-            rbbVar.m0 = f3;
-            if (!sbbVar.X && Math.abs(f3) >= hl.e) {
-                gbb gbbVar = sbbVar.B0;
-                if (gbbVar != null) {
-                    gbbVar.a();
+        Pattern pattern = this.g2;
+        if (pattern == null) {
+            pattern = Pattern.compile("((https?)://|(www|ftp)\\.)?[a-z0-9-]+(\\.[a-z0-9-]+)+([/?]?.+)");
+            this.g2 = pattern;
+        }
+        return pattern.matcher(str).find();
+    }
+
+    public final void d1() {
+        if (this.W1.e0) {
+            if (this.Z1 != null) {
+                e86 e86Var = new e86();
+                e86Var.c = this.T1.d.getText().toString();
+                e86Var.b = this.h2 ? this.U1.d.getText().toString() : null;
+                e86Var.d = this.b2;
+                e86Var.e = this.j2;
+                e86Var.f = this.i2;
+                this.Z1.a(e86Var);
+                this.Z1 = null;
+            }
+            dismiss();
+        }
+    }
+
+    @Override // kp7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != op7.w0 || this.a2 == 0) {
+            return;
+        }
+        zj6 zj6Var = (zj6) objArr[0];
+        for (int i3 = 0; i3 < zj6Var.m(); i3++) {
+            TLRPC.WebPage webPage = (TLRPC.WebPage) zj6Var.n(i3);
+            if (webPage != null && this.a2 == webPage.id) {
+                if (c1(webPage)) {
+                    webPage = null;
                 }
-                sbbVar.X = true;
-            }
-        }
-        if (sbbVar.X) {
-            int measuredHeight = (sbbVar.n.getMeasuredHeight() - ((int) (hl.q.y * 0.35f))) - (a.getCurrentActionBarHeight() + hl.m);
-            zt4 zt4Var2 = sbbVar.N0;
-            if (zt4Var2 != null) {
-                float f4 = measuredHeight;
-                if (zt4Var2.getTranslationY() < f4) {
-                    rbbVar.l0 = sbbVar.N0.getTranslationY() - f4;
-                    zt4Var = sbbVar.N0;
-                    if (zt4Var != null && zt4Var.d.canScrollVertically(-1)) {
-                        f2 = Math.max(0.0f, f2);
-                    }
-                    float f5 = rbbVar.l0 - f2;
-                    rbbVar.l0 = f5;
-                    max = Math.max(-measuredHeight, f5);
-                    rbbVar.l0 = max;
-                    if (sbbVar.g0 == 1) {
-                        max = Math.max(0.0f, max);
-                        rbbVar.l0 = max;
-                    }
-                    if (max < 0.0f) {
-                        sbbVar.r.setTranslationY(max);
-                        zt4 zt4Var3 = sbbVar.N0;
-                        if (zt4Var3 != null) {
-                            zt4Var3.setTranslationY(measuredHeight);
-                        }
-                    } else {
-                        sbbVar.r.setTranslationY(0.0f);
-                        if (sbbVar.N0 == null) {
-                            sbbVar.r(false);
-                        }
-                        sbbVar.N0.setTranslationY(measuredHeight + rbbVar.l0);
-                    }
+                this.b2 = webPage;
+                this.c2 = false;
+                this.a2 = 0L;
+                l84 l84Var = this.S1;
+                if (l84Var != null) {
+                    l84Var.O(true);
+                    return;
                 }
-            }
-            rbbVar.l0 = sbbVar.r.a;
-            zt4Var = sbbVar.N0;
-            if (zt4Var != null) {
-                f2 = Math.max(0.0f, f2);
-            }
-            float f52 = rbbVar.l0 - f2;
-            rbbVar.l0 = f52;
-            max = Math.max(-measuredHeight, f52);
-            rbbVar.l0 = max;
-            if (sbbVar.g0 == 1) {
-            }
-            if (max < 0.0f) {
+                return;
             }
         }
-        if (!sbbVar.X) {
-            float f6 = rbbVar.n0 + f;
-            rbbVar.n0 = f6;
-            if (!sbbVar.Y && Math.abs(f6) >= hl.e) {
-                gbb gbbVar2 = sbbVar.B0;
-                if (gbbVar2 != null) {
-                    gbbVar2.a();
-                }
-                sbbVar.Y = true;
-            }
-        }
-        return true;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
-        xab xabVar = this.a.o0.C0;
-        if (xabVar == null) {
-            return false;
-        }
-        zr3 zr3Var = xabVar.O;
-        if (zr3Var == null) {
-            return true;
-        }
-        zr3Var.run();
-        xabVar.O = null;
-        return true;
+    @Override // my0, android.app.Dialog, android.content.DialogInterface, bh0
+    public final void dismiss() {
+        hm.t1(this.T1.d);
+        hm.t1(this.U1.d);
+        super.dismiss();
+        op7.f(this.a).n(this, op7.w0);
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        sbb sbbVar = this.a.o0;
-        sbbVar.X = false;
-        sbbVar.Y = false;
-        if (!a() && onSingleTapConfirmed(motionEvent)) {
-            return true;
-        }
-        if (!sbbVar.H() || motionEvent.getY() >= sbbVar.N0.g()) {
-            return false;
-        }
-        sbbVar.c(false);
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final void onShowPress(MotionEvent motionEvent) {
+    @Override // my0, android.app.Dialog
+    public final void show() {
+        super.show();
+        op7.f(this.a).b(this, op7.w0);
+        hm.d3(new lbb(this, (byte) 2), 150L);
     }
 }

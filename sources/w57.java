@@ -1,61 +1,56 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.style.ImageSpan;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class w57 {
-    public SpannableStringBuilder a;
-    public int b;
-    public Drawable c;
-    public float d;
-    public final int e;
-    public final int f;
-    public int g = -1;
-    public int h = -1;
-    public float i = 4.66f;
+public final class w57 extends dm1 {
+    public final TextPaint A2;
+    public final /* synthetic */ y57 B2;
+    public final xm0 z2;
 
-    public w57(int i, int i2) {
-        this.e = i;
-        this.f = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w57(y57 y57Var, Context context, a67 a67Var) {
+        super(a67Var, context, false);
+        this.B2 = y57Var;
+        this.z2 = new xm0(y57Var.d, this, 10, false);
+        TextPaint textPaint = new TextPaint(1);
+        this.A2 = textPaint;
+        textPaint.setTypeface(hm.o());
+        textPaint.setTextSize(hm.L(Math.max(16, rha.S0) - 2));
+        textPaint.setColor(-1);
     }
 
-    public final CharSequence a(Context context, vnb vnbVar) {
-        SpannableStringBuilder spannableStringBuilder = this.a;
-        int i = this.f;
-        if (spannableStringBuilder != null && this.c != null && hl.p == this.d) {
-            if (this.b != aob.v0(i, vnbVar)) {
-                Drawable drawable = this.c;
-                int v0 = aob.v0(i, vnbVar);
-                this.b = v0;
-                drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+    @Override // dm1
+    public final Paint Q(String str) {
+        if ("paintChatActionText".equals(str) || "paintChatActionText2".equals(str)) {
+            return this.A2;
+        }
+        if ("paintChatActionBackground".equals(str)) {
+            cz7 cz7Var = this.B2.h;
+            cz7Var.x0 = true;
+            boolean z = cz7Var.D0;
+            xm0 xm0Var = this.z2;
+            if (xm0Var.r != z) {
+                xm0Var.r = z;
+                if (xm0Var.i == 10) {
+                    ColorMatrix colorMatrix = new ColorMatrix();
+                    colorMatrix.setSaturation(1.6f);
+                    hm.l2(colorMatrix, xm0Var.r ? 0.97f : 0.92f);
+                    hm.h(colorMatrix, xm0Var.r ? 0.12f : -0.06f);
+                    xm0Var.h.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                    xm0Var.g.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                }
             }
-            return this.a;
+            Paint c = xm0Var.c(1.0f);
+            if (c != null) {
+                return c;
+            }
         }
-        if (context == null) {
-            return null;
-        }
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("v ");
-        this.d = hl.p;
-        Drawable mutate = context.getResources().getDrawable(this.e).mutate();
-        this.c = mutate;
-        int v02 = aob.v0(i, vnbVar);
-        this.b = v02;
-        mutate.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
-        int i2 = this.g;
-        int intrinsicWidth = i2 <= 0 ? this.c.getIntrinsicWidth() : hl.L(i2);
-        int i3 = this.h;
-        int intrinsicHeight = i3 <= 0 ? this.c.getIntrinsicHeight() : hl.L(i3);
-        int L = hl.L(this.i);
-        this.c.setBounds(0, L, intrinsicWidth, intrinsicHeight + L);
-        spannableStringBuilder2.setSpan(new ImageSpan(this.c, 2), 0, 1, 33);
-        spannableStringBuilder2.setSpan(new mf3(hl.L(2.0f)), 1, 2, 33);
-        this.a = spannableStringBuilder2;
-        return spannableStringBuilder2;
+        return super.Q(str);
     }
 }

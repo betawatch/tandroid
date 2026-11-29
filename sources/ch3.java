@@ -1,146 +1,314 @@
 // default package
 
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.SessionsActivity;
-import org.telegram.ui.ThemeActivity;
+import android.view.ViewGroup;
+import android.view.Window;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ch3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uj3 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public class ch3 extends jq4 implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener {
+    public Handler l0;
+    public boolean u0;
+    public Dialog w0;
+    public boolean x0;
+    public boolean y0;
+    public boolean z0;
+    public final p1 m0 = new p1(this, 20);
+    public final zg3 n0 = new zg3(this);
+    public final ah3 o0 = new ah3(this, 0);
+    public int p0 = 0;
+    public int q0 = 0;
+    public boolean r0 = true;
+    public boolean s0 = true;
+    public int t0 = -1;
+    public final rk6 v0 = new rk6(this, 25);
+    public boolean A0 = false;
 
-    public /* synthetic */ ch3(uj3 uj3Var, byte b) {
-        this.a = b;
-        this.b = uj3Var;
+    @Override // jq4
+    public final void B() {
+        this.V = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            this.x0 = true;
+            dialog.setOnDismissListener(null);
+            this.w0.dismiss();
+            if (!this.y0) {
+                onDismiss(this.w0);
+            }
+            this.w0 = null;
+            this.A0 = false;
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        uj3 uj3Var = this.b;
-        switch (b) {
-            case 0:
-                uj3Var.fragmentView.dispatchTouchEvent(hl.R());
-                break;
-            case 1:
-                uj3Var.presentFragment(new ThemeActivity(1));
-                break;
-            case 2:
-                uj3Var.getMessagesController().W4(uj3Var.x3(), false);
-                break;
-            case 3:
-                if (LaunchActivity.Q() != null) {
-                    uj3Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                    break;
-                }
-                break;
-            case 4:
-                tj3[] tj3VarArr = uj3Var.f0;
-                if (tj3VarArr != null) {
-                    for (tj3 tj3Var : tj3VarArr) {
-                        tj3Var.a.requestLayout();
-                    }
-                }
-                uj3Var.o5();
-                View view = uj3Var.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    break;
-                }
-                break;
-            case 5:
-                bj3 bj3Var = uj3Var.D0;
-                if (bj3Var == null || !bj3Var.B0) {
-                    uj3Var.Y.r.getText().clear();
-                    hl.t1(uj3Var.Y.r);
-                    uj3Var.Y.r.clearFocus();
-                    uj3Var.Z.b(false);
-                    break;
-                } else {
-                    bj3Var.S(false);
-                    break;
-                }
-            case 6:
-                if (uj3Var.T0 != 10) {
-                    uj3Var.B3(false);
-                }
-                if (!uj3Var.M || !uj3Var.v3().H()) {
-                    uj3Var.R4(true, true);
-                    break;
-                } else {
-                    uj3Var.F0.h();
-                    break;
-                }
-                break;
-            case 7:
-                z92 z92Var = uj3Var.A1;
-                if (z92Var != null) {
-                    z92Var.d();
-                }
-                uj3Var.O2();
-                uj3Var.P2();
-                di3 di3Var = uj3Var.E1;
-                if (di3Var != null) {
-                    di3Var.setTranslationY(-uj3Var.w.d());
-                    break;
-                }
-                break;
-            case 8:
-                uj3Var.w4();
-                break;
-            case 9:
-                uj3Var.U3();
-                break;
-            case 10:
-                uj3Var.getNotificationCenter().k(24, new Object[0]);
-                break;
-            case 11:
-                uj3Var.i3();
-                break;
-            case 12:
-                uj3Var.q5();
-                break;
-            case 13:
-                uj3Var.Q3();
-                break;
-            case 14:
-                uj3Var.L3();
-                break;
-            case 15:
-                uj3Var.getMessagesController().v4(0L, "SETUP_LOGIN_EMAIL");
-                break;
-            case 16:
-                kg5 kg5Var = uj3Var.r0;
-                if (kg5Var != null) {
-                    kg5Var.f(true);
-                }
-                uj3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
-                break;
-            case 17:
-                uj3Var.f0[0].a.requestLayout();
-                li3 li3Var = uj3Var.H3;
-                tzb tzbVar = (li3Var == null || !(li3Var.getFragment() instanceof tzb)) ? null : (tzb) uj3Var.H3.getFragment();
-                if (tzbVar != null) {
-                    tzbVar.C0();
-                }
-                uj3Var.c3(false);
-                uj3Var.o5();
-                bj3 bj3Var2 = uj3Var.D0;
-                if (bj3Var2 != null) {
-                    bj3Var2.invalidate();
-                    break;
-                }
-                break;
-            case 18:
-                uj3Var.y5();
-                break;
-            default:
-                v21.e();
-                uj3Var.presentFragment(new SessionsActivity(0));
-                break;
+    @Override // jq4
+    public final void C() {
+        this.V = true;
+        if (!this.z0 && !this.y0) {
+            this.y0 = true;
         }
+        this.f0.h(this.v0);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0042 A[Catch: all -> 0x0067, TryCatch #0 {all -> 0x0067, blocks: (B:10:0x0017, B:12:0x0023, B:17:0x002c, B:19:0x0032, B:20:0x003a, B:22:0x0042, B:23:0x0049, B:25:0x0037, B:26:0x0061), top: B:9:0x0017 }] */
+    @Override // jq4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final LayoutInflater D(Bundle bundle) {
+        Context n;
+        LayoutInflater D = super.D(bundle);
+        boolean z = this.s0;
+        if (z && !this.u0) {
+            if (z && !this.A0) {
+                try {
+                    this.u0 = true;
+                    Dialog P = P();
+                    this.w0 = P;
+                    if (this.s0) {
+                        int i = this.p0;
+                        if (i != 1 && i != 2) {
+                            if (i == 3) {
+                                Window window = P.getWindow();
+                                if (window != null) {
+                                    window.addFlags(24);
+                                }
+                            }
+                            n = n();
+                            if (n instanceof Activity) {
+                                this.w0.setOwnerActivity((Activity) n);
+                            }
+                            this.w0.setCancelable(this.r0);
+                            this.w0.setOnCancelListener(this.n0);
+                            this.w0.setOnDismissListener(this.o0);
+                            this.A0 = true;
+                        }
+                        P.requestWindowFeature(1);
+                        n = n();
+                        if (n instanceof Activity) {
+                        }
+                        this.w0.setCancelable(this.r0);
+                        this.w0.setOnCancelListener(this.n0);
+                        this.w0.setOnDismissListener(this.o0);
+                        this.A0 = true;
+                    } else {
+                        this.w0 = null;
+                    }
+                } finally {
+                    this.u0 = false;
+                }
+            }
+            if (mr4.K(2)) {
+                Log.d("FragmentManager", "get layout inflater for DialogFragment " + this + " from dialog context");
+            }
+            Dialog dialog = this.w0;
+            if (dialog != null) {
+                return D.cloneInContext(dialog.getContext());
+            }
+        } else if (mr4.K(2)) {
+            String str = "getting layout inflater for DialogFragment " + this;
+            if (!this.s0) {
+                Log.d("FragmentManager", "mShowsDialog = false: ".concat(str));
+                return D;
+            }
+            Log.d("FragmentManager", "mCreatingDialog = true: ".concat(str));
+        }
+        return D;
+    }
+
+    @Override // jq4
+    public final void G(Bundle bundle) {
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            Bundle onSaveInstanceState = dialog.onSaveInstanceState();
+            onSaveInstanceState.putBoolean("android:dialogShowing", false);
+            bundle.putBundle("android:savedDialogState", onSaveInstanceState);
+        }
+        int i = this.p0;
+        if (i != 0) {
+            bundle.putInt("android:style", i);
+        }
+        int i2 = this.q0;
+        if (i2 != 0) {
+            bundle.putInt("android:theme", i2);
+        }
+        boolean z = this.r0;
+        if (!z) {
+            bundle.putBoolean("android:cancelable", z);
+        }
+        boolean z2 = this.s0;
+        if (!z2) {
+            bundle.putBoolean("android:showsDialog", z2);
+        }
+        int i3 = this.t0;
+        if (i3 != -1) {
+            bundle.putInt("android:backStackId", i3);
+        }
+    }
+
+    @Override // jq4
+    public final void H() {
+        this.V = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            this.x0 = false;
+            dialog.show();
+            View decorView = this.w0.getWindow().getDecorView();
+            decorView.getClass();
+            decorView.setTag(R.id.view_tree_lifecycle_owner, this);
+            decorView.setTag(R.id.view_tree_view_model_store_owner, this);
+            decorView.setTag(R.id.view_tree_saved_state_registry_owner, this);
+        }
+    }
+
+    @Override // jq4
+    public void I() {
+        this.V = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            dialog.hide();
+        }
+    }
+
+    @Override // jq4
+    public final void J(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
+        Bundle bundle2;
+        super.J(layoutInflater, viewGroup, bundle);
+        if (this.w0 == null || bundle == null || (bundle2 = bundle.getBundle("android:savedDialogState")) == null) {
+            return;
+        }
+        this.w0.onRestoreInstanceState(bundle2);
+    }
+
+    public final void O(boolean z) {
+        if (this.y0) {
+            return;
+        }
+        this.y0 = true;
+        this.z0 = false;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            dialog.setOnDismissListener(null);
+            this.w0.dismiss();
+            if (!z) {
+                if (Looper.myLooper() == this.l0.getLooper()) {
+                    onDismiss(this.w0);
+                } else {
+                    this.l0.post(this.m0);
+                }
+            }
+        }
+        this.x0 = true;
+        if (this.t0 < 0) {
+            ke0 ke0Var = new ke0(p());
+            ke0Var.o = true;
+            ke0Var.h(this);
+            ke0Var.e(true, true);
+            return;
+        }
+        mr4 p = p();
+        int i = this.t0;
+        if (i < 0) {
+            no5.i(mk9.k(i, "Bad id: "));
+        } else {
+            p.y(new kr4(p, i), true);
+            this.t0 = -1;
+        }
+    }
+
+    public Dialog P() {
+        if (mr4.K(3)) {
+            Log.d("FragmentManager", "onCreateDialog called for DialogFragment " + this);
+        }
+        return new xr2(K(), this.q0);
+    }
+
+    @Override // jq4
+    public final oqe h() {
+        return new bh3(this, new bh3(this));
+    }
+
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        if (this.x0) {
+            return;
+        }
+        if (mr4.K(3)) {
+            Log.d("FragmentManager", "onDismiss called for DialogFragment " + this);
+        }
+        O(true);
+    }
+
+    @Override // jq4
+    public final void w() {
+        this.V = true;
+    }
+
+    @Override // jq4
+    public final void y(Context context) {
+        Object obj;
+        super.y(context);
+        vl7 vl7Var = this.f0;
+        vl7Var.getClass();
+        vl7.a("observeForever");
+        rk6 rk6Var = this.v0;
+        pb6 pb6Var = new pb6(vl7Var, rk6Var);
+        hv9 hv9Var = vl7Var.b;
+        ev9 h = hv9Var.h(rk6Var);
+        if (h != null) {
+            obj = h.b;
+        } else {
+            ev9 ev9Var = new ev9(rk6Var, pb6Var);
+            hv9Var.d++;
+            ev9 ev9Var2 = hv9Var.b;
+            if (ev9Var2 == null) {
+                hv9Var.a = ev9Var;
+                hv9Var.b = ev9Var;
+            } else {
+                ev9Var2.c = ev9Var;
+                ev9Var.d = ev9Var2;
+                hv9Var.b = ev9Var;
+            }
+            obj = null;
+        }
+        rb6 rb6Var = (rb6) obj;
+        if (rb6Var instanceof qb6) {
+            no5.i("Cannot add the same observer with different lifecycles");
+            return;
+        }
+        if (rb6Var == null) {
+            pb6Var.a(true);
+        }
+        if (this.z0) {
+            return;
+        }
+        this.y0 = false;
+    }
+
+    @Override // jq4
+    public void z(Bundle bundle) {
+        super.z(bundle);
+        this.l0 = new Handler();
+        this.s0 = this.P == 0;
+        if (bundle != null) {
+            this.p0 = bundle.getInt("android:style", 0);
+            this.q0 = bundle.getInt("android:theme", 0);
+            this.r0 = bundle.getBoolean("android:cancelable", true);
+            this.s0 = bundle.getBoolean("android:showsDialog", this.s0);
+            this.t0 = bundle.getInt("android:backStackId", -1);
+        }
+    }
+
+    @Override // android.content.DialogInterface.OnCancelListener
+    public void onCancel(DialogInterface dialogInterface) {
     }
 }

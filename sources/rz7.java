@@ -1,123 +1,81 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rz7 implements TextView.OnEditorActionListener {
+public final /* synthetic */ class rz7 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b18 b;
+    public final /* synthetic */ wz7 b;
 
-    public /* synthetic */ rz7(b18 b18Var, byte b) {
+    public /* synthetic */ rz7(wz7 wz7Var, byte b) {
         this.a = b;
-        this.b = b18Var;
+        this.b = wz7Var;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(final ValueAnimator valueAnimator) {
         byte b = this.a;
-        b18 b18Var = this.b;
+        final wz7 wz7Var = this.b;
         switch (b) {
             case 0:
-                if (i != 5) {
-                    if (i != 6) {
-                        break;
-                    } else {
-                        b18Var.M.callOnClick();
-                        break;
-                    }
-                } else {
-                    b18Var.Z[2].requestFocus();
-                    break;
-                }
-            case 1:
-                if (i != 5) {
-                    break;
-                } else {
-                    int intValue = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr = b18Var.Z;
-                    if (intValue < editTextBoldCursorArr.length) {
-                        boolean isFocusable = editTextBoldCursorArr[intValue].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr2 = b18Var.Z;
-                        if (!isFocusable) {
-                            editTextBoldCursorArr2[intValue].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            hl.t1(textView);
-                            break;
-                        } else {
-                            editTextBoldCursorArr2[intValue].requestFocus();
-                            break;
+                final byte b2 = 1;
+                wz7Var.f.f(new Runnable() { // from class: qz7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        wz7 wz7Var2 = wz7Var;
+                        switch (b3) {
+                            case 0:
+                                wz7Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                dr8 dr8Var = wz7Var2.a;
+                                if (dr8Var != null) {
+                                    dr8Var.a0();
+                                    break;
+                                }
+                                break;
+                            default:
+                                wz7Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                dr8 dr8Var2 = wz7Var2.a;
+                                if (dr8Var2 != null) {
+                                    dr8Var2.a0();
+                                    break;
+                                }
+                                break;
                         }
                     }
-                }
+                });
                 break;
-            case 2:
-                if (i != 5) {
-                    break;
-                } else {
-                    int intValue2 = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr3 = b18Var.b0;
-                    if (intValue2 < editTextBoldCursorArr3.length) {
-                        boolean isFocusable2 = editTextBoldCursorArr3[intValue2].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr4 = b18Var.b0;
-                        if (!isFocusable2) {
-                            editTextBoldCursorArr4[intValue2].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            hl.t1(textView);
-                            break;
-                        } else {
-                            editTextBoldCursorArr4[intValue2].requestFocus();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 3:
-                if (i != 6 && i != 5) {
-                    break;
-                } else {
-                    b18Var.M.callOnClick();
-                    break;
-                }
-            case 4:
-                if (i != 5) {
-                    break;
-                } else {
-                    int intValue3 = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr5 = b18Var.Z;
-                    if (intValue3 < editTextBoldCursorArr5.length) {
-                        boolean isFocusable3 = editTextBoldCursorArr5[intValue3].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr6 = b18Var.Z;
-                        if (!isFocusable3) {
-                            editTextBoldCursorArr6[intValue3].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            hl.t1(textView);
-                            break;
-                        } else {
-                            editTextBoldCursorArr6[intValue3].requestFocus();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 5:
-                if (i != 5 && i != 6) {
-                    break;
-                } else {
-                    b18Var.M.callOnClick();
-                    break;
-                }
             default:
-                if (i != 6 && i != 5) {
-                    break;
-                } else {
-                    b18Var.M.callOnClick();
-                    break;
-                }
+                final byte b3 = 0;
+                wz7Var.f.f(new Runnable() { // from class: qz7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        wz7 wz7Var2 = wz7Var;
+                        switch (b32) {
+                            case 0:
+                                wz7Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                dr8 dr8Var = wz7Var2.a;
+                                if (dr8Var != null) {
+                                    dr8Var.a0();
+                                    break;
+                                }
+                                break;
+                            default:
+                                wz7Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                dr8 dr8Var2 = wz7Var2.a;
+                                if (dr8Var2 != null) {
+                                    dr8Var2.a0();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        return true;
     }
 }

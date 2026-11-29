@@ -1,49 +1,59 @@
 // default package
 
-import android.content.SharedPreferences;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fyb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qyb b;
-
-    public /* synthetic */ fyb(qyb qybVar, byte b) {
-        this.a = b;
-        this.b = qybVar;
+public enum fyb extends szb {
+    public fyb() {
+        super("AfterAttributeName", 35);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qyb qybVar = this.b;
-        switch (b) {
-            case 0:
-                jn7 f = jn7.f(qybVar.currentAccount);
-                int i = uc7.s5;
-                f.k(2, 512);
-                break;
-            default:
-                qybVar.a.b();
-                qybVar.b.b();
-                qybVar.d.clear();
-                SharedPreferences.Editor edit = qybVar.getUserConfig().j().edit();
-                for (String str : qybVar.getUserConfig().j().getAll().keySet()) {
-                    if (str.startsWith("topics_load_offset_message_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_date_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_topic_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_end_reached_")) {
-                        edit.remove(str);
-                    }
+    @Override // szb
+    public final void c(cxb cxbVar, il1 il1Var) {
+        char d = il1Var.d();
+        eyb eybVar = szb.Y;
+        if (d == 0) {
+            cxbVar.m(this);
+            cxbVar.i.u((char) 65533);
+            cxbVar.c = eybVar;
+            return;
+        }
+        if (d != ' ') {
+            if (d != '\"' && d != '\'') {
+                if (d == '/') {
+                    cxbVar.c = szb.f0;
+                    return;
                 }
-                edit.apply();
-                break;
+                nxb nxbVar = szb.a;
+                if (d == 65535) {
+                    cxbVar.l(this);
+                    cxbVar.c = nxbVar;
+                    return;
+                }
+                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                    return;
+                }
+                switch (d) {
+                    case op7.w0 /* 60 */:
+                        break;
+                    case op7.x0 /* 61 */:
+                        cxbVar.c = szb.a0;
+                        break;
+                    case op7.y0 /* 62 */:
+                        cxbVar.k();
+                        cxbVar.c = nxbVar;
+                        break;
+                    default:
+                        cxbVar.i.A();
+                        il1Var.q();
+                        cxbVar.c = eybVar;
+                        break;
+                }
+                return;
+            }
+            cxbVar.m(this);
+            cxbVar.i.A();
+            cxbVar.i.u(d);
+            cxbVar.c = eybVar;
         }
     }
 }

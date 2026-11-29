@@ -1,86 +1,87 @@
 // default package
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class po8 extends r24 {
-    final /* synthetic */ qo8 this$0;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class po8 extends FrameLayout {
+    public float a;
+    public final oo8 b;
+    public final ImageReceiver c;
+    public final ImageReceiver d;
+    public boolean e;
+    public boolean f;
+    public float h;
+    public float n;
+    public TLRPC.Document r;
+    public boolean s;
+    public final /* synthetic */ dn8 w;
 
-    /* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-    public static final class a extends r24 {
-        final /* synthetic */ qo8 this$0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public po8(dn8 dn8Var, Context context) {
+        super(context);
+        this.w = dn8Var;
+        this.f = true;
+        oo8 oo8Var = new oo8(this, context);
+        this.b = oo8Var;
+        ImageReceiver imageReceiver = new ImageReceiver(oo8Var);
+        this.c = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(oo8Var);
+        this.d = imageReceiver2;
+        imageReceiver.u0 = false;
+        imageReceiver2.u0 = false;
+        setClipChildren(false);
+        addView(oo8Var, dve.e(-1, -2, 21));
+    }
 
-        public a(qo8 qo8Var) {
-            this.this$0 = qo8Var;
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            this.this$0.a();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            qo8 qo8Var = this.this$0;
-            int i = qo8Var.a + 1;
-            qo8Var.a = i;
-            if (i == 1 && qo8Var.d) {
-                qo8Var.f.e(y26.ON_START);
-                qo8Var.d = false;
+    public final void a(boolean z, boolean z2, boolean z3) {
+        boolean z4 = this.e;
+        oo8 oo8Var = this.b;
+        if (z4 != z2) {
+            this.e = z2;
+            if (!z3) {
+                this.h = z2 ? 1.0f : 0.0f;
             }
+            oo8Var.invalidate();
+        }
+        if (this.f != z) {
+            this.f = z;
+            if (!z3) {
+                this.n = z ? 1.0f : 0.0f;
+            }
+            oo8Var.invalidate();
         }
     }
 
-    public po8(qo8 qo8Var) {
-        this.this$0 = qo8Var;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.I();
+        this.d.I();
     }
 
-    @Override // r24, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        if (Build.VERSION.SDK_INT < 29) {
-            int i = qb9.b;
-            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
-            findFragmentByTag.getClass();
-            ((qb9) findFragmentByTag).a = this.this$0.n;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.K();
+        this.d.K();
     }
 
-    @Override // r24, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
-        qo8 qo8Var = this.this$0;
-        int i = qo8Var.b - 1;
-        qo8Var.b = i;
-        if (i == 0) {
-            Handler handler = qo8Var.e;
-            handler.getClass();
-            handler.postDelayed(qo8Var.h, 700L);
-        }
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityPreCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        oo8.a(activity, new a(this.this$0));
-    }
-
-    @Override // r24, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
-        qo8 qo8Var = this.this$0;
-        int i = qo8Var.a - 1;
-        qo8Var.a = i;
-        if (i == 0 && qo8Var.c) {
-            qo8Var.f.e(y26.ON_STOP);
-            qo8Var.d = true;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = (int) (this.w.s3 * 0.6f);
+        oo8 oo8Var = this.b;
+        ViewGroup.LayoutParams layoutParams = oo8Var.getLayoutParams();
+        ViewGroup.LayoutParams layoutParams2 = oo8Var.getLayoutParams();
+        int L = i3 - hm.L(16.0f);
+        layoutParams2.height = L;
+        layoutParams.width = L;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), TLObject.FLAG_30));
     }
 }

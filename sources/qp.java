@@ -1,31 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.util.AttributeSet;
-import android.view.View;
-import android.widget.RatingBar;
-import org.telegram.messenger.beta.R;
+import android.view.ViewGroup;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class qp extends RatingBar {
-    public final lh2 a;
+public final class qp implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bq b;
 
-    public qp(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, R.attr.ratingBarStyle);
-        brb.a(getContext(), this);
-        lh2 lh2Var = new lh2((Object) this, (byte) 1);
-        this.a = lh2Var;
-        lh2Var.z(attributeSet, R.attr.ratingBarStyle);
+    public /* synthetic */ qp(bq bqVar, byte b) {
+        this.a = b;
+        this.b = bqVar;
     }
 
-    @Override // android.widget.RatingBar, android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
-    public final synchronized void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        Bitmap bitmap = (Bitmap) this.a.c;
-        if (bitmap != null) {
-            setMeasuredDimension(View.resolveSizeAndState(bitmap.getWidth() * getNumStars(), i, 0), getMeasuredHeight());
+    @Override // java.lang.Runnable
+    public final void run() {
+        ViewGroup viewGroup;
+        byte b = this.a;
+        bq bqVar = this.b;
+        byte b2 = 0;
+        switch (b) {
+            case 0:
+                if ((bqVar.j0 & 1) != 0) {
+                    bqVar.j(0);
+                }
+                if ((bqVar.j0 & TLObject.FLAG_12) != 0) {
+                    bqVar.j(op7.s1);
+                }
+                bqVar.i0 = false;
+                bqVar.j0 = 0;
+                break;
+            default:
+                bqVar.F.showAtLocation(bqVar.E, 55, 0, 0);
+                bmc bmcVar = bqVar.H;
+                if (bmcVar != null) {
+                    bmcVar.b();
+                }
+                if (bqVar.J && (viewGroup = bqVar.K) != null) {
+                    WeakHashMap weakHashMap = lkc.a;
+                    if (viewGroup.isLaidOut()) {
+                        bqVar.E.setAlpha(0.0f);
+                        bmc a = lkc.a(bqVar.E);
+                        a.a(1.0f);
+                        bqVar.H = a;
+                        a.d(new rp(this, b2));
+                        break;
+                    }
+                }
+                bqVar.E.setAlpha(1.0f);
+                bqVar.E.setVisibility(0);
+                break;
         }
     }
 }

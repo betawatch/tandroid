@@ -1,64 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class kjf implements Cloneable {
-    public final ljf a;
-    public ljf b;
+public final class kjf extends umf {
+    private static final kjf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private long zzg;
 
-    public kjf(ljf ljfVar) {
-        this.a = ljfVar;
-        if (ljfVar.g()) {
-            lq5.j("Default instance must be immutable.");
-            throw null;
-        }
-        this.b = (ljf) ljfVar.h(4, null);
+    static {
+        kjf kjfVar = new kjf();
+        zzb = kjfVar;
+        umf.e(kjf.class, kjfVar);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0029, code lost:
-    
-        if (r2 != false) goto L10;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final ljf a() {
-        ljf b = b();
-        byte byteValue = ((Byte) b.h(1, null)).byteValue();
-        if (byteValue != 1) {
-            if (byteValue != 0) {
-                boolean f = glf.c.a(b.getClass()).f(b);
-                b.h(2, true == f ? b : null);
-            }
-            throw new zp2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+    @Override // umf
+    public final Object h(int i, umf umfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return b;
-    }
-
-    public final ljf b() {
-        boolean g = this.b.g();
-        ljf ljfVar = this.b;
-        if (!g) {
-            return ljfVar;
+        if (i2 == 2) {
+            return new rof(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", odf.E, "zzf", "zzg"});
         }
-        ljfVar.getClass();
-        glf.c.a(ljfVar.getClass()).a(ljfVar);
-        ljfVar.d();
-        return this.b;
-    }
-
-    public final void c() {
-        if (this.b.g()) {
-            return;
+        if (i2 == 3) {
+            return new kjf();
         }
-        ljf ljfVar = (ljf) this.a.h(4, null);
-        glf.c.a(ljfVar.getClass()).c(ljfVar, this.b);
-        this.b = ljfVar;
-    }
-
-    public final Object clone() {
-        kjf kjfVar = (kjf) this.a.h(5, null);
-        kjfVar.b = b();
-        return kjfVar;
+        if (i2 == 4) {
+            return new vgf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

@@ -1,42 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import org.telegram.messenger.voip.OpusDred;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class fv7 extends View {
-    public int a;
-    public float b;
-    public final /* synthetic */ gv7 c;
+public final /* synthetic */ class fv7 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ op7 b;
+    public final /* synthetic */ kp7[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fv7(gv7 gv7Var, Context context) {
-        super(context);
-        this.c = gv7Var;
-        setPadding(hl.L(4.0f), hl.L(4.0f), hl.L(4.0f), hl.L(4.0f));
-        setLayoutParams(new r79(-2, 0));
+    public /* synthetic */ fv7(op7 op7Var, kp7[] kp7VarArr) {
+        this.b = op7Var;
+        this.c = kp7VarArr;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        gv7 gv7Var = this.c;
-        Paint paint = gv7Var.g3;
-        gv7Var.f3.setColor(this.a);
-        float min = Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f;
-        if (this.b != 0.0f) {
-            min -= (paint.getStrokeWidth() + hl.L(3.0f)) * this.b;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        kp7[] kp7VarArr = this.c;
+        op7 op7Var = this.b;
+        switch (b) {
+            case 0:
+                kp7 kp7Var = kp7VarArr[0];
+                if (kp7Var != null) {
+                    op7Var.n(kp7Var, 1);
+                    kp7VarArr[0] = null;
+                    break;
+                }
+                break;
+            default:
+                OpusDred.lambda$loadDocument$12(op7Var, kp7VarArr);
+                break;
         }
-        float width = ((getWidth() / 2.0f) + getPaddingLeft()) - getPaddingRight();
-        float height = ((getHeight() / 2.0f) + getPaddingTop()) - getPaddingBottom();
-        gv7.B1(width, height, min, this.a, canvas);
-        if (this.b != 0.0f) {
-            paint.setColor(this.a);
-            paint.setAlpha(jn7.d4);
-            canvas.drawCircle(width, height, (Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f) - hl.L(2.0f), paint);
-        }
+    }
+
+    public /* synthetic */ fv7(kp7[] kp7VarArr, op7 op7Var) {
+        this.c = kp7VarArr;
+        this.b = op7Var;
     }
 }

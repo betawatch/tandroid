@@ -1,20 +1,988 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class vcd {
-    public static final vcd a;
-    public static final /* synthetic */ vcd[] b;
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.ResultReceiver;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.fido.common.Transport;
+import com.google.android.gms.identity.intents.model.UserAddress;
+import java.util.ArrayList;
 
-    static {
-        vcd vcdVar = new vcd("DEFAULT", 0);
-        a = vcdVar;
-        b = new vcd[]{vcdVar, new vcd("SIGNED", 1), new vcd("FIXED", 2)};
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class vcd implements Parcelable.Creator {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ vcd(byte b) {
+        this.a = b;
     }
 
-    public static vcd[] values() {
-        return (vcd[]) b.clone();
+    @Override // android.os.Parcelable.Creator
+    public final Object createFromParcel(Parcel parcel) {
+        long j = 0;
+        boolean z = true;
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
+        boolean z2 = false;
+        int i5 = 0;
+        boolean z3 = false;
+        int i6 = 0;
+        boolean z4 = false;
+        boolean z5 = false;
+        boolean z6 = false;
+        int i7 = 0;
+        String[] strArr = null;
+        String str = null;
+        String str2 = null;
+        String str3 = null;
+        String str4 = null;
+        String str5 = null;
+        ArrayList arrayList = null;
+        byte[][] bArr = null;
+        String str6 = null;
+        String str7 = null;
+        Bundle bundle = null;
+        String str8 = null;
+        ws wsVar = null;
+        de1 de1Var = null;
+        String str9 = null;
+        Status status = null;
+        Intent intent = null;
+        switch (this.a) {
+            case 0:
+                int z7 = k1f.z(parcel);
+                while (parcel.dataPosition() < z7) {
+                    int readInt = parcel.readInt();
+                    char c = (char) readInt;
+                    if (c == 2) {
+                        i = k1f.u(parcel, readInt);
+                    } else if (c != 3) {
+                        k1f.y(parcel, readInt);
+                    } else {
+                        strArr = k1f.i(parcel, readInt);
+                    }
+                }
+                k1f.m(parcel, z7);
+                nf0 nf0Var = new nf0();
+                nf0Var.a = i;
+                nf0Var.b = strArr;
+                return nf0Var;
+            case 1:
+                int z8 = k1f.z(parcel);
+                while (parcel.dataPosition() < z8) {
+                    int readInt2 = parcel.readInt();
+                    if (((char) readInt2) != 1) {
+                        k1f.y(parcel, readInt2);
+                    } else {
+                        intent = (Intent) k1f.g(parcel, readInt2, Intent.CREATOR);
+                    }
+                }
+                k1f.m(parcel, z8);
+                return new dl2(intent);
+            case 2:
+                int z9 = k1f.z(parcel);
+                int i8 = 0;
+                int i9 = 0;
+                PendingIntent pendingIntent = null;
+                String str10 = null;
+                Integer num = null;
+                while (parcel.dataPosition() < z9) {
+                    int readInt3 = parcel.readInt();
+                    char c2 = (char) readInt3;
+                    if (c2 == 1) {
+                        i8 = k1f.u(parcel, readInt3);
+                    } else if (c2 == 2) {
+                        i9 = k1f.u(parcel, readInt3);
+                    } else if (c2 == 3) {
+                        pendingIntent = (PendingIntent) k1f.g(parcel, readInt3, PendingIntent.CREATOR);
+                    } else if (c2 == 4) {
+                        str10 = k1f.h(parcel, readInt3);
+                    } else if (c2 != 5) {
+                        k1f.y(parcel, readInt3);
+                    } else {
+                        num = k1f.v(parcel, readInt3);
+                    }
+                }
+                k1f.m(parcel, z9);
+                return new cu2(i8, i9, pendingIntent, str10, num);
+            case 3:
+                int z10 = k1f.z(parcel);
+                pf6 pf6Var = null;
+                while (parcel.dataPosition() < z10) {
+                    int readInt4 = parcel.readInt();
+                    char c3 = (char) readInt4;
+                    if (c3 == 1) {
+                        status = (Status) k1f.g(parcel, readInt4, Status.CREATOR);
+                    } else if (c3 != 2) {
+                        k1f.y(parcel, readInt4);
+                    } else {
+                        pf6Var = (pf6) k1f.g(parcel, readInt4, pf6.CREATOR);
+                    }
+                }
+                k1f.m(parcel, z10);
+                return new of6(status, pf6Var);
+            case 4:
+                int z11 = k1f.z(parcel);
+                ce1 ce1Var = null;
+                UserAddress userAddress = null;
+                k58 k58Var = null;
+                String str11 = null;
+                Bundle bundle2 = null;
+                String str12 = null;
+                Bundle bundle3 = null;
+                while (parcel.dataPosition() < z11) {
+                    int readInt5 = parcel.readInt();
+                    switch ((char) readInt5) {
+                        case 1:
+                            str9 = k1f.h(parcel, readInt5);
+                            break;
+                        case 2:
+                            ce1Var = (ce1) k1f.g(parcel, readInt5, ce1.CREATOR);
+                            break;
+                        case 3:
+                            userAddress = (UserAddress) k1f.g(parcel, readInt5, UserAddress.CREATOR);
+                            break;
+                        case 4:
+                            k58Var = (k58) k1f.g(parcel, readInt5, k58.CREATOR);
+                            break;
+                        case 5:
+                            str11 = k1f.h(parcel, readInt5);
+                            break;
+                        case 6:
+                            bundle2 = k1f.a(parcel, readInt5);
+                            break;
+                        case 7:
+                            str12 = k1f.h(parcel, readInt5);
+                            break;
+                        case '\b':
+                            bundle3 = k1f.a(parcel, readInt5);
+                            break;
+                        default:
+                            k1f.y(parcel, readInt5);
+                            break;
+                    }
+                }
+                k1f.m(parcel, z11);
+                c48 c48Var = new c48();
+                c48Var.a = str9;
+                c48Var.b = ce1Var;
+                c48Var.c = userAddress;
+                c48Var.d = k58Var;
+                c48Var.e = str11;
+                c48Var.f = bundle2;
+                c48Var.h = str12;
+                c48Var.n = bundle3;
+                return c48Var;
+            case 5:
+                int z12 = k1f.z(parcel);
+                long j2 = 0;
+                int i10 = 0;
+                int i11 = 0;
+                int i12 = 0;
+                int i13 = 0;
+                int i14 = 0;
+                int i15 = 0;
+                int i16 = 0;
+                int i17 = 0;
+                int i18 = 0;
+                int i19 = 0;
+                int i20 = 0;
+                int i21 = 0;
+                int i22 = 0;
+                int i23 = 0;
+                int i24 = 0;
+                int i25 = 0;
+                int i26 = 0;
+                int i27 = 0;
+                int i28 = 0;
+                int i29 = 0;
+                int i30 = 0;
+                int i31 = 0;
+                int i32 = 0;
+                int i33 = 0;
+                int i34 = 0;
+                int i35 = 0;
+                int i36 = 0;
+                boolean z13 = false;
+                boolean z14 = false;
+                ArrayList arrayList2 = null;
+                int[] iArr = null;
+                String str13 = null;
+                IBinder iBinder = null;
+                while (parcel.dataPosition() < z12) {
+                    int readInt6 = parcel.readInt();
+                    switch ((char) readInt6) {
+                        case 2:
+                            arrayList2 = k1f.j(parcel, readInt6);
+                            break;
+                        case 3:
+                            iArr = k1f.d(parcel, readInt6);
+                            break;
+                        case 4:
+                            j2 = k1f.w(parcel, readInt6);
+                            break;
+                        case 5:
+                            str13 = k1f.h(parcel, readInt6);
+                            break;
+                        case 6:
+                            i10 = k1f.u(parcel, readInt6);
+                            break;
+                        case 7:
+                            i11 = k1f.u(parcel, readInt6);
+                            break;
+                        case '\b':
+                            i12 = k1f.u(parcel, readInt6);
+                            break;
+                        case '\t':
+                            i13 = k1f.u(parcel, readInt6);
+                            break;
+                        case '\n':
+                            i14 = k1f.u(parcel, readInt6);
+                            break;
+                        case 11:
+                            i15 = k1f.u(parcel, readInt6);
+                            break;
+                        case '\f':
+                            i16 = k1f.u(parcel, readInt6);
+                            break;
+                        case '\r':
+                            i17 = k1f.u(parcel, readInt6);
+                            break;
+                        case 14:
+                            i18 = k1f.u(parcel, readInt6);
+                            break;
+                        case 15:
+                            i19 = k1f.u(parcel, readInt6);
+                            break;
+                        case 16:
+                            i20 = k1f.u(parcel, readInt6);
+                            break;
+                        case 17:
+                            i21 = k1f.u(parcel, readInt6);
+                            break;
+                        case 18:
+                            i22 = k1f.u(parcel, readInt6);
+                            break;
+                        case 19:
+                            i23 = k1f.u(parcel, readInt6);
+                            break;
+                        case 20:
+                            i24 = k1f.u(parcel, readInt6);
+                            break;
+                        case 21:
+                            i25 = k1f.u(parcel, readInt6);
+                            break;
+                        case 22:
+                            i26 = k1f.u(parcel, readInt6);
+                            break;
+                        case 23:
+                            i27 = k1f.u(parcel, readInt6);
+                            break;
+                        case 24:
+                            i28 = k1f.u(parcel, readInt6);
+                            break;
+                        case 25:
+                            i29 = k1f.u(parcel, readInt6);
+                            break;
+                        case 26:
+                            i30 = k1f.u(parcel, readInt6);
+                            break;
+                        case 27:
+                            i31 = k1f.u(parcel, readInt6);
+                            break;
+                        case 28:
+                            i32 = k1f.u(parcel, readInt6);
+                            break;
+                        case 29:
+                            i33 = k1f.u(parcel, readInt6);
+                            break;
+                        case op7.S /* 30 */:
+                            i34 = k1f.u(parcel, readInt6);
+                            break;
+                        case 31:
+                            i35 = k1f.u(parcel, readInt6);
+                            break;
+                        case ' ':
+                            i36 = k1f.u(parcel, readInt6);
+                            break;
+                        case '!':
+                            iBinder = k1f.t(parcel, readInt6);
+                            break;
+                        case '\"':
+                            z13 = k1f.n(parcel, readInt6);
+                            break;
+                        case '#':
+                            z14 = k1f.n(parcel, readInt6);
+                            break;
+                        default:
+                            k1f.y(parcel, readInt6);
+                            break;
+                    }
+                }
+                k1f.m(parcel, z12);
+                return new uq7(arrayList2, iArr, j2, str13, i10, i11, i12, i13, i14, i15, i16, i17, i18, i19, i20, i21, i22, i23, i24, i25, i26, i27, i28, i29, i30, i31, i32, i33, i34, i35, i36, iBinder, z13, z14);
+            case 6:
+                int z15 = k1f.z(parcel);
+                boolean z16 = false;
+                boolean z17 = false;
+                while (parcel.dataPosition() < z15) {
+                    int readInt7 = parcel.readInt();
+                    char c4 = (char) readInt7;
+                    if (c4 == 2) {
+                        i7 = k1f.u(parcel, readInt7);
+                    } else if (c4 == 3) {
+                        z16 = k1f.n(parcel, readInt7);
+                    } else if (c4 != 4) {
+                        k1f.y(parcel, readInt7);
+                    } else {
+                        z17 = k1f.n(parcel, readInt7);
+                    }
+                }
+                k1f.m(parcel, z15);
+                return new aqf(i7, z16, z17);
+            case 7:
+                int z18 = k1f.z(parcel);
+                while (parcel.dataPosition() < z18) {
+                    int readInt8 = parcel.readInt();
+                    if (((char) readInt8) != 1) {
+                        k1f.y(parcel, readInt8);
+                    } else {
+                        z6 = k1f.n(parcel, readInt8);
+                    }
+                }
+                k1f.m(parcel, z18);
+                return new vpf(z6);
+            case 8:
+                int z19 = k1f.z(parcel);
+                boolean z20 = false;
+                boolean z21 = false;
+                boolean z22 = false;
+                boolean z23 = false;
+                boolean z24 = false;
+                boolean z25 = false;
+                while (parcel.dataPosition() < z19) {
+                    int readInt9 = parcel.readInt();
+                    switch ((char) readInt9) {
+                        case 1:
+                            z20 = k1f.n(parcel, readInt9);
+                            break;
+                        case 2:
+                            z21 = k1f.n(parcel, readInt9);
+                            break;
+                        case 3:
+                            z22 = k1f.n(parcel, readInt9);
+                            break;
+                        case 4:
+                            z23 = k1f.n(parcel, readInt9);
+                            break;
+                        case 5:
+                            z24 = k1f.n(parcel, readInt9);
+                            break;
+                        case 6:
+                            z25 = k1f.n(parcel, readInt9);
+                            break;
+                        default:
+                            k1f.y(parcel, readInt9);
+                            break;
+                    }
+                }
+                k1f.m(parcel, z19);
+                return new pf6(z20, z21, z22, z23, z24, z25);
+            case 9:
+                int z26 = k1f.z(parcel);
+                boolean z27 = false;
+                boolean z28 = false;
+                zma zmaVar = null;
+                ArrayList arrayList3 = null;
+                l58 l58Var = null;
+                n5c n5cVar = null;
+                String str14 = null;
+                Bundle bundle4 = null;
+                while (parcel.dataPosition() < z26) {
+                    int readInt10 = parcel.readInt();
+                    switch ((char) readInt10) {
+                        case 1:
+                            z5 = k1f.n(parcel, readInt10);
+                            break;
+                        case 2:
+                            z27 = k1f.n(parcel, readInt10);
+                            break;
+                        case 3:
+                            de1Var = (de1) k1f.g(parcel, readInt10, de1.CREATOR);
+                            break;
+                        case 4:
+                            z28 = k1f.n(parcel, readInt10);
+                            break;
+                        case 5:
+                            zmaVar = (zma) k1f.g(parcel, readInt10, zma.CREATOR);
+                            break;
+                        case 6:
+                            arrayList3 = k1f.e(parcel, readInt10);
+                            break;
+                        case 7:
+                            l58Var = (l58) k1f.g(parcel, readInt10, l58.CREATOR);
+                            break;
+                        case '\b':
+                            n5cVar = (n5c) k1f.g(parcel, readInt10, n5c.CREATOR);
+                            break;
+                        case '\t':
+                            z = k1f.n(parcel, readInt10);
+                            break;
+                        case '\n':
+                            str14 = k1f.h(parcel, readInt10);
+                            break;
+                        case 11:
+                            bundle4 = k1f.a(parcel, readInt10);
+                            break;
+                        default:
+                            k1f.y(parcel, readInt10);
+                            break;
+                    }
+                }
+                k1f.m(parcel, z26);
+                d48 d48Var = new d48();
+                d48Var.a = z5;
+                d48Var.b = z27;
+                d48Var.c = de1Var;
+                d48Var.d = z28;
+                d48Var.e = zmaVar;
+                d48Var.f = arrayList3;
+                d48Var.h = l58Var;
+                d48Var.n = n5cVar;
+                d48Var.r = z;
+                d48Var.s = str14;
+                d48Var.w = bundle4;
+                return d48Var;
+            case 10:
+                int z29 = k1f.z(parcel);
+                double d = 0.0d;
+                double d2 = 0.0d;
+                int i37 = 0;
+                int i38 = 0;
+                did didVar = null;
+                while (parcel.dataPosition() < z29) {
+                    int readInt11 = parcel.readInt();
+                    switch ((char) readInt11) {
+                        case 2:
+                            d = k1f.q(parcel, readInt11);
+                            break;
+                        case 3:
+                            z4 = k1f.n(parcel, readInt11);
+                            break;
+                        case 4:
+                            i37 = k1f.u(parcel, readInt11);
+                            break;
+                        case 5:
+                            wsVar = (ws) k1f.g(parcel, readInt11, ws.CREATOR);
+                            break;
+                        case 6:
+                            i38 = k1f.u(parcel, readInt11);
+                            break;
+                        case 7:
+                            didVar = (did) k1f.g(parcel, readInt11, did.CREATOR);
+                            break;
+                        case '\b':
+                            d2 = k1f.q(parcel, readInt11);
+                            break;
+                        default:
+                            k1f.y(parcel, readInt11);
+                            break;
+                    }
+                }
+                k1f.m(parcel, z29);
+                odd oddVar = new odd();
+                oddVar.a = d;
+                oddVar.b = z4;
+                oddVar.c = i37;
+                oddVar.d = wsVar;
+                oddVar.e = i38;
+                oddVar.f = didVar;
+                oddVar.h = d2;
+                return oddVar;
+            case 11:
+                int z30 = k1f.z(parcel);
+                while (parcel.dataPosition() < z30) {
+                    int readInt12 = parcel.readInt();
+                    if (((char) readInt12) != 1) {
+                        k1f.y(parcel, readInt12);
+                    } else {
+                        j = k1f.w(parcel, readInt12);
+                    }
+                }
+                k1f.m(parcel, z30);
+                return new pdd(j);
+            case 12:
+                int z31 = k1f.z(parcel);
+                long j3 = -1;
+                long j4 = -1;
+                int i39 = 1;
+                int i40 = 1;
+                while (parcel.dataPosition() < z31) {
+                    int readInt13 = parcel.readInt();
+                    char c5 = (char) readInt13;
+                    if (c5 == 1) {
+                        i39 = k1f.u(parcel, readInt13);
+                    } else if (c5 == 2) {
+                        i40 = k1f.u(parcel, readInt13);
+                    } else if (c5 == 3) {
+                        j3 = k1f.w(parcel, readInt13);
+                    } else if (c5 != 4) {
+                        k1f.y(parcel, readInt13);
+                    } else {
+                        j4 = k1f.w(parcel, readInt13);
+                    }
+                }
+                k1f.m(parcel, z31);
+                return new xdd(i39, i40, j3, j4);
+            case 13:
+                int z32 = k1f.z(parcel);
+                while (parcel.dataPosition() < z32) {
+                    int readInt14 = parcel.readInt();
+                    char c6 = (char) readInt14;
+                    if (c6 == 2) {
+                        i6 = k1f.u(parcel, readInt14);
+                    } else if (c6 != 3) {
+                        k1f.y(parcel, readInt14);
+                    } else {
+                        str8 = k1f.h(parcel, readInt14);
+                    }
+                }
+                k1f.m(parcel, z32);
+                k58 k58Var2 = new k58();
+                k58Var2.a = i6;
+                k58Var2.b = str8;
+                return k58Var2;
+            case 14:
+                int z33 = k1f.z(parcel);
+                while (parcel.dataPosition() < z33) {
+                    int readInt15 = parcel.readInt();
+                    if (((char) readInt15) != 1) {
+                        k1f.y(parcel, readInt15);
+                    } else {
+                        z3 = k1f.n(parcel, readInt15);
+                    }
+                }
+                k1f.m(parcel, z33);
+                return new bed(z3);
+            case 15:
+                int z34 = k1f.z(parcel);
+                while (parcel.dataPosition() < z34) {
+                    int readInt16 = parcel.readInt();
+                    char c7 = (char) readInt16;
+                    if (c7 == 2) {
+                        i5 = k1f.u(parcel, readInt16);
+                    } else if (c7 != 3) {
+                        k1f.y(parcel, readInt16);
+                    } else {
+                        bundle = k1f.a(parcel, readInt16);
+                    }
+                }
+                k1f.m(parcel, z34);
+                l58 l58Var2 = new l58();
+                l58Var2.a = i5;
+                l58Var2.b = bundle;
+                return l58Var2;
+            case 16:
+                int z35 = k1f.z(parcel);
+                while (parcel.dataPosition() < z35) {
+                    int readInt17 = parcel.readInt();
+                    if (((char) readInt17) != 1) {
+                        k1f.y(parcel, readInt17);
+                    } else {
+                        z2 = k1f.n(parcel, readInt17);
+                    }
+                }
+                k1f.m(parcel, z35);
+                return new z25(z2);
+            case 17:
+                int z36 = k1f.z(parcel);
+                int i41 = 0;
+                int i42 = 0;
+                int i43 = 0;
+                boolean z37 = false;
+                boolean z38 = false;
+                while (parcel.dataPosition() < z36) {
+                    int readInt18 = parcel.readInt();
+                    char c8 = (char) readInt18;
+                    if (c8 == 1) {
+                        i41 = k1f.u(parcel, readInt18);
+                    } else if (c8 == 2) {
+                        z37 = k1f.n(parcel, readInt18);
+                    } else if (c8 == 3) {
+                        z38 = k1f.n(parcel, readInt18);
+                    } else if (c8 == 4) {
+                        i42 = k1f.u(parcel, readInt18);
+                    } else if (c8 != 5) {
+                        k1f.y(parcel, readInt18);
+                    } else {
+                        i43 = k1f.u(parcel, readInt18);
+                    }
+                }
+                k1f.m(parcel, z36);
+                return new up9(i41, i42, i43, z37, z38);
+            case 18:
+                int z39 = k1f.z(parcel);
+                while (parcel.dataPosition() < z39) {
+                    int readInt19 = parcel.readInt();
+                    if (((char) readInt19) != 1) {
+                        k1f.y(parcel, readInt19);
+                    } else {
+                        str7 = k1f.h(parcel, readInt19);
+                    }
+                }
+                k1f.m(parcel, z39);
+                return new ued(str7);
+            case 19:
+                int z40 = k1f.z(parcel);
+                byte[] bArr2 = null;
+                byte[] bArr3 = null;
+                byte[] bArr4 = null;
+                while (parcel.dataPosition() < z40) {
+                    int readInt20 = parcel.readInt();
+                    char c9 = (char) readInt20;
+                    if (c9 == 1) {
+                        bArr2 = k1f.b(parcel, readInt20);
+                    } else if (c9 == 2) {
+                        bArr3 = k1f.b(parcel, readInt20);
+                    } else if (c9 == 3) {
+                        bArr4 = k1f.b(parcel, readInt20);
+                    } else if (c9 != 4) {
+                        k1f.y(parcel, readInt20);
+                    } else {
+                        i4 = k1f.u(parcel, readInt20);
+                    }
+                }
+                k1f.m(parcel, z40);
+                return new ffd(bArr2 == null ? null : qie.o(bArr2.length, bArr2), bArr3 == null ? null : qie.o(bArr3.length, bArr3), bArr4 != null ? qie.o(bArr4.length, bArr4) : null, i4);
+            case 20:
+                int z41 = k1f.z(parcel);
+                int i44 = 0;
+                String str15 = null;
+                while (parcel.dataPosition() < z41) {
+                    int readInt21 = parcel.readInt();
+                    char c10 = (char) readInt21;
+                    if (c10 == 2) {
+                        str6 = k1f.h(parcel, readInt21);
+                    } else if (c10 == 3) {
+                        str15 = k1f.h(parcel, readInt21);
+                    } else if (c10 == 4) {
+                        i3 = k1f.u(parcel, readInt21);
+                    } else if (c10 != 5) {
+                        k1f.y(parcel, readInt21);
+                    } else {
+                        i44 = k1f.u(parcel, readInt21);
+                    }
+                }
+                k1f.m(parcel, z41);
+                return new nfd(i3, i44, str6, str15);
+            case 21:
+                int z42 = k1f.z(parcel);
+                while (parcel.dataPosition() < z42) {
+                    int readInt22 = parcel.readInt();
+                    if (((char) readInt22) != 1) {
+                        k1f.y(parcel, readInt22);
+                    } else {
+                        bArr = k1f.c(parcel, readInt22);
+                    }
+                }
+                k1f.m(parcel, z42);
+                return new yfd(bArr);
+            case 22:
+                int z43 = k1f.z(parcel);
+                while (parcel.dataPosition() < z43) {
+                    int readInt23 = parcel.readInt();
+                    if (((char) readInt23) != 1) {
+                        k1f.y(parcel, readInt23);
+                    } else {
+                        arrayList = k1f.j(parcel, readInt23);
+                    }
+                }
+                k1f.m(parcel, z43);
+                zma zmaVar2 = new zma();
+                zmaVar2.a = arrayList;
+                return zmaVar2;
+            case 23:
+                int z44 = k1f.z(parcel);
+                n09 n09Var = null;
+                q09 q09Var = null;
+                byte[] bArr5 = null;
+                ArrayList arrayList4 = null;
+                Double d3 = null;
+                ArrayList arrayList5 = null;
+                e60 e60Var = null;
+                Integer num2 = null;
+                bxb bxbVar = null;
+                String str16 = null;
+                x50 x50Var = null;
+                String str17 = null;
+                ResultReceiver resultReceiver = null;
+                while (parcel.dataPosition() < z44) {
+                    int readInt24 = parcel.readInt();
+                    switch ((char) readInt24) {
+                        case 2:
+                            n09Var = (n09) k1f.g(parcel, readInt24, n09.CREATOR);
+                            break;
+                        case 3:
+                            q09Var = (q09) k1f.g(parcel, readInt24, q09.CREATOR);
+                            break;
+                        case 4:
+                            bArr5 = k1f.b(parcel, readInt24);
+                            break;
+                        case 5:
+                            arrayList4 = k1f.l(parcel, readInt24, m09.CREATOR);
+                            break;
+                        case 6:
+                            int x = k1f.x(parcel, readInt24);
+                            if (x != 0) {
+                                k1f.B(parcel, x, 8);
+                                d3 = Double.valueOf(parcel.readDouble());
+                                break;
+                            } else {
+                                d3 = null;
+                                break;
+                            }
+                        case 7:
+                            arrayList5 = k1f.l(parcel, readInt24, l09.CREATOR);
+                            break;
+                        case '\b':
+                            e60Var = (e60) k1f.g(parcel, readInt24, e60.CREATOR);
+                            break;
+                        case '\t':
+                            num2 = k1f.v(parcel, readInt24);
+                            break;
+                        case '\n':
+                            bxbVar = (bxb) k1f.g(parcel, readInt24, bxb.CREATOR);
+                            break;
+                        case 11:
+                            str16 = k1f.h(parcel, readInt24);
+                            break;
+                        case '\f':
+                            x50Var = (x50) k1f.g(parcel, readInt24, x50.CREATOR);
+                            break;
+                        case '\r':
+                            str17 = k1f.h(parcel, readInt24);
+                            break;
+                        case 14:
+                            resultReceiver = (ResultReceiver) k1f.g(parcel, readInt24, ResultReceiver.CREATOR);
+                            break;
+                        default:
+                            k1f.y(parcel, readInt24);
+                            break;
+                    }
+                }
+                k1f.m(parcel, z44);
+                return new k09(n09Var, q09Var, bArr5, arrayList4, d3, arrayList5, e60Var, num2, bxbVar, str16, x50Var, str17, resultReceiver);
+            case 24:
+                int z45 = k1f.z(parcel);
+                String str18 = null;
+                String str19 = null;
+                byte[] bArr6 = null;
+                b60 b60Var = null;
+                a60 a60Var = null;
+                c60 c60Var = null;
+                y50 y50Var = null;
+                String str20 = null;
+                while (parcel.dataPosition() < z45) {
+                    int readInt25 = parcel.readInt();
+                    switch ((char) readInt25) {
+                        case 1:
+                            str18 = k1f.h(parcel, readInt25);
+                            break;
+                        case 2:
+                            str19 = k1f.h(parcel, readInt25);
+                            break;
+                        case 3:
+                            bArr6 = k1f.b(parcel, readInt25);
+                            break;
+                        case 4:
+                            b60Var = (b60) k1f.g(parcel, readInt25, b60.CREATOR);
+                            break;
+                        case 5:
+                            a60Var = (a60) k1f.g(parcel, readInt25, a60.CREATOR);
+                            break;
+                        case 6:
+                            c60Var = (c60) k1f.g(parcel, readInt25, c60.CREATOR);
+                            break;
+                        case 7:
+                            y50Var = (y50) k1f.g(parcel, readInt25, y50.CREATOR);
+                            break;
+                        case '\b':
+                            str20 = k1f.h(parcel, readInt25);
+                            break;
+                        case '\t':
+                            k1f.h(parcel, readInt25);
+                            break;
+                        default:
+                            k1f.y(parcel, readInt25);
+                            break;
+                    }
+                }
+                k1f.m(parcel, z45);
+                return new i09(str18, str19, bArr6, b60Var, a60Var, c60Var, y50Var, str20);
+            case 25:
+                int z46 = k1f.z(parcel);
+                String str21 = null;
+                while (parcel.dataPosition() < z46) {
+                    int readInt26 = parcel.readInt();
+                    char c11 = (char) readInt26;
+                    if (c11 == 1) {
+                        i2 = k1f.u(parcel, readInt26);
+                    } else if (c11 == 2) {
+                        str5 = k1f.h(parcel, readInt26);
+                    } else if (c11 != 3) {
+                        k1f.y(parcel, readInt26);
+                    } else {
+                        str21 = k1f.h(parcel, readInt26);
+                    }
+                }
+                k1f.m(parcel, z46);
+                n5c n5cVar2 = new n5c();
+                n5cVar2.a = i2;
+                n5cVar2.b = str5;
+                n5cVar2.c = str21;
+                return n5cVar2;
+            case 26:
+                int z47 = k1f.z(parcel);
+                ArrayList arrayList6 = null;
+                while (parcel.dataPosition() < z47) {
+                    int readInt27 = parcel.readInt();
+                    char c12 = (char) readInt27;
+                    if (c12 == 2) {
+                        str4 = k1f.h(parcel, readInt27);
+                    } else if (c12 != 3) {
+                        k1f.y(parcel, readInt27);
+                    } else {
+                        arrayList6 = k1f.l(parcel, readInt27, ahe.CREATOR);
+                    }
+                }
+                k1f.m(parcel, z47);
+                return new rgd(str4, arrayList6);
+            case 27:
+                int z48 = k1f.z(parcel);
+                byte[] bArr7 = null;
+                ArrayList arrayList7 = null;
+                while (parcel.dataPosition() < z48) {
+                    int readInt28 = parcel.readInt();
+                    char c13 = (char) readInt28;
+                    if (c13 == 2) {
+                        str3 = k1f.h(parcel, readInt28);
+                    } else if (c13 == 3) {
+                        bArr7 = k1f.b(parcel, readInt28);
+                    } else if (c13 != 4) {
+                        k1f.y(parcel, readInt28);
+                    } else {
+                        arrayList7 = k1f.l(parcel, readInt28, Transport.CREATOR);
+                    }
+                }
+                k1f.m(parcel, z48);
+                return new l09(str3, bArr7, arrayList7);
+            case 28:
+                int z49 = k1f.z(parcel);
+                Integer num3 = null;
+                while (parcel.dataPosition() < z49) {
+                    int readInt29 = parcel.readInt();
+                    char c14 = (char) readInt29;
+                    if (c14 == 2) {
+                        str2 = k1f.h(parcel, readInt29);
+                    } else if (c14 != 3) {
+                        k1f.y(parcel, readInt29);
+                    } else {
+                        num3 = k1f.v(parcel, readInt29);
+                    }
+                }
+                k1f.m(parcel, z49);
+                return new m09(str2, num3.intValue());
+            default:
+                int z50 = k1f.z(parcel);
+                String str22 = null;
+                String str23 = null;
+                while (parcel.dataPosition() < z50) {
+                    int readInt30 = parcel.readInt();
+                    char c15 = (char) readInt30;
+                    if (c15 == 2) {
+                        str = k1f.h(parcel, readInt30);
+                    } else if (c15 == 3) {
+                        str22 = k1f.h(parcel, readInt30);
+                    } else if (c15 != 4) {
+                        k1f.y(parcel, readInt30);
+                    } else {
+                        str23 = k1f.h(parcel, readInt30);
+                    }
+                }
+                k1f.m(parcel, z50);
+                return new n09(str, str22, str23);
+        }
+    }
+
+    @Override // android.os.Parcelable.Creator
+    public final /* synthetic */ Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new nf0[i];
+            case 1:
+                return new dl2[i];
+            case 2:
+                return new cu2[i];
+            case 3:
+                return new of6[i];
+            case 4:
+                return new c48[i];
+            case 5:
+                return new uq7[i];
+            case 6:
+                return new aqf[i];
+            case 7:
+                return new vpf[i];
+            case 8:
+                return new pf6[i];
+            case 9:
+                return new d48[i];
+            case 10:
+                return new odd[i];
+            case 11:
+                return new pdd[i];
+            case 12:
+                return new xdd[i];
+            case 13:
+                return new k58[i];
+            case 14:
+                return new bed[i];
+            case 15:
+                return new l58[i];
+            case 16:
+                return new z25[i];
+            case 17:
+                return new up9[i];
+            case 18:
+                return new ued[i];
+            case 19:
+                return new ffd[i];
+            case 20:
+                return new nfd[i];
+            case 21:
+                return new yfd[i];
+            case 22:
+                return new zma[i];
+            case 23:
+                return new k09[i];
+            case 24:
+                return new i09[i];
+            case 25:
+                return new n5c[i];
+            case 26:
+                return new rgd[i];
+            case 27:
+                return new l09[i];
+            case 28:
+                return new m09[i];
+            default:
+                return new n09[i];
+        }
     }
 }

@@ -1,41 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class j80 extends ez2 {
-    public final String a;
-    public final byte[] b;
+public final class j80 implements et7 {
+    public static final j80 a = new j80();
 
-    public j80(String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
+    static {
+        vb4.c("messagingClientEventExtension");
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // q44
+    public final void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (!(obj instanceof ez2)) {
-            return false;
-        }
-        ez2 ez2Var = (ez2) obj;
-        j80 j80Var = (j80) ez2Var;
-        if (!this.a.equals(j80Var.a)) {
-            return false;
-        }
-        if (ez2Var instanceof j80) {
-            j80Var = (j80) ez2Var;
-        }
-        return Arrays.equals(this.b, j80Var.b);
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
-    }
-
-    public final String toString() {
-        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
+        throw null;
     }
 }

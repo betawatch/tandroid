@@ -1,25 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class pv5 extends us4 implements ks4 {
-    public static final pv5 a = new pv5(3, sv5.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
-
-    @Override // ks4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        sv5 sv5Var = (sv5) obj;
-        if (obj2 != null) {
-            throw new ClassCastException();
-        }
-        int i = sv5.c;
-        do {
-            v = sv5Var.v();
-            if (!(v instanceof hp5)) {
-                throw null;
-            }
-        } while (sv5Var.K(v) < 0);
-        gqe.c(sv5Var, true, new mv5(sv5Var));
-        throw null;
-    }
+public interface pv5 {
 }

@@ -1,64 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class z7d extends d05 {
-    public final jkb F;
+public final class z7d {
+    public final byte a;
+    public final long b;
 
-    public z7d(Context context, Looper looper, oxb oxbVar, jkb jkbVar, k05 k05Var, l05 l05Var) {
-        super(jn7.s4, k05Var, l05Var, oxbVar, context, looper);
-        this.F = jkbVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public z7d(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override // hg0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
-        return queryLocalInterface instanceof r7d ? (r7d) queryLocalInterface : new r7d(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
-    }
-
-    @Override // hg0
-    public final a94[] f() {
-        return mid.c;
-    }
-
-    @Override // hg0
-    public final Bundle h() {
-        jkb jkbVar = this.F;
-        jkbVar.getClass();
-        Bundle bundle = new Bundle();
-        String str = jkbVar.a;
-        if (str != null) {
-            bundle.putString("api", str);
+        if (!(obj instanceof z7d)) {
+            return false;
         }
-        return bundle;
+        z7d z7dVar = (z7d) obj;
+        return this.a == z7dVar.a && this.b == z7dVar.b;
     }
 
-    @Override // hg0
-    public final int i() {
-        return 203400000;
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
-    @Override // hg0
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
-    }
-
-    @Override // hg0
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.service.START";
-    }
-
-    @Override // hg0
-    public final boolean p() {
-        return true;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return ow6.p(sb, this.b, "}");
     }
 }

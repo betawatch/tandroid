@@ -1,123 +1,17 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Handler;
-import android.os.HandlerThread;
-import java.util.ArrayDeque;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class vx extends MediaCodec.Callback {
-    public final HandlerThread b;
-    public Handler c;
-    public MediaFormat h;
-    public MediaFormat i;
-    public MediaCodec.CodecException j;
-    public MediaCodec.CryptoException k;
-    public long l;
-    public boolean m;
-    public IllegalStateException n;
-    public aj3 o;
-    public final Object a = new Object();
-    public final pn d = new pn();
-    public final pn e = new pn();
-    public final ArrayDeque f = new ArrayDeque();
-    public final ArrayDeque g = new ArrayDeque();
-
-    public vx(HandlerThread handlerThread) {
-        this.b = handlerThread;
-    }
-
-    public final void a() {
-        ArrayDeque arrayDeque = this.g;
-        if (!arrayDeque.isEmpty()) {
-            this.i = (MediaFormat) arrayDeque.getLast();
-        }
-        pn pnVar = this.d;
-        pnVar.c = pnVar.b;
-        pn pnVar2 = this.e;
-        pnVar2.c = pnVar2.b;
-        this.f.clear();
-        arrayDeque.clear();
-    }
-
-    public final void b() {
-        IllegalStateException illegalStateException = this.n;
-        if (illegalStateException != null) {
-            this.n = null;
-            throw illegalStateException;
-        }
-        MediaCodec.CodecException codecException = this.j;
-        if (codecException != null) {
-            this.j = null;
-            throw codecException;
-        }
-        MediaCodec.CryptoException cryptoException = this.k;
-        if (cryptoException == null) {
-            return;
-        }
-        this.k = null;
-        throw cryptoException;
-    }
-
-    public final void c(IllegalStateException illegalStateException) {
-        synchronized (this.a) {
-            this.n = illegalStateException;
-        }
-    }
-
-    @Override // android.media.MediaCodec.Callback
-    public final void onCryptoError(MediaCodec mediaCodec, MediaCodec.CryptoException cryptoException) {
-        synchronized (this.a) {
-            this.k = cryptoException;
-        }
-    }
-
-    @Override // android.media.MediaCodec.Callback
-    public final void onError(MediaCodec mediaCodec, MediaCodec.CodecException codecException) {
-        synchronized (this.a) {
-            this.j = codecException;
-        }
-    }
-
-    @Override // android.media.MediaCodec.Callback
-    public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
-        w64 w64Var;
-        synchronized (this.a) {
-            this.d.a(i);
-            aj3 aj3Var = this.o;
-            if (aj3Var != null && (w64Var = ((qm6) aj3Var.b).Y) != null) {
-                w64Var.a();
-            }
-        }
-    }
-
-    @Override // android.media.MediaCodec.Callback
-    public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
-        w64 w64Var;
-        synchronized (this.a) {
-            MediaFormat mediaFormat = this.i;
-            if (mediaFormat != null) {
-                this.e.a(-2);
-                this.g.add(mediaFormat);
-                this.i = null;
-            }
-            this.e.a(i);
-            this.f.add(bufferInfo);
-            aj3 aj3Var = this.o;
-            if (aj3Var != null && (w64Var = ((qm6) aj3Var.b).Y) != null) {
-                w64Var.a();
-            }
-        }
-    }
-
-    @Override // android.media.MediaCodec.Callback
-    public final void onOutputFormatChanged(MediaCodec mediaCodec, MediaFormat mediaFormat) {
-        synchronized (this.a) {
-            this.e.a(-2);
-            this.g.add(mediaFormat);
-            this.i = null;
-        }
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class vx extends TL_iv.PageBlock {
+    public boolean a;
+    public boolean b;
+    public wx c;
+    public TL_iv.PageBlock d;
+    public TL_iv.RichText e;
+    public String f;
+    public bx i;
+    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
 }

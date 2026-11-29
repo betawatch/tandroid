@@ -1,51 +1,54 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import android.os.Bundle;
+import java.util.Map;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class jw9 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ iw9 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ TLRPC.Reaction c;
-    public final /* synthetic */ id[] d;
-    public final /* synthetic */ View e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class jw9 implements nw9 {
+    public final op a;
+    public boolean b;
+    public Bundle c;
+    public final tjb d;
 
-    public jw9(iw9 iw9Var, int i, TLRPC.Reaction reaction, id[] idVarArr, View view) {
-        this.a = iw9Var;
-        this.b = i;
-        this.c = reaction;
-        this.d = idVarArr;
-        this.e = view;
+    public jw9(op opVar, vkc vkcVar) {
+        opVar.getClass();
+        this.a = opVar;
+        this.d = new tjb(new de4(vkcVar, (byte) 3));
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    public final void a() {
+        if (this.b) {
+            return;
         }
-        iw9 iw9Var = this.a;
-        String obj = iw9Var.getText().toString();
-        if (obj.length() > 12) {
-            hl.z3(iw9Var);
-            return true;
+        Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
+        Bundle bundle = new Bundle();
+        Bundle bundle2 = this.c;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
         }
-        uc7.s1(this.b).w4(w49.d(this.c), obj);
-        id[] idVarArr = this.d;
-        id idVar = idVarArr[0];
-        if (idVar != null) {
-            idVar.dismiss();
+        if (c != null) {
+            bundle.putAll(c);
         }
-        if (idVarArr[0] == ow9.I) {
-            ow9.I = null;
+        this.c = bundle;
+        this.b = true;
+    }
+
+    @Override // nw9
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        Bundle bundle2 = this.c;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
         }
-        View view = this.e;
-        if (view != null) {
-            view.requestFocus();
+        for (Map.Entry entry : ((kw9) this.d.getValue()).b.entrySet()) {
+            String str = (String) entry.getKey();
+            Bundle c = ((hw9) entry.getValue()).e.c();
+            if (!pt5.a(c, Bundle.EMPTY)) {
+                bundle.putBundle(str, c);
+            }
         }
-        return true;
+        this.b = false;
+        return bundle;
     }
 }

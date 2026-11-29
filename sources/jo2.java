@@ -1,25 +1,126 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class jo2 extends a8c {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class jo2 extends FrameLayout {
+    public final ImageView a;
+    public final io b;
+    public final Paint c;
+    public final Paint d;
+    public boolean e;
+    public int f;
+    public float h;
+    public ValueAnimator n;
 
-    static {
-        a8c.h(new jo2());
+    public jo2(Context context, cm0 cm0Var) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.h = 1.0f;
+        s1f.a(this);
+        io ioVar = new io(false, true, true);
+        this.b = ioVar;
+        ioVar.u(-9866632);
+        ioVar.w(hm.L(9.0f));
+        ioVar.setCallback(this);
+        ioVar.x(hm.n1("fonts/num.otf"));
+        ioVar.K = true;
+        paint.setColor(-14670806);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        FrameLayout frameLayout = new FrameLayout(context);
+        tgb tgbVar = new tgb();
+        tgbVar.a = cm0Var;
+        tgbVar.a();
+        tgbVar.g.setColor(-14670806);
+        tgbVar.invalidateSelf();
+        tgbVar.f = hm.L(1.0f);
+        frameLayout.setBackground(tgbVar);
+        addView(frameLayout, dve.e(40, 40, 17));
+        ImageView k = te4.k(context, R.drawable.menu_comments);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        k.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
+        frameLayout.addView(k, dve.e(20, 20, 17));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setImageResource(R.drawable.menu_comments_arrow);
+        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
+        frameLayout.addView(imageView, dve.e(20, 20, 17));
+        imageView.setPivotX(hm.L(10.27f));
+        imageView.setPivotY(hm.L(9.58f));
     }
 
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        long j = b8cVar.C;
-        ((ko2) view).a((int) j, (int) (j >>> 32), b8cVar.k, b8cVar.m, b8cVar.o, b8cVar.r);
+    public final void a(boolean z, boolean z2) {
+        if (z2 && this.e == z) {
+            return;
+        }
+        this.e = z;
+        ImageView imageView = this.a;
+        if (z2) {
+            um8.t(imageView.animate().rotation(z ? 0.0f : 180.0f), r53.h, 420L);
+        } else {
+            imageView.setRotation(z ? 0.0f : 180.0f);
+        }
     }
 
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new ko2(vnbVar, context, false);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), op7.d4, 31);
+        super.dispatchDraw(canvas);
+        float f = this.h;
+        io ioVar = this.b;
+        float i = ioVar.i() * f;
+        float max = Math.max(hm.L(12.0f), ioVar.c() + hm.L(6.0f));
+        canvas.save();
+        RectF rectF = hm.P;
+        rectF.set(getWidth() - max, 0.0f, getWidth(), hm.L(13.0f));
+        canvas.scale(i, i, rectF.centerX(), rectF.centerY());
+        rectF.inset(-hm.L(2.0f), -hm.L(2.0f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.d);
+        rectF.set(getWidth() - max, 0.0f, getWidth(), hm.L(13.0f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.c);
+        canvas.translate(((max - ioVar.c()) / 2.0f) + rectF.left, hm.L(7.0f));
+        ioVar.draw(canvas);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    public void setCount(int i) {
+        this.b.t(i <= 0 ? "" : nd6.E(i, ','), true, true);
+        if (this.f != i) {
+            ValueAnimator valueAnimator = this.n;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.n = null;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.n = ofFloat;
+            ofFloat.addUpdateListener(new ft1(this, (byte) 15));
+            this.n.addListener(new wh2(this, (byte) 2));
+            b10.o(2.5f, this.n);
+            this.n.setDuration(200L);
+            this.n.start();
+            this.f = i;
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.b || super.verifyDrawable(drawable);
     }
 }

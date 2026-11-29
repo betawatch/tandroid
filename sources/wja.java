@@ -1,127 +1,21 @@
 // default package
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Map;
+import android.content.Context;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class wja extends yfb implements is4 {
-    public final /* synthetic */ byte a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ yja c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class wja extends ScrollSlidingTextTabStrip {
+    public final /* synthetic */ zla q0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wja(yja yjaVar, zw2 zw2Var, byte b) {
-        super(2, zw2Var);
-        this.a = b;
-        this.c = yjaVar;
+    public wja(zla zlaVar, Context context, wqb wqbVar) {
+        super(context, wqbVar);
+        this.q0 = zlaVar;
     }
 
-    @Override // qf0
-    public final zw2 create(Object obj, zw2 zw2Var) {
-        byte b = this.a;
-        yja yjaVar = this.c;
-        switch (b) {
-            case 0:
-                wja wjaVar = new wja(yjaVar, zw2Var, (byte) 0);
-                wjaVar.b = obj;
-                return wjaVar;
-            default:
-                wja wjaVar2 = new wja(yjaVar, zw2Var, (byte) 1);
-                wjaVar2.b = obj;
-                return wjaVar2;
-        }
-    }
-
-    @Override // is4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        g9c g9cVar = g9c.a;
-        o9a o9aVar = (o9a) obj;
-        zw2 zw2Var = (zw2) obj2;
-        switch (b) {
-        }
-        return ((wja) create(o9aVar, zw2Var)).invokeSuspend(g9cVar);
-    }
-
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        boolean z;
-        byte b = this.a;
-        yja yjaVar = this.c;
-        switch (b) {
-            case 0:
-                ixe.b(obj);
-                o9a o9aVar = (o9a) this.b;
-                yjaVar.d.getClass();
-                return o9a.a(o9aVar, null, srb.a(), null, 5);
-            default:
-                ixe.b(obj);
-                o9a o9aVar2 = (o9a) this.b;
-                ko8 ko8Var = yjaVar.f;
-                boolean d = yjaVar.d(o9aVar2);
-                Map map = o9aVar2.c;
-                if (map != null) {
-                    ko8Var.getClass();
-                    z = false;
-                    if (!ko8Var.f) {
-                        ArrayList c = t4.c(ko8Var.a);
-                        ArrayList arrayList = new ArrayList();
-                        int size = c.size();
-                        int i = 0;
-                        while (i < size) {
-                            Object obj2 = c.get(i);
-                            i++;
-                            mo8 mo8Var = (mo8) obj2;
-                            io8 io8Var = (io8) map.get(mo8Var.a);
-                            rx7 rx7Var = io8Var != null ? new rx7(mo8Var, io8Var) : null;
-                            if (rx7Var != null) {
-                                arrayList.add(rx7Var);
-                            }
-                        }
-                        if (!arrayList.isEmpty()) {
-                            int size2 = arrayList.size();
-                            int i2 = 0;
-                            while (i2 < size2) {
-                                Object obj3 = arrayList.get(i2);
-                                i2++;
-                                rx7 rx7Var2 = (rx7) obj3;
-                                mo8 mo8Var2 = (mo8) rx7Var2.a;
-                                io8 io8Var2 = (io8) rx7Var2.b;
-                                boolean a = ur5.a(ko8Var.a(), mo8Var2.a);
-                                int i3 = mo8Var2.b;
-                                if (a) {
-                                    if (i3 == io8Var2.a && ur5.a((String) ko8Var.d.getValue(), io8Var2.b)) {
-                                    }
-                                } else if (i3 != io8Var2.a) {
-                                }
-                            }
-                        }
-                        z = true;
-                    }
-                    if (z) {
-                        Log.d("FirebaseSessions", "Cold app start detected");
-                    }
-                } else {
-                    Log.d("FirebaseSessions", "No process data map");
-                    z = true;
-                }
-                boolean c2 = yjaVar.c(o9aVar2);
-                if (z) {
-                    map = ko8Var.b(y24.a);
-                } else if (c2) {
-                    map = ko8Var.b(map);
-                }
-                s9a s9aVar = z ? null : o9aVar2.a;
-                if (!d && !z) {
-                    return c2 ? o9a.a(o9aVar2, null, null, ko8Var.b(map), 3) : o9aVar2;
-                }
-                s9a a2 = yjaVar.b.a(s9aVar);
-                y9a y9aVar = yjaVar.c;
-                fud.b(xde.a(y9aVar.e), new w9a(y9aVar, a2, null));
-                ko8Var.f = true;
-                return new o9a(a2, null, map);
-        }
+    @Override // org.telegram.ui.Components.ScrollSlidingTextTabStrip
+    public final int e(int i) {
+        return this.q0.c1(i);
     }
 }

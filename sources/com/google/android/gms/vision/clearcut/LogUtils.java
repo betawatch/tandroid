@@ -5,106 +5,106 @@ import android.content.pm.PackageManager;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public class LogUtils {
-    public static n6e zza(long j, int i, String str, String str2, List<l6e> list, lhf lhfVar) {
-        d6e l = e6e.l();
-        w5e m = x5e.m();
+    public static y9e zza(long j, int i, String str, String str2, List<w9e> list, ukf ukfVar) {
+        o9e l = p9e.l();
+        h9e m = i9e.m();
         if (m.c) {
             m.d();
             m.c = false;
         }
-        ((x5e) m.b).l(str2);
+        ((i9e) m.b).l(str2);
         if (m.c) {
             m.d();
             m.c = false;
         }
-        ((x5e) m.b).j(j);
+        ((i9e) m.b).j(j);
         long j2 = i;
         if (m.c) {
             m.d();
             m.c = false;
         }
-        ((x5e) m.b).n(j2);
+        ((i9e) m.b).n(j2);
         if (m.c) {
             m.d();
             m.c = false;
         }
-        ((x5e) m.b).k(list);
+        ((i9e) m.b).k(list);
         ArrayList arrayList = new ArrayList();
-        arrayList.add((x5e) m.f());
+        arrayList.add((i9e) m.f());
         if (l.c) {
             l.d();
             l.c = false;
         }
-        ((e6e) l.b).k(arrayList);
-        g6e j3 = h6e.j();
-        long j4 = lhfVar.b;
+        ((p9e) l.b).k(arrayList);
+        r9e j3 = s9e.j();
+        long j4 = ukfVar.b;
         if (j3.c) {
             j3.d();
             j3.c = false;
         }
-        ((h6e) j3.b).l(j4);
-        long j5 = lhfVar.a;
+        ((s9e) j3.b).l(j4);
+        long j5 = ukfVar.a;
         if (j3.c) {
             j3.d();
             j3.c = false;
         }
-        ((h6e) j3.b).k(j5);
-        long j6 = lhfVar.c;
+        ((s9e) j3.b).k(j5);
+        long j6 = ukfVar.c;
         if (j3.c) {
             j3.d();
             j3.c = false;
         }
-        ((h6e) j3.b).m(j6);
-        long j7 = lhfVar.d;
+        ((s9e) j3.b).m(j6);
+        long j7 = ukfVar.d;
         if (j3.c) {
             j3.d();
             j3.c = false;
         }
-        ((h6e) j3.b).n(j7);
-        h6e h6eVar = (h6e) j3.f();
+        ((s9e) j3.b).n(j7);
+        s9e s9eVar = (s9e) j3.f();
         if (l.c) {
             l.d();
             l.c = false;
         }
-        ((e6e) l.b).j(h6eVar);
-        e6e e6eVar = (e6e) l.f();
-        m6e k = n6e.k();
+        ((p9e) l.b).j(s9eVar);
+        p9e p9eVar = (p9e) l.f();
+        x9e k = y9e.k();
         if (k.c) {
             k.d();
             k.c = false;
         }
-        ((n6e) k.b).j(e6eVar);
-        return (n6e) k.f();
+        ((y9e) k.b).j(p9eVar);
+        return (y9e) k.f();
     }
 
     private static String zzb(Context context) {
         try {
-            return h3d.a(context).a(0, context.getPackageName()).versionName;
+            return r6d.a(context).e(0, context.getPackageName()).versionName;
         } catch (PackageManager.NameNotFoundException e) {
-            tqe.a(e, "Unable to find calling package info for %s", context.getPackageName());
+            gue.a(e, "Unable to find calling package info for %s", context.getPackageName());
             return null;
         }
     }
 
-    public static o5e zza(Context context) {
-        n5e k = o5e.k();
+    public static z8e zza(Context context) {
+        y8e k = z8e.k();
         String packageName = context.getPackageName();
         if (k.c) {
             k.d();
             k.c = false;
         }
-        ((o5e) k.b).j(packageName);
+        ((z8e) k.b).j(packageName);
         String zzb = zzb(context);
         if (zzb != null) {
             if (k.c) {
                 k.d();
                 k.c = false;
             }
-            ((o5e) k.b).m(zzb);
+            ((z8e) k.b).m(zzb);
         }
-        return (o5e) k.f();
+        return (z8e) k.f();
     }
 }

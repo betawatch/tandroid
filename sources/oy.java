@@ -1,101 +1,57 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.text.InputFilter;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+import java.util.Iterator;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class oy extends b0b {
-    public final /* synthetic */ uy n0;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class oy implements Runnable {
+    public static Handler f;
+    public final /* synthetic */ wbd e;
+    public volatile int b = 1;
+    public final AtomicBoolean c = new AtomicBoolean();
+    public final AtomicBoolean d = new AtomicBoolean();
+    public final yi7 a = new yi7(this, new xi7(this, 0));
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oy(uy uyVar, Context context, vnb vnbVar) {
-        super(context, vnbVar);
-        this.n0 = uyVar;
+    public oy(wbd wbdVar) {
+        this.e = wbdVar;
     }
 
-    @Override // b0b
-    public final boolean d(float f) {
-        byte b = 0;
-        if (getProgress() <= 0.99d && f <= getMeasuredWidth() * 0.9f) {
-            return false;
+    public final void a() {
+        wbd wbdVar = this.e;
+        Iterator it = wbdVar.j.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            if (((e25) it.next()).a(wbdVar)) {
+                i++;
+            }
         }
-        uy uyVar = this.n0;
-        Context context = uyVar.getContext();
-        Activity W = hl.W(context);
-        e Q = LaunchActivity.Q();
-        if (W != null) {
-            W.getCurrentFocus();
+        try {
+            wbdVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Log.i("GACSignInLoader", "Unexpected InterruptedException", e);
+            Thread.currentThread().interrupt();
         }
-        View[] viewArr = new View[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uyVar.J0, context);
-        String M0 = ob6.M0(2131750304, null);
-        id idVar = alertDialog$Builder.a;
-        idVar.S = M0;
-        idVar.U = ob6.a0(null, null, 2131750303, Integer.valueOf(uyVar.g2.d.gifts_per_round));
-        qy qyVar = new qy(context, uyVar.J0, c00.e(context, R.drawable.star_small_inner));
-        qyVar.setTextSize(1, 18.0f);
-        yob.X(qyVar, aob.j5, uyVar.J0);
-        yob.l(qyVar, 34, aob.Oi, uyVar.J0);
-        qyVar.setHintText(ob6.M0(2131750302, null));
-        qyVar.setFocusable(true);
-        byte b2 = 2;
-        qyVar.setInputType(2);
-        qyVar.setFilters(new InputFilter[]{new InputFilter.LengthFilter(9)});
-        yob.F(qyVar, aob.k6, aob.l6, aob.p7, uyVar.J0);
-        qyVar.setImeOptions(268435462);
-        qyVar.setBackgroundDrawable(null);
-        qyVar.l1 = hl.L(24.0f);
-        qyVar.setPadding(hl.L(24.0f), hl.L(6.0f), 0, hl.L(6.0f));
-        qyVar.addTextChangedListener(new ry(uyVar, viewArr, b));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.addView(qyVar, tre.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
-        alertDialog$Builder.b();
-        alertDialog$Builder.n(linearLayout);
-        idVar.a = hl.L(300.0f);
-        alertDialog$Builder.j(ob6.M0(2131750306, null), new o(uyVar, qyVar, (byte) 15));
-        alertDialog$Builder.g(ob6.M0(2131752570, null), new bg((byte) 29));
-        id[] idVarArr = {idVar};
-        if (Q != null) {
-            hl.U2(W, Q.getClassGuid());
-        }
-        idVarArr[0].setOnDismissListener(new cf(qyVar, Q, W, b2));
-        idVarArr[0].setOnShowListener(new ig(qyVar, (byte) 1));
-        idVarArr[0].show();
-        View c = idVarArr[0].c(-1);
-        viewArr[0] = c;
-        c.setAlpha(0.6f);
-        idVarArr[0].k0 = false;
-        qyVar.setSelection(qyVar.getText().length());
-        return true;
     }
 
-    @Override // b0b, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() > getMeasuredHeight() - hl.L(48.0f)) {
-            return false;
+    public final void b(Object obj) {
+        Handler handler;
+        synchronized (oy.class) {
+            handler = f;
+            if (handler == null) {
+                handler = new Handler(Looper.getMainLooper());
+                f = handler;
+            }
         }
-        super.dispatchTouchEvent(motionEvent);
-        return true;
+        handler.post(new ttd((Object) this, obj, false, (byte) 7));
     }
 
-    @Override // b0b
-    public final void e(int i) {
-        this.n0.b1(i);
-    }
-
-    @Override // b0b
-    public final void setValue(int i) {
-        super.setValue(i);
-        this.n0.b1(i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.e.a();
     }
 }

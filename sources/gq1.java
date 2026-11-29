@@ -1,36 +1,66 @@
 // default package
 
-import android.app.Activity;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class gq1 extends FrameLayout {
-    public final /* synthetic */ zu1 a;
+public final class gq1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a = 1;
+    public boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gq1(zu1 zu1Var, Activity activity) {
-        super(activity);
-        this.a = zu1Var;
+    public gq1(db5 db5Var, ce2 ce2Var, boolean z) {
+        this.d = db5Var;
+        this.c = ce2Var;
+        this.b = z;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            this.a.M5(true);
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                zv1 zv1Var = (zv1) obj2;
+                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
+                if (viewTreeObserver.isAlive()) {
+                    viewTreeObserver.removeOnPreDrawListener(this);
+                }
+                qr1 qr1Var = zv1Var.p1;
+                if (qr1Var != null) {
+                    qr1Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                }
+                if (this.b) {
+                    return true;
+                }
+                this.b = true;
+                return zv1Var.O6();
+            default:
+                db5 db5Var = (db5) obj2;
+                la5 la5Var = db5Var.J1;
+                la5Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                db5Var.i4 = null;
+                ce2 ce2Var = (ce2) obj;
+                db5Var.T3.h(ce2Var);
+                if (db5Var.l2) {
+                    db5Var.l2 = false;
+                    db5Var.E0(true);
+                    if (this.b && ce2Var != null) {
+                        la5Var.x0(0);
+                    }
+                    db5Var.l2 = true;
+                } else {
+                    db5Var.E0(true);
+                }
+                db5Var.b.requestLayout();
+                return false;
         }
-        return super.dispatchKeyEvent(keyEvent);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(View.MeasureSpec.getSize(i2), hl.L(300.0f));
-        if (min == 0) {
-            min = hl.L(300.0f);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_31));
+    public gq1(zv1 zv1Var, ViewTreeObserver viewTreeObserver) {
+        this.d = zv1Var;
+        this.c = viewTreeObserver;
     }
 }

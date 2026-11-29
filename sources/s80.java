@@ -1,37 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class s80 {
-    public long a;
-    public String b;
-    public v80 c;
-    public f90 d;
-    public g90 e;
-    public k90 f;
-    public byte g;
+public final class s80 implements et7 {
+    public static final s80 a = new s80();
+    public static final vb4 b = vb4.c("performance");
+    public static final vb4 c = vb4.c("crashlytics");
+    public static final vb4 d = vb4.c("sessionSamplingRate");
 
-    public final t80 a() {
-        String str;
-        v80 v80Var;
-        f90 f90Var;
-        if (this.g == 1 && (str = this.b) != null && (v80Var = this.c) != null && (f90Var = this.d) != null) {
-            return new t80(this.a, str, v80Var, f90Var, this.e, this.f);
-        }
-        StringBuilder sb = new StringBuilder();
-        if ((this.g & 1) == 0) {
-            sb.append(" timestamp");
-        }
-        if (this.b == null) {
-            sb.append(" type");
-        }
-        if (this.c == null) {
-            sb.append(" app");
-        }
-        if (this.d == null) {
-            sb.append(" device");
-        }
-        grb.i(bs2.o("Missing required properties:", sb));
-        return null;
+    @Override // q44
+    public final void a(Object obj, Object obj2) {
+        b83 b83Var = (b83) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, b83Var.a);
+        ft7Var.a(c, b83Var.b);
+        ft7Var.f(d, b83Var.c);
     }
 }

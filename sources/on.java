@@ -1,14 +1,51 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class on {
-    public static final ThreadLocal f = new ThreadLocal();
-    public rx6 d;
-    public final vla a = new vla(0);
-    public final ArrayList b = new ArrayList();
-    public final wz4 c = new wz4(this);
-    public boolean e = false;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class on implements x86, eg3 {
+    public final View a;
+    public boolean b;
+    public boolean c;
+    public byte d;
+    public int e;
+
+    public on(View view) {
+        this.a = view;
+    }
+
+    @Override // eg3
+    public final void a() {
+        if (!this.b) {
+            this.a.setVisibility(8);
+        }
+        this.c = false;
+    }
+
+    @Override // x86
+    public final int b(boolean z) {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof on)) {
+            return false;
+        }
+        return this.a.equals(((on) obj).a);
+    }
+
+    @Override // x86
+    public final int getHeight() {
+        return this.a.getMeasuredHeight();
+    }
+
+    @Override // x86
+    public final int getWidth() {
+        return this.a.getMeasuredWidth();
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
 }

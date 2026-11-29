@@ -1,29 +1,60 @@
 // default package
 
-import j$.util.function.Consumer$-CC;
-import java.util.ArrayList;
-import java.util.function.Consumer;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class y97 implements Consumer {
-    public final /* synthetic */ uc7 a;
-    public final /* synthetic */ long b;
+public final /* synthetic */ class y97 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ye7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ y97(uc7 uc7Var, long j) {
-        this.a = uc7Var;
-        this.b = j;
+    public /* synthetic */ y97(ye7 ye7Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = ye7Var;
+        this.c = j;
+        this.d = j2;
     }
 
-    @Override // java.util.function.Consumer
-    /* renamed from: accept */
-    public final void x(Object obj) {
-        uc7 uc7Var = this.a;
-        uc7Var.getClass();
-        hl.c3(new p77(uc7Var, (ArrayList) obj, this.b, (byte) 2));
-    }
-
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        return Consumer$-CC.$default$andThen(this, consumer);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        long j = this.d;
+        long j2 = this.c;
+        switch (b) {
+            case 0:
+                ye7 ye7Var = this.b;
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    ye7Var.W3(tL_messages_affectedMessages.pts, tL_messages_affectedMessages.pts_count, j2);
+                }
+                if (j != 0) {
+                    ye7Var.getMessagesStorage().r1(j);
+                    break;
+                }
+                break;
+            default:
+                ye7 ye7Var2 = this.b;
+                if (tLObject != null) {
+                    TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) tLObject;
+                    if (!tL_messages_peerDialogs.dialogs.isEmpty()) {
+                        TLRPC.TL_dialog tL_dialog = (TLRPC.TL_dialog) tL_messages_peerDialogs.dialogs.get(0);
+                        TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
+                        tL_messages_dialogs.dialogs.addAll(tL_messages_peerDialogs.dialogs);
+                        tL_messages_dialogs.messages.addAll(tL_messages_peerDialogs.messages);
+                        tL_messages_dialogs.users.addAll(tL_messages_peerDialogs.users);
+                        tL_messages_dialogs.chats.addAll(tL_messages_peerDialogs.chats);
+                        ye7Var2.U3(tL_messages_dialogs, null, null, tL_dialog.folder_id, 0, 1, ye7Var2.G4, false, false, false);
+                    }
+                }
+                if (j2 != 0) {
+                    ye7Var2.getMessagesStorage().r1(j2);
+                }
+                ye7Var2.T0.e(j);
+                break;
+        }
     }
 }

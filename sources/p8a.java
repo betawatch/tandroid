@@ -1,108 +1,37 @@
 // default package
 
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class p8a implements o8a, x71 {
-    public final o8a a;
-    public final String b;
-    public final Set c;
+public final /* synthetic */ class p8a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jaa b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ List d;
 
-    public p8a(o8a o8aVar) {
-        Set set;
-        o8aVar.getClass();
-        this.a = o8aVar;
-        this.b = o8aVar.a() + '?';
-        if (o8aVar instanceof x71) {
-            set = ((x71) o8aVar).b();
-        } else {
-            HashSet hashSet = new HashSet(o8aVar.f());
-            int f = o8aVar.f();
-            for (int i = 0; i < f; i++) {
-                hashSet.add(o8aVar.g(i));
-            }
-            set = hashSet;
+    public /* synthetic */ p8a(jaa jaaVar, String str, List list, byte b) {
+        this.a = b;
+        this.b = jaaVar;
+        this.c = str;
+        this.d = list;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        List list = this.d;
+        String str = this.c;
+        jaa jaaVar = this.b;
+        switch (b) {
+            case 0:
+                jaaVar.r.remove(str);
+                list.remove(str);
+                break;
+            default:
+                jaaVar.r.remove(str);
+                list.remove(str);
+                break;
         }
-        this.c = set;
-    }
-
-    @Override // o8a
-    public final String a() {
-        return this.b;
-    }
-
-    @Override // x71
-    public final Set b() {
-        return this.c;
-    }
-
-    @Override // o8a
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // o8a
-    public final int d(String str) {
-        str.getClass();
-        return this.a.d(str);
-    }
-
-    @Override // o8a
-    public final nye e() {
-        return this.a.e();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof p8a) {
-            return ur5.a(this.a, ((p8a) obj).a);
-        }
-        return false;
-    }
-
-    @Override // o8a
-    public final int f() {
-        return this.a.f();
-    }
-
-    @Override // o8a
-    public final String g(int i) {
-        return this.a.g(i);
-    }
-
-    @Override // o8a
-    public final List getAnnotations() {
-        return this.a.getAnnotations();
-    }
-
-    @Override // o8a
-    public final List h(int i) {
-        return this.a.h(i);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
-    }
-
-    @Override // o8a
-    public final o8a i(int i) {
-        return this.a.i(i);
-    }
-
-    @Override // o8a
-    public final boolean isInline() {
-        return this.a.isInline();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append('?');
-        return sb.toString();
     }
 }

@@ -1,13 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class n60 implements zq7 {
+public final class n60 implements et7 {
     public static final n60 a = new n60();
-    public static final sa4 b = sa4.c("content");
+    public static final vb4 b = vb4.c("eventTimeMs");
+    public static final vb4 c = vb4.c("eventCode");
+    public static final vb4 d = vb4.c("complianceData");
+    public static final vb4 e = vb4.c("eventUptimeMs");
+    public static final vb4 f = vb4.c("sourceExtension");
+    public static final vb4 g = vb4.c("sourceExtensionJsonProto3");
+    public static final vb4 h = vb4.c("timezoneOffsetSeconds");
+    public static final vb4 i = vb4.c("networkConnectionInfo");
+    public static final vb4 j = vb4.c("experimentIds");
 
-    @Override // l34
+    @Override // q44
     public final void a(Object obj, Object obj2) {
-        ((ar7) obj2).a(b, ((g90) ((uz2) obj)).a);
+        ag6 ag6Var = (ag6) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.g(b, ((cb0) ag6Var).a);
+        cb0 cb0Var = (cb0) ag6Var;
+        ft7Var.a(c, cb0Var.b);
+        ft7Var.a(d, cb0Var.c);
+        ft7Var.g(e, cb0Var.d);
+        ft7Var.a(f, cb0Var.e);
+        ft7Var.a(g, cb0Var.f);
+        ft7Var.g(h, cb0Var.g);
+        ft7Var.a(i, cb0Var.h);
+        ft7Var.a(j, cb0Var.i);
     }
 }

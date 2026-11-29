@@ -1,25 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class rv5 extends us4 implements ks4 {
-    public static final rv5 a = new rv5(3, sv5.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+import android.view.View;
 
-    @Override // ks4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        sv5 sv5Var = (sv5) obj;
-        if (obj2 != null) {
-            throw new ClassCastException();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rv5 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bw5 b;
+    public final /* synthetic */ Runnable c;
+
+    public /* synthetic */ rv5(bw5 bw5Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = bw5Var;
+        this.c = runnable;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        bw5 bw5Var = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                if (bw5Var.J) {
+                    bw5Var.u();
+                    break;
+                }
+                break;
+            case 1:
+                bw5Var.u();
+                runnable.run();
+                break;
+            case 2:
+                if (runnable != null) {
+                    int i = -bw5Var.K;
+                    bw5Var.K = i;
+                    hm.A3(i, view, null);
+                    xx0.E.a();
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 3:
+                runnable.run();
+                if (bw5Var.J) {
+                    bw5Var.u();
+                    break;
+                }
+                break;
+            case 4:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (bw5Var.J) {
+                    bw5Var.u();
+                    break;
+                }
+                break;
+            default:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (bw5Var.J) {
+                    bw5Var.u();
+                    break;
+                }
+                break;
         }
-        int i = sv5.c;
-        do {
-            v = sv5Var.v();
-            if (!(v instanceof hp5)) {
-                throw null;
-            }
-        } while (sv5Var.K(v) < 0);
-        gqe.c(sv5Var, true, new nv5());
-        throw null;
     }
 }

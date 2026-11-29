@@ -1,195 +1,51 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_iv;
+import android.os.Looper;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class zk6 extends zpd {
-    public int a;
-    public final TL_iv.PageBlock b;
-    public TL_iv.textConcat c = new TL_iv.textConcat();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class zk6 {
+    public static final eg5 a;
 
-    public zk6(TL_iv.PageBlock pageBlock) {
-        this.b = pageBlock;
-    }
-
-    public static TL_iv.RichText x(TL_iv.textConcat textconcat) {
-        return textconcat.texts.isEmpty() ? new TL_iv.textEmpty() : textconcat.texts.size() == 1 ? textconcat.texts.get(0) : textconcat;
-    }
-
-    @Override // zpd
-    public final void a(jk0 jk0Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
-        }
-        this.a = i + 1;
+    static {
+        Object obj;
+        int i = ckb.a;
         try {
-            v(jk0Var);
-        } finally {
-            this.a--;
+            System.getProperty("kotlinx.coroutines.fast.service.loader");
+        } catch (SecurityException unused) {
         }
-    }
-
-    @Override // zpd
-    public final void b(g11 g11Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
-        }
-        this.a = i + 1;
         try {
-            v(g11Var);
-        } finally {
-            this.a--;
+            byte b = 1;
+            Iterator it = Arrays.asList(new dl()).iterator();
+            it.getClass();
+            Iterator it2 = dba.a(new qu2(new eba(it, b))).iterator();
+            if (it2.hasNext()) {
+                Object next = it2.next();
+                if (it2.hasNext()) {
+                    ((dl) next).getClass();
+                    do {
+                        ((dl) it2.next()).getClass();
+                    } while (it2.hasNext());
+                }
+                obj = next;
+            } else {
+                obj = null;
+            }
+            if (((dl) obj) == null) {
+                okb.g("Module with the Main dispatcher is missing. Add dependency providing the Main dispatcher, e.g. 'kotlinx-coroutines-android' and ensure it has the same version as 'kotlinx-coroutines-core'");
+                return;
+            }
+            Looper mainLooper = Looper.getMainLooper();
+            if (mainLooper != null) {
+                a = new eg5(fg5.a(mainLooper), false);
+            } else {
+                okb.g("The main looper is not available");
+            }
+        } catch (Throwable th) {
+            throw new ServiceConfigurationError(th.getMessage(), th);
         }
-    }
-
-    @Override // zpd
-    public final void c(yj2 yj2Var) {
-        TL_iv.textFixed textfixed = new TL_iv.textFixed();
-        textfixed.text = cl6.l(yj2Var.h);
-        w(textfixed);
-    }
-
-    @Override // zpd
-    public final void d(g53 g53Var) {
-        if (g53Var instanceof vcb) {
-            TL_iv.textStrike textstrike = new TL_iv.textStrike();
-            textstrike.text = y(g53Var);
-            w(textstrike);
-        } else if (g53Var instanceof wu5) {
-            w(cl6.h(((wu5) g53Var).g));
-        } else {
-            v(g53Var);
-        }
-    }
-
-    @Override // zpd
-    public final void e(p24 p24Var) {
-        TL_iv.textItalic textitalic = new TL_iv.textItalic();
-        textitalic.text = y(p24Var);
-        w(textitalic);
-    }
-
-    @Override // zpd
-    public final void i(em5 em5Var) {
-        w(y(em5Var));
-    }
-
-    @Override // zpd
-    public final void k(c76 c76Var) {
-        if (!(c76Var instanceof tu5)) {
-            v(c76Var);
-            return;
-        }
-        if (!this.c.texts.isEmpty()) {
-            w(cl6.l("\n"));
-        }
-        w(cl6.h(((tu5) c76Var).g));
-        w(cl6.l("\n"));
-    }
-
-    @Override // zpd
-    public final void l(j76 j76Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
-        }
-        this.a = i + 1;
-        try {
-            v(j76Var);
-        } finally {
-            this.a--;
-        }
-    }
-
-    @Override // zpd
-    public final void m(du7 du7Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
-        }
-        this.a = i + 1;
-        try {
-            v(du7Var);
-        } finally {
-            this.a--;
-        }
-    }
-
-    @Override // zpd
-    public final void n(ay7 ay7Var) {
-        if (!this.c.texts.isEmpty()) {
-            w(cl6.l("\n\n"));
-        }
-        v(ay7Var);
-    }
-
-    @Override // zpd
-    public final void o(qkb qkbVar) {
-        w(cl6.l(qkbVar.g));
-    }
-
-    @Override // zpd
-    public final void q(yj2 yj2Var) {
-        w(cl6.l(yj2Var.h));
-    }
-
-    @Override // zpd
-    public final void r(p24 p24Var) {
-        w(cl6.l("\n"));
-    }
-
-    @Override // zpd
-    public final void s(em5 em5Var) {
-        String str = em5Var.h;
-        if (str == null) {
-            str = "";
-        }
-        String trim = str.trim();
-        if (trim.startsWith("mailto:")) {
-            TL_iv.RichText textemail = new TL_iv.textEmail();
-            textemail.text = y(em5Var);
-            textemail.email = trim.substring(7);
-            w(textemail);
-            return;
-        }
-        if (trim.startsWith("tel:")) {
-            TL_iv.textPhone textphone = new TL_iv.textPhone();
-            textphone.text = y(em5Var);
-            textphone.phone = trim.substring(4);
-            w(textphone);
-            return;
-        }
-        TL_iv.RichText texturl = new TL_iv.textUrl();
-        texturl.text = y(em5Var);
-        texturl.url = trim;
-        w(texturl);
-    }
-
-    @Override // zpd
-    public final void t(p24 p24Var) {
-        w(cl6.l(this.b instanceof TL_iv.pageBlockBlockquote ? "\n" : " "));
-    }
-
-    @Override // zpd
-    public final void u(p24 p24Var) {
-        TL_iv.textBold textbold = new TL_iv.textBold();
-        textbold.text = y(p24Var);
-        w(textbold);
-    }
-
-    public final void w(TL_iv.RichText richText) {
-        this.c.texts.add(richText);
-    }
-
-    public final TL_iv.RichText y(yi6 yi6Var) {
-        TL_iv.textConcat textconcat = this.c;
-        this.c = new TL_iv.textConcat();
-        v(yi6Var);
-        TL_iv.RichText x = x(this.c);
-        this.c = textconcat;
-        return x;
     }
 }

@@ -1,60 +1,19 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class fi1 implements TextWatcher {
-    public final /* synthetic */ byte a;
+public final class fi1 extends w3a {
+    public final /* synthetic */ wi1 e;
 
-    public fi1(o7c o7cVar) {
-        this.a = (byte) 2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fi1(wi1 wi1Var, ei1 ei1Var) {
+        super(ei1Var);
+        this.e = wi1Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public /* synthetic */ fi1(byte b) {
-        this.a = b;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(Editable editable) {
-    }
-
-    private final void c(Editable editable) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void g(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void h(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void i(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // w3a, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.R = null;
     }
 }

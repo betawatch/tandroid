@@ -1,41 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class gu4 implements d47 {
-    public static final gu4 b = new gu4(0);
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class gu4 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ ku4 b;
 
-    public /* synthetic */ gu4(byte b2) {
-        this.a = b2;
+    public /* synthetic */ gu4(ku4 ku4Var, byte b) {
+        this.a = b;
+        this.b = ku4Var;
     }
 
-    @Override // d47
-    public final v29 a(Class cls) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        ValueAnimator valueAnimator;
+        byte b = this.a;
+        ku4 ku4Var = this.b;
+        switch (b) {
             case 0:
-                if (!ju4.class.isAssignableFrom(cls)) {
-                    lq5.j("Unsupported message type: ".concat(cls.getName()));
-                    return null;
+                AnimatorSet animatorSet = ku4Var.e0;
+                if ((animatorSet != null && animatorSet.isRunning()) || ((valueAnimator = ku4Var.d0) != null && valueAnimator.isRunning())) {
+                    ku4Var.j(ku4Var.M);
+                    break;
+                } else {
+                    ku4Var.n();
+                    break;
                 }
-                try {
-                    return (v29) ju4.d(cls.asSubclass(ju4.class)).c(3);
-                } catch (Exception e) {
-                    grb.j("Unable to get message info for ".concat(cls.getName()), e);
-                    return null;
-                }
+                break;
             default:
-                throw new IllegalStateException("This should never be called.");
-        }
-    }
-
-    @Override // d47
-    public final boolean b(Class cls) {
-        switch (this.a) {
-            case 0:
-                return ju4.class.isAssignableFrom(cls);
-            default:
-                return false;
+                ku4Var.l();
+                break;
         }
     }
 }

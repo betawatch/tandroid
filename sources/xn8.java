@@ -1,54 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import org.telegram.ui.PremiumPreviewFragment;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class xn8 implements dic {
-    public int a = 0;
-    public byte b;
-    public final /* synthetic */ zn8 c;
+public final /* synthetic */ class xn8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PremiumPreviewFragment b;
 
-    public xn8(zn8 zn8Var) {
-        this.c = zn8Var;
+    public /* synthetic */ xn8(PremiumPreviewFragment premiumPreviewFragment, byte b) {
+        this.a = b;
+        this.b = premiumPreviewFragment;
     }
 
-    /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
-    @Override // dic
-    public final void a(int i) {
-        int i2 = this.a;
-        zn8 zn8Var = this.c;
-        ?? r2 = zn8Var.E;
-        if (i2 == 0) {
-            if (i <= r2) {
-                zn8Var.n = (byte) 1;
-            } else {
-                zn8Var.n = (byte) 2;
-            }
-            zn8Var.b();
-            return;
-        }
-        if (i <= r2) {
-            this.b = (byte) 1;
-        } else {
-            this.b = (byte) 2;
-        }
-    }
-
-    @Override // dic
-    public final void b(float f, int i, int i2) {
-        zn8 zn8Var = this.c;
-        zn8Var.y = i;
-        zn8Var.x = f;
-        zn8Var.d();
-    }
-
-    @Override // dic
-    public final void c(int i) {
-        this.a = i;
-        if (i == 0) {
-            byte b = this.b;
-            zn8 zn8Var = this.c;
-            zn8Var.n = b;
-            zn8Var.b();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PremiumPreviewFragment premiumPreviewFragment = this.b;
+        switch (b) {
+            case 0:
+                premiumPreviewFragment.a.postOnAnimation(new xn8(premiumPreviewFragment, (byte) 2));
+                break;
+            case 1:
+                premiumPreviewFragment.getMediaDataController().U0(false);
+                break;
+            default:
+                premiumPreviewFragment.n0();
+                break;
         }
     }
 }

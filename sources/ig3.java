@@ -1,15 +1,22 @@
 // default package
 
-import android.graphics.Canvas;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ig3 extends RuntimeException {
+    public final transient sy2 a;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ig3 extends vl {
-    @Override // vl, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(hl.L(-2.0f), hl.L(1.0f));
-        super.draw(canvas);
-        canvas.restore();
+    public ig3(sy2 sy2Var) {
+        this.a = sy2Var;
+    }
+
+    @Override // java.lang.Throwable
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
+
+    @Override // java.lang.Throwable
+    public final String getLocalizedMessage() {
+        return this.a.toString();
     }
 }

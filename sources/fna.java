@@ -1,135 +1,200 @@
 // default package
 
-import android.util.Pair;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.os.Parcelable;
+import android.os.PersistableBundle;
+import android.text.TextUtils;
+import androidx.core.graphics.drawable.IconCompat;
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fna implements Comparator {
+public final class fna implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ mg9 c;
+    public final /* synthetic */ ShortcutInfoCompatSaverImpl d;
 
-    public /* synthetic */ fna(byte b) {
+    public /* synthetic */ fna(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, ArrayList arrayList, mg9 mg9Var, byte b) {
         this.a = b;
+        this.d = shortcutInfoCompatSaverImpl;
+        this.b = arrayList;
+        this.c = mg9Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:93:0x016d, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0035, code lost:
     
-        if (r5 > r3) goto L83;
+        if (r9 != 5) goto L21;
      */
-    /* JADX WARN: Type inference failed for: r3v0, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r5v14, types: [boolean] */
-    @Override // java.util.Comparator
+    /* JADX WARN: Removed duplicated region for block: B:22:0x009c  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00a9  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x00b6  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00c2  */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0117 A[SYNTHETIC] */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
+    public final void run() {
+        String str;
+        String str2;
+        cna cnaVar;
+        k98[] k98VarArr;
+        PersistableBundle persistableBundle;
+        byte b = this.a;
+        mg9 mg9Var = this.c;
+        ArrayList arrayList = this.b;
+        ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl = this.d;
+        switch (b) {
             case 0:
-                return Float.compare(((gna) obj).c, ((gna) obj2).c);
-            case 1:
-                return ((TL_stars.SavedStarGift) obj2).date - ((TL_stars.SavedStarGift) obj).date;
-            case 2:
-                return ((TL_stars.SavedStarGift) obj2).date - ((TL_stars.SavedStarGift) obj).date;
-            case 3:
-                return (int) (((zza) obj2).d - ((zza) obj).d);
-            case 4:
-                return (int) (((Long) obj2).longValue() - ((Long) obj).longValue());
-            case 5:
-                ynb ynbVar = (ynb) obj;
-                ynb ynbVar2 = (ynb) obj2;
-                if (!aob.j1(ynbVar)) {
-                    if (!aob.j1(ynbVar2)) {
-                        ?? r5 = ynbVar.z;
-                        ?? r3 = ynbVar2.z;
-                        if (r5 == r3) {
-                            int i = ynbVar.a;
-                            int i2 = ynbVar2.a;
-                            if (r5 != 0) {
-                                if (i <= i2) {
-                                    if (i >= i2) {
-                                        return 0;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    String str3 = (String) obj;
+                    shortcutInfoCompatSaverImpl.b.remove(str3);
+                    v96 v96Var = (v96) shortcutInfoCompatSaverImpl.c.remove(str3);
+                    if (v96Var != null) {
+                        v96Var.cancel(false);
+                    }
+                }
+                shortcutInfoCompatSaverImpl.h(mg9Var);
+                break;
+            default:
+                int size2 = arrayList.size();
+                int i2 = 0;
+                while (i2 < size2) {
+                    Object obj2 = arrayList.get(i2);
+                    i2++;
+                    cna cnaVar2 = (cna) obj2;
+                    Set set = cnaVar2.j;
+                    if (set != null && !set.isEmpty()) {
+                        IconCompat iconCompat = cnaVar2.h;
+                        if (iconCompat != null) {
+                            int i3 = iconCompat.i();
+                            if (i3 != 1) {
+                                if (i3 == 2) {
+                                    str = shortcutInfoCompatSaverImpl.a.getResources().getResourceName(iconCompat.g());
+                                    str2 = null;
+                                    cnaVar = new cna();
+                                    cnaVar.a = cnaVar2.a;
+                                    cnaVar.b = cnaVar2.b;
+                                    Intent[] intentArr = cnaVar2.c;
+                                    cnaVar.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
+                                    cnaVar.d = cnaVar2.d;
+                                    cnaVar.e = cnaVar2.e;
+                                    cnaVar.f = cnaVar2.f;
+                                    cnaVar.g = cnaVar2.g;
+                                    cnaVar.h = cnaVar2.h;
+                                    cnaVar.k = cnaVar2.k;
+                                    cnaVar.l = cnaVar2.l;
+                                    cnaVar.m = cnaVar2.m;
+                                    k98VarArr = cnaVar2.i;
+                                    if (k98VarArr != null) {
+                                        cnaVar.i = (k98[]) Arrays.copyOf(k98VarArr, k98VarArr.length);
                                     }
-                                }
-                            } else if (i <= i2) {
-                                if (i >= i2) {
-                                    return 0;
+                                    if (cnaVar2.j != null) {
+                                        cnaVar.j = new HashSet(cnaVar2.j);
+                                    }
+                                    persistableBundle = cnaVar2.n;
+                                    if (persistableBundle != null) {
+                                        cnaVar.n = persistableBundle;
+                                    }
+                                    cnaVar.h = null;
+                                    if (TextUtils.isEmpty(cnaVar.e)) {
+                                        no5.i("Shortcut must have a non-empty label");
+                                        break;
+                                    } else {
+                                        Intent[] intentArr2 = cnaVar.c;
+                                        if (intentArr2 == null || intentArr2.length == 0) {
+                                            no5.i("Shortcut must have an intent");
+                                            break;
+                                        } else {
+                                            ina inaVar = new ina(cnaVar, str, str2);
+                                            Bitmap f = str2 != null ? cnaVar2.h.f() : null;
+                                            String str4 = cnaVar2.b;
+                                            shortcutInfoCompatSaverImpl.b.put(str4, inaVar);
+                                            if (f != null) {
+                                                ttd ttdVar = new ttd((Object) shortcutInfoCompatSaverImpl, (Parcelable) f, (Object) str2, (byte) 11);
+                                                mg9 mg9Var2 = new mg9();
+                                                shortcutInfoCompatSaverImpl.e.submit(new zt4((Object) mg9Var2, (Object) ttdVar, (byte) 14));
+                                                v96 v96Var2 = (v96) shortcutInfoCompatSaverImpl.c.put(str4, mg9Var2);
+                                                if (v96Var2 != null) {
+                                                    v96Var2.cancel(false);
+                                                }
+                                                mg9Var2.b(new uz1((Object) this, (Object) str4, (Object) mg9Var2, (byte) 3), shortcutInfoCompatSaverImpl.d);
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    break;
                                 }
                             }
+                            str2 = new File(shortcutInfoCompatSaverImpl.g, UUID.randomUUID().toString()).getAbsolutePath();
+                            str = null;
+                            cnaVar = new cna();
+                            cnaVar.a = cnaVar2.a;
+                            cnaVar.b = cnaVar2.b;
+                            Intent[] intentArr3 = cnaVar2.c;
+                            cnaVar.c = (Intent[]) Arrays.copyOf(intentArr3, intentArr3.length);
+                            cnaVar.d = cnaVar2.d;
+                            cnaVar.e = cnaVar2.e;
+                            cnaVar.f = cnaVar2.f;
+                            cnaVar.g = cnaVar2.g;
+                            cnaVar.h = cnaVar2.h;
+                            cnaVar.k = cnaVar2.k;
+                            cnaVar.l = cnaVar2.l;
+                            cnaVar.m = cnaVar2.m;
+                            k98VarArr = cnaVar2.i;
+                            if (k98VarArr != null) {
+                            }
+                            if (cnaVar2.j != null) {
+                            }
+                            persistableBundle = cnaVar2.n;
+                            if (persistableBundle != null) {
+                            }
+                            cnaVar.h = null;
+                            if (TextUtils.isEmpty(cnaVar.e)) {
+                            }
+                        }
+                        str = null;
+                        str2 = null;
+                        cnaVar = new cna();
+                        cnaVar.a = cnaVar2.a;
+                        cnaVar.b = cnaVar2.b;
+                        Intent[] intentArr32 = cnaVar2.c;
+                        cnaVar.c = (Intent[]) Arrays.copyOf(intentArr32, intentArr32.length);
+                        cnaVar.d = cnaVar2.d;
+                        cnaVar.e = cnaVar2.e;
+                        cnaVar.f = cnaVar2.f;
+                        cnaVar.g = cnaVar2.g;
+                        cnaVar.h = cnaVar2.h;
+                        cnaVar.k = cnaVar2.k;
+                        cnaVar.l = cnaVar2.l;
+                        cnaVar.m = cnaVar2.m;
+                        k98VarArr = cnaVar2.i;
+                        if (k98VarArr != null) {
+                        }
+                        if (cnaVar2.j != null) {
+                        }
+                        persistableBundle = cnaVar2.n;
+                        if (persistableBundle != null) {
+                        }
+                        cnaVar.h = null;
+                        if (TextUtils.isEmpty(cnaVar.e)) {
                         }
                     }
-                    return 1;
                 }
-                return -1;
-            case 6:
-                znb znbVar = (znb) obj;
-                znb znbVar2 = (znb) obj2;
-                if (znbVar.b == null && znbVar.d == null) {
-                    return -1;
-                }
-                if (znbVar2.b == null && znbVar2.d == null) {
-                    return 1;
-                }
-                return znbVar.a.compareTo(znbVar2.a);
-            case 7:
-                return Integer.compare(((znb) obj).W, ((znb) obj2).W);
-            case 8:
-                return String.valueOf(d0f.c(((Integer) obj).intValue())).compareTo(String.valueOf(d0f.c(((Integer) obj2).intValue())));
-            case 9:
-                return (int) (((fsb) obj2).e - ((fsb) obj).e);
-            case 10:
-                return Long.compare(((TLRPC.PollAnswer) obj).shuffle_hash ^ Long.MIN_VALUE, ((TLRPC.PollAnswer) obj2).shuffle_hash ^ Long.MIN_VALUE);
-            case 11:
-                TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) obj;
-                TLRPC.TL_forumTopic tL_forumTopic2 = (TLRPC.TL_forumTopic) obj2;
-                boolean z = tL_forumTopic.hidden;
-                if (z == tL_forumTopic2.hidden) {
-                    boolean z2 = tL_forumTopic.pinned;
-                    boolean z3 = tL_forumTopic2.pinned;
-                    if (z2 == z3) {
-                        if (z2 && z3) {
-                            return tL_forumTopic.pinnedOrder - tL_forumTopic2.pinnedOrder;
-                        }
-                        TLRPC.Message message = tL_forumTopic2.topMessage;
-                        int i3 = message != null ? message.date : 0;
-                        TLRPC.Message message2 = tL_forumTopic.topMessage;
-                        return i3 - (message2 != null ? message2.date : 0);
-                    }
-                    if (z2) {
-                        return -1;
-                    }
-                } else if (z) {
-                    return -1;
-                }
-                return 1;
-            case 12:
-                long j = yac.h(((Integer) obj).intValue()).Z;
-                long j2 = yac.h(((Integer) obj2).intValue()).Z;
-                if (j > j2) {
-                    return 1;
-                }
-                return j < j2 ? -1 : 0;
-            case 13:
-                Pair pair = (Pair) obj;
-                Pair pair2 = (Pair) obj2;
-                if (((Float) pair.first).floatValue() > ((Float) pair2.first).floatValue()) {
-                    return 1;
-                }
-                return ((Float) pair2.first).floatValue() > ((Float) pair.first).floatValue() ? -1 : 0;
-            case 14:
-                long j3 = yac.h(((Integer) obj).intValue()).Z;
-                long j4 = yac.h(((Integer) obj2).intValue()).Z;
-                if (j3 > j4) {
-                    return 1;
-                }
-                return j3 < j4 ? -1 : 0;
-            case 15:
-                return Integer.compare(((nzc) obj).a.b, ((nzc) obj2).a.b);
-            case 16:
-                return Long.compare(((mzc) obj).b, ((mzc) obj2).b);
-            default:
-                return Long.compare(((h0d) obj2).A, ((h0d) obj).A);
+                shortcutInfoCompatSaverImpl.h(mg9Var);
+                break;
         }
     }
 }

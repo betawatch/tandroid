@@ -1,23 +1,41 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import java.util.List;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class hvc extends BitmapDrawable {
-    public final List a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class hvc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ byte[] c;
+    public final /* synthetic */ r65 d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ kfc f;
 
-    public hvc(Bitmap bitmap, List list) {
-        super(bitmap);
-        this.a = list;
+    public /* synthetic */ hvc(WalletEngine2 walletEngine2, byte[] bArr, r65 r65Var, String str, kfc kfcVar, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = bArr;
+        this.d = r65Var;
+        this.e = str;
+        this.f = kfcVar;
     }
 
-    public static BitmapDrawable a(Bitmap bitmap, List list) {
-        if (bitmap == null) {
-            return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        kfc kfcVar = this.f;
+        String str = this.e;
+        r65 r65Var = this.d;
+        byte[] bArr = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$signMessage$14(bArr, r65Var, str, kfcVar);
+                break;
+            default:
+                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, r65Var, str, kfcVar);
+                break;
         }
-        return (list == null || list.isEmpty()) ? new BitmapDrawable(bitmap) : new hvc(bitmap, list);
     }
 }

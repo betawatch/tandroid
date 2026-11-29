@@ -1,27 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class tw0 extends zo0 {
-    public final /* synthetic */ xw0 s;
+public final /* synthetic */ class tw0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wx0 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tw0(xw0 xw0Var, Context context, vnb vnbVar) {
-        super(context, vnbVar);
-        this.s = xw0Var;
+    public /* synthetic */ tw0(wx0 wx0Var, int i, int i2, byte b) {
+        this.a = b;
+        this.b = wx0Var;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // zo0, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (!this.s.f0 && hl.O1() && !hl.E && !hl.N1()) {
-            Point point = hl.q;
-            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), TLObject.FLAG_30);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.d;
+        int i2 = this.c;
+        wx0 wx0Var = this.b;
+        switch (b) {
+            case 0:
+                Paint paint = wx0Var.R;
+                paint.setColor(co2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
+                wx0Var.F();
+                wx0Var.f.invalidate();
+                cx cxVar = wx0Var.Z0;
+                if (cxVar != null) {
+                    cxVar.b(hm.B(paint.getColor()) <= 0.721f, false);
+                    wx0Var.Z0.setBackgroundColor(paint.getColor());
+                }
+                wx0Var.K();
+                break;
+            default:
+                wx0Var.T = co2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                wx0Var.i();
+                break;
         }
-        super.onMeasure(i, i2);
     }
 }

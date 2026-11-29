@@ -1,53 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class yje extends jke {
-    public final String a;
+public final class yje implements et7 {
+    public static final yje a = new yje();
 
-    public yje(String str) {
-        this.a = str;
+    static {
+        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)));
     }
 
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        jke jkeVar = (jke) obj;
-        int zza = jkeVar.zza();
-        int c = jke.c((byte) 96);
-        if (c != zza) {
-            return c - jkeVar.zza();
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        String str = ((yje) jkeVar).a;
-        int length = str.length();
-        String str2 = this.a;
-        if (str2.length() == length) {
-            return str2.compareTo(str);
-        }
-        return str2.length() - str.length();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || yje.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((yje) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(jke.c((byte) 96)), this.a});
-    }
-
-    public final String toString() {
-        return c00.k(new StringBuilder("\""), this.a, "\"");
-    }
-
-    @Override // jke
-    public final int zza() {
-        return jke.c((byte) 96);
+        throw null;
     }
 }

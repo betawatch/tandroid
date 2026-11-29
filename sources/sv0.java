@@ -1,62 +1,37 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.util.SparseIntArray;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.a;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class sv0 {
-    public final SparseIntArray a = new SparseIntArray();
-    public final SparseIntArray b = new SparseIntArray();
-    public final int[] c = {aob.G6, aob.u8, aob.G8, aob.E8, aob.F8, aob.I5, aob.zj};
-    public float d;
+public final class sv0 extends bl3 {
+    public final /* synthetic */ boolean[] I4;
+    public final /* synthetic */ ow0 J4;
+    public final /* synthetic */ qw0 K4;
 
-    public final int a(int i) {
-        return vm2.f(this.d, this.a.get(i), this.b.get(i));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sv0(qw0 qw0Var, Bundle bundle, boolean[] zArr, ow0 ow0Var) {
+        super(bundle);
+        this.K4 = qw0Var;
+        this.I4 = zArr;
+        this.J4 = ow0Var;
     }
 
-    public final void b(a aVar, float f) {
-        this.d = f;
-        int i = aob.G6;
-        aVar.setTitleColor(a(i));
-        aVar.setSubtitleColor(aob.p1(0.45f, a(i)));
-        aVar.H(a(i), false);
-        ImageView imageView = aVar.e;
-        if (imageView != null) {
-            imageView.setColorFilter(new PorterDuffColorFilter(a(i), PorterDuff.Mode.SRC_IN));
-        }
-        aVar.G(a(aob.u8), false);
-    }
-
-    public final void c(SparseIntArray sparseIntArray, int i, vnb vnbVar) {
-        int i2;
-        int[] iArr = this.c;
-        int i3 = 0;
-        if (i == 0) {
-            while (i3 < iArr.length) {
-                int i4 = iArr[i3];
-                sparseIntArray.put(i4, aob.v0(i4, vnbVar));
-                i3++;
-            }
+    @Override // bl3, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        JSONObject jSONObject;
+        super.onFragmentDestroy();
+        boolean[] zArr = this.I4;
+        if (zArr[0]) {
             return;
         }
-        int i5 = vm2.h(i) < 0.5d ? -1 : -16777216;
-        int o = vm2.o(i5, 60);
-        while (i3 < iArr.length) {
-            int i6 = iArr[i3];
-            if (i6 == aob.G8 || i6 == aob.E8 || i6 == aob.F8 || i6 == (i2 = aob.I5)) {
-                sparseIntArray.put(i6, aob.v0(i6, vnbVar));
-            } else if (i6 == aob.zj) {
-                sparseIntArray.put(i6, vm2.f(0.5f, i, i5));
-            } else if (i6 == aob.u8 || i6 == i2) {
-                sparseIntArray.put(i6, o);
-            } else {
-                sparseIntArray.put(i6, i5);
-            }
-            i3++;
+        zArr[0] = true;
+        try {
+            jSONObject = new JSONObject();
+        } catch (Exception unused) {
+            jSONObject = null;
         }
+        this.K4.u(this.J4, "requested_chat_failed", jSONObject);
     }
 }

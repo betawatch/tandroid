@@ -1,36 +1,27 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fe4 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class fe4 extends gy2 {
+    public he4 a;
+    public od4 b;
+    public boolean c;
+    public /* synthetic */ Object d;
+    public final /* synthetic */ he4 e;
+    public int f;
 
-    public /* synthetic */ fe4(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fe4(he4 he4Var, gy2 gy2Var) {
+        super(gy2Var);
+        this.e = he4Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                hl.t1(editTextBoldCursor);
-                break;
-            case 1:
-                hl.t1(editTextBoldCursor);
-                break;
-            case 2:
-                hl.t1(editTextBoldCursor);
-                break;
-            default:
-                hl.t1(editTextBoldCursor);
-                break;
-        }
+    @Override // qg0
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= TLObject.FLAG_31;
+        return this.e.a(null, this);
     }
 }

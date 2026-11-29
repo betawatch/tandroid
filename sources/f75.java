@@ -1,19 +1,25 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class f75 extends p79 {
-    @Override // p79
-    public final void d(Rect rect, View view, RecyclerView recyclerView, c89 c89Var) {
-        RecyclerView.S(view);
-        if (j95.u5) {
-            rect.set(0, hl.L(4.0f), 0, hl.L(4.0f));
-        } else {
-            rect.set(hl.L(4.0f), 0, hl.L(4.0f), 0);
-        }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class f75 {
+    public final ym7 a;
+    public final d75 b;
+    public final long c = SystemClock.uptimeMillis();
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public Runnable g;
+    public om3 h;
+
+    public f75(ym7 ym7Var, d75 d75Var) {
+        this.a = ym7Var;
+        this.b = d75Var;
+    }
+
+    public final boolean a() {
+        return SystemClock.uptimeMillis() - this.c < 700;
     }
 }

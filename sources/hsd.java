@@ -1,69 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import android.location.Location;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class hsd extends d05 {
-    public final vla F;
-    public final vla G;
-    public final vla H;
+public final class hsd extends d7d {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
 
-    public hsd(k05 k05Var, l05 l05Var, oxb oxbVar, Context context, Looper looper) {
-        super(23, k05Var, l05Var, oxbVar, context, looper);
-        this.F = new vla(0);
-        this.G = new vla(0);
-        this.H = new vla(0);
-    }
-
-    @Override // hg0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
-        return queryLocalInterface instanceof q7f ? (q7f) queryLocalInterface : new q7f(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
-    }
-
-    @Override // hg0
-    public final a94[] f() {
-        return cpd.a;
-    }
-
-    @Override // hg0
-    public final int i() {
-        return 11717000;
-    }
-
-    @Override // hg0
-    public final String l() {
-        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
-    }
-
-    @Override // hg0
-    public final String n() {
-        return "com.google.android.location.internal.GoogleLocationManagerService.START";
-    }
-
-    @Override // hg0
-    public final void t(int i) {
-        super.t(i);
-        synchronized (this.F) {
-            this.F.clear();
-        }
-        synchronized (this.G) {
-            this.G.clear();
-        }
-        synchronized (this.H) {
-            this.H.clear();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hsd(TaskCompletionSource taskCompletionSource, byte b) {
+        super("com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = taskCompletionSource;
+                super("com.google.android.gms.location.internal.ISettingsCallbacks", (byte) 8);
+                break;
+            default:
+                this.c = taskCompletionSource;
+                break;
         }
     }
 
-    @Override // hg0
-    public final boolean x() {
+    @Override // d7d
+    public final boolean e(Parcel parcel, int i) {
+        byte b = this.b;
+        TaskCompletionSource taskCompletionSource = this.c;
+        switch (b) {
+            case 0:
+                if (i == 1) {
+                    Status status = (Status) rod.a(parcel, Status.CREATOR);
+                    Location location = (Location) rod.a(parcel, Location.CREATOR);
+                    rod.b(parcel);
+                    g3f.a(status, location, taskCompletionSource);
+                    break;
+                }
+                break;
+            default:
+                if (i == 1) {
+                    of6 of6Var = (of6) rod.a(parcel, of6.CREATOR);
+                    rod.b(parcel);
+                    Status status2 = of6Var.a;
+                    nf6 nf6Var = new nf6();
+                    nf6Var.a = of6Var;
+                    g3f.a(status2, nf6Var, taskCompletionSource);
+                    break;
+                }
+                break;
+        }
         return true;
     }
 }

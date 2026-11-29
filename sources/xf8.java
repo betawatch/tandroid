@@ -1,51 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.util.Pair;
-import android.util.SparseArray;
-import java.util.concurrent.CopyOnWriteArraySet;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class xf8 {
-    public static final ic q = new ic(2);
-    public final Context a;
-    public final vf8 b;
-    public final SparseArray c;
-    public final boolean d;
-    public final pd3 e;
-    public final vgb f;
-    public final CopyOnWriteArraySet g;
-    public final long h;
-    public final vec i;
-    public jq j = new jq();
-    public xgb k;
-    public Pair l;
-    public int m;
-    public byte n;
-    public long o;
-    public int p;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xf8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zf8 b;
 
-    public xf8(rm3 rm3Var) {
-        this.a = (Context) rm3Var.d;
-        vf8 vf8Var = (vf8) rm3Var.f;
-        vf8Var.getClass();
-        this.b = vf8Var;
-        this.c = new SparseArray();
-        no5 no5Var = po5.b;
-        j99 j99Var = j99.e;
-        this.d = rm3Var.a;
-        vgb vgbVar = (vgb) rm3Var.g;
-        this.f = vgbVar;
-        long j = rm3Var.c;
-        this.h = j != -9223372036854775807L ? -j : -9223372036854775807L;
-        vec vecVar = (vec) rm3Var.h;
-        this.i = vecVar;
-        this.e = new pd3((uec) rm3Var.e, vecVar, vgbVar);
-        this.g = new CopyOnWriteArraySet();
-        new ko4(new jo4());
-        this.o = -9223372036854775807L;
-        this.p = -1;
-        this.n = (byte) 0;
+    public /* synthetic */ xf8(zf8 zf8Var, byte b) {
+        this.a = b;
+        this.b = zf8Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zf8 zf8Var = this.b;
+        switch (b) {
+            case 0:
+                xe8 xe8Var = zf8Var.a;
+                RadialProgressView radialProgressView = xe8Var.n;
+                a8 a8Var = xe8Var.r;
+                radialProgressView.setVisibility(4);
+                if (xe8Var.G) {
+                    xe8Var.G = false;
+                    xe8Var.setPlaybackSpeed(xe8Var.F);
+                }
+                a8Var.setEnabled(true);
+                a8Var.setAlpha(1.0f);
+                PhotoViewer photoViewer = xe8Var.b;
+                if (photoViewer != null) {
+                    photoViewer.s();
+                    break;
+                }
+                break;
+            default:
+                zf8Var.a.h.setVisibility(4);
+                break;
+        }
     }
 }

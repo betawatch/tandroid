@@ -1,25 +1,31 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class c99 {
-    public final /* synthetic */ d99 a;
-
-    public c99(d99 d99Var) {
-        this.a = d99Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public abstract class c99 extends t99 {
+    public boolean E(u99 u99Var) {
+        return true;
     }
 
-    public static void a(String str, Bundle bundle) {
-        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
+    public String F(int i) {
+        return null;
     }
 
-    public final void b(Bundle bundle) {
-        String string = bundle.getString("groupableTitle");
-        d99 d99Var = this.a;
-        d99Var.g = string;
-        d99Var.h = bundle.getString("transferableTitle");
+    public void G(u99 u99Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    public float H(u99 u99Var) {
+        return u99Var.computeVerticalScrollOffset() / ((e() * u99Var.getChildAt(0).getMeasuredHeight()) - u99Var.getMeasuredHeight());
+    }
+
+    public void I() {
+    }
+
+    public void K() {
+    }
+
+    public void J(u99 u99Var) {
     }
 }

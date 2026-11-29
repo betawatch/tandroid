@@ -1,51 +1,24 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.ActionBar.a;
+import android.webkit.WebView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class kw0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ xw0 f;
+public final class kw0 implements WebView.FindListener {
+    public final /* synthetic */ mw0 a;
 
-    public kw0(xw0 xw0Var, boolean z, float f, float f2, float f3, float f4) {
-        this.f = xw0Var;
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    public kw0(mw0 mw0Var) {
+        this.a = mw0Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        xw0 xw0Var = this.f;
-        pw0 pw0Var = xw0Var.E;
-        uw0 uw0Var = xw0Var.Y;
-        ow0 ow0Var = xw0Var.x;
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        xw0Var.i0 = floatValue;
-        if (!this.a) {
-            floatValue = 1.0f - floatValue;
+    @Override // android.webkit.WebView.FindListener
+    public final void onFindResultReceived(int i, int i2, boolean z) {
+        mw0 mw0Var = this.a;
+        mw0Var.H = i;
+        mw0Var.I = i2;
+        Runnable runnable = mw0Var.J;
+        if (runnable != null) {
+            runnable.run();
         }
-        xw0Var.h0 = floatValue;
-        uw0Var.setAlpha(1.0f - floatValue);
-        uw0Var.setTranslationY((-a.getCurrentActionBarHeight()) * xw0Var.h0);
-        float f = this.b;
-        float f2 = xw0Var.i0;
-        float f3 = this.c;
-        ow0Var.setTranslationY(hl.R1(f, f3, f2));
-        ow0Var.setTranslationX(hl.R1(this.d, 0.0f, xw0Var.i0));
-        xw0Var.n0.setTranslationX(hl.R1(this.e, 0.0f, xw0Var.i0));
-        xw0Var.o0.setAlpha(xw0Var.h0);
-        xw0Var.f.invalidate();
-        pw0Var.setViewPortHeightOffset(ow0Var.getTranslationY() - f3);
-        pw0Var.l(false, false);
-        xw0Var.H();
     }
 }

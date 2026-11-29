@@ -1,17 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class cz4 {
-    public static final cz4 b = new cz4(-1);
-    public final int a;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public cz4(int i) {
-        if (i == -1 || i > 0) {
-            this.a = i;
-        } else {
-            lq5.j("height must be positive or -1");
-            throw null;
-        }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class cz4 extends s7a {
+    public final /* synthetic */ rz4 u2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cz4(rz4 rz4Var, Context context, int i, TL_stars.StarGift starGift, long j, xy4 xy4Var, boolean z, boolean z2) {
+        super(context, i, starGift, null, j, xy4Var, z, z2);
+        this.u2 = rz4Var;
+    }
+
+    @Override // s7a
+    public final d41 a1() {
+        rz4 rz4Var = this.u2;
+        return new d41(rz4Var.c, rz4Var.J0);
     }
 }

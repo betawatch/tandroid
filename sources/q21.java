@@ -1,49 +1,75 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Typeface;
-import android.widget.LinearLayout;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class q21 extends q11 {
-    public final de0 a;
-    public final p66 b;
-    public final p66 c;
+public abstract class q21 extends z21 {
+    private p21 button;
+    private int childrenMeasuredWidth;
+    wqb resourcesProvider;
+    public o31 timerView;
+    private boolean wrapWidth;
 
-    public q21(Context context, vnb vnbVar) {
-        super(context, vnbVar);
-        int i = aob.yj;
-        getThemedColor(i);
-        setBackground(getThemedColor(aob.wj));
-        de0 de0Var = new de0(context);
-        this.a = de0Var;
-        addView(de0Var, tre.i(32.0f, 32.0f, 8388627, 12.0f, 0.0f, 12.0f, 0.0f));
-        getThemedColor(i);
-        int i2 = aob.xj;
-        getThemedColor(i2);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, tre.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
-        p66 p66Var = new p66(context, null);
-        this.b = p66Var;
-        p66Var.setPadding(hl.L(4.0f), 0, hl.L(4.0f), 0);
-        yob.X(p66Var, i, vnbVar);
-        p66Var.setTextSize(1, 14.0f);
-        p66Var.setTypeface(hl.o());
-        linearLayout.addView(p66Var);
-        p66 p66Var2 = new p66(context, null);
-        this.c = p66Var2;
-        p66Var2.setPadding(hl.L(4.0f), 0, hl.L(4.0f), 0);
-        yob.X(p66Var2, i, vnbVar);
-        yob.G(p66Var2, i2, vnbVar);
-        p66Var2.setTypeface(Typeface.SANS_SERIF);
-        p66Var2.setTextSize(1, 13.0f);
-        linearLayout.addView(p66Var2);
+    public q21(Context context, wqb wqbVar) {
+        super(context, wqbVar);
+        this.resourcesProvider = wqbVar;
     }
 
-    @Override // z11
-    public CharSequence getAccessibilityText() {
-        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    public p21 getButton() {
+        return this.button;
+    }
+
+    @Override // android.view.ViewGroup
+    public void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        p21 p21Var = this.button;
+        if (p21Var != null && view != p21Var) {
+            i2 = b10.A(12.0f, p21Var.getMeasuredWidth(), i2);
+        }
+        super.measureChildWithMargins(view, i, i2, i3, i4);
+        if (view != this.button) {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+            this.childrenMeasuredWidth = Math.max(this.childrenMeasuredWidth, view.getMeasuredWidth() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        this.childrenMeasuredWidth = 0;
+        if (this.wrapWidth) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_31);
+        }
+        super.onMeasure(i, i2);
+        if (this.button == null || View.MeasureSpec.getMode(i) != Integer.MIN_VALUE) {
+            return;
+        }
+        setMeasuredDimension(this.button.getMeasuredWidth() + this.childrenMeasuredWidth, getMeasuredHeight());
+    }
+
+    public void setButton(p21 p21Var) {
+        p21 p21Var2 = this.button;
+        if (p21Var2 != null) {
+            removeCallback(p21Var2);
+            removeView(this.button);
+        }
+        this.button = p21Var;
+        if (p21Var != null) {
+            addCallback(p21Var);
+            addView(p21Var, 0, dve.h(-2.0f, -2.0f, 8388629));
+        }
+    }
+
+    public void setTimer() {
+        o31 o31Var = new o31(getContext(), this.resourcesProvider);
+        this.timerView = o31Var;
+        o31Var.b = 5000L;
+        addView(o31Var, dve.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
+    }
+
+    public void setWrapWidth() {
+        this.wrapWidth = true;
     }
 }

@@ -1,33 +1,103 @@
 // default package
 
-import android.content.DialogInterface;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class df implements DialogInterface.OnShowListener {
+public final /* synthetic */ class df implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ij b;
+    public final /* synthetic */ boolean[] b;
 
-    public /* synthetic */ df(ij ijVar, byte b) {
+    public /* synthetic */ df(boolean[] zArr, byte b) {
         this.a = b;
-        this.b = ijVar;
+        this.b = zArr;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        ij ijVar = this.b;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                ijVar.requestFocus();
-                hl.E3(ijVar);
+                boolean z = !zArr[0];
+                zArr[0] = z;
+                ((ai2) view).c(z, true);
                 break;
             case 1:
-                ijVar.requestFocus();
-                hl.E3(ijVar);
+                boolean z2 = !zArr[0];
+                zArr[0] = z2;
+                ((ai2) view).c(z2, true);
+                break;
+            case 2:
+                boolean z3 = !zArr[0];
+                zArr[0] = z3;
+                ((ai2) view).c(z3, true);
+                break;
+            case 3:
+                boolean z4 = !zArr[0];
+                zArr[0] = z4;
+                ((ai2) view).c(z4, true);
+                break;
+            case 4:
+                boolean z5 = !zArr[0];
+                zArr[0] = z5;
+                ((ai2) view).c(z5, true);
+                break;
+            case 5:
+                boolean z6 = !zArr[0];
+                zArr[0] = z6;
+                ((ai2) view).c(z6, true);
+                break;
+            case 6:
+                boolean z7 = !zArr[0];
+                zArr[0] = z7;
+                ((ai2) view).c(z7, true);
+                break;
+            case 7:
+                boolean z8 = !zArr[1];
+                zArr[1] = z8;
+                ((ai2) view).c(z8, true);
+                break;
+            case 8:
+                boolean z9 = !zArr[0];
+                zArr[0] = z9;
+                ((ai2) view).c(z9, true);
+                break;
+            case 9:
+                boolean z10 = !zArr[0];
+                zArr[0] = z10;
+                ((ai2) view).c(z10, true);
+                break;
+            case 10:
+                boolean z11 = !zArr[0];
+                zArr[0] = z11;
+                ((ai2) view).c(z11, true);
+                break;
+            case 11:
+                if (view.isEnabled()) {
+                    boolean z12 = !zArr[0];
+                    zArr[0] = z12;
+                    ((ai2) view).c(z12, true);
+                    break;
+                }
+                break;
+            case 12:
+                boolean z13 = !zArr[0];
+                zArr[0] = z13;
+                ((ai2) view).c(z13, true);
+                break;
+            case 13:
+                if (view.isEnabled()) {
+                    boolean z14 = !zArr[0];
+                    zArr[0] = z14;
+                    ((ai2) view).c(z14, true);
+                    break;
+                }
                 break;
             default:
-                hl.c3(new c1(ijVar, (byte) 10));
+                boolean z15 = !zArr[0];
+                zArr[0] = z15;
+                ((ai2) view).c(z15, true);
                 break;
         }
     }

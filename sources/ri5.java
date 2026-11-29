@@ -1,64 +1,47 @@
 // default package
 
-import android.view.View;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public abstract class ri5 {
-    public static Runnable c;
-    public static Boolean h;
-    public static final HashSet a = new HashSet();
-    public static volatile boolean b = false;
-    public static boolean d = true;
-    public static boolean e = false;
-    public static boolean f = false;
-    public static boolean g = false;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ri5 {
+    public final String a;
+    public final byte b;
+    public final double c;
+    public final String d;
 
-    public static void a() {
-        sw2 sw2Var = in5.z().p;
-        CountDownLatch countDownLatch = (CountDownLatch) sw2Var.c;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-            sw2Var.c = null;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ri5(int i, String str, String str2) {
+        boolean z = true;
+        if (i == 1 && !str2.startsWith("0x") && !str2.startsWith("0X")) {
+            z = false;
         }
-        b = false;
-        e = false;
-        g = false;
-        c = null;
-        Iterator it = a.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-        a.clear();
+        kze.p(z);
+        this.a = str;
+        this.b = i;
+        this.d = str2;
+        this.c = 0.0d;
     }
 
-    public static boolean b(View view) {
-        if (b) {
-            a.add(view);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return b;
-    }
-
-    public static boolean c(View... viewArr) {
-        Boolean bool = h;
-        if (bool == null) {
-            bool = Boolean.valueOf(xea.o() != 2);
-            h = bool;
-        }
-        if (!bool.booleanValue()) {
+        if (!(obj instanceof ri5)) {
             return false;
         }
-        if (b) {
-            a.addAll(Arrays.asList(viewArr));
-        }
-        return b;
+        ri5 ri5Var = (ri5) obj;
+        return this.b == ri5Var.b && Double.compare(this.c, ri5Var.c) == 0 && this.a.equals(ri5Var.a) && Objects.equals(this.d, ri5Var.d);
     }
 
-    public static boolean d() {
-        return b || e || g;
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.b), Double.valueOf(this.c), this.d);
+    }
+
+    public ri5(String str, double d) {
+        this.a = str;
+        this.b = (byte) 2;
+        this.c = d;
+        this.d = null;
     }
 }

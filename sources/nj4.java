@@ -1,112 +1,29 @@
 // default package
 
-import j$.util.DesugarCollections;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
 import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class nj4 {
-    public static final nj4 a = new nj4();
-    public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
+public final class nj4 extends BroadcastReceiver {
+    public static final AtomicReference b = new AtomicReference();
+    public final Context a;
 
-    public static lj4 a(iaa iaaVar) {
-        Map map = b;
-        map.getClass();
-        Object obj = map.get(iaaVar);
-        if (obj != null) {
-            return (lj4) obj;
-        }
-        xi4.j(iaaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
-        return null;
+    public nj4(Context context) {
+        this.a = context;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x009e  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x005b  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x00ab A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x00a3  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0036  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:19:0x0092 -> B:10:0x0093). Please report as a decompilation issue!!! */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object b(zw2 zw2Var) {
-        mj4 mj4Var;
-        int i;
-        Iterator it;
-        LinkedHashMap linkedHashMap;
-        if (zw2Var instanceof mj4) {
-            mj4Var = (mj4) zw2Var;
-            int i2 = mj4Var.n;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                mj4Var.n = i2 - TLObject.FLAG_31;
-                Object obj = mj4Var.f;
-                i = mj4Var.n;
-                zw2 zw2Var2 = null;
-                byte b2 = 1;
-                if (i != 0) {
-                    ixe.b(obj);
-                    Map map = b;
-                    map.getClass();
-                    LinkedHashMap linkedHashMap2 = new LinkedHashMap(uk6.b(map.size()));
-                    it = map.entrySet().iterator();
-                    linkedHashMap = linkedHashMap2;
-                    if (it.hasNext()) {
-                    }
-                } else {
-                    if (i != 1) {
-                        grb.i("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    Object key = mj4Var.e;
-                    linkedHashMap = mj4Var.d;
-                    iaa iaaVar = mj4Var.c;
-                    it = mj4Var.b;
-                    LinkedHashMap linkedHashMap3 = mj4Var.a;
-                    ixe.b(obj);
-                    iaaVar.getClass();
-                    ty2 ty2Var = a(iaaVar).b;
-                    if (ty2Var == null) {
-                        linkedHashMap.put(key, ty2Var);
-                        linkedHashMap = linkedHashMap3;
-                        if (it.hasNext()) {
-                            return linkedHashMap;
-                        }
-                        Map.Entry entry = (Map.Entry) it.next();
-                        key = entry.getKey();
-                        iaaVar = (iaa) entry.getKey();
-                        gq2 gq2Var = new gq2((lj4) entry.getValue(), (byte) 1);
-                        mj4Var.a = linkedHashMap;
-                        mj4Var.b = it;
-                        mj4Var.c = iaaVar;
-                        mj4Var.d = linkedHashMap;
-                        mj4Var.e = key;
-                        mj4Var.n = 1;
-                        Object c = fud.c(u24.a, new w73(gq2Var, zw2Var2, b2), mj4Var);
-                        vx2 vx2Var = vx2.a;
-                        if (c == vx2Var) {
-                            return vx2Var;
-                        }
-                        linkedHashMap3 = linkedHashMap;
-                        iaaVar.getClass();
-                        ty2 ty2Var2 = a(iaaVar).b;
-                        if (ty2Var2 == null) {
-                            xi4.j(iaaVar, " has not been registered.", "Subscriber ");
-                            return null;
-                        }
-                    }
-                }
+    @Override // android.content.BroadcastReceiver
+    public final void onReceive(Context context, Intent intent) {
+        synchronized (oj4.k) {
+            Iterator it = ((kt) oj4.l.values()).iterator();
+            while (it.hasNext()) {
+                ((oj4) it.next()).e();
             }
         }
-        mj4Var = new mj4(this, zw2Var);
-        Object obj2 = mj4Var.f;
-        i = mj4Var.n;
-        zw2 zw2Var22 = null;
-        byte b22 = 1;
-        if (i != 0) {
-        }
+        this.a.unregisterReceiver(this);
     }
 }

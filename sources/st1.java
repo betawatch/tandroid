@@ -1,69 +1,34 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ThemeActivity;
+import android.app.Activity;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class st1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ju1 b;
+public final class st1 extends qpb {
+    public final /* synthetic */ zv1 L;
 
-    public /* synthetic */ st1(ju1 ju1Var, byte b) {
-        this.a = b;
-        this.b = ju1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public st1(zv1 zv1Var, wqb wqbVar, Activity activity) {
+        super(activity, wqbVar);
+        this.L = zv1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ju1 ju1Var = this.b;
-        switch (b) {
-            case 0:
-                zu1 zu1Var = ju1Var.a;
-                zu1Var.v5 = null;
-                zu1Var.w5 = null;
-                break;
-            case 1:
-                zu1 zu1Var2 = ju1Var.a;
-                new xk8((e) zu1Var2, 8, true).show();
-                zu1Var2.getMessagesController().O3();
-                break;
-            case 2:
-                zu1 zu1Var3 = ju1Var.a;
-                new xk8((e) zu1Var3, 8, true).show();
-                zu1Var3.getMessagesController().O3();
-                break;
-            case 3:
-                zu1 zu1Var4 = ju1Var.a;
-                new xk8((e) zu1Var4, 8, true).show();
-                zu1Var4.getMessagesController().O3();
-                break;
-            case 4:
-                ju1Var.a.presentFragment(new PremiumPreviewFragment(0, "similar_channels"));
-                break;
-            case 5:
-                zu1 zu1Var5 = ju1Var.a;
-                zu1Var5.v5 = null;
-                zu1Var5.w5 = null;
-                break;
-            case 6:
-                ju1Var.a.a0.o1();
-                break;
-            case 7:
-                ju1Var.a.a0.o1();
-                break;
-            case 8:
-                zu1 zu1Var6 = ju1Var.a;
-                ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.V0 = true;
-                zu1Var6.presentFragment(themeActivity);
-                break;
-            default:
-                zu1 zu1Var7 = ju1Var.a;
-                zu1Var7.showDialog(new xk8((e) zu1Var7, 39, false));
-                break;
-        }
+    public final void d() {
+        int i = -(hm.L(16.0f) + getMeasuredHeight());
+        zv1 zv1Var = this.L;
+        setTranslationY((zv1Var.a0.getTop() - zv1Var.m1.getMeasuredHeight()) - ((1.0f - getPrepareProgress()) * (r2 + i)));
+    }
+
+    @Override // qpb, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        d();
+    }
+
+    @Override // qpb, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        d();
     }
 }

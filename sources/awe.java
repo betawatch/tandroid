@@ -1,54 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class awe extends qve {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public final class awe implements et7 {
+    public static final awe a = new awe();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // qve
-    public final void a(ese eseVar, ese eseVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) a5f.l(eseVar2, j);
-        int size = list.size();
-        List list2 = (List) a5f.l(eseVar, j);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof vve ? new gve(size) : ((list2 instanceof p0f) && (list2 instanceof bue)) ? ((bue) list2).zza(size) : new ArrayList(size);
-            a5f.d(j, eseVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                a5f.d(j, eseVar, arrayList2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof l4f) {
-                l4f l4fVar = (l4f) list2;
-                gve gveVar = new gve(l4fVar.a.size() + size);
-                gveVar.addAll(l4fVar);
-                a5f.d(j, eseVar, gveVar);
-                arrayList = gveVar;
-            } else if ((list2 instanceof p0f) && (list2 instanceof bue)) {
-                bue bueVar = (bue) list2;
-                if (!bueVar.zza()) {
-                    list2 = bueVar.zza(list2.size() + size);
-                    a5f.d(j, eseVar, list2);
-                }
-            }
-            list2 = arrayList;
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
+    }
+
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
-        }
-        if (size2 > 0) {
-            list = list2;
-        }
-        a5f.d(j, eseVar, list);
+        throw null;
     }
 }

@@ -1,58 +1,27 @@
 // default package
 
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ox9 {
+    public static final ox9 a;
+    public static final ox9 b;
+    public static final /* synthetic */ ox9[] c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ox9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wx9 b;
-    public final /* synthetic */ long c;
-
-    public /* synthetic */ ox9(wx9 wx9Var, long j, byte b) {
-        this.a = b;
-        this.b = wx9Var;
-        this.c = j;
+    static {
+        ox9 ox9Var = new ox9("LINE", 0);
+        a = ox9Var;
+        ox9 ox9Var2 = new ox9("TAB", 1);
+        b = ox9Var2;
+        c = new ox9[]{ox9Var, ox9Var2};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 2;
-        long j = this.c;
-        byte b3 = 1;
-        wx9 wx9Var = this.b;
-        switch (b) {
-            case 0:
-                zh6 zh6Var = wx9Var.getMessagesController().R;
-                long j2 = this.c;
-                TLRPC.Dialog dialog = (TLRPC.Dialog) zh6Var.f(j2);
-                if (dialog != null) {
-                    dialog.unread_count = 0;
-                    wx9Var.getMessagesController().S.l(dialog.id);
-                }
-                wx9Var.getMessagesStorage().a.c(new ox9(wx9Var, j2, b3));
-                kf7 messagesStorage = wx9Var.getMessagesStorage();
-                messagesStorage.a.c(new id7(messagesStorage, 1, j2, (byte) 0));
-                wx9Var.getNotificationCenter().k(3, new Object[0]);
-                wx9Var.getNotificationCenter().k(42, Long.valueOf(j2), Boolean.FALSE, null);
-                break;
-            case 1:
-                hl.c3(new ox9(wx9Var, j, b2));
-                break;
-            case 2:
-                ip7 notificationsController = wx9Var.getNotificationsController();
-                long j3 = this.c;
-                notificationsController.L(null, j3, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, false);
-                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                longSparseIntArray.put(j3, 0);
-                wx9Var.getNotificationsController().J(longSparseIntArray);
-                break;
-            default:
-                wx9Var.getMessagesController().V(0, j, false);
-                break;
-        }
+    public static ox9 valueOf(String str) {
+        return (ox9) Enum.valueOf(ox9.class, str);
+    }
+
+    public static ox9[] values() {
+        return (ox9[]) c.clone();
     }
 }

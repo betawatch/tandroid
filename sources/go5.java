@@ -1,83 +1,91 @@
 // default package
 
-import java.io.OutputStream;
-import java.util.Arrays;
+import java.io.File;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class go5 extends OutputStream {
-    public byte[] a;
-    public int b;
+public final /* synthetic */ class go5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dp5 b;
+    public final /* synthetic */ String c;
 
-    public go5(int i) {
-        this.a = new byte[i];
+    public /* synthetic */ go5(dp5 dp5Var, String str, byte b) {
+        this.a = b;
+        this.b = dp5Var;
+        this.c = str;
     }
 
-    public final void a(int i) {
-        byte[] bArr = this.a;
-        if (i - bArr.length > 0) {
-            int length = bArr.length << 1;
-            if (length - i < 0) {
-                length = i;
-            }
-            if (length - 2147483639 > 0) {
-                if (i < 0) {
-                    throw new OutOfMemoryError();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        dp5 dp5Var = this.b;
+        switch (b) {
+            case 0:
+                ro5 ro5Var = (ro5) dp5Var.g.get(str);
+                if (ro5Var != null) {
+                    yo5 yo5Var = ro5Var.t;
+                    if (yo5Var != null) {
+                        yo5 yo5Var2 = new yo5(dp5Var, yo5Var.a, yo5Var.c);
+                        ro5Var.t = yo5Var2;
+                        dp5Var.n.add(yo5Var2);
+                    }
+                    dp5Var.Q(false);
+                    break;
                 }
-                length = i > 2147483639 ? Integer.MAX_VALUE : 2147483639;
-            }
-            this.a = Arrays.copyOf(bArr, length);
+                break;
+            case 1:
+                ro5 ro5Var2 = (ro5) dp5Var.g.get(str);
+                if (ro5Var2 != null) {
+                    qo5 qo5Var = ro5Var2.s;
+                    if (qo5Var != null) {
+                        qo5 qo5Var2 = new qo5(dp5Var, qo5Var.a);
+                        ro5Var2.s = qo5Var2;
+                        dp5Var.o.add(qo5Var2);
+                    }
+                    dp5Var.P(false);
+                    break;
+                }
+                break;
+            case 2:
+                ro5 ro5Var3 = (ro5) dp5Var.g.get(str);
+                if (ro5Var3 != null) {
+                    ro5Var3.c(null, null);
+                    break;
+                }
+                break;
+            case 3:
+                dp5Var.w.remove(str);
+                break;
+            default:
+                String x = dp5.x(str, "jpg");
+                String str2 = Utilities.a(str) + "." + x;
+                File file = new File(ad4.z(4), str2);
+                if (!file.exists()) {
+                    ep5 g = ep5.g(str);
+                    ro5 ro5Var4 = new ro5(dp5Var);
+                    ro5Var4.m = 1;
+                    ro5Var4.d = Utilities.a(str);
+                    ro5Var4.f = null;
+                    ro5Var4.i = g;
+                    ro5Var4.g = x;
+                    ro5Var4.j = null;
+                    byte b2 = g.p;
+                    if (b2 != 0) {
+                        ro5Var4.l = b2;
+                    }
+                    ro5Var4.e = str2;
+                    dp5Var.g.put(str2, ro5Var4);
+                    ro5Var4.q = new File(ad4.z(4), te4.o(Utilities.a(g.g), "_temp.jpg"));
+                    ro5Var4.p = file;
+                    qo5 qo5Var3 = new qo5(dp5Var, ro5Var4);
+                    ro5Var4.s = qo5Var3;
+                    dp5Var.o.add(qo5Var3);
+                    dp5Var.P(false);
+                    break;
+                }
+                break;
         }
-    }
-
-    public final synchronized void b() {
-        this.b = 0;
-    }
-
-    public final void c(int i) {
-        a(this.b + 4);
-        byte[] bArr = this.a;
-        int i2 = this.b;
-        bArr[i2] = (byte) (i >>> 24);
-        bArr[i2 + 1] = (byte) (i >>> 16);
-        bArr[i2 + 2] = (byte) (i >>> 8);
-        bArr[i2 + 3] = (byte) i;
-        this.b = i2 + 4;
-    }
-
-    public final void d(long j) {
-        a(this.b + 8);
-        byte[] bArr = this.a;
-        int i = this.b;
-        bArr[i] = (byte) (j >>> 56);
-        bArr[i + 1] = (byte) (j >>> 48);
-        bArr[i + 2] = (byte) (j >>> 40);
-        bArr[i + 3] = (byte) (j >>> 32);
-        bArr[i + 4] = (byte) (j >>> 24);
-        bArr[i + 5] = (byte) (j >>> 16);
-        bArr[i + 6] = (byte) (j >>> 8);
-        bArr[i + 7] = (byte) j;
-        this.b = i + 8;
-    }
-
-    @Override // java.io.OutputStream
-    public final synchronized void write(byte[] bArr, int i, int i2) {
-        if (i >= 0) {
-            if (i <= bArr.length && i2 >= 0 && (i + i2) - bArr.length <= 0) {
-                a(this.b + i2);
-                System.arraycopy(bArr, i, this.a, this.b, i2);
-                this.b += i2;
-            }
-        }
-        throw new IndexOutOfBoundsException();
-    }
-
-    @Override // java.io.OutputStream
-    public final synchronized void write(int i) {
-        a(this.b + 1);
-        byte[] bArr = this.a;
-        int i2 = this.b;
-        bArr[i2] = (byte) i;
-        this.b = i2 + 1;
     }
 }

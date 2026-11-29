@@ -1,27 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ia2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ja2 b;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-    public /* synthetic */ ia2(ja2 ja2Var, byte b) {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ia2 extends ClickableSpan {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ ia2(byte b) {
         this.a = b;
-        this.b = ja2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ja2 ja2Var = this.b;
-        switch (b) {
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        switch (this.a) {
             case 0:
-                ja2Var.y.d.Q = false;
-                break;
-            default:
-                ja2Var.y.d.Q = false;
+                m11.u(view.getContext(), "https://t.me/BotFather");
                 break;
         }
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            default:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(-1);
+                break;
+        }
+    }
+
+    private final void a(View view) {
     }
 }

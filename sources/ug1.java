@@ -1,102 +1,88 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ug1 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pcc b;
+public abstract class ug1 extends rpa {
+    public final /* synthetic */ wg1 m0;
 
-    public /* synthetic */ ug1(pcc pccVar, byte b) {
-        this.a = b;
-        this.b = pccVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ug1(wg1 wg1Var, Context context) {
+        super(context, null);
+        this.m0 = wg1Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final pcc pccVar = this.b;
-        switch (b) {
-            case 0:
-                hl.c3(new vg1(tLObject, pccVar, tL_error));
-                break;
-            case 1:
-                pccVar.a(tLObject instanceof TLRPC.TL_channels_channelParticipant ? ((TLRPC.TL_channels_channelParticipant) tLObject).participant : null);
-                break;
-            case 2:
-                final byte b2 = 0;
-                hl.c3(new Runnable() { // from class: swa
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        boolean z;
-                        byte b3 = b2;
-                        pcc pccVar2 = pccVar;
-                        TLObject tLObject2 = tLObject;
-                        switch (b3) {
-                            case 0:
-                                if (!(tLObject2 instanceof TL_account.paidMessagesRevenue)) {
-                                    pccVar2.a(0L);
-                                    break;
-                                } else {
-                                    pccVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
-                                    break;
-                                }
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    z = true;
-                                    ls6.d0(yac.t0).L1(tL_messages_stickerSet, true);
-                                    if (!ls6.d0(yac.t0).D0(tL_messages_stickerSet.set.id, true)) {
-                                        ls6.d0(yac.t0).h2(null, tL_messages_stickerSet, 2, null, false, false);
-                                    }
-                                } else {
-                                    z = false;
-                                }
-                                pccVar2.a(Boolean.valueOf(z));
-                                break;
-                        }
+    public final void X(Canvas canvas, RectF rectF) {
+        boolean z;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        wg1 wg1Var = this.m0;
+        if (wg1Var.w.b1()) {
+            canvas.save();
+            canvas.clipRect(rectF);
+            drawChild(canvas, wg1Var.w, uptimeMillis);
+            canvas.restore();
+            return;
+        }
+        canvas.save();
+        canvas.clipRect(rectF);
+        canvas.translate(0.0f, wg1Var.w.getY());
+        wg1Var.w.getClass();
+        int i = 0;
+        while (true) {
+            int childCount = wg1Var.w.getChildCount();
+            fv fvVar = wg1Var.w;
+            if (i >= childCount) {
+                fvVar.getClass();
+                canvas.restore();
+                return;
+            }
+            View childAt = fvVar.getChildAt(i);
+            RectF rectF2 = wg1Var.Q0;
+            if (rectF == null || wg1Var.w == null || childAt == null) {
+                z = false;
+            } else {
+                rectF2.set(childAt.getX(), wg1Var.w.getY() + childAt.getY(), childAt.getX() + childAt.getWidth(), wg1Var.w.getY() + childAt.getY() + childAt.getHeight());
+                z = !rectF2.intersect(rectF);
+            }
+            if (!z) {
+                if (childAt instanceof bd2) {
+                    canvas.save();
+                    canvas.translate(childAt.getX(), childAt.getY());
+                    bd2 bd2Var = (bd2) childAt;
+                    if (bd2Var.L0()) {
+                        canvas.save();
+                        canvas.translate(0.0f, bd2Var.W);
+                        bd2Var.M0(canvas, true, false);
+                        canvas.restore();
                     }
-                });
-                break;
-            default:
-                final byte b3 = 1;
-                hl.c3(new Runnable() { // from class: swa
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        boolean z;
-                        byte b32 = b3;
-                        pcc pccVar2 = pccVar;
-                        TLObject tLObject2 = tLObject;
-                        switch (b32) {
-                            case 0:
-                                if (!(tLObject2 instanceof TL_account.paidMessagesRevenue)) {
-                                    pccVar2.a(0L);
-                                    break;
-                                } else {
-                                    pccVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
-                                    break;
-                                }
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    z = true;
-                                    ls6.d0(yac.t0).L1(tL_messages_stickerSet, true);
-                                    if (!ls6.d0(yac.t0).D0(tL_messages_stickerSet.set.id, true)) {
-                                        ls6.d0(yac.t0).h2(null, tL_messages_stickerSet, 2, null, false, false);
-                                    }
-                                } else {
-                                    z = false;
-                                }
-                                pccVar2.a(Boolean.valueOf(z));
-                                break;
-                        }
+                    canvas.restore();
+                    wg1Var.w.drawChild(canvas, childAt, uptimeMillis);
+                    if (bd2Var.l2()) {
+                        canvas.save();
+                        canvas.translate(bd2Var.getX(), bd2Var.getY());
+                        bd2Var.i1(canvas);
+                        canvas.restore();
                     }
-                });
-                break;
+                } else {
+                    boolean z2 = childAt instanceof dm1;
+                    fv fvVar2 = wg1Var.w;
+                    if (z2) {
+                        fvVar2.drawChild(canvas, childAt, uptimeMillis);
+                        canvas.save();
+                        canvas.translate(childAt.getX(), childAt.getY());
+                        ((dm1) childAt).K(canvas);
+                        canvas.restore();
+                    } else {
+                        fvVar2.drawChild(canvas, childAt, uptimeMillis);
+                    }
+                }
+            }
+            i++;
         }
     }
 }

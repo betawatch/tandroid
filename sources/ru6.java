@@ -1,68 +1,12 @@
 // default package
 
-import android.view.animation.Animation;
-import androidx.mediarouter.app.OverlayListView;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ru6 implements Animation.AnimationListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bv6 b;
-
-    public /* synthetic */ ru6(bv6 bv6Var, byte b) {
-        this.a = b;
-        this.b = bv6Var;
-    }
-
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationEnd(Animation animation) {
-        switch (this.a) {
-            case 0:
-                this.b.j(true);
-                break;
-        }
-    }
-
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationRepeat(Animation animation) {
-        byte b = this.a;
-    }
-
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationStart(Animation animation) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                bv6 bv6Var = this.b;
-                OverlayListView overlayListView = bv6Var.V;
-                ArrayList arrayList = overlayListView.a;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    nu7 nu7Var = (nu7) obj;
-                    if (!nu7Var.j) {
-                        nu7Var.i = overlayListView.getDrawingTime();
-                        nu7Var.j = true;
-                    }
-                }
-                bv6Var.V.postDelayed(bv6Var.F0, bv6Var.y0);
-                break;
-        }
-    }
-
-    private final void a(Animation animation) {
-    }
-
-    private final void b(Animation animation) {
-    }
-
-    private final void c(Animation animation) {
-    }
-
-    private final void d(Animation animation) {
-    }
+public final class ru6 {
+    public long a;
+    public long b = Long.MIN_VALUE;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
 }

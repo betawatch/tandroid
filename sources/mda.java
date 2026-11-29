@@ -1,85 +1,34 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class mda extends d79 {
-    public final /* synthetic */ byte f3;
-    public final /* synthetic */ kea g3;
+public final class mda extends UndoView {
+    public final /* synthetic */ SessionsActivity k0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mda(kea keaVar, Context context, vnb vnbVar, byte b) {
-        super(context, vnbVar);
-        this.f3 = b;
-        this.g3 = keaVar;
+    public mda(SessionsActivity sessionsActivity, Context context) {
+        super(context);
+        this.k0 = sessionsActivity;
     }
 
-    @Override // d79
-    public final boolean G0(float f) {
-        byte b = this.f3;
-        float f2 = 58.0f;
-        kea keaVar = this.g3;
-        switch (b) {
-            case 0:
-                if (keaVar.c2 && keaVar.j2[1] != null) {
-                    f2 = 111.0f;
-                }
-                if (f >= hl.L(f2) + keaVar.B2.b) {
-                    break;
-                }
-                break;
-            default:
-                if (keaVar.c2 && keaVar.j2[1] != null) {
-                    f2 = 111.0f;
-                }
-                if (f >= hl.L(f2) + keaVar.B2.b) {
-                    break;
-                }
-                break;
+    @Override // org.telegram.ui.Components.UndoView
+    public final void d(int i, boolean z) {
+        int i2;
+        if (!z && getCurrentInfoObject() != null) {
+            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
+            TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
+            resetauthorization.hash = tL_authorization.hash;
+            i2 = ((e) this.k0).currentAccount;
+            ConnectionsManager.getInstance(i2).sendRequest(resetauthorization, new un7(this, tL_authorization, (byte) 22));
         }
-        return true;
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        byte b = this.f3;
-        float f = 58.0f;
-        kea keaVar = this.g3;
-        switch (b) {
-            case 0:
-                d79 d79Var = keaVar.z1;
-                if (d79Var.getVisibility() != 8) {
-                    canvas.save();
-                    int i = keaVar.k2;
-                    if (keaVar.c2 && keaVar.j2[1] != null) {
-                        f = 111.0f;
-                    }
-                    canvas.clipRect(0, hl.L(f) + i, getWidth(), getHeight());
-                }
-                super.draw(canvas);
-                if (d79Var.getVisibility() != 8) {
-                    canvas.restore();
-                    break;
-                }
-                break;
-            default:
-                d79 d79Var2 = keaVar.z1;
-                if (d79Var2.getVisibility() != 8) {
-                    canvas.save();
-                    int i2 = keaVar.k2;
-                    if (keaVar.c2 && keaVar.j2[1] != null) {
-                        f = 111.0f;
-                    }
-                    canvas.clipRect(0, hl.L(f) + i2, getWidth(), getHeight());
-                }
-                super.draw(canvas);
-                if (d79Var2.getVisibility() != 8) {
-                    canvas.restore();
-                    break;
-                }
-                break;
-        }
+        super.d(i, z);
     }
 }

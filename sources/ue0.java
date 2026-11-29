@@ -1,30 +1,44 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.Bitmap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ue0 extends c4 {
-    public static final Parcelable.Creator<ue0> CREATOR = new ime((byte) 2);
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ue0 implements xe0 {
+    public final /* synthetic */ ye0 a;
+    public final /* synthetic */ vvd[] b;
+    public final /* synthetic */ Runnable[] c;
+    public final /* synthetic */ gt5[] d;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.l(parcel, 2, this.a);
-        bye.l(parcel, 3, this.b);
-        bye.l(parcel, 4, this.c);
-        bye.l(parcel, 5, this.d);
-        bye.l(parcel, 6, this.e);
-        bye.l(parcel, 7, this.f);
-        bye.l(parcel, 8, this.h);
-        bye.s(parcel, r);
+    public /* synthetic */ ue0(ye0 ye0Var, vvd[] vvdVarArr, Runnable[] runnableArr, gt5[] gt5VarArr) {
+        this.a = ye0Var;
+        this.b = vvdVarArr;
+        this.c = runnableArr;
+        this.d = gt5VarArr;
+    }
+
+    @Override // xe0
+    public final void dispose() {
+        ye0 ye0Var = this.a;
+        vvd[] vvdVarArr = this.b;
+        Runnable[] runnableArr = this.c;
+        gt5[] gt5VarArr = this.d;
+        vvdVarArr[0] = null;
+        if (ye0Var.e.contains(runnableArr)) {
+            aq3 aq3Var = Utilities.e;
+            aq3Var.getClass();
+            for (Runnable runnable : runnableArr) {
+                aq3Var.a(runnable);
+            }
+            ye0Var.e.remove(runnableArr);
+        }
+        for (gt5 gt5Var : gt5VarArr) {
+            Bitmap bitmap = (Bitmap) ye0Var.b.remove(gt5Var);
+            ye0Var.c.remove(gt5Var);
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
+        }
     }
 }

@@ -1,17 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class a69 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
 
-    public a69(float f, float f2, float f3, float f4) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class a69 extends LinearLayout {
+    public boolean a;
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        w59 w59Var = null;
+        if (this.a) {
+            i3 = 0;
+        } else {
+            i3 = 0;
+            for (int i4 = 0; i4 < getChildCount(); i4++) {
+                if (getChildAt(i4) instanceof e69) {
+                    w59Var = ((e69) getChildAt(i4)).e;
+                    if (w59Var.getAdapter().b() == w59Var.getChildCount()) {
+                        int childCount = w59Var.getChildCount();
+                        for (int i5 = 0; i5 < childCount; i5++) {
+                            w59Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), 0), i2);
+                            if (w59Var.getChildAt(i5).getMeasuredWidth() > i3) {
+                                i3 = w59Var.getChildAt(i5).getMeasuredWidth();
+                            }
+                        }
+                        i3 += hm.L(16.0f);
+                    }
+                }
+            }
+        }
+        int size = View.MeasureSpec.getSize(i);
+        if (size < hm.L(240.0f)) {
+            size = hm.L(240.0f);
+        }
+        if (size > hm.L(280.0f)) {
+            size = hm.L(280.0f);
+        }
+        if (size < 0) {
+            size = 0;
+        }
+        if (i3 == 0 || i3 >= size) {
+            i3 = size;
+        }
+        if (w59Var != null) {
+            for (int i6 = 0; i6 < w59Var.getChildCount(); i6++) {
+                w59Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
+            }
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
     }
 }

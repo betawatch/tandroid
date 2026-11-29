@@ -1,95 +1,37 @@
 // default package
 
 import android.content.Context;
-import android.media.AudioManager;
-import android.os.Handler;
-import android.os.Looper;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class d00 {
-    public final mfb a;
-    public final Handler b;
-    public c74 c;
-    public oz d;
-    public byte f;
-    public g00 h;
-    public float g = 1.0f;
-    public byte e = 0;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class d00 extends d6 {
+    public final /* synthetic */ TL_stars.StarGift a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ wqb c;
 
-    public d00(Context context, Looper looper, c74 c74Var) {
-        this.a = nze.a(new b00(context, (byte) 0));
-        this.c = c74Var;
-        this.b = new Handler(looper);
+    public d00(wqb wqbVar, Context context, TL_stars.StarGift starGift) {
+        this.a = starGift;
+        this.b = context;
+        this.c = wqbVar;
     }
 
-    public final void a() {
-        byte b = this.e;
-        if (b == 1 || b == 0 || this.h == null) {
+    @Override // d6
+    public final void b(int i) {
+        Context context = this.b;
+        TL_stars.StarGift starGift = this.a;
+        if (i != 3 && i != 2) {
+            if (i == 4) {
+                e00.c1(this.c, context, starGift);
+                return;
+            }
             return;
         }
-        j00.a((AudioManager) this.a.get(), this.h);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b(int i) {
-        if (this.e != i) {
-            this.e = i;
-            float f = i == 4 ? 0.2f : 1.0f;
-            if (this.g != f) {
-                this.g = f;
-                c74 c74Var = this.c;
-                if (c74Var != null) {
-                    c74Var.h.h(34);
-                }
-            }
-        }
-    }
-
-    public final int c(int i, boolean z) {
-        byte b;
-        e00 e00Var;
-        byte b2 = 0;
-        if (i == 1 || (b = this.f) != 1) {
-            a();
-            b(0);
-            return 1;
-        }
-        byte b3 = this.e;
-        if (z) {
-            if (b3 != 2) {
-                g00 g00Var = this.h;
-                if (g00Var == null) {
-                    if (g00Var == null) {
-                        e00Var = new e00();
-                        oz ozVar = oz.i;
-                        e00Var.a = b;
-                    } else {
-                        e00 e00Var2 = new e00();
-                        e00Var2.a = g00Var.a;
-                        e00Var = e00Var2;
-                    }
-                    oz ozVar2 = this.d;
-                    boolean z2 = ozVar2 != null && ozVar2.a == 1;
-                    ozVar2.getClass();
-                    this.h = new g00(e00Var.a, new a00(this, b2), this.b, ozVar2, z2, true);
-                }
-                int i2 = j00.i((AudioManager) this.a.get(), this.h);
-                if (i2 == 1 || i2 == 2) {
-                    b(2);
-                    return 1;
-                }
-                b(1);
-                return -1;
-            }
+        String str = ye7.t1(aec.t0).N2 + "/auction/" + starGift.auction_slug;
+        if (i == 3) {
+            hm.g(str);
         } else {
-            if (b3 == 1) {
-                return -1;
-            }
-            if (b3 == 3) {
-                return 0;
-            }
+            dha.H0(context, null, str, false, str).show();
         }
-        return 1;
     }
 }

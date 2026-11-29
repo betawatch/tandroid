@@ -1,30 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.app.Activity;
+import android.content.Context;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ve implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pcc b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ ie b;
+    public final /* synthetic */ Context c;
 
-    public /* synthetic */ ve(pcc pccVar, long j, byte b) {
-        this.a = b;
-        this.b = pccVar;
-        this.c = j;
+    public /* synthetic */ ve(ie ieVar, Context context) {
+        this.a = (byte) 2;
+        this.c = context;
+        this.b = ieVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        long j = this.c;
-        pcc pccVar = this.b;
+        ie ieVar = this.b;
+        Context context = this.c;
         switch (b) {
             case 0:
-                pccVar.a(Long.valueOf(j));
+                if (ieVar != null) {
+                    ieVar.dismiss();
+                }
+                m11.u(context, nd6.M0(2131752844, null));
+                break;
+            case 1:
+                if (ieVar != null) {
+                    ieVar.dismiss();
+                }
+                m11.u(context, nd6.M0(2131752844, null));
                 break;
             default:
-                pccVar.a(Long.valueOf(j));
+                if (!((Activity) context).isFinishing()) {
+                    try {
+                        ieVar.dismiss();
+                        break;
+                    } catch (Exception e) {
+                        fd4.g(e, true);
+                    }
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ ve(ie ieVar, Context context, byte b) {
+        this.a = b;
+        this.b = ieVar;
+        this.c = context;
     }
 }

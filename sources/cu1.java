@@ -1,133 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class cu1 extends l01 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ jf0 e;
-    public final /* synthetic */ Object f;
+public final class cu1 extends if8 {
+    public final /* synthetic */ s67 a;
+    public final /* synthetic */ lq6 b;
+    public final /* synthetic */ du1 c;
 
-    public /* synthetic */ cu1(Object obj, jf0 jf0Var, byte b) {
-        this.d = b;
-        this.f = obj;
-        this.e = jf0Var;
+    public cu1(du1 du1Var, s67 s67Var, lq6 lq6Var) {
+        this.c = du1Var;
+        this.a = s67Var;
+        this.b = lq6Var;
     }
 
-    @Override // l01
-    public final void c(boolean z) {
-        byte b = this.d;
-        byte b2 = 7;
-        Object obj = this.f;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    hl.d3(new zo1(((ju1) obj).a, b2), 250L);
-                    break;
-                }
-                break;
-            case 1:
-                if (!z) {
-                    hl.d3(new zo1(((ju1) obj).a, b2), 250L);
-                    break;
-                }
-                break;
-            case 2:
-                if (!z) {
-                    hl.d3(new zo1(((ju1) obj).a, b2), 250L);
-                    break;
-                }
-                break;
-            case 3:
-                if (!z) {
-                    hl.d3(new zo1(((ju1) obj).a, b2), 250L);
-                    break;
-                }
-                break;
-            case 4:
-                if (!z) {
-                    hl.d3(new zo1(((ju1) obj).a, b2), 250L);
-                    break;
-                }
-                break;
-            case 5:
-                if (!z) {
-                    hl.d3(new zo1(((ju1) obj).a, b2), 250L);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    hl.d3(new jj1(this, (dl1) this.e, (byte) 21), 250L);
-                    break;
-                }
-                break;
+    @Override // if8, of8
+    public final void L(int i, qhc qhcVar, boolean z, int i2, int i3, boolean z2) {
+        iu1 iu1Var = this.c.a;
+        s67 s67Var = this.a;
+        s67Var.q = true;
+        lq6 lq6Var = this.b;
+        if (lq6Var.h != null || lq6Var.b) {
+            zv1 zv1Var = iu1Var.R;
+            bu1 bu1Var = new bu1(s67Var, (byte) 0);
+            qm5 parentLayout = zv1Var.getParentLayout();
+            int currentAccount = zv1Var.getCurrentAccount();
+            up5 up5Var = new up5(0, true, true);
+            up5Var.a = zv1Var;
+            up5Var.s(lq6Var);
+            up5Var.b = new ao(currentAccount, bu1Var, parentLayout, up5Var);
+            return;
         }
+        TLRPC.TL_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLRPC.TL_photos_updateProfilePhoto();
+        TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+        tL_photos_updateProfilePhoto.id = tL_inputPhoto;
+        TLRPC.Photo photo = s67Var.k.action.photo;
+        tL_inputPhoto.id = photo.id;
+        tL_inputPhoto.access_hash = photo.access_hash;
+        tL_inputPhoto.file_reference = photo.file_reference;
+        iu1Var.R.getConnectionsManager().sendRequest(tL_photos_updateProfilePhoto, new qm(this, s67Var, (byte) 17));
     }
 
-    @Override // l01
-    public final void d() {
-        byte b = this.d;
-        jf0 jf0Var = this.e;
-        Object obj = this.f;
-        switch (b) {
-            case 0:
-                zu1 zu1Var = ((ju1) obj).a;
-                wb2 wb2Var = (wb2) jf0Var;
-                zu1Var.lc = wb2Var.getMessageObject().e1();
-                zu1Var.mc = 2;
-                zu1Var.nc = null;
-                wb2Var.invalidate();
-                break;
-            case 1:
-                zu1 zu1Var2 = ((ju1) obj).a;
-                wb2 wb2Var2 = (wb2) jf0Var;
-                zu1Var2.lc = wb2Var2.getMessageObject().e1();
-                zu1Var2.mc = 2;
-                zu1Var2.nc = null;
-                wb2Var2.invalidate();
-                break;
-            case 2:
-                zu1 zu1Var3 = ((ju1) obj).a;
-                wb2 wb2Var3 = (wb2) jf0Var;
-                zu1Var3.lc = wb2Var3.getMessageObject().e1();
-                zu1Var3.mc = 2;
-                zu1Var3.nc = null;
-                wb2Var3.invalidate();
-                break;
-            case 3:
-                zu1 zu1Var4 = ((ju1) obj).a;
-                wb2 wb2Var4 = (wb2) jf0Var;
-                zu1Var4.lc = wb2Var4.getMessageObject().e1();
-                zu1Var4.mc = 2;
-                zu1Var4.nc = null;
-                wb2Var4.invalidate();
-                break;
-            case 4:
-                zu1 zu1Var5 = ((ju1) obj).a;
-                wb2 wb2Var5 = (wb2) jf0Var;
-                zu1Var5.lc = wb2Var5.getMessageObject().e1();
-                zu1Var5.mc = 2;
-                zu1Var5.nc = null;
-                wb2Var5.invalidate();
-                break;
-            case 5:
-                zu1 zu1Var6 = ((ju1) obj).a;
-                wb2 wb2Var6 = (wb2) jf0Var;
-                zu1Var6.lc = wb2Var6.getMessageObject().e1();
-                zu1Var6.mc = 2;
-                zu1Var6.nc = null;
-                wb2Var6.invalidate();
-                break;
-            default:
-                it1 it1Var = ((dt1) obj).a;
-                dl1 dl1Var = (dl1) jf0Var;
-                it1Var.R.lc = dl1Var.getMessageObject().e1();
-                zu1 zu1Var7 = it1Var.R;
-                zu1Var7.mc = 4;
-                zu1Var7.nc = null;
-                dl1Var.getMessageObject().r = true;
-                dl1Var.invalidate();
-                break;
-        }
+    @Override // if8, of8
+    public final pf8 M(s67 s67Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.a.R.eb.M(this.a, fileLocation, i, z, false);
     }
 }

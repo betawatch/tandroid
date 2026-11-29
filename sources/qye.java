@@ -1,65 +1,82 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.SortedSet;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class qye {
-    public static boolean a(Set set, Object obj) {
-        if (set == obj) {
-            return true;
-        }
-        if (!(obj instanceof Set)) {
+    public static boolean a(int i, CharSequence charSequence) {
+        if (i >= charSequence.length()) {
             return false;
         }
-        Set set2 = (Set) obj;
-        try {
-            if (set.size() == set2.size()) {
-                return set.containsAll(set2);
+        char charAt = charSequence.charAt(i);
+        switch (charAt) {
+            case '!':
+            case '\"':
+            case '#':
+            case '$':
+            case '%':
+            case '&':
+            case '\'':
+            case '(':
+            case ')':
+            case '*':
+            case '+':
+            case ',':
+            case '-':
+            case '.':
+            case '/':
+                return true;
+            default:
+                switch (charAt) {
+                    case op7.u0 /* 58 */:
+                    case op7.v0 /* 59 */:
+                    case op7.w0 /* 60 */:
+                    case op7.x0 /* 61 */:
+                    case op7.y0 /* 62 */:
+                    case op7.z0 /* 63 */:
+                    case '@':
+                        return true;
+                    default:
+                        switch (charAt) {
+                            case op7.b1 /* 91 */:
+                            case op7.c1 /* 92 */:
+                            case op7.d1 /* 93 */:
+                            case op7.e1 /* 94 */:
+                            case op7.f1 /* 95 */:
+                            case '`':
+                                return true;
+                            default:
+                                switch (charAt) {
+                                    case op7.G1 /* 123 */:
+                                    case op7.H1 /* 124 */:
+                                    case op7.I1 /* 125 */:
+                                    case op7.J1 /* 126 */:
+                                        return true;
+                                    default:
+                                        return false;
+                                }
+                        }
+                }
+        }
+    }
+
+    public static int b(char c, String str, int i, int i2) {
+        while (i < i2) {
+            if (str.charAt(i) != c) {
+                return i;
             }
-            return false;
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
+            i++;
         }
+        return i2;
     }
 
-    public static dba b(Set set, pj8 pj8Var) {
-        if (set instanceof SortedSet) {
-            Set set2 = (SortedSet) set;
-            if (!(set2 instanceof dba)) {
-                return new eba(set2, pj8Var);
+    public static int c(int i, int i2, CharSequence charSequence) {
+        while (i < i2) {
+            char charAt = charSequence.charAt(i);
+            if (charAt != '\t' && charAt != ' ') {
+                return i;
             }
-            dba dbaVar = (dba) set2;
-            pj8 pj8Var2 = dbaVar.b;
-            pj8Var2.getClass();
-            return new eba((SortedSet) dbaVar.a, new qj8(Arrays.asList(pj8Var2, pj8Var)));
+            i++;
         }
-        if (!(set instanceof dba)) {
-            set.getClass();
-            return new dba(set, pj8Var);
-        }
-        dba dbaVar2 = (dba) set;
-        pj8 pj8Var3 = dbaVar2.b;
-        pj8Var3.getClass();
-        return new dba(dbaVar2.a, new qj8(Arrays.asList(pj8Var3, pj8Var)));
-    }
-
-    public static int c(Set set) {
-        Iterator it = set.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i = ~(~(i + (next != null ? next.hashCode() : 0)));
-        }
-        return i;
-    }
-
-    public static cba d(bp5 bp5Var, bp5 bp5Var2) {
-        yve.l(bp5Var, "set1");
-        yve.l(bp5Var2, "set2");
-        return new cba(bp5Var, bp5Var2);
+        return i2;
     }
 }

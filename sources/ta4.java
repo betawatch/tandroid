@@ -1,186 +1,94 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.Map;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ta4 {
-    public static final /* synthetic */ int c = 0;
-    public final ona a = ona.g();
-    public boolean b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ta4 extends ViewGroup implements kp7 {
+    public static final /* synthetic */ int e = 0;
+    public final wqb a;
+    public final TextView b;
+    public final int c;
+    public ArrayList d;
 
-    static {
-        new ta4(0);
+    public ta4(int i, wqb wqbVar, Context context) {
+        super(context);
+        this.a = wqbVar;
+        this.c = i;
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setText(nd6.M0(2131747957, null));
+        textView.setTextSize(13.0f);
+        textView.setTypeface(hm.o());
+        textView.setIncludeFontPadding(false);
+        asb.X(textView, brb.G6, wqbVar);
+        addView(textView);
     }
 
-    public ta4(int i) {
-        a();
-        a();
-    }
-
-    public static void b(xk2 xk2Var, a3d a3dVar, int i, Object obj) {
-        if (a3dVar == a3d.d) {
-            xk2Var.A(i, 3);
-            ((p3) obj).b(xk2Var);
-            xk2Var.A(i, 4);
-        }
-        xk2Var.A(i, a3dVar.b);
-        switch (a3dVar.ordinal()) {
-            case 0:
-                xk2Var.t(Double.doubleToRawLongBits(((Double) obj).doubleValue()));
-                break;
-            case 1:
-                xk2Var.r(Float.floatToRawIntBits(((Float) obj).floatValue()));
-                break;
-            case 2:
-                xk2Var.E(((Long) obj).longValue());
-                break;
-            case 3:
-                xk2Var.E(((Long) obj).longValue());
-                break;
-            case 4:
-                xk2Var.v(((Integer) obj).intValue());
-                break;
-            case 5:
-                xk2Var.t(((Long) obj).longValue());
-                break;
-            case 6:
-                xk2Var.r(((Integer) obj).intValue());
-                break;
-            case 7:
-                xk2Var.l(((Boolean) obj).booleanValue() ? (byte) 1 : (byte) 0);
-                break;
-            case 8:
-                if (!(obj instanceof n51)) {
-                    xk2Var.z((String) obj);
-                    break;
-                } else {
-                    xk2Var.p((n51) obj);
-                    break;
-                }
-            case 9:
-                ((p3) obj).b(xk2Var);
-                break;
-            case 10:
-                p3 p3Var = (p3) obj;
-                xk2Var.C(((ju4) p3Var).a(null));
-                p3Var.b(xk2Var);
-                break;
-            case 11:
-                if (!(obj instanceof n51)) {
-                    byte[] bArr = (byte[]) obj;
-                    int length = bArr.length;
-                    xk2Var.C(length);
-                    xk2Var.m(bArr, 0, length);
-                    break;
-                } else {
-                    xk2Var.p((n51) obj);
-                    break;
-                }
-            case 12:
-                xk2Var.C(((Integer) obj).intValue());
-                break;
-            case 13:
-                xk2Var.v(((Integer) obj).intValue());
-                break;
-            case 14:
-                xk2Var.r(((Integer) obj).intValue());
-                break;
-            case 15:
-                xk2Var.t(((Long) obj).longValue());
-                break;
-            case 16:
-                int intValue = ((Integer) obj).intValue();
-                xk2Var.C((intValue << 1) ^ (intValue >> 31));
-                break;
-            case 17:
-                long longValue = ((Long) obj).longValue();
-                xk2Var.E((longValue << 1) ^ (longValue >> 63));
-                break;
+    @Override // kp7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        for (int i3 = 1; i3 < getChildCount(); i3++) {
+            getChildAt(i3).invalidate();
         }
     }
 
-    public final void a() {
-        if (this.b) {
-            return;
-        }
-        ona onaVar = this.a;
-        int size = onaVar.a.size();
-        for (int i = 0; i < size; i++) {
-            Map.Entry d = onaVar.d(i);
-            if (d.getValue() instanceof ju4) {
-                ju4 ju4Var = (ju4) d.getValue();
-                ju4Var.getClass();
-                ow8 ow8Var = ow8.c;
-                ow8Var.getClass();
-                ow8Var.a(ju4Var.getClass()).c(ju4Var);
-                ju4Var.h();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        op7.e().b(this, op7.l4);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        op7.e().n(this, op7.l4);
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.drawLine(hm.L(14.0f), getHeight() - 1, getWidth() - hm.L(14.0f), getHeight() - 1, brb.j0);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.b.layout(hm.L(14.0f), hm.L(10.0f), getWidth() - hm.L(14.0f), hm.L(24.0f));
+        int L = hm.L(14.0f);
+        int L2 = hm.L(32.0f);
+        for (int i5 = 1; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (L > hm.L(14.0f) && childAt.getMeasuredWidth() + L > getWidth() - hm.L(14.0f)) {
+                L = hm.L(14.0f);
+                L2 = hm.L(34.0f) + L2;
             }
+            int width = nd6.a0 ? (getWidth() - L) - childAt.getMeasuredWidth() : L;
+            childAt.layout(width, L2, childAt.getMeasuredWidth() + width, hm.L(28.0f) + L2);
+            L = mk9.w(5.0f, childAt.getMeasuredWidth(), L);
         }
-        if (!onaVar.c) {
-            if (onaVar.a.size() > 0) {
-                onaVar.d(0).getKey().getClass();
-                grb.o();
-                return;
-            } else {
-                Iterator it = onaVar.e().iterator();
-                if (it.hasNext()) {
-                    ((Map.Entry) it.next()).getKey().getClass();
-                    grb.o();
-                    return;
-                }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int L = size - hm.L(28.0f);
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(L, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(14.0f), TLObject.FLAG_30));
+        int L2 = hm.L(32.0f);
+        int i3 = 0;
+        for (int i4 = 1; i4 < getChildCount(); i4++) {
+            View childAt = getChildAt(i4);
+            childAt.measure(View.MeasureSpec.makeMeasureSpec(L, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hm.L(28.0f), TLObject.FLAG_30));
+            if (i3 > 0 && childAt.getMeasuredWidth() + i3 > L) {
+                L2 = hm.L(34.0f) + L2;
+                i3 = 0;
             }
+            i3 = mk9.w(5.0f, childAt.getMeasuredWidth(), i3);
         }
-        if (!onaVar.c) {
-            onaVar.b = onaVar.b.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(onaVar.b);
-            onaVar.e = onaVar.e.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(onaVar.e);
-            onaVar.c = true;
-        }
-        this.b = true;
-    }
-
-    public final Object clone() {
-        ta4 ta4Var = new ta4();
-        ona onaVar = this.a;
-        if (onaVar.a.size() > 0) {
-            Map.Entry d = onaVar.d(0);
-            if (d.getKey() != null) {
-                grb.o();
-                return null;
-            }
-            d.getValue();
-            throw null;
-        }
-        Iterator it = onaVar.e().iterator();
-        if (!it.hasNext()) {
-            return ta4Var;
-        }
-        Map.Entry entry = (Map.Entry) it.next();
-        if (entry.getKey() != null) {
-            grb.o();
-            return null;
-        }
-        entry.getValue();
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof ta4) {
-            return this.a.equals(((ta4) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public ta4() {
+        setMeasuredDimension(size, hm.L(12.0f) + L2 + (getChildCount() > 1 ? hm.L(28.0f) : 0));
     }
 }

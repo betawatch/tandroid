@@ -2,95 +2,40 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class m12 extends View {
-    public final /* synthetic */ byte a = 0;
-    public final int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+public final class m12 extends FrameLayout {
+    private final Path a;
+    public final wn3 b;
 
-    public m12(ViewGroup viewGroup, int i) {
-        super(viewGroup.getContext());
-        this.c = new ArrayList();
-        this.e = new z96(this, (byte) 23);
-        this.d = viewGroup;
-        this.b = i;
-    }
-
-    public final void a() {
-        z96 z96Var = (z96) this.e;
-        ArrayList arrayList = (ArrayList) this.c;
-        boolean isEmpty = arrayList.isEmpty();
-        int i = this.b;
-        if (isEmpty && getVisibility() != 8) {
-            jn7.f(i).e.remove(z96Var);
-            jn7.f(i).d(z96Var);
-        } else {
-            if (arrayList.isEmpty() || getVisibility() == 0) {
-                return;
-            }
-            jn7.f(i).e.remove(z96Var);
-            setVisibility(0);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                n15 n15Var = (n15) this.d;
-                vnb vnbVar = (vnb) obj;
-                int i = this.b;
-                n15Var.b(aob.p1(0.5f, aob.v0(i, vnbVar)));
-                n15Var.draw(canvas);
-                n15 n15Var2 = (n15) this.e;
-                n15Var2.b(aob.p1(0.95f, aob.v0(i, vnbVar)));
-                n15Var2.draw(canvas);
-                break;
-            default:
-                ArrayList arrayList = (ArrayList) obj;
-                if (!arrayList.isEmpty()) {
-                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        ((u37) arrayList.get(i2)).a(canvas);
-                    }
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onSizeChanged(i, i2, i3, i4);
-                int i5 = hl.m;
-                n15 n15Var = (n15) this.d;
-                n15Var.c(hl.L(12.0f) + i5, 0);
-                n15Var.setBounds(0, 0, i, hl.L(52.0f) + i5);
-                n15 n15Var2 = (n15) this.e;
-                n15Var2.c(i5 / 3, 0);
-                n15Var2.setBounds(0, 0, i, i5);
-                break;
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
-                break;
-        }
-    }
-
-    public m12(int i, vnb vnbVar, Context context) {
+    public m12(Context context) {
         super(context);
-        this.d = new n15(2);
-        this.e = new n15(2);
-        this.c = vnbVar;
-        this.b = i;
+        this.a = new Path();
+        this.b = new wn3((byte) 8);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float L = hm.L(20.0f);
+        RectF rectF = hm.P;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        this.a.rewind();
+        this.a.addRoundRect(rectF, L, L, Path.Direction.CW);
+        canvas.save();
+        canvas.clipRect(0.0f, 0.0f, getWidth(), getAlpha() * getHeight());
+        canvas.clipPath(this.a);
+        canvas.saveLayerAlpha(rectF, op7.d4, 31);
+        super.dispatchDraw(canvas);
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), hm.L(6.0f) + getPaddingTop());
+        wn3 wn3Var = this.b;
+        wn3Var.r(canvas, rectF, 1, 1.0f);
+        rectF.set(getPaddingLeft(), (getHeight() - getPaddingBottom()) - hm.L(6.0f), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        wn3Var.r(canvas, rectF, 3, 1.0f);
+        canvas.restore();
+        canvas.restore();
     }
 }

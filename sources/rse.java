@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.Collections;
+import java.util.Map;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class rse implements zq7 {
-    public static final rse a = new rse();
+public final class rse {
+    public static volatile rse a;
+    public static volatile rse b;
+    public static final rse c;
 
     static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)));
+        rse rseVar = new rse();
+        Map map = Collections.EMPTY_MAP;
+        c = rseVar;
     }
 
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void a() {
+        if (a == null) {
+            synchronized (rse.class) {
+                if (a == null) {
+                    a = c;
+                }
+            }
         }
-        throw null;
     }
 }

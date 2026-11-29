@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.UUID;
 import org.webrtc.Logging;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
 public class WebRtcAudioEffects {
     private static final UUID AOSP_ACOUSTIC_ECHO_CANCELER = UUID.fromString("bb392ec0-8d4d-11e0-a896-0002a5d5c51b");
@@ -29,7 +29,7 @@ public class WebRtcAudioEffects {
         if (z) {
             return;
         }
-        hz6.e("Expected condition to be true");
+        c17.c("Expected condition to be true");
     }
 
     public static boolean canUseAcousticEchoCanceler() {
@@ -146,7 +146,7 @@ public class WebRtcAudioEffects {
             this.aec = create;
             if (create != null) {
                 boolean enabled = create.getEnabled();
-                boolean z2 = this.shouldEnableAec && canUseAcousticEchoCanceler() && !xea.U;
+                boolean z2 = this.shouldEnableAec && canUseAcousticEchoCanceler() && !rha.U;
                 if (this.aec.setEnabled(z2) != 0) {
                     Logging.e(TAG, "Failed to set the AcousticEchoCanceler state");
                 }
@@ -169,7 +169,7 @@ public class WebRtcAudioEffects {
                 return;
             }
             boolean enabled2 = create2.getEnabled();
-            if (this.shouldEnableNs && canUseNoiseSuppressor() && !xea.U) {
+            if (this.shouldEnableNs && canUseNoiseSuppressor() && !rha.U) {
                 z = true;
             }
             if (this.ns.setEnabled(z) != 0) {

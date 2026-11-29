@@ -1,42 +1,31 @@
 // default package
 
-import android.location.Location;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bd6 implements pt2 {
+public final /* synthetic */ class bd6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ id6 b;
+    public final /* synthetic */ gu5 b;
+    public final /* synthetic */ kd6 c;
 
-    public /* synthetic */ bd6(id6 id6Var, byte b) {
+    public /* synthetic */ bd6(gu5 gu5Var, kd6 kd6Var, byte b) {
         this.a = b;
-        this.b = id6Var;
+        this.b = gu5Var;
+        this.c = kd6Var;
     }
 
-    @Override // pt2
-    public final void accept(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        id6 id6Var = this.b;
+        kd6 kd6Var = this.c;
+        gu5 gu5Var = this.b;
         switch (b) {
             case 0:
-                id6Var.m((Location) obj);
+                gu5Var.run();
+                kd6Var.a();
                 break;
             default:
-                Integer num = (Integer) obj;
-                id6Var.getClass();
-                int intValue = num.intValue();
-                boolean z = true;
-                if (intValue == 0) {
-                    Utilities.d.c(new xac((byte) 25, id6Var, z));
-                    break;
-                } else if (intValue == 1) {
-                    Utilities.d.c(new cd6(id6Var, num, (byte) 0));
-                    break;
-                } else if (intValue == 2) {
-                    Utilities.d.c(new zc6(id6Var, (byte) 3));
-                    break;
-                }
+                gu5Var.run();
+                kd6Var.a();
                 break;
         }
     }

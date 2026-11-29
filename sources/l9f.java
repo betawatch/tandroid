@@ -1,51 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class l9f extends ljf {
-    private static final l9f zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-
-    static {
-        l9f l9fVar = new l9f();
-        zzb = l9fVar;
-        ljf.e(l9f.class, l9fVar);
+public abstract class l9f {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = m9f.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    no5.i(mk9.k(i2, "negative size: "));
+                    return;
+                }
+                a = m9f.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
+        }
     }
 
-    public static j9f l() {
-        return (j9f) zzb.j();
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : m9f.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        }
     }
 
-    public static /* synthetic */ void m(l9f l9fVar, int i) {
-        l9fVar.zzd |= 2;
-        l9fVar.zzf = i;
-    }
-
-    public static /* synthetic */ void n(l9f l9fVar, int i) {
-        l9fVar.zze = i - 1;
-        l9fVar.zzd |= 1;
-    }
-
-    @Override // ljf
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return m9f.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        if (i2 == 2) {
-            return new ilf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", faf.y, "zzf"});
+        if (i2 >= 0) {
+            return m9f.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        if (i2 == 3) {
-            return new l9f();
-        }
-        if (i2 == 4) {
-            return new j9f(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        no5.i(mk9.k(i2, "negative size: "));
+        return null;
     }
 }

@@ -1,27 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class zi7 extends ax2 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public /* synthetic */ Object d;
-    public final /* synthetic */ bj7 e;
-    public int f;
+public final class zi7 extends c4 {
+    public static final Parcelable.Creator<zi7> CREATOR = new jz6((byte) 29);
+    public final boolean a;
+    public final int b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zi7(bj7 bj7Var, zw2 zw2Var) {
-        super(zw2Var);
-        this.e = bj7Var;
+    public zi7(int i, boolean z) {
+        this.a = z;
+        this.b = i;
     }
 
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= TLObject.FLAG_31;
-        return this.e.c(null, this);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        m1f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        m1f.s(parcel, r);
     }
 }

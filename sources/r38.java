@@ -1,80 +1,20 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import java.util.Arrays;
+import java.util.Vector;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r38 implements pcc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s38 b;
+public final class r38 {
+    public double a;
+    public Vector b;
+    public int c;
+    public float d;
+    public v11 e;
 
-    public /* synthetic */ r38(s38 s38Var, byte b) {
-        this.a = b;
-        this.b = s38Var;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0077, code lost:
-    
-        if (r4.b.contains(java.lang.Long.valueOf(r9.id)) == false) goto L28;
-     */
-    @Override // pcc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        int i;
-        f48 f48Var;
-        a48 a48Var;
-        byte b = this.a;
-        s38 s38Var = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                a48 a48Var2 = s38Var.e;
-                TL_stars.StarGift starGift = num.intValue() == 0 ? null : (TL_stars.StarGift) a48Var2.N.get(num);
-                a48Var2.L = starGift;
-                h48 h48Var = a48Var2.q0;
-                ed9 ed9Var = a48Var2.K;
-                if (starGift != null) {
-                    if (ed9Var != null) {
-                        break;
-                    }
-                    i = ((e) h48Var).currentAccount;
-                    ed9 ed9Var2 = new ed9(i, a48Var2.L.id, new r38(s38Var, (byte) 2));
-                    ed9Var2.x = true;
-                    a48Var2.K = ed9Var2;
-                    ed9Var2.o(false);
-                } else if (ed9Var != null) {
-                    ed9Var.i();
-                    a48Var2.K = null;
-                }
-                a48Var2.e();
-                (h48Var.J.getCurrentPosition() == 1 ? h48Var.n : h48Var.h).d();
-                break;
-            case 1:
-                a48 a48Var3 = s38Var.e;
-                a48Var3.h = ((Integer) obj).intValue();
-                a48Var3.r = null;
-                a48Var3.s = null;
-                a48Var3.J = null;
-                a48Var3.j(true);
-                a48Var3.i();
-                a48Var3.f(true);
-                z38 z38Var = a48Var3.E;
-                if (z38Var != null) {
-                    z38Var.invalidate();
-                }
-                h48 h48Var2 = a48Var3.q0;
-                a48 a48Var4 = h48Var2.n;
-                if (a48Var4 != null && (f48Var = a48Var4.a) != null && (a48Var = h48Var2.h) != null) {
-                    f48Var.a(a48Var.h);
-                    break;
-                }
-                break;
-            default:
-                s38Var.e.d();
-                break;
-        }
+    public r38(hj8[] hj8VarArr) {
+        Vector vector = new Vector();
+        this.b = vector;
+        vector.addAll(Arrays.asList(hj8VarArr));
     }
 }

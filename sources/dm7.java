@@ -1,38 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class dm7 extends View implements du5 {
-    public final Paint a;
-    public int b;
-    public int c;
-    public final /* synthetic */ lm7 d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class dm7 {
+    public final short a;
+    public boolean b;
+    public boolean c;
+    public byte[] d;
+    public int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dm7(lm7 lm7Var, Context context) {
-        super(context);
-        this.d = lm7Var;
-        this.a = new Paint();
+    /* JADX WARN: Multi-variable type inference failed */
+    public dm7(int i) {
+        this.a = i;
+        byte[] bArr = new byte[op7.O1];
+        this.d = bArr;
+        bArr[2] = 1;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int themedColor = this.d.getThemedColor(aob.d6);
-        Paint paint = this.a;
-        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
-            this.b = themedColor;
-            this.c = getHeight();
-            int alpha = Color.alpha(themedColor);
-            paint.setShader(new LinearGradient(0.0f, c00.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{vm2.o(themedColor, (alpha * jn7.H3) / jn7.H4), vm2.o(themedColor, (alpha * jn7.F2) / jn7.H4), vm2.o(themedColor, (alpha * 96) / jn7.H4), vm2.o(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
+    public final void a(int i, int i2, byte[] bArr) {
+        if (this.b) {
+            int i3 = i2 - i;
+            byte[] bArr2 = this.d;
+            int length = bArr2.length;
+            int i4 = this.e + i3;
+            if (length < i4) {
+                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+                this.d = bArr2;
+            }
+            System.arraycopy(bArr, i, bArr2, this.e, i3);
+            this.e += i3;
         }
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+    }
+
+    public final boolean b(int i) {
+        if (!this.b) {
+            return false;
+        }
+        this.e -= i;
+        this.b = false;
+        this.c = true;
+        return true;
+    }
+
+    public final void c() {
+        this.b = false;
+        this.c = false;
+    }
+
+    public final void d(int i) {
+        kze.p(!this.b);
+        boolean z = i == this.a;
+        this.b = z;
+        if (z) {
+            this.e = 3;
+            this.c = false;
+        }
     }
 }

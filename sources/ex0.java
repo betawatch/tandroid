@@ -1,54 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ex0 extends lx0 {
-    public final /* synthetic */ nx0 I;
+public final /* synthetic */ class ex0 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ex0(nx0 nx0Var, Context context) {
-        super(nx0Var, context);
-        this.I = nx0Var;
+    public /* synthetic */ ex0(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
-    @Override // lx0, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.I.W(canvas);
-    }
-
-    @Override // lx0, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        try {
-            return super.drawChild(canvas, view, j);
-        } catch (Exception e) {
-            cc4.g(e, true);
-            return true;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        byte b2 = 0;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                hm.c3(new fx0(i, b2));
+                break;
+            case 1:
+                String str = LaunchActivity.C1;
+                hm.c3(new y26(tLObject, i, (byte) 1));
+                break;
+            case 2:
+                String str2 = LaunchActivity.C1;
+                hm.c3(new y26(tLObject, i, b2));
+                break;
+            case 3:
+                OpusDred.lambda$download$8(i, tLObject, tL_error);
+                break;
+            case 4:
+                hm.c3(new y26(i, tLObject));
+                break;
+            case 5:
+                VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
+                break;
+            case 6:
+                if (tLObject instanceof TLRPC.TL_updates) {
+                    ye7.t1(i).Z3((TLRPC.TL_updates) tLObject, false);
+                    break;
+                }
+                break;
+            default:
+                VoIPPreNotificationService.lambda$decline$4(i, tLObject, tL_error);
+                break;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        setTag(R.id.bulletin_delegate_tag, new py((byte) 3));
-    }
-
-    @Override // android.view.View
-    public final void onConfigurationChanged(Configuration configuration) {
-        nx0 nx0Var = this.I;
-        nx0Var.h = null;
-        nx0Var.c.requestApplyInsets();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        setTag(R.id.bulletin_delegate_tag, null);
     }
 }

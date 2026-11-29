@@ -1,224 +1,36 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class gr1 implements pw2 {
-    public final /* synthetic */ zu1 a;
+public final class gr1 extends FrameLayout {
+    public final /* synthetic */ zv1 a;
 
-    public gr1(zu1 zu1Var) {
-        this.a = zu1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gr1(zv1 zv1Var, Activity activity) {
+        super(activity);
+        this.a = zv1Var;
     }
 
-    @Override // pw2
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // pw2
-    public final boolean C(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // pw2
-    public final String E(boolean z) {
-        return null;
-    }
-
-    @Override // pw2
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // pw2
-    public final fu5 J(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // pw2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // pw2
-    public final void P(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-        if (inputStickerSet != null) {
-            zu1 zu1Var = this.a;
-            if (zu1Var.getParentActivity() != null) {
-                TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
-                tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
-                tL_inputStickerSetID.id = inputStickerSet.id;
-                s4b s4bVar = new s4b(zu1Var.getParentActivity(), zu1Var, tL_inputStickerSetID, null, zu1Var.a0, zu1Var.Ba);
-                boolean Y7 = zu1Var.Y7();
-                s4bVar.i0 = Y7;
-                s4bVar.n = Y7;
-                s4bVar.c2 = z;
-                zu1Var.showDialog(s4bVar);
-            }
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            this.a.M5(true);
         }
+        return super.dispatchKeyEvent(keyEvent);
     }
 
-    @Override // pw2
-    public final boolean Q(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // pw2
-    public final Boolean S(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override // pw2
-    public final boolean T() {
-        return true;
-    }
-
-    @Override // pw2
-    public final long a() {
-        return this.a.l6;
-    }
-
-    @Override // pw2
-    public final boolean b() {
-        return this.a.M4();
-    }
-
-    @Override // pw2
-    public final boolean c() {
-        return this.a.g4 == 1;
-    }
-
-    @Override // pw2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override // pw2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // pw2
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // pw2
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override // pw2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // pw2
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // pw2
-    public final boolean j(int i) {
-        return true;
-    }
-
-    @Override // pw2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
-        this.a.a0.e(document, str, obj, null, true, z, i, i2);
-    }
-
-    @Override // pw2
-    public final boolean n() {
-        return false;
-    }
-
-    @Override // pw2
-    public final boolean u() {
-        return true;
-    }
-
-    @Override // pw2
-    public final r47 x() {
-        return null;
-    }
-
-    @Override // pw2
-    public final boolean y() {
-        return false;
-    }
-
-    @Override // pw2
-    public final void N() {
-    }
-
-    @Override // pw2
-    public final void O() {
-    }
-
-    @Override // pw2
-    public final void p() {
-    }
-
-    @Override // pw2
-    public final void r() {
-    }
-
-    @Override // pw2
-    public final void D(TLRPC.Document document) {
-    }
-
-    @Override // pw2
-    public final void G(TLRPC.Document document) {
-    }
-
-    @Override // pw2
-    public final void K(k7a k7aVar) {
-    }
-
-    @Override // pw2
-    public final void R(String str) {
-    }
-
-    @Override // pw2
-    public final void l(String str) {
-    }
-
-    @Override // pw2
-    public final void m(TLRPC.Document document) {
-    }
-
-    @Override // pw2
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override // pw2
-    public final void s(TLRPC.Document document) {
-    }
-
-    @Override // pw2
-    public final void w(String str) {
-    }
-
-    @Override // pw2
-    public final void z(TLRPC.Document document) {
-    }
-
-    @Override // pw2
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override // pw2
-    public final void t(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // pw2
-    public final void F(CharSequence charSequence, String str, rx1 rx1Var) {
-    }
-
-    @Override // pw2
-    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(View.MeasureSpec.getSize(i2), hm.L(300.0f));
+        if (min == 0) {
+            min = hm.L(300.0f);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_31));
     }
 }

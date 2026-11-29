@@ -1,94 +1,25 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public interface i94 extends h83 {
+    void b(int i, int i2, byte[] bArr);
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class i94 extends it4 {
-    public final /* synthetic */ byte j0;
+    boolean c(byte[] bArr, int i, int i2, boolean z);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i94(rl8 rl8Var, Context context, int i, int i2, Context context2) {
-        super(context, i, i2);
-        this.j0 = (byte) 4;
-    }
+    boolean d(byte[] bArr, int i, int i2, boolean z);
 
-    @Override // it4
-    public final void g() {
-        switch (this.j0) {
-            case 4:
-                boolean z = f11.a;
-                break;
-        }
-    }
+    long e();
 
-    @Override // it4
-    public final void n() {
-        switch (this.j0) {
-            case 5:
-                break;
-            default:
-                super.n();
-                break;
-        }
-    }
+    void g(int i);
 
-    @Override // it4, android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.j0) {
-            case 0:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            case 1:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            case 2:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            case 3:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
-    }
+    long getLength();
 
-    @Override // it4, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.j0) {
-            case 0:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            case 1:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            case 2:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            case 3:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
+    long getPosition();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ i94(Context context, int i, int i2, byte b) {
-        super(context, i, i2);
-        this.j0 = b;
-    }
+    void h();
 
-    private final void p() {
-    }
+    void i(int i);
+
+    void readFully(byte[] bArr, int i, int i2);
 }

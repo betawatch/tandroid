@@ -1,316 +1,460 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaCrypto;
-import android.media.MediaFormat;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.Trace;
-import android.view.Surface;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.graphics.Bitmap;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.b;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class sx implements jm6 {
-    public final MediaCodec a;
-    public final vx b;
-    public final lm6 c;
-    public final fi6 d;
-    public boolean e;
-    public byte f = 0;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class sx implements bh0, dz0 {
+    public ValueAnimator E;
+    public ValueAnimator F;
+    public boolean G;
+    public boolean H;
+    public boolean I;
+    public float J;
+    public boolean K;
+    public final /* synthetic */ o L;
+    public final qo a = new qo((int[]) null);
+    public e b;
+    public final rx c;
+    public View d;
+    public sy0 e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public g88 w;
+    public float x;
+    public float y;
 
-    public sx(MediaCodec mediaCodec, HandlerThread handlerThread, lm6 lm6Var, fi6 fi6Var) {
-        this.a = mediaCodec;
-        this.b = new vx(handlerThread);
-        this.c = lm6Var;
-        this.d = fi6Var;
+    public sx(o oVar, e eVar) {
+        this.L = oVar;
+        this.b = eVar;
+        eVar.getResourceProvider();
+        rx rxVar = new rx(this, eVar.getContext());
+        this.c = rxVar;
+        new nz5(rxVar, true, new zf2(this, (byte) 4));
     }
 
-    public static String o(int i, String str) {
-        StringBuilder sb = new StringBuilder(str);
-        if (i == 1) {
-            sb.append("Audio");
-        } else if (i == 2) {
-            sb.append("Video");
-        } else {
-            sb.append("Unknown(");
-            sb.append(i);
-            sb.append(")");
+    public final void A() {
+        View view = this.d;
+        if (view == null) {
+            return;
         }
-        return sb.toString();
+        view.setTranslationY(Math.max(1.0f - this.x, this.n ? 0.0f : this.y) * w());
+        this.c.invalidate();
     }
 
-    @Override // jm6
-    public final void a(int i, g43 g43Var, long j, int i2) {
-        this.c.a(i, g43Var, j, i2);
+    @Override // bh0
+    public final void a(boolean z) {
+        if (this.h) {
+            return;
+        }
+        this.h = true;
+        this.n = z;
+        if (z) {
+            LaunchActivity.H1.x0.b(this);
+        } else {
+            m(true, new c1(this, (byte) 26));
+        }
+        u();
+        r();
     }
 
-    @Override // jm6
-    public final void b(int i, int i2, int i3, long j) {
-        this.c.b(i, i2, i3, j);
+    @Override // bh0
+    public final void b(boolean z) {
+        this.K = z;
+        o oVar = this.L;
+        oVar.v0[0].setLastVisible(z);
+        oVar.v0[1].setLastVisible(false);
     }
 
-    @Override // jm6
-    public final void c(int i) {
-        this.a.releaseOutputBuffer(i, false);
+    @Override // dz0
+    public final xy0 c() {
+        xy0 xy0Var = new xy0();
+        o oVar = this.L;
+        xy0Var.E = oVar.i0.getTitle();
+        xy0Var.J = oVar;
+        m mVar = oVar.v0[0];
+        Bitmap bitmap = null;
+        xy0Var.q = (mVar == null || !rha.s0) ? brb.w0(null, brb.Gl, false) : mVar.getActionBarColor();
+        m mVar2 = oVar.v0[0];
+        xy0Var.r = (mVar2 == null || !rha.s0) ? brb.w0(null, brb.Gl, false) : mVar2.getBackgroundColor();
+        xy0Var.n = true;
+        xy0Var.I = !this.G ? 0.0f : oVar.v0[0].getProgress();
+        m mVar3 = oVar.v0[0];
+        xy0Var.c = mVar3;
+        if (mVar3 != null && mVar3.getWebView() != null) {
+            bitmap = oVar.v0[0].getWebView().getFavicon();
+        }
+        xy0Var.F = bitmap;
+        m mVar4 = xy0Var.c;
+        if (mVar4 != null) {
+            xy0Var.g = mVar4.getWidth();
+            xy0Var.h = xy0Var.c.getHeight();
+        }
+        xy0Var.i = x();
+        xy0Var.D = brb.I.o();
+        return xy0Var;
     }
 
-    @Override // jm6
-    public final boolean d(aj3 aj3Var) {
-        vx vxVar = this.b;
-        synchronized (vxVar.a) {
-            vxVar.o = aj3Var;
+    @Override // dz0
+    public final ez0 d() {
+        return this.c;
+    }
+
+    @Override // bh0, android.content.DialogInterface
+    public final void dismiss() {
+        a(true);
+    }
+
+    @Override // bh0
+    public final int e(int i) {
+        float min = this.n ? 0.0f : Math.min(this.x, 1.0f - this.y) * (1.0f - this.J);
+        int v = v();
+        wu wuVar = this.L.i0;
+        if (wuVar != null) {
+            v = co2.f(wuVar.b0, v, wuVar.y);
+        }
+        return co2.f(min, i, v);
+    }
+
+    @Override // bh0
+    public final boolean f() {
+        int f;
+        float min = this.n ? 0.0f : (1.0f - this.J) * Math.min(this.x, 1.0f - this.y);
+        if (this.G && min > 0.25f) {
+            if (rha.s0) {
+                o oVar = this.L;
+                f = co2.f(1.0f - (oVar.v0[0].getVisibility() == 0 ? 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth()) : 0.0f), oVar.v0[0].getActionBarColor(), oVar.v0[1].getActionBarColor());
+            } else {
+                f = brb.w0(null, brb.Gl, false);
+            }
+            if (hm.B(f) >= 0.721f) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // dz0
+    public final boolean h() {
+        return this.f;
+    }
+
+    @Override // bh0
+    public final boolean i() {
+        return this.H && this.y <= 0.0f && this.x >= 1.0f && this.J <= 0.0f && !this.n && !this.h;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0025, code lost:
+    
+        if (r0 == null) goto L9;
+     */
+    @Override // bh0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final d41 j() {
+        FrameLayout frameLayout;
+        o oVar = this.L;
+        boolean e = oVar.v0[0].e();
+        m[] mVarArr = oVar.v0;
+        if (e) {
+            if (mVarArr[0].getWebView() != null) {
+                frameLayout = oVar.v0[0].f;
+                return new d41(frameLayout, null);
+            }
+            return null;
+        }
+        m mVar = mVarArr[0];
+        TLRPC.WebPage webPage = mVar.c.F;
+        frameLayout = mVar;
+    }
+
+    @Override // dz0
+    public final boolean k(sy0 sy0Var) {
+        this.e = sy0Var;
+        if (sy0Var != null) {
+            this.f = true;
         }
         return true;
     }
 
-    @Override // jm6
-    public final void e() {
-        this.a.detachOutputSurface();
+    public final ValueAnimator l(float f) {
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.J, f);
+        ofFloat.addUpdateListener(new px(this, (byte) 0));
+        return ofFloat;
     }
 
-    @Override // jm6
-    public final void f(int i, long j) {
-        this.a.releaseOutputBuffer(i, j);
-    }
-
-    @Override // jm6
-    public final void flush() {
-        this.c.flush();
-        this.a.flush();
-        vx vxVar = this.b;
-        synchronized (vxVar.a) {
-            vxVar.l++;
-            Handler handler = vxVar.c;
-            String str = gcc.a;
-            handler.post(new c1(vxVar, (byte) 26));
+    public final void m(boolean z, c1 c1Var) {
+        ValueAnimator valueAnimator = this.F;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        this.a.start();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.y, z ? 1.0f : 0.0f);
+        this.F = ofFloat;
+        ofFloat.addUpdateListener(new px(this, (byte) 2));
+        this.F.addListener(new qx((Object) this, z, (Object) c1Var, (byte) 0));
+        this.F.setInterpolator(r53.h);
+        this.F.setDuration(250L);
+        this.F.start();
     }
 
-    @Override // jm6
-    public final int g() {
-        this.c.c();
-        vx vxVar = this.b;
-        synchronized (vxVar.a) {
-            vxVar.b();
-            int i = -1;
-            if (vxVar.l > 0 || vxVar.m) {
-                return -1;
-            }
-            pn pnVar = vxVar.d;
-            int i2 = pnVar.b;
-            int i3 = pnVar.c;
-            if (!(i2 == i3)) {
-                if (i2 == i3) {
-                    throw new ArrayIndexOutOfBoundsException();
+    @Override // bh0
+    public final void n(Runnable runnable) {
+        this.w = (g88) runnable;
+    }
+
+    public final void o() {
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.x, 1.0f);
+        this.E = ofFloat;
+        ofFloat.addUpdateListener(new px(this, (byte) 1));
+        this.E.addListener(new h0(this, (byte) 15));
+        this.E.setInterpolator(r53.h);
+        this.E.setDuration(320L);
+        this.E.start();
+    }
+
+    @Override // bh0
+    public final void p() {
+        o oVar = this.L;
+        if (oVar.p0) {
+            hm.t1(this.c);
+            return;
+        }
+        wu wuVar = oVar.i0;
+        if (wuVar.U) {
+            wuVar.h(false);
+            return;
+        }
+        if (wuVar.a0) {
+            wuVar.k(false);
+            return;
+        }
+        if (oVar.G()) {
+            m mVar = oVar.v0[0];
+            if (mVar.s) {
+                if (!mVar.e() || mVar.getWebView() == null) {
+                    return;
                 }
-                i = pnVar.a[i2];
-                pnVar.b = (i2 + 1) & pnVar.d;
-            }
-            return i;
-        }
-    }
-
-    @Override // jm6
-    public final ByteBuffer getInputBuffer(int i) {
-        return this.a.getInputBuffer(i);
-    }
-
-    @Override // jm6
-    public final ByteBuffer getOutputBuffer(int i) {
-        return this.a.getOutputBuffer(i);
-    }
-
-    @Override // jm6
-    public final MediaFormat getOutputFormat() {
-        MediaFormat mediaFormat;
-        vx vxVar = this.b;
-        synchronized (vxVar.a) {
-            mediaFormat = vxVar.h;
-            if (mediaFormat == null) {
-                throw new IllegalStateException();
-            }
-        }
-        return mediaFormat;
-    }
-
-    @Override // jm6
-    public final int h(MediaCodec.BufferInfo bufferInfo) {
-        this.c.c();
-        vx vxVar = this.b;
-        synchronized (vxVar.a) {
-            vxVar.b();
-            if (vxVar.l > 0 || vxVar.m) {
-                return -1;
-            }
-            pn pnVar = vxVar.e;
-            int i = pnVar.b;
-            int i2 = pnVar.c;
-            if (i == i2) {
-                return -1;
-            }
-            if (i == i2) {
-                throw new ArrayIndexOutOfBoundsException();
-            }
-            int i3 = pnVar.a[i];
-            pnVar.b = (i + 1) & pnVar.d;
-            if (i3 >= 0) {
-                vxVar.h.getClass();
-                MediaCodec.BufferInfo bufferInfo2 = (MediaCodec.BufferInfo) vxVar.f.remove();
-                bufferInfo.set(bufferInfo2.offset, bufferInfo2.size, bufferInfo2.presentationTimeUs, bufferInfo2.flags);
-            } else if (i3 == -2) {
-                vxVar.h = (MediaFormat) vxVar.g.remove();
-            }
-            return i3;
-        }
-    }
-
-    @Override // jm6
-    public final void i(jrb jrbVar) {
-        vx vxVar = this.b;
-        synchronized (vxVar.a) {
-            vxVar.b();
-            this.c.c();
-            jrbVar.run();
-        }
-    }
-
-    @Override // jm6
-    public final void j(int i) {
-        this.a.setVideoScalingMode(i);
-    }
-
-    @Override // jm6
-    public final void k(Surface surface) {
-        this.a.setOutputSurface(surface);
-    }
-
-    @Override // jm6
-    public final void l(ArrayList arrayList) {
-        this.a.subscribeToVendorParameters(arrayList);
-    }
-
-    @Override // jm6
-    public final void m(an6 an6Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new px(this, an6Var, (byte) 0), handler);
-    }
-
-    @Override // jm6
-    public final void n(ArrayList arrayList) {
-        this.a.unsubscribeFromVendorParameters(arrayList);
-    }
-
-    public final void p(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
-        fi6 fi6Var;
-        vx vxVar = this.b;
-        HandlerThread handlerThread = vxVar.b;
-        yve.p(vxVar.c == null);
-        handlerThread.start();
-        Handler handler = new Handler(handlerThread.getLooper());
-        MediaCodec mediaCodec = this.a;
-        mediaCodec.setCallback(vxVar, handler);
-        vxVar.c = handler;
-        Trace.beginSection("configureCodec");
-        mediaCodec.configure(mediaFormat, surface, mediaCrypto, i);
-        Trace.endSection();
-        this.c.start();
-        Trace.beginSection("startCodec");
-        mediaCodec.start();
-        Trace.endSection();
-        if (Build.VERSION.SDK_INT >= 35 && (fi6Var = this.d) != null) {
-            fi6Var.a(mediaCodec);
-        }
-        this.f = (byte) 1;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x0051, code lost:
-    
-        if (r1 != null) goto L51;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x0081, code lost:
-    
-        r1.c(r7.a);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x007f, code lost:
-    
-        if (r1 != null) goto L51;
-     */
-    @Override // jm6
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void release() {
-        fi6 fi6Var;
-        fi6 fi6Var2;
-        fi6 fi6Var3;
-        try {
-            if (this.f == 1) {
-                this.c.shutdown();
-                vx vxVar = this.b;
-                synchronized (vxVar.a) {
-                    try {
-                        vxVar.m = true;
-                        vxVar.b.quit();
-                        vxVar.a();
-                    } finally {
-                    }
-                }
-            }
-            this.f = (byte) 2;
-            if (this.e) {
+                mVar.getWebView().goBack();
                 return;
             }
-            try {
-                int i = Build.VERSION.SDK_INT;
-                if (i >= 30 && i < 33) {
-                    this.a.stop();
-                }
-                if (i >= 35 && (fi6Var3 = this.d) != null) {
-                    fi6Var3.c(this.a);
-                }
-                this.a.release();
-                this.e = true;
-            } catch (Throwable th) {
-                th = th;
-                if (Build.VERSION.SDK_INT >= 35) {
-                    fi6Var = this.d;
-                }
-                this.a.release();
-                this.e = true;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            if (!this.e) {
-                try {
-                    int i2 = Build.VERSION.SDK_INT;
-                    if (i2 >= 30 && i2 < 33) {
-                        this.a.stop();
-                    }
-                    if (i2 >= 35 && (fi6Var2 = this.d) != null) {
-                        fi6Var2.c(this.a);
-                    }
-                    this.a.release();
-                    this.e = true;
-                } catch (Throwable th3) {
-                    th = th3;
-                    if (Build.VERSION.SDK_INT >= 35) {
-                        fi6Var = this.d;
-                    }
-                    this.a.release();
-                    this.e = true;
-                    throw th;
-                }
-            }
-            throw th2;
+        }
+        if (oVar.e0.size() > 1) {
+            oVar.D();
+        } else {
+            a(false);
         }
     }
 
-    @Override // jm6
-    public final void setParameters(Bundle bundle) {
-        this.c.setParameters(bundle);
+    public final void q(e eVar) {
+        zv1 zv1Var;
+        ns1 ns1Var;
+        this.r = false;
+        this.b = eVar;
+        eVar.getResourceProvider();
+        if ((eVar instanceof zv1) && (ns1Var = (zv1Var = (zv1) eVar).a0) != null) {
+            ns1Var.U();
+            zv1Var.a0.O0(true, false, true);
+        }
+        sy0 sy0Var = this.e;
+        if (sy0Var == null) {
+            rx rxVar = this.c;
+            hm.B2(rxVar);
+            if (eVar.getLayoutContainer() != null) {
+                eVar.getLayoutContainer().addView(rxVar);
+            }
+        } else if (!sy0Var.e) {
+            sy0Var.e = true;
+            try {
+                sy0Var.show();
+            } catch (Exception e) {
+                fd4.g(e, true);
+            }
+        }
+        o oVar = this.L;
+        m mVar = oVar.v0[0];
+        if (mVar != null && mVar.G) {
+            if (mVar.getWebView() != null) {
+                mVar.getWebView().onResume();
+            }
+            mVar.G = false;
+        }
+        m mVar2 = oVar.v0[1];
+        if (mVar2 != null && mVar2.G) {
+            if (mVar2.getWebView() != null) {
+                mVar2.getWebView().onResume();
+            }
+            mVar2.G = false;
+        }
+        o.d1.add(oVar);
+    }
+
+    public final void r() {
+        if (this.s != i()) {
+            this.s = i();
+            if (!(this.b.getParentLayout() instanceof ActionBarLayout)) {
+                rx rxVar = this.c;
+                if (rxVar.getParent() instanceof View) {
+                    ((View) rxVar.getParent()).invalidate();
+                    return;
+                }
+                return;
+            }
+            ActionBarLayout actionBarLayout = (ActionBarLayout) this.b.getParentLayout();
+            b bVar = actionBarLayout.s;
+            if (bVar != null) {
+                bVar.invalidate();
+            }
+            b bVar2 = actionBarLayout.x;
+            if (bVar2 != null) {
+                bVar2.invalidate();
+            }
+        }
+    }
+
+    @Override // dz0
+    public final void release() {
+        this.r = true;
+        o oVar = this.L;
+        m[] mVarArr = oVar.v0;
+        m mVar = mVarArr[0];
+        if (mVar != null && mVar.h) {
+            ix ixVar = mVar.e;
+            ixVar.setSwipeOffsetY((-ixVar.f) + ixVar.e);
+            mVarArr = oVar.v0;
+            mVarArr[0].h = false;
+        }
+        m mVar2 = mVarArr[0];
+        if (mVar2 != null && !mVar2.G) {
+            if (mVar2.getWebView() != null) {
+                mVar2.getWebView().onPause();
+            }
+            mVar2.G = true;
+        }
+        m mVar3 = oVar.v0[1];
+        if (mVar3 != null && !mVar3.G) {
+            if (mVar3.getWebView() != null) {
+                mVar3.getWebView().onPause();
+            }
+            mVar3.G = true;
+        }
+        sy0 sy0Var = this.e;
+        if (sy0Var != null) {
+            sy0Var.b();
+        }
+        this.b.removeSheet(this);
+        if (this.e == null) {
+            hm.B2(this.c);
+        }
+        g88 g88Var = this.w;
+        if (g88Var != null) {
+            g88Var.run();
+            this.w = null;
+        }
+        o.d1.remove(oVar);
+    }
+
+    @Override // bh0
+    public final boolean s() {
+        rx rxVar;
+        if (!this.h && !this.r && this.x > 0.5f && (rxVar = this.c) != null && rxVar.isAttachedToWindow()) {
+            if (hm.U1(Utilities.l(rxVar.q0.c), rxVar.x0.x() - hm.L(20.0f), 0) < rxVar.getHeight() && this.J < 1.0f) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // bh0
+    public final boolean t(Dialog dialog) {
+        return false;
+    }
+
+    public final void u() {
+        sy0 sy0Var = this.e;
+        rx rxVar = this.c;
+        hm.m3(sy0Var != null ? sy0Var.b : rxVar, f());
+        sy0 sy0Var2 = this.e;
+        if (sy0Var2 == null) {
+            LaunchActivity.H1.H(true, true, true);
+            hm.j3(rxVar, hm.B(e(brb.w0(null, brb.a7, false))) >= 0.721f);
+            return;
+        }
+        int e = sy0Var2.a.e(brb.w0(null, brb.a7, false));
+        sy0Var2.d.setColor(e);
+        sy0Var2.c.invalidate();
+        hm.o3(sy0Var2, e, true, null);
+        hm.i3(sy0Var2, hm.B(e) >= 0.721f);
+        LaunchActivity.H1.H(true, true, true);
+    }
+
+    public final int v() {
+        if (!rha.s0) {
+            return brb.w0(null, brb.Jl, false);
+        }
+        o oVar = this.L;
+        return co2.f(1.0f - (oVar.v0[0].getVisibility() != 0 ? 0.0f : 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth())), oVar.v0[0].getBackgroundColor(), oVar.v0[1].getBackgroundColor());
+    }
+
+    public final int w() {
+        int L = hm.L(16.0f);
+        View view = this.d;
+        return mk9.f(20.0f, x(), L + (view == null ? hm.q.y : view.getHeight()));
+    }
+
+    public final int x() {
+        o oVar = this.L;
+        int i = 0;
+        m mVar = oVar.v0[0];
+        float translationX = (mVar == null || mVar.getVisibility() != 0) ? 0.0f : 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth());
+        float f = 1.0f - translationX;
+        m mVar2 = oVar.v0[0];
+        if (mVar2 != null && mVar2.getVisibility() == 0) {
+            i = (int) (oVar.v0[0].getAlpha() * oVar.v0[0].getListTop() * translationX);
+        }
+        m mVar3 = oVar.v0[1];
+        if (mVar3 == null || mVar3.getVisibility() != 0) {
+            return i;
+        }
+        return i + ((int) (oVar.v0[1].getAlpha() * oVar.v0[1].getListTop() * f));
+    }
+
+    @Override // bh0
+    public final boolean y() {
+        return this.c.isAttachedToWindow();
+    }
+
+    public final void z() {
+        o oVar = this.L;
+        oVar.v0[0].setLastVisible(this.K);
+        oVar.v0[1].setLastVisible(false);
+    }
+
+    @Override // bh0
+    public final View d() {
+        return this.c;
+    }
+
+    @Override // bh0
+    public final void g(int i) {
     }
 }

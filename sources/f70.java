@@ -1,17 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class f70 implements zq7 {
-    public static final f70 a = new f70();
-    public static final sa4 b = new sa4("eventsDroppedCount", c00.n(c00.m(nw8.class, new wx(1))));
-    public static final sa4 c = new sa4("reason", c00.n(c00.m(nw8.class, new wx(3))));
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-    @Override // l34
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class f70 implements et7 {
+    public static final f70 a = new f70();
+    public static final vb4 b = vb4.c(TeXSymbolParser.TYPE_ATTR);
+    public static final vb4 c = vb4.c("reason");
+    public static final vb4 d = vb4.c("frames");
+    public static final vb4 e = vb4.c("causedBy");
+    public static final vb4 f = vb4.c("overflowCount");
+
+    @Override // q44
     public final void a(Object obj, Object obj2) {
-        ce6 ce6Var = (ce6) obj;
-        ar7 ar7Var = (ar7) obj2;
-        ar7Var.g(b, ce6Var.a);
-        ar7Var.a(c, ce6Var.b);
+        r03 r03Var = (r03) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, ((y90) r03Var).a);
+        y90 y90Var = (y90) r03Var;
+        ft7Var.a(c, y90Var.b);
+        ft7Var.a(d, y90Var.c);
+        ft7Var.a(e, y90Var.d);
+        ft7Var.e(f, y90Var.e);
     }
 }

@@ -1,64 +1,41 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.lang.reflect.Method;
-import org.telegram.ui.SecretMediaViewer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class by9 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lc8 b;
+public final class by9 implements jy9 {
+    public final /* synthetic */ nv2 a;
 
-    public /* synthetic */ by9(lc8 lc8Var, byte b) {
-        this.a = b;
-        this.b = lc8Var;
+    public by9(nv2 nv2Var) {
+        this.a = nv2Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        lc8 lc8Var = this.b;
-        switch (b) {
-            case 0:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) lc8Var.b;
-                secretMediaViewer.Y.getNextView().setText((CharSequence) null);
-                ic8 ic8Var = secretMediaViewer.Z;
-                ic8Var.l0 = false;
-                if (ic8Var.m0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) ic8Var.o0.getLayoutParams()).topMargin = ic8Var.m0;
-                    ic8Var.m0 = -1;
-                    ic8Var.requestLayout();
-                    break;
-                }
-                break;
-            default:
-                ((SecretMediaViewer) lc8Var.b).Y.setTranslationY(0.0f);
-                break;
+    @Override // jy9
+    public final boolean C1(int i) {
+        return true;
+    }
+
+    @Override // jy9
+    public final zj6 D0() {
+        return null;
+    }
+
+    @Override // jy9
+    public final zj6 a1() {
+        return null;
+    }
+
+    @Override // jy9
+    public final void p(int i) {
+        nv2 nv2Var = this.a;
+        nv2Var.f();
+        if (i != 0) {
+            nv2Var.F();
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                ic8 ic8Var = ((SecretMediaViewer) this.b.b).Z;
-                Method method = ic8Var.f0;
-                if (method != null) {
-                    try {
-                        method.invoke(ic8Var, null);
-                        break;
-                    } catch (Exception e) {
-                        cc4.g(e, true);
-                        return;
-                    }
-                }
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
-        }
+    @Override // jy9
+    public final void X1(ArrayList arrayList) {
     }
 }

@@ -1,21 +1,53 @@
 // default package
 
-import java.util.HashMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class jw8 {
-    public static final rw8 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jw8 implements rfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qw8 b;
+    public final /* synthetic */ TL_stars.SavedStarGift c;
 
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap.put(jw8.class, j70.a);
-        hashMap2.remove(jw8.class);
-        hashMap.put(pf7.class, i70.a);
-        hashMap2.remove(pf7.class);
-        hashMap.put(of7.class, h70.a);
-        hashMap2.remove(of7.class);
-        a = new rw8(new HashMap(hashMap), new HashMap(hashMap2));
+    public /* synthetic */ jw8(qw8 qw8Var, TL_stars.SavedStarGift savedStarGift, byte b) {
+        this.a = b;
+        this.b = qw8Var;
+        this.c = savedStarGift;
+    }
+
+    @Override // rfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        TL_stars.SavedStarGift savedStarGift = this.c;
+        qw8 qw8Var = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                qw8Var.a.e.b(new jw8(qw8Var, savedStarGift, b2), (String) obj);
+                break;
+            default:
+                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj;
+                xia xiaVar = qw8Var.a;
+                uza uzaVar = xiaVar.e;
+                int i = tL_starGiftCollection.collection_id;
+                uzaVar.getClass();
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(savedStarGift);
+                uzaVar.a(i, arrayList);
+                xiaVar.f(true);
+                wlc wlcVar = xiaVar.n;
+                int i2 = tL_starGiftCollection.collection_id;
+                wlcVar.e(i2, xiaVar.e.f(i2) + 1);
+                e eVar = xiaVar.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).n3(true);
+                }
+                xiaVar.o();
+                d41.b0(eVar).R(savedStarGift.gift.getDocument(), hm.S2(nd6.a0(null, null, 2131750322, sxa.u1(savedStarGift.gift), tL_starGiftCollection.title))).j();
+                break;
+        }
     }
 }

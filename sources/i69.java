@@ -1,85 +1,195 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
-import android.util.Property;
-import android.util.SparseArray;
+import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.view.ViewGroup;
+import j$.util.Objects;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class i69 {
-    public final d79 a;
-    public boolean d;
-    public final boolean e;
-    public final SparseArray b = new SparseArray();
-    public final HashSet c = new HashSet();
-    public final boolean f = true;
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class i69 extends m54 {
+    public boolean A0;
+    public float B0;
+    public kpa s0;
+    public zcb t0;
+    public zcb u0;
+    public f69 v0;
+    public f69 w0;
+    public l79 x0;
+    public mn y0;
+    public mn z0;
 
-    public i69(d79 d79Var, boolean z) {
-        this.a = d79Var;
-        this.e = z;
-        d79Var.setItemsEnterAnimator(this);
+    @Override // m54, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        kpa kpaVar = this.s0;
+        int padding = getPadding();
+        float e = this.z0.e(false, 1.0f);
+        if (e == 1.0f) {
+            this.u0 = null;
+        }
+        canvas.save();
+        float f = this.B0;
+        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        zcb zcbVar = this.u0;
+        if (zcbVar != null) {
+            zcbVar.e = (int) ((1.0f - e) * 255.0f);
+            zcbVar.setBounds(padding, padding, ((int) kpaVar.a) - padding, ((int) kpaVar.b) - padding);
+            this.u0.draw(canvas);
+        }
+        zcb zcbVar2 = this.t0;
+        zcbVar2.e = (int) (e * 255.0f);
+        zcbVar2.setBounds(padding, padding, ((int) kpaVar.a) - padding, ((int) kpaVar.b) - padding);
+        this.t0.draw(canvas);
+        Rect rect = hm.Q;
+        float width = (this.t0.getBounds().width() * 0.61f) / 2.0f;
+        rect.set((int) (this.t0.getBounds().centerX() - width), (int) (this.t0.getBounds().centerY() - width), (int) (this.t0.getBounds().centerX() + width), (int) (this.t0.getBounds().centerY() + width));
+        float e2 = this.y0.e(false, 1.0f);
+        this.v0.c(rect);
+        this.w0.c(rect);
+        this.v0.d(this.t0.a == 1 ? -1 : -16777216);
+        if (e2 == 1.0f) {
+            this.v0.a(canvas);
+        } else {
+            canvas.save();
+            float f2 = 1.0f - e2;
+            canvas.scale(f2, f2, rect.centerX(), rect.top);
+            f69 f69Var = this.w0;
+            f69Var.h = f2;
+            f69Var.a(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.scale(e2, e2, rect.centerX(), rect.bottom);
+            f69 f69Var2 = this.v0;
+            f69Var2.h = e2;
+            f69Var2.a(canvas);
+            canvas.restore();
+        }
+        canvas.restore();
     }
 
-    public final void a() {
-        ArrayList arrayList = this.g;
-        int i = 0;
-        if (!arrayList.isEmpty()) {
-            ArrayList arrayList2 = new ArrayList(arrayList);
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                ((AnimatorSet) arrayList2.get(i2)).end();
-                ((AnimatorSet) arrayList2.get(i2)).cancel();
-            }
-        }
-        arrayList.clear();
-        while (true) {
-            ArrayList arrayList3 = this.h;
-            int size = arrayList3.size();
-            d79 d79Var = this.a;
-            if (i >= size) {
-                arrayList3.clear();
-                this.b.clear();
-                d79Var.invalidate();
-                this.d = true;
-                return;
-            }
-            d79Var.getViewTreeObserver().removeOnPreDrawListener((ViewTreeObserver.OnPreDrawListener) arrayList3.get(i));
-            i++;
-        }
+    public l79 getCurrentReaction() {
+        return this.x0;
     }
 
-    public final void b(int i) {
-        d79 d79Var = this.a;
-        int childCount = d79Var.getChildCount();
-        View view = null;
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = d79Var.getChildAt(i2);
-            if (RecyclerView.S(childAt) >= 0 && (childAt instanceof tk4)) {
-                view = childAt;
+    @Override // m54
+    public float getMaxScale() {
+        return 1.8f;
+    }
+
+    @Override // m54
+    public float getMinScale() {
+        return 0.5f;
+    }
+
+    public int getPadding() {
+        return (int) ((this.s0.b - hm.L(84.0f)) / 2.0f);
+    }
+
+    @Override // m54
+    public p89 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new p89();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float scale = (getScale() + 0.4f) * getMeasuredWidth();
+        float f = scale / 2.0f;
+        float f2 = scale * scaleX;
+        return new p89((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
+    }
+
+    @Override // m54
+    public final void k() {
+        kpa kpaVar = this.s0;
+        float f = kpaVar.a / 2.0f;
+        float f2 = kpaVar.b / 2.0f;
+        setX(getPositionX() - f);
+        setY(getPositionY() - f2);
+        m();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.v0.b(true);
+        this.w0.b(true);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.v0.b(false);
+        this.w0.b(false);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        kpa kpaVar = this.s0;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) kpaVar.a, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) kpaVar.b, TLObject.FLAG_30));
+    }
+
+    public final void q(boolean z) {
+        zcb zcbVar = this.t0;
+        if (z) {
+            this.u0 = zcbVar;
+            zcb zcbVar2 = new zcb(this);
+            this.t0 = zcbVar2;
+            if (this.u0.a != 1) {
+                zcbVar2.a();
             }
+            this.t0.b(this.A0, false);
+            this.t0.c(getScaleX());
+            this.z0.e(true, 0.0f);
+        } else {
+            zcbVar.a();
         }
-        q79 layoutManager = d79Var.getLayoutManager();
-        if (view != null && layoutManager != null) {
-            d79Var.removeView(view);
-            this.c.add(view);
-            d79Var.addView(view);
-            layoutManager.L(view);
-            Animator ofFloat = this.f ? ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, view.getAlpha(), 0.0f) : ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addListener(new wd8(this, (tk4) view, layoutManager));
-            ofFloat.start();
-            i--;
+        invalidate();
+    }
+
+    public final void r(boolean z) {
+        boolean z2 = !this.A0;
+        this.A0 = z2;
+        if (!z) {
+            this.t0.b(z2, z);
+            return;
         }
-        r32 r32Var = new r32(this, (tk4) view, i, (byte) 3);
-        this.h.add(r32Var);
-        d79Var.getViewTreeObserver().addOnPreDrawListener(r32Var);
+        boolean[] zArr = {false};
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.addUpdateListener(new ll(this, zArr, (byte) 23));
+        ofFloat.addListener(new gg8((Object) this, (Object) zArr, (byte) 5));
+        ofFloat.setInterpolator(r53.g);
+        ofFloat.setDuration(350L);
+        ofFloat.start();
+    }
+
+    public final void s(l79 l79Var, boolean z) {
+        if (Objects.equals(this.x0, l79Var)) {
+            return;
+        }
+        if (!z) {
+            this.x0 = l79Var;
+            this.v0.e(l79Var);
+            invalidate();
+            return;
+        }
+        this.x0 = l79Var;
+        this.w0.e(l79Var);
+        f69 f69Var = this.v0;
+        this.v0 = this.w0;
+        this.w0 = f69Var;
+        this.y0.e(true, 0.0f);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public void setScaleX(float f) {
+        if (getScaleX() != f) {
+            super.setScaleX(f);
+            this.t0.c(f);
+            invalidate();
+        }
     }
 }

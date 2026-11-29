@@ -1,30 +1,167 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class un9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xn9 b;
+import android.graphics.Point;
+import android.graphics.Rect;
+import java.io.File;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-    public /* synthetic */ un9(xn9 xn9Var, byte b) {
-        this.a = b;
-        this.b = xn9Var;
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class un9 extends hn9 {
+    public final TL_iv.pageBlockVideo r0;
+    public final TLRPC.Document s0;
+    public final TLRPC.PhotoSize t0;
+    public final TLRPC.TL_photoStrippedSize u0;
+    public final boolean v0;
+    public final boolean w0;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xn9 xn9Var = this.b;
-        switch (b) {
-            case 0:
-                if (xn9Var.W != 0) {
-                    xn9Var.V = true;
+    public un9(zn9 zn9Var, Rect rect, int i, TL_iv.pageBlockVideo pageblockvideo, boolean z) {
+        super(zn9Var, rect, i, z);
+        int i2;
+        int i3;
+        int i4;
+        this.r0 = pageblockvideo;
+        TLRPC.Document s = zn9Var.s(pageblockvideo.video_id);
+        this.s0 = s;
+        boolean J4 = s67.J4(s);
+        this.w0 = J4;
+        int i5 = 0;
+        this.v0 = J4 || s67.s3(s, false);
+        int i6 = 100;
+        if (s != null) {
+            this.t0 = ad4.w(s.thumbs, op7.q5, false, null, true);
+            this.u0 = ad4.Q(s.thumbs);
+            while (true) {
+                if (i5 >= this.s0.attributes.size()) {
+                    i2 = 100;
+                    i3 = 100;
                     break;
                 }
-                break;
-            default:
-                xn9Var.c();
-                break;
+                TLRPC.DocumentAttribute documentAttribute = this.s0.attributes.get(i5);
+                if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
+                    i3 = documentAttribute.w;
+                    i2 = documentAttribute.h;
+                    break;
+                }
+                i5++;
+            }
+            if (i3 <= 0 || i2 <= 0) {
+                TLRPC.PhotoSize photoSize = this.t0;
+                if (photoSize != null) {
+                    int i7 = photoSize.w;
+                    i6 = photoSize.h;
+                    i4 = i7;
+                } else {
+                    i4 = 100;
+                }
+                int i8 = i6;
+                i6 = i4;
+                i2 = i8;
+            } else {
+                i6 = i3;
+            }
+        } else {
+            this.t0 = null;
+            this.u0 = null;
+            i2 = 100;
         }
+        int i9 = this.c;
+        int max = (int) ((i9 / Math.max(1, i6)) * i2);
+        Point point = hm.q;
+        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
+        if (max > max2) {
+            i9 = (int) ((max2 / Math.max(1, i2)) * i6);
+            max = max2;
+        }
+        this.c0 = i9;
+        this.d0 = max;
+        l0();
+    }
+
+    @Override // hn9
+    public final boolean h0() {
+        if (this.w0) {
+            boolean z = rha.a;
+            return ga6.e(1024);
+        }
+        boolean z2 = rha.a;
+        return ga6.e(2048);
+    }
+
+    @Override // hn9
+    public final void i0(boolean z) {
+        TLRPC.Document document = this.s0;
+        if (document == null) {
+            return;
+        }
+        TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.u0;
+        ep5 c = tL_photoStrippedSize != null ? ep5.c(tL_photoStrippedSize, document) : null;
+        TLRPC.PhotoSize photoSize = this.t0;
+        ep5 c2 = photoSize != null ? ep5.c(photoSize, document) : null;
+        ImageReceiver imageReceiver = this.Y;
+        zn9 zn9Var = this.a;
+        if (!z || !this.v0 || (!h0() && !this.m0)) {
+            imageReceiver.Y(null, null, c2, null, c, "b1", null, document.size, "mp4", zn9Var.b, 1);
+            return;
+        }
+        imageReceiver.u0 = true;
+        imageReceiver.M(1);
+        imageReceiver.Y(ep5.b(document), "g", c2, null, c, "b1", null, document.size, "mp4", zn9Var.b, 1);
+    }
+
+    @Override // hn9
+    public final boolean j0() {
+        TLRPC.Document document = this.s0;
+        if (document == null) {
+            return false;
+        }
+        if (this.v0) {
+            return h0() && sr3.q(this.a.a).c(4, document.size);
+        }
+        return true;
+    }
+
+    @Override // hn9
+    public final boolean k0() {
+        TLRPC.Document document = this.s0;
+        if (document != null) {
+            zn9 zn9Var = this.a;
+            ad4.G(zn9Var.a);
+            File I = ad4.I(document);
+            ad4.G(zn9Var.a);
+            File J = ad4.J(document, null, true, true);
+            if ((I == null || !I.exists()) && (J == null || !J.exists())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // hn9
+    public final TL_iv.PageBlock m0() {
+        return this.r0;
+    }
+
+    @Override // hn9
+    public final String n0() {
+        return ad4.r(null, this.s0);
+    }
+
+    @Override // hn9
+    public final boolean o0() {
+        return this.v0;
+    }
+
+    @Override // hn9
+    public final boolean p0() {
+        return this.w0;
+    }
+
+    @Override // hn9
+    public final boolean q0() {
+        TL_iv.pageBlockVideo pageblockvideo = this.r0;
+        return pageblockvideo != null && pageblockvideo.spoiler;
     }
 }

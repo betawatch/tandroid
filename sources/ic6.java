@@ -1,48 +1,40 @@
 // default package
 
-import android.content.Intent;
 import android.net.Uri;
-import org.telegram.tgnet.TLRPC;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ic6 extends d6 {
-    public final /* synthetic */ uc6 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ic6 {
+    public static final AtomicLong h = new AtomicLong();
+    public final long a;
+    public final v83 b;
+    public final Uri c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final long g;
 
-    public ic6(uc6 uc6Var) {
-        this.a = uc6Var;
+    public ic6(hc6 hc6Var) {
+        this.a = hc6Var.a;
+        this.b = hc6Var.b;
+        this.c = hc6Var.d;
+        this.d = hc6Var.e;
+        this.e = hc6Var.c;
+        this.f = hc6Var.f;
+        this.g = hc6Var.g;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        uc6 uc6Var = this.a;
-        if (i == -1) {
-            uc6Var.finishFragment();
-            return;
-        }
-        if (i != 1) {
-            if (i == 5) {
-                uc6Var.C0(false);
-                return;
-            }
-            if (i == 6) {
-                uc6Var.B0(null);
-                return;
-            }
-            if ((i == 2 || i == 3 || i == 4) && uc6Var.F != null) {
-                uc6Var.D0();
-                uc6Var.F.j(i != 3 ? i == 4 ? 2 : 0 : 1);
-                return;
-            }
-            return;
-        }
-        try {
-            TLRPC.GeoPoint geoPoint = uc6Var.J0.k.media.geo;
-            double d = geoPoint.lat;
-            double d2 = geoPoint._long;
-            uc6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
+    public final hc6 a() {
+        hc6 hc6Var = new hc6();
+        hc6Var.a = this.a;
+        hc6Var.b = this.b;
+        hc6Var.d = this.c;
+        hc6Var.e = this.d;
+        hc6Var.c = this.e;
+        hc6Var.f = this.f;
+        hc6Var.g = this.g;
+        return hc6Var;
     }
 }

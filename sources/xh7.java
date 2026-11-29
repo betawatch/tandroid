@@ -1,107 +1,115 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.util.Log;
+import java.util.List;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class xh7 implements zy9 {
-    public final long a;
-    public final yh7[] b;
-    public final int c;
+public final class xh7 {
+    public byte a;
+    public int b;
+    public String c;
+    public Object d;
+    public Object e;
 
-    public xh7(long j, yh7[] yh7VarArr, int i) {
-        this.a = j;
-        this.b = yh7VarArr;
-        this.c = i;
-    }
-
-    @Override // zy9
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // zy9
-    public final boolean d() {
-        return false;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:26:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00a5  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x00ab  */
-    @Override // zy9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final yy9 e(long j) {
-        long j2;
-        long j3;
-        long j4;
-        long j5;
-        int i;
-        int b;
-        yh7[] yh7VarArr = this.b;
-        int length = yh7VarArr.length;
-        bz9 bz9Var = bz9.c;
-        if (length == 0) {
-            return new yy9(bz9Var, bz9Var);
+    public static String b(oj4 oj4Var) {
+        oj4Var.a();
+        dk4 dk4Var = oj4Var.c;
+        String str = dk4Var.e;
+        if (str != null) {
+            return str;
         }
-        int i2 = this.c;
-        if (i2 != -1) {
-            y1c y1cVar = yh7VarArr[i2].b;
-            int a = y1cVar.a(j);
-            if (a == -1) {
-                a = y1cVar.b(j);
-            }
-            long[] jArr = y1cVar.c;
-            long[] jArr2 = y1cVar.f;
-            if (a == -1) {
-                return new yy9(bz9Var, bz9Var);
-            }
-            j3 = jArr2[a];
-            j2 = jArr[a];
-            if (j3 < j && a < y1cVar.b - 1 && (b = y1cVar.b(j)) != -1 && b != a) {
-                j5 = jArr2[b];
-                j4 = jArr[b];
-                long j6 = j2;
-                for (i = 0; i < yh7VarArr.length; i++) {
-                    if (i != i2) {
-                        y1c y1cVar2 = yh7VarArr[i].b;
-                        long[] jArr3 = y1cVar2.c;
-                        int a2 = y1cVar2.a(j3);
-                        if (a2 == -1) {
-                            a2 = y1cVar2.b(j3);
-                        }
-                        if (a2 != -1) {
-                            j6 = Math.min(jArr3[a2], j6);
-                        }
-                        if (j5 != -9223372036854775807L) {
-                            int a3 = y1cVar2.a(j5);
-                            if (a3 == -1) {
-                                a3 = y1cVar2.b(j5);
-                            }
-                            if (a3 != -1) {
-                                j4 = Math.min(jArr3[a3], j4);
-                            }
+        oj4Var.a();
+        String str2 = dk4Var.b;
+        if (!str2.startsWith("1:")) {
+            return str2;
+        }
+        String[] split = str2.split(":");
+        if (split.length < 2) {
+            return null;
+        }
+        String str3 = split[1];
+        if (str3.isEmpty()) {
+            return null;
+        }
+        return str3;
+    }
+
+    public final synchronized String a() {
+        if (this.c == null) {
+            f();
+        }
+        return this.c;
+    }
+
+    public final synchronized int c() {
+        PackageInfo d;
+        if (this.b == 0 && (d = d("com.google.android.gms")) != null) {
+            this.b = d.versionCode;
+        }
+        return this.b;
+    }
+
+    public final PackageInfo d(String str) {
+        try {
+            return ((Context) this.d).getPackageManager().getPackageInfo(str, 0);
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.w("FirebaseMessaging", "Failed to find package " + e);
+            return null;
+        }
+    }
+
+    public final boolean e() {
+        byte b;
+        synchronized (this) {
+            b = this.a;
+            if (b == 0) {
+                PackageManager packageManager = ((Context) this.d).getPackageManager();
+                if (packageManager.checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
+                    Log.e("FirebaseMessaging", "Google Play services missing or without correct permission.");
+                    b = 0;
+                } else {
+                    if (!bze.a()) {
+                        Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
+                        intent.setPackage("com.google.android.gms");
+                        List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
+                        if (queryIntentServices != null && queryIntentServices.size() > 0) {
+                            this.a = (byte) 1;
+                            b = 1;
                         }
                     }
+                    Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
+                    intent2.setPackage("com.google.android.gms");
+                    List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
+                    if (queryBroadcastReceivers == null || queryBroadcastReceivers.size() <= 0) {
+                        Log.w("FirebaseMessaging", "Failed to resolve IID implementation package, falling back");
+                        if (bze.a()) {
+                            this.a = (byte) 2;
+                            b = 2;
+                        } else {
+                            this.a = (byte) 1;
+                            b = 1;
+                        }
+                    } else {
+                        this.a = (byte) 2;
+                        b = 2;
+                    }
                 }
-                bz9 bz9Var2 = new bz9(j3, j6);
-                return j5 != -9223372036854775807L ? new yy9(bz9Var2, bz9Var2) : new yy9(bz9Var2, new bz9(j5, j4));
             }
-        } else {
-            j2 = Long.MAX_VALUE;
-            j3 = j;
         }
-        j4 = -1;
-        j5 = -9223372036854775807L;
-        long j62 = j2;
-        while (i < yh7VarArr.length) {
-        }
-        bz9 bz9Var22 = new bz9(j3, j62);
-        if (j5 != -9223372036854775807L) {
-        }
+        return b != 0;
     }
 
-    @Override // zy9
-    public final long h() {
-        return this.a;
+    public final synchronized void f() {
+        PackageInfo d = d(((Context) this.d).getPackageName());
+        if (d != null) {
+            this.c = Integer.toString(d.versionCode);
+            this.e = d.versionName;
+        }
     }
 }

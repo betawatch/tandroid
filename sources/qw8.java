@@ -1,265 +1,379 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class qw8 implements ar7 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final sa4 f = new sa4("key", c00.n(c00.m(nw8.class, new wx(1))));
-    public static final sa4 g = new sa4("value", c00.n(c00.m(nw8.class, new wx(2))));
-    public static final sw5 h = new sw5((byte) 1);
-    public OutputStream a;
-    public final HashMap b;
-    public final HashMap c;
-    public final sw8 d = new sw8(this, (byte) 0);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class qw8 extends FrameLayout implements kp7 {
+    public final LinearLayout E;
+    public final TextView F;
+    public final TextView G;
+    public final c61 H;
+    public boolean I;
+    public final xia a;
+    public final int b;
+    public final wqb c;
+    public boolean d;
+    public vza e;
+    public final wa f;
+    public boolean h;
+    public int n;
+    public final FrameLayout r;
+    public final LinearLayout s;
+    public final TextView w;
+    public final TextView x;
+    public final FrameLayout y;
 
-    public qw8(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
-        this.a = byteArrayOutputStream;
-        this.b = hashMap;
-        this.c = hashMap2;
-    }
-
-    public static int k(sa4 sa4Var) {
-        nw8 nw8Var = (nw8) sa4Var.b(nw8.class);
-        if (nw8Var != null) {
-            return nw8Var.tag();
+    public qw8(xia xiaVar, int i, wqb wqbVar) {
+        super(xiaVar.getContext());
+        this.n = hm.q.y;
+        Context context = xiaVar.getContext();
+        this.a = xiaVar;
+        this.b = i;
+        this.c = wqbVar;
+        wa waVar = new wa(context, i, new tl8(this, (byte) 4), new lw8(this), new lw8(this), wqbVar, xiaVar);
+        this.f = waVar;
+        waVar.g3.r = false;
+        waVar.setSelectorType(9);
+        waVar.setSelectorDrawableColor(0);
+        waVar.setClipToPadding(false);
+        waVar.setClipChildren(false);
+        addView(waVar, dve.e(-1, -1, op7.D1));
+        g();
+        waVar.j(new ck1(this, xiaVar, (byte) 8));
+        mw8 mw8Var = new mw8(xiaVar);
+        mw8Var.m = false;
+        mw8Var.C = false;
+        mw8Var.o(r53.h);
+        mw8Var.n(350L);
+        waVar.setItemAnimator(mw8Var);
+        new hw5(new nw8(this, xiaVar)).h(waVar);
+        View view = this.r;
+        if (view != null) {
+            removeView(view);
         }
-        throw new o34("Field has no @Protobuf config");
-    }
+        View view2 = this.y;
+        if (view2 != null) {
+            removeView(view2);
+        }
+        final byte b = 1;
+        if (xiaVar.d != this.e) {
+            this.r = null;
+            this.w = null;
+            this.x = null;
+            this.s = null;
+            this.y = new FrameLayout(getContext());
+            LinearLayout linearLayout = new LinearLayout(getContext());
+            this.E = linearLayout;
+            linearLayout.setOrientation(1);
+            this.y.addView(this.E, dve.e(-2, -2, 17));
+            TextView textView = new TextView(getContext());
+            this.F = textView;
+            textView.setTextSize(1, 20.0f);
+            this.F.setTypeface(hm.o());
+            asb.X(this.F, brb.G6, wqbVar);
+            this.F.setText(nd6.M0(2131750172, null));
+            this.E.addView(this.F, dve.t(-2, -2, 1, 0, 0, 0, 0));
+            TextView textView2 = new TextView(getContext());
+            this.G = textView2;
+            textView2.setTextSize(1, 14.0f);
+            asb.X(this.G, brb.y6, wqbVar);
+            this.G.setText(nd6.M0(2131750173, null));
+            this.E.addView(this.G, dve.t(-2, -2, 1, 0, 10, 0, 0));
+            c61 c61Var = new c61(wqbVar, getContext(), true);
+            this.H = c61Var;
+            c61Var.i(nd6.M0(2131750174, null), false, true);
+            this.E.addView(this.H, dve.t(op7.d3, 44, 1, 0, 19, 0, 12));
+            this.H.setOnClickListener(new View.OnClickListener(this) { // from class: iw8
+                public final /* synthetic */ qw8 b;
 
-    @Override // ar7
-    public final ar7 a(sa4 sa4Var, Object obj) {
-        i(sa4Var, obj, true);
-        return this;
-    }
+                {
+                    this.b = this;
+                }
 
-    public final void b(sa4 sa4Var, double d, boolean z) {
-        if (z && d == 0.0d) {
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view3) {
+                    byte b2 = b;
+                    qw8 qw8Var = this.b;
+                    switch (b2) {
+                        case 0:
+                            vza vzaVar = qw8Var.e;
+                            if (vzaVar != null) {
+                                if (!vzaVar.e || vzaVar.g != 783) {
+                                    vzaVar.g = 783;
+                                    vzaVar.e = true;
+                                    vzaVar.k(true);
+                                    break;
+                                }
+                            }
+                            break;
+                        default:
+                            qw8Var.a.a();
+                            break;
+                    }
+                }
+            });
+            addView(this.y, dve.d(-1, -1.0f, op7.D1, 0.0f, -12.0f, 0.0f, 0.0f));
+            waVar.setEmptyView(this.y);
+            LinearLayout linearLayout2 = this.E;
+            if (linearLayout2 != null) {
+                linearLayout2.setVisibility(xiaVar.e.h() ? (byte) 0 : (byte) 8);
+                return;
+            }
             return;
         }
-        l((k(sa4Var) << 3) | 1);
-        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
+        this.y = null;
+        this.F = null;
+        this.G = null;
+        this.H = null;
+        this.E = null;
+        this.r = new FrameLayout(getContext());
+        LinearLayout linearLayout3 = new LinearLayout(getContext());
+        this.s = linearLayout3;
+        linearLayout3.setOrientation(1);
+        this.r.addView(this.s, dve.e(-2, -2, 17));
+        df0 df0Var = new df0(getContext());
+        df0Var.setImageDrawable(new q49(R.raw.utyan_empty, hm.L(120.0f), hm.L(120.0f)));
+        this.s.addView(df0Var, dve.t(op7.E1, op7.E1, 1, 0, 0, 0, 0));
+        TextView textView3 = new TextView(getContext());
+        this.w = textView3;
+        textView3.setTextSize(1, 17.0f);
+        this.w.setTypeface(hm.o());
+        asb.X(this.w, brb.G6, wqbVar);
+        this.w.setText(nd6.M0(2131746364, null));
+        this.s.addView(this.w, dve.t(-2, -2, 1, 0, 12, 0, 0));
+        TextView textView4 = new TextView(getContext());
+        this.x = textView4;
+        textView4.setTextSize(1, 14.0f);
+        TextView textView5 = this.x;
+        int i2 = brb.Fi;
+        asb.X(textView5, i2, wqbVar);
+        this.x.setText(nd6.M0(2131746365, null));
+        this.x.setOnClickListener(new View.OnClickListener(this) { // from class: iw8
+            public final /* synthetic */ qw8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view3) {
+                byte b2 = r2;
+                qw8 qw8Var = this.b;
+                switch (b2) {
+                    case 0:
+                        vza vzaVar = qw8Var.e;
+                        if (vzaVar != null) {
+                            if (!vzaVar.e || vzaVar.g != 783) {
+                                vzaVar.g = 783;
+                                vzaVar.e = true;
+                                vzaVar.k(true);
+                                break;
+                            }
+                        }
+                        break;
+                    default:
+                        qw8Var.a.a();
+                        break;
+                }
+            }
+        });
+        this.x.setPadding(hm.L(10.0f), hm.L(4.0f), hm.L(10.0f), hm.L(4.0f));
+        asb.R(this.x, brb.Y(brb.p1(0.1f, brb.v0(i2, wqbVar)), 4, 4), null, asb.K(0.1f, i2), wqbVar);
+        s1f.a(this.x);
+        this.s.addView(this.x, dve.t(-2, -2, 1, 0, 8, 0, 0));
+        addView(this.r, dve.e(-1, -1, op7.D1));
+        waVar.setEmptyView(this.r);
     }
 
-    public final void c(sa4 sa4Var, int i, boolean z) {
-        if (z && i == 0) {
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setReordering(boolean z) {
+        wa waVar;
+        if (this.h != z) {
+            this.h = z;
+            xia xiaVar = this.a;
+            xiaVar.q(xiaVar.g());
+            byte b = 0;
+            int i = 0;
+            while (true) {
+                waVar = this.f;
+                if (i >= waVar.getChildCount()) {
+                    break;
+                }
+                View childAt = waVar.getChildAt(i);
+                if (childAt instanceof lz4) {
+                    ((lz4) childAt).e(z, true);
+                }
+                i++;
+            }
+            ncc nccVar = waVar.g3;
+            if (nccVar != null) {
+                nccVar.T();
+            }
+            if (z) {
+                e S = LaunchActivity.S();
+                if (S instanceof ProfileActivity) {
+                    ProfileActivity profileActivity = (ProfileActivity) S;
+                    profileActivity.n3(false);
+                    hm.c3(new fw8(profileActivity, b));
+                }
+            }
+        }
+    }
+
+    public final /* synthetic */ void b() {
+        setReordering(true);
+    }
+
+    public final /* synthetic */ void c() {
+        setReordering(true);
+    }
+
+    public final /* synthetic */ void d() {
+        setReordering(true);
+    }
+
+    @Override // kp7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == op7.H3 && objArr[1] == this.e) {
+            f(true);
+            if (this.e == null || !isAttachedToWindow()) {
+                return;
+            }
+            wa waVar = this.f;
+            if (waVar.canScrollVertically(1)) {
+                for (int i3 = 0; i3 < waVar.getChildCount(); i3++) {
+                    if (!(waVar.getChildAt(i3) instanceof xl4)) {
+                    }
+                }
+                return;
+            }
+            this.e.a();
+        }
+    }
+
+    public final void e() {
+        if (this.h) {
+            vza vzaVar = this.e;
+            if (vzaVar != null) {
+                vzaVar.p();
+            }
+            setReordering(false);
+        }
+    }
+
+    public final void f(boolean z) {
+        ncc nccVar;
+        wa waVar = this.f;
+        if (waVar == null || (nccVar = waVar.g3) == null) {
             return;
         }
-        nw8 nw8Var = (nw8) sa4Var.b(nw8.class);
-        if (nw8Var == null) {
-            throw new o34("Field has no @Protobuf config");
-        }
-        int ordinal = nw8Var.intEncoding().ordinal();
-        if (ordinal == 0) {
-            l(nw8Var.tag() << 3);
-            l(i);
-        } else if (ordinal == 1) {
-            l(nw8Var.tag() << 3);
-            l((i << 1) ^ (i >> 31));
-        } else {
-            if (ordinal != 2) {
-                return;
-            }
-            l((nw8Var.tag() << 3) | 5);
-            this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
-        }
-    }
-
-    @Override // ar7
-    public final ar7 d(sa4 sa4Var, boolean z) {
-        c(sa4Var, z ? 1 : 0, true);
-        return this;
-    }
-
-    @Override // ar7
-    public final ar7 e(sa4 sa4Var, int i) {
-        c(sa4Var, i, true);
-        return this;
-    }
-
-    @Override // ar7
-    public final ar7 f(sa4 sa4Var, double d) {
-        b(sa4Var, d, true);
-        return this;
-    }
-
-    @Override // ar7
-    public final ar7 g(sa4 sa4Var, long j) {
-        h(sa4Var, j, true);
-        return this;
-    }
-
-    public final void h(sa4 sa4Var, long j, boolean z) {
-        if (z && j == 0) {
+        boolean canScrollVertically = waVar.canScrollVertically(-1);
+        nccVar.O(z);
+        if (canScrollVertically) {
             return;
         }
-        nw8 nw8Var = (nw8) sa4Var.b(nw8.class);
-        if (nw8Var == null) {
-            throw new o34("Field has no @Protobuf config");
-        }
-        int ordinal = nw8Var.intEncoding().ordinal();
-        if (ordinal == 0) {
-            l(nw8Var.tag() << 3);
-            m(j);
-        } else if (ordinal == 1) {
-            l(nw8Var.tag() << 3);
-            m((j << 1) ^ (j >> 63));
-        } else {
-            if (ordinal != 2) {
-                return;
-            }
-            l((nw8Var.tag() << 3) | 1);
-            this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
-        }
+        waVar.x0(0);
     }
 
-    public final void i(sa4 sa4Var, Object obj, boolean z) {
-        if (obj != null) {
-            if (obj instanceof CharSequence) {
-                CharSequence charSequence = (CharSequence) obj;
-                if (z && charSequence.length() == 0) {
-                    return;
-                }
-                l((k(sa4Var) << 3) | 2);
-                byte[] bytes = charSequence.toString().getBytes(e);
-                l(bytes.length);
-                this.a.write(bytes);
-                return;
-            }
-            if (obj instanceof Collection) {
-                Iterator it = ((Collection) obj).iterator();
-                while (it.hasNext()) {
-                    i(sa4Var, it.next(), false);
-                }
-                return;
-            }
-            if (obj instanceof Map) {
-                Iterator it2 = ((Map) obj).entrySet().iterator();
-                while (it2.hasNext()) {
-                    j(h, sa4Var, (Map.Entry) it2.next(), false);
-                }
-                return;
-            }
-            if (obj instanceof Double) {
-                b(sa4Var, ((Double) obj).doubleValue(), z);
-                return;
-            }
-            if (obj instanceof Float) {
-                float floatValue = ((Float) obj).floatValue();
-                if (z && floatValue == 0.0f) {
-                    return;
-                }
-                l((k(sa4Var) << 3) | 5);
-                this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
-                return;
-            }
-            if (obj instanceof Number) {
-                h(sa4Var, ((Number) obj).longValue(), z);
-                return;
-            }
-            if (obj instanceof Boolean) {
-                c(sa4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
-                return;
-            }
-            if (obj instanceof byte[]) {
-                byte[] bArr = (byte[]) obj;
-                if (z && bArr.length == 0) {
-                    return;
-                }
-                l((k(sa4Var) << 3) | 2);
-                l(bArr.length);
-                this.a.write(bArr);
-                return;
-            }
-            zq7 zq7Var = (zq7) this.b.get(obj.getClass());
-            if (zq7Var != null) {
-                j(zq7Var, sa4Var, obj, z);
-                return;
-            }
-            ycc yccVar = (ycc) this.c.get(obj.getClass());
-            if (yccVar != null) {
-                sw8 sw8Var = this.d;
-                sw8Var.b = false;
-                sw8Var.d = sa4Var;
-                sw8Var.c = z;
-                yccVar.a(obj, sw8Var);
-                return;
-            }
-            if (obj instanceof lw8) {
-                c(sa4Var, ((lw8) obj).a(), true);
-            } else if (obj instanceof Enum) {
-                c(sa4Var, ((Enum) obj).ordinal(), true);
-            } else {
-                j(chd.a, sa4Var, obj, z);
-            }
+    public final void g() {
+        xia xiaVar = this.a;
+        setClipChildren(xiaVar.M == 0);
+        wa waVar = this.f;
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) waVar.getLayoutParams();
+        int i = marginLayoutParams.topMargin;
+        int i2 = -xiaVar.M;
+        if (i != i2 || marginLayoutParams.bottomMargin != (-xiaVar.N)) {
+            marginLayoutParams.topMargin = i2;
+            marginLayoutParams.bottomMargin = -xiaVar.N;
+            waVar.setLayoutParams(marginLayoutParams);
         }
+        waVar.setPadding(hm.L(9.0f), xiaVar.M + xiaVar.L, hm.L(9.0f), hm.L(86.0f) + xiaVar.N);
     }
 
-    public final void j(zq7 zq7Var, sa4 sa4Var, Object obj, boolean z) {
-        r26 r26Var = new r26((byte) 0);
-        r26Var.b = 0L;
-        try {
-            OutputStream outputStream = this.a;
-            this.a = r26Var;
-            try {
-                zq7Var.a(obj, this);
-                this.a = outputStream;
-                long j = r26Var.b;
-                r26Var.close();
-                if (z && j == 0) {
-                    return;
+    public float getTabsHeight() {
+        wa waVar = this.f;
+        float y = waVar.getY();
+        for (int i = 0; i < waVar.getChildCount(); i++) {
+            View childAt = waVar.getChildAt(i);
+            int S = RecyclerView.S(childAt);
+            if (childAt instanceof lz4) {
+                if (S == 0) {
+                    return Math.max(0.0f, childAt.getY() + y);
                 }
-                l((k(sa4Var) << 3) | 2);
-                m(j);
-                zq7Var.a(obj, this);
-            } catch (Throwable th) {
-                this.a = outputStream;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            try {
-                r26Var.close();
-            } catch (Throwable th3) {
-                th2.addSuppressed(th3);
-            }
-            throw th2;
-        }
-    }
-
-    public final void l(int i) {
-        while (true) {
-            long j = i & (-128);
-            OutputStream outputStream = this.a;
-            if (j == 0) {
-                outputStream.write(i & jn7.K1);
-                return;
-            } else {
-                outputStream.write((i & jn7.K1) | 128);
-                i >>>= 7;
+            } else if (S == 0) {
+                return Math.max(0.0f, (childAt.getAlpha() * childAt.getHeight()) + childAt.getY() + y);
             }
         }
+        return 0.0f;
     }
 
-    public final void m(long j) {
-        while (true) {
-            long j2 = (-128) & j;
-            OutputStream outputStream = this.a;
-            if (j2 == 0) {
-                outputStream.write(((int) j) & jn7.K1);
-                return;
-            } else {
-                outputStream.write((((int) j) & jn7.K1) | 128);
-                j >>>= 7;
-            }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        op7.f(this.b).b(this, op7.H3);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        op7.f(this.b).n(this, op7.H3);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        setVisibleHeight(this.n);
+    }
+
+    public void setHasTabs(boolean z) {
+        if (this.I == z) {
+            return;
+        }
+        this.I = z;
+        wa waVar = this.f;
+        boolean canScrollVertically = waVar.canScrollVertically(-1);
+        waVar.g3.O(true);
+        if (!canScrollVertically) {
+            waVar.x0(0);
+        }
+        this.a.p();
+    }
+
+    public void setVisibleHeight(int i) {
+        this.n = i;
+        float l = Utilities.l(hm.x1(i, hm.L(150.0f), hm.L(220.0f)));
+        float R1 = hm.R1(0.6f, 1.0f, l);
+        LinearLayout linearLayout = this.s;
+        if (linearLayout != null) {
+            linearLayout.setAlpha(l);
+            this.s.setScaleX(R1);
+            this.s.setScaleY(R1);
+        }
+        FrameLayout frameLayout = this.r;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY((-(getMeasuredHeight() - this.n)) / 2.0f);
+        }
+        LinearLayout linearLayout2 = this.E;
+        if (linearLayout2 != null) {
+            linearLayout2.setAlpha(l);
+            this.E.setScaleX(R1);
+            this.E.setScaleY(R1);
+        }
+        FrameLayout frameLayout2 = this.y;
+        if (frameLayout2 != null) {
+            frameLayout2.setTranslationY((-(getMeasuredHeight() - this.n)) / 2.0f);
         }
     }
 }

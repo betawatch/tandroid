@@ -1,41 +1,68 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ba3 implements b86, t69 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final /* synthetic */ class ba3 implements f99, fe {
+    public final /* synthetic */ fa3 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ba3(uj ujVar, int i, cg8 cg8Var, cg8 cg8Var2) {
-        this.b = ujVar;
-        this.a = i;
+    public /* synthetic */ ba3(fa3 fa3Var) {
+        this.a = fa3Var;
     }
 
-    @Override // t69
-    public final boolean e(int i, View view) {
-        h49 h49Var;
-        i49 i49Var = (i49) this.b;
-        if (this.a == 5 || (h49Var = i49Var.h0) == null || !(view instanceof g49)) {
-            return false;
+    @Override // f99
+    public final int run() {
+        fa3 fa3Var = this.a;
+        ArrayList arrayList = fa3Var.k3;
+        int i = 0;
+        while (true) {
+            if (i >= arrayList.size()) {
+                i = -1;
+                break;
+            }
+            if (((aa3) arrayList.get(i)).a == 5) {
+                break;
+            }
+            i++;
         }
-        h49Var.e(i49Var, ((g49) view).e, true, false);
-        return true;
+        if (i < 0) {
+            return -1;
+        }
+        fa3Var.h3.g1(i, hm.L(60.0f));
+        return i;
     }
 
-    @Override // b86
-    public final void invoke(Object obj) {
-        uj ujVar = (uj) this.b;
-        vj vjVar = (vj) obj;
-        vjVar.getClass();
-        vjVar.y(ujVar, this.a);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ba3(i49 i49Var, int i) {
-        this.b = i49Var;
-        this.a = i;
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        int i2;
+        int i3;
+        int i4;
+        fa3 fa3Var = this.a;
+        ia3 ia3Var = fa3Var.w3;
+        ArrayList arrayList = fa3Var.n3;
+        arrayList.clear();
+        int i5 = 0;
+        while (true) {
+            ea3[] ea3VarArr = fa3Var.o3;
+            if (i5 >= ea3VarArr.length) {
+                i2 = ((e) ia3Var).currentAccount;
+                u4b.c(i2).l(0);
+                i3 = ((e) ia3Var).currentAccount;
+                u4b.c(i3).l(1);
+                i4 = ((e) ia3Var).currentAccount;
+                u4b.c(i4).l(2);
+                fa3Var.f3 = true;
+                fa3Var.E1();
+                fa3Var.F1(true);
+                return;
+            }
+            ea3 ea3Var = ea3VarArr[i5];
+            if (ea3Var.c > 0) {
+                arrayList.add(Integer.valueOf(ea3Var.d));
+            }
+            i5++;
+        }
     }
 }

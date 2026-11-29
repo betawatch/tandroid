@@ -1,42 +1,54 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class sda implements rl3 {
-    public final /* synthetic */ kea a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class sda implements Application.ActivityLifecycleCallbacks {
+    public final tma a;
 
-    public sda(kea keaVar) {
-        this.a = keaVar;
+    public sda(tma tmaVar) {
+        tmaVar.getClass();
+        this.a = tmaVar;
     }
 
-    @Override // rl3
-    public final void a(zh6 zh6Var, ArrayList arrayList) {
-        int i = 0;
-        while (i < arrayList.size()) {
-            TLObject tLObject = ((sl3) arrayList.get(i)).a;
-            if ((tLObject instanceof TLRPC.Chat) && !xc2.B((TLRPC.Chat) tLObject)) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
-        }
-        kea keaVar = this.a;
-        keaVar.z2 = arrayList;
-        for (int i2 = 0; i2 < keaVar.z2.size(); i2++) {
-            sl3 sl3Var = (sl3) keaVar.z2.get(i2);
-            TLObject tLObject2 = sl3Var.a;
-            if (tLObject2 instanceof TLRPC.User) {
-                uc7.s1(keaVar.a).i4((TLRPC.User) sl3Var.a, true, false);
-            } else if (tLObject2 instanceof TLRPC.Chat) {
-                uc7.s1(keaVar.a).a4((TLRPC.Chat) sl3Var.a, true);
-            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
-                uc7.s1(keaVar.a).f4((TLRPC.EncryptedChat) sl3Var.a, true);
-            }
-        }
-        keaVar.H1.f();
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityDestroyed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityPaused(Activity activity) {
+        activity.getClass();
+        this.a.a();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityResumed(Activity activity) {
+        activity.getClass();
+        this.a.b();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

@@ -1,77 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class g2a extends d6 {
-    public final /* synthetic */ s7 a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ h2a c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class g2a {
+    public final c59 a;
+    public final long b;
+    public final long c;
 
-    public g2a(h2a h2aVar, s7 s7Var, long j) {
-        this.c = h2aVar;
-        this.a = s7Var;
+    public g2a(c59 c59Var, long j, long j2) {
+        this.a = c59Var;
         this.b = j;
+        this.c = j2;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        b8 b8Var;
-        b8 b8Var2;
-        h2a h2aVar = this.c;
-        axa axaVar = h2aVar.T1;
-        if (i != 1) {
-            if (i == -1) {
-                h2aVar.dismiss();
-                return;
-            }
-            return;
-        }
-        fu5 fu5Var = h2aVar.Y1;
-        if (fu5Var != null) {
-            fu5Var.u();
-        }
-        fu5 G = fu5.G(h2aVar.c, h2aVar.J0, this.a);
-        h2aVar.Y1 = G;
-        long e = yac.h(h2aVar.a).e();
-        long j = this.b;
-        boolean w = j == e ? true : j >= 0 ? false : xc2.w(5, uc7.s1(h2aVar.a).M0(Long.valueOf(-j)));
-        b8 b8Var3 = new b8(0, G.d, G.e, false, false);
-        G.c(b8Var3);
-        G.j();
-        b8 g = G.g();
-        g.setText(ob6.M0(2131750154, null));
-        b8 g2 = G.g();
-        g2.setText(ob6.M0(2131750158, null));
-        b8 g3 = G.g();
-        g3.setText(ob6.M0(2131750153, null));
-        b8 g4 = G.g();
-        g4.setText(ob6.M0(2131750155, null));
-        if (w) {
-            G.j();
-            b8 g5 = G.g();
-            g5.setText(ob6.M0(2131750160, null));
-            b8 g6 = G.g();
-            g6.setText(ob6.M0(2131750159, null));
-            b8Var2 = g6;
-            b8Var = g5;
-        } else {
-            b8Var = null;
-            b8Var2 = null;
-        }
-        f2a f2aVar = new f2a(this, b8Var3, g, g2, g3, g4, w, b8Var, b8Var2);
-        f2aVar.run();
-        b8Var3.setOnClickListener(new jy8(this, f2aVar, (byte) 8));
-        eu8.j(g, axaVar, f2aVar, 1);
-        eu8.j(g2, axaVar, f2aVar, 2);
-        eu8.j(g3, axaVar, f2aVar, 4);
-        eu8.j(g4, axaVar, f2aVar, 8);
-        if (w) {
-            eu8.j(b8Var, axaVar, f2aVar, 256);
-            eu8.j(b8Var2, axaVar, f2aVar, 512);
-        }
-        G.e0 = true;
-        G.J = false;
-        G.s = (short) 0;
-        G.a0();
+    public abstract g2a a();
+
+    public c59 b(oe9 oe9Var) {
+        return this.a;
     }
 }

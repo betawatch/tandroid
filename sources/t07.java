@@ -1,58 +1,39 @@
 // default package
 
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class t07 extends e17 {
-    public final /* synthetic */ byte E = 1;
-    public final /* synthetic */ Object F;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public class t07 {
+    public final String a;
+    public final int b;
+    public final int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t07(qu0 qu0Var, qu0 qu0Var2, FrameLayout frameLayout, long j) {
-        super(qu0Var2, frameLayout, j, true);
-        this.F = qu0Var;
+    public t07(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // e17
-    public final void f(String str, boolean z, boolean z2) {
-        a aVar;
-        byte b = this.E;
-        Object obj = this.F;
-        switch (b) {
-            case 0:
-                if (!z2) {
-                    super.f(str, z, z2);
-                    break;
-                } else {
-                    aVar = ((e) ((qu0) obj)).actionBar;
-                    aVar.setSearchFieldText("");
-                    break;
-                }
-            default:
-                nz1 nz1Var = (nz1) obj;
-                z2b z2bVar = nz1Var.Q1;
-                if (!this.e.isEmpty()) {
-                    if (!z2) {
-                        super.f(str, z, z2);
-                        break;
-                    } else {
-                        nz1Var.v1.L.setText("");
-                        break;
-                    }
-                } else if (z2bVar.getVisibility() != 4) {
-                    z2bVar.setVisibility(4);
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof t07)) {
+            return false;
+        }
+        t07 t07Var = (t07) obj;
+        int i = t07Var.c;
+        String str = t07Var.a;
+        int i2 = t07Var.b;
+        int i3 = this.c;
+        String str2 = this.a;
+        int i4 = this.b;
+        return (i4 < 0 || i2 < 0) ? TextUtils.equals(str2, str) && i3 == i : TextUtils.equals(str2, str) && i4 == i2 && i3 == i;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t07(nz1 nz1Var, e eVar, ex0 ex0Var, long j) {
-        super(eVar, ex0Var, j, false);
-        this.F = nz1Var;
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.c));
     }
 }

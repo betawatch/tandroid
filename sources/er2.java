@@ -1,129 +1,18 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class er2 implements i8a {
-    public final j99 a;
-    public long b;
+public class er2 {
+    public static final /* synthetic */ long b = fy.a.objectFieldOffset(er2.class.getDeclaredField("_handled$volatile"));
+    private volatile /* synthetic */ int _handled$volatile;
+    public final Throwable a;
 
-    public er2(List list, List list2) {
-        mo5 p = po5.p();
-        yve.f(list.size() == list2.size());
-        for (int i = 0; i < list.size(); i++) {
-            p.c(new dr2((i8a) list.get(i), (List) list2.get(i)));
-        }
-        this.a = p.f();
-        this.b = -9223372036854775807L;
+    public er2(Throwable th, boolean z) {
+        this.a = th;
+        this._handled$volatile = z ? 1 : 0;
     }
 
-    @Override // i8a
-    public final boolean e() {
-        int i = 0;
-        while (true) {
-            j99 j99Var = this.a;
-            if (i >= j99Var.d) {
-                return false;
-            }
-            if (((dr2) j99Var.get(i)).a.e()) {
-                return true;
-            }
-            i++;
-        }
-    }
-
-    @Override // i8a
-    public final long h() {
-        int i = 0;
-        long j = Long.MAX_VALUE;
-        while (true) {
-            j99 j99Var = this.a;
-            if (i >= j99Var.d) {
-                break;
-            }
-            long h = ((dr2) j99Var.get(i)).a.h();
-            if (h != Long.MIN_VALUE) {
-                j = Math.min(j, h);
-            }
-            i++;
-        }
-        if (j == Long.MAX_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        return j;
-    }
-
-    @Override // i8a
-    public final boolean s(xa6 xa6Var) {
-        boolean z;
-        boolean z2 = false;
-        do {
-            long h = h();
-            if (h == Long.MIN_VALUE) {
-                return z2;
-            }
-            int i = 0;
-            z = false;
-            while (true) {
-                j99 j99Var = this.a;
-                if (i >= j99Var.d) {
-                    break;
-                }
-                long h2 = ((dr2) j99Var.get(i)).a.h();
-                boolean z3 = h2 != Long.MIN_VALUE && h2 <= xa6Var.a;
-                if (h2 == h || z3) {
-                    z |= ((dr2) j99Var.get(i)).a.s(xa6Var);
-                }
-                i++;
-            }
-            z2 |= z;
-        } while (z);
-        return z2;
-    }
-
-    @Override // i8a
-    public final long t() {
-        int i = 0;
-        long j = Long.MAX_VALUE;
-        long j2 = Long.MAX_VALUE;
-        while (true) {
-            j99 j99Var = this.a;
-            if (i >= j99Var.d) {
-                break;
-            }
-            dr2 dr2Var = (dr2) j99Var.get(i);
-            long t = dr2Var.a.t();
-            po5 po5Var = dr2Var.b;
-            if ((po5Var.contains(1) || po5Var.contains(2) || po5Var.contains(4)) && t != Long.MIN_VALUE) {
-                j = Math.min(j, t);
-            }
-            if (t != Long.MIN_VALUE) {
-                j2 = Math.min(j2, t);
-            }
-            i++;
-        }
-        if (j != Long.MAX_VALUE) {
-            this.b = j;
-            return j;
-        }
-        if (j2 == Long.MAX_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        long j3 = this.b;
-        return j3 != -9223372036854775807L ? j3 : j2;
-    }
-
-    @Override // i8a
-    public final void u(long j) {
-        int i = 0;
-        while (true) {
-            j99 j99Var = this.a;
-            if (i >= j99Var.d) {
-                return;
-            }
-            ((dr2) j99Var.get(i)).u(j);
-            i++;
-        }
+    public final String toString() {
+        return getClass().getSimpleName() + '[' + this.a + ']';
     }
 }

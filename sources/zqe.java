@@ -1,41 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class zqe {
-    public static final /* synthetic */ int[] a;
-    public static final /* synthetic */ int[] b;
+public final class zqe implements et7 {
+    public static final zqe a = new zqe();
 
     static {
-        int[] iArr = new int[gue.values().length];
-        b = iArr;
-        try {
-            iArr[gue.r.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+        yqb.y(yqb.p(gqd.class, new bod(1)));
+    }
+
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        try {
-            b[gue.w.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            int[] iArr2 = b;
-            gue gueVar = gue.b;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        int[] iArr3 = new int[ik8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
-        }
+        throw null;
     }
 }

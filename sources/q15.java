@@ -1,156 +1,160 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.os.Handler;
+import android.os.Message;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class q15 implements RequestDelegate {
-    public final /* synthetic */ byte a = 2;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object i;
+public final class q15 extends Handler {
+    public final ArrayList a = new ArrayList();
+    public final ArrayList b = new ArrayList();
+    public final /* synthetic */ t15 c;
 
-    public /* synthetic */ q15(id idVar, k5 k5Var, zv5 zv5Var, long j, Context context, e eVar, int i, TLRPC.Peer peer) {
-        this.e = idVar;
-        this.f = k5Var;
-        this.g = zv5Var;
-        this.b = j;
-        this.h = context;
-        this.c = eVar;
-        this.d = i;
-        this.i = peer;
+    public q15(t15 t15Var) {
+        this.c = t15Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.i;
-        Object obj2 = this.h;
-        Object obj3 = this.g;
-        Object obj4 = this.c;
-        Object obj5 = this.f;
-        Object obj6 = this.e;
-        switch (b) {
-            case 0:
-                final ConnectionsManager connectionsManager = (ConnectionsManager) obj6;
-                final TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) obj5;
-                final e eVar = (e) obj4;
-                final qs0 qs0Var = (qs0) obj3;
-                final wy wyVar = (wy) obj2;
-                final TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP = (TLRPC.TL_inputCheckPasswordSRP) obj;
-                final long j = this.b;
-                final int i = this.d;
-                hl.c3(new Runnable() { // from class: r15
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        TLRPC.TL_error tL_error2 = TLRPC.TL_error.this;
-                        ConnectionsManager connectionsManager2 = connectionsManager;
-                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
-                        e eVar2 = eVar;
-                        long j2 = j;
-                        qs0 qs0Var2 = qs0Var;
-                        wy wyVar2 = wyVar;
-                        int i2 = i;
-                        if (tL_error2 == null) {
-                            TLRPC.TL_payments_withdrawStarsRevenueToWallet tL_payments_withdrawStarsRevenueToWallet = new TLRPC.TL_payments_withdrawStarsRevenueToWallet();
-                            tL_payments_withdrawStarsRevenueToWallet.ton = true;
-                            tL_payments_withdrawStarsRevenueToWallet.peer = uc7.s1(i2).j1(yac.h(i2).e());
-                            tL_payments_withdrawStarsRevenueToWallet.tmp_password = ((TL_account.tmpPassword) tLObject).tmp_password;
-                            connectionsManager2.sendRequest(tL_payments_withdrawStarsRevenueToWallet, new xr0(i2, qs0Var2, tL_inputCheckPasswordSRP, twoStepVerificationActivity2, wyVar2, eVar2, j2));
-                            return;
-                        }
-                        if ("SRP_ID_INVALID".equals(tL_error2.text)) {
-                            connectionsManager2.sendRequest(new TL_account.getPassword(), new s15(twoStepVerificationActivity2, eVar2, j2, qs0Var2, wyVar2, i2), 8);
-                            return;
-                        }
-                        z15.a[i2] = false;
-                        twoStepVerificationActivity2.s0();
-                        if (z15.h(tL_error2, twoStepVerificationActivity2)) {
-                            return;
-                        }
-                        if (!"PASSWORD_MISSING".equals(tL_error2.text)) {
-                            if (!"PASSWORD_HASH_INVALID".equals(tL_error2.text)) {
-                                twoStepVerificationActivity2.finishFragment();
-                            }
-                            d31.e0(tL_error2);
-                            return;
-                        }
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, twoStepVerificationActivity2.getResourceProvider(), twoStepVerificationActivity2.getParentActivity());
-                        String M0 = ob6.M0(2131751262, null);
-                        id idVar = alertDialog$Builder.a;
-                        idVar.S = M0;
-                        idVar.U = ob6.M0(2131749274, null);
-                        alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-                        alertDialog$Builder.j(ob6.M0(2131751256, null), new t15(twoStepVerificationActivity2, (byte) 0));
-                        twoStepVerificationActivity2.showDialog(idVar);
-                    }
-                });
-                break;
-            case 1:
-                hl.c3(new ds0((id) obj6, tLObject, (k5) obj5, (zv5) obj3, this.b, (Context) obj2, (e) obj4, this.d, (TLRPC.Peer) obj));
-                break;
-            default:
-                Context context = (Context) obj6;
-                w53 w53Var = (w53) obj5;
-                byte[] bArr = (byte[]) obj4;
-                vn1 vn1Var = (vn1) obj3;
-                d31 d31Var = (d31) obj2;
-                dec decVar = (dec) obj;
-                if (tLObject == null) {
-                    if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                        hl.d3(new gb9(vn1Var, d31Var, context, w53Var, (byte) 1), 200L);
-                        break;
-                    }
-                } else if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption)) {
-                    if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported)) {
-                        if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
-                            hl.d3(new a39((Object) vn1Var, (Object) d31Var, this.d, (byte) 2), 200L);
-                            break;
-                        }
-                    } else {
-                        hl.d3(new gb9(vn1Var, d31Var, context, w53Var, (byte) 0), 200L);
-                        break;
-                    }
-                } else {
-                    hl.c3(new eh3((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, context, w53Var, this.b, bArr, vn1Var, d31Var, decVar, (byte) 1));
-                    break;
+    public static void a(cy6 cy6Var, int i, Object obj, int i2) {
+        iy6 iy6Var = cy6Var.a;
+        by6 by6Var = cy6Var.b;
+        int i3 = 65280 & i;
+        if (i3 != 256) {
+            if (i3 != 512) {
+                if (i3 == 768 && i == 769) {
+                    by6Var.l((ky6) obj);
                 }
-                break;
+                return;
+            }
+            switch (i) {
+                case 513:
+                    by6Var.a();
+                    break;
+                case 514:
+                    by6Var.c();
+                    break;
+                case 515:
+                    by6Var.b();
+                    break;
+            }
+        }
+        gy6 gy6Var = (i == 264 || i == 262) ? (gy6) ((b08) obj).b : (gy6) obj;
+        gy6 gy6Var2 = (i == 264 || i == 262) ? (gy6) ((b08) obj).a : null;
+        if (gy6Var != null) {
+            boolean z = true;
+            if ((cy6Var.d & 2) == 0 && !gy6Var.h(cy6Var.c)) {
+                ky6 ky6Var = iy6.c().u;
+                z = ((ky6Var == null ? false : ky6Var.d) && gy6Var.d() && i == 262 && i2 == 3 && gy6Var2 != null) ? true ^ gy6Var2.d() : false;
+            }
+            if (z) {
+                switch (i) {
+                    case op7.f4 /* 257 */:
+                        by6Var.d(gy6Var);
+                        break;
+                    case op7.g4 /* 258 */:
+                        by6Var.f(gy6Var);
+                        break;
+                    case op7.h4 /* 259 */:
+                        by6Var.e(gy6Var);
+                        break;
+                    case op7.i4 /* 260 */:
+                        by6Var.k(gy6Var);
+                        break;
+                    case op7.j4 /* 261 */:
+                        by6Var.getClass();
+                        break;
+                    case op7.k4 /* 262 */:
+                        by6Var.h(iy6Var, gy6Var, i2);
+                        break;
+                    case op7.l4 /* 263 */:
+                        by6Var.j(iy6Var, gy6Var, i2);
+                        break;
+                    case op7.m4 /* 264 */:
+                        by6Var.h(iy6Var, gy6Var, i2);
+                        break;
+                }
+            }
         }
     }
 
-    public /* synthetic */ q15(Context context, w53 w53Var, long j, byte[] bArr, vn1 vn1Var, d31 d31Var, dec decVar, int i) {
-        this.e = context;
-        this.f = w53Var;
-        this.b = j;
-        this.c = bArr;
-        this.g = vn1Var;
-        this.h = d31Var;
-        this.i = decVar;
-        this.d = i;
+    public final void b(int i, Object obj) {
+        obtainMessage(i, obj).sendToTarget();
     }
 
-    public /* synthetic */ q15(ConnectionsManager connectionsManager, TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, qs0 qs0Var, wy wyVar, int i, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        this.e = connectionsManager;
-        this.f = twoStepVerificationActivity;
-        this.c = eVar;
-        this.b = j;
-        this.g = qs0Var;
-        this.h = wyVar;
-        this.d = i;
-        this.i = tL_inputCheckPasswordSRP;
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        int q;
+        ArrayList arrayList = this.a;
+        t15 t15Var = this.c;
+        ArrayList arrayList2 = t15Var.i;
+        vh8 vh8Var = t15Var.s;
+        int i = message.what;
+        Object obj = message.obj;
+        int i2 = message.arg1;
+        if (i == 259 && t15Var.e().c.equals(((gy6) obj).c)) {
+            t15Var.o(true);
+        }
+        int i3 = 0;
+        ArrayList arrayList3 = this.b;
+        if (i == 262) {
+            gy6 gy6Var = (gy6) ((b08) obj).b;
+            vh8Var.x(gy6Var);
+            if (t15Var.v != null && gy6Var.d()) {
+                int size = arrayList3.size();
+                int i4 = 0;
+                while (i4 < size) {
+                    Object obj2 = arrayList3.get(i4);
+                    i4++;
+                    vh8Var.w((gy6) obj2);
+                }
+                arrayList3.clear();
+            }
+        } else if (i != 264) {
+            switch (i) {
+                case op7.f4 /* 257 */:
+                    vh8Var.v((gy6) obj);
+                    break;
+                case op7.g4 /* 258 */:
+                    vh8Var.w((gy6) obj);
+                    break;
+                case op7.h4 /* 259 */:
+                    gy6 gy6Var2 = (gy6) obj;
+                    vh8Var.getClass();
+                    if (gy6Var2.c() != vh8Var && (q = vh8Var.q(gy6Var2)) >= 0) {
+                        vh8Var.C((uh8) vh8Var.I.get(q));
+                        break;
+                    }
+                    break;
+            }
+        } else {
+            gy6 gy6Var3 = (gy6) ((b08) obj).b;
+            arrayList3.add(gy6Var3);
+            vh8Var.v(gy6Var3);
+            vh8Var.x(gy6Var3);
+        }
+        try {
+            int size2 = arrayList2.size();
+            while (true) {
+                size2--;
+                if (size2 < 0) {
+                    int size3 = arrayList.size();
+                    while (i3 < size3) {
+                        Object obj3 = arrayList.get(i3);
+                        i3++;
+                        a((cy6) obj3, i, obj, i2);
+                    }
+                    return;
+                }
+                iy6 iy6Var = (iy6) ((WeakReference) arrayList2.get(size2)).get();
+                if (iy6Var == null) {
+                    arrayList2.remove(size2);
+                } else {
+                    arrayList.addAll(iy6Var.b);
+                }
+            }
+        } finally {
+            arrayList.clear();
+        }
     }
 }

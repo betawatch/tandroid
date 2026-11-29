@@ -1,60 +1,30 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.DialogInterface;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ku extends j79 {
-    public final /* synthetic */ nu c;
+public final /* synthetic */ class ku implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o b;
 
-    public ku(nu nuVar) {
-        this.c = nuVar;
+    public /* synthetic */ ku(o oVar, byte b) {
+        this.a = b;
+        this.b = oVar;
     }
 
-    @Override // j79
-    public final int b() {
-        TL_iv.pageBlockCollage pageblockcollage = this.c.s;
-        if (pageblockcollage == null) {
-            return 0;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        o oVar = this.b;
+        switch (b) {
+            case 0:
+                oVar.l0 = null;
+                break;
+            default:
+                oVar.c.e(true);
+                break;
         }
-        return pageblockcollage.items.size();
-    }
-
-    @Override // j79
-    public final int d(int i) {
-        ArrayList<TL_iv.PageBlock> arrayList = this.c.s.items;
-        return arrayList.get((arrayList.size() - i) - 1) instanceof TL_iv.pageBlockPhoto ? 0 : 1;
-    }
-
-    @Override // j79
-    public final void t(f89 f89Var, int i) {
-        nu nuVar = this.c;
-        mu muVar = nuVar.w;
-        ArrayList<TL_iv.PageBlock> arrayList = nuVar.s.items;
-        TL_iv.PageBlock pageBlock = arrayList.get((arrayList.size() - i) - 1);
-        int i2 = f89Var.f;
-        View view = f89Var.a;
-        if (i2 == 0) {
-            dv dvVar = (dv) view;
-            dvVar.S = (j47) muVar.b.get(pageBlock);
-            dvVar.a((TL_iv.pageBlockPhoto) pageBlock, nuVar.x.F.cached_page, false, true);
-        } else {
-            yv yvVar = (yv) view;
-            yvVar.U = (j47) muVar.b.get(pageBlock);
-            TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
-            yvVar.b(pageblockvideo, (zv) nuVar.y.E.f(pageblockvideo.video_id), false, true);
-        }
-    }
-
-    @Override // j79
-    public final f89 x(ViewGroup viewGroup, int i) {
-        nu nuVar = this.c;
-        ex exVar = nuVar.x;
-        o oVar = nuVar.y;
-        return new n69(i != 0 ? new yv(nuVar.getContext(), oVar, exVar, 2) : new dv(nuVar.getContext(), oVar, exVar, 2));
     }
 }

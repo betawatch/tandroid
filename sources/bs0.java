@@ -1,34 +1,29 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bs0 implements pcc {
-    public final /* synthetic */ id a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ TLRPC.TL_messages_preparedInlineMessage e;
-    public final /* synthetic */ vnb f;
-    public final /* synthetic */ bu0 g;
-    public final /* synthetic */ p h;
+public final class bs0 extends fs0 {
+    public final /* synthetic */ gs0 w;
 
-    public /* synthetic */ bs0(id idVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, vnb vnbVar, bu0 bu0Var, p pVar) {
-        this.a = idVar;
-        this.b = context;
-        this.c = i;
-        this.d = j;
-        this.e = tL_messages_preparedInlineMessage;
-        this.f = vnbVar;
-        this.g = bu0Var;
-        this.h = pVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bs0(gs0 gs0Var, Context context) {
+        super(gs0Var, context);
+        this.w = gs0Var;
     }
 
-    @Override // pcc
-    public final void a(Object obj) {
-        this.a.dismiss();
-        new ls0(this.b, this.c, this.d, this.e, null, (TLRPC.WebPage) obj, this.f, this.g, this.h).show();
+    @Override // fs0, aa9
+    public final void f() {
+        super.f();
+        gs0 gs0Var = this.w;
+        if (gs0Var.r.getVisibility() == 0) {
+            gs0Var.x.f();
+        }
+        v5b v5bVar = gs0Var.E;
+        if (v5bVar != null) {
+            m8b m8bVar = this.e;
+            v5bVar.e(m8bVar != null && m8bVar.C, true);
+        }
     }
 }

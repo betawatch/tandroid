@@ -1,55 +1,23 @@
 // default package
 
-import android.util.SparseIntArray;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class w53 extends x53 {
-    public final /* synthetic */ byte g;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class w53 {
+    public final kq5 a;
+    public final long b;
+    public final long c;
+    public final long d;
 
-    public w53() {
-        this.g = (byte) 0;
-        this.b.put(aob.d6, -14537933);
-        this.b.put(aob.h5, -14537933);
-        this.b.put(aob.a7, -13616313);
-        this.b.put(aob.e7, -14142917);
-        this.b.put(aob.f7, -8090220);
-        this.b.put(aob.Ti, -14142917);
-        this.b.put(aob.G8, -13616313);
-        this.b.put(aob.H8, -14733761);
-        this.b.put(aob.F8, -1);
-        this.b.put(aob.E8, -1);
-        this.b.put(aob.wj, -231982259);
-        this.b.put(aob.v6, -11683585);
-        this.b.put(aob.u6, -10637330);
-        this.b.put(aob.W6, -12692893);
-        this.b.put(aob.i7, -15033089);
-    }
-
-    @Override // x53
-    public final void k() {
-        byte b = this.g;
-        SparseIntArray sparseIntArray = this.b;
-        switch (b) {
-            case 1:
-                sparseIntArray.put(aob.d7, 352321535);
-                break;
-            case 2:
-                sparseIntArray.append(aob.h5, -14671840);
-                break;
-            case 3:
-                int i = aob.a7;
-                int i2 = aob.h5;
-                sparseIntArray.put(i, h(i2));
-                sparseIntArray.put(aob.d7, -15264235);
-                sparseIntArray.put(aob.Oe, aob.p1(0.45f, -1));
-                sparseIntArray.put(aob.i5, 352321535);
-                sparseIntArray.put(aob.zf, h(i2));
-                break;
+    public w53(long j, long j2, List list) {
+        this.a = kq5.q(list);
+        this.b = j;
+        this.c = j2;
+        long j3 = -9223372036854775807L;
+        if (j != -9223372036854775807L && j2 != -9223372036854775807L) {
+            j3 = j + j2;
         }
-    }
-
-    public /* synthetic */ w53(byte b) {
-        this.g = b;
+        this.d = j3;
     }
 }

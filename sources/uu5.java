@@ -1,57 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class uu5 extends y1 {
-    public final tu5 a = new tu5();
-    public final StringBuilder b = new StringBuilder();
-    public final int c;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-    public uu5(int i) {
-        this.c = i;
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class uu5 extends xdc {
+    public final TextView c0;
+    public final TextView d0;
 
-    @Override // y1
-    public final void a(CharSequence charSequence) {
-        StringBuilder sb = this.b;
-        sb.append(charSequence);
-        sb.append('\n');
-    }
-
-    @Override // y1
-    public final void d() {
-        this.a.g = this.b.toString();
-    }
-
-    @Override // y1
-    public final hk0 e() {
-        return this.a;
-    }
-
-    @Override // y1
-    public final qk2 h(mp3 mp3Var) {
-        int i;
-        int i2 = mp3Var.e;
-        String str = mp3Var.a;
-        int length = str.length();
-        if (mp3Var.g < 4) {
-            int i3 = i2;
-            while (true) {
-                if (i3 >= length) {
-                    i = length - i2;
-                    break;
-                }
-                if ('$' != str.charAt(i3)) {
-                    i = i3 - i2;
-                    break;
-                }
-                i3++;
-            }
-            int i4 = this.c;
-            if (i == i4 && dve.b(' ', str, i2 + i4, length) == length) {
-                return new qk2(-1, -1, true);
-            }
-        }
-        return qk2.a(mp3Var.b);
+    public uu5(Context context) {
+        super(context, 6, 0, true);
+        LinearLayout j = mk9.j(context, 1);
+        TextView textView = new TextView(context);
+        this.c0 = textView;
+        te4.w(textView, brb.G6, null, 1, 16.0f);
+        j.addView(textView, dve.r(-2, -2, 5));
+        TextView textView2 = new TextView(context);
+        this.d0 = textView2;
+        asb.X(textView2, brb.z6, null);
+        textView2.setTextSize(1, 13.0f);
+        j.addView(textView2, dve.t(-2, -2, 5, 0, 1, 0, 0));
+        addView(j, dve.d(-2, -2.0f, (nd6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
     }
 }

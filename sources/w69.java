@@ -1,138 +1,21 @@
 // default package
 
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class w69 extends tu4 {
-    public View a;
-    public final /* synthetic */ gu5 b;
+public interface w69 {
+    void a(View view, l79 l79Var, boolean z, boolean z2);
 
-    public w69(gu5 gu5Var) {
-        this.b = gu5Var;
-    }
+    boolean b();
 
-    @Override // tu4
-    public final boolean a() {
-        return ((d79) this.b.b).X0 != null;
-    }
+    boolean c();
 
-    public final void b(View view, MotionEvent motionEvent) {
-        d79 d79Var = (d79) this.b.b;
-        if (view != null) {
-            if (d79Var.U0 == null && d79Var.V0 == null) {
-                return;
-            }
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            d79Var.l1(view, x, y, true);
-            int i = d79Var.N1;
-            if (d79Var.Q1 && i != -1) {
-                try {
-                    view.playSoundEffect(0);
-                } catch (Exception unused) {
-                }
-                view.sendAccessibilityEvent(1);
-                r69 r69Var = d79Var.U0;
-                if (r69Var != null) {
-                    r69Var.e(i, view);
-                } else {
-                    s69 s69Var = d79Var.V0;
-                    if (s69Var != null) {
-                        s69Var.d(x - view.getX(), y - view.getY(), i, view);
-                    }
-                }
-            }
-            v69 v69Var = new v69(this, view, i, x, y);
-            d79Var.R1 = v69Var;
-            hl.d3(v69Var, ViewConfiguration.getPressedStateDuration());
-            ct4 ct4Var = d79Var.d1;
-            if (ct4Var != null) {
-                hl.r(ct4Var);
-                d79Var.d1 = null;
-                d79Var.M1 = null;
-                d79Var.O1 = false;
-                d79Var.o1(view, motionEvent);
-            }
-        }
-    }
+    void j(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        s69 s69Var;
-        d79 d79Var = (d79) this.b.b;
-        View view = this.a;
-        if (view == null || (s69Var = d79Var.V0) == null || !s69Var.C(view)) {
-            return false;
-        }
-        d79Var.V0.u(this.a, motionEvent.getX(), motionEvent.getY());
-        this.a = null;
-        return true;
-    }
+    void m();
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-        int i;
-        d79 d79Var = (d79) this.b.b;
-        View view = d79Var.M1;
-        if (view == null || (i = d79Var.N1) == -1) {
-            return;
-        }
-        t69 t69Var = d79Var.W0;
-        if (t69Var != null) {
-            if (t69Var.e(i, view)) {
-                try {
-                    view.performHapticFeedback(0);
-                } catch (Exception unused) {
-                }
-                view.sendAccessibilityEvent(2);
-                return;
-            }
-            return;
-        }
-        u69 u69Var = d79Var.X0;
-        if (u69Var == null || !u69Var.d(motionEvent.getX() - d79Var.M1.getX(), motionEvent.getY() - d79Var.M1.getY(), i, view)) {
-            return;
-        }
-        try {
-            view.performHapticFeedback(0);
-        } catch (Exception unused2) {
-        }
-        view.sendAccessibilityEvent(2);
-        d79Var.Y0 = true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
-        s69 s69Var;
-        View view = this.a;
-        if (view == null || (s69Var = ((d79) this.b.b).V0) == null || !s69Var.C(view)) {
-            return false;
-        }
-        b(this.a, motionEvent);
-        this.a = null;
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        d79 d79Var = (d79) this.b.b;
-        View view = d79Var.M1;
-        if (view != null) {
-            s69 s69Var = d79Var.V0;
-            if (s69Var != null && s69Var.C(view)) {
-                this.a = d79Var.M1;
-                return false;
-            }
-            b(d79Var.M1, motionEvent);
-        }
-        return false;
-    }
+    boolean n();
 }

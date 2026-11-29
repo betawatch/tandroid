@@ -1,44 +1,47 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class i79 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ RecyclerView b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class i79 implements Comparator {
+    public long a;
 
-    public /* synthetic */ i79(RecyclerView recyclerView, byte b) {
-        this.a = b;
-        this.b = recyclerView;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        RecyclerView recyclerView = this.b;
-        switch (b) {
-            case 0:
-                if (recyclerView.J && !recyclerView.isLayoutRequested()) {
-                    if (!recyclerView.H) {
-                        recyclerView.requestLayout();
-                        break;
-                    } else if (!recyclerView.M) {
-                        recyclerView.q();
-                        break;
-                    } else {
-                        recyclerView.L = true;
-                        break;
-                    }
-                }
-                break;
-            default:
-                o79 o79Var = recyclerView.d0;
-                if (o79Var != null) {
-                    o79Var.m();
-                }
-                recyclerView.B0 = false;
-                break;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        j79 j79Var = (j79) obj;
+        j79 j79Var2 = (j79) obj2;
+        if (this.a >= 0) {
+            boolean z = j79Var.l;
+            if (z != j79Var2.l) {
+                return z ? -1 : 1;
+            }
+            boolean z2 = j79Var.P;
+            if (z2 != j79Var2.P) {
+                return z2 ? -1 : 1;
+            }
+            if (z2 && (i3 = j79Var.j) != (i4 = j79Var2.j)) {
+                return i3 - i4;
+            }
+            i = j79Var.a.lastDrawnPosition;
+            i2 = j79Var2.a.lastDrawnPosition;
+        } else {
+            boolean z3 = j79Var.l;
+            if (z3 != j79Var2.l) {
+                return z3 ? -1 : 1;
+            }
+            int i5 = j79Var.i;
+            int i6 = j79Var2.i;
+            if (i5 != i6) {
+                return i6 - i5;
+            }
+            i = j79Var.a.lastDrawnPosition;
+            i2 = j79Var2.a.lastDrawnPosition;
         }
+        return i - i2;
     }
 }

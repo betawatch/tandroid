@@ -1,31 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class z7a implements u11 {
-    public final /* synthetic */ v21 a;
-    public final /* synthetic */ b8a b;
+import org.telegram.tgnet.tl.TL_update;
 
-    public z7a(b8a b8aVar, v21 v21Var) {
-        this.b = b8aVar;
-        this.a = v21Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class z7a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jaa b;
+    public final /* synthetic */ TL_update.TL_updateNewMessage c;
+
+    public /* synthetic */ z7a(jaa jaaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
+        this.a = b;
+        this.b = jaaVar;
+        this.c = tL_updateNewMessage;
     }
 
-    @Override // u11
-    public final void a() {
-        this.b.G.add(this.a);
-    }
-
-    @Override // u11
-    public final void b() {
-        this.b.G.remove(this.a);
-    }
-
-    @Override // u11
-    public final void c() {
-    }
-
-    @Override // u11
-    public final void d(v21 v21Var) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
+        jaa jaaVar = this.b;
+        switch (b) {
+            case 0:
+                jaaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                break;
+            case 1:
+                jaaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                break;
+            default:
+                jaaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                break;
+        }
     }
 }

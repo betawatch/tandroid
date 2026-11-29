@@ -1,204 +1,58 @@
 // default package
 
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.p;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class tpb implements hm2 {
-    public final /* synthetic */ pqb a;
+public final class tpb extends MetricAffectingSpan {
+    public final int a;
+    public final spb b;
 
-    public tpb(pqb pqbVar) {
-        this.a = pqbVar;
+    public tpb(spb spbVar, int i) {
+        this.b = spbVar;
+        if (i > 0) {
+            this.a = i;
+        }
     }
 
-    @Override // hm2
-    public final void a(boolean z) {
-        int i;
-        int i2;
-        pqb pqbVar = this.a;
-        ynb ynbVar = pqbVar.w;
-        if (!z) {
-            jj.T(pqbVar, 1, null, null);
-            return;
-        }
-        if (ynbVar.r == null) {
-            pqbVar.finishFragment();
-            i2 = ((e) pqbVar).currentAccount;
-            uc7.s1(i2).J4(ynbVar.b, ynbVar);
-            jn7.e().k(jn7.v4, ynbVar.b, ynbVar);
-            return;
-        }
-        StringBuilder sb = new StringBuilder("https://");
-        i = ((e) pqbVar).currentAccount;
-        sb.append(uc7.s1(i).N2);
-        sb.append("/addtheme/");
-        sb.append(ynbVar.r.slug);
-        String sb2 = sb.toString();
-        pqbVar.showDialog(new kea(pqbVar.getParentActivity(), null, sb2, false, sb2, false, null));
-    }
-
-    @Override // hm2
-    public final void b() {
-        pqb pqbVar = this.a;
-        if (pqbVar.getParentActivity() != null) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pqbVar.getParentActivity());
-            String M0 = ob6.M0(2131751449, null);
-            id idVar = alertDialog$Builder.a;
-            idVar.S = M0;
-            idVar.U = ob6.M0(2131751450, null);
-            alertDialog$Builder.j(ob6.M0(2131751563, null), new hja(this, (byte) 28));
-            alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-            pqbVar.showDialog(idVar);
-            TextView textView = (TextView) idVar.c(-1);
-            if (textView != null) {
-                yob.X(textView, aob.q7, pqbVar.a);
+    public final void a(TextPaint textPaint) {
+        spb spbVar = this.b;
+        if (nwd.a(spbVar.a, 49152)) {
+            float textSize = textPaint.getTextSize();
+            textPaint.setTextSize(0.75f * textSize);
+            if (nwd.a(spbVar.a, 32768)) {
+                textPaint.baselineShift -= (int) (textSize * 0.35f);
+            } else if (nwd.a(spbVar.a, TLObject.FLAG_14)) {
+                textPaint.baselineShift += (int) (textSize * 0.12f);
             }
         }
     }
 
-    @Override // hm2
-    public final void c(int i, int i2, boolean z) {
-        pqb pqbVar = this.a;
-        if (pqbVar.b == 2) {
-            pqbVar.f1(i, i2, true);
-            return;
-        }
-        Runnable runnable = pqbVar.a0;
-        ynb ynbVar = pqbVar.w;
-        if (i2 != -1) {
-            int i3 = pqbVar.Z;
-            if (i3 != -1 && i3 != i2) {
-                runnable.run();
-            }
-            pqbVar.Y = i;
-            pqbVar.Z = i2;
-            if (z) {
-                runnable.run();
-                return;
-            } else {
-                if (pqbVar.b0) {
-                    return;
-                }
-                pqbVar.b0 = true;
-                pqbVar.fragmentView.postDelayed(runnable, 16L);
-                return;
-            }
-        }
-        int i4 = pqbVar.n;
-        if (i4 == 1 || i4 == 2) {
-            long j = pqbVar.K;
-            if (j != 0) {
-                ynbVar.j = j;
-            } else {
-                ynbVar.j = 0L;
-            }
-            long j2 = pqbVar.L;
-            if (j2 != 0) {
-                ynbVar.k = j2;
-            } else {
-                ynbVar.k = 0L;
-            }
-            long j3 = pqbVar.M;
-            if (j3 != 0) {
-                ynbVar.l = j3;
-            } else {
-                ynbVar.l = 0L;
-            }
-            long j4 = pqbVar.N;
-            if (j4 != 0) {
-                ynbVar.m = j4;
-            } else {
-                ynbVar.m = 0L;
-            }
-            ynbVar.n = pqbVar.Q;
-            if (i4 == 2) {
-                int C0 = aob.C0(aob.Ee);
-                int C02 = aob.C0(aob.Fe);
-                int C03 = aob.C0(aob.Ge);
-                int C04 = aob.C0(aob.He);
-                int i5 = (int) ynbVar.k;
-                int i6 = (int) ynbVar.l;
-                int i7 = (int) ynbVar.m;
-                int i8 = (int) ynbVar.j;
-                p pVar = pqbVar.X;
-                if (i7 != 0) {
-                    C04 = i7;
-                }
-                pVar.e(C04, 3);
-                p pVar2 = pqbVar.X;
-                if (i6 != 0) {
-                    C03 = i6;
-                }
-                pVar2.e(C03, 2);
-                p pVar3 = pqbVar.X;
-                if (i5 != 0) {
-                    C02 = i5;
-                }
-                pVar3.e(C02, 1);
-                p pVar4 = pqbVar.X;
-                if (i8 != 0) {
-                    C0 = i8;
-                }
-                pVar4.e(C0, 0);
-            }
-        }
-        int i9 = pqbVar.n;
-        if (i9 == 1 || i9 == 3) {
-            int i10 = pqbVar.F;
-            if (i10 != 0) {
-                ynbVar.e = i10;
-            } else {
-                ynbVar.e = 0;
-            }
-            int i11 = pqbVar.G;
-            if (i11 != 0) {
-                ynbVar.f = i11;
-            } else {
-                ynbVar.f = 0;
-            }
-            int i12 = pqbVar.H;
-            if (i12 != 0) {
-                ynbVar.g = i12;
-            } else {
-                ynbVar.g = 0;
-            }
-            int i13 = pqbVar.I;
-            if (i13 != 0) {
-                ynbVar.h = i13;
-            } else {
-                ynbVar.h = 0;
-                i13 = 0;
-            }
-            if (i9 == 3) {
-                pqbVar.X.e(i13, 3);
-                pqbVar.X.e(ynbVar.g, 2);
-                pqbVar.X.e(ynbVar.f, 1);
-                p pVar5 = pqbVar.X;
-                int i14 = ynbVar.e;
-                if (i14 == 0) {
-                    i14 = ynbVar.c;
-                }
-                pVar5.e(i14, 0);
-            }
-        }
-        aob.r1(false, false);
-        pqbVar.w0.i1();
+    public final boolean b() {
+        return (this.b.a & 256) > 0;
     }
 
-    @Override // hm2
-    public final int d(int i) {
-        ynb ynbVar;
-        pqb pqbVar = this.a;
-        if (pqbVar.n != 3) {
-            return 0;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = this.a;
+        if (i != 0) {
+            textPaint.setTextSize(i);
         }
-        znb znbVar = pqbVar.g0;
-        if (znbVar.T && i == 0 && (ynbVar = (ynb) znbVar.b0.get(aob.n)) != null) {
-            return ynbVar.e;
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        int i = this.a;
+        if (i != 0) {
+            textPaint.setTextSize(i);
         }
-        return 0;
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
     }
 }

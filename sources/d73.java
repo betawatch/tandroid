@@ -1,42 +1,16 @@
 // default package
 
-import android.content.DialogInterface;
-import android.content.SharedPreferences;
-import org.telegram.ui.DataSettingsActivity;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d73 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ DataSettingsActivity a;
-    public final /* synthetic */ SharedPreferences b;
-    public final /* synthetic */ int c;
-
-    public /* synthetic */ d73(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
-        this.a = dataSettingsActivity;
-        this.b = sharedPreferences;
-        this.c = i;
-    }
-
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        int i2;
-        DataSettingsActivity dataSettingsActivity = this.a;
-        dataSettingsActivity.getClass();
-        if (i != 0) {
-            i2 = 3;
-            if (i != 1) {
-                i2 = i != 2 ? i != 3 ? -1 : 2 : 1;
-            }
-        } else {
-            i2 = 0;
+public final class d73 extends ie {
+    @Override // ie
+    public final int e(int i) {
+        if (i == brb.h5) {
+            return -14277082;
         }
-        if (i2 != -1) {
-            this.b.edit().putInt("VoipDataSaving", i2).commit();
-            dataSettingsActivity.V = true;
+        if (i == brb.j5 || i == brb.H5 || i == brb.A5) {
+            return -1;
         }
-        t20 t20Var = dataSettingsActivity.a;
-        if (t20Var != null) {
-            t20Var.g(this.c);
-        }
+        return brb.v0(i, this.S0);
     }
 }

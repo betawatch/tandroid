@@ -1,46 +1,38 @@
 // default package
 
-import android.widget.LinearLayout;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class z75 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ hq7 b;
-    public final /* synthetic */ v75 c;
-    public final /* synthetic */ w75 d;
+public final /* synthetic */ class z75 implements kfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ db5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z75(LaunchActivity launchActivity, hq7 hq7Var, v75 v75Var, w75 w75Var) {
-        super(launchActivity);
-        this.b = hq7Var;
-        this.c = v75Var;
-        this.d = w75Var;
-        this.a = false;
+    public /* synthetic */ z75(db5 db5Var, byte b) {
+        this.a = b;
+        this.b = db5Var;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.a = true;
-        hq7 hq7Var = this.b;
-        hq7Var.setItemCount(5);
-        v75 v75Var = this.c;
-        v75Var.setItemCount(5);
-        w75 w75Var = this.d;
-        w75Var.setItemCount(5);
-        hq7Var.getLayoutParams().height = hl.L(54.0f) * 5;
-        v75Var.getLayoutParams().height = hl.L(54.0f) * 5;
-        w75Var.getLayoutParams().height = hl.L(54.0f) * 5;
-        this.a = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
-            return;
+    @Override // kfc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        db5 db5Var = this.b;
+        TLRPC.Updates updates = (TLRPC.Updates) obj;
+        switch (b) {
+            case 0:
+                if (updates != null) {
+                    ye7.t1(db5Var.n1.a).Z3(updates, false);
+                } else {
+                    db5Var.getClass();
+                }
+                hm.c3(new r75(db5Var, (byte) 8));
+                break;
+            default:
+                if (updates != null) {
+                    ye7.t1(db5Var.n1.a).Z3(updates, false);
+                    break;
+                }
+                break;
         }
-        super.requestLayout();
     }
 }

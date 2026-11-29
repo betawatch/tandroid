@@ -1,70 +1,115 @@
 // default package
 
-import android.util.Pair;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class og7 implements ez9 {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
+public final /* synthetic */ class og7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nh7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ hh7 d;
 
-    public og7(long j, long[] jArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j == -9223372036854775807L ? gcc.T(jArr2[jArr2.length - 1]) : j;
+    public /* synthetic */ og7(nh7 nh7Var, long j, hh7 hh7Var, byte b) {
+        this.a = b;
+        this.b = nh7Var;
+        this.c = j;
+        this.d = hh7Var;
     }
 
-    public static Pair i(long j, long[] jArr, long[] jArr2) {
-        int f = gcc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long j3 = jArr2[f];
-        int i = f + 1;
-        if (i == jArr.length) {
-            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SQLiteCursor sQLiteCursor = null;
+        final hh7 hh7Var = this.d;
+        long j = this.c;
+        nh7 nh7Var = this.b;
+        Object[] objArr = 0;
+        final byte b2 = 1;
+        switch (b) {
+            case 0:
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = nh7Var.b;
+                        Locale locale = Locale.US;
+                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT COUNT(mid) FROM messages_v2 WHERE uid = " + j, new Object[0]);
+                        final int intValue = sQLiteCursor.next() ? sQLiteCursor.intValue(0) : 0;
+                        sQLiteCursor.dispose();
+                        hm.c3(new Runnable() { // from class: dg7
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b3 = b2;
+                                int i = intValue;
+                                hh7 hh7Var2 = hh7Var;
+                                switch (b3) {
+                                    case 0:
+                                        hh7Var2.a(i);
+                                        break;
+                                    default:
+                                        hh7Var2.a(i);
+                                        break;
+                                }
+                            }
+                        });
+                    } catch (Exception e) {
+                        nh7Var.p(e, true);
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    }
+                    sQLiteCursor.dispose();
+                    return;
+                } catch (Throwable th) {
+                    if (sQLiteCursor != null) {
+                        sQLiteCursor.dispose();
+                    }
+                    throw th;
+                }
+            default:
+                try {
+                    try {
+                        if (nh7Var.K.f(j) == null) {
+                            sQLiteCursor = nh7Var.b.queryFinalized("SELECT folder_id FROM dialogs WHERE did = ?", Long.valueOf(j));
+                            r7 = sQLiteCursor.next() ? sQLiteCursor.intValue(0) : -1;
+                            sQLiteCursor.dispose();
+                        }
+                        final Object[] objArr2 = objArr == true ? 1 : 0;
+                        hm.c3(new Runnable() { // from class: dg7
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b3 = objArr2;
+                                int i = r2;
+                                hh7 hh7Var2 = hh7Var;
+                                switch (b3) {
+                                    case 0:
+                                        hh7Var2.a(i);
+                                        break;
+                                    default:
+                                        hh7Var2.a(i);
+                                        break;
+                                }
+                            }
+                        });
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    } catch (Exception e2) {
+                        nh7Var.p(e2, true);
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    }
+                    sQLiteCursor.dispose();
+                    return;
+                } catch (Throwable th2) {
+                    if (sQLiteCursor != null) {
+                        sQLiteCursor.dispose();
+                    }
+                    throw th2;
+                }
         }
-        return Pair.create(Long.valueOf(j), Long.valueOf(((long) ((jArr[i] == j2 ? 0.0d : (j - j2) / (r6 - j2)) * (jArr2[i] - j3))) + j3));
-    }
-
-    @Override // ez9
-    public final long a() {
-        return -1L;
-    }
-
-    @Override // ez9
-    public final long b() {
-        return 0L;
-    }
-
-    @Override // zy9
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // zy9
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // zy9
-    public final yy9 e(long j) {
-        Pair i = i(gcc.i0(gcc.j(j, 0L, this.c)), this.b, this.a);
-        bz9 bz9Var = new bz9(gcc.T(((Long) i.first).longValue()), ((Long) i.second).longValue());
-        return new yy9(bz9Var, bz9Var);
-    }
-
-    @Override // ez9
-    public final long f(long j) {
-        return gcc.T(((Long) i(j, this.a, this.b).second).longValue());
-    }
-
-    @Override // ez9
-    public final int g() {
-        return -2147483647;
-    }
-
-    @Override // zy9
-    public final long h() {
-        return this.c;
     }
 }

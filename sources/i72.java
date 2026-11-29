@@ -1,28 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class i72 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zt3 b;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ i72(zt3 zt3Var, byte b) {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i72 implements s52, fe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rfc b;
+
+    public /* synthetic */ i72(rfc rfcVar, byte b) {
         this.a = b;
-        this.b = zt3Var;
+        this.b = rfcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // s52
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        this.b.a(new sj8(messageMedia));
+    }
+
+    @Override // fe
+    public final void v(ie ieVar, int i) {
         byte b = this.a;
-        zt3 zt3Var = this.b;
+        rfc rfcVar = this.b;
         switch (b) {
-            case 0:
-                yt3 yt3Var = zt3Var.d;
-                yt3Var.requestFocus();
-                hl.E3(yt3Var);
+            case 1:
+                if (rfcVar != null) {
+                    rfcVar.a(Boolean.FALSE);
+                    break;
+                }
                 break;
             default:
-                hl.t1(zt3Var.d);
+                rfcVar.a(ieVar.g(i, true, true));
                 break;
         }
     }

@@ -1,188 +1,28 @@
 // default package
 
-import android.R;
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.FragmentManager;
-import android.app.Notification;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.content.res.Resources;
-import android.util.Log;
-import android.util.TypedValue;
-import com.google.android.gms.common.api.GoogleApiActivity;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class i05 implements Runnable {
+    public int a;
+    public int b;
+    public final /* synthetic */ g1a c;
+    public final /* synthetic */ o05 d;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class i05 extends j05 {
-    public static final Object d = new Object();
-    public static final i05 e = new i05();
-    public qa4 c;
-
-    public static AlertDialog e(Activity activity, int i, k7d k7dVar, DialogInterface.OnCancelListener onCancelListener) {
-        if (i == 0) {
-            return null;
-        }
-        TypedValue typedValue = new TypedValue();
-        activity.getTheme().resolveAttribute(R.attr.alertDialogTheme, typedValue, true);
-        AlertDialog.Builder builder = "Theme.Dialog.Alert".equals(activity.getResources().getResourceEntryName(typedValue.resourceId)) ? new AlertDialog.Builder(activity, 5) : null;
-        if (builder == null) {
-            builder = new AlertDialog.Builder(activity);
-        }
-        builder.setMessage(g7d.b(activity, i));
-        builder.setOnCancelListener(onCancelListener);
-        String c = g7d.c(activity, i);
-        if (c != null) {
-            builder.setPositiveButton(c, k7dVar);
-        }
-        String a = g7d.a(activity, i);
-        if (a != null) {
-            builder.setTitle(a);
-        }
-        Log.w("GoogleApiAvailability", uh9.k(i, "Creating dialog for Google Play services availability issue. ConnectionResult="), new IllegalArgumentException());
-        return builder.create();
+    public i05(o05 o05Var, g1a g1aVar) {
+        this.d = o05Var;
+        this.c = g1aVar;
     }
 
-    public static void h(Activity activity, AlertDialog alertDialog, String str, DialogInterface.OnCancelListener onCancelListener) {
-        try {
-            if (activity instanceof jp4) {
-                lq4 u = ((jp4) activity).u();
-                qfb qfbVar = new qfb();
-                xve.i(alertDialog, "Cannot display null dialog");
-                alertDialog.setOnCancelListener(null);
-                alertDialog.setOnDismissListener(null);
-                qfbVar.B0 = alertDialog;
-                qfbVar.C0 = onCancelListener;
-                qfbVar.y0 = false;
-                qfbVar.z0 = true;
-                u.getClass();
-                kd0 kd0Var = new kd0(u);
-                kd0Var.o = true;
-                kd0Var.f(0, qfbVar, str);
-                kd0Var.e(false, true);
-                return;
-            }
-        } catch (NoClassDefFoundError unused) {
-        }
-        FragmentManager fragmentManager = activity.getFragmentManager();
-        s44 s44Var = new s44();
-        xve.i(alertDialog, "Cannot display null dialog");
-        alertDialog.setOnCancelListener(null);
-        alertDialog.setOnDismissListener(null);
-        s44Var.a = alertDialog;
-        s44Var.b = onCancelListener;
-        s44Var.show(fragmentManager, str);
-    }
-
-    @Override // j05
-    public final Intent a(int i, Context context, String str) {
-        return super.a(i, context, str);
-    }
-
-    @Override // j05
-    public final int b(Context context) {
-        return super.c(context, j05.a);
-    }
-
-    public final void d(GoogleApiActivity googleApiActivity, int i, GoogleApiActivity googleApiActivity2) {
-        AlertDialog e2 = e(googleApiActivity, i, new k7d(super.a(i, googleApiActivity, "d"), googleApiActivity, (byte) 0), googleApiActivity2);
-        if (e2 == null) {
-            return;
-        }
-        h(googleApiActivity, e2, "GooglePlayServicesErrorDialog", googleApiActivity2);
-    }
-
-    public final void f(Activity activity, g36 g36Var, int i, DialogInterface.OnCancelListener onCancelListener) {
-        AlertDialog e2 = e(activity, i, new k7d(super.a(i, activity, "d"), g36Var, (byte) 1), onCancelListener);
-        if (e2 == null) {
-            return;
-        }
-        h(activity, e2, "GooglePlayServicesErrorDialog", onCancelListener);
-    }
-
-    public final void g(Context context, int i, PendingIntent pendingIntent) {
-        int i2;
-        Log.w("GoogleApiAvailability", qd4.n(i, "GMS core API Availability. ConnectionResult=", ", tag=null"), new IllegalArgumentException());
-        if (i == 18) {
-            new c7d(this, context).sendEmptyMessageDelayed(1, 120000L);
-            return;
-        }
-        if (pendingIntent == null) {
-            if (i == 6) {
-                Log.w("GoogleApiAvailability", "Missing resolution for ConnectionResult.RESOLUTION_REQUIRED. Call GoogleApiAvailability#showErrorNotification(Context, ConnectionResult) instead.");
-                return;
-            }
-            return;
-        }
-        String f = i == 6 ? g7d.f(context, "common_google_play_services_resolution_required_title") : g7d.a(context, i);
-        if (f == null) {
-            f = context.getResources().getString(org.telegram.messenger.beta.R.string.common_google_play_services_notification_ticker);
-        }
-        String e2 = (i == 6 || i == 19) ? g7d.e(context, "common_google_play_services_resolution_required_text", g7d.d(context)) : g7d.b(context, i);
-        Resources resources = context.getResources();
-        Object systemService = context.getSystemService("notification");
-        xve.h(systemService);
-        NotificationManager notificationManager = (NotificationManager) systemService;
-        wn7 wn7Var = new wn7(context, null);
-        wn7Var.t = true;
-        wn7Var.f(16, true);
-        wn7Var.e = wn7.c(f);
-        rn7 rn7Var = new rn7((byte) 0);
-        rn7Var.f = wn7.c(e2);
-        wn7Var.i(rn7Var);
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = die.a;
-        if (bool == null) {
-            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-            die.a = bool;
-        }
-        boolean booleanValue = bool.booleanValue();
-        int i3 = R.drawable.stat_sys_warning;
-        if (booleanValue) {
-            int i4 = context.getApplicationInfo().icon;
-            if (i4 != 0) {
-                i3 = i4;
-            }
-            wn7Var.F.icon = i3;
-            wn7Var.j = 2;
-            if (die.a(context)) {
-                wn7Var.a(org.telegram.messenger.beta.R.drawable.common_full_open_on_phone, pendingIntent, resources.getString(org.telegram.messenger.beta.R.string.common_open_on_phone));
-            } else {
-                wn7Var.g = pendingIntent;
-            }
-        } else {
-            wn7Var.F.icon = R.drawable.stat_sys_warning;
-            wn7Var.k(resources.getString(org.telegram.messenger.beta.R.string.common_google_play_services_notification_ticker));
-            wn7Var.F.when = System.currentTimeMillis();
-            wn7Var.g = pendingIntent;
-            wn7Var.d(e2);
-        }
-        if (rve.a()) {
-            xve.k(rve.a());
-            synchronized (d) {
-            }
-            NotificationChannel notificationChannel = notificationManager.getNotificationChannel("com.google.android.gms.availability");
-            String string = context.getResources().getString(org.telegram.messenger.beta.R.string.common_google_play_services_notification_channel_name);
-            if (notificationChannel == null) {
-                notificationManager.createNotificationChannel(new NotificationChannel("com.google.android.gms.availability", string, 4));
-            } else if (!string.contentEquals(notificationChannel.getName())) {
-                notificationChannel.setName(string);
-                notificationManager.createNotificationChannel(notificationChannel);
-            }
-            wn7Var.y = "com.google.android.gms.availability";
-        }
-        Notification b = wn7Var.b();
-        if (i == 1 || i == 2 || i == 3) {
-            c15.a.set(false);
-            i2 = 10436;
-        } else {
-            i2 = 39789;
-        }
-        notificationManager.notify(i2, b);
+    @Override // java.lang.Runnable
+    public final void run() {
+        g1a g1aVar = this.c;
+        int scrollX = g1aVar.getScrollX();
+        int scrollY = g1aVar.getScrollY();
+        o05 o05Var = this.d;
+        o05Var.k = (scrollX - this.a) + o05Var.k;
+        o05Var.l = (scrollY - this.b) + o05Var.l;
+        this.a = scrollX;
+        this.b = scrollY;
+        o05Var.g++;
     }
 }

@@ -1,64 +1,429 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
+import android.app.Activity;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
 import android.widget.FrameLayout;
-import java.util.HashSet;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class yl8 extends FrameLayout implements snb {
-    public static final /* synthetic */ int f = 0;
-    public final de0 a;
-    public final xl8 b;
-    public final Paint c;
-    public boolean d;
-    public final rb0 e;
+public final class yl8 extends FrameLayout {
+    public final u1 E;
+    public final df0 F;
+    public final TextView G;
+    public final TextView H;
+    public final c61 I;
+    public final TextView J;
+    public boolean K;
+    public int L;
+    public int M;
+    public boolean N;
+    public boolean O;
+    public int P;
+    public boolean Q;
+    public boolean R;
+    public do2 S;
+    public do2 T;
+    public sl U;
+    public final do2[] V;
+    public final vl8 W;
+    public final e a;
+    public final int b;
+    public final scc c;
+    public TLRPC.SearchPostsFlood d;
+    public final ArrayList e;
+    public int f;
+    public boolean h;
+    public final ArrayList n;
+    public int r;
+    public boolean s;
+    public boolean w;
+    public String x;
+    public final FrameLayout y;
 
-    public yl8(Context context, float f2) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = true;
-        this.e = new rb0((vnb) null);
-        de0 de0Var = new de0(getContext());
-        this.a = de0Var;
-        de0Var.setRoundRadius(hl.L(f2));
-        xl8 xl8Var = new xl8(context);
-        TextPaint textPaint = new TextPaint(1);
-        xl8Var.a = textPaint;
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        int i = aob.a7;
-        textPaint.setColor(aob.w0(null, i, false));
-        uh9.p(textPaint, hl.L(11.5f));
-        this.b = xl8Var;
-        xl8Var.setAlpha(0.0f);
-        addView(de0Var, tre.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView(xl8Var, tre.d(26, 26.0f, 85, 0.0f, 0.0f, 1.0f, 3.0f));
-        paint.setColor(aob.w0(null, i, false));
+    public yl8(Activity activity, e eVar) {
+        super(activity);
+        this.e = new ArrayList();
+        this.n = new ArrayList();
+        this.L = -1;
+        this.M = 0;
+        this.P = -1;
+        this.V = new do2[1];
+        this.W = new vl8(this, (byte) 1);
+        this.a = eVar;
+        int currentAccount = eVar.getCurrentAccount();
+        this.b = currentAccount;
+        scc sccVar = new scc(activity, currentAccount, 0, false, new tl8(this, (byte) 1), new ez7(this, (byte) 16), null, null);
+        this.c = sccVar;
+        sccVar.j(new ck1(this, eVar, (byte) 7));
+        addView(sccVar, dve.e(-1, -1, op7.D1));
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.y = frameLayout;
+        u1 u1Var = new u1((byte) 7, activity, false);
+        this.E = u1Var;
+        u1Var.setOrientation(1);
+        frameLayout.addView(u1Var, dve.d(-2, -2.0f, 17, 32.0f, 0.0f, 32.0f, 0.0f));
+        df0 df0Var = new df0(activity);
+        this.F = df0Var;
+        df0Var.setVisibility(8);
+        u1Var.addView(df0Var, dve.t(op7.N1, op7.N1, 1, 0, 0, 0, 12));
+        TextView textView = new TextView(activity);
+        this.G = textView;
+        textView.setTextSize(1, 16.0f);
+        textView.setTypeface(hm.o());
+        textView.setGravity(17);
+        textView.setSingleLine(false);
+        textView.setMaxLines(4);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        u1Var.addView(textView, dve.r(-2, -2, 1));
+        TextView textView2 = new TextView(activity);
+        this.H = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(17);
+        textView2.setSingleLine(false);
+        textView2.setMaxLines(4);
+        textView2.setEllipsize(truncateAt);
+        u1Var.addView(textView2, dve.t(-2, -2, 1, 0, 9, 0, 0));
+        c61 c61Var = new c61(null, activity, true);
+        c61Var.setRoundRadius(24);
+        this.I = c61Var;
+        u1Var.addView(c61Var, dve.t(-1, 44, 7, 0, 19, 0, 0));
+        TextView textView3 = new TextView(activity);
+        this.J = textView3;
+        textView3.setTextSize(1, 12.0f);
+        textView3.setGravity(17);
+        u1Var.addView(textView3, dve.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+        addView(frameLayout, dve.e(-1, -1, op7.D1));
+        sccVar.setHideIfEmpty(false);
+        sccVar.setEmptyView(frameLayout);
+        sccVar.X1 = true;
+        sccVar.Y1 = false;
+        c();
+        d();
+    }
+
+    public final void a(boolean z) {
+        long j;
+        TLRPC.SearchPostsFlood searchPostsFlood;
+        if (this.w) {
+            return;
+        }
+        boolean isEmpty = TextUtils.isEmpty(this.x);
+        if (isEmpty) {
+            if (this.h) {
+                return;
+            }
+        } else if (this.s || this.d == null) {
+            return;
+        }
+        this.w = true;
+        int i = this.b;
+        ye7 t1 = ye7.t1(i);
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+        TLRPC.TL_channels_searchPosts tL_channels_searchPosts = new TLRPC.TL_channels_searchPosts();
+        tL_channels_searchPosts.flags |= 2;
+        tL_channels_searchPosts.query = this.x;
+        tL_channels_searchPosts.limit = 30;
+        if (isEmpty) {
+            ArrayList arrayList = this.e;
+            if (arrayList.isEmpty()) {
+                tL_channels_searchPosts.offset_peer = new TLRPC.TL_inputPeerEmpty();
+            } else {
+                s67 s67Var = (s67) b10.g(1, arrayList);
+                tL_channels_searchPosts.offset_rate = this.f;
+                tL_channels_searchPosts.offset_id = s67Var.L1();
+                tL_channels_searchPosts.offset_peer = t1.n1(s67Var.k.peer_id);
+            }
+        } else {
+            ArrayList arrayList2 = this.n;
+            if (arrayList2.isEmpty()) {
+                tL_channels_searchPosts.offset_peer = new TLRPC.TL_inputPeerEmpty();
+            } else {
+                s67 s67Var2 = (s67) b10.g(1, arrayList2);
+                tL_channels_searchPosts.offset_rate = this.r;
+                tL_channels_searchPosts.offset_id = s67Var2.L1();
+                tL_channels_searchPosts.offset_peer = t1.n1(s67Var2.k.peer_id);
+            }
+        }
+        if (!z || (searchPostsFlood = this.d) == null) {
+            j = 0;
+        } else {
+            tL_channels_searchPosts.flags |= 4;
+            j = searchPostsFlood.stars_amount;
+            tL_channels_searchPosts.allow_paid_stars = j;
+        }
+        this.L = connectionsManager.sendRequest(tL_channels_searchPosts, new e20(this, t1, isEmpty, tL_channels_searchPosts, z, j, connectionsManager), 1024);
+        d();
+        this.c.g3.O(true);
+    }
+
+    public final void b(String str) {
+        int i = this.P;
+        int i2 = this.b;
+        if (i >= 0) {
+            ConnectionsManager.getInstance(i2).cancelRequest(this.P, true);
+            this.P = -1;
+        }
+        if (!this.N) {
+            this.O = this.R && !(this.n.isEmpty() && this.s);
+        }
+        this.N = true;
+        TLRPC.TL_channels_checkSearchPostsFlood tL_channels_checkSearchPostsFlood = new TLRPC.TL_channels_checkSearchPostsFlood();
+        if (!TextUtils.isEmpty(str)) {
+            tL_channels_checkSearchPostsFlood.flags |= 1;
+            tL_channels_checkSearchPostsFlood.query = str;
+        }
+        this.P = ConnectionsManager.getInstance(i2).sendRequest(tL_channels_checkSearchPostsFlood, new o35(this, (byte) 18));
+    }
+
+    public final void c() {
+        this.y.setBackgroundColor(brb.w0(null, brb.d6, false));
+        this.G.setTextColor(brb.w0(null, brb.G6, false));
+        int i = brb.y6;
+        this.J.setTextColor(brb.w0(null, i, false));
+        this.H.setTextColor(brb.w0(null, i, false));
+        scc sccVar = this.c;
+        sccVar.setAdapter(null);
+        sccVar.setAdapter(sccVar.g3);
+        if (this.U != null) {
+            this.U = null;
+            d();
+        }
+    }
+
+    public final void d() {
+        TLRPC.SearchPostsFlood searchPostsFlood;
+        vl8 vl8Var = this.W;
+        hm.r(vl8Var);
+        int i = this.b;
+        int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
+        boolean p = aec.h(i).p();
+        TextView textView = this.H;
+        TextView textView2 = this.G;
+        df0 df0Var = this.F;
+        TextView textView3 = this.J;
+        final byte b = 1;
+        final byte b2 = 0;
+        c61 c61Var = this.I;
+        if (!p) {
+            df0Var.setVisibility(8);
+            textView2.setText(nd6.M0(2131745409, null));
+            textView.setText(nd6.M0(2131745410, null));
+            c61Var.setVisibility(0);
+            c61Var.i(nd6.M0(2131745424, null), true, true);
+            c61Var.g(null, true);
+            c61Var.setOnClickListener(new View.OnClickListener(this) { // from class: wl8
+                public final /* synthetic */ yl8 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    byte b3 = b2;
+                    yl8 yl8Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            yl8Var.a.presentFragment(new PremiumPreviewFragment(0, "search"));
+                            break;
+                        case 1:
+                            yl8Var.I.setLoading(true);
+                            yl8Var.a(true);
+                            break;
+                        default:
+                            yl8Var.I.setLoading(true);
+                            yl8Var.a(false);
+                            break;
+                    }
+                }
+            });
+            textView3.setVisibility(0);
+            textView3.setText(nd6.M0(2131745411, null));
+            return;
+        }
+        boolean isEmpty = TextUtils.isEmpty(this.x);
+        ArrayList arrayList = this.n;
+        if (!isEmpty && arrayList.isEmpty() && this.s) {
+            if (df0Var.getImageReceiver().T == null) {
+                df0Var.setImageDrawable(new q49(R.raw.utyan_empty, hm.L(130.0f), hm.L(130.0f)));
+            }
+            df0Var.setVisibility(0);
+            textView2.setText(nd6.M0(2131745413, null));
+            textView.setText(nd6.a0(null, null, 2131745412, TextUtils.ellipsize(this.x, textView.getPaint(), hm.L(100.0f), TextUtils.TruncateAt.END)));
+            c61Var.setVisibility(8);
+            textView3.setVisibility(8);
+            return;
+        }
+        final byte b3 = 2;
+        if (!TextUtils.isEmpty(this.x) && (searchPostsFlood = this.d) != null && (searchPostsFlood.flags & 2) != 0 && currentTime < searchPostsFlood.wait_till) {
+            df0Var.setVisibility(8);
+            textView2.setText(nd6.M0(2131745417, null));
+            textView.setText(nd6.H(',', "SearchPostsLimitReachedText", this.d.total_daily));
+            int i2 = this.d.wait_till - currentTime;
+            int i3 = i2 / 3600;
+            int i4 = i2 - (i3 * 3600);
+            int i5 = i4 / 60;
+            int i6 = i4 - (i5 * 60);
+            c61Var.setVisibility(0);
+            c61Var.i(h2b.U0(nd6.H(',', "SearchPostsButtonPay", (int) this.d.stars_amount), 1.13f, this.V), true, true);
+            StringBuilder sb = new StringBuilder(i3 > 0 ? bq1.n(i3, ":") : "");
+            sb.append(i5 < 10 ? mk9.k(i5, "0") : Integer.valueOf(i5));
+            sb.append(":");
+            sb.append(i6 < 10 ? mk9.k(i6, "0") : Integer.valueOf(i6));
+            c61Var.g(nd6.a0(null, null, 2131745423, sb.toString()), true);
+            c61Var.e.r(false, true);
+            c61Var.setOnClickListener(new View.OnClickListener(this) { // from class: wl8
+                public final /* synthetic */ yl8 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    byte b32 = b;
+                    yl8 yl8Var = this.b;
+                    switch (b32) {
+                        case 0:
+                            yl8Var.a.presentFragment(new PremiumPreviewFragment(0, "search"));
+                            break;
+                        case 1:
+                            yl8Var.I.setLoading(true);
+                            yl8Var.a(true);
+                            break;
+                        default:
+                            yl8Var.I.setLoading(true);
+                            yl8Var.a(false);
+                            break;
+                    }
+                }
+            });
+            hm.d3(vl8Var, 1000L);
+            textView3.setVisibility(8);
+            return;
+        }
+        if (!arrayList.isEmpty() || this.w || TextUtils.isEmpty(this.x)) {
+            df0Var.setVisibility(8);
+            textView2.setText(nd6.M0(2131745409, null));
+            textView.setText(nd6.M0(2131745410, null));
+            c61Var.setVisibility(8);
+            if (this.d == null) {
+                textView3.setVisibility(8);
+                return;
+            }
+            textView3.setVisibility(0);
+            TLRPC.SearchPostsFlood searchPostsFlood2 = this.d;
+            int i7 = searchPostsFlood2.remains;
+            if (i7 < 1) {
+                i7 = searchPostsFlood2.total_daily;
+            }
+            textView3.setText(nd6.H(',', "SearchPostsFreeSearches", i7));
+            return;
+        }
+        df0Var.setVisibility(8);
+        textView2.setText(nd6.M0(2131745409, null));
+        textView.setText(nd6.M0(2131745410, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("s ");
+        if (this.S == null) {
+            do2 do2Var = new do2(R.drawable.smiles_tab_search, 0);
+            this.S = do2Var;
+            do2Var.I = 0.79f;
+            do2Var.J = 0.79f;
+        }
+        if (this.U == null) {
+            this.U = new sl((byte) 3, brb.v(brb.w0(null, brb.Fi, false), brb.p1(0.75f, brb.w0(null, brb.Ji, false))), false);
+        }
+        spannableStringBuilder.setSpan(this.S, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) nd6.M0(2131745428, null));
+        spannableStringBuilder.append((CharSequence) " ");
+        int length = spannableStringBuilder.length();
+        spannableStringBuilder.append(TextUtils.ellipsize(this.x, c61Var.getTextPaint(), hm.L(100.0f), TextUtils.TruncateAt.END));
+        spannableStringBuilder.setSpan(this.U, length, spannableStringBuilder.length(), 33);
+        spannableStringBuilder.append((CharSequence) " >");
+        do2 do2Var2 = this.T;
+        if (do2Var2 == null) {
+            do2Var2 = new do2(R.drawable.msg_mini_forumarrow, 0);
+            this.T = do2Var2;
+            do2Var2.I = 1.05f;
+            do2Var2.J = 1.05f;
+        }
+        spannableStringBuilder.setSpan(do2Var2, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+        c61Var.setVisibility(0);
+        c61Var.i(spannableStringBuilder, true, true);
+        c61Var.d.r(false, false);
+        c61Var.g(null, true);
+        c61Var.setOnClickListener(new View.OnClickListener(this) { // from class: wl8
+            public final /* synthetic */ yl8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b3;
+                yl8 yl8Var = this.b;
+                switch (b32) {
+                    case 0:
+                        yl8Var.a.presentFragment(new PremiumPreviewFragment(0, "search"));
+                        break;
+                    case 1:
+                        yl8Var.I.setLoading(true);
+                        yl8Var.a(true);
+                        break;
+                    default:
+                        yl8Var.I.setLoading(true);
+                        yl8Var.a(false);
+                        break;
+                }
+            }
+        });
+        if (this.d == null) {
+            textView3.setVisibility(8);
+            return;
+        }
+        textView3.setVisibility(0);
+        TLRPC.SearchPostsFlood searchPostsFlood3 = this.d;
+        int i8 = searchPostsFlood3.remains;
+        if (i8 < 1) {
+            i8 = searchPostsFlood3.total_daily;
+        }
+        textView3.setText(nd6.H(',', "SearchPostsFreeSearches", i8));
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - hl.L(2.0f), this.c);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.d == null) {
+            b(null);
         }
-        super.dispatchDraw(canvas);
+        if (this.Q) {
+            return;
+        }
+        this.Q = true;
+        ye7.f1().edit().putInt("searchpostsnew", ye7.f1().getInt("searchpostsnew", 0) + 1).apply();
+        e0b.v(this.b, false).m();
     }
 
-    @Override // snb
-    public final void updateColors() {
-        try {
-            this.c.setColor(aob.w0(null, aob.a7, false));
-            invalidate();
-        } catch (Exception e) {
-            cc4.g(e, true);
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.K) {
+            return;
         }
+        super.requestLayout();
     }
 
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
+    public void setKeyboardHeight(int i) {
+        this.E.animate().translationY((-i) / 2.0f).setDuration(250L).setInterpolator(hb.w).start();
     }
 }

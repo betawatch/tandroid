@@ -1,96 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.graphics.BlendMode;
-import android.graphics.Paint;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import android.util.SparseIntArray;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class nqb extends c79 {
-    public final Context c;
-    public final /* synthetic */ pqb d;
+public final class nqb extends s57 {
+    public final /* synthetic */ byte U;
+    public final /* synthetic */ Object V;
 
-    public nqb(pqb pqbVar, Context context) {
-        this.d = pqbVar;
-        this.c = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nqb(boolean z, SparseIntArray sparseIntArray, byte b) {
+        super(2, z, false, null);
+        this.U = b;
+        this.V = sparseIntArray;
     }
 
-    @Override // c79
-    public final boolean D(f89 f89Var) {
-        return false;
-    }
-
-    @Override // j79
-    public final int b() {
-        ArrayList arrayList = this.d.W0;
-        if (arrayList != null) {
-            return arrayList.size();
+    @Override // s57
+    public final int g(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                SparseIntArray sparseIntArray = (SparseIntArray) obj;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                return indexOfKey > 0 ? sparseIntArray.valueAt(indexOfKey) : brb.hm[i];
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.g(i);
         }
-        return 0;
     }
 
-    @Override // j79
-    public final int d(int i) {
-        return 0;
+    @Override // s57
+    public final int i(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                return ((SparseIntArray) obj).get(i);
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.i(i);
+        }
     }
 
-    @Override // j79
-    public final void t(f89 f89Var, int i) {
-        BlendMode blendMode;
-        r18 r18Var = (r18) f89Var.a;
-        pqb pqbVar = this.d;
-        r18Var.setPattern((TLRPC.TL_wallPaper) pqbVar.W0.get(i));
-        r18Var.getImageReceiver().p1 = new PorterDuffColorFilter(pqbVar.l1, pqbVar.u1);
-        if (Build.VERSION.SDK_INT >= 29) {
-            int i2 = 0;
-            if (pqbVar.b == 1) {
-                int C0 = aob.C0(aob.Ge);
-                long j = pqbVar.w.l;
-                int i3 = (int) j;
-                if (i3 != 0) {
-                    i2 = i3;
-                } else if (j == 0) {
-                    i2 = C0;
+    @Override // s57
+    public final void o(int i, int i2, int i3) {
+        switch (this.U) {
+            case 2:
+                if (!((stb) this.V).f2) {
+                    super.o(i, i2, i3);
+                    break;
                 }
-            } else if (pqbVar.D1 instanceof yvc) {
-                i2 = pqbVar.e1;
-            }
-            if (i2 == 0 || pqbVar.n1 < 0.0f) {
-                r18Var.getImageReceiver().P(null);
-                return;
-            }
-            ImageReceiver imageReceiver = pqbVar.z0.getImageReceiver();
-            blendMode = BlendMode.SOFT_LIGHT;
-            imageReceiver.P(blendMode);
+                break;
+            default:
+                super.o(i, i2, i3);
+                break;
         }
     }
 
-    @Override // j79
-    public final f89 x(ViewGroup viewGroup, int i) {
-        int i2 = this.d.J1;
-        mqb mqbVar = new mqb(this);
-        r18 r18Var = new r18(this.c);
-        r18Var.H = new RectF();
-        int i3 = yac.t0;
-        r18Var.K = i3;
-        r18Var.setRoundRadius(hl.L(6.0f));
-        r18Var.V = i2;
-        r18Var.U = mqbVar;
-        RadialProgress2 radialProgress2 = new RadialProgress2(r18Var, null);
-        r18Var.I = radialProgress2;
-        radialProgress2.p(hl.L(30.0f), hl.L(30.0f), hl.L(70.0f), hl.L(70.0f));
-        r18Var.R = new Paint(3);
-        r18Var.T = lq3.q(i3).k();
-        r18Var.setOutlineProvider(new yi((byte) 7));
-        r18Var.setClipToOutline(true);
-        return new n69(r18Var);
+    @Override // s57
+    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
+        switch (this.U) {
+            case 2:
+                if (!((stb) this.V).f2) {
+                    super.p(i, i2, i3, i4, i5, i6, z, z2);
+                    break;
+                }
+                break;
+            default:
+                super.p(i, i2, i3, i4, i5, i6, z, z2);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nqb(stb stbVar, int i, boolean z) {
+        super(i, true, z, null);
+        this.U = (byte) 2;
+        this.V = stbVar;
     }
 }

@@ -1,187 +1,60 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.Spannable;
-import android.text.Spanned;
-import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
-import android.widget.TextView;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ja1 extends TextView {
-    public final /* synthetic */ byte a = 0;
-    public final Paint b;
-    public Path c;
-    public Object d;
-    public final Object e;
+public final class ja1 extends FrameLayout implements tqb {
+    public final rx8 a;
+    public final jy8 b;
+    public TLRPC.Chat c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ja1(ow9 ow9Var, Context context) {
+    public ja1(Context context) {
         super(context);
-        this.e = ow9Var;
-        this.c = new Path();
-        this.d = new RectF();
-        this.b = new Paint();
+        String M0 = nd6.M0(2131743062, null);
+        jy8 jy8Var = new jy8(context);
+        this.b = jy8Var;
+        int ceil = (int) Math.ceil(jy8Var.getPaint().measureText(M0));
+        rx8 rx8Var = new rx8(context, null);
+        this.a = rx8Var;
+        rx8Var.O0 = true;
+        rx8Var.G0 = true;
+        rx8Var.setPadding(nd6.a0 ? hm.L(44.0f) + ceil : 0, 0, nd6.a0 ? 0 : hm.L(44.0f) + ceil, 0);
+        int i = -hm.L(4.0f);
+        rx8Var.c0 = 0;
+        rx8Var.d0 = i;
+        addView(rx8Var, dve.c(-1.0f, -1));
+        jy8Var.setText(M0);
+        jy8Var.setTextSize(1, 14.0f);
+        asb.X(jy8Var, brb.Ji, null);
+        jy8Var.setProgressColor(brb.w0(null, brb.Ei, false));
+        int i2 = brb.Yl;
+        int w0 = brb.w0(null, i2, false);
+        brb.w0(null, brb.Hi, false);
+        jy8Var.setBackground(sqb.e(w0, 16.0f));
+        Drawable background = jy8Var.getBackground();
+        wrb M = asb.M(i2);
+        jy8Var.setBackground(background);
+        asb.j(jy8Var, background, M, null, null);
+        jy8Var.setPadding(hm.L(14.0f), 0, hm.L(14.0f), 0);
+        addView(jy8Var, dve.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                int p1 = aob.p1(0.15f, aob.v0(aob.o6, ((ow9) this.e).c));
-                Paint paint = this.b;
-                paint.setColor(p1);
-                RectF rectF = (RectF) this.d;
-                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                Path path = this.c;
-                Paint paint2 = x49.S;
-                x49.h(rectF, hl.P, path);
-                canvas.drawPath(path, paint);
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+    @Override // tqb
+    public final void updateColors() {
+        try {
+            this.b.setProgressColor(brb.w0(null, brb.Ei, false));
+            invalidate();
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                f66 f66Var = (f66) this.c;
-                if (f66Var != null) {
-                    canvas.drawPath(f66Var, this.b);
-                }
-                if (((m66) this.e).g(canvas)) {
-                    invalidate();
-                }
-                super.onDraw(canvas);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                ow9 ow9Var = (ow9) this.e;
-                super.onLayout(z, i, i2, i3, i4);
-                int width = getWidth();
-                int i5 = 0;
-                for (int i6 = 0; i6 < ow9Var.getChildCount(); i6++) {
-                    width = Math.min(width, ow9Var.getChildAt(i6).getLeft());
-                    i5 = Math.max(i5, ow9Var.getChildAt(i6).getRight());
-                }
-                setPivotX((width + i5) / 2.0f);
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                if (getText() instanceof Spanned) {
-                    Spanned spanned = (Spanned) getText();
-                    f8c[] f8cVarArr = (f8c[]) spanned.getSpans(0, spanned.length(), f8c.class);
-                    if (f8cVarArr != null && f8cVarArr.length > 0) {
-                        f66 f66Var = new f66(0);
-                        this.c = f66Var;
-                        f66Var.n = false;
-                        for (int i3 = 0; i3 < f8cVarArr.length; i3++) {
-                            int spanStart = spanned.getSpanStart(f8cVarArr[i3]);
-                            int spanEnd = spanned.getSpanEnd(f8cVarArr[i3]);
-                            ((f66) this.c).d(getLayout(), spanStart, 0.0f);
-                            int i4 = getText() != null ? getPaint().baselineShift : 0;
-                            f66 f66Var2 = (f66) this.c;
-                            f66Var2.o = i4 != 0 ? hl.L(i4 > 0 ? 5.0f : -2.0f) + i4 : 0;
-                            getLayout().getSelectionPath(spanStart, spanEnd, (f66) this.c);
-                        }
-                        ((f66) this.c).n = true;
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                m66 m66Var = (m66) this.e;
-                Layout layout = getLayout();
-                int x = (int) (motionEvent.getX() - 0.0f);
-                int y = (int) (motionEvent.getY() - 0.0f);
-                if (motionEvent.getAction() == 0 || motionEvent.getAction() == 1) {
-                    int lineForVertical = layout.getLineForVertical(y);
-                    float f = x;
-                    int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
-                    float lineLeft = layout.getLineLeft(lineForVertical);
-                    if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && y >= 0 && y <= layout.getHeight()) {
-                        Spannable spannable = (Spannable) layout.getText();
-                        ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-                        if (clickableSpanArr.length != 0) {
-                            m66Var.e(true);
-                            if (motionEvent.getAction() != 0) {
-                                if (motionEvent.getAction() == 1) {
-                                    q66 q66Var = (q66) this.d;
-                                    if (q66Var != null) {
-                                        CharacterStyle characterStyle = q66Var.i;
-                                        ClickableSpan clickableSpan = clickableSpanArr[0];
-                                        if (characterStyle == clickableSpan) {
-                                            clickableSpan.onClick(this);
-                                        }
-                                    }
-                                    this.d = null;
-                                    break;
-                                }
-                            } else {
-                                q66 q66Var2 = new q66(clickableSpanArr[0], null, motionEvent.getX(), motionEvent.getY(), 0);
-                                this.d = q66Var2;
-                                q66Var2.d(771751935);
-                                m66Var.a((q66) this.d, null);
-                                int spanStart = spannable.getSpanStart(((q66) this.d).i);
-                                int spanEnd = spannable.getSpanEnd(((q66) this.d).i);
-                                f66 b = ((q66) this.d).b();
-                                b.d(layout, spanStart, 0.0f);
-                                layout.getSelectionPath(spanStart, spanEnd, b);
-                                break;
-                            }
-                        }
-                    }
-                }
-                if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                    m66Var.e(true);
-                    this.d = null;
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ja1(Context context, Paint paint) {
-        super(context);
-        this.b = paint;
-        this.e = new m66(this);
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

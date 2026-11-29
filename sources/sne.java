@@ -1,42 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class sne {
-    public static qa4 a(Context context, GoogleSignInOptions googleSignInOptions) {
-        xve.h(googleSignInOptions);
-        return new qa4(context, q40.a, googleSignInOptions, new g05(new uif((byte) 13), Looper.getMainLooper()));
+public abstract class sne implements Comparable {
+    public static int c(byte b) {
+        return (b >> 5) & 7;
     }
 
-    public static Task b(Intent intent) {
-        f15 f15Var;
-        GoogleSignInAccount googleSignInAccount;
-        mh0 mh0Var = y8d.a;
-        Status status = Status.h;
-        if (intent == null) {
-            f15Var = new f15(null, status);
-        } else {
-            Status status2 = (Status) intent.getParcelableExtra("googleSignInStatus");
-            GoogleSignInAccount googleSignInAccount2 = (GoogleSignInAccount) intent.getParcelableExtra("googleSignInAccount");
-            if (googleSignInAccount2 == null) {
-                if (status2 != null) {
-                    status = status2;
-                }
-                f15Var = new f15(null, status);
-            } else {
-                f15Var = new f15(googleSignInAccount2, Status.e);
+    public static sne d(byte... bArr) {
+        bArr.getClass();
+        hoe hoeVar = new hoe(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
+        try {
+            return maf.a(hoeVar);
+        } finally {
+            try {
+                hoeVar.close();
+            } catch (IOException unused) {
             }
         }
-        Status status3 = f15Var.a;
-        return (!status3.b() || (googleSignInAccount = f15Var.b) == null) ? Tasks.forException(sqd.a(status3)) : Tasks.forResult(googleSignInAccount);
+    }
+
+    public int a() {
+        return 0;
+    }
+
+    public final sne b(Class cls) {
+        if (cls.isInstance(this)) {
+            return (sne) cls.cast(this);
+        }
+        throw new ine(te4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
+    }
+
+    public int zza() {
+        return c(Byte.MIN_VALUE);
     }
 }

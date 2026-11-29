@@ -1,19 +1,19 @@
 package com.google.android.play.core.integrity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ba implements i4d {
-    private final m4d a;
-    private final m4d b;
+public final class ba implements r7d {
+    private final v7d a;
+    private final v7d b;
 
-    public ba(m4d m4dVar, m4d m4dVar2) {
-        this.a = m4dVar;
-        this.b = m4dVar2;
+    public ba(v7d v7dVar, v7d v7dVar2) {
+        this.a = v7dVar;
+        this.b = v7dVar2;
     }
 
-    @Override // m4d
+    @Override // v7d
     public final /* bridge */ /* synthetic */ Object a() {
-        m4d m4dVar = this.b;
-        return new az((bn) this.a.a(), (bt) m4dVar.a());
+        v7d v7dVar = this.b;
+        return new az((bn) this.a.a(), (bt) v7dVar.a());
     }
 }

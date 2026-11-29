@@ -1,38 +1,31 @@
 // default package
 
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pec implements Runnable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pec implements rfc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoEncodingService b;
+    public final /* synthetic */ uec b;
 
-    public /* synthetic */ pec(VideoEncodingService videoEncodingService, byte b) {
+    public /* synthetic */ pec(uec uecVar, byte b) {
         this.a = b;
-        this.b = videoEncodingService;
+        this.b = uecVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // rfc
+    public final void a(Object obj) {
         byte b = this.a;
-        VideoEncodingService videoEncodingService = this.b;
+        uec uecVar = this.b;
         switch (b) {
             case 0:
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                videoEncodingService.b();
+                ((Boolean) obj).getClass();
+                uecVar.dismiss();
                 break;
             default:
-                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
-                so6 so6Var = MediaController.z().b0;
-                if (so6Var == null) {
-                    videoEncodingService.stopSelf();
-                    break;
-                } else {
-                    videoEncodingService.a(so6Var);
-                    break;
-                }
+                uecVar.i2 = (String) obj;
+                mpa mpaVar = uecVar.p2;
+                hm.r(mpaVar);
+                hm.d3(mpaVar, 350L);
+                break;
         }
     }
 }

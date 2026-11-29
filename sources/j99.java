@@ -1,57 +1,13 @@
 // default package
 
-import j$.util.Objects;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class j99 extends po5 {
-    public static final j99 e = new j99(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public interface j99 {
+    void h(float f, float f2, int i, View view);
 
-    public j99(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-    }
+    void r(View view, float f, float f2);
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        yve.j(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // po5, jo5
-    public final int i(int i, Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i2 = this.d;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
-    }
-
-    @Override // jo5
-    public final Object[] j() {
-        return this.c;
-    }
-
-    @Override // jo5
-    public final int k() {
-        return this.d;
-    }
-
-    @Override // jo5
-    public final int l() {
-        return 0;
-    }
-
-    @Override // jo5
-    public final boolean m() {
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
-    }
+    boolean u(View view);
 }

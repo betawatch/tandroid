@@ -1,59 +1,74 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLRPC;
+import java.util.Locale;
+import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class l4b extends ku5 {
-    public int f;
-    public final /* synthetic */ s4b g;
+public final class l4b {
+    public String A;
+    public boolean B;
+    public boolean C;
+    public String D;
+    public String E;
+    public String F;
+    public boolean G;
+    public boolean H;
+    public String a;
+    public String b;
+    public String c;
+    public boolean d;
+    public String e;
+    public String f;
+    public String g;
+    public boolean h;
+    public String i;
+    public String j;
+    public String k;
+    public boolean l;
+    public String m;
+    public String n;
+    public String o;
+    public String p;
+    public String q;
+    public boolean r;
+    public boolean s;
+    public String t;
+    public String u;
+    public String v;
+    public boolean w;
+    public boolean x;
+    public String y;
+    public String z;
 
-    public l4b(s4b s4bVar) {
-        this.g = s4bVar;
-        this.e = (byte) 15;
-        this.f = -1;
-    }
-
-    @Override // iu5
-    public final boolean o(RecyclerView recyclerView, f89 f89Var, f89 f89Var2) {
-        int i = f89Var.f;
-        if (i == 3 || i != f89Var2.f) {
-            return false;
-        }
-        s4b s4bVar = this.g;
-        if (s4bVar.M1 == null) {
-            return false;
-        }
-        int b = f89Var.b();
-        int b2 = f89Var2.b();
-        s4bVar.M1.documents.add(b2, s4bVar.M1.documents.remove(b));
-        s4bVar.n1.j(b, b2);
-        this.f = b2;
-        return true;
-    }
-
-    @Override // iu5
-    public final void q(f89 f89Var, int i) {
-        s4b s4bVar = this.g;
-        if (i != 0 || s4bVar.p1 == null || this.f <= 0) {
-            if (i == 2) {
-                s4bVar.p1 = ((x2b) f89Var.a).getSticker();
+    public static t1d a(TL_stats.TL_statsAbsValueAndPrev tL_statsAbsValueAndPrev) {
+        String str;
+        double d = tL_statsAbsValueAndPrev.current;
+        double d2 = tL_statsAbsValueAndPrev.previous;
+        int i = (int) (d - d2);
+        float abs = d2 == 0.0d ? 0.0f : Math.abs((i / ((float) d2)) * 100.0f);
+        String o0 = hm.o0((int) tL_statsAbsValueAndPrev.current, 0);
+        boolean z = true;
+        if (i != 0 && abs != 0.0f) {
+            int i2 = (int) abs;
+            if (abs == i2) {
+                Locale locale = Locale.ENGLISH;
+                str = ((i > 0 ? "+" : "") + hm.o0(i, 0)) + " (" + i2 + "%)";
+            } else {
+                str = String.format(Locale.ENGLISH, "%s (%.1f%s)", (i > 0 ? "+" : "") + hm.o0(i, 0), Float.valueOf(abs), "%");
             }
-        } else {
-            TLRPC.TL_stickers_changeStickerPosition tL_stickers_changeStickerPosition = new TLRPC.TL_stickers_changeStickerPosition();
-            tL_stickers_changeStickerPosition.position = this.f;
-            tL_stickers_changeStickerPosition.sticker = ls6.c0(s4bVar.p1, "").document;
-            this.f = -1;
-            s4bVar.p1 = null;
         }
-    }
-
-    @Override // iu5
-    public final void r(f89 f89Var) {
-    }
-
-    @Override // iu5
-    public final void p(RecyclerView recyclerView, f89 f89Var, f89 f89Var2, int i, int i2, int i3) {
+        boolean z2 = i >= 0;
+        if (i == 0 && tL_statsAbsValueAndPrev.current == 0.0d) {
+            z = false;
+        }
+        Boolean valueOf = Boolean.valueOf(z2);
+        Boolean valueOf2 = Boolean.valueOf(z);
+        t1d t1dVar = new t1d((byte) 15, false);
+        t1dVar.b = o0;
+        t1dVar.c = str;
+        t1dVar.d = valueOf;
+        t1dVar.e = valueOf2;
+        return t1dVar;
     }
 }

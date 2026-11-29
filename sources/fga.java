@@ -1,55 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class fga extends gv8 {
-    public final /* synthetic */ eja x;
+public final class fga extends yp {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ dha d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fga(eja ejaVar, Context context, r5b r5bVar, ega egaVar) {
-        super(context, r5bVar, egaVar);
-        this.x = ejaVar;
+    public /* synthetic */ fga(dha dhaVar, byte b) {
+        this.c = b;
+        this.d = dhaVar;
     }
 
-    @Override // gv8
-    public final void b() {
-        jga jgaVar;
-        int measuredWidth = getMeasuredWidth();
-        int visualHeight = (int) getVisualHeight();
-        Rect rect = this.s;
-        rect.set(0, 0, measuredWidth, visualHeight);
-        setClipBounds(rect);
-        invalidate();
-        eja ejaVar = this.x;
-        zha[] zhaVarArr = ejaVar.n0;
-        if (zhaVarArr != null) {
-            for (zha zhaVar : zhaVarArr) {
-                if (zhaVar != null && (jgaVar = zhaVar.h) != null) {
-                    int paddingTop = jgaVar.getPaddingTop();
-                    jga jgaVar2 = zhaVar.h;
-                    int paddingLeft = jgaVar2.getPaddingLeft();
-                    int T = ejaVar.T(zhaVar.F);
-                    int paddingRight = zhaVar.h.getPaddingRight();
-                    jga jgaVar3 = zhaVar.h;
-                    int S = ejaVar.S(ejaVar.s0());
-                    jgaVar3.i3 = S;
-                    jgaVar2.setPadding(paddingLeft, T, paddingRight, S);
-                    int paddingTop2 = paddingTop - zhaVar.h.getPaddingTop();
-                    if (paddingTop2 != 0) {
-                        hl.J(zhaVar.h, new jfa(zhaVar, paddingTop2, (byte) 2));
-                    }
+    @Override // yp
+    public final int i(int i) {
+        byte b = this.c;
+        dha dhaVar = this.d;
+        switch (b) {
+            case 0:
+                if (i == 0) {
+                    return dhaVar.C1.J;
                 }
-                if (zhaVar != null && zhaVar.s != null) {
-                    ejaVar.I1(zhaVar);
+                return 1;
+            case 1:
+                aha ahaVar = dhaVar.H1;
+                return (i == ahaVar.x || i == ahaVar.y || i == ahaVar.E || i == ahaVar.G || ahaVar.d(i) == 0) ? 4 : 1;
+            default:
+                if (i == 0) {
+                    return dhaVar.D1.J;
                 }
-            }
-        }
-        xj3 xj3Var = ejaVar.S0;
-        if (xj3Var != null) {
-            xj3Var.setTranslationY(ejaVar.O1);
+                return 1;
         }
     }
 }

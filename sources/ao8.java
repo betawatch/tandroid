@@ -1,47 +1,21 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ao8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fo8 b;
+public final class ao8 extends w3a {
+    public final /* synthetic */ PremiumPreviewFragment e;
 
-    public /* synthetic */ ao8(fo8 fo8Var, byte b) {
-        this.a = b;
-        this.b = fo8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ao8(PremiumPreviewFragment premiumPreviewFragment, zn8 zn8Var) {
+        super(zn8Var);
+        this.e = premiumPreviewFragment;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        fo8 fo8Var = this.b;
-        switch (b) {
-            case 0:
-                fo8Var.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fo8Var.invalidate();
-                break;
-            case 1:
-                fo8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float L = fo8Var.J + hl.L(28.0f);
-                float L2 = fo8Var.K + hl.L(52.0f);
-                float f = fo8Var.E;
-                fo8Var.H = L - (L * f);
-                fo8Var.I = L2 - (f * L2);
-                fo8Var.invalidate();
-                break;
-            case 2:
-                fo8Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int L3 = (hl.q.x - hl.L(36.0f)) - hl.L(52.0f);
-                do8 do8Var = fo8Var.c;
-                do8Var.getLayoutParams().width = hl.L(52.0f) + ((int) (L3 * fo8Var.F));
-                do8Var.requestLayout();
-                break;
-            default:
-                fo8Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fo8Var.e();
-                break;
-        }
+    @Override // w3a, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.v0 = null;
     }
 }

@@ -1,24 +1,29 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.WallpapersListActivity;
+import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tvc implements fd, oqb {
-    public final /* synthetic */ WallpapersListActivity a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tvc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qvc b;
 
-    public /* synthetic */ tvc(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
+    public /* synthetic */ tvc(qvc qvcVar, byte b) {
+        this.a = b;
+        this.b = qvcVar;
     }
 
-    @Override // oqb
-    public final void a(TLRPC.WallPaper wallPaper) {
-        this.a.removeSelfFromStack();
-    }
-
-    @Override // fd
-    public final void w(id idVar, int i) {
-        this.a.C0();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qvc qvcVar = this.b;
+        switch (b) {
+            case 0:
+                qvcVar.animate().rotation(0.0f).setDuration(120L).start();
+                break;
+            default:
+                qvcVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
+                break;
+        }
     }
 }

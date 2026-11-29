@@ -1,120 +1,163 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.AsyncTask;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.HashMap;
+import android.net.Uri;
+import android.os.Handler;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class oi5 extends AsyncTask {
-    public final /* synthetic */ byte a = 0;
-    public final HashMap b = new HashMap();
-    public Exception c;
-    public final pcc d;
+public final class oi5 {
+    public final g5b a;
+    public final tp9 b;
+    public final tb3 c;
+    public final kq5 d;
+    public final kq5 e;
+    public final kq5 f;
+    public final kq5 g;
+    public final HashSet h;
+    public final HashSet i;
+    public final xjb j;
+    public boolean k;
+    public String l;
+    public kq5 m;
 
-    public oi5(pcc pccVar) {
-        this.d = pccVar;
+    public oi5(jcd jcdVar, uc3 uc3Var, tp9 tp9Var, tb3 tb3Var) {
+        this.a = new g5b(new ux4((Object) jcdVar, (byte) 14));
+        this.b = tp9Var;
+        this.c = tb3Var;
+        kq5 c = uc3Var.c(0);
+        c.getClass();
+        this.d = c;
+        kq5 c2 = uc3Var.c(1);
+        c2.getClass();
+        this.e = c2;
+        kq5 c3 = uc3Var.c(2);
+        c3.getClass();
+        this.f = c3;
+        kq5 c4 = uc3Var.c(3);
+        c4.getClass();
+        this.g = c4;
+        kze.p(!c.isEmpty());
+        kj5 kj5Var = (kj5) c.get(0);
+        kj5Var.getClass();
+        this.h = new HashSet(kj5Var.a());
+        this.i = new HashSet();
+        this.j = new xjb(new Handler(ifc.z(), null));
+        this.l = ((kj5) c.get(0)).d;
     }
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        byte b = this.a;
-        HashMap hashMap = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
-                    for (Map.Entry entry : hashMap.entrySet()) {
-                        if (entry.getKey() != null && entry.getValue() != null) {
-                            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
-                        }
-                    }
-                    httpURLConnection.setRequestMethod("GET");
-                    httpURLConnection.setDoInput(true);
-                    int responseCode = httpURLConnection.getResponseCode();
-                    if (responseCode < 200 || responseCode >= 300) {
-                        httpURLConnection.disconnect();
-                        break;
-                    } else if (httpURLConnection.getContentType() == null || !httpURLConnection.getContentType().contains("svg")) {
-                        break;
-                    } else {
-                        break;
-                    }
-                } catch (Exception e) {
-                    this.c = e;
-                    return null;
-                }
-                break;
-            default:
-                try {
-                    HttpURLConnection httpURLConnection2 = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
-                    for (Map.Entry entry2 : hashMap.entrySet()) {
-                        if (entry2.getKey() != null && entry2.getValue() != null) {
-                            httpURLConnection2.setRequestProperty((String) entry2.getKey(), (String) entry2.getValue());
-                        }
-                    }
-                    httpURLConnection2.setRequestMethod("GET");
-                    httpURLConnection2.setDoInput(true);
-                    int responseCode2 = httpURLConnection2.getResponseCode();
-                    BufferedReader bufferedReader = (responseCode2 < 200 || responseCode2 >= 300) ? new BufferedReader(new InputStreamReader(httpURLConnection2.getErrorStream())) : new BufferedReader(new InputStreamReader(httpURLConnection2.getInputStream()));
-                    StringBuilder sb = new StringBuilder();
-                    while (true) {
-                        String readLine = bufferedReader.readLine();
-                        if (readLine == null) {
-                            bufferedReader.close();
-                            break;
-                        } else {
-                            sb.append(readLine);
-                        }
-                    }
-                } catch (Exception e2) {
-                    this.c = e2;
-                    return null;
-                }
-                break;
+    public static Uri.Builder b(Uri uri, c5b c5bVar) {
+        Uri.Builder clearQuery = uri.buildUpon().clearQuery();
+        String str = c5bVar.a;
+        if (str != null) {
+            clearQuery.authority(str);
         }
-        return null;
+        TreeMap treeMap = new TreeMap();
+        for (String str2 : uri.getQueryParameterNames()) {
+            String queryParameter = uri.getQueryParameter(str2);
+            queryParameter.getClass();
+            treeMap.put(str2, queryParameter);
+        }
+        treeMap.putAll(c5bVar.b);
+        for (Map.Entry entry : treeMap.entrySet()) {
+            clearQuery.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
+        }
+        return clearQuery;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        byte b = this.a;
-        pcc pccVar = this.d;
-        switch (b) {
-            case 0:
-                Bitmap bitmap = (Bitmap) obj;
-                ku9 ku9Var = (ku9) pccVar;
-                if (ku9Var != null) {
-                    if (this.c != null) {
-                        ku9Var.a(null);
-                        break;
-                    } else {
-                        ku9Var.a(bitmap);
-                        break;
-                    }
-                }
-                break;
-            default:
-                String str = (String) obj;
-                if (pccVar != null) {
-                    if (this.c != null) {
-                        pccVar.a(null);
-                        break;
-                    } else {
-                        pccVar.a(str);
-                        break;
-                    }
-                }
-                break;
+    public static void d(b5b b5bVar, List list, hq5 hq5Var, hq5 hq5Var2) {
+        Uri build;
+        c5b c5bVar = b5bVar.c;
+        oq5 oq5Var = c5bVar.d;
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            kj5 kj5Var = (kj5) it.next();
+            Uri uri = (Uri) kj5Var.b.get(b5bVar.a);
+            String str = kj5Var.a.b;
+            uri.getClass();
+            if (oq5Var.containsKey(str)) {
+                build = (Uri) oq5Var.get(str);
+                build.getClass();
+            } else {
+                build = b(uri, c5bVar).build();
+            }
+            if (build != null) {
+                hq5Var.c(build);
+                hq5Var2.c(uri);
+            }
         }
     }
 
-    public oi5(ku9 ku9Var) {
-        this.d = ku9Var;
+    public final boolean a(long j) {
+        if (!this.k || this.m == null) {
+            return false;
+        }
+        String str = this.l;
+        e(j);
+        if (this.l.equals(str)) {
+            return false;
+        }
+        this.i.add(str);
+        this.j.a.postDelayed(new hi5(this, str, (byte) 1), j);
+        return true;
+    }
+
+    public final void c(long j) {
+        String str = this.l;
+        uc3 uc3Var = (uc3) this.b.b;
+        boolean z = j == -9223372036854775807L && uc3Var.J == null;
+        for (tc3 tc3Var : uc3Var.d.values()) {
+            Uri b = j != -9223372036854775807L ? tc3Var.a.b() : null;
+            if (b == null) {
+                tc3Var.f(str, z);
+            } else {
+                tc3Var.a(j, b, str);
+            }
+        }
+    }
+
+    public final void e(long j) {
+        String str = this.l;
+        iq5 listIterator = this.m.listIterator(0);
+        while (true) {
+            if (!listIterator.hasNext()) {
+                break;
+            }
+            String str2 = (String) listIterator.next();
+            if (j == -9223372036854775807L || !str2.equals(str)) {
+                if (this.h.contains(str2) && !this.i.contains(str2)) {
+                    this.l = str2;
+                    break;
+                }
+            }
+        }
+        if (this.l.equals(str)) {
+            return;
+        }
+        c(j);
+    }
+
+    public final void f() {
+        g5b g5bVar = this.a;
+        oz6 oz6Var = g5bVar.i;
+        if (oz6Var != null) {
+            oz6Var.c0(null);
+            g5bVar.i = null;
+        }
+        xjb xjbVar = g5bVar.h;
+        if (xjbVar != null) {
+            xjbVar.f();
+            g5bVar.h = null;
+        }
+        g5bVar.e = null;
+        g5bVar.g = null;
+        g5bVar.f = null;
+        g5bVar.j = false;
+        this.j.f();
+        this.k = false;
     }
 }

@@ -1,48 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public enum gvb extends rwb {
-    public gvb() {
-        super("AttributeValue_doubleQuoted", 37);
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public interface gvb {
+    void B0(float f, int i);
 
-    @Override // rwb
-    public final void c(bub bubVar, ik1 ik1Var) {
-        String g = ik1Var.g(rwb.G0);
-        int length = g.length();
-        wtb wtbVar = bubVar.i;
-        if (length > 0) {
-            wtbVar.w(g);
-        } else {
-            wtbVar.j = true;
-        }
-        char d = ik1Var.d();
-        if (d == 0) {
-            bubVar.m(this);
-            bubVar.i.v((char) 65533);
-            return;
-        }
-        if (d == '\"') {
-            bubVar.c = rwb.e0;
-            return;
-        }
-        if (d != '&') {
-            if (d != 65535) {
-                bubVar.i.v(d);
-                return;
-            } else {
-                bubVar.l(this);
-                bubVar.c = rwb.a;
-                return;
-            }
-        }
-        int[] c = bubVar.c('\"', true);
-        wtb wtbVar2 = bubVar.i;
-        if (c != null) {
-            wtbVar2.x(c);
-        } else {
-            wtbVar2.v('&');
-        }
-    }
+    void C(long j, boolean z);
+
+    void E1(float f);
+
+    void H0(float f);
+
+    void O1(float f, int i);
+
+    void P1(float f);
+
+    void S1();
+
+    void V();
+
+    void X(boolean z, float f);
+
+    void Z1(float f);
+
+    void b2(int i, long j);
+
+    void c1(long j);
+
+    void e1(boolean z);
+
+    void f(int i);
+
+    void g2(long j);
+
+    void m0(float f);
+
+    void p1(float f, int i);
+
+    void s(float f);
+
+    void s1(float f);
+
+    void v0(boolean z);
+
+    void y(float f);
 }

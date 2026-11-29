@@ -1,37 +1,52 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class uib extends ViewGroup.MarginLayoutParams {
-    public wib a;
-    public wib b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public interface uib extends MenuItem {
+    uib a(i47 i47Var);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uib() {
-        super(-2, -2);
-        wib wibVar = wib.e;
-        this.a = wibVar;
-        this.b = wibVar;
-        setMargins(TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31);
-        this.a = wibVar;
-        this.b = wibVar;
-    }
+    i47 b();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || uib.class != obj.getClass()) {
-            return false;
-        }
-        uib uibVar = (uib) obj;
-        return this.b.equals(uibVar.b) && this.a.equals(uibVar.a);
-    }
+    @Override // android.view.MenuItem
+    int getAlphabeticModifiers();
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
+    @Override // android.view.MenuItem
+    CharSequence getContentDescription();
+
+    @Override // android.view.MenuItem
+    ColorStateList getIconTintList();
+
+    @Override // android.view.MenuItem
+    PorterDuff.Mode getIconTintMode();
+
+    @Override // android.view.MenuItem
+    int getNumericModifiers();
+
+    @Override // android.view.MenuItem
+    CharSequence getTooltipText();
+
+    @Override // android.view.MenuItem
+    MenuItem setAlphabeticShortcut(char c, int i);
+
+    @Override // android.view.MenuItem
+    uib setContentDescription(CharSequence charSequence);
+
+    @Override // android.view.MenuItem
+    MenuItem setIconTintList(ColorStateList colorStateList);
+
+    @Override // android.view.MenuItem
+    MenuItem setIconTintMode(PorterDuff.Mode mode);
+
+    @Override // android.view.MenuItem
+    MenuItem setNumericShortcut(char c, int i);
+
+    @Override // android.view.MenuItem
+    MenuItem setShortcut(char c, char c2, int i, int i2);
+
+    @Override // android.view.MenuItem
+    uib setTooltipText(CharSequence charSequence);
 }

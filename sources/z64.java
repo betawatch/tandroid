@@ -1,20 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class z64 {
-    public boolean a;
-    public nf8 b;
-    public int c;
-    public boolean d;
-    public byte e;
+    public final char a;
+    public final String b;
+    public final byte c;
+    public final int d;
 
-    public z64(nf8 nf8Var) {
-        this.b = nf8Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public z64(String str, int i, int i2) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = -1;
     }
 
-    public final void a(int i) {
-        this.a |= i > 0;
-        this.c += i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public z64(int i, int i2, int i3, String str) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = i3;
     }
 }

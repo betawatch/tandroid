@@ -1,147 +1,93 @@
 // default package
 
-import android.util.Pair;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class od7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kf7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ String e;
+public final /* synthetic */ class od7 implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ od7(kf7 kf7Var, long j, long j2, String str, byte b) {
-        this.a = b;
-        this.b = kf7Var;
-        this.c = j;
-        this.d = j2;
-        this.e = str;
+    public /* synthetic */ od7(ye7 ye7Var, TLRPC.User user, long j, rfc rfcVar, int i) {
+        this.d = ye7Var;
+        this.e = user;
+        this.b = j;
+        this.f = rfcVar;
+        this.c = i;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0122, code lost:
-    
-        if (r12 != 0) goto L33;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v0 */
-    /* JADX WARN: Type inference failed for: r5v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r5v9 */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        long j;
-        SQLiteCursor sQLiteCursor;
-        long j2;
-        ?? r5 = 0;
-        switch (this.a) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
             case 0:
-                kf7 kf7Var = this.b;
-                long j3 = this.c;
-                long j4 = this.d;
-                String str = this.e;
-                ArrayList arrayList = new ArrayList();
-                SQLiteCursor sQLiteCursor2 = 0;
-                sQLiteCursor2 = 0;
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = kf7Var.b;
-                        Locale locale = Locale.US;
-                        sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT mid, data FROM messages_v2 WHERE uid = " + j3 + " ORDER BY date DESC LIMIT 20", new Object[0]);
-                        while (sQLiteCursor2.next()) {
-                            try {
-                                int intValue = sQLiteCursor2.intValue(r5);
-                                NativeByteBuffer byteBufferValue = sQLiteCursor2.byteBufferValue(1);
-                                TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(r5), r5);
-                                if (TLdeserialize != null) {
-                                    j2 = j3;
-                                    try {
-                                        TLdeserialize.readAttachPath(byteBufferValue, yac.h(kf7Var.currentAccount).n);
-                                    } catch (Exception e) {
-                                        e = e;
-                                        j = j2;
-                                        cc4.g(e, true);
-                                        sQLiteCursor = sQLiteCursor2;
-                                        break;
+                ye7 ye7Var = (ye7) obj3;
+                TLRPC.User user = (TLRPC.User) obj2;
+                rfc rfcVar = (rfc) obj;
+                ConcurrentHashMap concurrentHashMap = ye7Var.j1;
+                if (tL_error != null) {
+                    hm.c3(new i97(ye7Var, user, (byte) 1));
+                    break;
+                } else {
+                    TLRPC.TL_users_userFull tL_users_userFull = (TLRPC.TL_users_userFull) tLObject;
+                    TLRPC.UserFull userFull = tL_users_userFull.full_user;
+                    int size = tL_users_userFull.users.size();
+                    int i = 0;
+                    while (true) {
+                        if (i < size) {
+                            TLRPC.User user2 = tL_users_userFull.users.get(i);
+                            if (user2 != null) {
+                                long j = user2.id;
+                                if (j == user.id && user2.bot && !user2.min) {
+                                    Integer num = (Integer) concurrentHashMap.get(Long.valueOf(j));
+                                    if (num == null || user2.bot_info_version > num.intValue()) {
+                                        concurrentHashMap.put(Long.valueOf(user2.id), Integer.valueOf(user2.bot_info_version));
                                     }
-                                } else {
-                                    j2 = j3;
                                 }
-                                if (wf3.n(TLdeserialize.from_id) == j4) {
-                                    TLdeserialize.flags2 |= TLObject.FLAG_12;
-                                    TLdeserialize.from_rank = str;
-                                    arrayList.add(new Pair(Integer.valueOf(intValue), TLdeserialize));
-                                }
-                                j3 = j2;
-                                r5 = 0;
-                            } catch (Exception e2) {
-                                e = e2;
-                                j2 = j3;
-                                j = j2;
-                                cc4.g(e, true);
-                                sQLiteCursor = sQLiteCursor2;
                             }
+                            i++;
                         }
-                        j2 = j3;
-                        sQLiteCursor2.dispose();
-                        int i = 0;
-                        while (i < arrayList.size()) {
-                            int intValue2 = ((Integer) ((Pair) arrayList.get(i)).first).intValue();
-                            TLRPC.Message message = (TLRPC.Message) ((Pair) arrayList.get(i)).second;
-                            SQLitePreparedStatement executeFast = kf7Var.b.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
-                            executeFast.requery();
-                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
-                            r47.p5(message);
-                            message.serializeToStream(nativeByteBuffer);
-                            executeFast.bindByteBuffer(1, nativeByteBuffer);
-                            executeFast.bindInteger(2, intValue2);
-                            j = j2;
-                            try {
-                                executeFast.bindLong(3, j);
-                                executeFast.step();
-                                executeFast.dispose();
-                                nativeByteBuffer.reuse();
-                                i++;
-                                j2 = j;
-                            } catch (Exception e3) {
-                                e = e3;
-                                cc4.g(e, true);
-                                sQLiteCursor = sQLiteCursor2;
-                            }
-                        }
-                        j = j2;
-                        sQLiteCursor = sQLiteCursor2;
-                    } catch (Exception e4) {
-                        e = e4;
-                        j = j3;
                     }
-                    sQLiteCursor.dispose();
-                    if (arrayList.size() > 0) {
-                        hl.c3(new od7(kf7Var, j, j4, str, (byte) 1));
-                        return;
+                    ye7Var.k4(tL_users_userFull.users, false);
+                    ye7Var.d4(tL_users_userFull.chats, false);
+                    TLRPC.UserFull userFull2 = tL_users_userFull.full_user;
+                    userFull2.user = ye7Var.Y1(Long.valueOf(userFull2.id));
+                    ye7Var.getMessagesStorage().l2(userFull, false);
+                    ye7Var.P1().p0(this.b, userFull.stories);
+                    gg2 e = gg2.e(ye7Var.currentAccount);
+                    TLRPC.UserFull userFull3 = tL_users_userFull.full_user;
+                    e.p(userFull3.id, userFull3.wallpaper);
+                    if (rfcVar != null) {
+                        rfcVar.a(userFull);
                     }
-                    return;
-                } catch (Throwable th) {
-                    if (sQLiteCursor2 != 0) {
-                        sQLiteCursor2.dispose();
-                    }
-                    throw th;
+                    hm.c3(new er6(ye7Var, userFull, user, this.c, (byte) 1));
+                    break;
                 }
+                break;
             default:
-                kf7 kf7Var2 = this.b;
-                jn7.f(kf7Var2.currentAccount).k(2, 0);
-                jn7.f(kf7Var2.currentAccount).k(jn7.Z3, Long.valueOf(-this.c), Long.valueOf(this.d), this.e);
-                return;
+                iv8 iv8Var = (iv8) obj3;
+                iv8Var.getClass();
+                hm.c3(new hf(iv8Var, tLObject, (nh7) obj2, this.b, this.c, (ArrayList) obj));
+                break;
         }
+    }
+
+    public /* synthetic */ od7(iv8 iv8Var, nh7 nh7Var, long j, int i, ArrayList arrayList) {
+        this.d = iv8Var;
+        this.e = nh7Var;
+        this.b = j;
+        this.c = i;
+        this.f = arrayList;
     }
 }

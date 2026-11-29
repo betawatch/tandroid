@@ -1,21 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ot5 extends iv5 {
-    public final ur4 e;
+public final class ot5 extends AbstractOwnableSynchronizer implements Runnable {
+    public final i9c a;
 
-    public ot5(ur4 ur4Var) {
-        this.e = ur4Var;
+    public ot5(i9c i9cVar) {
+        this.a = i9cVar;
     }
 
-    @Override // iv5
-    public final boolean k() {
-        return false;
+    public final void a(Thread thread) {
+        setExclusiveOwnerThread(thread);
     }
 
-    @Override // iv5
-    public final void l(Throwable th) {
-        this.e.invoke(th);
+    public final String toString() {
+        return this.a.toString();
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
     }
 }

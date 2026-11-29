@@ -1,53 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.os.Bundle;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public enum mub extends rwb {
-    public mub() {
-        super("Data", 0);
+public final class mub extends h59 {
+    public static final String d;
+    public static final String e;
+    public final boolean b;
+    public final boolean c;
+
+    static {
+        String str = ifc.a;
+        d = "1";
+        e = "2";
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x002f, code lost:
-    
-        r6 = ik1.c(r3, r8.h, r0, r4 - r0);
-     */
-    @Override // rwb
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(bub bubVar, ik1 ik1Var) {
-        char c;
-        char i = ik1Var.i();
-        if (i == 0) {
-            bubVar.m(this);
-            bubVar.f(ik1Var.d());
-            return;
+    public mub() {
+        this.b = false;
+        this.c = false;
+    }
+
+    @Override // h59
+    public final boolean b() {
+        return this.b;
+    }
+
+    @Override // h59
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(h59.a, 3);
+        bundle.putBoolean(d, this.b);
+        bundle.putBoolean(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof mub)) {
+            return false;
         }
-        if (i == '&') {
-            bubVar.a(rwb.b);
-            return;
-        }
-        if (i == '<') {
-            bubVar.a(rwb.h);
-            return;
-        }
-        if (i == 65535) {
-            bubVar.g(new ttb());
-            return;
-        }
-        ik1Var.b();
-        int i2 = ik1Var.e;
-        int i3 = ik1Var.c;
-        char[] cArr = ik1Var.a;
-        while (true) {
-            int i4 = ik1Var.e;
-            if (i4 >= i3 || (c = cArr[i4]) == '&' || c == '<' || c == 0) {
-                break;
-            } else {
-                ik1Var.e = i4 + 1;
-            }
-        }
-        String str = "";
-        bubVar.h(str);
+        mub mubVar = (mub) obj;
+        return this.c == mubVar.c && this.b == mubVar.b;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
+    }
+
+    public mub(boolean z) {
+        this.b = true;
+        this.c = z;
     }
 }

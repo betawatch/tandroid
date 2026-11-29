@@ -1,49 +1,60 @@
 // default package
 
-import java.util.Calendar;
-import java.util.Locale;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ut7 {
-    public int a;
-    public int b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ut7 extends x06 implements us4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ au7 c;
 
-    public ut7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ut7(au7 au7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = au7Var;
     }
 
-    public static String a(int i) {
-        int i2 = i % 60;
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
-        ob6 D0 = ob6.D0();
-        if (D0.c == null) {
-            synchronized (D0) {
-                if (D0.c == null) {
-                    Locale locale = D0.y;
-                    if (locale == null) {
-                        locale = Locale.getDefault();
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r3v2 */
+    /* JADX WARN: Type inference failed for: r3v3 */
+    /* JADX WARN: Type inference failed for: r3v4, types: [java.lang.Object] */
+    @Override // us4
+    public final Object invoke() {
+        er4 er4Var;
+        byte b = this.b;
+        icc iccVar = icc.a;
+        au7 au7Var = this.c;
+        switch (b) {
+            case 0:
+                au7Var.a();
+                break;
+            case 1:
+                er4 er4Var2 = au7Var.c;
+                if (er4Var2 == null) {
+                    lt ltVar = au7Var.b;
+                    ListIterator listIterator = ltVar.listIterator(ltVar.c);
+                    while (true) {
+                        if (listIterator.hasPrevious()) {
+                            er4Var = listIterator.previous();
+                            if (((er4) er4Var).a) {
+                            }
+                        } else {
+                            er4Var = 0;
+                        }
                     }
-                    String language = locale.getLanguage();
-                    if (language == null) {
-                        language = "en";
-                    }
-                    String lowerCase = language.toLowerCase();
-                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
-                        locale = Locale.US;
-                    }
-                    boolean z = ob6.c0;
-                    D0.c = ob6.k(z ? "HH:mm" : "h:mm a", z ? "HH:mm" : "h:mm a", locale);
+                    er4Var2 = er4Var;
                 }
-            }
+                au7Var.c = null;
+                if (er4Var2 != null) {
+                    er4Var2.a();
+                    break;
+                }
+                break;
+            default:
+                au7Var.a();
+                break;
         }
-        String format = D0.c.format(calendar.getTime());
-        return i > 1440 ? ob6.a0(null, null, 2131752729, format) : format;
-    }
-
-    public final String toString() {
-        return a(this.a) + " - " + a(this.b);
+        return iccVar;
     }
 }

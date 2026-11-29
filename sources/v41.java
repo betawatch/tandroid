@@ -1,84 +1,496 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcelable;
+import android.util.ArrayMap;
+import android.util.Log;
+import androidx.core.graphics.drawable.IconCompat;
+import j$.util.Objects;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.AbstractCollection;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public class v41 {
-    public View a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public byte e;
-    public Runnable f;
-    public ValueAnimator g;
-    public final float h;
-    public boolean i;
-    public float j;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class v41 {
+    public static final ArrayMap a;
+    public static final ArrayMap b;
 
-    public v41(cx7 cx7Var) {
-        this.e = (byte) 0;
-        this.h = 1.0f;
-        this.a = cx7Var;
-        this.b = 1.5f;
-        this.c = 1.0f;
-        this.d = 2.0f;
+    static {
+        ArrayMap arrayMap = new ArrayMap();
+        arrayMap.put(Boolean.class, "bool");
+        arrayMap.put(Byte.class, "byte");
+        arrayMap.put(Short.class, "short");
+        arrayMap.put(Integer.class, "int");
+        arrayMap.put(Long.class, "long");
+        arrayMap.put(Double.class, "double");
+        arrayMap.put(Float.class, "float");
+        arrayMap.put(String.class, "string");
+        arrayMap.put(Parcelable.class, "parcelable");
+        arrayMap.put(Map.class, "map");
+        arrayMap.put(List.class, "list");
+        arrayMap.put(IconCompat.class, "image");
+        a = arrayMap;
+        ArrayMap arrayMap2 = new ArrayMap();
+        arrayMap2.put(0, "primitive");
+        arrayMap2.put(1, "iInterface");
+        arrayMap2.put(9, "iBinder");
+        arrayMap2.put(2, "map");
+        arrayMap2.put(3, "set");
+        arrayMap2.put(4, "list");
+        arrayMap2.put(5, "object");
+        arrayMap2.put(6, "image");
+        b = arrayMap2;
     }
 
-    public final float a(float f) {
-        return qd4.A(1.0f, this.j, f, 1.0f - f) * this.h;
-    }
-
-    public void b() {
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
+    public static void a(Bundle bundle, AbstractCollection abstractCollection, t41 t41Var) {
+        ArrayList parcelableArrayList = bundle.getParcelableArrayList("tag_value");
+        if (parcelableArrayList == null) {
+            throw new u41("Bundle is missing the collection", t41Var);
         }
-        Runnable runnable = this.f;
-        if (runnable != null) {
-            runnable.run();
+        int size = parcelableArrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = parcelableArrayList.get(i);
+            i++;
+            abstractCollection.add(f((Bundle) ((Parcelable) obj), t41Var));
         }
     }
 
-    public final void c(boolean z) {
-        if (this.i != z) {
-            this.i = z;
-            ValueAnimator valueAnimator = this.g;
-            this.g = null;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
+    public static Object b(Bundle bundle, t41 t41Var) {
+        String string = bundle.getString("tag_value");
+        if (string == null) {
+            throw new u41(te4.y("Missing enum name [", string, "]"), t41Var);
+        }
+        String string2 = bundle.getString("tag_class_name");
+        if (string2 == null) {
+            throw new u41(te4.y("Missing enum className [", string2, "]"), t41Var);
+        }
+        try {
+            return g(Class.forName(string2), "valueOf", t41Var).invoke(null, string);
+        } catch (ClassNotFoundException e) {
+            throw new u41(te4.y("Enum class [", string2, "] not found"), t41Var, e);
+        } catch (IllegalArgumentException e2) {
+            throw new u41(b10.j("Enum value [", string, "] does not exist in enum class [", string2, "]"), t41Var, e2);
+        } catch (ReflectiveOperationException e3) {
+            throw new u41(te4.y("Enum of class [", string2, "] missing valueOf method"), t41Var, e3);
+        }
+    }
+
+    public static Object c(Bundle bundle, t41 t41Var) {
+        IBinder binder = bundle.getBinder("tag_value");
+        if (binder == null) {
+            throw new u41("Bundle is missing the binder", t41Var);
+        }
+        String string = bundle.getString("tag_class_name");
+        if (string == null) {
+            throw new u41("Bundle is missing IInterface class name", t41Var);
+        }
+        try {
+            Object invoke = g(Class.forName(string), "asInterface", t41Var).invoke(null, binder);
+            if (invoke != null) {
+                return invoke;
             }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.j, z ? 1.0f : 0.0f);
-            this.g = ofFloat;
-            ofFloat.addUpdateListener(new g0(this, (byte) 22));
-            this.g.addListener(new z7((byte) 9, (Object) this, z));
-            boolean z2 = this.i;
-            ValueAnimator valueAnimator2 = this.g;
-            if (z2) {
-                valueAnimator2.setInterpolator(k43.f);
-                this.g.setDuration((long) (this.b * 60.0f));
-                this.g.setStartDelay(0L);
-            } else {
-                valueAnimator2.setInterpolator(new OvershootInterpolator(this.d));
-                this.g.setDuration((long) (this.c * 350.0f));
-                this.g.setStartDelay(this.e);
-            }
-            this.g.start();
+            throw new u41("Failed to get interface from binder", t41Var);
+        } catch (ClassNotFoundException e) {
+            throw new u41("Binder for unknown IInterface: ".concat(string), t41Var, e);
+        } catch (ReflectiveOperationException e2) {
+            throw new u41("Method to create IInterface from a Binder is not accessible for interface: ".concat(string), t41Var, e2);
         }
     }
 
-    public v41(View view, float f, float f2) {
-        this.e = (byte) 0;
-        this.h = 1.0f;
-        this.a = view;
-        this.c = f;
-        this.b = f;
-        this.d = f2;
+    public static HashMap d(Bundle bundle, t41 t41Var) {
+        ArrayList parcelableArrayList = bundle.getParcelableArrayList("tag_value");
+        if (parcelableArrayList == null) {
+            throw new u41("Bundle is missing the map", t41Var);
+        }
+        HashMap hashMap = new HashMap();
+        int size = parcelableArrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = parcelableArrayList.get(i);
+            i++;
+            Bundle bundle2 = (Bundle) ((Parcelable) obj);
+            Bundle bundle3 = bundle2.getBundle("tag_1");
+            Bundle bundle4 = bundle2.getBundle("tag_2");
+            if (bundle3 == null) {
+                throw new u41("Bundle is missing key", t41Var);
+            }
+            hashMap.put(f(bundle3, t41Var), bundle4 == null ? null : f(bundle4, t41Var));
+        }
+        return hashMap;
     }
 
-    public v41(View view) {
-        this(view, 1.0f, 5.0f);
+    public static Object e(Bundle bundle, t41 t41Var) {
+        String string = bundle.getString("tag_class_name");
+        if (string == null) {
+            throw new u41("Bundle is missing the class name", t41Var);
+        }
+        try {
+            Class<?> cls = Class.forName(string);
+            Constructor<?> declaredConstructor = cls.getDeclaredConstructor(null);
+            declaredConstructor.setAccessible(true);
+            Object newInstance = declaredConstructor.newInstance(null);
+            ArrayList h = h(cls);
+            int size = h.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = h.get(i);
+                i++;
+                Field field = (Field) obj;
+                field.setAccessible(true);
+                String str = field.getDeclaringClass().getName() + field.getName();
+                Object obj2 = bundle.get(str);
+                if (obj2 == null) {
+                    obj2 = bundle.get(str.replaceAll("androidx.core.graphics.drawable.IconCompat", "androidx.core.graphics.drawable.IconCompat"));
+                }
+                if (obj2 instanceof Bundle) {
+                    field.set(newInstance, f((Bundle) obj2, t41Var));
+                } else if (obj2 == null && Log.isLoggable("CarApp.Bun", 3)) {
+                    Log.d("CarApp.Bun", "Value is null for field: " + field);
+                }
+            }
+            return newInstance;
+        } catch (ClassNotFoundException e) {
+            throw new u41("Object for unknown class: ".concat(string), t41Var, e);
+        } catch (IllegalArgumentException e2) {
+            throw new u41("Failed to deserialize class: ".concat(string), t41Var, e2);
+        } catch (NoSuchMethodException e3) {
+            throw new u41("Object missing no args constructor: ".concat(string), t41Var, e3);
+        } catch (ReflectiveOperationException e4) {
+            throw new u41("Constructor or field is not accessible: ".concat(string), t41Var, e4);
+        }
+    }
+
+    public static Object f(Bundle bundle, t41 t41Var) {
+        Object obj;
+        AbstractCollection hashSet;
+        ClassLoader classLoader = v41.class.getClassLoader();
+        Objects.requireNonNull(classLoader);
+        bundle.setClassLoader(classLoader);
+        int i = bundle.getInt("tag_class_type");
+        String str = (String) b.get(Integer.valueOf(bundle.getInt("tag_class_type")));
+        if (str == null) {
+            str = "unknown";
+        }
+        t41 t41Var2 = new t41(bundle, str, t41Var.b);
+        try {
+            switch (i) {
+                case 0:
+                    obj = bundle.get("tag_value");
+                    if (obj == null) {
+                        throw new u41("Bundle is missing the primitive value", t41Var2);
+                    }
+                    t41Var2.close();
+                    return obj;
+                case 1:
+                    obj = c(bundle, t41Var2);
+                    t41Var2.close();
+                    return obj;
+                case 2:
+                    obj = d(bundle, t41Var2);
+                    t41Var2.close();
+                    return obj;
+                case 3:
+                    hashSet = new HashSet();
+                    a(bundle, hashSet, t41Var2);
+                    t41Var2.close();
+                    return hashSet;
+                case 4:
+                    hashSet = new ArrayList();
+                    a(bundle, hashSet, t41Var2);
+                    t41Var2.close();
+                    return hashSet;
+                case 5:
+                    obj = e(bundle, t41Var2);
+                    t41Var2.close();
+                    return obj;
+                case 6:
+                    Bundle bundle2 = bundle.getBundle("tag_value");
+                    if (bundle2 == null) {
+                        throw new u41("IconCompat bundle is null", t41Var2);
+                    }
+                    obj = IconCompat.a(bundle2);
+                    if (obj == null) {
+                        throw new u41("Failed to create IconCompat from bundle", t41Var2);
+                    }
+                    t41Var2.close();
+                    return obj;
+                case 7:
+                    obj = b(bundle, t41Var2);
+                    t41Var2.close();
+                    return obj;
+                case 8:
+                    String string = bundle.getString("tag_value");
+                    if (string == null) {
+                        throw new u41("Class is missing the class name", t41Var2);
+                    }
+                    try {
+                        obj = Class.forName(string);
+                        t41Var2.close();
+                        return obj;
+                    } catch (ClassNotFoundException e) {
+                        throw new u41("Class name is unknown: ".concat(string), t41Var2, e);
+                    }
+                case 9:
+                    obj = bundle.getBinder("tag_value");
+                    if (obj == null) {
+                        throw new u41("Bundle is missing the binder", t41Var2);
+                    }
+                    t41Var2.close();
+                    return obj;
+                case 10:
+                    obj = k98.a(bundle);
+                    t41Var2.close();
+                    return obj;
+                default:
+                    throw new u41("Unsupported class type in bundle: " + i, t41Var2);
+            }
+        } catch (Throwable th) {
+            try {
+                t41Var2.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
+    }
+
+    public static Method g(Class cls, String str, t41 t41Var) {
+        if (cls == null || cls == Object.class) {
+            throw new u41("No method " + str + " in class " + cls, t41Var);
+        }
+        for (Method method : cls.getDeclaredMethods()) {
+            if (method.getName().equals(str)) {
+                method.setAccessible(true);
+                return method;
+            }
+        }
+        return g(cls.getSuperclass(), str, t41Var);
+    }
+
+    public static ArrayList h(Class cls) {
+        ArrayList arrayList = new ArrayList();
+        if (cls != null && cls != Object.class) {
+            for (Field field : cls.getDeclaredFields()) {
+                if (!Modifier.isStatic(field.getModifiers())) {
+                    arrayList.add(field);
+                }
+            }
+            arrayList.addAll(h(cls.getSuperclass()));
+        }
+        return arrayList;
+    }
+
+    public static String i(Class cls) {
+        String str = (String) a.get(cls);
+        return str == null ? List.class.isAssignableFrom(cls) ? "<List>" : Map.class.isAssignableFrom(cls) ? "<Map>" : Set.class.isAssignableFrom(cls) ? "<Set>" : cls.getSimpleName() : str;
+    }
+
+    public static Bundle j(Collection collection, t41 t41Var) {
+        Bundle bundle = new Bundle(2);
+        ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+        Iterator it = collection.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            arrayList.add(o(it.next(), "<item " + i + ">", t41Var));
+            i++;
+        }
+        bundle.putParcelableArrayList("tag_value", arrayList);
+        return bundle;
+    }
+
+    public static Bundle k(Object obj, t41 t41Var) {
+        Bundle bundle = new Bundle(3);
+        bundle.putInt("tag_class_type", 7);
+        try {
+            bundle.putString("tag_value", (String) g(obj.getClass(), "name", t41Var).invoke(obj, null));
+            bundle.putString("tag_class_name", obj.getClass().getName());
+            return bundle;
+        } catch (ReflectiveOperationException e) {
+            throw new u41("Enum missing name method", t41Var, e);
+        }
+    }
+
+    public static Bundle l(Map map, t41 t41Var) {
+        Bundle bundle = new Bundle(2);
+        ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+        int i = 0;
+        for (Map.Entry entry : map.entrySet()) {
+            Bundle bundle2 = new Bundle(2);
+            bundle2.putBundle("tag_1", o(entry.getKey(), "<key " + i + ">", t41Var));
+            if (entry.getValue() != null) {
+                bundle2.putBundle("tag_2", o(entry.getValue(), "<value " + i + ">", t41Var));
+            }
+            i++;
+            arrayList.add(bundle2);
+        }
+        bundle.putInt("tag_class_type", 2);
+        bundle.putParcelableArrayList("tag_value", arrayList);
+        return bundle;
+    }
+
+    public static Bundle m(Object obj, t41 t41Var) {
+        String name = obj.getClass().getName();
+        try {
+            obj.getClass().getDeclaredConstructor(null);
+            ArrayList h = h(obj.getClass());
+            Bundle bundle = new Bundle(h.size() + 2);
+            bundle.putInt("tag_class_type", 5);
+            bundle.putString("tag_class_name", name);
+            int size = h.size();
+            int i = 0;
+            while (i < size) {
+                Object obj2 = h.get(i);
+                i++;
+                Field field = (Field) obj2;
+                field.setAccessible(true);
+                String i2 = b10.i(field.getDeclaringClass().getName(), field.getName());
+                try {
+                    Object obj3 = field.get(obj);
+                    if (obj3 != null) {
+                        bundle.putParcelable(i2, o(obj3, field.getName(), t41Var));
+                    }
+                } catch (IllegalAccessException e) {
+                    throw new u41("Field is not accessible: ".concat(i2), t41Var, e);
+                }
+            }
+            return bundle;
+        } catch (NoSuchMethodException e2) {
+            throw new u41("Class to deserialize is missing a no args constructor: ".concat(name), t41Var, e2);
+        }
+    }
+
+    public static Bundle n(Object obj, t41 t41Var) {
+        Bundle bundle = new Bundle(2);
+        bundle.putInt("tag_class_type", 0);
+        if (obj instanceof Boolean) {
+            bundle.putBoolean("tag_value", ((Boolean) obj).booleanValue());
+            return bundle;
+        }
+        if (obj instanceof Byte) {
+            bundle.putByte("tag_value", ((Byte) obj).byteValue());
+            return bundle;
+        }
+        if (obj instanceof Character) {
+            bundle.putChar("tag_value", ((Character) obj).charValue());
+            return bundle;
+        }
+        if (obj instanceof Short) {
+            bundle.putShort("tag_value", ((Short) obj).shortValue());
+            return bundle;
+        }
+        if (obj instanceof Integer) {
+            bundle.putInt("tag_value", ((Integer) obj).intValue());
+            return bundle;
+        }
+        if (obj instanceof Long) {
+            bundle.putLong("tag_value", ((Long) obj).longValue());
+            return bundle;
+        }
+        if (obj instanceof Double) {
+            bundle.putDouble("tag_value", ((Double) obj).doubleValue());
+            return bundle;
+        }
+        if (obj instanceof Float) {
+            bundle.putFloat("tag_value", ((Float) obj).floatValue());
+            return bundle;
+        }
+        if (obj instanceof String) {
+            bundle.putString("tag_value", (String) obj);
+            return bundle;
+        }
+        if (!(obj instanceof Parcelable)) {
+            throw new u41("Unsupported primitive type: ".concat(obj.getClass().getName()), t41Var);
+        }
+        bundle.putParcelable("tag_value", (Parcelable) obj);
+        return bundle;
+    }
+
+    public static Bundle o(Object obj, String str, t41 t41Var) {
+        Bundle n;
+        Bundle bundle;
+        ArrayDeque arrayDeque = t41Var.b;
+        if (obj != null) {
+            Iterator it = arrayDeque.iterator();
+            while (it.hasNext()) {
+                if (((s41) it.next()).a == obj) {
+                    throw new r41("Found cycle while bundling type ".concat(obj.getClass().getSimpleName()), t41Var);
+                }
+            }
+        }
+        t41 t41Var2 = new t41(obj, str, arrayDeque);
+        try {
+            if (obj == null) {
+                throw new u41("Bundling of null object is not supported", t41Var2);
+            }
+            if (!(obj instanceof IconCompat)) {
+                if ((obj instanceof Boolean) || (obj instanceof Byte) || (obj instanceof Character) || (obj instanceof Short) || (obj instanceof Integer) || (obj instanceof Long) || (obj instanceof Double) || (obj instanceof Float) || (obj instanceof String) || (obj instanceof Parcelable)) {
+                    n = n(obj, t41Var2);
+                } else if (obj instanceof IInterface) {
+                    IInterface iInterface = (IInterface) obj;
+                    bundle = new Bundle(3);
+                    String name = iInterface.getClass().getName();
+                    bundle.putInt("tag_class_type", 1);
+                    bundle.putBinder("tag_value", iInterface.asBinder());
+                    bundle.putString("tag_class_name", name);
+                } else if (obj instanceof IBinder) {
+                    bundle = new Bundle(2);
+                    bundle.putInt("tag_class_type", 9);
+                    bundle.putBinder("tag_value", (IBinder) obj);
+                } else if (obj instanceof Map) {
+                    n = l((Map) obj, t41Var2);
+                } else if (obj instanceof List) {
+                    n = j((List) obj, t41Var2);
+                    n.putInt("tag_class_type", 4);
+                } else if (obj instanceof Set) {
+                    n = j((Set) obj, t41Var2);
+                    n.putInt("tag_class_type", 3);
+                } else if (obj.getClass().isEnum()) {
+                    n = k(obj, t41Var2);
+                } else if (obj instanceof Class) {
+                    bundle = new Bundle(2);
+                    bundle.putInt("tag_class_type", 8);
+                    bundle.putString("tag_value", ((Class) obj).getName());
+                } else {
+                    if (obj.getClass().isArray()) {
+                        throw new u41("Object serializing contains an array, use a list or a set instead", t41Var2);
+                    }
+                    if (obj instanceof k98) {
+                        n = ((k98) obj).b();
+                        n.putInt("tag_class_type", 10);
+                    } else {
+                        n = m(obj, t41Var2);
+                    }
+                }
+                t41Var2.close();
+                return n;
+            }
+            bundle = new Bundle(2);
+            bundle.putInt("tag_class_type", 6);
+            bundle.putBundle("tag_value", ((IconCompat) obj).l());
+            t41Var2.close();
+            return bundle;
+        } catch (Throwable th) {
+            try {
+                t41Var2.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
     }
 }

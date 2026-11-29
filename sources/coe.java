@@ -1,311 +1,233 @@
 // default package
 
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class coe {
-    public static final Logger e = Logger.getLogger(coe.class.getName());
-    public static final boolean f = a5f.e;
-    public g9d a;
-    public final byte[] b;
-    public final int c;
-    public int d;
+public abstract class coe {
+    public static final /* synthetic */ int a = 0;
 
-    public coe(int i, byte[] bArr) {
-        if (((bArr.length - i) | i) < 0) {
-            throw new IllegalArgumentException(String.format("Array range is invalid. Buffer.length=%d, offset=%d, length=%d", Integer.valueOf(bArr.length), 0, Integer.valueOf(i)));
+    static {
+        if (nne.e && nne.d) {
+            int i = e0e.a;
         }
-        this.b = bArr;
-        this.d = 0;
-        this.c = i;
     }
 
-    public static int f(String str) {
-        int length;
-        try {
-            length = h5f.a(str);
-        } catch (q5f unused) {
-            length = str.getBytes(xse.a).length;
+    public static /* bridge */ /* synthetic */ int a(byte[] bArr, int i, int i2) {
+        int i3;
+        int i4 = i2 - i;
+        int i5 = bArr[i - 1];
+        if (i4 == 0) {
+            if (i5 <= -12) {
+                return i5;
+            }
+            return -1;
         }
-        return t(length) + length;
-    }
-
-    public static int h(int i, hie hieVar, o1f o1fVar) {
-        int t = t(i << 3) << 1;
-        int c = hieVar.c();
-        if (c == -1) {
-            c = o1fVar.zzb(hieVar);
-            hieVar.b(c);
-        }
-        return t + c;
-    }
-
-    public static int i(int i, jne jneVar) {
-        int t = t(i << 3);
-        int i2 = jneVar.i();
-        return xnb.A(i2, i2, t);
-    }
-
-    public static int m(int i) {
-        return t(i << 3);
-    }
-
-    public static int n(int i, long j) {
-        return o(j) + t(i << 3);
-    }
-
-    public static int o(long j) {
-        int i;
-        if (((-128) & j) == 0) {
-            return 1;
-        }
-        if (j < 0) {
-            return 10;
-        }
-        if (((-34359738368L) & j) != 0) {
-            j >>>= 28;
-            i = 6;
+        if (i4 == 1) {
+            int i6 = bArr[i];
+            if (i5 > -12 || i6 > -65) {
+                return -1;
+            }
+            i3 = i6 << 8;
         } else {
-            i = 2;
-        }
-        if (((-2097152) & j) != 0) {
-            i += 2;
-            j >>>= 14;
-        }
-        return (j & (-16384)) != 0 ? i + 1 : i;
-    }
-
-    public static int p(int i) {
-        if (i >= 0) {
-            return t(i);
-        }
-        return 10;
-    }
-
-    public static int q(int i, long j) {
-        return o((j << 1) ^ (j >> 63)) + t(i << 3);
-    }
-
-    public static int r(int i) {
-        return t(i << 3) + 8;
-    }
-
-    public static int s(int i, int i2) {
-        return t(i2) + t(i << 3);
-    }
-
-    public static int t(int i) {
-        if ((i & (-128)) == 0) {
-            return 1;
-        }
-        if ((i & (-16384)) == 0) {
-            return 2;
-        }
-        if (((-2097152) & i) == 0) {
-            return 3;
-        }
-        return (i & (-268435456)) == 0 ? 4 : 5;
-    }
-
-    public static int u(int i, int i2) {
-        return t((i2 << 1) ^ (i2 >> 31)) + t(i << 3);
-    }
-
-    public static int v(int i) {
-        return t(i << 3) + 4;
-    }
-
-    public final void a(byte b) {
-        try {
-            byte[] bArr = this.b;
-            int i = this.d;
-            this.d = i + 1;
-            bArr[i] = b;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new doe(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-        }
-    }
-
-    public final void b(int i) {
-        if (i >= 0) {
-            g(i);
-        } else {
-            d(i);
-        }
-    }
-
-    public final void c(int i, int i2) {
-        g((i << 3) | i2);
-    }
-
-    public final void d(long j) {
-        boolean z = f;
-        byte[] bArr = this.b;
-        if (!z || e() < 10) {
-            while (true) {
-                long j2 = j & (-128);
-                try {
-                    int i = this.d;
-                    if (j2 == 0) {
-                        this.d = i + 1;
-                        bArr[i] = (byte) j;
-                        return;
-                    } else {
-                        this.d = i + 1;
-                        bArr[i] = (byte) ((((int) j) & jn7.K1) | 128);
-                        j >>>= 7;
-                    }
-                } catch (IndexOutOfBoundsException e2) {
-                    throw new doe(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-                }
+            if (i4 != 2) {
+                no5.f();
+                return 0;
             }
-        } else {
-            while (true) {
-                long j3 = j & (-128);
-                int i2 = this.d;
-                if (j3 == 0) {
-                    this.d = i2 + 1;
-                    a5f.e(bArr, i2, (byte) j);
-                    return;
-                } else {
-                    this.d = i2 + 1;
-                    a5f.e(bArr, i2, (byte) ((((int) j) & jn7.K1) | 128));
-                    j >>>= 7;
-                }
+            int i7 = bArr[i];
+            int i8 = bArr[i + 1];
+            if (i5 > -12 || i7 > -65 || i8 > -65) {
+                return -1;
             }
+            i3 = i8 << 16;
+            i5 ^= i7 << 8;
         }
+        return i5 ^ i3;
     }
 
-    public final int e() {
-        return this.c - this.d;
-    }
-
-    public final void g(int i) {
-        boolean z = f;
-        byte[] bArr = this.b;
-        if (z && !aje.a() && e() >= 5) {
-            int i2 = i & (-128);
-            int i3 = this.d;
-            if (i2 == 0) {
-                this.d = i3 + 1;
-                a5f.e(bArr, i3, (byte) i);
-                return;
-            }
-            this.d = i3 + 1;
-            a5f.e(bArr, i3, (byte) (i | 128));
-            int i4 = i >>> 7;
-            int i5 = i4 & (-128);
-            int i6 = this.d;
-            if (i5 == 0) {
-                this.d = i6 + 1;
-                a5f.e(bArr, i6, (byte) i4);
-                return;
-            }
-            this.d = i6 + 1;
-            a5f.e(bArr, i6, (byte) (i4 | 128));
-            int i7 = i >>> 14;
-            int i8 = i7 & (-128);
-            int i9 = this.d;
-            if (i8 == 0) {
-                this.d = i9 + 1;
-                a5f.e(bArr, i9, (byte) i7);
-                return;
-            }
-            this.d = i9 + 1;
-            a5f.e(bArr, i9, (byte) (i7 | 128));
-            int i10 = i >>> 21;
-            int i11 = i10 & (-128);
-            int i12 = this.d;
-            if (i11 == 0) {
-                this.d = i12 + 1;
-                a5f.e(bArr, i12, (byte) i10);
-                return;
-            }
-            this.d = i12 + 1;
-            a5f.e(bArr, i12, (byte) (i10 | 128));
-            int i13 = this.d;
-            this.d = i13 + 1;
-            a5f.e(bArr, i13, (byte) (i >>> 28));
-            return;
-        }
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x001f, code lost:
+    
+        return r11 + r0;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int b(String str, byte[] bArr, int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        char charAt;
+        int length = str.length();
+        int i6 = 0;
         while (true) {
-            int i14 = i & (-128);
-            try {
-                int i15 = this.d;
-                if (i14 == 0) {
-                    this.d = i15 + 1;
-                    bArr[i15] = (byte) i;
-                    return;
-                } else {
-                    this.d = i15 + 1;
-                    bArr[i15] = (byte) ((i & jn7.K1) | 128);
-                    i >>>= 7;
+            i3 = i + i2;
+            if (i6 >= length || (i5 = i6 + i) >= i3 || (charAt = str.charAt(i6)) >= 128) {
+                break;
+            }
+            bArr[i5] = (byte) charAt;
+            i6++;
+        }
+        int i7 = i + i6;
+        while (i6 < length) {
+            char charAt2 = str.charAt(i6);
+            if (charAt2 < 128 && i7 < i3) {
+                bArr[i7] = (byte) charAt2;
+                i7++;
+            } else if (charAt2 < 2048 && i7 <= i3 - 2) {
+                bArr[i7] = (byte) ((charAt2 >>> 6) | 960);
+                bArr[i7 + 1] = (byte) ((charAt2 & '?') | 128);
+                i7 += 2;
+            } else {
+                if ((charAt2 >= 55296 && charAt2 <= 57343) || i7 > i3 - 3) {
+                    if (i7 > i3 - 4) {
+                        if (charAt2 >= 55296 && charAt2 <= 57343 && ((i4 = i6 + 1) == str.length() || !Character.isSurrogatePair(charAt2, str.charAt(i4)))) {
+                            throw new xne(i6, length);
+                        }
+                        w3d.m(charAt2, i7);
+                        return 0;
+                    }
+                    int i8 = i6 + 1;
+                    if (i8 != str.length()) {
+                        char charAt3 = str.charAt(i8);
+                        if (Character.isSurrogatePair(charAt2, charAt3)) {
+                            int i9 = i7 + 3;
+                            int codePoint = Character.toCodePoint(charAt2, charAt3);
+                            bArr[i7] = (byte) ((codePoint >>> 18) | op7.O3);
+                            bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
+                            bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
+                            i7 += 4;
+                            bArr[i9] = (byte) ((codePoint & 63) | 128);
+                            i6 = i8;
+                        } else {
+                            i6 = i8;
+                        }
+                    }
+                    throw new xne(i6 - 1, length);
                 }
-            } catch (IndexOutOfBoundsException e2) {
-                throw new doe(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+                bArr[i7] = (byte) ((charAt2 >>> '\f') | 480);
+                bArr[i7 + 1] = (byte) (((charAt2 >>> 6) & 63) | 128);
+                bArr[i7 + 2] = (byte) ((charAt2 & '?') | 128);
+                i7 += 3;
+            }
+            i6++;
+        }
+        return i7;
+    }
+
+    public static int c(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
+        }
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
+            }
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
+            } else {
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (charAt2 >= 55296 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) < 65536) {
+                                throw new xne(i, length2);
+                            }
+                            i++;
+                        }
+                    }
+                    i++;
+                }
+                i2 += i3;
             }
         }
+        if (i2 >= length) {
+            return i2;
+        }
+        w3d.i(i2 + 4294967296L);
+        return 0;
     }
 
-    public final void j(long j) {
-        try {
-            byte[] bArr = this.b;
-            int i = this.d;
-            int i2 = i + 1;
-            this.d = i2;
-            bArr[i] = (byte) j;
-            int i3 = i + 2;
-            this.d = i3;
-            bArr[i2] = (byte) (j >> 8);
-            int i4 = i + 3;
-            this.d = i4;
-            bArr[i3] = (byte) (j >> 16);
-            int i5 = i + 4;
-            this.d = i5;
-            bArr[i4] = (byte) (j >> 24);
-            int i6 = i + 5;
-            this.d = i6;
-            bArr[i5] = (byte) (j >> 32);
-            int i7 = i + 6;
-            this.d = i7;
-            bArr[i6] = (byte) (j >> 40);
-            int i8 = i + 7;
-            this.d = i8;
-            bArr[i7] = (byte) (j >> 48);
-            this.d = i + 8;
-            bArr[i8] = (byte) (j >> 56);
-        } catch (IndexOutOfBoundsException e2) {
-            throw new doe(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+    /* JADX WARN: Removed duplicated region for block: B:43:0x0074 A[ORIG_RETURN, RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0070 A[ORIG_RETURN, RETURN] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean d(int i, int i2, byte[] bArr) {
+        while (i < i2) {
+            if (bArr[i] < 0) {
+                while (i < i2) {
+                    int i3 = i + 1;
+                    int i4 = bArr[i];
+                    if (i4 >= 0) {
+                        i = i3;
+                    } else if (i4 < -32) {
+                        if (i3 >= i2) {
+                            return i4 == 0;
+                        }
+                        if (i4 < -62) {
+                            return false;
+                        }
+                        i += 2;
+                        if (bArr[i3] > 65471) {
+                            return false;
+                        }
+                    } else if (i4 < -16) {
+                        if (i3 >= i2 - 1) {
+                            i4 = a(bArr, i3, i2);
+                            if (i4 == 0) {
+                            }
+                        } else {
+                            int i5 = i + 2;
+                            char c = bArr[i3];
+                            if (c > 65471) {
+                                return false;
+                            }
+                            if (i4 == -32 && c < 65440) {
+                                return false;
+                            }
+                            if (i4 == -19 && c >= 65440) {
+                                return false;
+                            }
+                            i += 3;
+                            if (bArr[i5] > 65471) {
+                                return false;
+                            }
+                        }
+                    } else if (i3 >= i2 - 2) {
+                        i4 = a(bArr, i3, i2);
+                        if (i4 == 0) {
+                        }
+                    } else {
+                        int i6 = i + 2;
+                        int i7 = bArr[i3];
+                        if (i7 > -65) {
+                            return false;
+                        }
+                        if ((((i7 + op7.w1) + (i4 << 28)) >> 30) != 0) {
+                            return false;
+                        }
+                        int i8 = i + 3;
+                        if (bArr[i6] > 65471) {
+                            return false;
+                        }
+                        i += 4;
+                        if (bArr[i8] > 65471) {
+                            return false;
+                        }
+                    }
+                }
+                return true;
+            }
+            i++;
         }
-    }
-
-    public final void k(byte[] bArr, int i, int i2) {
-        try {
-            System.arraycopy(bArr, i, this.b, this.d, i2);
-            this.d += i2;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new doe(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), Integer.valueOf(i2)), e2);
-        }
-    }
-
-    public final void l(int i) {
-        try {
-            byte[] bArr = this.b;
-            int i2 = this.d;
-            int i3 = i2 + 1;
-            this.d = i3;
-            bArr[i2] = (byte) i;
-            int i4 = i2 + 2;
-            this.d = i4;
-            bArr[i3] = (byte) (i >> 8);
-            int i5 = i2 + 3;
-            this.d = i5;
-            bArr[i4] = (byte) (i >> 16);
-            this.d = i2 + 4;
-            bArr[i5] = (byte) (i >>> 24);
-        } catch (IndexOutOfBoundsException e2) {
-            throw new doe(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-        }
+        return true;
     }
 }

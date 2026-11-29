@@ -1,86 +1,14 @@
 // default package
 
-import java.nio.charset.Charset;
-import org.webrtc.JniCommon;
-import org.webrtc.NativeLifecycleLock;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class uy2 implements NativeLifecycleLock.NativeDisposer, y2c, b86 {
-    public final /* synthetic */ byte a;
+public final class uy2 implements ry2 {
+    public final ws4 a;
+    public final ry2 b;
 
-    @Override // y2c
-    public final Object apply(Object obj) {
-        p83.b.getClass();
-        return e03.a.O((c03) obj).getBytes(Charset.forName("UTF-8"));
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        JniCommon.nativeReleaseRef(j);
-    }
-
-    @Override // b86
-    public final void invoke(Object obj) {
-        vj vjVar = (vj) obj;
-        switch (this.a) {
-            case 15:
-                vjVar.getClass();
-                break;
-            case 16:
-                vjVar.getClass();
-                break;
-            case 17:
-                vjVar.getClass();
-                break;
-            case 18:
-                vjVar.getClass();
-                break;
-            case 19:
-                vjVar.getClass();
-                break;
-            case 20:
-                vjVar.getClass();
-                break;
-            case 21:
-                vjVar.getClass();
-                break;
-            case 22:
-                vjVar.getClass();
-                break;
-            case 23:
-                vjVar.getClass();
-                break;
-            case 24:
-                vjVar.getClass();
-                break;
-            case 25:
-                vjVar.getClass();
-                break;
-            case 26:
-                vjVar.getClass();
-                break;
-            case 27:
-                vjVar.getClass();
-                break;
-            case 28:
-                vjVar.getClass();
-                break;
-            default:
-                vjVar.getClass();
-                break;
-        }
-    }
-
-    public /* synthetic */ uy2(uj ujVar, int i, byte b) {
-        this.a = b;
-    }
-
-    public /* synthetic */ uy2(byte b) {
-        this.a = b;
-    }
-
-    public /* synthetic */ uy2(uj ujVar, String str, long j, long j2) {
-        this.a = (byte) 21;
+    public uy2(ry2 ry2Var, ws4 ws4Var) {
+        ry2Var.getClass();
+        this.a = ws4Var;
+        this.b = ry2Var instanceof uy2 ? ((uy2) ry2Var).b : ry2Var;
     }
 }

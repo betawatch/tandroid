@@ -1,29 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class hj9 extends a8c {
-    public static final /* synthetic */ int b = 0;
+public final class hj9 implements l42 {
+    public final /* synthetic */ o22 a;
+    public final /* synthetic */ qj9 b;
 
-    static {
-        a8c.h(new hj9());
+    public hj9(qj9 qj9Var, o22 o22Var) {
+        this.b = qj9Var;
+        this.a = o22Var;
     }
 
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        ((ij9) view).g((mk0) b8cVar.H, (vh9) b8cVar.I);
+    @Override // l42
+    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        boolean isEmpty = arrayList.isEmpty();
+        qj9 qj9Var = this.b;
+        if (!isEmpty) {
+            qj9Var.Q.Z1((String) arrayList.get(0));
+        } else if (!arrayList3.isEmpty()) {
+            hl9 hl9Var = qj9Var.Q;
+            s67 s67Var = (s67) arrayList3.get(0);
+            hl9Var.getClass();
+            if (s67Var != null && s67Var.F0() != null) {
+                TLRPC.Document F0 = s67Var.F0();
+                TLRPC.Message message = s67Var.k;
+                hl9Var.a2(F0, message != null ? message.attachPath : null);
+            }
+        }
+        this.a.a(true);
     }
 
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new ij9(context, vnbVar);
+    @Override // l42
+    public final void y() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.b.startActivityForResult(intent, 21);
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
     }
 
-    @Override // a8c
-    public final boolean f() {
-        return false;
+    @Override // l42
+    public final void S() {
+    }
+
+    @Override // l42
+    public final void m(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

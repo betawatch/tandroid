@@ -1,184 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.os.Build;
-import android.util.Log;
-import android.view.InflateException;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class sfb {
-    public CharSequence A;
-    public CharSequence B;
-    public final /* synthetic */ tfb E;
-    public final Menu a;
-    public boolean h;
-    public int i;
-    public int j;
-    public CharSequence k;
-    public CharSequence l;
-    public int m;
-    public char n;
-    public int o;
-    public char p;
-    public int q;
-    public int r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public int v;
-    public int w;
-    public String x;
-    public String y;
-    public k27 z;
-    public ColorStateList C = null;
-    public PorterDuff.Mode D = null;
-    public int b = 0;
-    public int c = 0;
-    public int d = 0;
-    public int e = 0;
-    public boolean f = true;
-    public boolean g = true;
+public final class sfb implements Comparable, Parcelable {
+    public static final Parcelable.Creator<sfb> CREATOR = new jz6((byte) 20);
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public sfb(tfb tfbVar, Menu menu) {
-        this.E = tfbVar;
-        this.a = menu;
+    static {
+        String str = ifc.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    public final Object a(String str, Class[] clsArr, Object[] objArr) {
-        try {
-            Constructor<?> constructor = Class.forName(str, false, this.E.c.getClassLoader()).getConstructor(clsArr);
-            constructor.setAccessible(true);
-            return constructor.newInstance(objArr);
-        } catch (Exception e) {
-            Log.w("SupportMenuInflater", "Cannot instantiate class: " + str, e);
-            return null;
-        }
+    public sfb(Parcel parcel) {
+        this.a = parcel.readInt();
+        this.b = parcel.readInt();
+        this.c = parcel.readInt();
     }
 
-    public final void b(MenuItem menuItem) {
-        tfb tfbVar = this.E;
-        Context context = tfbVar.c;
-        boolean z = false;
-        menuItem.setChecked(this.s).setVisible(this.t).setEnabled(this.u).setCheckable(this.r >= 1).setTitleCondensed(this.l).setIcon(this.m);
-        int i = this.v;
-        if (i >= 0) {
-            menuItem.setShowAsAction(i);
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        sfb sfbVar = (sfb) obj;
+        int i = this.a - sfbVar.a;
+        return (i == 0 && (i = this.b - sfbVar.b) == 0) ? this.c - sfbVar.c : i;
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (this.y != null) {
-            if (context.isRestricted()) {
-                grb.i("The android:onClick attribute cannot be used within a restricted context");
-                return;
-            }
-            Object obj = tfbVar.d;
-            if (obj == null) {
-                obj = tfb.a(context);
-                tfbVar.d = obj;
-            }
-            String str = this.y;
-            rfb rfbVar = new rfb();
-            rfbVar.b = obj;
-            Class<?> cls = obj.getClass();
-            try {
-                rfbVar.c = cls.getMethod(str, rfb.d);
-                menuItem.setOnMenuItemClickListener(rfbVar);
-            } catch (Exception e) {
-                StringBuilder p = ik8.p("Couldn't resolve menu item onClick handler ", str, " in class ");
-                p.append(cls.getName());
-                InflateException inflateException = new InflateException(p.toString());
-                inflateException.initCause(e);
-                throw inflateException;
+        if (obj != null && sfb.class == obj.getClass()) {
+            sfb sfbVar = (sfb) obj;
+            if (this.a == sfbVar.a && this.b == sfbVar.b && this.c == sfbVar.c) {
+                return true;
             }
         }
-        if (this.r >= 2) {
-            if (menuItem instanceof j27) {
-                j27 j27Var = (j27) menuItem;
-                j27Var.x = (j27Var.x & (-5)) | 4;
-            } else if (menuItem instanceof n27) {
-                n27 n27Var = (n27) menuItem;
-                ufb ufbVar = n27Var.c;
-                try {
-                    Method method = n27Var.d;
-                    if (method == null) {
-                        method = ufbVar.getClass().getDeclaredMethod("setExclusiveCheckable", Boolean.TYPE);
-                        n27Var.d = method;
-                    }
-                    method.invoke(ufbVar, Boolean.TRUE);
-                } catch (Exception e2) {
-                    Log.w("MenuItemWrapper", "Error while calling setExclusiveCheckable", e2);
-                }
-            }
-        }
-        String str2 = this.x;
-        if (str2 != null) {
-            menuItem.setActionView((View) a(str2, tfb.e, tfbVar.a));
-            z = true;
-        }
-        int i2 = this.w;
-        if (i2 > 0) {
-            if (z) {
-                Log.w("SupportMenuInflater", "Ignoring attribute 'itemActionViewLayout'. Action view already specified.");
-            } else {
-                menuItem.setActionView(i2);
-            }
-        }
-        k27 k27Var = this.z;
-        if (k27Var != null) {
-            if (menuItem instanceof ufb) {
-                ((ufb) menuItem).a(k27Var);
-            } else {
-                Log.w("MenuItemCompat", "setActionProvider: item does not implement SupportMenuItem; ignoring");
-            }
-        }
-        CharSequence charSequence = this.A;
-        boolean z2 = menuItem instanceof ufb;
-        if (z2) {
-            ((ufb) menuItem).setContentDescription(charSequence);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            j00.l(menuItem, charSequence);
-        }
-        CharSequence charSequence2 = this.B;
-        if (z2) {
-            ((ufb) menuItem).setTooltipText(charSequence2);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            j00.p(menuItem, charSequence2);
-        }
-        char c = this.n;
-        int i3 = this.o;
-        if (z2) {
-            ((ufb) menuItem).setAlphabeticShortcut(c, i3);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            j00.k(menuItem, c, i3);
-        }
-        char c2 = this.p;
-        int i4 = this.q;
-        if (z2) {
-            ((ufb) menuItem).setNumericShortcut(c2, i4);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            j00.o(menuItem, c2, i4);
-        }
-        PorterDuff.Mode mode = this.D;
-        if (mode != null) {
-            if (z2) {
-                ((ufb) menuItem).setIconTintMode(mode);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                j00.n(menuItem, mode);
-            }
-        }
-        ColorStateList colorStateList = this.C;
-        if (colorStateList != null) {
-            if (z2) {
-                ((ufb) menuItem).setIconTintList(colorStateList);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                j00.m(menuItem, colorStateList);
-            }
-        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((this.a * 31) + this.b) * 31) + this.c;
+    }
+
+    public final String toString() {
+        return this.a + "." + this.b + "." + this.c;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeInt(this.b);
+        parcel.writeInt(this.c);
+    }
+
+    public sfb(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

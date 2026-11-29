@@ -1,30 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lw5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nw5 b;
-    public final /* synthetic */ boolean c;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-    public /* synthetic */ lw5(nw5 nw5Var, boolean z, byte b) {
-        this.a = b;
-        this.b = nw5Var;
-        this.c = z;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class lw5 implements Iterator {
+    public static final lw5 a;
+    public static final /* synthetic */ lw5[] b;
+
+    static {
+        lw5 lw5Var = new lw5("INSTANCE", 0);
+        a = lw5Var;
+        b = new lw5[]{lw5Var};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        nw5 nw5Var = this.b;
-        switch (b) {
-            case 0:
-                hl.c3(new lw5(nw5Var, z, (byte) 1));
-                break;
-            default:
-                nw5Var.setJoinRequest(z);
-                break;
-        }
+    public static lw5 valueOf(String str) {
+        return (lw5) Enum.valueOf(lw5.class, str);
+    }
+
+    public static lw5[] values() {
+        return (lw5[]) b.clone();
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        kze.o("no calls to next() since the last call to remove()", false);
     }
 }

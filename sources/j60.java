@@ -1,24 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class j60 implements zq7 {
+public final class j60 implements et7 {
     public static final j60 a = new j60();
-    public static final sa4 b = sa4.c("pc");
-    public static final sa4 c = sa4.c("symbol");
-    public static final sa4 d = sa4.c("file");
-    public static final sa4 e = sa4.c("offset");
-    public static final sa4 f = sa4.c("importance");
+    public static final vb4 b = vb4.c("privacyContext");
+    public static final vb4 c = vb4.c("productIdOrigin");
 
-    @Override // l34
+    @Override // q44
     public final void a(Object obj, Object obj2) {
-        oz2 oz2Var = (oz2) obj;
-        ar7 ar7Var = (ar7) obj2;
-        ar7Var.g(b, ((c90) oz2Var).a);
-        c90 c90Var = (c90) oz2Var;
-        ar7Var.a(c, c90Var.b);
-        ar7Var.a(d, c90Var.c);
-        ar7Var.g(e, c90Var.d);
-        ar7Var.e(f, c90Var.e);
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, ((a90) ((hr2) obj)).a);
+        ft7Var.a(c, gr2.a);
     }
 }

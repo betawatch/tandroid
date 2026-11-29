@@ -1,52 +1,60 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Rect;
+import android.text.Layout;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class yh9 {
-    public final /* synthetic */ pi9 a;
+public final class yh9 implements mpb {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ai9 d;
 
-    public yh9(pi9 pi9Var) {
-        this.a = pi9Var;
+    public yh9(ai9 ai9Var, Layout layout, int i, int i2) {
+        this.d = ai9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    public final void a(mk0 mk0Var) {
-        pi9 pi9Var = this.a;
-        ArrayList arrayList = pi9Var.t3;
-        int indexOf = arrayList.indexOf(mk0Var);
-        if (indexOf < 0 || !pi9.u3(mk0Var)) {
-            return;
-        }
-        int N3 = pi9Var.N3(indexOf);
-        if (N3 >= arrayList.size()) {
-            N3 = arrayList.size() - 1;
-        }
-        ch9 ch9Var = pi9Var.R3;
-        if (ch9Var != null) {
-            ch9Var.d();
-        }
-        while (N3 >= indexOf) {
-            arrayList.remove(N3);
-            N3--;
-        }
-        mk0 mk0Var2 = null;
-        mk0 mk0Var3 = indexOf > 0 ? (mk0) arrayList.get(indexOf - 1) : null;
-        if (mk0Var3 != null && !mk0Var3.i && !pi9.u3(mk0Var3) && !pi9.B3(mk0Var3.b)) {
-            mk0Var2 = mk0Var3;
-        }
-        if (arrayList.isEmpty()) {
-            mk0Var2 = new mk0(new TL_iv.pageBlockParagraph(), 0, 0);
-            arrayList.add(mk0Var2);
-        }
-        pi9Var.g3.O(false);
-        ch9 ch9Var2 = pi9Var.R3;
-        if (ch9Var2 != null) {
-            ch9Var2.h();
-        }
-        if (mk0Var2 != null) {
-            pi9Var.post(new jh9(pi9Var, mk0Var2, (byte) 23));
-        }
+    @Override // mpb, xk7
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override // mpb
+    public final Rect c() {
+        return null;
+    }
+
+    @Override // mpb
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // mpb
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override // mpb
+    public final CharSequence getText() {
+        TL_iv.PageBlock pageBlock;
+        TL_iv.PageCaption pageCaption;
+        TL_iv.RichText richText;
+        ml0 Y0 = this.d.c.Y0();
+        return (Y0 == null || (pageBlock = Y0.b) == null || (pageCaption = pageBlock.caption) == null || (richText = pageCaption.text) == null) ? "" : ep9.r(richText, null, true);
+    }
+
+    @Override // mpb
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override // mpb
+    public final int getY() {
+        return this.c;
     }
 }

@@ -1,34 +1,39 @@
 // default package
 
+import android.content.Context;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.widget.ListAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public interface fq {
-    boolean a();
+public final class fq {
+    public static final PorterDuff.Mode b = PorterDuff.Mode.SRC_IN;
+    public static fq c;
+    public pg9 a;
 
-    int b();
+    public static synchronized fq a() {
+        fq fqVar;
+        synchronized (fq.class) {
+            if (c == null) {
+                c();
+            }
+            fqVar = c;
+        }
+        return fqVar;
+    }
 
-    void c(int i);
+    public static synchronized void c() {
+        synchronized (fq.class) {
+            if (c == null) {
+                fq fqVar = new fq();
+                c = fqVar;
+                fqVar.a = pg9.d();
+                c.a.l(new eq((byte) 0));
+            }
+        }
+    }
 
-    void dismiss();
-
-    CharSequence e();
-
-    Drawable f();
-
-    void h(CharSequence charSequence);
-
-    void i(Drawable drawable);
-
-    void j(int i);
-
-    void k(int i);
-
-    void l(int i, int i2);
-
-    int m();
-
-    void n(ListAdapter listAdapter);
+    public final synchronized Drawable b(Context context, int i) {
+        return this.a.g(context, i);
+    }
 }

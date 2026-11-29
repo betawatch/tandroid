@@ -1,58 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class p1c {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final long f;
-    public final ko4 g;
-    public final boolean h;
-    public final ro5 i;
-    public final ro5 j;
-    public final int k;
-    public final int l;
-    public final boolean m;
-    public final r1c[] n;
-
-    public p1c(o1c o1cVar) {
-        this.a = o1cVar.a;
-        this.b = o1cVar.b;
-        this.c = o1cVar.c;
-        this.d = o1cVar.d;
-        this.e = o1cVar.e;
-        this.f = o1cVar.f;
-        ko4 ko4Var = o1cVar.g;
-        ko4Var.getClass();
-        this.g = ko4Var;
-        this.h = o1cVar.h;
-        this.n = o1cVar.i;
-        this.k = o1cVar.j;
-        this.i = o1cVar.k;
-        this.j = o1cVar.l;
-        this.m = o1cVar.m;
-        this.l = o1cVar.n;
-    }
-
-    public final o1c a() {
-        o1c o1cVar = new o1c();
-        o1cVar.a = this.a;
-        o1cVar.b = this.b;
-        o1cVar.c = this.c;
-        o1cVar.d = this.d;
-        o1cVar.e = this.e;
-        o1cVar.f = this.f;
-        o1cVar.g = this.g;
-        o1cVar.h = this.h;
-        o1cVar.i = this.n;
-        o1cVar.j = this.k;
-        o1cVar.k = this.i;
-        o1cVar.l = this.j;
-        o1cVar.m = this.m;
-        o1cVar.n = this.l;
-        return o1cVar;
-    }
+    public int a = -1;
+    public long b;
+    public long c;
+    public int d;
+    public int e;
+    public int f;
+    public TLRPC.Message g;
+    public ArrayList h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
 }

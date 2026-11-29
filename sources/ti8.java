@@ -1,33 +1,29 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.media.metrics.LogSessionId;
+import android.os.Build;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
 public final class ti8 {
-    public int a;
-    public ArrayList b;
-    public String c;
-    public final byte[] d;
-    public boolean e;
-    public int f = 10;
+    public static final ti8 c;
+    public final String a;
+    public final si8 b;
 
-    public ti8(TLRPC.TL_messages_votesList tL_messages_votesList, byte[] bArr) {
-        this.a = tL_messages_votesList.count;
-        this.b = tL_messages_votesList.votes;
-        this.c = tL_messages_votesList.next_offset;
-        this.d = bArr;
+    static {
+        new ti8("");
+        c = new ti8("preload");
     }
 
-    public final int a() {
-        if (this.b.size() <= 15) {
-            return 0;
-        }
-        return this.e ? 1 : 2;
+    public ti8(String str) {
+        this.a = str;
+        this.b = Build.VERSION.SDK_INT >= 31 ? new si8() : null;
     }
 
-    public final int b() {
-        return this.e ? Math.min(this.f, this.b.size()) : this.b.size();
+    public final synchronized LogSessionId a() {
+        si8 si8Var;
+        si8Var = this.b;
+        si8Var.getClass();
+        return si8Var.a;
     }
 }

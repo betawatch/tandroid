@@ -1,161 +1,255 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
 import android.text.TextUtils;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.ConnectionsManager;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.Set;
+import java.util.TreeSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class y13 extends ny0 {
-    public final boolean S1;
-    public final zv5 T1;
-    public TLRPC.InputPeer U1;
-    public final boolean V1;
-    public String W1;
-    public String X1;
-    public SpannableStringBuilder Y1;
-    public l9c Z1;
-    public final boolean a2;
-    public u1 b2;
-
-    public y13(e eVar, TLRPC.Peer peer, long j, boolean z, zv5 zv5Var) {
-        super(eVar, false);
-        this.S1 = false;
-        this.u1 = 0.26f;
-        this.T1 = zv5Var;
-        this.V1 = z;
-        Context context = this.b.getContext();
-        TLRPC.Chat M0 = uc7.s1(this.a).M0(Long.valueOf(-j));
-        boolean z2 = M0 != null && M0.creator;
-        this.a2 = true;
-        TextView textView = new TextView(context);
-        textView.setGravity(17);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setSingleLine(true);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(hl.o());
-        textView.setText(ob6.M0(2131743108, null));
-        yob.X(textView, aob.Ji, this.J0);
-        int L = hl.L(8.0f);
-        int i = aob.Fi;
-        int v0 = aob.v0(i, this.J0);
-        int i2 = aob.d6;
-        int o = vm2.o(aob.w0(null, i2, false), jn7.E1);
-        hf0 i0 = aob.i0(L, L, L, L, v0, o, o);
-        uob M = yob.M(i);
-        uob g = yob.g(i2, jn7.E1);
-        vnb vnbVar = this.J0;
-        textView.setBackground(i0);
-        yob.j(textView, i0, M, g, vnbVar);
-        this.b.addView(textView, tre.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, (z2 ? 52 : 0) + 12));
-        textView.setOnClickListener(new sb1((Object) this, (Object) peer, (byte) 26));
-        if (z2) {
-            c51 c51Var = new c51(this.J0, context, false);
-            c51Var.setColor(aob.w0(null, aob.r7, false));
-            c51Var.d.x(hl.o());
-            c51Var.i(ob6.M0(2131748554, null), false, true);
-            c51Var.setOnClickListener(new yn0(this, context, c51Var, j, (byte) 1));
-            this.b.addView(c51Var, tre.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 12.0f));
-        }
-        d79 d79Var = this.n1;
-        int i3 = this.u0;
-        d79Var.setPadding(i3, 0, i3, hl.L((z2 ? 52 : 0) + 72));
-        zb3 zb3Var = new zb3();
-        zb3Var.m = false;
-        zb3Var.C = false;
-        zb3Var.o(k43.h);
-        zb3Var.n(350L);
-        this.n1.setItemAnimator(zb3Var);
-        J();
-        X0();
-        TL_phone.getGroupCallStreamRtmpUrl getgroupcallstreamrtmpurl = new TL_phone.getGroupCallStreamRtmpUrl();
-        getgroupcallstreamrtmpurl.peer = uc7.s1(this.a).j1(j);
-        getgroupcallstreamrtmpurl.revoke = false;
-        ConnectionsManager.getInstance(this.a).sendRequest(getgroupcallstreamrtmpurl, new ye(this, (byte) 16));
+public abstract class y13 {
+    public static boolean a(String str, String str2) {
+        return str.length() >= str2.length() && str.regionMatches(true, str.length() - str2.length(), str2, 0, str2.length());
     }
 
-    @Override // nx0
-    public final void H() {
-        TLRPC.InputPeer inputPeer;
-        super.H();
-        zv5 zv5Var = this.T1;
-        if (zv5Var == null || (inputPeer = this.U1) == null) {
-            return;
-        }
-        zv5Var.a(inputPeer, this.V1, false, true);
-    }
-
-    @Override // ny0
-    public final c79 H0(d79 d79Var) {
-        l9c l9cVar = new l9c(d79Var, getContext(), this.a, 0, true, new n82(this, (byte) 15), this.J0);
-        this.Z1 = l9cVar;
-        return l9cVar;
-    }
-
-    @Override // ny0
-    public final CharSequence K0() {
-        return ob6.M0(2131744091, null);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v0, types: [nx0, ny0, y13] */
-    /* JADX WARN: Type inference failed for: r0v4, types: [nx0] */
-    public y13(Context context, int i, TL_phone.getGroupCallStreamRtmpUrl getgroupcallstreamrtmpurl, TL_phone.groupCallStreamRtmpUrl groupcallstreamrtmpurl, ku9 ku9Var, x53 x53Var) {
-        int i2;
-        TLRPC.Chat M0;
-        y13 ny0Var = new ny0(context, null, false, false, x53Var);
-        ny0Var.S1 = true;
-        ny0Var.u1 = 0.126f;
-        ny0Var.T1 = null;
-        ny0Var.V1 = false;
-        long m = wf3.m(getgroupcallstreamrtmpurl.peer);
-        boolean z = ku9Var != null && (m >= 0 || ((M0 = uc7.s1(i).M0(Long.valueOf(-m))) != null && M0.creator));
-        if (ku9Var != null) {
-            ny0Var.a2 = true;
-            c51 c51Var = new c51(x53Var, context, true);
-            c51Var.i(ob6.M0(2131748556, null), false, true);
-            ny0Var.b.addView(c51Var, tre.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, (z ? 52 : 0) + 12));
-            c51Var.setOnClickListener(new r81(ny0Var, ku9Var, c51Var));
-            if (z) {
-                c51 c51Var2 = new c51(x53Var, context, false);
-                c51Var2.setColor(aob.w0(null, aob.r7, false));
-                c51Var2.d.x(hl.o());
-                c51Var2.i(ob6.M0(2131748554, null), false, true);
-                ny0Var = this;
-                c51Var2.setOnClickListener(new be(this, context, x53Var, i, c51Var2, getgroupcallstreamrtmpurl, (byte) 3));
-                ny0Var.b.addView(c51Var2, tre.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 12.0f));
+    public static String b(TreeSet treeSet) {
+        ArrayList arrayList = new ArrayList(treeSet.size());
+        Iterator it = treeSet.iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            if (!"gay".equalsIgnoreCase(str)) {
+                arrayList.add(str);
             }
         }
-        zb3 zb3Var = new zb3();
-        zb3Var.m = false;
-        zb3Var.C = false;
-        zb3Var.o(k43.h);
-        zb3Var.n(350L);
-        ny0Var.n1.setItemAnimator(zb3Var);
-        d79 d79Var = ny0Var.n1;
-        int i3 = ny0Var.u0;
-        if (ny0Var.a2) {
-            i2 = hl.L(z ? 124.0f : 72.0f);
-        } else {
-            i2 = 0;
+        Collections.sort(arrayList);
+        String str2 = "";
+        int i = 0;
+        while (i < arrayList.size()) {
+            String k = b10.k(new StringBuilder("'"), (String) arrayList.get(i), "'");
+            str2 = i == 0 ? k : i == arrayList.size() - 1 ? nd6.a0(null, null, 2131751652, str2, k) : nd6.a0(null, null, 2131751654, str2, k);
+            i++;
         }
-        d79Var.setPadding(i3, 0, i3, i2);
-        ny0Var.J();
-        ny0Var.X0();
-        ny0Var.W1 = groupcallstreamrtmpurl.url;
-        ny0Var.X1 = groupcallstreamrtmpurl.key;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ny0Var.X1);
-        ny0Var.Y1 = spannableStringBuilder;
-        rmb rmbVar = new rmb();
-        rmbVar.a |= 256;
-        rmbVar.b = 0;
-        rmbVar.c = spannableStringBuilder.length();
-        ny0Var.Y1.setSpan(new smb(rmbVar, 0), 0, ny0Var.Y1.length(), 0);
-        ny0Var.Z1.O(false);
+        return str2;
+    }
+
+    public static String c(String str, TreeSet treeSet) {
+        String str2 = null;
+        if (a(str, "bot")) {
+            return null;
+        }
+        Iterator it = treeSet.iterator();
+        while (it.hasNext()) {
+            String str3 = (String) it.next();
+            if (!TextUtils.isEmpty(str3) && a(str, str3) && (str2 == null || str3.length() > str2.length())) {
+                str2 = str3;
+            }
+        }
+        return str2;
+    }
+
+    public static CharSequence d(int i, String str, TreeSet treeSet, String str2, ze zeVar, wqb wqbVar) {
+        if (str2 != null) {
+            String upperCase = str2.toUpperCase(Locale.US);
+            upperCase.getClass();
+            switch (upperCase) {
+                case "OWNER_USERNAMES_LIMIT_EXCEEDED":
+                    return nd6.a0(null, null, 2131751658, Integer.valueOf(ye7.t1(i).m4.Y.f()), b(treeSet));
+                case "PREMIUM_ACCOUNT_REQUIRED":
+                    String c = c(str, treeSet);
+                    return hm.M2(c == null ? nd6.M0(2131751656, null) : nd6.a0(null, null, 2131751657, c), brb.Xc, wqbVar, zeVar, false);
+                case "ADDITIONAL_USERNAME_SUFFIX_MISSING":
+                    return nd6.a0(null, null, 2131751655, b(treeSet));
+                case "USERNAME_INVALID":
+                    return nd6.M0(2131743279, null);
+                case "USERNAME_PURCHASE_AVAILABLE":
+                case "USERNAME_OCCUPIED":
+                    return nd6.M0(2131743281, null);
+                case "BOT_USERNAMES_LIMIT_EXCEEDED":
+                    return nd6.M0(2131751661, null);
+            }
+        }
+        return null;
+    }
+
+    public static void e(Context context, int i, TLRPC.User user, TLRPC.TL_requestPeerTypeCreateBot tL_requestPeerTypeCreateBot, boolean z, rfc rfcVar, wqb wqbVar, d41 d41Var) {
+        String str;
+        int[] iArr;
+        iv3 iv3Var;
+        Object M2;
+        d41 d41Var2;
+        if (!user.bot_can_manage_bots) {
+            if (d41Var == null) {
+                e S = LaunchActivity.S();
+                if (S == null) {
+                    rfcVar.a(null);
+                    return;
+                }
+                d41Var2 = d41.b0(S);
+            } else {
+                d41Var2 = d41Var;
+            }
+            d41Var2.Q(R.raw.error, 36, hm.L2(brb.v0(brb.xj, wqbVar), nd6.a0(null, null, 2131751663, TextUtils.isEmpty(nec.p(user)) ? nec.r(user) : "@" + nec.p(user)))).j();
+            rfcVar.a(null);
+            return;
+        }
+        TreeSet treeSet = new TreeSet();
+        Set<String> set = ye7.t1(i).m4.u0.f;
+        if (set != null) {
+            for (String str2 : set) {
+                if (!TextUtils.isEmpty(str2)) {
+                    treeSet.add(str2.toLowerCase(Locale.US));
+                }
+            }
+        }
+        treeSet.remove("bot");
+        my0 h = mk9.h(1, wqbVar, context, true);
+        x13 x13Var = new x13(context);
+        x13Var.setClipChildren(false);
+        x13Var.setClipToPadding(false);
+        x13Var.setOrientation(1);
+        h.O = x13Var;
+        df0 df0Var = new df0(context);
+        rc0 rc0Var = new rc0((wqb) null);
+        rc0Var.q(user);
+        df0Var.g(user, rc0Var);
+        df0Var.setRoundRadius(hm.L(40.0f));
+        x13Var.addView(df0Var, dve.t(80, 80, 49, 0, 22, 0, 16));
+        TextView textView = new TextView(context);
+        textView.setTypeface(hm.o());
+        int i2 = brb.G6;
+        asb.X(textView, i2, wqbVar);
+        ht2.r(20.0f, 1, 2131751664, textView, null);
+        textView.setGravity(17);
+        x13Var.addView(textView, dve.t(-1, -2, 55, 16, 0, 16, 5));
+        TextView textView2 = new TextView(context);
+        asb.X(textView2, i2, wqbVar);
+        textView2.setTextSize(1, 14.0f);
+        String a0 = nd6.a0(null, null, 2131751665, nec.r(user));
+        int i3 = brb.Xc;
+        textView2.setText(hm.M2(a0, i3, wqbVar, null, true));
+        textView2.setGravity(17);
+        x13Var.addView(textView2, dve.t(-1, -2, 55, 16, 0, 16, 22));
+        iv3 iv3Var2 = new iv3(context, nd6.M0(2131751667, null), false, false, -1, wqbVar);
+        iv3Var2.d.setImeOptions(5);
+        int L = hm.L(16.0f);
+        int i4 = brb.d6;
+        ShapeDrawable b0 = brb.b0(L, brb.v0(i4, wqbVar));
+        wrb M = asb.M(i4);
+        iv3Var2.setBackground(b0);
+        asb.j(iv3Var2, b0, M, null, wqbVar);
+        iv3Var2.setText(tL_requestPeerTypeCreateBot.suggested_name);
+        x13Var.addView(iv3Var2, dve.t(-1, -2, 55, 12, 0, 12, 0));
+        job jobVar = new job(context, wqbVar);
+        jobVar.setText(nd6.M0(2131751666, null));
+        x13Var.addView(jobVar, dve.t(-1, -2, 55, 9, 0, 9, 0));
+        iv3 iv3Var3 = new iv3(context, nd6.M0(2131751662, null), false, false, 32, wqbVar);
+        LinearLayout j = mk9.j(context, 0);
+        iv3Var3.removeView(iv3Var3.d);
+        asb.A(iv3Var3.d, brb.H6, wqbVar);
+        iv3Var3.d.setPadding(0, hm.L(15.0f), hm.L(63.0f), hm.L(15.0f));
+        TextView textView3 = new TextView(context);
+        textView3.setTextSize(1, 17.0f);
+        textView3.setText("@");
+        asb.X(textView3, i2, wqbVar);
+        textView3.setGravity(17);
+        textView3.setPadding(0, hm.L(15.0f), 0, hm.L(15.0f));
+        j.addView(textView3, dve.k(21.0f, -1.0f, 0.0f, 0.0f, -2, -1));
+        j.addView(iv3Var3.d, dve.q(0, -1, 119.0f, 1, 0, 0, 0, 0));
+        iv3Var3.addView(j, dve.c(-1.0f, -1));
+        Drawable b02 = brb.b0(hm.L(16.0f), brb.v0(i4, wqbVar));
+        wrb M3 = asb.M(i4);
+        iv3Var3.setBackground(b02);
+        asb.j(iv3Var3, b02, M3, null, wqbVar);
+        iv3Var3.d.setImeOptions(6);
+        iv3Var3.d.setInputType(op7.a2);
+        iv3Var3.d.setSingleLine(true);
+        String str3 = tL_requestPeerTypeCreateBot.suggested_username;
+        if (str3 != null) {
+            str3 = str3.trim();
+        }
+        iv3Var3.setText(str3);
+        x13Var.addView(iv3Var3, dve.t(-1, -2, 55, 12, 0, 12, 0));
+        iv3Var2.d.setOnEditorActionListener(new j(iv3Var3, (byte) 11));
+        job jobVar2 = new job(context, wqbVar);
+        x13Var.addView(jobVar2, dve.t(-1, -2, 55, 9, 0, 9, 0));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        String str4 = str3;
+        linearLayout.setPadding(hm.L(12.0f), hm.L(12.0f), hm.L(12.0f), hm.L(12.0f));
+        linearLayout.setClipToPadding(false);
+        x13Var.addView(linearLayout, dve.o(-1, -2));
+        c61 c61Var = new c61(wqbVar, context, true);
+        c61Var.setRoundRadius(24);
+        c61Var.e();
+        c61Var.setColor(brb.p1(0.1f, brb.v0(i2, wqbVar)));
+        if (c61Var.getBackground() != null) {
+            Drawable background = c61Var.getBackground();
+            wrb K = asb.K(0.1f, i2);
+            c61Var.setBackground(background);
+            str = null;
+            asb.j(c61Var, background, K, null, wqbVar);
+        } else {
+            str = null;
+        }
+        c61Var.setText(nd6.M0(2131752538, str));
+        linearLayout.addView(c61Var, dve.q(0, 48, 119.0f, 1, 0, 0, 5, 0));
+        c61 i5 = yqb.i(24, wqbVar, context, true);
+        i5.setText(nd6.M0(2131751674, null));
+        linearLayout.addView(i5, dve.q(0, 48, 119.0f, 1, 5, 0, 0, 0));
+        h.T0 = false;
+        h.Q0 = true;
+        h.r = true;
+        h.u0(brb.a7);
+        h.J();
+        new WeakReference(h);
+        boolean[] zArr = new boolean[1];
+        boolean[] zArr2 = new boolean[1];
+        String[] strArr = new String[1];
+        int[] iArr2 = {-1};
+        int[] iArr3 = {-1};
+        int[] iArr4 = new int[1];
+        Runnable[] runnableArr = new Runnable[1];
+        int[] iArr5 = {4};
+        ze zeVar = new ze(h, i, (byte) 29);
+        String b = b(treeSet);
+        if (TextUtils.isEmpty(b)) {
+            M2 = nd6.M0(2131751659, null);
+            iArr = iArr5;
+            iv3Var = iv3Var2;
+        } else {
+            iArr = iArr5;
+            iv3Var = iv3Var2;
+            M2 = hm.M2(nd6.a0(null, null, 2131751653, b), i3, wqbVar, zeVar, false);
+        }
+        iw2 iw2Var = new iw2(jobVar2, M2, wqbVar, (byte) 3);
+        er6 er6Var = new er6(iArr4, runnableArr, iArr3, i, (byte) 19);
+        hw2 hw2Var = new hw2(iv3Var3, treeSet, (byte) 10);
+        u13 u13Var = new u13(zArr2, iArr2, er6Var, strArr, i5, iv3Var3, treeSet, iw2Var, jobVar2, wqbVar, iArr4, runnableArr, iArr3, i, zeVar, h);
+        iw2Var.run();
+        v13 v13Var = new v13(zArr2, iArr2, iv3Var3, treeSet, strArr, u13Var, iv3Var, iArr, er6Var, i5, z, i, user, zArr, rfcVar, h, zeVar, wqbVar, jobVar2, context);
+        iv3Var3.d.addTextChangedListener(new w13(hw2Var, u13Var));
+        hw2Var.run();
+        if (!TextUtils.isEmpty(str4)) {
+            u13Var.run();
+        }
+        iv3Var3.d.setOnEditorActionListener(new j(v13Var, (byte) 12));
+        c61Var.setOnClickListener(new rh(h, (byte) 5));
+        i5.setEnabled(false);
+        i5.setOnClickListener(new l81(v13Var, (byte) 23));
+        h.setOnDismissListener(new t13(zArr2, er6Var, zArr, rfcVar, iArr2, i));
+        h.show();
     }
 }

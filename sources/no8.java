@@ -1,106 +1,45 @@
 // default package
 
-import android.app.ActivityManager;
-import android.app.Application;
-import android.content.Context;
-import android.os.Build;
-import android.os.Process;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class no8 {
-    public static final no8 a = new no8();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class no8 extends t99 {
+    public final /* synthetic */ dn8 c;
 
-    public static ArrayList a(Context context) {
-        List<ActivityManager.RunningAppProcessInfo> list;
-        context.getClass();
-        int i = context.getApplicationInfo().uid;
-        String str = context.getApplicationInfo().processName;
-        Object systemService = context.getSystemService("activity");
-        ActivityManager activityManager = systemService instanceof ActivityManager ? (ActivityManager) systemService : null;
-        if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
-            list = x24.a;
-        }
-        ArrayList arrayList = new ArrayList();
-        for (Object obj : list) {
-            if (obj != null) {
-                arrayList.add(obj);
-            }
-        }
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj2 = arrayList.get(i3);
-            i3++;
-            if (((ActivityManager.RunningAppProcessInfo) obj2).uid == i) {
-                arrayList2.add(obj2);
-            }
-        }
-        ArrayList arrayList3 = new ArrayList(ul2.c(arrayList2, 10));
-        int size2 = arrayList2.size();
-        while (i2 < size2) {
-            Object obj3 = arrayList2.get(i2);
-            i2++;
-            ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
-            ae5 ae5Var = new ae5();
-            String str2 = runningAppProcessInfo.processName;
-            if (str2 == null) {
-                p3d.h("Null processName");
-                return null;
-            }
-            ae5Var.e = str2;
-            ae5Var.a = runningAppProcessInfo.pid;
-            byte b = (byte) (ae5Var.d | 1);
-            ae5Var.b = runningAppProcessInfo.importance;
-            ae5Var.d = (byte) (b | 2);
-            ae5Var.c = ur5.a(str2, str);
-            ae5Var.d = (byte) (ae5Var.d | 4);
-            arrayList3.add(ae5Var.a());
-        }
-        return arrayList3;
+    public no8(dn8 dn8Var) {
+        this.c = dn8Var;
     }
 
-    public final rz2 b(Context context) {
-        Object obj;
-        String str;
-        context.getClass();
-        int myPid = Process.myPid();
-        ArrayList a2 = a(context);
-        int size = a2.size();
-        int i = 0;
-        while (true) {
-            if (i >= size) {
-                obj = null;
-                break;
-            }
-            obj = a2.get(i);
-            i++;
-            if (((d90) ((rz2) obj)).b == myPid) {
-                break;
-            }
+    @Override // t99
+    public final boolean D(xa9 xa9Var) {
+        return false;
+    }
+
+    @Override // aa9
+    public final int b() {
+        return ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    @Override // aa9
+    public final void t(xa9 xa9Var, int i) {
+        ArrayList arrayList = this.c.f3;
+        if (arrayList.isEmpty()) {
+            return;
         }
-        rz2 rz2Var = (rz2) obj;
-        if (rz2Var != null) {
-            return rz2Var;
-        }
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 > 33) {
-            str = Process.myProcessName();
-            str.getClass();
-        } else if (i2 < 28 || (str = Application.getProcessName()) == null) {
-            str = "";
-        }
-        ae5 ae5Var = new ae5();
-        ae5Var.e = str;
-        ae5Var.a = myPid;
-        byte b = (byte) (ae5Var.d | 1);
-        ae5Var.b = 0;
-        ae5Var.c = false;
-        ae5Var.d = (byte) (((byte) (b | 2)) | 4);
-        return ae5Var.a();
+        po8 po8Var = (po8) xa9Var.a;
+        po8Var.r = (TLRPC.Document) arrayList.get(i % arrayList.size());
+        po8Var.s = true;
+        po8Var.a(!r2.k3, false, false);
+    }
+
+    @Override // aa9
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        po8 po8Var = new po8(this.c, viewGroup.getContext());
+        po8Var.setLayoutParams(new ja9(-1, -2));
+        return new e99(po8Var);
     }
 }

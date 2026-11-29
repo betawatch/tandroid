@@ -1,36 +1,91 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ua2 extends AnimatorListenerAdapter {
-    public final /* synthetic */ wb2 a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ bb2 f;
+public final class ua2 extends jy5 {
+    public final /* synthetic */ Context x;
+    public final /* synthetic */ ya2 y;
 
-    public ua2(bb2 bb2Var, wb2 wb2Var, float f, float f2, float f3, float f4) {
-        this.f = bb2Var;
-        this.a = wb2Var;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ua2(ya2 ya2Var, Context context, TLRPC.Chat chat, Context context2) {
+        super(context, chat);
+        this.y = ya2Var;
+        this.x = context2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        wb2 wb2Var = this.a;
-        wb2Var.getTransitionParams().e();
-        wb2Var.getPhotoImage().i0(this.b, this.c, this.d, this.e);
-        y92 y92Var = this.f.P;
-        if (y92Var != null) {
-            y92Var.h.setAlpha(1.0f);
+    @Override // jy5
+    public final boolean a(final boolean z, hy5 hy5Var) {
+        TLRPC.ChatFull chatFull;
+        int i;
+        wqb wqbVar;
+        ya2 ya2Var = this.y;
+        final byte b = 1;
+        if (!ya2Var.W || (chatFull = ya2Var.Z) == null || (i = chatFull.invitesCount) == 0) {
+            return true;
         }
-        wb2Var.invalidate();
+        String str = ya2Var.b0 ? z ? "ApproveNewMembersEnableForLinksChannel" : "ApproveNewMembersDisableForLinksChannel" : z ? "ApproveNewMembersEnableForLinks" : "ApproveNewMembersDisableForLinks";
+        Context context = this.x;
+        wqbVar = ((e) ya2Var).resourceProvider;
+        final byte b2 = 0;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wqbVar, context);
+        String M0 = nd6.M0(2131754165, null);
+        ie ieVar = alertDialog$Builder.a;
+        ieVar.S = M0;
+        ieVar.U = hm.S2(nd6.G(i, str, new Object[0]));
+        alertDialog$Builder.j(nd6.M0(2131754167, null), new fe(this) { // from class: ta2
+            public final /* synthetic */ ua2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // fe
+            public final void v(ie ieVar2, int i2) {
+                byte b3 = b2;
+                boolean z2 = z;
+                ua2 ua2Var = this.b;
+                switch (b3) {
+                    case 0:
+                        ua2Var.setJoinRequest(z2);
+                        ua2Var.y.X = true;
+                        break;
+                    default:
+                        ua2Var.setJoinRequest(z2);
+                        ua2Var.y.X = false;
+                        break;
+                }
+            }
+        });
+        alertDialog$Builder.g(nd6.M0(2131754166, null), new fe(this) { // from class: ta2
+            public final /* synthetic */ ua2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // fe
+            public final void v(ie ieVar2, int i2) {
+                byte b3 = b;
+                boolean z2 = z;
+                ua2 ua2Var = this.b;
+                switch (b3) {
+                    case 0:
+                        ua2Var.setJoinRequest(z2);
+                        ua2Var.y.X = true;
+                        break;
+                    default:
+                        ua2Var.setJoinRequest(z2);
+                        ua2Var.y.X = false;
+                        break;
+                }
+            }
+        });
+        ya2Var.showDialog(ieVar);
+        return false;
     }
 }

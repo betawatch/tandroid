@@ -2,246 +2,429 @@
 
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.util.SparseIntArray;
+import android.view.GestureDetector;
 import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class rl8 extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
-    public final FrameLayout c;
-    public final i94 d;
-    public final jd8 e;
+public final class rl8 extends FrameLayout {
+    public boolean E;
+    public float F;
+    public ValueAnimator G;
+    public int H;
+    public final qo I;
+    public final wqb J;
+    public int K;
+    public pl8 L;
+    public final Rect M;
+    public boolean N;
+    public float O;
+    public float P;
+    public Runnable Q;
+    public boolean R;
+    public final SparseIntArray a;
+    public float b;
+    public float c;
+    public final dj4 d;
+    public boolean e;
     public boolean f;
     public boolean h;
-    public final /* synthetic */ PremiumPreviewFragment n;
+    public final Paint n;
+    public final Paint r;
+    public int s;
+    private Path w;
+    public final RectF x;
+    public final ArrayList y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rl8(PremiumPreviewFragment premiumPreviewFragment, Context context) {
+    public rl8(Context context, wqb wqbVar) {
         super(context);
-        this.n = premiumPreviewFragment;
-        setOrientation(1);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        boolean z = premiumPreviewFragment.h0;
-        int i = z ? jn7.E2 : jn7.T2;
-        addView(frameLayout, tre.r(i, i, 1));
-        i94 i94Var = new i94(this, context, premiumPreviewFragment.i0 ? 1 : 0, z ? 1 : 0, context);
-        this.d = i94Var;
-        frameLayout.addView(i94Var, tre.c(-1.0f, -1));
-        frameLayout.setClipChildren(false);
-        setClipChildren(false);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextSize(1, 22.0f);
-        textView.setTypeface(hl.o());
-        textView.setGravity(1);
-        addView(textView, tre.q(-2, -2, 0.0f, 1, 16, z ? 8 : 20, 16, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setLineSpacing(hl.L(2.0f), 1.0f);
-        textView2.setGravity(1);
-        addView(textView2, tre.q(-1, -2, 0.0f, 1, 16, 7, 16, 0));
-        jd8 jd8Var = new jd8(this, context);
-        this.e = jd8Var;
-        jd8Var.setOverScrollMode(2);
-        jd8Var.setLayoutManager(new x46());
-        jd8Var.setAdapter(new ql8(this, context));
-        jd8Var.setOnItemClickListener(new zg4(this, (byte) 22));
-        jd8Var.setSelectorTransformer(new cv0(this, new Path(), new float[8], (byte) 2));
-        setClipChildren(false);
-        setClipToPadding(false);
-        addView(jd8Var, tre.k(12.0f, 16.0f, 12.0f, 4.0f, -1, -2));
-        a();
-        b();
+        this.a = new SparseIntArray();
+        this.c = -1.0f;
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Paint();
+        this.s = 0;
+        this.w = new Path();
+        this.x = new RectF();
+        this.y = new ArrayList();
+        this.H = -1;
+        this.I = new qo((int[]) null);
+        this.K = -1;
+        this.M = new Rect();
+        this.J = wqbVar;
+        this.d = new dj4(context, new h32(this, ViewConfiguration.get(context).getScaledTouchSlop(), (byte) 2));
+        paint.setColor(-16777216);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:107:0x00c0, code lost:
-    
-        if (j$.util.Objects.equals(r5, (r7 == null || (r7 = r7.transaction) == null) ? null : r7.replaceAll("^(.*?)(?:\\.\\.\\d*|)$", "$1")) != false) goto L46;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:108:0x00cc, code lost:
-    
-        r2.clear();
-        r1.f = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:113:0x00ca, code lost:
-    
-        if (r5.a.months == 12) goto L50;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a() {
-        long j;
-        PremiumPreviewFragment premiumPreviewFragment = this.n;
-        ArrayList arrayList = premiumPreviewFragment.d;
-        arrayList.clear();
-        premiumPreviewFragment.e = -1;
-        premiumPreviewFragment.f = null;
-        if (premiumPreviewFragment.getMediaDataController().E != null) {
-            ArrayList<TLRPC.TL_premiumSubscriptionOption> arrayList2 = premiumPreviewFragment.getMediaDataController().E.period_options;
-            int size = arrayList2.size();
-            int i = 0;
-            j = 0;
-            while (i < size) {
-                TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = arrayList2.get(i);
-                i++;
-                TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption2 = tL_premiumSubscriptionOption;
-                if (premiumPreviewFragment.getUserConfig().p() && !tL_premiumSubscriptionOption2.can_purchase_upgrade && !tL_premiumSubscriptionOption2.current) {
-                }
-                tl8 tl8Var = new tl8(tL_premiumSubscriptionOption2);
-                arrayList.add(tl8Var);
-                if (premiumPreviewFragment.k0 && tL_premiumSubscriptionOption2.months == 12) {
-                    premiumPreviewFragment.e = arrayList.size() - 1;
-                }
-                if (tL_premiumSubscriptionOption2.current) {
-                    premiumPreviewFragment.f = tl8Var;
-                }
-                if (f11.b() && tl8Var.i() > j) {
-                    j = tl8Var.i();
-                }
-            }
-        } else {
-            j = 0;
-        }
-        if (f11.b() && premiumPreviewFragment.getUserConfig().p()) {
-            arrayList.clear();
-            premiumPreviewFragment.f = null;
-        } else {
-            if (!f11.b() && premiumPreviewFragment.f != null) {
-                String str = di0.h().e;
-                TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption3 = premiumPreviewFragment.f.a;
-            }
-            tl8 tl8Var2 = premiumPreviewFragment.f;
-            if (tl8Var2 != null) {
-            }
-        }
-        if (f11.b()) {
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ((tl8) obj).e = j;
-            }
-        } else if (di0.h().j() && di0.l != null) {
-            int size3 = arrayList.size();
-            boolean z = false;
-            int i3 = 0;
-            long j2 = 0;
-            while (i3 < size3) {
-                Object obj2 = arrayList.get(i3);
-                i3++;
-                tl8 tl8Var3 = (tl8) obj2;
-                tl8Var3.f = di0.l;
-                if (tl8Var3.i() > j2) {
-                    j2 = tl8Var3.i();
-                }
-                tl8Var3.a();
-                if (tl8Var3.g != null) {
-                    z = true;
-                }
-            }
-            if (z) {
-                int i4 = 0;
-                while (i4 < arrayList.size()) {
-                    tl8 tl8Var4 = (tl8) arrayList.get(i4);
-                    tl8Var4.a();
-                    if (tl8Var4.g == null) {
-                        arrayList.remove(i4);
-                        i4--;
-                    }
-                    i4++;
-                }
-            }
-            int size4 = arrayList.size();
-            int i5 = 0;
-            while (i5 < size4) {
-                Object obj3 = arrayList.get(i5);
-                i5++;
-                ((tl8) obj3).e = j2;
-            }
-        }
-        if (premiumPreviewFragment.e == -1) {
-            int i6 = 0;
-            while (true) {
-                if (i6 >= arrayList.size()) {
-                    break;
-                }
-                if (((tl8) arrayList.get(i6)).a.months == 12) {
-                    premiumPreviewFragment.e = i6;
-                    break;
-                }
-                i6++;
-            }
-            if (premiumPreviewFragment.e == -1) {
-                premiumPreviewFragment.e = 0;
-            }
-        }
-        premiumPreviewFragment.y0(false);
-        this.e.getAdapter().f();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00e2  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b() {
-        boolean z;
-        boolean z2;
-        jd8 jd8Var;
-        PremiumPreviewFragment premiumPreviewFragment = this.n;
-        boolean z3 = premiumPreviewFragment.h0;
-        TextView textView = this.a;
-        TextView textView2 = this.b;
-        if (!z3) {
-            textView.setText(ob6.M0(premiumPreviewFragment.q0 ? 2131743881 : 2131743884, null));
-            textView2.setText(hl.S2(ob6.M0((premiumPreviewFragment.getUserConfig().p() || premiumPreviewFragment.q0) ? 2131743882 : 2131743880, null)));
-        } else if (z3) {
-            textView.setText(ob6.M0(premiumPreviewFragment.q0 ? 2131743881 : 2131743905, null));
-            textView2.setText(hl.S2(ob6.M0((premiumPreviewFragment.getUserConfig().p() || premiumPreviewFragment.q0) ? 2131743903 : 2131743900, null)));
-        }
-        textView2.getLayoutParams().width = Math.min(hl.q.x - hl.L(42.0f), kg5.a(textView2.getText(), textView2.getPaint()));
-        if (!premiumPreviewFragment.q0) {
-            boolean z4 = f11.a;
-            if (premiumPreviewFragment.d.size() > 1) {
-                z = false;
-                z2 = this.f;
-                jd8Var = this.e;
-                if (z2 || !z) {
-                    jd8Var.setVisibility(z ? 8 : 0);
-                    this.f = true;
-                } else if (jd8Var.getVisibility() == 0 && z && this.h == z) {
-                    ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(250L);
-                    duration.addUpdateListener(new nk(this, jd8Var, duration, (byte) 5));
-                    duration.addListener(new wd8((Object) this, (Object) jd8Var, (byte) 3));
-                    duration.setInterpolator(k43.f);
-                    duration.start();
-                }
-                this.h = !z;
-            }
-        }
-        z = true;
-        z2 = this.f;
-        jd8Var = this.e;
-        if (z2) {
-        }
-        jd8Var.setVisibility(z ? 8 : 0);
-        this.f = true;
-        this.h = !z;
+    public final void a(float f, float f2) {
+        ValueAnimator duration = ValueAnimator.ofFloat(this.b, f).setDuration((long) (Math.max(0.5f, Math.abs(this.b - f) - Math.min(0.2f, f2)) * 300.0f));
+        duration.setInterpolator(r53.f);
+        this.I.d();
+        duration.addUpdateListener(new ol8(this, (byte) 0));
+        duration.addListener(new t7(this, f, (byte) 4));
+        duration.start();
     }
 
     @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        super.addView(view, i, layoutParams);
+        c(true);
+    }
+
+    public final void b(boolean z) {
+        if (this.f) {
+            return;
+        }
+        if (z) {
+            a(0.0f, 0.0f);
+            return;
+        }
+        this.H = -1;
+        this.b = 0.0f;
+        c(true);
+    }
+
+    public final void c(boolean z) {
+        float f;
+        float f2;
+        if (this.O != this.c || this.P != this.b) {
+            ArrayList arrayList = this.y;
+            if (!arrayList.isEmpty()) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((ql8) arrayList.get(i)).a(this.c, this.b);
+                }
+            }
+            this.O = this.c;
+            this.P = this.b;
+        }
+        View childAt = getChildAt(0);
+        int i2 = this.H;
+        View childAt2 = (i2 < 0 || i2 >= getChildCount()) ? null : getChildAt(this.H);
+        childAt.setTranslationX((-this.b) * getWidth() * 0.5f);
+        float f3 = ((1.0f - this.b) * 0.05f) + 0.95f;
+        childAt.setScaleX(f3);
+        childAt.setScaleY(f3);
+        if (childAt2 != null) {
+            childAt2.setTranslationX((1.0f - this.b) * getWidth());
+        }
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt3 = getChildAt(i3);
+            if (i3 == 0) {
+                if (this.b == 1.0f && childAt3.getVisibility() != 4) {
+                    childAt3.setVisibility(4);
+                }
+                if (this.b != 1.0f && childAt3.getVisibility() != 0) {
+                    childAt3.setVisibility(0);
+                }
+            } else if (i3 == this.H) {
+                if (this.b == 0.0f && childAt3.getVisibility() != 4) {
+                    childAt3.setVisibility(4);
+                }
+                if (this.b != 0.0f && childAt3.getVisibility() != 0) {
+                    childAt3.setVisibility(0);
+                }
+            } else {
+                childAt3.setVisibility(4);
+            }
+        }
+        float measuredWidth = childAt.getMeasuredWidth();
+        float measuredHeight = childAt.getMeasuredHeight();
+        if (childAt2 != null) {
+            f = childAt2.getMeasuredWidth();
+            f2 = this.F;
+            if (f2 == 0.0f) {
+                f2 = childAt2.getMeasuredHeight();
+            }
+        } else {
+            f = 0.0f;
+            f2 = 0.0f;
+        }
+        if (childAt.getMeasuredWidth() == 0 || childAt.getMeasuredHeight() == 0) {
+            return;
+        }
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) getParent();
+        float f4 = this.b;
+        float f5 = ((f - measuredWidth) * f4) + measuredWidth;
+        float A = te4.A(f2, measuredHeight, f4, measuredHeight) + actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingBottom() + actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingTop();
+        actionBarPopupWindow$ActionBarPopupWindowLayout.a = false;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackScaleX((f5 + (actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingRight() + actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingLeft())) / actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth());
+        if (z) {
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setBackScaleY(Math.min(1.0f, A / actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight()));
+        }
+        actionBarPopupWindow$ActionBarPopupWindowLayout.a = true;
+        for (int i4 = 0; i4 < getChildCount(); i4++) {
+            View childAt4 = getChildAt(i4);
+            childAt4.setPivotX(0.0f);
+            childAt4.setPivotY(0.0f);
+        }
+        invalidate();
+    }
+
+    public final boolean d(View view, MotionEvent motionEvent) {
+        Rect rect = this.M;
+        view.getHitRect(rect);
+        if (rect.contains((int) motionEvent.getX(), (int) motionEvent.getY()) && (view.canScrollHorizontally(-1) || (view instanceof w7))) {
+            return true;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i = 0; i < viewGroup.getChildCount(); i++) {
+                if (d(viewGroup.getChildAt(i), motionEvent)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (getChildCount() != 0) {
+            View childAt = getChildAt(0);
+            float top = childAt.getTop();
+            float measuredWidth = childAt.getMeasuredWidth();
+            float measuredHeight = childAt.getMeasuredHeight();
+            int i = this.H;
+            if (i != -1 && i < getChildCount()) {
+                View childAt2 = getChildAt(this.H);
+                float top2 = childAt2.getTop();
+                float measuredWidth2 = childAt2.getMeasuredWidth();
+                float f = this.F;
+                if (f == 0.0f) {
+                    f = childAt2.getMeasuredHeight();
+                }
+                if (childAt.getMeasuredWidth() != 0 && childAt.getMeasuredHeight() != 0 && childAt2.getMeasuredWidth() != 0 && childAt2.getMeasuredHeight() != 0) {
+                    top = hm.R1(top, top2, this.b);
+                    measuredWidth = hm.R1(measuredWidth, measuredWidth2, this.b);
+                    measuredHeight = hm.R1(measuredHeight, f, this.b);
+                }
+            }
+            int save = canvas.save();
+            this.w.rewind();
+            int L = hm.L(12.0f);
+            boolean z = this.R;
+            RectF rectF = this.x;
+            if (z) {
+                rectF.set(getWidth() - measuredWidth, top, getWidth(), measuredHeight + top);
+            } else {
+                rectF.set(0.0f, top, measuredWidth, measuredHeight + top);
+            }
+            float f2 = L;
+            this.w.addRoundRect(rectF, f2, f2, Path.Direction.CW);
+            canvas.clipPath(this.w);
+            super.dispatchDraw(canvas);
+            canvas.restoreToCount(save);
+            if (this.L == null || this.K == rectF.height()) {
+                return;
+            }
+            pl8 pl8Var = this.L;
+            int height = (int) rectF.height();
+            this.K = height;
+            e[] eVarArr = (e[]) ((uh2) pl8Var).b;
+            e eVar = eVarArr[0];
+            if (eVar == null || eVar.getFragmentView() == null || !eVarArr[0].isInPreviewMode()) {
+                return;
+            }
+            ViewGroup.LayoutParams layoutParams = eVarArr[0].getFragmentView().getLayoutParams();
+            if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
+                ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin = hm.L(48.0f) + height;
+                eVarArr[0].getFragmentView().setLayoutParams(layoutParams);
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int action = motionEvent.getAction() & op7.d4;
+        if (this.f) {
+            z = true;
+        } else if (((GestureDetector) this.d.b).onTouchEvent(motionEvent) || !(action == 1 || action == 3)) {
+            z = this.e;
+        } else {
+            if (this.e) {
+                this.e = false;
+                this.h = false;
+                a(this.b >= 0.5f ? 1.0f : 0.0f, 0.0f);
+            } else if (this.h) {
+                this.e = false;
+                this.h = false;
+            }
+            z = false;
+        }
+        if (!z) {
+            int actionMasked = motionEvent.getActionMasked();
+            RectF rectF = this.x;
+            if (rectF != null) {
+                rectF.contains(motionEvent.getX(), motionEvent.getY());
+            }
+            if (actionMasked == 0 && !rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                callOnClick();
+                return true;
+            }
+            int i = this.H;
+            if (i < 0 || i >= getChildCount()) {
+                return super.dispatchTouchEvent(motionEvent);
+            }
+            View childAt = getChildAt(0);
+            View childAt2 = getChildAt(this.H);
+            if (this.b > 0.5f) {
+                childAt = childAt2;
+            }
+            if (!childAt.dispatchTouchEvent(motionEvent) && actionMasked != 0 && !onTouchEvent(motionEvent)) {
+                return false;
+            }
+        }
         return true;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        Canvas canvas2;
+        int indexOfChild = indexOfChild(view);
+        if (this.N) {
+            float f = this.b * 2.0f;
+            float min = indexOfChild == 0 ? 1.0f - Math.min(1.0f, f) : Math.max(0.0f, f - 1.0f);
+            if (min <= 0.0f) {
+                return false;
+            }
+            if (min >= 1.0f) {
+                return super.drawChild(canvas, view, j);
+            }
+            int saveLayerAlpha = canvas.saveLayerAlpha(view.getX(), view.getY(), view.getX() + view.getWidth(), view.getY() + view.getHeight(), (int) (min * 255.0f));
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restoreToCount(saveLayerAlpha);
+            return drawChild;
+        }
+        int save = canvas.save();
+        if (indexOfChild != 0) {
+            int i = this.s;
+            Paint paint = this.r;
+            if (i == 0) {
+                paint.setColor(brb.v0(brb.G8, this.J));
+            } else {
+                paint.setColor(i);
+            }
+            canvas.drawRect(view.getX(), 0.0f, view.getMeasuredWidth() + view.getX(), getMeasuredHeight(), paint);
+        }
+        boolean drawChild2 = super.drawChild(canvas, view, j);
+        if (indexOfChild == 0) {
+            int i2 = (int) (this.b * 64.0f);
+            Paint paint2 = this.n;
+            paint2.setAlpha(i2);
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint2);
+        } else {
+            canvas2 = canvas;
+        }
+        canvas2.restoreToCount(save);
+        return drawChild2;
+    }
+
+    public final void e(int i) {
+        if (this.f) {
+            return;
+        }
+        this.H = i;
+        this.F = this.a.get(i);
+        a(1.0f, 0.0f);
+    }
+
+    public final void f(int i, int i2, boolean z) {
+        this.a.put(i, i2);
+        int i3 = this.H;
+        if (i != i3 || i3 < 0 || i3 >= getChildCount()) {
+            return;
+        }
+        ValueAnimator valueAnimator = this.G;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.G = null;
+        }
+        if (!z) {
+            this.F = i2;
+            c(true);
+            return;
+        }
+        View childAt = getChildAt(this.H);
+        float f = this.F;
+        if (f == 0.0f) {
+            f = childAt.getMeasuredHeight();
+        }
+        ValueAnimator duration = ValueAnimator.ofFloat(f, i2).setDuration(240L);
+        duration.setInterpolator(mu3.e);
+        duration.addUpdateListener(new ol8(this, (byte) 1));
+        this.f = true;
+        duration.addListener(new t88(this, (byte) 17));
+        duration.start();
+        this.G = duration;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if ((childAt.getLayoutParams() instanceof FrameLayout.LayoutParams) && ((FrameLayout.LayoutParams) childAt.getLayoutParams()).gravity == 80) {
+                if (this.R) {
+                    int i6 = i3 - i;
+                    int i7 = i4 - i2;
+                    childAt.layout(i6 - childAt.getMeasuredWidth(), i7 - childAt.getMeasuredHeight(), i6, i7);
+                } else {
+                    int i8 = i4 - i2;
+                    childAt.layout(0, i8 - childAt.getMeasuredHeight(), childAt.getMeasuredWidth(), i8);
+                }
+            } else if (this.R) {
+                int i9 = i3 - i;
+                childAt.layout(i9 - childAt.getMeasuredWidth(), 0, i9, childAt.getMeasuredHeight());
+            } else {
+                childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        c(true);
+    }
+
+    public void setForegroundColor(int i) {
+        this.s = i;
+    }
+
+    public void setForegroundOnGlass(boolean z) {
+        if (this.N != z) {
+            this.N = z;
+            invalidate();
+        }
+    }
+
+    public void setOnForegroundOpenFinished(Runnable runnable) {
+        this.Q = runnable;
+    }
+
+    public void setOnHeightUpdateListener(pl8 pl8Var) {
+        this.L = pl8Var;
+    }
+
+    public void setStickToRight(boolean z) {
+        this.R = z;
+    }
+
+    public void setSwipeBackDisallowed(boolean z) {
+        this.E = z;
     }
 }

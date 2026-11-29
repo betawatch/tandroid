@@ -1,77 +1,56 @@
 // default package
 
-import android.util.DisplayMetrics;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class jl4 extends GestureDetector.SimpleOnGestureListener {
-    public float a;
-    public float b;
-    public final /* synthetic */ ll4 c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class jl4 extends vfb {
+    public kl4 n;
+    public tz0 o;
 
-    public jl4(ll4 ll4Var) {
-        this.c = ll4Var;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        DisplayMetrics displayMetrics;
-        float f3;
-        ll4 ll4Var = this.c;
-        if (!ll4Var.f || ll4Var.n) {
+    @Override // vfb
+    public final boolean c(n08 n08Var, long j, ufb ufbVar) {
+        byte[] bArr = n08Var.a;
+        kl4 kl4Var = this.n;
+        if (kl4Var == null) {
+            kl4 kl4Var2 = new kl4(17, bArr);
+            this.n = kl4Var2;
+            mp4 a = kl4Var2.c(Arrays.copyOfRange(bArr, 9, n08Var.c), null).a();
+            a.r = hi7.n("audio/ogg");
+            ufbVar.b = new np4(a);
+            return true;
+        }
+        byte b = bArr[0];
+        if ((b & Byte.MAX_VALUE) != 3) {
+            if (b != -1) {
+                return true;
+            }
+            tz0 tz0Var = this.o;
+            if (tz0Var != null) {
+                tz0Var.a = j;
+                ufbVar.c = tz0Var;
+            }
+            ((np4) ufbVar.b).getClass();
             return false;
         }
-        wpa wpaVar = ll4Var.c.m;
-        if ((f / 7.0f) + ((float) wpaVar.i) >= ll4Var.getWidth() / 2.0f) {
-            displayMetrics = ll4Var.getResources().getDisplayMetrics();
-            f3 = 2.1474836E9f;
-        } else {
-            displayMetrics = ll4Var.getResources().getDisplayMetrics();
-            f3 = -2.1474836E9f;
-        }
-        wpaVar.i = ll4.a(displayMetrics, f3);
-        ll4Var.d.m.i = ll4.b(ll4Var.getResources().getDisplayMetrics(), (f2 / 10.0f) + ((float) ll4Var.d.m.i));
-        ll4Var.c.h();
-        ll4Var.d.h();
-        ll4Var.h = true;
+        nz6 b2 = woe.b(n08Var);
+        kl4 kl4Var3 = new kl4(kl4Var.a, kl4Var.b, kl4Var.c, kl4Var.d, kl4Var.e, kl4Var.g, kl4Var.h, kl4Var.j, b2, kl4Var.l);
+        this.n = kl4Var3;
+        tz0 tz0Var2 = new tz0();
+        tz0Var2.c = kl4Var3;
+        tz0Var2.d = b2;
+        tz0Var2.a = -1L;
+        tz0Var2.b = -1L;
+        this.o = tz0Var2;
         return true;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        ll4 ll4Var = this.c;
-        int i = ll4Var.G;
-        if (!ll4Var.n) {
-            hl.r(ll4Var.r);
+    @Override // vfb
+    public final void d(boolean z) {
+        super.d(z);
+        if (z) {
+            this.n = null;
+            this.o = null;
         }
-        if (!ll4Var.f && (Math.abs(f) >= i || Math.abs(f2) >= i)) {
-            this.a = (float) ll4Var.c.m.i;
-            this.b = (float) ll4Var.d.m.i;
-            ll4Var.f = true;
-        }
-        if (ll4Var.f && !ll4Var.n) {
-            ll4Var.c.m.i = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
-            ll4Var.d.m.i = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
-            ll4Var.c.h();
-            ll4Var.d.h();
-        }
-        return ll4Var.f;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        ll4 ll4Var = this.c;
-        if (ll4Var.n || ll4Var.s) {
-            return false;
-        }
-        ll4Var.c(true);
-        return true;
     }
 }

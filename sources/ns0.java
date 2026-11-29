@@ -1,61 +1,35 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.io.Serializable;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ns0 implements s84, ska, uka, fd, ncc {
-    public final /* synthetic */ at0 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ns0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rs0 b;
+    public final /* synthetic */ AnimatorSet c;
 
-    public /* synthetic */ ns0(at0 at0Var) {
-        this.a = at0Var;
+    public /* synthetic */ ns0(rs0 rs0Var, AnimatorSet animatorSet, byte b) {
+        this.a = b;
+        this.b = rs0Var;
+        this.c = animatorSet;
     }
 
-    @Override // uka
-    public final float b(RecyclerView recyclerView) {
-        return wka.j(recyclerView);
-    }
-
-    @Override // ska
-    public final int c() {
-        return this.a.n;
-    }
-
-    @Override // uka
-    public final RecyclerView h(View view) {
-        at0 at0Var = this.a;
-        if (at0Var.a) {
-            return ((zs0) view).c;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        AnimatorSet animatorSet = this.c;
+        rs0 rs0Var = this.b;
+        switch (b) {
+            case 0:
+                rs0Var.c.postOnAnimation(new ns0(rs0Var, animatorSet, (byte) 1));
+                break;
+            default:
+                if (rs0Var.y == animatorSet) {
+                    animatorSet.start();
+                    break;
+                }
+                break;
         }
-        at0Var.L.getClass();
-        return ((kza) view).a;
-    }
-
-    @Override // ncc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.u0((b8c) obj);
-    }
-
-    @Override // uka
-    public final /* synthetic */ void o(RecyclerView recyclerView) {
-        uh9.d(recyclerView);
-    }
-
-    @Override // s84
-    public final void t(int i, float f, float f2, t84 t84Var) {
-        this.a.y0();
-    }
-
-    @Override // fd
-    public final void w(id idVar, int i) {
-        at0 at0Var = this.a;
-        at0Var.getClass();
-        at0Var.presentFragment(new o7c(6, null));
-    }
-
-    @Override // s84
-    public final void v0(float f, int i) {
     }
 }

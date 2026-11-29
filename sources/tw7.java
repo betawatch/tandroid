@@ -1,113 +1,90 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.os.Build;
-import org.telegram.messenger.beta.R;
+import android.content.ContentResolver;
+import android.net.Uri;
+import android.util.Log;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class tw7 extends zw3 {
-    public final /* synthetic */ int D1;
-    public final /* synthetic */ dx7 E1;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class tw7 implements hu3, igd {
+    public final /* synthetic */ byte a = 0;
+    public String b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tw7(dx7 dx7Var, Context context, uk5 uk5Var, int i) {
-        super(uk5Var, context, false, false);
-        this.E1 = dx7Var;
-        this.D1 = i;
+    public tw7(String str) {
+        this.b = str;
     }
 
-    @Override // zw3
-    public final boolean E0(Integer num) {
-        zw7 zw7Var = this.E1.B0;
-        if (num.intValue() == 3) {
-            int i = 0;
-            for (int i2 = 0; i2 < zw7Var.getChildCount(); i2++) {
-                if (zw7Var.getChildAt(i2) instanceof s39) {
-                    i++;
-                }
-            }
-            int f = uc7.s1(this.a).l4.F1.f();
-            ex0 ex0Var = this.c;
-            if (i >= f && !yac.h(this.a).p()) {
-                String G = ob6.G(uc7.s1(this.a).l4.G1.f(), "StoryPremiumWidgets2", new Object[0]);
-                try {
-                    ex0Var.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-                new d31(ex0Var, this.J0).I(R.raw.star_premium_2, ob6.M0(2131748953, null), hl.N2(G, aob.Xc, 0, new zg3(this, (byte) 28), this.J0)).k(true);
-                return false;
-            }
-            if (i >= uc7.s1(this.a).l4.G1.f()) {
-                try {
-                    ex0Var.performHapticFeedback(3);
-                } catch (Exception unused2) {
-                }
-                new d31(ex0Var, this.J0).I(R.raw.chats_infotip, ob6.M0(2131748732, "LimitReached"), ob6.G(uc7.s1(this.a).l4.G1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
-                return false;
-            }
-        }
-        return true;
+    @Override // hu3
+    public final char charAt(int i) {
+        return this.b.charAt(i);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:5:0x0040 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x0041 A[RETURN] */
-    @Override // zw3
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean F0(Integer num) {
-        gc1 gc1Var;
-        dx7 dx7Var = this.E1;
-        zw7 zw7Var = dx7Var.B0;
-        boolean z = false;
-        if (dx7Var.H1) {
-            return num.intValue() == 2;
-        }
-        if (num.intValue() == 5) {
-            int i = 0;
-            while (true) {
-                if (i >= zw7Var.getChildCount()) {
-                    break;
-                }
-                if (zw7Var.getChildAt(i) instanceof xwc) {
-                    z = true;
-                    break;
-                }
-                i++;
-            }
-            return !z;
-        }
-        if (num.intValue() != 6 || ((gc1Var = dx7Var.U1) != null && gc1Var.c())) {
-        }
+    @Override // hu3
+    public final int h(int i) {
+        return -1;
     }
 
-    @Override // zw3
-    public final boolean G0(Runnable runnable) {
-        sbb sbbVar = ((wab) this.E1).o2;
-        Activity activity = sbbVar.b;
-        if (activity == null) {
-            return true;
-        }
-        if (Build.VERSION.SDK_INT >= 33) {
-            if (activity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) {
-                return true;
-            }
-            activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_AUDIO"}, jn7.z1);
-            sbbVar.z2 = (hl3) runnable;
-            return false;
-        }
-        if (activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0) {
-            return true;
-        }
-        activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, jn7.z1);
-        sbbVar.z2 = (hl3) runnable;
+    @Override // hu3
+    public final boolean i(int i) {
         return false;
     }
 
-    @Override // nx0
-    public final void k0() {
-        this.E1.Q0(this.D1);
+    @Override // hu3
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override // hu3
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return this.b;
+            default:
+                return super.toString();
+        }
+    }
+
+    @Override // igd
+    public final Object zzp() {
+        Object obj;
+        boolean z;
+        String str = this.b;
+        ContentResolver contentResolver = ied.g.getContentResolver();
+        Uri uri = ppf.a;
+        synchronized (ppf.class) {
+            ppf.c(contentResolver);
+            obj = ppf.k;
+        }
+        HashMap hashMap = ppf.g;
+        Boolean bool = Boolean.FALSE;
+        Boolean bool2 = (Boolean) ppf.a(hashMap, str, bool);
+        if (bool2 != null) {
+            z = bool2.booleanValue();
+        } else {
+            String b = ppf.b(contentResolver, str);
+            boolean z2 = false;
+            if (b != null && !b.equals("")) {
+                if (ppf.c.matcher(b).matches()) {
+                    bool = Boolean.TRUE;
+                    z2 = true;
+                } else if (!ppf.d.matcher(b).matches()) {
+                    Log.w("Gservices", b10.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
+                }
+                ppf.e(obj, hashMap, str, bool);
+                z = z2;
+            }
+            bool = bool2;
+            ppf.e(obj, hashMap, str, bool);
+            z = z2;
+        }
+        return Boolean.valueOf(z);
+    }
+
+    public /* synthetic */ tw7() {
     }
 }

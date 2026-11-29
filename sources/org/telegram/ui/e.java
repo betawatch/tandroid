@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final class e extends AnimatorListenerAdapter {
     public final /* synthetic */ o a;
@@ -25,24 +25,24 @@ public final class e extends AnimatorListenerAdapter {
             oVar.i0.i();
             oVar.b1.a(oVar.v0[0].getBackgroundColor(), true);
             oVar.c1.a(oVar.v0[1].getBackgroundColor(), true);
-            tw twVar = oVar.L;
-            if (twVar != null) {
-                twVar.y();
+            sx sxVar = oVar.L;
+            if (sxVar != null) {
+                sxVar.z();
             }
-            Object l = qd4.l(1, oVar.e0);
+            Object l = te4.l(1, oVar.e0);
             oVar.Q0.Q(oVar.v0[0].b);
-            amb ambVar = oVar.Q0;
-            ambVar.z0 = oVar.v0[0].d;
-            ambVar.e(true);
+            cpb cpbVar = oVar.Q0;
+            cpbVar.z0 = oVar.v0[0].d;
+            cpbVar.e(true);
             oVar.g0(false);
             oVar.d0();
             oVar.v0[1].a();
             oVar.v0[1].setVisibility(8);
-            if (l instanceof aw) {
-                ((aw) l).a();
+            if (l instanceof zw) {
+                ((zw) l).a();
             }
             if (l instanceof TLRPC.WebPage) {
-                rxc.o((TLRPC.WebPage) l);
+                z0d.o((TLRPC.WebPage) l);
             }
         } else {
             oVar.S();

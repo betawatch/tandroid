@@ -1,51 +1,83 @@
 // default package
 
 import android.util.Log;
+import j$.util.DesugarCollections;
 import j$.util.Objects;
-import java.io.File;
-import java.util.Collections;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ty2 {
-    public final p63 a;
-    public final rx6 b;
+public final /* synthetic */ class ty2 implements ws4 {
+    public final /* synthetic */ byte a;
 
-    public ty2(p63 p63Var, gd4 gd4Var) {
-        this.a = p63Var;
-        this.b = new rx6(gd4Var);
+    public /* synthetic */ ty2(nh5 nh5Var) {
+        this.a = (byte) 2;
     }
 
-    public final String a(String str) {
-        String substring;
-        rx6 rx6Var = this.b;
-        synchronized (rx6Var) {
-            if (Objects.equals((String) rx6Var.c, str)) {
-                return (String) rx6Var.d;
-            }
-            gd4 gd4Var = (gd4) rx6Var.b;
-            sy2 sy2Var = rx6.n;
-            File file = new File((File) gd4Var.d, str);
-            file.mkdirs();
-            List e = gd4.e(file.listFiles(sy2Var));
-            if (e.isEmpty()) {
-                substring = null;
-                Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
-            } else {
-                substring = ((File) Collections.min(e, rx6.r)).getName().substring(4);
-            }
-            return substring;
+    @Override // ws4
+    public final Object invoke(Object obj) {
+        switch (this.a) {
+            case 0:
+                qy2 qy2Var = (qy2) obj;
+                if (qy2Var instanceof vy2) {
+                    return (vy2) qy2Var;
+                }
+                return null;
+            case 1:
+                fz2 fz2Var = (fz2) obj;
+                fz2Var.getClass();
+                Log.w("FirebaseSessions", "CorruptionException in session configs DataStore", fz2Var);
+                return bnf.e;
+            default:
+                wl7 wl7Var = (wl7) obj;
+                Map a = wl7Var.a();
+                LinkedHashMap linkedHashMap = wl7Var.a;
+                Iterator it = a.entrySet().iterator();
+                long j = 0;
+                while (true) {
+                    if (it.hasNext()) {
+                        Map.Entry entry = (Map.Entry) it.next();
+                        if (entry.getValue() instanceof Set) {
+                            lm8 lm8Var = (lm8) entry.getKey();
+                            Set set = (Set) entry.getValue();
+                            String c = nh5.c(System.currentTimeMillis());
+                            if (set.contains(c)) {
+                                Object[] objArr = {c};
+                                HashSet hashSet = new HashSet(1);
+                                Object obj2 = objArr[0];
+                                Objects.requireNonNull(obj2);
+                                if (hashSet.add(obj2)) {
+                                    wl7Var.c(lm8Var, DesugarCollections.unmodifiableSet(hashSet));
+                                    j++;
+                                } else {
+                                    mo6.f(obj2, "duplicate element: ");
+                                }
+                            } else {
+                                lm8Var.getClass();
+                                wl7Var.b();
+                                linkedHashMap.remove(lm8Var);
+                            }
+                        }
+                    } else {
+                        lm8 lm8Var2 = nh5.c;
+                        if (j == 0) {
+                            lm8Var2.getClass();
+                            wl7Var.b();
+                            linkedHashMap.remove(lm8Var2);
+                        } else {
+                            wl7Var.c(lm8Var2, Long.valueOf(j));
+                        }
+                    }
+                }
+                return null;
         }
     }
 
-    public final void b(String str) {
-        rx6 rx6Var = this.b;
-        synchronized (rx6Var) {
-            if (!Objects.equals((String) rx6Var.c, str)) {
-                rx6.d0((gd4) rx6Var.b, str, (String) rx6Var.d);
-                rx6Var.c = str;
-            }
-        }
+    public /* synthetic */ ty2(byte b) {
+        this.a = b;
     }
 }

@@ -1,37 +1,40 @@
 // default package
 
-import android.util.Log;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Iterator;
+import java.util.Set;
 
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class icd extends zad {
-    public final /* synthetic */ byte i;
+public abstract class icd {
+    public static final mi0 a = new mi0("GoogleSignInCommon", new String[0]);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ icd(ko9 ko9Var, String str, Object obj, byte b) {
-        super(ko9Var, str, obj);
-        this.i = b;
+    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
+        a.a("getSignInIntent()", new Object[0]);
+        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
+        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
+        intent.setPackage(context.getPackageName());
+        intent.setClass(context, SignInHubActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("config", signInConfiguration);
+        intent.putExtra("config", bundle);
+        return intent;
     }
 
-    @Override // zad
-    public final /* synthetic */ Object d(String str) {
-        switch (this.i) {
-            case 0:
-                if (gmf.c.matcher(str).matches()) {
-                    return Boolean.TRUE;
-                }
-                if (gmf.d.matcher(str).matches()) {
-                    return Boolean.FALSE;
-                }
-                String str2 = this.b;
-                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
-                sb.append("Invalid boolean value for ");
-                sb.append(str2);
-                sb.append(": ");
-                sb.append(str);
-                Log.e("PhenotypeFlag", sb.toString());
-                return null;
-            default:
-                return str;
+    public static void b(Context context) {
+        jcd.x1(context).B1();
+        Set set = e25.a;
+        synchronized (set) {
         }
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            ((e25) it.next()).b();
+        }
+        f25.a();
     }
 }

@@ -1,32 +1,32 @@
 // default package
 
+import android.widget.Toast;
+import java.util.List;
+import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ti1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.TL_error b;
+public final class ti1 implements ResultCallback {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ ui1 b;
 
-    public /* synthetic */ ti1(TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = tL_error;
+    public ti1(ui1 ui1Var, int i) {
+        this.b = ui1Var;
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.b;
-        switch (b) {
-            case 0:
-                d31.e0(tL_error);
-                break;
-            default:
-                if (tL_error != null) {
-                    d31.e0(tL_error);
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onComplete(Object obj) {
+        op7.f(this.a).d(new z31(this, (List) obj, (byte) 25));
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(TLRPC.TL_error tL_error) {
+        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(Throwable th) {
     }
 }

@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-final class zzel extends yfb implements is4 {
+final class zzel extends yib implements kt4 {
     int zza;
     final /* synthetic */ zzeq zzb;
     final /* synthetic */ long zzc;
@@ -12,23 +12,23 @@ final class zzel extends yfb implements is4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzel(zzeq zzeqVar, long j, RecaptchaAction recaptchaAction, zw2 zw2Var) {
-        super(2, zw2Var);
+    public zzel(zzeq zzeqVar, long j, RecaptchaAction recaptchaAction, fy2 fy2Var) {
+        super(2, fy2Var);
         this.zzb = zzeqVar;
         this.zzc = j;
         this.zzd = recaptchaAction;
     }
 
-    @Override // qf0
-    public final zw2 create(Object obj, zw2 zw2Var) {
-        zzel zzelVar = new zzel(this.zzb, this.zzc, this.zzd, zw2Var);
+    @Override // qg0
+    public final fy2 create(Object obj, fy2 fy2Var) {
+        zzel zzelVar = new zzel(this.zzb, this.zzc, this.zzd, fy2Var);
         zzelVar.zze = obj;
         return zzelVar;
     }
 
-    @Override // is4
+    @Override // kt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzel) create((zzhk) obj, (zw2) obj2)).invokeSuspend(g9c.a);
+        return ((zzel) create((zzhk) obj, (fy2) obj2)).invokeSuspend(icc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:12:0x0042, code lost:
@@ -43,20 +43,20 @@ final class zzel extends yfb implements is4 {
     
         if (r11 != r3) goto L13;
      */
-    @Override // qf0
+    @Override // qg0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zza;
-        vx2 vx2Var = vx2.a;
+        bz2 bz2Var = bz2.a;
         try {
         } catch (zzcg e) {
-            obj = ixe.a(e.zzc());
+            obj = w0f.a(e.zzc());
         }
         if (i == 0) {
-            ixe.b(obj);
+            w0f.b(obj);
             zzhkVar = (zzhk) this.zze;
             zzeq zzeqVar = this.zzb;
             long j = this.zzc;
@@ -66,11 +66,11 @@ final class zzel extends yfb implements is4 {
             obj = new zzhf(9, new zzeo(zzeqVar, j, recaptchaAction, null), null);
         } else {
             if (i != 1) {
-                ixe.b(obj);
-                return new he9(obj);
+                w0f.b(obj);
+                return new bh9(obj);
             }
             zzhkVar = (zzhk) this.zze;
-            ixe.b(obj);
+            w0f.b(obj);
         }
         this.zze = null;
         this.zza = 2;

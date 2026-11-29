@@ -1,49 +1,317 @@
 // default package
 
-import android.graphics.PointF;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class aqa {
-    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
-    public static final Pattern b;
-    public static final Pattern c;
-    public static final Pattern d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public class aqa extends View {
+    public final io E;
+    private final Path F;
+    private final Path G;
+    private final Path H;
+    private final Path I;
+    private final Path J;
+    public final mn K;
+    public final mn L;
+    public float M;
+    public long N;
+    public float O;
+    public int P;
+    public int Q;
+    public final TextPaint R;
+    public int S;
+    public final byte a;
+    public float b;
+    public float c;
+    public float d;
+    public boolean e;
+    public final mn f;
+    public rfc h;
+    public final Paint n;
+    public final Paint r;
+    public final Paint s;
+    public final Paint w;
+    public final Paint x;
+    public final io y;
 
-    static {
-        String str = gcc.a;
-        Locale locale = Locale.US;
-        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        d = Pattern.compile("\\\\an(\\d+)");
+    /* JADX WARN: Multi-variable type inference failed */
+    public aqa(Context context, int i) {
+        super(context);
+        this.b = 0.0f;
+        this.c = 1.0f;
+        r53 r53Var = r53.h;
+        this.f = new mn(this, 0L, 320L, r53Var);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        Paint paint2 = new Paint(1);
+        this.r = paint2;
+        Paint paint3 = new Paint(1);
+        this.s = paint3;
+        Paint paint4 = new Paint(1);
+        this.w = paint4;
+        Paint paint5 = new Paint(1);
+        this.x = paint5;
+        io ioVar = new io(false, true, true);
+        this.y = ioVar;
+        this.F = new Path();
+        this.G = new Path();
+        this.H = new Path();
+        this.I = new Path();
+        this.J = new Path();
+        this.K = new mn(this, 0L, 350L, r53Var);
+        this.L = new mn(this, 0L, 350L, r53Var);
+        this.R = new TextPaint(1);
+        this.a = i;
+        ioVar.x(hm.o());
+        ioVar.n(0.3f, 40L, r53Var);
+        ioVar.setCallback(this);
+        ioVar.u(-1);
+        Point point = hm.q;
+        ioVar.N = point.x;
+        if (i == 0) {
+            ioVar.w(hm.L(15.0f));
+            this.E = null;
+            paint2.setColor(-1);
+            paint3.setColor(-1);
+            paint4.setColor(-1);
+            paint5.setColor(-1);
+            paint5.setStyle(Paint.Style.STROKE);
+            paint5.setStrokeCap(Paint.Cap.ROUND);
+        } else {
+            ioVar.w(hm.L(14.0f));
+            ioVar.b = 5;
+            io ioVar2 = new io(false, true, true);
+            this.E = ioVar2;
+            ioVar2.N = point.x;
+            ioVar2.w(hm.L(14.0f));
+            ioVar2.x(hm.o());
+            ioVar2.n(0.3f, 40L, r53Var);
+            ioVar2.setCallback(this);
+            ioVar2.u(-1);
+            if (i == 1) {
+                ioVar2.t(nd6.M0(2131750619, null), true, true);
+            } else if (i == 2) {
+                ioVar2.t(nd6.M0(2131750620, null), true, true);
+            } else if (i == 3) {
+                ioVar2.t(nd6.M0(2131742553, null), true, true);
+            }
+        }
+        ioVar.t("", true, true);
+        paint.setColor(-1);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.XOR));
     }
 
-    public static PointF a(String str) {
-        String group;
-        String group2;
-        Matcher matcher = b.matcher(str);
-        Matcher matcher2 = c.matcher(str);
-        boolean find = matcher.find();
-        boolean find2 = matcher2.find();
-        if (find) {
-            if (find2) {
-                efd.e("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
-            }
-            group = matcher.group(1);
-            group2 = matcher.group(2);
-        } else {
-            if (!find2) {
-                return null;
-            }
-            group = matcher2.group(1);
-            group2 = matcher2.group(2);
+    public final void a(float f) {
+        this.e = true;
+        float f2 = this.b;
+        this.d = (f - f2) / (this.c - f2);
+        d(f);
+    }
+
+    public final void b() {
+        this.b = 0.0f;
+        this.c = 0.9f;
+    }
+
+    public final void c(float f) {
+        float f2 = this.b;
+        float f3 = (f - f2) / (this.c - f2);
+        this.d = f3;
+        this.f.e(true, f3);
+        d(f);
+    }
+
+    public final void d(float f) {
+        String str = Math.round(100.0f * f) + "%";
+        io ioVar = this.y;
+        if (!TextUtils.equals(ioVar.i, str)) {
+            ioVar.a();
+            ioVar.n(0.3f, this.e ? 320L : 40L, r53.h);
+            ioVar.t(str, true, true);
         }
-        group.getClass();
-        float parseFloat = Float.parseFloat(group.trim());
-        group2.getClass();
-        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
+        if (this.a == 1) {
+            this.n.setColor(vl4.f(f));
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        canvas.save();
+        RectF rectF = hm.P;
+        rectF.set(0.0f, 0.0f, this.P, this.Q);
+        this.F.rewind();
+        Path path = this.F;
+        float f = this.O;
+        path.addRoundRect(rectF, f, f, Path.Direction.CW);
+        canvas.clipPath(this.F);
+        float e = this.e ? this.f.e(false, this.d) : this.d;
+        canvas.saveLayerAlpha(0.0f, 0.0f, this.P, this.Q, op7.d4, 31);
+        byte b = this.a;
+        io ioVar = this.y;
+        if (b == 0) {
+            ioVar.setBounds(hm.L(42.0f), -hm.L(1.0f), this.P, this.Q - hm.L(1.0f));
+            ioVar.draw(canvas);
+            canvas.drawPath(this.G, this.r);
+            canvas.drawPath(this.H, this.s);
+            float f2 = this.c;
+            float f3 = this.b;
+            float f4 = f2 - f3;
+            double d = f4 != 0.0f ? (f4 * this.d) + f3 : 0.0f;
+            float d2 = this.K.d(d > 0.25d);
+            canvas.save();
+            canvas.translate((1.0f - d2) * (-hm.N(0.33f)), 0.0f);
+            Paint paint = this.w;
+            paint.setAlpha((int) (d2 * 255.0f));
+            canvas.drawPath(this.I, paint);
+            canvas.restore();
+            float d3 = this.L.d(d > 0.5d);
+            canvas.save();
+            canvas.translate((1.0f - d3) * (-hm.N(0.66f)), 0.0f);
+            Paint paint2 = this.x;
+            paint2.setAlpha((int) (d3 * 255.0f));
+            canvas.drawPath(this.J, paint2);
+            canvas.restore();
+        } else {
+            int L = hm.L(12.33f);
+            int i = -hm.L(1.0f);
+            int c = (this.P - ((int) ioVar.c())) - hm.L(6.0f);
+            int L2 = this.Q - hm.L(1.0f);
+            io ioVar2 = this.E;
+            ioVar2.setBounds(L, i, c, L2);
+            ioVar2.draw(canvas);
+            ioVar.setBounds(this.P - hm.L(111.0f), -hm.L(1.0f), this.P - hm.L(11.0f), this.Q - hm.L(1.0f));
+            ioVar.draw(canvas);
+        }
+        canvas.save();
+        canvas.drawRect(0.0f, 0.0f, this.P * e, this.Q, this.n);
+        canvas.restore();
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float i;
+        boolean z = false;
+        if (this.P <= 0) {
+            return false;
+        }
+        float x = motionEvent.getX();
+        if (motionEvent.getAction() == 0) {
+            this.N = System.currentTimeMillis();
+            this.e = false;
+        } else if (motionEvent.getAction() == 2 || motionEvent.getAction() == 1) {
+            float f = this.c;
+            float f2 = this.b;
+            float A = f - f2 != 0.0f ? te4.A(f, f2, this.d, f2) : 0.0f;
+            if (motionEvent.getAction() != 1 || System.currentTimeMillis() - this.N >= ViewConfiguration.getTapTimeout()) {
+                i = Utilities.i(((x - this.M) / this.P) + this.d, 1.0f, 0.0f);
+                this.d = i;
+                this.e = false;
+                z = true;
+            } else {
+                this.f.e(true, this.d);
+                i = x / this.P;
+                this.d = i;
+                this.e = true;
+            }
+            float f3 = this.c;
+            float f4 = this.b;
+            float A2 = f3 - f4 != 0.0f ? te4.A(f3, f4, i, f4) : 0.0f;
+            if (z) {
+                if ((A2 <= f4 && A > A2) || (A2 >= f3 && A < A2)) {
+                    try {
+                        performHapticFeedback(3, 1);
+                    } catch (Exception unused) {
+                    }
+                } else if (Math.floor(A * 5.0f) != Math.floor(5.0f * A2)) {
+                    hm.W3(this);
+                }
+            }
+            d(A2);
+            rfc rfcVar = this.h;
+            if (rfcVar != null) {
+                rfcVar.a(Float.valueOf(A2));
+            }
+        }
+        this.M = x;
+        return true;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int L;
+        this.O = hm.L(12.0f);
+        float L2 = hm.L(16.0f);
+        TextPaint textPaint = this.R;
+        textPaint.setTextSize(L2);
+        this.y.w(hm.L(15.0f));
+        int i3 = this.S;
+        byte b = this.a;
+        if (i3 > 0) {
+            this.P = i3;
+            L = hm.L(48.0f);
+            this.Q = L;
+        } else if (b == 0) {
+            this.P = (int) Math.min(textPaint.measureText(nd6.M0(2131744345, null)) + hm.L(88.0f), View.MeasureSpec.getSize(i));
+            L = hm.L(48.0f);
+            this.Q = L;
+        } else {
+            this.P = hm.L(190.0f);
+            L = hm.L(44.0f);
+            this.Q = L;
+        }
+        setMeasuredDimension(this.P, L);
+        if (b == 0) {
+            float L3 = hm.L(25.0f);
+            float f = this.Q / 2.0f;
+            this.r.setPathEffect(new CornerPathEffect(hm.N(1.33f)));
+            this.G.rewind();
+            this.G.moveTo(L3 - hm.N(8.66f), f - hm.N(2.9f));
+            this.G.lineTo(L3 - hm.N(3.0f), f - hm.N(2.9f));
+            this.G.lineTo(L3 - hm.N(3.0f), hm.N(2.9f) + f);
+            this.G.lineTo(L3 - hm.N(8.66f), hm.N(2.9f) + f);
+            this.G.close();
+            this.s.setPathEffect(new CornerPathEffect(hm.N(2.66f)));
+            this.H.rewind();
+            this.H.moveTo(L3 - hm.N(7.5f), f);
+            this.H.lineTo(L3, f - hm.N(7.33f));
+            this.H.lineTo(L3, hm.N(7.33f) + f);
+            this.H.close();
+            this.I.rewind();
+            RectF rectF = hm.P;
+            rectF.set((L3 - hm.N(0.33f)) - hm.L(4.33f), f - hm.L(4.33f), (L3 - hm.N(0.33f)) + hm.L(4.33f), hm.L(4.33f) + f);
+            this.I.arcTo(rectF, -60.0f, 120.0f);
+            this.I.close();
+            Paint.Style style = Paint.Style.STROKE;
+            Paint paint = this.x;
+            paint.setStyle(style);
+            paint.setStrokeWidth(hm.L(2.0f));
+            this.J.rewind();
+            rectF.set((L3 - hm.N(0.33f)) - hm.L(8.0f), f - hm.L(8.0f), (L3 - hm.N(0.33f)) + hm.L(8.0f), f + hm.L(8.0f));
+            this.J.arcTo(rectF, -70.0f, 140.0f);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.y || drawable == this.E || super.verifyDrawable(drawable);
     }
 }

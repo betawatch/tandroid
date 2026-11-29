@@ -1,39 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class u6b extends o68 {
-    public final /* synthetic */ v6b P3;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u6b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ StickersActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u6b(v6b v6bVar, Context context, lcb lcbVar, m68 m68Var, x53 x53Var) {
-        super(context, lcbVar, m68Var, x53Var);
-        this.P3 = v6bVar;
+    public /* synthetic */ u6b(StickersActivity stickersActivity, byte b) {
+        this.a = b;
+        this.b = stickersActivity;
     }
 
-    @Override // o68
-    public final boolean C0() {
-        return getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.P3.f.getCurrentItem();
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        if (si5.c) {
-            si5.b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (si5.c) {
-            si5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        StickersActivity stickersActivity = this.b;
+        switch (b) {
+            case 0:
+                stickersActivity.p0();
+                break;
+            default:
+                stickersActivity.n--;
+                break;
         }
     }
 }

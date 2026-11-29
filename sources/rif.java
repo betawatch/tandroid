@@ -1,9 +1,45 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class rif {
-    public static final HashMap a = new HashMap();
+public final class rif extends umf {
+    private static final rif zzb;
+    private int zzd;
+    private int zze;
+    private cnf zzf;
+    private cnf zzg;
+    private int zzh;
+
+    static {
+        rif rifVar = new rif();
+        zzb = rifVar;
+        umf.e(rif.class, rifVar);
+    }
+
+    public rif() {
+        qof qofVar = qof.d;
+        this.zzf = qofVar;
+        this.zzg = qofVar;
+    }
+
+    @Override // umf
+    public final Object h(int i, umf umfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new rof(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001᠌\u0000\u0002\u001b\u0003\u001b\u0004င\u0001", new Object[]{"zzd", "zze", dmf.x, "zzf", xgf.class, "zzg", xgf.class, "zzh"});
+        }
+        if (i2 == 3) {
+            return new rif();
+        }
+        if (i2 == 4) {
+            return new vgf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
+    }
 }

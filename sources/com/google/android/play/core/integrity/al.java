@@ -2,21 +2,21 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class al implements i4d {
-    private final m4d a;
-    private final m4d b;
-    private final m4d c;
+public final class al implements r7d {
+    private final v7d a;
+    private final v7d b;
+    private final v7d c;
 
-    public al(m4d m4dVar, m4d m4dVar2, m4d m4dVar3, m4d m4dVar4) {
-        this.a = m4dVar;
-        this.b = m4dVar2;
-        this.c = m4dVar3;
+    public al(v7d v7dVar, v7d v7dVar2, v7d v7dVar3, v7d v7dVar4) {
+        this.a = v7dVar;
+        this.b = v7dVar2;
+        this.c = v7dVar3;
     }
 
-    @Override // m4d
+    @Override // v7d
     public final /* bridge */ /* synthetic */ Object a() {
-        return new aj((Context) this.a.a(), (h5d) this.b.a(), ((au) this.c).a(), new i());
+        return new aj((Context) this.a.a(), (q8d) this.b.a(), ((au) this.c).a(), new i());
     }
 }

@@ -1,150 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
+import android.app.Activity;
 import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Wallet.c;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ie0 extends LinearLayout implements fn7 {
-    public final int a;
-    public final vnb b;
-    public final TextView c;
-    public final p66 d;
-    public pj e;
-    public final wm2[] f;
-    public boolean h;
-    public boolean n;
+public final class ie0 extends ImageView {
+    public long a;
+    public final /* synthetic */ je0 b;
 
-    public ie0(Context context, int i, pj pjVar, vnb vnbVar) {
-        super(context);
-        this.f = new wm2[1];
-        this.a = i;
-        this.b = vnbVar;
-        this.e = pjVar;
-        setOrientation(1);
-        setPadding(hl.L(18.0f), hl.L(9.0f), hl.L(18.0f), hl.L(9.0f));
-        int L = hl.L(24.0f);
-        int i2 = aob.wj;
-        Drawable b0 = aob.b0(L, aob.v0(i2, vnbVar));
-        uob M = yob.M(i2);
-        setBackground(b0);
-        yob.j(this, b0, M, null, vnbVar);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 13.0f);
-        yob.X(textView, aob.yj, vnbVar);
-        textView.setGravity(17);
-        addView(textView, tre.q(-2, -2, 0.0f, 17, 0, 0, 0, 0));
-        p66 p66Var = new p66(context, vnbVar);
-        this.d = p66Var;
-        p66Var.setTextSize(1, 12.0f);
-        p66Var.setText(hl.E2(hl.N2(ob6.M0(2131750074, null), -1, 0, new he0(context, vnbVar, (byte) 0), null), true, hl.L(2.6666667f), hl.L(1.0f)));
-        p66Var.setGravity(17);
-        addView(p66Var, tre.q(-2, -2, 0.0f, 17, 0, 1, 0, 0));
-        b();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ie0(je0 je0Var, Activity activity) {
+        super(activity);
+        this.b = je0Var;
+        this.a = 0L;
     }
 
-    public final void a() {
-        this.h = true;
-        this.e = pj.b;
-        setPadding(hl.L(14.0f), hl.L(7.0f), hl.L(12.0f), hl.L(7.0f));
-        int L = hl.L(18.0f);
-        int i = aob.h5;
-        vnb vnbVar = this.b;
-        ShapeDrawable b0 = aob.b0(L, aob.v0(i, vnbVar));
-        uob M = yob.M(i);
-        setBackground(b0);
-        yob.j(this, b0, M, null, vnbVar);
-        setElevation(hl.L(2.0f));
-        int i2 = aob.G6;
-        TextView textView = this.c;
-        yob.X(textView, i2, vnbVar);
-        textView.setTextSize(1, 14.0f);
-        this.d.setVisibility(8);
-        int i3 = this.a;
-        if (c.C(i3).z() == 0) {
-            c.C(i3).J();
-        }
-        b();
-    }
-
-    public final void b() {
-        pj pjVar = pj.b;
-        oj j = (this.h || (this.n && this.e == pjVar)) ? oj.j(c.C(this.a).z(), pjVar) : jxa.u(this.a, this.e).p();
-        if (this.h) {
-            this.c.setText(hl.E2(nza.b1(true, ob6.a0(null, null, 2131749571, "⭐️ ".concat(j.o(2).d())), 0.85f, this.f), true, hl.L(2.0f), hl.L(0.5f)));
-            return;
-        }
-        pj pjVar2 = this.e;
-        if (pjVar2 == pj.a) {
-            this.c.setText(nza.b1(false, ob6.a0(null, null, 2131750075, ob6.E(j.a(), ',')), 0.6f, null));
-            p66 p66Var = this.d;
-            int i = aob.xj;
-            yob.X(p66Var, i, this.b);
-            yob.G(this.d, i, this.b);
-            this.d.setText(hl.E2(hl.N2(ob6.M0(2131750074, null), -1, 0, new pz(this, (byte) 7), null), true, hl.L(2.6666667f), hl.L(1.0f)));
-            return;
-        }
-        if (pjVar2 == pjVar) {
-            this.c.setText(nza.b1(true, hl.S2(ob6.a0(null, null, 2131750073, this.n ? j.o(2).d() : j.b())), 0.6f, this.f));
-            this.f[0].a(aob.xj);
-            StringBuilder sb = new StringBuilder(10);
-            sb.append('~');
-            di0.h();
-            sb.append(di0.f("USD", 2, (long) (j.c() * uc7.s1(this.a).l4.k.i * 100.0d), false));
-            p66 p66Var2 = this.d;
-            int i2 = aob.yj;
-            int i3 = aob.wj;
-            xob xobVar = yob.a;
-            yob.m(p66Var2, i2, i3, 3, 0.33f, this.b);
-            yob.n(this.d, 2, i2, i3, 3, 0.33f, this.b);
-            this.d.setText(sb);
-        }
-    }
-
-    @Override // fn7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != jn7.A3) {
-            if (i != jn7.d4) {
-                return;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        rfc rfcVar;
+        int action = motionEvent.getAction();
+        je0 je0Var = this.b;
+        if (action == 0) {
+            if (System.currentTimeMillis() < this.a + 350) {
+                return false;
             }
-            if (!this.h && !this.n) {
-                return;
+            this.a = System.currentTimeMillis();
+            je0Var.b = true;
+            je0Var.c = false;
+            hm.d3(new ze(je0Var, op7.U5, (byte) 8), 350L);
+        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+            je0Var.b = false;
+            if (!je0Var.c && (rfcVar = je0Var.d) != null) {
+                rfcVar.a(Boolean.FALSE);
+                try {
+                    je0Var.a.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
             }
         }
-        b();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return isEnabled() && super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        b();
-        int i = this.a;
-        jn7.f(i).b(this, jn7.A3);
-        jn7.f(i).b(this, jn7.E3);
-        jn7.f(i).b(this, jn7.d4);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = this.a;
-        jn7.f(i).n(this, jn7.A3);
-        jn7.f(i).n(this, jn7.E3);
-        jn7.f(i).n(this, jn7.d4);
-    }
-
-    public ie0(int i, vnb vnbVar, Context context) {
-        this(context, i, pj.a, vnbVar);
+        super.onTouchEvent(motionEvent);
+        return true;
     }
 }

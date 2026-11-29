@@ -1,40 +1,29 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.SaveToGallerySettingsActivity;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ht9 extends in {
-    public boolean s;
-    public final mm w;
-    public final /* synthetic */ SaveToGallerySettingsActivity x;
+public final /* synthetic */ class ht9 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wt9 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ht9(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
-        super(activity, true, true, false);
-        this.x = saveToGallerySettingsActivity;
-        this.w = new mm(this);
-        getDrawable().K = true;
+    public /* synthetic */ ht9(wt9 wt9Var, byte b) {
+        this.a = b;
+        this.b = wt9Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f = this.s ? 1.0f : 0.0f;
-        mm mmVar = this.w;
-        mmVar.e(false, f);
-        int i = aob.y6;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
-        setTextColor(vm2.f(mmVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(aob.n6)));
-        super.dispatchDraw(canvas);
-    }
-
-    public final void e(boolean z, boolean z2) {
-        if (this.s != z) {
-            this.s = z;
-            this.w.e(z2, z ? 1.0f : 0.0f);
-            invalidate();
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        wt9 wt9Var = this.b;
+        switch (b) {
+            case 0:
+                wt9Var.K0 = null;
+                break;
+            default:
+                wt9Var.dismiss();
+                break;
         }
     }
 }

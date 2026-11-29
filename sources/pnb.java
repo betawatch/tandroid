@@ -1,60 +1,41 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class pnb extends Drawable {
-    public final RectF a = new RectF();
-    public final /* synthetic */ View b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Paint e;
+public final class pnb extends FrameLayout {
+    public TextView a;
+    public onb b;
+    public TLRPC.TL_help_termsOfService c;
+    public int d;
 
-    public pnb(View view, View view2, int i, Paint paint) {
-        this.b = view;
-        this.c = view2;
-        this.d = i;
-        this.e = paint;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float f = bounds.left;
-        float f2 = bounds.top;
-        float f3 = bounds.right;
-        float f4 = bounds.bottom;
-        RectF rectF = this.a;
-        rectF.set(f, f2, f3, f4);
-        aob.s(this.b, this.c, null);
-        float f5 = this.d;
-        Paint paint = this.e;
-        if (paint == null) {
-            paint = aob.T0("paintChatActionBackground");
+    public final void a() {
+        onb onbVar = this.b;
+        int i = this.d;
+        o36 o36Var = (o36) onbVar;
+        o36Var.getClass();
+        aec.h(i).a0 = null;
+        byte b = 0;
+        aec.h(i).u(false);
+        LaunchActivity launchActivity = o36Var.a;
+        ArrayList arrayList = launchActivity.e0;
+        if (!arrayList.isEmpty()) {
+            ((e) b10.g(1, arrayList)).onResume();
         }
-        canvas.drawRoundRect(rectF, f5, f5, paint);
-        if (aob.b1()) {
-            canvas.drawRoundRect(rectF, f5, f5, aob.T0("paintChatActionBackgroundDarken"));
-        }
+        launchActivity.B0.animate().alpha(0.0f).setDuration(150L).setInterpolator(hm.G).withEndAction(new na5(o36Var, (byte) 27)).start();
+        TLRPC.TL_help_acceptTermsOfService tL_help_acceptTermsOfService = new TLRPC.TL_help_acceptTermsOfService();
+        tL_help_acceptTermsOfService.id = this.c.id;
+        ConnectionsManager.getInstance(this.d).sendRequest(tL_help_acceptTermsOfService, new dg2(b));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void setDelegate(onb onbVar) {
+        this.b = onbVar;
     }
 }

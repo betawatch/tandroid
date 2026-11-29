@@ -1,163 +1,62 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class g68 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j68 b;
-    public final /* synthetic */ x53 c;
-    public final /* synthetic */ lcb d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class g68 extends LinearLayout implements tqb {
+    public final n86 a;
+    public final n86 b;
+    public final /* synthetic */ i68 c;
 
-    public /* synthetic */ g68(j68 j68Var, lcb lcbVar, x53 x53Var) {
-        this.a = (byte) 2;
-        this.b = j68Var;
-        this.d = lcbVar;
-        this.c = x53Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g68(i68 i68Var, Context context) {
+        super(context);
+        wqb wqbVar;
+        wqb wqbVar2;
+        this.c = i68Var;
+        setOrientation(1);
+        int i = brb.d6;
+        p68 p68Var = i68Var.q0;
+        asb.h(i, p68Var.getResourceProvider(), this);
+        df0 df0Var = new df0(getContext());
+        df0Var.setImageDrawable(new q49(R.raw.utyan_draw, hm.L(120.0f), hm.L(120.0f)));
+        addView(df0Var, dve.t(op7.E1, op7.E1, 1, 0, 6, 0, 0));
+        Context context2 = getContext();
+        int i2 = brb.y6;
+        wqbVar = ((e) p68Var).resourceProvider;
+        n86 a = k3f.a(context2, 14.0f, i2, false, wqbVar);
+        this.a = a;
+        a.setGravity(17);
+        a.setText(nd6.M0(!i68Var.n0 ? 2131750009 : 2131750008, null));
+        addView(a, dve.t(-1, -2, 1, 64, 8, 64, 8));
+        Context context3 = getContext();
+        int i3 = brb.Xc;
+        wqbVar2 = ((e) p68Var).resourceProvider;
+        n86 a2 = k3f.a(context3, 14.0f, i3, false, wqbVar2);
+        this.b = a2;
+        a2.setGravity(17);
+        a2.setText(hm.F2(hm.N2(nd6.M0(2131750010, null), -1, 0, new z48(this, (byte) 3), null), true, hm.L(2.6666667f), hm.L(1.33f), 1.0f, R.drawable.msg_mini_forumarrow));
+        addView(a2, dve.t(-1, -2, 1, 32, 4, 32, 24));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0118  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0133  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0140  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x011a  */
-    @Override // android.view.View.OnClickListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onClick(View view) {
-        boolean z;
-        View view2;
-        View view3;
-        byte b = this.a;
-        x53 x53Var = this.c;
-        lcb lcbVar = this.d;
-        j68 j68Var = this.b;
-        switch (b) {
-            case 0:
-                o68 o68Var = j68Var.x;
-                j68 j68Var2 = o68Var.d1;
-                n68 n68Var = o68Var.y1;
-                if (j68Var2 != null) {
-                    j68Var2.a();
-                }
-                w9b w9bVar = new w9b(o68Var.getContext(), 86400, x53Var);
-                w9bVar.Q0();
-                w9bVar.R0(uc7.s1(o68Var.m2).j1(o68Var.l1));
-                w9bVar.F1 = true;
-                View[] viewPages = w9bVar.l1.getViewPages();
-                View view4 = viewPages[0];
-                if (view4 instanceof r9b) {
-                    r9b r9bVar = (r9b) view4;
-                    r9bVar.b(r9bVar.a);
-                }
-                View view5 = viewPages[1];
-                if (view5 instanceof r9b) {
-                    r9b r9bVar2 = (r9b) view5;
-                    r9bVar2.b(r9bVar2.a);
-                }
-                w9bVar.F0(false);
-                w9bVar.O0(1);
-                w9bVar.M0(false);
-                w96 w96Var = lcbVar.B0;
-                if (w96Var != null) {
-                    TLRPC.GroupCall groupCall = w96Var.s;
-                    if (groupCall == null ? true : groupCall.messages_enabled) {
-                        z = true;
-                        boolean a = n68Var.a();
-                        TL_stories.StoryItem storyItem = n68Var.a;
-                        boolean z2 = storyItem == null && storyItem.pinned;
-                        w96 w96Var2 = lcbVar.B0;
-                        int m = w96Var2 != null ? 0 : (int) w96Var2.m();
-                        w9bVar.v1 = z;
-                        w9bVar.w1 = a;
-                        w9bVar.x1 = z2;
-                        w9bVar.B1 = m;
-                        View[] viewPages2 = w9bVar.l1.getViewPages();
-                        view2 = viewPages2[0];
-                        if (view2 instanceof r9b) {
-                            r9b r9bVar3 = (r9b) view2;
-                            r9bVar3.b(r9bVar3.a);
-                        }
-                        view3 = viewPages2[1];
-                        if (view3 instanceof r9b) {
-                            r9b r9bVar4 = (r9b) view3;
-                            r9bVar4.b(r9bVar4.a);
-                        }
-                        w9bVar.N1 = new rm6(j68Var, w9bVar, (byte) 28);
-                        w9bVar.show();
-                        break;
-                    }
-                }
-                z = false;
-                boolean a2 = n68Var.a();
-                TL_stories.StoryItem storyItem2 = n68Var.a;
-                if (storyItem2 == null) {
-                }
-                w96 w96Var22 = lcbVar.B0;
-                if (w96Var22 != null) {
-                }
-                w9bVar.v1 = z;
-                w9bVar.w1 = a2;
-                w9bVar.x1 = z2;
-                w9bVar.B1 = m;
-                View[] viewPages22 = w9bVar.l1.getViewPages();
-                view2 = viewPages22[0];
-                if (view2 instanceof r9b) {
-                }
-                view3 = viewPages22[1];
-                if (view3 instanceof r9b) {
-                }
-                w9bVar.N1 = new rm6(j68Var, w9bVar, (byte) 28);
-                w9bVar.show();
-            case 1:
-                o68 o68Var2 = j68Var.x;
-                j68 j68Var3 = o68Var2.d1;
-                if (j68Var3 != null) {
-                    j68Var3.a();
-                }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, x53Var, o68Var2.getContext());
-                String M0 = ob6.M0(2131748571, null);
-                id idVar = alertDialog$Builder.a;
-                idVar.S = M0;
-                idVar.U = ob6.M0(2131748572, null);
-                alertDialog$Builder.j(ob6.M0(2131748573, null), new rm6(j68Var, lcbVar, (byte) 29));
-                alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-                alertDialog$Builder.c(-1);
-                alertDialog$Builder.o();
-                break;
-            default:
-                o68 o68Var3 = j68Var.x;
-                lcbVar.k1 = true;
-                lcbVar.U();
-                int i = o68Var3.m2;
-                Context context = o68Var3.getContext();
-                TL_stories.StoryItem storyItem3 = o68Var3.y1.a;
-                u58 u58Var = o68Var3.M0;
-                x53 x53Var2 = this.c;
-                d31 d31Var = new d31(u58Var, x53Var2);
-                ji7 ji7Var = new ji7(lcbVar, (byte) 13);
-                int i2 = nb9.v1;
-                nb9.E0(i, context, storyItem3.dialogId, true, false, new ArrayList(Collections.singleton(Integer.valueOf(storyItem3.id))), d31Var, x53Var2, new byte[0], null, ji7Var);
-                j68 j68Var4 = o68Var3.d1;
-                if (j68Var4 != null) {
-                    j68Var4.a();
-                    break;
-                }
-                break;
-        }
+    @Override // tqb
+    public final void updateColors() {
+        p68 p68Var = this.c.q0;
+        setBackgroundColor(p68Var.getThemedColor(brb.d6));
+        this.a.setTextColor(p68Var.getThemedColor(brb.y6));
+        int i = brb.Xc;
+        int themedColor = p68Var.getThemedColor(i);
+        n86 n86Var = this.b;
+        n86Var.setTextColor(themedColor);
+        n86Var.setLinkTextColor(p68Var.getThemedColor(i));
     }
 
-    public /* synthetic */ g68(j68 j68Var, x53 x53Var, lcb lcbVar, byte b) {
-        this.a = b;
-        this.b = j68Var;
-        this.c = x53Var;
-        this.d = lcbVar;
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

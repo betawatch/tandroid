@@ -1,186 +1,149 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.SharedPreferences;
+import android.os.Debug;
+import android.util.Log;
+import java.util.Iterator;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.utils.twidget.WidgetEngineService;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class jva extends View implements snb {
-    public final fe0 a;
-    public final hva b;
-    public final mm c;
-    public boolean d;
-    public iva e;
-    public boolean f;
-    public boolean h;
+public final /* synthetic */ class jva implements Runnable {
+    public final /* synthetic */ byte a;
 
-    public jva(Context context) {
-        super(context);
-        hva hvaVar = new hva();
-        hvaVar.c = -16777216;
-        hvaVar.d = -1;
-        this.b = hvaVar;
-        mm mmVar = new mm(new gva(this, (byte) 0), 380L, k43.h);
-        this.c = mmVar;
-        fe0 fe0Var = new fe0(context);
-        this.a = fe0Var;
-        fe0Var.setCallback(this);
-        this.d = false;
-        mmVar.e(false, 0.0f);
-        a();
-    }
-
-    public final void a() {
-        boolean z = this.h && this.f;
-        this.d = z;
-        this.c.d(z);
-        setEnabled(this.d);
-        setClickable(this.d);
-        invalidate();
-    }
-
-    public float getVisibilityFactor() {
-        return this.c.c;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.getClass();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.getClass();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float d = this.c.d(this.d);
-        int D = ik8.D(24.0f, getMeasuredWidth(), 2);
-        int measuredHeight = (getMeasuredHeight() - hl.L(24.0f)) / 2;
-        canvas.save();
-        canvas.translate(D, measuredHeight);
-        canvas.scale(d, d, 0.0f, hl.L(12.0f));
-        int L = hl.L(24.0f);
-        int L2 = hl.L(24.0f);
-        fe0 fe0Var = this.a;
-        fe0Var.setBounds(0, 0, L, L2);
-        hva hvaVar = this.b;
-        int i = hvaVar.c;
-        if (fe0Var.f != i) {
-            fe0Var.f = i;
-            if (fe0Var.c != null) {
-                fe0Var.d.setColorFilter(i, PorterDuff.Mode.MULTIPLY);
-                fe0Var.invalidateSelf();
-            }
-        }
-        int i2 = hvaVar.d;
-        if (fe0Var.e != i2) {
-            fe0Var.e = i2;
-            Drawable drawable = fe0Var.c;
-            if (drawable != null) {
-                drawable.setColorFilter(i2, PorterDuff.Mode.MULTIPLY);
-                fe0Var.invalidateSelf();
-            }
-        }
-        int i3 = hvaVar.c | (-16777216);
-        if (fe0Var.h != i3) {
-            fe0Var.h = i3;
-            fe0Var.b.v(i3, false);
-            fe0Var.invalidateSelf();
-        }
-        fe0Var.draw(canvas);
-        canvas.restore();
-    }
-
-    public void set(TL_stars.Tl_starsRating tl_starsRating) {
-        int b;
-        this.f = tl_starsRating != null;
-        a();
-        if (tl_starsRating == null) {
-            return;
-        }
-        int i = tl_starsRating.level;
-        fe0 fe0Var = this.a;
-        if (fe0Var.r != i || fe0Var.c == null || fe0Var.d == null) {
-            fe0Var.b.t(i >= 0 ? Integer.toString(i) : "!", true, true);
-            fe0Var.r = i;
-            if (i < 0) {
-                b = 18;
-            } else {
-                b = ete.b(i <= 10 ? i - 1 : (i / 10) + 8, 0, 17);
-            }
-            Context context = fe0Var.a;
-            if (fe0Var.n != b || fe0Var.c == null || fe0Var.d == null) {
-                int i2 = b << 1;
-                Drawable mutate = context.getResources().getDrawable(fe0.s[i2]).mutate();
-                fe0Var.c = mutate;
-                int i3 = fe0Var.e;
-                PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-                mutate.setColorFilter(i3, mode);
-                Drawable mutate2 = context.getResources().getDrawable(fe0.s[i2 + 1]).mutate();
-                fe0Var.d = mutate2;
-                mutate2.setColorFilter(fe0Var.f, mode);
-                fe0Var.n = b;
-                Drawable drawable = fe0Var.c;
-                if (drawable != null) {
-                    drawable.setBounds(fe0Var.getBounds());
+    @Override // java.lang.Runnable
+    public final void run() {
+        e c0;
+        switch (this.a) {
+            case 0:
+                e S = LaunchActivity.S();
+                if ((S instanceof klc) && (c0 = ((klc) S).c0()) != null) {
+                    S = c0;
                 }
-                Drawable drawable2 = fe0Var.d;
-                if (drawable2 != null) {
-                    drawable2.setBounds(fe0Var.getBounds());
+                v31 Q = (S != null ? d41.b0(S) : d41.Y()).Q(R.raw.ic_delete, 36, nd6.M0(2131750143, null));
+                Q.u = true;
+                Q.j();
+                return;
+            case 1:
+                xx0.E.a();
+                return;
+            case 2:
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    S2.presentFragment(new h2b());
+                    return;
                 }
+                return;
+            case 3:
+                op7.f(aec.t0).m(op7.t3, new Object[0]);
+                return;
+            case 4:
+                ye7.f1().edit().putInt("storydualhint", ye7.f1().getInt("storydualhint", 0) + 1).apply();
+                return;
+            case 5:
+                gjb.y = null;
+                return;
+            case 6:
+                SharedPreferences.Editor edit = ye7.f1().edit();
+                iqb.f = Boolean.TRUE;
+                edit.putBoolean("nothanos", true).apply();
+                return;
+            case 7:
+                SharedPreferences.Editor edit2 = ye7.f1().edit();
+                iqb.f = Boolean.TRUE;
+                edit2.putBoolean("nothanos", true).apply();
+                return;
+            case 8:
+                brb.N = false;
+                brb.E(false);
+                return;
+            case 9:
+                if (VoIPService.getSharedState() != null) {
+                    VoIPService.getSharedState().acceptIncomingCall();
+                    return;
+                }
+                return;
+            case 10:
+                hoc.b();
+                return;
+            case 11:
+                ioc.c();
+                return;
+            case 12:
+                VoIPPreNotificationService.lambda$dismiss$5();
+                return;
+            case 13:
+                VoIPService.lambda$startConferenceGroupCall$38();
+                return;
+            case 14:
+                VoIPService.lambda$startOutgoingCall$6();
+                return;
+            case 15:
+                VoIPService.lambda$startGroupCall$27();
+                return;
+            case 16:
+                VoIPService.lambda$onDestroy$94();
+                return;
+            case 17:
+                VoIPService.lambda$configureDeviceForCall$107();
+                return;
+            case 18:
+                VoIPService.lambda$acceptIncomingCall$97();
+                return;
+            case 19:
+                PhotoViewer.r0().z(false, false);
+                return;
+            case 20:
+                return;
+            case 21:
+                break;
+            case 22:
+                r3d.i();
+                return;
+            default:
+                if (z.a()) {
+                    r3d.f.clear();
+                    Iterator it = r3d.a.values().iterator();
+                    while (it.hasNext()) {
+                        y3d y3dVar = ((o3d) it.next()).v;
+                        if (y3dVar != null && y3dVar.e != null) {
+                            y3dVar.n();
+                        }
+                    }
+                    return;
+                }
+                return;
+        }
+        while (true) {
+            try {
+                synchronized (qld.a) {
+                    while (qld.b == 0) {
+                        qld.a.wait();
+                    }
+                }
+                long nativeHeapAllocatedSize = Debug.getNativeHeapAllocatedSize();
+                if (nativeHeapAllocatedSize > 419430400) {
+                    Log.e("WidgetEngine", "native heap " + (nativeHeapAllocatedSize >> 20) + " MB, over 400 MB: the engine stops");
+                    WidgetEngineService.exitNow(1);
+                }
+                Thread.sleep(500L);
+            } catch (InterruptedException unused) {
+                return;
             }
-            fe0Var.invalidateSelf();
-        }
-        setContentDescription(ob6.M0(2131754792, null) + " " + tl_starsRating.level);
-        invalidate();
-    }
-
-    public void setDelegate(iva ivaVar) {
-        this.e = ivaVar;
-    }
-
-    public void setParentExpanded(float f) {
-        hva hvaVar = this.b;
-        hvaVar.e = f;
-        hvaVar.a(hvaVar.a);
-        invalidate();
-    }
-
-    public void setResourcesProvider(vnb vnbVar) {
-        this.b.b = vnbVar;
-    }
-
-    public void setVisibility(boolean z) {
-        this.h = z;
-        a();
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        try {
-            hva hvaVar = this.b;
-            hvaVar.a(hvaVar.a);
-            invalidate();
-        } catch (Exception e) {
-            cc4.g(e, true);
         }
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.a;
+    public /* synthetic */ jva(byte b) {
+        this.a = b;
     }
 
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
+    private final void a() {
     }
 }

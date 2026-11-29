@@ -1,35 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public enum mwb extends rwb {
-    public mwb() {
-        super("CdataSection", 66);
-    }
-
-    @Override // rwb
-    public final void c(bub bubVar, ik1 ik1Var) {
-        String c;
-        StringBuilder sb = bubVar.h;
-        String[] strArr = ik1Var.h;
-        char[] cArr = ik1Var.a;
-        int p = ik1Var.p("]]>");
-        if (p != -1) {
-            c = ik1.c(cArr, strArr, ik1Var.e, p);
-            ik1Var.e += p;
-        } else {
-            ik1Var.b();
-            int i = ik1Var.e;
-            c = ik1.c(cArr, strArr, i, ik1Var.c - i);
-            ik1Var.e = ik1Var.c;
-        }
-        sb.append(c);
-        if (ik1Var.k("]]>") || ik1Var.j()) {
-            String sb2 = sb.toString();
-            ptb ptbVar = new ptb(5, (byte) 2);
-            ptbVar.e = sb2;
-            bubVar.g(ptbVar);
-            bubVar.c = rwb.a;
-        }
-    }
+public abstract class mwb {
 }

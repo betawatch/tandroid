@@ -2,35 +2,35 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 final class s {
-    private final l4d a;
-    private final l4d b;
-    private final l4d c;
-    private final l4d d;
-    private final l4d e;
+    private final u7d a;
+    private final u7d b;
+    private final u7d c;
+    private final u7d d;
+    private final u7d e;
 
     public s(Context context, r rVar) {
         ad adVar;
         m mVar;
         m mVar2;
         if (context == null) {
-            p3d.h("instance cannot be null");
+            w3d.j("instance cannot be null");
             throw null;
         }
-        ej0 ej0Var = new ej0(context, (byte) 2);
-        this.a = ej0Var;
+        b73 b73Var = new b73(context);
+        this.a = b73Var;
         adVar = ac.a;
-        h4d b = h4d.b(adVar);
+        q7d b = q7d.b(adVar);
         this.b = b;
         mVar = l.a;
-        au auVar = new au(ej0Var, mVar);
+        au auVar = new au(b73Var, mVar);
         this.c = auVar;
         mVar2 = l.a;
-        h4d b2 = h4d.b(new al(ej0Var, b, auVar, mVar2));
+        q7d b2 = q7d.b(new al(b73Var, b, auVar, mVar2));
         this.d = b2;
-        this.e = h4d.b(new ab(b2));
+        this.e = q7d.b(new ab(b2));
     }
 
     public final IntegrityManager a() {

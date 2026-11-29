@@ -1,161 +1,156 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Point;
-import android.util.Property;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class uq4 extends ViewGroup {
-    public AnimatorSet a;
-    public boolean b;
-    public final ArrayList c;
-    public zc5 d;
-    public final ArrayList e;
-    public int f;
-    public int h;
-    public int n;
-    public final /* synthetic */ vq4 r;
+public final class uq4 extends FrameLayout {
+    public final RectF a;
+    public final /* synthetic */ FragmentContextView b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uq4(vq4 vq4Var, Context context) {
+    public uq4(FragmentContextView fragmentContextView, Context context) {
         super(context);
-        this.r = vq4Var;
-        this.c = new ArrayList();
-        this.e = new ArrayList();
-        this.f = -1;
+        this.b = fragmentContextView;
+        this.a = new RectF();
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        super.dispatchDraw(canvas);
+        FragmentContextView fragmentContextView = this.b;
+        e eVar = fragmentContextView.h;
+        io ioVar = fragmentContextView.j0;
+        if (fragmentContextView.U == 4 && fragmentContextView.h0) {
+            int L = hm.L(24.0f) + ((int) Math.ceil(ioVar.c()));
+            if (L != fragmentContextView.f0) {
+                LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, L, 0.0f, new int[]{-10121218, -6983683}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                fragmentContextView.d0 = linearGradient;
+                fragmentContextView.c0.setShader(linearGradient);
+                fragmentContextView.f0 = L;
+            }
+            be2 groupCall = fragmentContextView.n.getGroupCall();
+            if (eVar == null || groupCall == null || !groupCall.k()) {
+                f = 0.0f;
+            } else {
+                long currentTimeMillis = (groupCall.b.schedule_date * 1000) - eVar.getConnectionsManager().getCurrentTimeMillis();
+                f = currentTimeMillis >= 0 ? currentTimeMillis < 5000 ? 1.0f - (currentTimeMillis / 5000.0f) : 0.0f : 1.0f;
+                if (currentTimeMillis < 6000) {
+                    invalidate();
+                }
+            }
+            fragmentContextView.e0.reset();
+            fragmentContextView.e0.postTranslate((-fragmentContextView.f0) * 0.7f * f, 0.0f);
+            fragmentContextView.d0.setLocalMatrix(fragmentContextView.e0);
+            int measuredWidth = (getMeasuredWidth() - L) - hm.L(10.0f);
+            int L2 = hm.L(10.0f);
+            float f2 = measuredWidth;
+            float f3 = L2;
+            float L3 = hm.L(28.0f) + L2;
+            RectF rectF = this.a;
+            rectF.set(f2, f3, measuredWidth + L, L3);
+            canvas.save();
+            float a = fragmentContextView.k0.a(0.1f);
+            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+            canvas.translate(f2, f3);
+            RectF rectF2 = hm.P;
+            rectF2.set(0.0f, 0.0f, L, hm.L(28.0f));
+            canvas.drawRoundRect(rectF2, hm.L(16.0f), hm.L(16.0f), fragmentContextView.c0);
+            canvas.translate(hm.L(12.0f), hm.L(6.0f));
+            ioVar.setBounds(0, 0, hm.q.x, hm.L(16.0f));
+            ioVar.draw(canvas);
+            canvas.restore();
         }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        ArrayList arrayList;
-        int D;
-        byte b;
-        byte b2;
-        int childCount = getChildCount();
-        int size = View.MeasureSpec.getSize(i);
-        int L = size - hl.L(26.0f);
-        int L2 = hl.L(10.0f);
-        int L3 = hl.L(10.0f);
-        byte b3 = 0;
-        if (!this.b) {
-            this.n = 0;
-        }
-        int i3 = 0;
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            arrayList = this.c;
-            if (i3 >= childCount) {
-                break;
-            }
-            View childAt = getChildAt(i3);
-            if (childAt instanceof zc5) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hl.L(32.0f), TLObject.FLAG_30));
-                ArrayList arrayList2 = this.e;
-                boolean contains = arrayList2.contains(childAt);
-                if (contains) {
-                    b2 = b3;
-                } else {
-                    b2 = b3;
-                    if (childAt.getMeasuredWidth() + i4 > L) {
-                        L2 = uh9.w(8.0f, childAt.getMeasuredHeight(), L2);
-                        i4 = b2;
-                    }
-                }
-                if (childAt.getMeasuredWidth() + i5 > L) {
-                    L3 = uh9.w(8.0f, childAt.getMeasuredHeight(), L3);
-                    i5 = b2;
-                }
-                int L4 = hl.L(13.0f) + i4;
-                if (!this.b) {
-                    if (contains) {
-                        childAt.setTranslationX(hl.L(13.0f) + i5);
-                        childAt.setTranslationY(L3);
-                    } else if (arrayList2.isEmpty()) {
-                        childAt.setTranslationX(L4);
-                        childAt.setTranslationY(L2);
-                        this.n = Math.max(this.n, L2);
-                    } else {
-                        float f = L4;
-                        if (childAt.getTranslationX() != f) {
-                            float[] fArr = new float[1];
-                            fArr[b2] = f;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_X, fArr));
-                        }
-                        float f2 = L2;
-                        if (childAt.getTranslationY() != f2) {
-                            float[] fArr2 = new float[1];
-                            fArr2[b2] = f2;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_Y, fArr2));
-                        }
-                        this.n = Math.max(this.n, L2);
-                    }
-                }
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        j02 j02Var;
+        be2 groupCall;
+        int i;
+        int i2;
+        FragmentContextView fragmentContextView = this.b;
+        if (fragmentContextView.U == 4 && fragmentContextView.h0 && fragmentContextView.k0 != null) {
+            boolean contains = this.a.contains(motionEvent.getX(), motionEvent.getY());
+            if (motionEvent.getAction() == 0) {
+                fragmentContextView.k0.c(contains);
+            } else if (motionEvent.getAction() == 2) {
                 if (!contains) {
-                    i4 = uh9.w(9.0f, childAt.getMeasuredWidth(), i4);
+                    fragmentContextView.k0.c(false);
                 }
-                i5 = uh9.w(9.0f, childAt.getMeasuredWidth(), i5);
-            } else {
-                b2 = b3;
+            } else if (motionEvent.getAction() == 1) {
+                if (contains) {
+                    tq4 tq4Var = fragmentContextView.m0;
+                    e eVar = fragmentContextView.h;
+                    if (eVar != null && (j02Var = fragmentContextView.n) != null && (groupCall = j02Var.getGroupCall()) != null && groupCall.b != null) {
+                        if (fragmentContextView.S0 != 0) {
+                            eVar.getConnectionsManager().cancelRequest(fragmentContextView.S0, true);
+                            fragmentContextView.S0 = 0;
+                        }
+                        TL_phone.toggleGroupCallStartSubscription togglegroupcallstartsubscription = new TL_phone.toggleGroupCallStartSubscription();
+                        togglegroupcallstartsubscription.call = groupCall.h(groupCall.a);
+                        TLRPC.GroupCall groupCall2 = groupCall.b;
+                        boolean z = !fragmentContextView.i0;
+                        fragmentContextView.i0 = z;
+                        groupCall2.schedule_start_subscribed = z;
+                        togglegroupcallstartsubscription.subscribed = z;
+                        fragmentContextView.S0 = eVar.getConnectionsManager().sendRequest(togglegroupcallstartsubscription, null);
+                        if (fragmentContextView.l0) {
+                            hm.r(tq4Var);
+                            fragmentContextView.l0 = false;
+                        }
+                        tq4Var.run();
+                        d41 b0 = d41.b0(eVar);
+                        if (fragmentContextView.i0) {
+                            i = R.raw.silent_unmute;
+                            i2 = 2131748502;
+                        } else {
+                            i = R.raw.silent_mute;
+                            i2 = 2131748503;
+                        }
+                        ht2.v(null, i2, b0, i, 36);
+                    }
+                }
+                fragmentContextView.k0.c(false);
+            } else if (motionEvent.getAction() == 3) {
+                fragmentContextView.k0.c(false);
             }
-            i3++;
-            b3 = b2;
-        }
-        byte b4 = b3;
-        if (hl.O1()) {
-            D = hl.L(372.0f) / 3;
         } else {
-            Point point = hl.q;
-            D = ik8.D(158.0f, Math.min(point.x, point.y), 3);
-        }
-        if (L - i4 < D) {
-            L2 += hl.L(40.0f);
-        }
-        if (L - i5 < D) {
-            L3 += hl.L(40.0f);
-        }
-        boolean z = this.b;
-        vq4 vq4Var = this.r;
-        if (z) {
-            b = b4;
-        } else {
-            int L5 = hl.L(42.0f) + L3;
-            vq4Var.n = L2;
-            if (this.a != null) {
-                this.h = hl.L(42.0f) + L2;
-                this.a.playTogether(arrayList);
-                b = b4;
-                this.a.addListener(new tq4(this, b));
-                this.f = jn7.f(vq4Var.a).p(null, this.f, true);
-                this.a.start();
-                this.b = true;
-            } else {
-                b = b4;
-                this.h = L5;
+            v51 v51Var = fragmentContextView.k0;
+            if (v51Var != null) {
+                v51Var.c(false);
             }
         }
-        int i6 = this.n;
-        vq4Var.e = i6 > 0 ? hl.L(40.0f) + i6 : b;
-        setMeasuredDimension(size, this.h);
-        sq4 sq4Var = vq4Var.f;
-        if (sq4Var != null) {
-            sq4Var.a(vq4Var.e);
+        v51 v51Var2 = fragmentContextView.k0;
+        return (v51Var2 != null && v51Var2.i) || super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        FragmentContextView fragmentContextView = this.b;
+        jd0 jd0Var = fragmentContextView.b0;
+        if (jd0Var == null || jd0Var.getVisibility() != 0) {
+            return;
         }
+        fragmentContextView.b0.invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.b.j0 || super.verifyDrawable(drawable);
     }
 }

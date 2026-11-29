@@ -1,13 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public interface hm2 {
-    void a(boolean z);
+import android.text.TextUtils;
+import java.util.ArrayList;
 
-    void b();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class hm2 {
+    public static ArrayList f;
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int[] d;
+    public final ArrayList e = new ArrayList();
 
-    void c(int i, int i2, boolean z);
+    public hm2(String str) {
+        str = str == null ? "." : str;
+        this.a = str;
+        String[] split = str.split("/");
+        int length = split.length;
+        this.c = length;
+        this.d = new int[length];
+        int i = 0;
+        for (int i2 = 0; i2 < split.length; i2++) {
+            this.d[i2] = split[i2].length();
+            i = Math.max(i, split[i2].length());
+        }
+        this.b = i;
+        for (int i3 = 0; i3 < split.length; i3++) {
+            for (int i4 = 0; i4 < split[i3].length(); i4++) {
+                this.e.add(new gm2(this, i4, i3));
+            }
+        }
+    }
 
-    int d(int i);
+    public static ArrayList a() {
+        if (f == null) {
+            ArrayList arrayList = new ArrayList();
+            f = arrayList;
+            arrayList.add(new hm2("./."));
+            f.add(new hm2(".."));
+            f.add(new hm2("../."));
+            f.add(new hm2("./.."));
+            f.add(new hm2("././."));
+            f.add(new hm2("..."));
+            f.add(new hm2("../.."));
+            f.add(new hm2("./../.."));
+            f.add(new hm2("../../."));
+            f.add(new hm2("../../.."));
+            boolean z = f21.a;
+        }
+        return f;
+    }
+
+    public static int b() {
+        ArrayList a = a();
+        int size = a.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = a.get(i2);
+            i2++;
+            i = Math.max(i, ((hm2) obj).e.size());
+        }
+        return i;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof hm2)) {
+            return false;
+        }
+        return TextUtils.equals(this.a, ((hm2) obj).a);
+    }
+
+    public final String toString() {
+        return this.a;
+    }
 }

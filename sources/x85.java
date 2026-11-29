@@ -1,106 +1,19 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Dialog;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.os.Build;
-import android.os.Bundle;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class x85 extends Dialog {
-    public final vl4 a;
-    public final tb b;
-    public Bitmap c;
-    public Paint d;
-    public BitmapShader e;
-    public final Matrix f;
-    public float h;
-    public ValueAnimator n;
-    public boolean r;
-
-    public x85(LaunchActivity launchActivity, tb tbVar) {
-        super(launchActivity, R.style.TransparentDialog);
-        this.f = new Matrix();
-        this.b = tbVar;
-        tbVar.setVisibility(4);
-        hl.j2(new v35(this, tbVar, (byte) 5), 14.0f);
-        vl4 vl4Var = new vl4(this, launchActivity, tbVar);
-        this.a = vl4Var;
-        vl4Var.setOnClickListener(new mh3(this, (byte) 27));
-    }
-
-    public final void a(float f, w85 w85Var) {
-        ValueAnimator valueAnimator = this.n;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.n = null;
+public final class x85 extends ga9 {
+    @Override // ga9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, ua9 ua9Var) {
+        RecyclerView.S(view);
+        if (db5.u5) {
+            rect.set(0, hm.L(4.0f), 0, hm.L(4.0f));
+        } else {
+            rect.set(hm.L(4.0f), 0, hm.L(4.0f), 0);
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
-        this.n = ofFloat;
-        ofFloat.addUpdateListener(new ch4(this, (byte) 6));
-        this.n.addListener(new ok4(this, f, w85Var, (byte) 1));
-        this.n.setDuration(420L);
-        this.n.setInterpolator(k43.h);
-        this.n.start();
-    }
-
-    public final /* synthetic */ void b() {
-        super.dismiss();
-    }
-
-    @Override // android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        if (this.r) {
-            return;
-        }
-        this.r = true;
-        a(0.0f, new w85(this, (byte) 0));
-        try {
-            WindowManager.LayoutParams attributes = getWindow().getAttributes();
-            attributes.flags |= 16;
-            getWindow().setAttributes(attributes);
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
-    }
-
-    @Override // android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        window.setWindowAnimations(R.style.DialogNoAnimation);
-        setContentView(this.a, new ViewGroup.LayoutParams(-1, -1));
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.gravity = jn7.D1;
-        attributes.dimAmount = 0.0f;
-        int i = attributes.flags & (-3);
-        attributes.softInputMode = 48;
-        attributes.flags = (-2013069056) | i;
-        boolean z = f11.a;
-        attributes.flags = i | (-2013060864);
-        hl.f2();
-        attributes.flags |= 1152;
-        if (Build.VERSION.SDK_INT >= 28) {
-            attributes.layoutInDisplayCutoutMode = 1;
-        }
-        window.setAttributes(attributes);
-    }
-
-    @Override // android.app.Dialog
-    public final void show() {
-        super.show();
-        a(1.0f, null);
-        hl.d3(new w85(this, (byte) 1), 16L);
     }
 }

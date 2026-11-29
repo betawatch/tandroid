@@ -1,535 +1,299 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PointF;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.Crop.CropAreaView;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PopupNotificationActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
+import org.telegram.ui.t;
+import org.telegram.ui.u;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class t88 extends FrameLayout {
-    public static final float O = hl.L(20.0f);
-    public static final float P = hl.L(30.0f);
-    public static final float Q = hl.L(30.0f);
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public boolean H;
-    public int I;
-    public Paint J;
-    public Paint K;
-    public boolean L;
-    public s88 M;
-    public int N;
-    public PointF a;
-    public float b;
-    public float c;
-    public qma d;
-    public PointF e;
-    public float f;
-    public float h;
-    public float n;
-    public RectF r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+public final class t88 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public static float a(float f) {
-        return (f * 3.1415927f) / 180.0f;
+    public /* synthetic */ t88(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static float b(MotionEvent motionEvent) {
-        if (motionEvent.getPointerCount() != 2) {
-            return 0.0f;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 5:
+                ((PhotoViewer) ((v5) obj).c).B2 = null;
+                break;
+            case 15:
+                ((gl8) obj).q1 = null;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
-        float x = motionEvent.getX(0);
-        float y = motionEvent.getY(0);
-        float x2 = x - motionEvent.getX(1);
-        float y2 = y - motionEvent.getY(1);
-        return (float) Math.sqrt((y2 * y2) + (x2 * x2));
     }
 
-    private PointF getActualCenterPoint() {
-        float width = getWidth();
-        qma qmaVar = this.d;
-        float f = qmaVar.a;
-        float f2 = (this.e.x * f) + ((width - f) / 2.0f);
-        int i = !this.L ? hl.m : 0;
-        float height = getHeight();
-        float f3 = qmaVar.b;
-        float z = bp1.z(height, f3, 2.0f, i);
-        float f4 = qmaVar.a;
-        return new PointF(f2, (this.e.y * f4) + qd4.x(f4, f3, 2.0f, z));
-    }
-
-    private float getActualInnerRadius() {
-        qma qmaVar = this.d;
-        return Math.min(qmaVar.a, qmaVar.b) * this.f;
-    }
-
-    private float getActualOuterRadius() {
-        qma qmaVar = this.d;
-        return Math.min(qmaVar.a, qmaVar.b) * this.h;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x00f1, code lost:
-    
-        r5 = 1;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x00e8  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00ed  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(int i, MotionEvent motionEvent) {
-        float f;
-        boolean z = this.L;
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        PointF actualCenterPoint = getActualCenterPoint();
-        float f2 = x - actualCenterPoint.x;
-        float f3 = y - actualCenterPoint.y;
-        float sqrt = (float) Math.sqrt((f3 * f3) + (f2 * f2));
-        qma qmaVar = this.d;
-        float min = Math.min(qmaVar.a, qmaVar.b);
-        float f4 = this.f * min;
-        float f5 = this.h * min;
-        float abs = (float) Math.abs((Math.sin(a(this.n) + 1.5707963267948966d) * f3) + (Math.cos(a(this.n) + 1.5707963267948966d) * f2));
-        float f6 = 0.0f;
-        if (i == 1) {
-            this.s = motionEvent.getX();
-            this.w = motionEvent.getY();
-            float abs2 = Math.abs(f5 - f4);
-            float f7 = O;
-            float f8 = Q;
-            if (abs2 < f7) {
-                f = 0.0f;
-            } else {
-                f = f8;
-                f6 = f;
-            }
-            int i2 = this.I;
-            float f9 = P;
-            if (i2 != 0) {
-                if (i2 == 1) {
-                    if (sqrt < f9) {
-                        this.N = 2;
-                        this.a = actualCenterPoint;
-                        return;
-                    }
-                    if (sqrt > f4 - f8 && sqrt < f + f4) {
-                        this.N = 3;
-                        this.b = sqrt;
-                        this.c = f4;
-                        return;
-                    } else {
-                        if (sqrt <= f5 - f6 || sqrt >= f8 + f5) {
-                            return;
-                        }
-                        this.N = 4;
-                        this.b = sqrt;
-                        this.c = f5;
-                        return;
-                    }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        a aVar;
+        switch (this.a) {
+            case 0:
+                TextView[] textViewArr = ((u88) this.b).c;
+                textViewArr[1].setVisibility(8);
+                textViewArr[0].setAlpha(1.0f);
+                textViewArr[0].setTranslationY(0.0f);
+                break;
+            case 1:
+                ma8 ma8Var = (ma8) this.b;
+                if (animator.equals(ma8Var.n)) {
+                    ma8Var.n = null;
+                    break;
                 }
-                return;
-            }
-            if (sqrt < f9) {
-                this.N = 2;
-                this.a = actualCenterPoint;
-                return;
-            }
-            float f10 = f4 - f8;
-            if (abs > f10 && abs < f + f4) {
-                this.N = 3;
-                this.b = abs;
-                this.c = f4;
-                return;
-            } else if (abs > f5 - f6 && abs < f5 + f8) {
-                this.N = 4;
-                this.b = abs;
-                this.c = f5;
-                return;
-            } else {
-                if (abs <= f10 || abs >= f5 + f8) {
-                    this.N = 6;
-                    return;
+                break;
+            case 2:
+                wa8 wa8Var = (wa8) ((pk7) this.b).b;
+                if (animator.equals(wa8Var.d)) {
+                    wa8Var.d = null;
+                    break;
                 }
-                return;
-            }
-        }
-        if (i != 2) {
-            if (i == 3 || i == 4 || i == 5) {
-                this.N = 1;
-                return;
-            }
-            return;
-        }
-        int i3 = this.I;
-        if (i3 == 0) {
-            int F = ik8.F(this.N);
-            if (F == 1) {
-                float f11 = x - this.s;
-                float f12 = y - this.w;
-                float width = (getWidth() - qmaVar.a) / 2.0f;
-                int i4 = !z ? hl.m : 0;
-                float height = getHeight();
-                float f13 = qmaVar.b;
-                float z2 = bp1.z(height, f13, 2.0f, i4);
-                PointF pointF = new PointF(xnb.f(this.a.x, f11, qmaVar.a + width, width), xnb.f(this.a.y, f12, f13 + z2, z2));
-                float f14 = pointF.x - width;
-                float f15 = qmaVar.a;
-                this.e = new PointF(f14 / f15, (((f15 - qmaVar.b) / 2.0f) + (pointF.y - z2)) / f15);
-            } else if (F == 2) {
-                this.f = Math.min(Math.max(0.1f, (this.c + (abs - this.b)) / min), this.h - 0.02f);
-            } else if (F == 3) {
-                this.h = Math.max(this.f + 0.02f, (this.c + (abs - this.b)) / min);
-            } else if (F == 5) {
-                float f16 = x - this.s;
-                float f17 = y - this.w;
-                boolean z3 = x > actualCenterPoint.x;
-                boolean z4 = y > actualCenterPoint.y;
-                boolean z5 = Math.abs(f17) > Math.abs(f16);
-                if (z3) {
-                    if (z4) {
-                        if (z4) {
-                            if (!z5) {
-                            }
-                        }
-                        if (z5) {
-                        }
-                    } else if (!z5) {
-                    }
-                    this.n = (((((float) Math.sqrt((f17 * f17) + (f16 * f16))) * ((r5 << 1) - 1)) / 3.1415927f) / 1.15f) + this.n;
-                    this.s = x;
-                    this.w = y;
+                break;
+            case 3:
+                hm.d3(((wa8) this.b).e, 1000L);
+                break;
+            case 4:
+                yb8 yb8Var = (yb8) this.b;
+                ac8 ac8Var = yb8Var.t0;
+                ac8Var.r = null;
+                boolean z = ac8Var.x;
+                zb8[] zb8VarArr = ac8Var.n;
+                if (z) {
+                    zb8VarArr[1].setVisibility(8);
                 } else {
-                    if (!z4) {
-                        int i5 = !z5 ? 0 : 0;
-                        this.n = (((((float) Math.sqrt((f17 * f17) + (f16 * f16))) * ((i5 << 1) - 1)) / 3.1415927f) / 1.15f) + this.n;
-                        this.s = x;
-                        this.w = y;
-                    }
-                    if (z5) {
-                    }
-                    this.n = (((((float) Math.sqrt((f17 * f17) + (f16 * f16))) * ((i5 << 1) - 1)) / 3.1415927f) / 1.15f) + this.n;
-                    this.s = x;
-                    this.w = y;
+                    zb8 zb8Var = zb8VarArr[0];
+                    zb8VarArr[0] = zb8VarArr[1];
+                    zb8VarArr[1] = zb8Var;
+                    zb8Var.setVisibility(8);
+                    ac8Var.e = ac8Var.n[0].b == ac8Var.h.getFirstTabId();
+                    ac8Var.h.i(1.0f, ac8Var.n[0].b);
                 }
-            }
-        } else if (i3 == 1) {
-            int F2 = ik8.F(this.N);
-            if (F2 == 1) {
-                float f18 = x - this.s;
-                float f19 = y - this.w;
-                float width2 = (getWidth() - qmaVar.a) / 2.0f;
-                int i6 = !z ? hl.m : 0;
-                float height2 = getHeight();
-                float f20 = qmaVar.b;
-                float z6 = bp1.z(height2, f20, 2.0f, i6);
-                PointF pointF2 = new PointF(xnb.f(this.a.x, f18, qmaVar.a + width2, width2), xnb.f(this.a.y, f19, f20 + z6, z6));
-                float f21 = pointF2.x - width2;
-                float f22 = qmaVar.a;
-                this.e = new PointF(f21 / f22, (((f22 - qmaVar.b) / 2.0f) + (pointF2.y - z6)) / f22);
-            } else if (F2 == 2) {
-                this.f = Math.min(Math.max(0.1f, (this.c + (sqrt - this.b)) / min), this.h - 0.02f);
-            } else if (F2 == 3) {
-                this.h = Math.max(this.f + 0.02f, (this.c + (sqrt - this.b)) / min);
-            }
-        }
-        invalidate();
-        s88 s88Var = this.M;
-        if (s88Var != null) {
-            PointF pointF3 = this.e;
-            float f23 = this.f;
-            float f24 = this.h;
-            float a = a(this.n) + 1.5707964f;
-            c98 c98Var = ((w88) s88Var).a;
-            c98Var.b0 = f24;
-            c98Var.c0 = pointF3;
-            c98Var.d0 = f23;
-            c98Var.e0 = a;
-            rf4 rf4Var = c98Var.m0;
-            if (rf4Var != null) {
-                rf4Var.b(false, false, false);
-            }
+                ac8Var.s = false;
+                yb8Var.o0 = false;
+                yb8Var.n0 = false;
+                aVar = ((e) ac8Var).actionBar;
+                aVar.setEnabled(true);
+                ac8Var.h.setEnabled(true);
+                break;
+            case 5:
+                PhotoViewer photoViewer = (PhotoViewer) ((v5) this.b).c;
+                if (photoViewer.B2 != null) {
+                    z48 z48Var = new z48(this, (byte) 16);
+                    photoViewer.I2 = z48Var;
+                    hm.d3(z48Var, 860L);
+                    break;
+                }
+                break;
+            case 6:
+                t tVar = (t) this.b;
+                PhotoViewer photoViewer2 = tVar.b;
+                i53 i53Var = photoViewer2.D1.b;
+                i53Var.q();
+                CropAreaView cropAreaView = i53Var.a;
+                cropAreaView.setDimVisibility(true);
+                cropAreaView.f(true, true);
+                cropAreaView.invalidate();
+                photoViewer2.D1.b.K = true;
+                photoViewer2.o6 = null;
+                photoViewer2.t4 = tVar.a;
+                photoViewer2.d0().M.b(photoViewer2.t4 != 0);
+                nz5 nz5Var = photoViewer2.L1;
+                if (nz5Var != null) {
+                    nz5Var.b(photoViewer2.t4 != 3);
+                }
+                if (photoViewer2.t4 != 3) {
+                    photoViewer2.Y5 = 0.0f;
+                }
+                photoViewer2.n6 = -1;
+                photoViewer2.d6 = 1.0f;
+                photoViewer2.Z5 = 1.0f;
+                photoViewer2.b6 = 0.0f;
+                photoViewer2.c6 = 0.0f;
+                photoViewer2.I2(1.0f);
+                photoViewer2.u2 = true;
+                photoViewer2.f0.invalidate();
+                break;
+            case 7:
+                u uVar = (u) this.b;
+                PhotoViewer photoViewer3 = uVar.b;
+                photoViewer3.J1.j0.setVisibility(0);
+                photoViewer3.o6 = null;
+                photoViewer3.t4 = uVar.a;
+                photoViewer3.d0().M.b(photoViewer3.t4 != 0);
+                nz5 nz5Var2 = photoViewer3.L1;
+                if (nz5Var2 != null) {
+                    nz5Var2.b(photoViewer3.t4 != 3);
+                }
+                if (photoViewer3.t4 != 3) {
+                    photoViewer3.Y5 = 0.0f;
+                }
+                photoViewer3.n6 = -1;
+                photoViewer3.d6 = 1.0f;
+                photoViewer3.Z5 = 1.0f;
+                photoViewer3.b6 = 0.0f;
+                photoViewer3.c6 = 0.0f;
+                photoViewer3.I2(1.0f);
+                photoViewer3.u2 = true;
+                photoViewer3.f0.invalidate();
+                break;
+            case 8:
+                ((PhotoViewer) ((se8) this.b).q0).y3[0].setTag(null);
+                break;
+            case 9:
+                ((te8) this.b).d.U1.k0 = 1.0f;
+                break;
+            case 10:
+                PhotoViewer photoViewer4 = ((te8) this.b).d;
+                photoViewer4.U1.setVisibility(4);
+                photoViewer4.U1.k0 = 1.0f;
+                break;
+            case 11:
+                hm.c3(new z48(this, (byte) 18));
+                break;
+            case 12:
+                PhotoViewer photoViewer5 = ((oe8) this.b).c;
+                if (animator.equals(photoViewer5.a8)) {
+                    photoViewer5.a8 = null;
+                    break;
+                }
+                break;
+            case 13:
+                nf8 nf8Var = (nf8) this.b;
+                if (nf8Var.e == animator) {
+                    nf8Var.c[1].setVisibility(8);
+                    nf8Var.e = null;
+                    break;
+                }
+                break;
+            case 14:
+                og8 og8Var = (og8) this.b;
+                if (og8Var.C != null) {
+                    og8Var.C = null;
+                    og8Var.c();
+                    break;
+                }
+                break;
+            case 15:
+                break;
+            case 16:
+                PopupNotificationActivity popupNotificationActivity = (PopupNotificationActivity) this.b;
+                Runnable runnable = popupNotificationActivity.Z;
+                if (runnable != null) {
+                    runnable.run();
+                    popupNotificationActivity.Z = null;
+                    break;
+                }
+                break;
+            case 17:
+                rl8 rl8Var = (rl8) this.b;
+                rl8Var.f = false;
+                rl8Var.G = null;
+                break;
+            case 18:
+                an8 an8Var = (an8) this.b;
+                an8Var.s = an8Var.r ? 1.0f : 0.0f;
+                an8Var.e();
+                break;
+            case 19:
+                super.onAnimationEnd(animator);
+                ((vo8) this.b).x = null;
+                break;
+            case 20:
+                super.onAnimationEnd(animator);
+                mq8 mq8Var = (mq8) this.b;
+                if (mq8Var.getParent() != null) {
+                    ((ViewGroup) mq8Var.getParent()).removeView(mq8Var);
+                    break;
+                }
+                break;
+            case 21:
+                jnc jncVar = (jnc) this.b;
+                if (!jncVar.a) {
+                    jncVar.W.w.T = true;
+                    jncVar.W.w.invalidate();
+                    break;
+                }
+                break;
+            case 22:
+                ((bt8) this.b).b.a6 = null;
+                break;
+            case 23:
+                mu8 mu8Var = (mu8) this.b;
+                if (!mu8Var.F) {
+                    mu8Var.setVisibility(8);
+                    break;
+                }
+                break;
+            case 24:
+                px8 px8Var = (px8) this.b;
+                if (animator.equals(px8Var.d)) {
+                    px8Var.d = null;
+                    break;
+                }
+                break;
+            case 25:
+                ProfileStoriesView profileStoriesView = (ProfileStoriesView) this.b;
+                xs8 xs8Var = profileStoriesView.h;
+                profileStoriesView.H = 1.0f;
+                xs8Var.S = 1.0f;
+                xs8Var.invalidate();
+                profileStoriesView.invalidate();
+                break;
+            case 26:
+                ((u09) this.b).b();
+                break;
+            case 27:
+                ((e69) this.b).h.setVisibility(8);
+                break;
+            case 28:
+                ((Runnable) this.b).run();
+                break;
+            default:
+                ((e79) this.b).y.c();
+                break;
         }
     }
 
-    public final void d(int i, MotionEvent motionEvent) {
-        if (i == 1) {
-            this.x = b(motionEvent);
-            this.y = 1.0f;
-            this.N = 5;
-        } else if (i != 2) {
-            if (i == 3 || i == 4 || i == 5) {
-                this.N = 1;
-                return;
-            }
-            return;
-        }
-        float b = b(motionEvent);
-        float B = c00.B(b - this.x, hl.p, 0.01f, this.y);
-        this.y = B;
-        float max = Math.max(0.1f, this.f * B);
-        this.f = max;
-        this.h = Math.max(max + 0.02f, this.h * this.y);
-        this.y = 1.0f;
-        this.x = b;
-        invalidate();
-        s88 s88Var = this.M;
-        if (s88Var != null) {
-            PointF pointF = this.e;
-            float f = this.f;
-            float f2 = this.h;
-            float a = a(this.n) + 1.5707964f;
-            c98 c98Var = ((w88) s88Var).a;
-            c98Var.b0 = f2;
-            c98Var.c0 = pointF;
-            c98Var.d0 = f;
-            c98Var.e0 = a;
-            rf4 rf4Var = c98Var.m0;
-            if (rf4Var != null) {
-                rf4Var.b(false, false, false);
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 6:
+                PhotoViewer photoViewer = ((t) obj).b;
+                photoViewer.V0.setVisibility(0);
+                photoViewer.D1.setVisibility(0);
+                break;
+            case 7:
+                break;
+            case 23:
+                ((mu8) obj).setVisibility(0);
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
         }
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Paint paint;
-        Canvas canvas2 = canvas;
-        Paint paint2 = this.K;
-        RectF rectF = this.r;
-        Paint paint3 = paint2;
-        Paint paint4 = this.J;
-        super.onDraw(canvas);
-        PointF actualCenterPoint = getActualCenterPoint();
-        float actualInnerRadius = getActualInnerRadius();
-        float actualOuterRadius = getActualOuterRadius();
-        canvas2.translate(actualCenterPoint.x, actualCenterPoint.y);
-        int i = this.I;
-        int i2 = 0;
-        if (i == 0) {
-            canvas2.rotate(this.n);
-            float L = hl.L(6.0f);
-            float L2 = hl.L(12.0f);
-            float L3 = hl.L(1.5f);
-            int i3 = 0;
-            while (i3 < 30) {
-                float f = L2 + L;
-                float f2 = i3 * f;
-                float f3 = -actualInnerRadius;
-                float f4 = f2 + L2;
-                float f5 = L3 - actualInnerRadius;
-                canvas2.drawRect(f2, f3, f4, f5, paint4);
-                float f6 = ((-i3) * f) - L;
-                float f7 = f6 - L2;
-                canvas.drawRect(f7, f3, f6, f5, paint4);
-                float f8 = L3 + actualInnerRadius;
-                float f9 = actualInnerRadius;
-                canvas.drawRect(f2, f9, f4, f8, paint4);
-                canvas.drawRect(f7, f9, f6, f8, paint4);
-                i3++;
-                canvas2 = canvas;
-                actualInnerRadius = f9;
-            }
-            float L4 = hl.L(6.0f);
-            while (i2 < 64) {
-                float f10 = L4 + L;
-                float f11 = i2 * f10;
-                float f12 = -actualOuterRadius;
-                float f13 = L4 + f11;
-                float f14 = L3 - actualOuterRadius;
-                canvas.drawRect(f11, f12, f13, f14, paint4);
-                float f15 = ((-i2) * f10) - L;
-                float f16 = f15 - L4;
-                canvas.drawRect(f16, f12, f15, f14, paint4);
-                float f17 = L3 + actualOuterRadius;
-                float f18 = actualOuterRadius;
-                canvas.drawRect(f11, f18, f13, f17, paint4);
-                canvas.drawRect(f16, f18, f15, f17, paint4);
-                i2++;
-                actualOuterRadius = f18;
-            }
-            paint = paint4;
-        } else {
-            paint = paint4;
-            if (i == 1) {
-                float f19 = -actualInnerRadius;
-                rectF.set(f19, f19, actualInnerRadius, actualInnerRadius);
-                int i4 = 0;
-                while (i4 < 22) {
-                    Paint paint5 = paint3;
-                    RectF rectF2 = rectF;
-                    canvas.drawArc(rectF2, i4 * 16.35f, 10.2f, false, paint5);
-                    i4++;
-                    rectF = rectF2;
-                    paint3 = paint5;
-                }
-                RectF rectF3 = rectF;
-                Paint paint6 = paint3;
-                float f20 = -actualOuterRadius;
-                rectF3.set(f20, f20, actualOuterRadius, actualOuterRadius);
-                while (i2 < 64) {
-                    canvas.drawArc(rectF3, 5.62f * i2, 3.6f, false, paint6);
-                    i2++;
-                }
-            }
-        }
-        canvas.drawCircle(0.0f, 0.0f, hl.L(8.0f), paint);
+    private final void a(Animator animator) {
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0018, code lost:
-    
-        if (r2 != 6) goto L80;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r15v10 */
-    /* JADX WARN: Type inference failed for: r15v11 */
-    /* JADX WARN: Type inference failed for: r15v12 */
-    /* JADX WARN: Type inference failed for: r15v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r15v3 */
-    /* JADX WARN: Type inference failed for: r15v4 */
-    /* JADX WARN: Type inference failed for: r15v5 */
-    /* JADX WARN: Type inference failed for: r15v6 */
-    /* JADX WARN: Type inference failed for: r15v7 */
-    /* JADX WARN: Type inference failed for: r15v8 */
-    /* JADX WARN: Type inference failed for: r15v9 */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ?? r15;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked != 1) {
-                if (actionMasked != 2) {
-                    if (actionMasked != 3) {
-                        if (actionMasked != 5) {
-                        }
-                    }
-                } else {
-                    if (this.E) {
-                        c(2, motionEvent);
-                        return true;
-                    }
-                    if (this.F) {
-                        d(2, motionEvent);
-                        return true;
-                    }
-                }
-                return true;
-            }
-            if (this.E) {
-                c(3, motionEvent);
-                this.E = false;
-            } else if (this.F) {
-                this.N = 1;
-                this.F = false;
-            }
-            this.G = true;
-            this.H = true;
-            return true;
-        }
-        if (motionEvent.getPointerCount() != 1) {
-            if (this.E) {
-                c(3, motionEvent);
-                this.G = true;
-                this.E = false;
-            }
-            if (motionEvent.getPointerCount() != 2) {
-                this.N = 1;
-                this.H = true;
-                this.F = false;
-                return true;
-            }
-            if (!this.H || this.F) {
-                return true;
-            }
-            d(1, motionEvent);
-            this.F = true;
-            return true;
-        }
-        if (this.G && !this.E) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            PointF actualCenterPoint = getActualCenterPoint();
-            PointF pointF = new PointF(x - actualCenterPoint.x, y - actualCenterPoint.y);
-            float f = pointF.x;
-            float f2 = pointF.y;
-            float sqrt = (float) Math.sqrt((f2 * f2) + (f * f));
-            float actualInnerRadius = getActualInnerRadius();
-            float actualOuterRadius = getActualOuterRadius();
-            float abs = Math.abs(actualOuterRadius - actualInnerRadius);
-            float f3 = O;
-            float f4 = Q;
-            float f5 = abs < f3 ? 0.0f : f4;
-            float f6 = f5;
-            int i = this.I;
-            float f7 = P;
-            if (i == 0) {
-                float abs2 = (float) Math.abs((Math.sin(a(this.n) + 1.5707963267948966d) * pointF.y) + (Math.cos(a(this.n) + 1.5707963267948966d) * pointF.x));
-                r15 = 1;
-                r15 = 1;
-                if (sqrt < f7) {
-                    this.E = true;
-                } else {
-                    float f8 = actualInnerRadius - f4;
-                    if (abs2 <= f8 || abs2 >= actualInnerRadius + f6) {
-                        if (abs2 > actualOuterRadius - f5 && abs2 < actualOuterRadius + f4) {
-                            this.E = true;
-                        } else if (abs2 <= f8 || abs2 >= actualOuterRadius + f4) {
-                            r15 = 1;
-                            this.E = true;
-                        }
-                        r15 = 1;
-                    } else {
-                        this.E = true;
-                    }
-                }
-            } else {
-                boolean z = true;
-                r15 = z;
-                if (i == 1) {
-                    if (sqrt < f7) {
-                        this.E = true;
-                        r15 = z;
-                    } else if (sqrt <= actualInnerRadius - f4 || sqrt >= actualInnerRadius + f6) {
-                        r15 = z;
-                        if (sqrt > actualOuterRadius - f5) {
-                            r15 = z;
-                            if (sqrt < actualOuterRadius + f4) {
-                                this.E = true;
-                                r15 = z;
-                            }
-                        }
-                    } else {
-                        this.E = true;
-                        r15 = z;
-                    }
-                }
-            }
-            this.G = false;
-            if (!this.E) {
-                return r15;
-            }
-            c(r15, motionEvent);
-            return r15;
-        }
-        return true;
-    }
-
-    public void setDelegate(s88 s88Var) {
-        this.M = s88Var;
-    }
-
-    public void setType(int i) {
-        this.I = i;
-        invalidate();
+    private final void b(Animator animator) {
     }
 }

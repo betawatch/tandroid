@@ -1,104 +1,80 @@
 // default package
 
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuInflater;
+import android.graphics.Canvas;
 import android.view.View;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class pfb extends ActionMode {
-    public final Context a;
-    public final g9 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class pfb extends mfb {
+    public final ofb a;
+    public final TL_stories.TL_mediaAreaWeather b;
+    public View c;
+    public final /* synthetic */ qfb d;
 
-    public pfb(Context context, g9 g9Var) {
-        this.a = context;
-        this.b = g9Var;
+    public pfb(qfb qfbVar, TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather) {
+        this.d = qfbVar;
+        this.b = tL_mediaAreaWeather;
+        a0d a0dVar = new a0d();
+        a0dVar.c = tL_mediaAreaWeather.emoji;
+        a0dVar.d = (float) tL_mediaAreaWeather.temperature_c;
+        ofb ofbVar = new ofb(this, a.b, hm.p);
+        this.a = ofbVar;
+        ofbVar.setMaxWidth(hm.q.x);
+        ofbVar.setIsVideo(false);
+        ofbVar.d(aec.t0, a0dVar.c);
+        ofbVar.setText(a0dVar.a());
+        ofbVar.e(3, tL_mediaAreaWeather.color);
+        ofbVar.f();
     }
 
-    @Override // android.view.ActionMode
-    public final void finish() {
-        this.b.b();
+    @Override // mfb
+    public final void a(Canvas canvas, float f) {
+        qfb qfbVar = this.d;
+        double d = qfbVar.b;
+        double d2 = qfbVar.d;
+        TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather = this.b;
+        TL_stories.MediaAreaCoordinates mediaAreaCoordinates = tL_mediaAreaWeather.coordinates;
+        float f2 = (float) (((mediaAreaCoordinates.x * d2) / 100.0d) + d);
+        double d3 = qfbVar.c;
+        double d4 = qfbVar.e;
+        float f3 = (float) (((mediaAreaCoordinates.y * d4) / 100.0d) + d3);
+        float f4 = (float) ((d2 * mediaAreaCoordinates.w) / 100.0d);
+        float f5 = (float) ((d4 * mediaAreaCoordinates.h) / 100.0d);
+        canvas.save();
+        canvas.translate(f2, f3);
+        ofb ofbVar = this.a;
+        float min = Math.min(f4 / ((ofbVar.getWidthInternal() - ofbVar.getPaddingLeft()) - ofbVar.getPaddingRight()), f5 / ((ofbVar.getHeightInternal() - ofbVar.getPaddingTop()) - ofbVar.getPaddingBottom()));
+        canvas.scale(min, min);
+        double d5 = tL_mediaAreaWeather.coordinates.rotation;
+        if (d5 != 0.0d) {
+            canvas.rotate((float) d5);
+        }
+        canvas.translate(((-r2) / 2.0f) - ofbVar.getPaddingLeft(), ((-r3) / 2.0f) - ofbVar.getPaddingTop());
+        ofbVar.a(canvas);
+        canvas.restore();
     }
 
-    @Override // android.view.ActionMode
-    public final View getCustomView() {
-        return this.b.c();
+    @Override // mfb
+    public final void b(boolean z) {
+        ofb ofbVar = this.a;
+        if (!z) {
+            ofbVar.L = false;
+            ofbVar.r.K();
+            ofbVar.s.K();
+        } else {
+            ofbVar.L = true;
+            if (ofbVar.M) {
+                ofbVar.s.I();
+            } else {
+                ofbVar.r.I();
+            }
+        }
     }
 
-    @Override // android.view.ActionMode
-    public final Menu getMenu() {
-        return new d37(this.a, this.b.d());
-    }
-
-    @Override // android.view.ActionMode
-    public final MenuInflater getMenuInflater() {
-        return this.b.e();
-    }
-
-    @Override // android.view.ActionMode
-    public final CharSequence getSubtitle() {
-        return this.b.f();
-    }
-
-    @Override // android.view.ActionMode
-    public final Object getTag() {
-        return this.b.b;
-    }
-
-    @Override // android.view.ActionMode
-    public final CharSequence getTitle() {
-        return this.b.g();
-    }
-
-    @Override // android.view.ActionMode
-    public final boolean getTitleOptionalHint() {
-        return this.b.a;
-    }
-
-    @Override // android.view.ActionMode
-    public final void invalidate() {
-        this.b.h();
-    }
-
-    @Override // android.view.ActionMode
-    public final boolean isTitleOptional() {
-        return this.b.i();
-    }
-
-    @Override // android.view.ActionMode
-    public final void setCustomView(View view) {
-        this.b.l(view);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(CharSequence charSequence) {
-        this.b.n(charSequence);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTag(Object obj) {
-        this.b.b = obj;
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(CharSequence charSequence) {
-        this.b.p(charSequence);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitleOptionalHint(boolean z) {
-        this.b.q(z);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(int i) {
-        this.b.m(i);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(int i) {
-        this.b.o(i);
+    @Override // mfb
+    public final void c(View view) {
+        this.c = view;
     }
 }

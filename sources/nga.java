@@ -1,55 +1,79 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class nga extends p79 {
-    public final /* synthetic */ gga a;
-    public final /* synthetic */ eja b;
+public final class nga extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ dha c;
 
-    public nga(eja ejaVar, gga ggaVar) {
-        this.b = ejaVar;
-        this.a = ggaVar;
+    public /* synthetic */ nga(dha dhaVar, boolean z, byte b) {
+        this.a = b;
+        this.c = dhaVar;
+        this.b = z;
     }
 
-    @Override // p79
-    public final void d(Rect rect, View view, RecyclerView recyclerView, c89 c89Var) {
-        gga ggaVar = this.a;
-        if (ggaVar.h.getAdapter() == this.b.R) {
-            int S = RecyclerView.S(view);
-            rect.left = 0;
-            rect.bottom = 0;
-            hga hgaVar = ggaVar.x;
-            hgaVar.z1();
-            if (S <= hgaVar.U) {
-                rect.top = 0;
-            } else {
-                rect.top = hl.L(2.0f);
-            }
-            rect.right = ggaVar.x.C1(S) ? 0 : hl.L(2.0f);
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        dha dhaVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet[] animatorSetArr = dhaVar.O1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    animatorSetArr[0] = null;
+                    break;
+                }
+                break;
+            default:
+                if (animator.equals(dhaVar.y1)) {
+                    dhaVar.y1 = null;
+                    break;
+                }
+                break;
         }
-        if (!(view instanceof jja)) {
-            rect.left = 0;
-            rect.top = 0;
-            rect.bottom = 0;
-            rect.right = 0;
-            return;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        dha dhaVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet[] animatorSetArr = dhaVar.O1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        dhaVar.N1[0].setVisibility(4);
+                    }
+                    animatorSetArr[0] = null;
+                    break;
+                }
+                break;
+            default:
+                FrameLayout frameLayout = dhaVar.q1;
+                if (animator.equals(dhaVar.y1)) {
+                    if (!z) {
+                        dhaVar.m1.setVisibility(4);
+                        FrameLayout frameLayout2 = dhaVar.X1;
+                        if (frameLayout2 != null && frameLayout == null) {
+                            frameLayout2.setVisibility(4);
+                        }
+                        dhaVar.p1.setVisibility(4);
+                    } else if (frameLayout != null) {
+                        frameLayout.setVisibility(4);
+                    }
+                    dhaVar.y1 = null;
+                    break;
+                }
+                break;
         }
-        jja jjaVar = (jja) view;
-        ggaVar.h.getClass();
-        int S2 = RecyclerView.S(jjaVar);
-        int i = ggaVar.x.J;
-        jjaVar.b0 = S2 < i;
-        int i2 = S2 % i;
-        jjaVar.W = i2 == 0;
-        jjaVar.a0 = i2 == i - 1;
-        rect.left = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        rect.right = 0;
     }
 }

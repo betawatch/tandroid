@@ -1,25 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public interface mz0 {
-    void a(float f);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class mz0 {
+    public boolean a;
+    public int b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public int f;
+    public wqb g;
 
-    void b(tz0 tz0Var);
+    public mz0(mz0 mz0Var) {
+        this.a = mz0Var.a;
+        this.b = mz0Var.b;
+        this.c = mz0Var.c;
+        this.d = mz0Var.d;
+        this.e = mz0Var.e;
+        this.f = mz0Var.f;
+        this.g = mz0Var.g;
+    }
 
-    void c(String str);
-
-    void d(long j);
-
-    void e(dz0 dz0Var);
-
-    void f();
-
-    void g(long j, int i, long j2);
-
-    long h();
-
-    wg i(qz0 qz0Var, pz0 pz0Var);
-
-    lz0 j(Runnable runnable, long j);
+    public mz0() {
+        this.b = 1;
+        this.f = 1;
+    }
 }

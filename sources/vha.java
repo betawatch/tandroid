@@ -1,82 +1,13 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vha implements rv9, kj6 {
-    public final /* synthetic */ xha a;
+public interface vha {
+    void a(TLRPC.WebPage webPage, s67 s67Var);
 
-    public /* synthetic */ vha(xha xhaVar) {
-        this.a = xhaVar;
-    }
+    boolean b();
 
-    @Override // rv9
-    public final boolean C1(int i) {
-        return true;
-    }
-
-    @Override // rv9
-    public final zh6 D0() {
-        return null;
-    }
-
-    @Override // rv9
-    public final zh6 Z0() {
-        return null;
-    }
-
-    @Override // kj6
-    public final boolean a(lj6 lj6Var, boolean z) {
-        int intValue = ((Integer) lj6Var.getTag()).intValue();
-        xha xhaVar = this.a;
-        TLObject E = xhaVar.E(intValue);
-        if (!(E instanceof TLRPC.ChannelParticipant)) {
-            return false;
-        }
-        TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
-        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
-        tL_chatChannelParticipant.channelParticipant = channelParticipant;
-        tL_chatChannelParticipant.user_id = r47.B1(channelParticipant.peer);
-        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
-        tL_chatChannelParticipant.date = channelParticipant.date;
-        return xhaVar.s.G1.g(tL_chatChannelParticipant, true, !z, lj6Var);
-    }
-
-    @Override // rv9
-    public final void p(int i) {
-        xha xhaVar = this.a;
-        xhaVar.f();
-        if (i != 1) {
-            return;
-        }
-        int i2 = xhaVar.r - 1;
-        xhaVar.r = i2;
-        if (i2 != 0) {
-            return;
-        }
-        int i3 = 0;
-        while (true) {
-            eja ejaVar = xhaVar.s;
-            zha[] zhaVarArr = ejaVar.n0;
-            if (i3 >= zhaVarArr.length) {
-                return;
-            }
-            zha zhaVar = zhaVarArr[i3];
-            if (zhaVar.F == 7) {
-                if (xhaVar.h == 0) {
-                    zhaVar.w.e(false, true);
-                } else {
-                    ejaVar.i(zhaVar.h, 0, null);
-                }
-            }
-            i3++;
-        }
-    }
-
-    @Override // rv9
-    public final void X1(ArrayList arrayList) {
-    }
+    void c(String str, boolean z);
 }

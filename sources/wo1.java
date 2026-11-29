@@ -1,13 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wo1 implements hcc {
-    public /* synthetic */ wo1(zu1 zu1Var) {
+public final /* synthetic */ class wo1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zv1 b;
+    public final /* synthetic */ TLRPC.User c;
+
+    public /* synthetic */ wo1(zv1 zv1Var, TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = zv1Var;
+        this.c = user;
     }
 
-    @Override // hcc
-    public final Object run() {
-        return Boolean.valueOf(hnb.c() && i86.e(65536));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.User user = this.c;
+        zv1 zv1Var = this.b;
+        switch (b) {
+            case 0:
+                zv1Var.presentFragment(zv1.ha(user.id));
+                break;
+            default:
+                zv1Var.Da(user);
+                break;
+        }
     }
 }

@@ -1,92 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Scope;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Set;
+import android.os.Process;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.IllegalFormatException;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class q8d extends d05 {
-    public final GoogleSignInOptions F;
+public final class q8d {
+    public final String a;
 
-    public q8d(Context context, Looper looper, oxb oxbVar, GoogleSignInOptions googleSignInOptions, k05 k05Var, l05 l05Var) {
-        super(91, k05Var, l05Var, oxbVar, context, looper);
-        d15 d15Var;
-        Set<Scope> set = (Set) oxbVar.b;
-        if (googleSignInOptions != null) {
-            d15Var = new d15();
-            d15Var.a = new HashSet();
-            d15Var.h = new HashMap();
-            d15Var.a = new HashSet(googleSignInOptions.b);
-            d15Var.b = googleSignInOptions.e;
-            d15Var.c = googleSignInOptions.f;
-            d15Var.d = googleSignInOptions.d;
-            d15Var.e = googleSignInOptions.h;
-            d15Var.f = googleSignInOptions.c;
-            d15Var.g = googleSignInOptions.n;
-            d15Var.h = GoogleSignInOptions.c(googleSignInOptions.r);
-            d15Var.i = googleSignInOptions.s;
-        } else {
-            d15Var = new d15();
-            d15Var.a = new HashSet();
-            d15Var.h = new HashMap();
-        }
-        d15Var.i = j8d.a();
-        if (!set.isEmpty()) {
-            for (Scope scope : set) {
-                HashSet hashSet = d15Var.a;
-                hashSet.add(scope);
-                hashSet.addAll(Arrays.asList(new Scope[0]));
+    public q8d(String str) {
+        this.a = ("UID: [" + Process.myUid() + "]  PID: [" + Process.myPid() + "] ").concat(str);
+    }
+
+    public static String d(String str, String str2, Object... objArr) {
+        if (objArr.length > 0) {
+            try {
+                str2 = String.format(Locale.US, str2, objArr);
+            } catch (IllegalFormatException e) {
+                Log.e("PlayCore", "Unable to format ".concat(str2), e);
+                str2 = te4.q(str2, " [", TextUtils.join(", ", objArr), "]");
             }
         }
-        HashSet hashSet2 = d15Var.a;
-        if (hashSet2.contains(GoogleSignInOptions.F)) {
-            Scope scope2 = GoogleSignInOptions.E;
-            if (hashSet2.contains(scope2)) {
-                hashSet2.remove(scope2);
-            }
+        return te4.y(str, " : ", str2);
+    }
+
+    public final void a(RemoteException remoteException, String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 6)) {
+            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
         }
-        if (d15Var.d && (d15Var.f == null || !hashSet2.isEmpty())) {
-            hashSet2.add(GoogleSignInOptions.y);
+    }
+
+    public final void b(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 4)) {
+            Log.i("PlayCore", d(this.a, str, objArr));
         }
-        this.F = new GoogleSignInOptions(3, new ArrayList(hashSet2), d15Var.f, d15Var.d, d15Var.b, d15Var.c, d15Var.e, d15Var.g, d15Var.h, d15Var.i);
     }
 
-    @Override // hg0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void c(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 5)) {
+            Log.w("PlayCore", d(this.a, str, objArr));
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.signin.internal.ISignInService");
-        return queryLocalInterface instanceof a9d ? (a9d) queryLocalInterface : new a9d(iBinder, "com.google.android.gms.auth.api.signin.internal.ISignInService", (byte) 2);
-    }
-
-    @Override // hg0
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override // hg0
-    public final String l() {
-        return "com.google.android.gms.auth.api.signin.internal.ISignInService";
-    }
-
-    @Override // hg0
-    public final Intent m() {
-        return y8d.a(this.h, this.F);
-    }
-
-    @Override // hg0
-    public final String n() {
-        return "com.google.android.gms.auth.api.signin.service.START";
     }
 }

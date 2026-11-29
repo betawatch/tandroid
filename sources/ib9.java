@@ -1,36 +1,82 @@
 // default package
 
-import android.content.Context;
+import java.lang.ref.Reference;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.Semaphore;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ib9 implements jb9 {
-    public final /* synthetic */ vn1 a;
-    public final /* synthetic */ d31 b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ w53 d;
-    public final /* synthetic */ dec e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ib9 implements Iterator {
+    public int a;
+    public Object b;
+    public final /* synthetic */ jb9 c;
 
-    public ib9(vn1 vn1Var, d31 d31Var, Context context, w53 w53Var, dec decVar) {
-        this.a = vn1Var;
-        this.b = d31Var;
-        this.c = context;
-        this.d = w53Var;
-        this.e = decVar;
+    public ib9(jb9 jb9Var) {
+        this.c = jb9Var;
+        this.a = jb9Var.b.size();
     }
 
-    @Override // jb9
-    public final void d() {
-        hl.d3(new gb9(this.a, this.b, this.c, this.d, (byte) 2), 200L);
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        Object obj;
+        int i;
+        synchronized (this.c.b) {
+            this.b = null;
+            while (true) {
+                obj = this.b;
+                if (obj != null || (i = this.a) <= 0) {
+                    break;
+                }
+                ArrayList arrayList = this.c.b;
+                int i2 = i - 1;
+                this.a = i2;
+                Reference reference = (Reference) arrayList.get(i2);
+                Object obj2 = reference.get();
+                if (obj2 != null && !this.c.c.contains(reference)) {
+                    this.b = obj2;
+                    obj = obj2;
+                    break;
+                }
+            }
+            if (obj == null) {
+                jb9 jb9Var = this.c;
+                if (jb9Var.a) {
+                    ArrayList arrayList2 = jb9Var.b;
+                    ArrayList arrayList3 = jb9Var.d;
+                    ArrayList arrayList4 = jb9Var.c;
+                    if (!jb9Var.e) {
+                        throw new IllegalStateException();
+                    }
+                    jb9Var.e = false;
+                    if (!arrayList4.isEmpty()) {
+                        arrayList2.removeAll(arrayList4);
+                        arrayList4.clear();
+                    }
+                    if (!arrayList3.isEmpty()) {
+                        arrayList2.addAll(arrayList3);
+                        arrayList3.clear();
+                    }
+                }
+            }
+        }
+        if (this.b != null) {
+            return true;
+        }
+        Semaphore semaphore = this.c.f;
+        if (semaphore != null) {
+            semaphore.release();
+        }
+        return false;
     }
 
-    @Override // jb9
-    public final void f() {
-        hl.d3(new yz8(this.a, this.b, (byte) 12), 200L);
-    }
-
-    @Override // jb9
-    public final void i() {
-        this.e.run();
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object obj = this.b;
+        if (obj != null) {
+            return obj;
+        }
+        no5.n();
+        return null;
     }
 }

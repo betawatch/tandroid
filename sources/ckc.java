@@ -1,88 +1,40 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class ckc extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mkc b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ckc implements View.OnApplyWindowInsetsListener {
+    public t5d a = null;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ st7 c;
 
-    public /* synthetic */ ckc(mkc mkcVar, byte b) {
-        this.a = b;
-        this.b = mkcVar;
+    public ckc(View view, st7 st7Var) {
+        this.b = view;
+        this.c = st7Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        nl nlVar;
-        nl nlVar2;
-        byte b = this.a;
-        mkc mkcVar = this.b;
-        switch (b) {
-            case 0:
-                mkcVar.i1 = null;
-                mkcVar.f1 = 1.0f;
-                mkcVar.Y0 = 0.0f;
-                mkcVar.Z0 = 0.0f;
-                mkcVar.s.invalidate();
-                break;
-            case 1:
-                dlc.d().a.setAlpha(1.0f);
-                hl.d3(new azb(this, (byte) 25), 200L);
-                break;
-            case 2:
-                mkcVar.L0.e();
-                mkcVar.Z.setCornerRadius(-1.0f);
-                mkcVar.E0 = false;
-                mkcVar.Z.c0 = false;
-                mkcVar.q0 = mkcVar.p0;
-                mkcVar.y();
-                break;
-            case 3:
-                for (de0 de0Var : mkcVar.W) {
-                    wl wlVar = de0Var.e;
-                    if (wlVar != null && (nlVar = wlVar.k) != null) {
-                        nlVar.u0 = true;
-                        nlVar.w0(false);
-                    }
-                }
-                break;
-            case 4:
-                mkcVar.s();
-                for (de0 de0Var2 : mkcVar.W) {
-                    wl wlVar2 = de0Var2.e;
-                    if (wlVar2 != null && (nlVar2 = wlVar2.k) != null) {
-                        nlVar2.u0 = false;
-                        nlVar2.x0();
-                    }
-                }
-                mkcVar.S.setVisibility(8);
-                break;
-            case 5:
-                mkcVar.F.setText(ob6.M0(2131743142, null));
-                mkcVar.F.animate().alpha(1.0f).setDuration(70L).setListener(null).start();
-                break;
-            case 6:
-                if (mkcVar.a0.getTag() == null) {
-                    mkcVar.a0.setVisibility(8);
-                    break;
-                }
-                break;
-            case 7:
-                mkcVar.Z.setTranslationX(0.0f);
-                mkcVar.Z.setTranslationY(0.0f);
-                mkcVar.Z.setScaleY(1.0f);
-                mkcVar.Z.setScaleX(1.0f);
-                mkcVar.Z.setVisibility(8);
-                break;
-            case 8:
-                mkcVar.E.setVisibility(8);
-                break;
-            default:
-                mkcVar.f0.setVisibility(8);
-                break;
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        t5d h = t5d.h(view, windowInsets);
+        int i = Build.VERSION.SDK_INT;
+        st7 st7Var = this.c;
+        if (i < 30) {
+            dkc.a(windowInsets, this.b);
+            if (h.equals(this.a)) {
+                return st7Var.R(view, h).g();
+            }
         }
+        this.a = h;
+        t5d R = st7Var.R(view, h);
+        if (i >= 30) {
+            return R.g();
+        }
+        WeakHashMap weakHashMap = lkc.a;
+        bkc.c(view);
+        return R.g();
     }
 }

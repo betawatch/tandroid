@@ -1,50 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ydb extends IllegalStateException {
-    public final byte a;
-    public final int b;
+import android.app.Activity;
+import android.app.Dialog;
+import org.telegram.ui.ActionBar.e;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ydb(int i, int i2) {
-        super(r0);
-        String n;
-        if (i == 0) {
-            n = qd4.n(i2, "Player stuck buffering and not loading for ", " ms");
-        } else if (i == 1) {
-            n = qd4.n(i2, "Player stuck buffering with no progress for ", " ms");
-        } else if (i == 2) {
-            n = qd4.n(i2, "Player stuck playing with no progress for ", " ms");
-        } else if (i == 3) {
-            n = qd4.n(i2, "Player stuck playing without ending for ", " ms");
-        } else {
-            if (i != 4) {
-                grb.g();
-                throw null;
-            }
-            n = qd4.n(i2, "Player stuck suppressed for ", " ms");
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class ydb extends e {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ seb b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ydb(seb sebVar, byte b) {
+        super(null);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = sebVar;
+                super(null);
+                this.currentAccount = sebVar.c;
+                break;
+            default:
+                this.b = sebVar;
+                break;
         }
-        this.a = i;
-        this.b = i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // org.telegram.ui.ActionBar.e, ts5
+    public final Activity getParentActivity() {
+        byte b = this.a;
+        seb sebVar = this.b;
+        switch (b) {
         }
-        if (obj == null || ydb.class != obj.getClass()) {
-            return false;
-        }
-        ydb ydbVar = (ydb) obj;
-        return this.a == ydbVar.a && this.b == ydbVar.b;
+        return sebVar.b;
     }
 
-    public final int hashCode() {
-        return ((527 + this.a) * 31) + this.b;
+    @Override // org.telegram.ui.ActionBar.e
+    public final wqb getResourceProvider() {
+        byte b = this.a;
+        seb sebVar = this.b;
+        switch (b) {
+            case 0:
+                return new pv0(sebVar.a, (byte) 8);
+            default:
+                return new pv0(sebVar.a, (byte) 9);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean presentFragment(e eVar) {
+        switch (this.a) {
+            case 0:
+                this.b.T();
+                return false;
+            default:
+                return super.presentFragment(eVar);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final Dialog showDialog(Dialog dialog) {
+        switch (this.a) {
+            case 1:
+                dialog.show();
+                return dialog;
+            default:
+                return super.showDialog(dialog);
+        }
     }
 }

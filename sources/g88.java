@@ -1,89 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.drawable.BitmapDrawable;
-import android.net.Uri;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class g88 extends e {
-    public Bitmap a;
-    public BitmapDrawable b;
-    public zn5 c;
-    public f88 d;
-    public boolean e;
-    public boolean f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class g88 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lfb b;
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.actionBar.setBackgroundColor(-13421773);
-        this.actionBar.G(-12763843, false);
-        this.actionBar.setTitleColor(-1);
-        this.actionBar.H(-1, false);
-        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(ob6.M0(2131751663, null));
-        this.actionBar.setActionBarMenuOnItemClick(new zl5(this, (byte) 20));
-        this.actionBar.u().h(1, R.drawable.ic_ab_done, hl.L(56.0f), ob6.M0(2131751319, null));
-        f88 f88Var = new f88(this, context);
-        this.d = f88Var;
-        this.fragmentView = f88Var;
-        f88Var.H = getArguments().getBoolean("freeform", false);
-        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        return this.fragmentView;
+    public /* synthetic */ g88(lfb lfbVar, byte b) {
+        this.a = b;
+        this.b = lfbVar;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        int max;
-        if (this.a == null) {
-            String string = getArguments().getString("photoPath");
-            Uri uri = (Uri) getArguments().getParcelable("photoUri");
-            if (string == null) {
-                if (uri == null) {
-                    return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        lfb lfbVar = this.b;
+        switch (b) {
+            case 0:
+                lfbVar.U();
+                break;
+            case 1:
+                lfbVar.d0 = true;
+                lfbVar.k(true);
+                break;
+            case 2:
+                if (lfbVar.G != null) {
+                    afb afbVar = lfbVar.w;
+                    if (afbVar != null) {
+                        mk5.c = true;
+                        afbVar.setLayerType(2, null);
+                    }
+                    lfbVar.G.addListener(new ueb(lfbVar, b2));
+                    lfbVar.G.setDuration(320L);
+                    lfbVar.G.setInterpolator(r53.h);
+                    lfbVar.G.start();
+                    break;
                 }
-            } else if (!bp1.t(string)) {
-                return false;
-            }
-            if (hl.O1()) {
-                max = hl.L(520.0f);
-            } else {
-                Point point = hl.q;
-                max = Math.max(point.x, point.y);
-            }
-            float f = max;
-            Bitmap G = in5.G(string, uri, f, f, true);
-            this.a = G;
-            if (G == null) {
-                return false;
-            }
+                break;
+            case 3:
+                lfbVar.w0 = null;
+                lfbVar.U();
+                break;
+            case 4:
+                lfbVar.P(true);
+                break;
+            case 5:
+                lfbVar.W();
+                ifb ifbVar = lfbVar.t0;
+                ImageReceiver imageReceiver = ifbVar.b;
+                if (imageReceiver != null) {
+                    imageReceiver.v0(false, true);
+                }
+                ImageReceiver imageReceiver2 = ifbVar.c;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.v0(false, true);
+                    break;
+                }
+                break;
+            default:
+                lfbVar.h();
+                break;
         }
-        this.b = new BitmapDrawable(this.a);
-        super.onFragmentCreate();
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        Bitmap bitmap = this.a;
-        if (bitmap != null && !this.e) {
-            bitmap.recycle();
-            this.a = null;
-        }
-        this.b = null;
     }
 }

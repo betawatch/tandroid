@@ -1,53 +1,40 @@
 // default package
 
-import android.content.Intent;
-import org.telegram.messenger.voip.VoIPService;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class kkc implements n4 {
-    public final /* synthetic */ mkc a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class kkc {
+    public static final ArrayList d = new ArrayList();
+    public WeakHashMap a;
+    public SparseArray b;
+    public WeakReference c;
 
-    public kkc(mkc mkcVar) {
-        this.a = mkcVar;
-    }
-
-    public final void a() {
-        mkc mkcVar = this.a;
-        if (mkcVar.p0 != 17) {
-            if (mkcVar.b.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
-                mkcVar.b.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 101);
-                return;
-            } else {
-                if (VoIPService.getSharedState() != null) {
-                    mkcVar.i(new azb(this, (byte) 26));
-                    return;
+    public final View a(View view) {
+        int size;
+        WeakHashMap weakHashMap = this.a;
+        if (weakHashMap != null && weakHashMap.containsKey(view)) {
+            if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
+                    View a = a(viewGroup.getChildAt(childCount));
+                    if (a != null) {
+                        return a;
+                    }
                 }
-                return;
+            }
+            ArrayList arrayList = (ArrayList) view.getTag(R.id.tag_unhandled_key_listeners);
+            if (arrayList != null && arrayList.size() - 1 >= 0) {
+                arrayList.get(size).getClass();
+                xjc.d();
             }
         }
-        Intent intent = new Intent(mkcVar.b, (Class<?>) VoIPService.class);
-        intent.putExtra("user_id", mkcVar.d.id);
-        intent.putExtra("is_outgoing", true);
-        intent.putExtra("start_incall_activity", false);
-        intent.putExtra("video_call", mkcVar.U0);
-        intent.putExtra("can_video_call", mkcVar.U0);
-        intent.putExtra("account", mkcVar.a);
-        try {
-            mkcVar.b.startService(intent);
-        } catch (Throwable th) {
-            cc4.g(th, true);
-        }
-    }
-
-    public final void b() {
-        mkc mkcVar = this.a;
-        if (mkcVar.p0 == 17) {
-            mkcVar.u0.b();
-        } else if (VoIPService.getSharedState() != null) {
-            VoIPService.getSharedState().declineIncomingCall();
-        } else {
-            mkcVar.u0.b();
-        }
+        return null;
     }
 }

@@ -1,55 +1,44 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class l55 implements m55 {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ g0d b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class l55 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ m55 c;
 
-    public l55(boolean[] zArr, g0d g0dVar) {
-        this.a = zArr;
-        this.b = g0dVar;
+    public l55(m55 m55Var, int i, long j) {
+        this.c = m55Var;
+        this.a = i;
+        this.b = j;
     }
 
-    @Override // m55
-    public final void a() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        this.b.a();
+    public final void a(y1d y1dVar, c2d c2dVar, c2d c2dVar2, boolean z) {
+        StringBuilder sb = new StringBuilder("websocket disconnected; closedByServer=");
+        sb.append(z);
+        sb.append(", serverCloseCode=");
+        sb.append(c2dVar == null ? "none" : Integer.valueOf(c2dVar.b()));
+        sb.append(", clientCloseCode=");
+        sb.append(c2dVar2 != null ? Integer.valueOf(c2dVar2.b()) : "none");
+        hm.c3(new er6((Object) this.c, (Object) y1dVar, this.a, (Object) sb.toString(), (byte) 25));
     }
 
-    @Override // m55
-    public final void b() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    public final void b(y1d y1dVar, String str) {
+        StringBuilder sb = new StringBuilder("[gram-wallet-streaming] account=");
+        sb.append(this.c.a);
+        sb.append(" generation=");
+        int i = this.a;
+        sb.append(i);
+        sb.append(" receive <- ");
+        sb.append(str);
+        fd4.b(sb.toString());
+        try {
+            hm.c3(new er6((Object) this, (Object) y1dVar, i, (Object) new JSONObject(str), (byte) 26));
+        } catch (JSONException unused) {
+            hm.c3(new eh7((Object) this, (Object) y1dVar, i, (byte) 29));
         }
-        zArr[0] = true;
-        this.b.b();
-    }
-
-    public final void c() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        g0d g0dVar = this.b;
-        g0dVar.b.b(4, null, g0dVar.c);
-    }
-
-    public final void d(TLRPC.WidgetQueryType widgetQueryType) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        g0d g0dVar = this.b;
-        k0d.x(g0dVar.a, g0dVar.b, g0dVar.c, widgetQueryType, g0dVar.d);
     }
 }

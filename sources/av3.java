@@ -1,17 +1,146 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public interface av3 {
-    void b(ey7 ey7Var);
+import android.graphics.Rect;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import java.lang.reflect.Field;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-    void d();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class av3 extends ActionMode.Callback2 {
+    public final /* synthetic */ byte a;
+    public final ActionMode.Callback b;
+    public final /* synthetic */ Object c;
 
-    void e();
+    public av3(EditTextBoldCursor editTextBoldCursor, ActionMode.Callback callback) {
+        this.a = (byte) 0;
+        this.c = editTextBoldCursor;
+        this.b = callback;
+    }
 
-    void f();
+    @Override // android.view.ActionMode.Callback
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onActionItemClicked(actionMode, menuItem);
+            case 1:
+                return ((dv3) this.c).onActionItemClicked(actionMode, menuItem);
+            default:
+                ((dv3) callback).onActionItemClicked(actionMode, menuItem);
+                return true;
+        }
+    }
 
-    void g(int i, long j);
+    @Override // android.view.ActionMode.Callback
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onCreateActionMode(actionMode, menu);
+            case 1:
+                return ((dv3) this.c).onCreateActionMode(actionMode, menu);
+            default:
+                ((dv3) callback).onCreateActionMode(actionMode, menu);
+                return true;
+        }
+    }
 
-    void h(g84 g84Var, l6c l6cVar);
+    @Override // android.view.ActionMode.Callback
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                this.b.onDestroyActionMode(actionMode);
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
+                Field field = EditTextBoldCursor.F1;
+                editTextBoldCursor.m();
+                editTextBoldCursor.Z0 = null;
+                break;
+            case 1:
+                ((dv3) obj).onDestroyActionMode(actionMode);
+                break;
+        }
+    }
+
+    @Override // android.view.ActionMode.Callback2
+    public final void onGetContentRect(ActionMode actionMode, View view, Rect rect) {
+        int i;
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                if (!(callback instanceof ActionMode.Callback2)) {
+                    super.onGetContentRect(actionMode, view, rect);
+                    break;
+                } else {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    break;
+                }
+            case 1:
+                if (!(callback instanceof ActionMode.Callback2)) {
+                    super.onGetContentRect(actionMode, view, rect);
+                    break;
+                } else {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    break;
+                }
+            default:
+                opb opbVar = (opb) this.c;
+                if (opbVar.w()) {
+                    opbVar.N();
+                    int[] k = opbVar.k();
+                    int i2 = 1;
+                    if (opbVar.W != null) {
+                        int i3 = -opbVar.l();
+                        int[] A = opbVar.A(opbVar.u);
+                        i = A[0] + opbVar.a;
+                        int L = ((i3 / 2) + ((A[1] + opbVar.b) + k[1])) - hm.L(4.0f);
+                        if (L >= 1) {
+                            i2 = L;
+                        }
+                    } else {
+                        i = 0;
+                    }
+                    int width = opbVar.F.getWidth();
+                    opbVar.M();
+                    if (opbVar.W != null) {
+                        width = opbVar.A(opbVar.v)[0] + opbVar.a;
+                    }
+                    rect.set(Math.min(i, width), i2, Math.max(i, width), i2 + 1);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onPrepareActionMode(actionMode, menu);
+            case 1:
+                return ((ActionMode.Callback) ((dv3) this.c).b).onPrepareActionMode(actionMode, menu);
+            default:
+                ((dv3) callback).onPrepareActionMode(actionMode, menu);
+                return true;
+        }
+    }
+
+    public /* synthetic */ av3(Object obj, ActionMode.Callback callback, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = callback;
+    }
+
+    private final void a(ActionMode actionMode) {
+    }
 }

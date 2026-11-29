@@ -1,21 +1,47 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ohd implements ie9 {
-    public final /* synthetic */ byte a;
-    public final Status b;
+public final class ohd extends c4 {
+    public static final Parcelable.Creator<ohd> CREATOR = new lhd((byte) 3);
+    public final float a;
+    public final float b;
+    public final float c;
 
-    public /* synthetic */ ohd(Status status, byte b) {
-        this.a = b;
-        this.b = status;
+    public ohd(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 
-    @Override // ie9
-    public final Status a() {
-        byte b = this.a;
-        return this.b;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ohd)) {
+            return false;
+        }
+        ohd ohdVar = (ohd) obj;
+        return this.a == ohdVar.a && this.b == ohdVar.b && this.c == ohdVar.c;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 2, 4);
+        parcel.writeFloat(this.a);
+        m1f.q(parcel, 3, 4);
+        parcel.writeFloat(this.b);
+        m1f.q(parcel, 4, 4);
+        parcel.writeFloat(this.c);
+        m1f.s(parcel, r);
     }
 }

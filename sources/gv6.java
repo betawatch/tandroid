@@ -1,68 +1,52 @@
 // default package
 
-import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class gv6 {
-    public final Bundle a;
-    public dw6 b;
+public final class gv6 extends c4 {
+    public final long a;
+    public final long b;
+    public final boolean c;
+    public final boolean d;
+    public static final hg6 e = new hg6("MediaLiveSeekableRange", null);
+    public static final Parcelable.Creator<gv6> CREATOR = new iod((byte) 1);
 
-    public gv6(dw6 dw6Var, boolean z) {
-        if (dw6Var == null) {
-            lq5.j("selector must not be null");
-            throw null;
-        }
-        Bundle bundle = new Bundle();
-        this.a = bundle;
-        this.b = dw6Var;
-        bundle.putBundle("selector", dw6Var.a);
-        bundle.putBoolean("activeScan", z);
-    }
-
-    public final void a() {
-        if (this.b == null) {
-            dw6 b = dw6.b(this.a.getBundle("selector"));
-            this.b = b;
-            if (b == null) {
-                this.b = dw6.c;
-            }
-        }
-    }
-
-    public final boolean b() {
-        return this.a.getBoolean("activeScan");
+    public gv6(long j, long j2, boolean z, boolean z2) {
+        this.a = Math.max(j, 0L);
+        this.b = Math.max(j2, 0L);
+        this.c = z;
+        this.d = z2;
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof gv6) {
-            gv6 gv6Var = (gv6) obj;
-            a();
-            dw6 dw6Var = this.b;
-            gv6Var.a();
-            if (dw6Var.equals(gv6Var.b) && b() == gv6Var.b()) {
-                return true;
-            }
+        if (this == obj) {
+            return true;
         }
-        return false;
+        if (!(obj instanceof gv6)) {
+            return false;
+        }
+        gv6 gv6Var = (gv6) obj;
+        return this.a == gv6Var.a && this.b == gv6Var.b && this.c == gv6Var.c && this.d == gv6Var.d;
     }
 
     public final int hashCode() {
-        a();
-        return this.b.hashCode() ^ (b() ? 1 : 0);
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), Boolean.valueOf(this.c), Boolean.valueOf(this.d)});
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
-        a();
-        sb.append(this.b);
-        sb.append(", activeScan=");
-        sb.append(b());
-        sb.append(", isValid=");
-        a();
-        this.b.a();
-        sb.append(!r2.b.contains(null));
-        sb.append(" }");
-        return sb.toString();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        m1f.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        m1f.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        m1f.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        m1f.s(parcel, r);
     }
 }

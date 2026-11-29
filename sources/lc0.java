@@ -1,202 +1,125 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class lc0 extends Drawable {
-    public final View a;
-    public final int b;
+public final class lc0 extends View {
+    public jc0 a;
+    public final mn b;
+    public boolean c;
     public boolean d;
-    public final int e;
-    public final int f;
-    public final float g;
-    public final b76 c = new b76(new wz4(this), k43.h, 380);
-    public final ArrayList h = new ArrayList();
-    public int i = jn7.d4;
+    public final g35 e;
+    public Drawable f;
+    public Drawable h;
+    public boolean n;
+    public Paint r;
+    public Paint s;
+    public boolean w;
+    public final /* synthetic */ oc0 x;
 
-    public lc0(int i, View view, int i2, int i3, float f) {
-        this.b = i;
-        this.a = view;
-        this.e = i2;
-        this.f = i3;
-        this.g = f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lc0(oc0 oc0Var, Context context) {
+        super(context);
+        this.x = oc0Var;
+        mn mnVar = new mn(400L, hm.H);
+        this.b = mnVar;
+        this.e = new g35();
+        mnVar.a = this;
     }
 
-    public final void a() {
-        if (this.d) {
-            return;
-        }
-        this.d = true;
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            kc0 kc0Var = (kc0) obj;
-            if (kc0Var.c != 0 && !kc0Var.d) {
-                kc0Var.d = true;
-                kc0Var.a.I();
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x00b3, code lost:
+    
+        if (r14.n != (r14.d && r14.a == null)) goto L28;
+     */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        Paint paint;
+        super.onDraw(canvas);
+        float f = this.c ? 1.0f : 0.0f;
+        mn mnVar = this.b;
+        mnVar.e(false, f);
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        jc0 jc0Var = this.a;
+        if (jc0Var != null) {
+            int i = jc0Var.c;
+            int i2 = jc0Var.d;
+            int i3 = jc0Var.e;
+            int i4 = jc0Var.f;
+            g35 g35Var = this.e;
+            g35Var.d(i, i2, i3, i4);
+            g35Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            paint = g35Var.c;
+        } else {
+            if (this.s == null) {
+                Paint paint2 = new Paint(1);
+                this.s = paint2;
+                paint2.setColor(brb.w0(null, brb.zf, false));
             }
+            paint = this.s;
         }
-    }
-
-    public final void b() {
-        if (this.d) {
-            this.d = false;
-            ArrayList arrayList = this.h;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                kc0 kc0Var = (kc0) obj;
-                if (kc0Var.d) {
-                    kc0Var.d = false;
-                    kc0Var.a.K();
-                }
+        if (mnVar.c == 0.0f) {
+            canvas.drawCircle(measuredWidth, measuredHeight, hm.L(15.0f), paint);
+        } else {
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(hm.L(2.0f));
+            canvas.drawCircle(measuredWidth, measuredHeight, hm.N(13.5f), paint);
+            paint.setStyle(Paint.Style.FILL);
+            canvas.drawCircle(measuredWidth, measuredHeight, te4.A(1.0f, mnVar.c, hm.L(5.0f), hm.L(10.0f)), paint);
+        }
+        if (this.w) {
+            if (this.h != null) {
             }
-        }
-    }
-
-    public final void c(Canvas canvas) {
-        Rect bounds = getBounds();
-        if (bounds.isEmpty() || this.i == 0) {
-            return;
-        }
-        float f = bounds.left;
-        float f2 = bounds.top;
-        b76 b76Var = this.c;
-        canvas.saveLayer(f, f2, f + b76Var.d.f.a, f2 + this.e, null);
-        for (int size = b76Var.b.size() - 1; size >= 0; size--) {
-            y66 i = b76Var.i(size);
-            RectF b = i.b();
-            Object obj = i.a;
-            float f3 = i.f.a;
-            float c = i.c();
-            float f4 = b.left + f3;
-            float width = b.width() - f3;
-            float f5 = f + f4;
-            float f6 = width / 2.0f;
-            float f7 = f5 + f6;
-            float f8 = f2 + f6;
+            this.h = getContext().getResources().getDrawable(R.drawable.msg_mini_lock2).mutate();
+            boolean z = this.d && this.a == null;
+            this.n = z;
+            this.h.setColorFilter(new PorterDuffColorFilter(z ? brb.w0(null, brb.Bf, false) : -1, PorterDuff.Mode.SRC_IN));
+            this.h.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.h.getIntrinsicHeight() / 2.0f)), (int) ((this.h.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.h.getIntrinsicHeight() / 2.0f) + measuredHeight));
+            float R1 = hm.R1(1.05f, 0.92f, mnVar.c);
             canvas.save();
-            canvas.scale(c, c, f7, f8);
-            canvas.drawCircle(f7, f8, f6 + this.g, aob.Gm);
-            kc0 kc0Var = (kc0) obj;
-            kc0Var.a.i0(f5, f2, width, width);
-            kc0Var.a.setAlpha((this.i / 255.0f) * i.c());
-            kc0Var.a.h(canvas, null);
+            canvas.scale(R1, R1, measuredWidth, measuredHeight);
+            this.h.draw(canvas);
             canvas.restore();
-        }
-        canvas.restore();
-    }
-
-    public final void d(List list, boolean z) {
-        kc0 kc0Var;
-        b76 b76Var = this.c;
-        if (list == null || list.isEmpty()) {
-            b76Var.m(null, z);
             return;
         }
-        if (!z) {
-            b76Var.m(null, false);
+        if (this.d) {
+            if (this.a == null) {
+                if (this.f == null) {
+                    Drawable drawable = getContext().getDrawable(R.drawable.msg_filled_plus);
+                    this.f = drawable;
+                    drawable.setColorFilter(new PorterDuffColorFilter(brb.w0(null, brb.Bf, false), PorterDuff.Mode.MULTIPLY));
+                }
+                this.f.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.f.getIntrinsicHeight() / 2.0f)), (int) ((this.f.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.f.getIntrinsicHeight() / 2.0f) + measuredHeight));
+                this.f.draw(canvas);
+                return;
+            }
+            if (this.r == null) {
+                Paint paint3 = new Paint(1);
+                this.r = paint3;
+                paint3.setColor(-1);
+            }
+            this.r.setAlpha(Math.round(Utilities.i(mnVar.c, 1.0f, 0.0f) * 255.0f));
+            canvas.drawCircle(measuredWidth, measuredHeight, hm.L(1.5f), this.r);
+            canvas.drawCircle(measuredWidth - (hm.L(5.0f) * mnVar.c), measuredHeight, hm.L(1.5f), this.r);
+            canvas.drawCircle((hm.L(5.0f) * mnVar.c) + measuredWidth, measuredHeight, hm.L(1.5f), this.r);
         }
-        ArrayList arrayList = new ArrayList(list.size());
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            long n = wf3.n((TLRPC.Peer) it.next());
-            ArrayList arrayList2 = this.h;
-            int size = arrayList2.size();
-            int i = 0;
-            while (true) {
-                if (i >= size) {
-                    kc0Var = null;
-                    break;
-                }
-                Object obj = arrayList2.get(i);
-                i++;
-                kc0Var = (kc0) obj;
-                if (kc0Var.c == n) {
-                    break;
-                }
-            }
-            if (kc0Var == null) {
-                int size2 = arrayList2.size();
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= size2) {
-                        kc0Var = null;
-                        break;
-                    }
-                    Object obj2 = arrayList2.get(i2);
-                    i2++;
-                    kc0Var = (kc0) obj2;
-                    if (kc0Var.c == 0) {
-                        break;
-                    }
-                }
-            }
-            if (kc0Var == null) {
-                kc0Var = new kc0(this, this.a);
-                arrayList2.add(kc0Var);
-            }
-            kc0 kc0Var2 = kc0Var;
-            ImageReceiver imageReceiver = kc0Var2.a;
-            rb0 rb0Var = kc0Var2.b;
-            if (kc0Var2.c != n) {
-                kc0Var2.c = n;
-                TLObject b2 = uc7.s1(this.b).b2(n);
-                if (b2 != null) {
-                    rb0Var.o(b2);
-                    imageReceiver.U(b2, rb0Var, null);
-                } else {
-                    rb0Var.j(n, "", "", null);
-                    imageReceiver.f();
-                }
-            }
-            arrayList.add(kc0Var2);
-            if (this.d && !kc0Var2.d) {
-                kc0Var2.d = true;
-                imageReceiver.I();
-            }
-        }
-        b76Var.m(arrayList, z);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        c(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.i = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.x.Q, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(48.0f), TLObject.FLAG_30));
     }
 }

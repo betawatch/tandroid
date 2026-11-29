@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h implements pcc {
+public final /* synthetic */ class h implements rfc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ b1 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class h implements pcc {
         this.b = b1Var;
     }
 
-    @Override // pcc
+    @Override // rfc
     public final void a(Object obj) {
         byte b = this.a;
         int i = 0;
@@ -24,9 +24,9 @@ public final /* synthetic */ class h implements pcc {
             case 0:
                 TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
                 a1 a1Var = b1Var.u2;
-                kg5 kg5Var = b1Var.y2;
-                if (kg5Var != null) {
-                    kg5Var.f(true);
+                ei5 ei5Var = b1Var.y2;
+                if (ei5Var != null) {
+                    ei5Var.f(true);
                 }
                 if (!(aiComposeTone instanceof u0)) {
                     if (aiComposeTone != null) {
@@ -44,11 +44,11 @@ public final /* synthetic */ class h implements pcc {
                             b1Var.Y1 = null;
                             b1Var.Z1 = null;
                             b1Var.Y2[1] = null;
-                            if (b1Var.i1() && fc.b(b1Var.a, b1Var.g2) != null) {
-                                fc.e(b1Var.a, b1Var.g2, null);
-                                fw1 fw1Var = b1Var.T2;
-                                if (fw1Var != null) {
-                                    fw1Var.run();
+                            if (b1Var.i1() && gd.b(b1Var.a, b1Var.g2) != null) {
+                                gd.e(b1Var.a, b1Var.g2, null);
+                                ix1 ix1Var = b1Var.T2;
+                                if (ix1Var != null) {
+                                    ix1Var.run();
                                 }
                             }
                             b1Var.u1(true);
@@ -66,22 +66,22 @@ public final /* synthetic */ class h implements pcc {
                             i++;
                         }
                         int i3 = i2 + 1;
-                        boolean p = yac.h(b1Var.a).p();
+                        boolean p = aec.h(b1Var.a).p();
                         int i4 = b1Var.a;
-                        if (i3 <= (p ? uc7.s1(i4).l4.e0.f() : uc7.s1(i4).l4.d0.f())) {
+                        if (i3 <= (p ? ye7.t1(i4).m4.e0.f() : ye7.t1(i4).m4.d0.f())) {
                             s0 s0Var = new s0(b1Var.getContext(), b1Var.J0);
                             s0Var.f2 = new h(b1Var, b2);
                             s0Var.show();
                             break;
                         } else {
-                            b1.s1(new d31(b1Var.D2, b1Var.J0), b1Var.a);
+                            b1.s1(new d41(b1Var.D2, b1Var.J0), b1Var.a);
                             break;
                         }
                     }
                 } else {
                     a1Var.d(aiComposeTone, true);
                     b1Var.Q2.O(true);
-                    hl.d3(new a(b1Var, (byte) 3), 150L);
+                    hm.d3(new a(b1Var, (byte) 3), 150L);
                     break;
                 }
                 break;
@@ -89,19 +89,19 @@ public final /* synthetic */ class h implements pcc {
                 TL_aicompose.AiComposeTone aiComposeTone2 = (TL_aicompose.AiComposeTone) obj;
                 b1Var.r2.b.add(0, aiComposeTone2);
                 b1Var.w1();
-                new d31(b1Var.D2, b1Var.J0).p(aiComposeTone2.emoji_id, ob6.a0(null, null, 2131754953, aiComposeTone2.title), ob6.M0(2131754954, null)).j();
+                new d41(b1Var.D2, b1Var.J0).p(aiComposeTone2.emoji_id, nd6.a0(null, null, 2131754953, aiComposeTone2.title), nd6.M0(2131754954, null)).j();
                 break;
             case 2:
                 TL_aicompose.AiComposeTone aiComposeTone3 = (TL_aicompose.AiComposeTone) obj;
                 if (aiComposeTone3 instanceof TL_aicompose.TL_aiComposeTone) {
-                    jc jcVar = b1Var.r2;
+                    jd jdVar = b1Var.r2;
                     TL_aicompose.TL_aiComposeTone tL_aiComposeTone = (TL_aicompose.TL_aiComposeTone) aiComposeTone3;
-                    ArrayList arrayList2 = jcVar.b;
+                    ArrayList arrayList2 = jdVar.b;
                     while (true) {
                         if (i < arrayList2.size()) {
                             if ((arrayList2.get(i) instanceof TL_aicompose.TL_aiComposeTone) && ((TL_aicompose.TL_aiComposeTone) arrayList2.get(i)).id == tL_aiComposeTone.id) {
                                 arrayList2.set(i, tL_aiComposeTone);
-                                jcVar.c();
+                                jdVar.c();
                             } else {
                                 i++;
                             }
@@ -114,9 +114,9 @@ public final /* synthetic */ class h implements pcc {
                 int intValue = ((Integer) obj).intValue();
                 a1 a1Var2 = b1Var.t2;
                 if (a1Var2.getSelectedTab() != intValue) {
-                    kg5 kg5Var2 = b1Var.y2;
-                    if (kg5Var2 != null) {
-                        kg5Var2.f(true);
+                    ei5 ei5Var2 = b1Var.y2;
+                    if (ei5Var2 != null) {
+                        ei5Var2.f(true);
                     }
                     a1Var2.c(intValue, true);
                     b1Var.m1();

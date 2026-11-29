@@ -1,59 +1,81 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class ua8 implements j88 {
-    public final /* synthetic */ PhotoViewer a;
+public final class ua8 extends FrameLayout {
+    public final TextView a;
+    public final LinearLayout b;
+    public View.OnClickListener c;
+    public int d;
+    public final int[] e;
 
-    public /* synthetic */ ua8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public ua8(Context context) {
+        super(context);
+        this.e = new int[]{0, -45747, -753630, -13056, -8269183, -9321002, -16747844, -10080879};
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setGravity(5);
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 12.0f);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, dve.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(0);
+        for (int i = 0; i < this.e.length; i++) {
+            RadioButton radioButton = new RadioButton(context);
+            radioButton.setSize(hm.L(20.0f));
+            radioButton.setTag(Integer.valueOf(i));
+            this.b.addView(radioButton, dve.l(1.0f / this.e.length, 0, -1));
+            radioButton.setOnClickListener(new b97(this, (byte) 13));
+        }
+        addView(this.b, dve.d(-1, 40.0f, 51, 96.0f, 0.0f, 24.0f, 0.0f));
     }
 
-    public final void a() {
-        r7b r7bVar;
-        Drawable[] drawableArr = PhotoViewer.d9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.o7 == null) {
-            return;
-        }
-        lfc lfcVar = photoViewer.k7;
-        boolean z = false;
-        boolean z2 = (lfcVar == null || (r7bVar = lfcVar.b) == null || r7bVar.f == null) ? false : true;
-        if (z2 && lfcVar.d) {
-            z = true;
-        }
-        photoViewer.p0.Q(jn7.J1, z2);
-        photoViewer.p7.a(z, true);
-        photoViewer.o7.setSubtext(ob6.M0(z ? 2131743241 : 2131743242, null));
+    public final void a(int i, String str) {
+        this.d = i;
+        this.a.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
+        b(false);
     }
 
     public final void b(boolean z) {
-        boolean z2 = !z;
-        Drawable[] drawableArr = PhotoViewer.d9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.W0.isClickable() != z2) {
-            photoViewer.W0.setClickable(z2);
-            photoViewer.W0.setVisibility(0);
-            photoViewer.W0.clearAnimation();
-            photoViewer.W0.animate().alpha(!z ? 1.0f : 0.0f).setInterpolator(k43.f).setDuration(150L).withEndAction(new q38((byte) 1, (Object) photoViewer, z2));
+        LinearLayout linearLayout = this.b;
+        int childCount = linearLayout.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = linearLayout.getChildAt(i);
+            if (childAt instanceof RadioButton) {
+                RadioButton radioButton = (RadioButton) childAt;
+                int intValue = ((Integer) radioButton.getTag()).intValue();
+                int[] iArr = this.e;
+                radioButton.a(this.d == iArr[intValue], z);
+                int i2 = intValue == 0 ? -1 : iArr[intValue];
+                radioButton.b(i2, i2);
+            }
         }
     }
 
-    public final void c() {
-        PhotoViewer photoViewer = this.a;
-        kfc kfcVar = photoViewer.G2;
-        if (kfcVar == null) {
-            return;
-        }
-        kfcVar.o0((long) (kfcVar.U() * photoViewer.B8));
-        photoViewer.G2.f0();
-        photoViewer.X7.setProgress(photoViewer.B8);
-        photoViewer.m();
-        x38 x38Var = new x38(this, (byte) 14);
-        photoViewer.I2 = x38Var;
-        hl.d3(x38Var, 860L);
+    public int getCurrentColor() {
+        return this.d;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(40.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public void setOnClickListener(View.OnClickListener onClickListener) {
+        this.c = onClickListener;
     }
 }

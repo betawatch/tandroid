@@ -1,50 +1,7 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class kl6 extends xo4 {
-    public static final Object h = new Object();
-    public final Object f;
-    public final Object g;
-
-    public kl6(asb asbVar, Object obj, Object obj2) {
-        super(asbVar);
-        this.f = obj;
-        this.g = obj2;
-    }
-
-    @Override // xo4, asb
-    public final int b(Object obj) {
-        Object obj2;
-        if (h == obj && (obj2 = this.g) != null) {
-            obj = obj2;
-        }
-        return this.e.b(obj);
-    }
-
-    @Override // xo4, asb
-    public final xrb f(int i, xrb xrbVar, boolean z) {
-        this.e.f(i, xrbVar, z);
-        if (Objects.equals(xrbVar.b, this.g) && z) {
-            xrbVar.b = h;
-        }
-        return xrbVar;
-    }
-
-    @Override // xo4, asb
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        return Objects.equals(l, this.g) ? h : l;
-    }
-
-    @Override // xo4, asb
-    public final zrb m(int i, zrb zrbVar, long j) {
-        this.e.m(i, zrbVar, j);
-        if (Objects.equals(zrbVar.a, this.f)) {
-            zrbVar.a = zrb.p;
-        }
-        return zrbVar;
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public interface kl6 {
+    boolean a(ll6 ll6Var, boolean z);
 }

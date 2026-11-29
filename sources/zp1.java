@@ -1,89 +1,95 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.q;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class zp1 extends AnimatorListenerAdapter {
+public final /* synthetic */ class zp1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zu1 b;
+    public final /* synthetic */ zv1 b;
 
-    public /* synthetic */ zp1(zu1 zu1Var, byte b) {
+    public /* synthetic */ zp1(zv1 zv1Var, byte b) {
         this.a = b;
-        this.b = zu1Var;
+        this.b = zv1Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        wq1 wq1Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        ns1 ns1Var;
+        bd2 bd2Var;
+        s67 primaryMessageObject;
+        TLRPC.Message message;
         byte b = this.a;
-        zu1 zu1Var = this.b;
+        zv1 zv1Var = this.b;
         switch (b) {
             case 0:
-                q qVar = zu1Var.q3;
-                if (qVar != null) {
-                    qVar.setIsMessageTransition(false);
-                    zu1Var.q3.m();
-                    zu1Var.q3.setVisibility(4);
-                    break;
-                }
+                zv1Var.W4();
                 break;
             case 1:
-                zu1Var.X9 = hl.L(30.0f);
-                zu1Var.O7();
+                if (!e.hasSheets(zv1Var) && (ns1Var = zv1Var.a0) != null) {
+                    ns1Var.setFieldFocused(true);
+                    zv1Var.a0.q1();
+                    break;
+                }
                 break;
             case 2:
-                if (zu1Var.fragmentView != null && (wq1Var = zu1Var.A0) != null) {
-                    wq1Var.invalidate();
-                    zu1Var.fragmentView.invalidate();
-                    break;
+                zv1Var.Ed();
+                zv1Var.O7();
+                hm.d0(zv1Var.A0, new gm1(zv1Var, (byte) 4));
+                zv1Var.G5();
+                es1 es1Var = zv1Var.m3;
+                if (es1Var != null) {
+                    es1Var.setTranslationX(zv1Var.o7() / 2.0f);
                 }
+                ds1 ds1Var = zv1Var.n3;
+                if (ds1Var != null) {
+                    ds1Var.setTranslationX(zv1Var.o7() / 2.0f);
+                }
+                FrameLayout frameLayout = zv1Var.f1;
+                if (frameLayout != null) {
+                    frameLayout.setTranslationX(zv1Var.o7() / 2.0f);
+                }
+                zv1Var.e5();
+                zv1Var.F5();
                 break;
             case 3:
-                zu1Var.R.setVisibility(4);
+                y0c f0 = y0c.f0(-zv1Var.l6, 0L);
+                f0.E = zv1Var;
+                zv1Var.presentFragment(f0);
                 break;
             case 4:
-                if (animator.equals(zu1Var.v3)) {
-                    zu1Var.v3 = null;
-                    break;
-                }
+                zv1Var.Ic(true);
                 break;
             case 5:
-                if (animator.equals(zu1Var.v3)) {
-                    zu1Var.v3 = null;
-                    break;
-                }
+                int i = zv1.Dd;
+                zv1Var.l5();
                 break;
             case 6:
-                if (animator.equals(zu1Var.w3)) {
-                    zu1Var.x3 = 1.0f;
-                    zu1Var.Tc();
-                    zu1Var.w3 = null;
+                int i2 = zv1.Dd;
+                if (zv1Var.O1 == null) {
+                    bd2 bd2Var2 = null;
+                    for (int childCount = zv1Var.A0.getChildCount() - 1; childCount >= 0; childCount--) {
+                        View childAt = zv1Var.A0.getChildAt(childCount);
+                        if ((childAt instanceof bd2) && (primaryMessageObject = (bd2Var = (bd2) childAt).getPrimaryMessageObject()) != null && (message = primaryMessageObject.k) != null && message.via_business_bot_id != 0) {
+                            bd2Var2 = bd2Var;
+                        }
+                    }
+                    zv1Var.Wb(bd2Var2);
                     break;
                 }
                 break;
             case 7:
-                if (animator.equals(zu1Var.w3)) {
-                    zu1Var.x3 = 0.0f;
-                    zu1Var.Tc();
-                    zu1Var.w3 = null;
-                    break;
-                }
-                break;
-            case 8:
-                zu1Var.h5 = null;
-                break;
-            case 9:
-                zu1Var.bb = 1.0f;
-                zu1Var.a0.setVisibility(4);
-                zu1Var.d1.setVisibility(4);
-                zu1Var.O7();
+                int i3 = zv1.Dd;
+                zv1Var.hb();
                 break;
             default:
-                zu1Var.bb = 0.0f;
-                zu1Var.O7();
+                if (zv1Var.getParentLayout() != null) {
+                    u2c.M0(zv1Var);
+                    break;
+                }
                 break;
         }
     }

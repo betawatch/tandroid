@@ -1,49 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nxa implements s84, ska {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nza b;
+public final class nxa extends AnimatorListenerAdapter {
+    public final /* synthetic */ oxa a;
 
-    public /* synthetic */ nxa(nza nzaVar, byte b) {
-        this.a = b;
-        this.b = nzaVar;
+    public nxa(oxa oxaVar) {
+        this.a = oxaVar;
     }
 
-    @Override // ska
-    public final int c() {
-        return this.b.b0;
-    }
-
-    @Override // s84
-    public final void t(int i, float f, float f2, t84 t84Var) {
-        byte b = this.a;
-        nza nzaVar = this.b;
-        switch (b) {
-            case 0:
-                nzaVar.s1();
-                break;
-            case 1:
-                nzaVar.s1();
-                break;
-            default:
-                nzaVar.X.setAlpha(f);
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        oxa oxaVar = this.a;
+        mma mmaVar = oxaVar.p0;
+        oxaVar.z0 = oxaVar.y0;
+        oxaVar.d(oxaVar.b0);
+        TL_stars.starGiftAttributeModel[] stargiftattributemodelArr = oxaVar.e;
+        int i = 2 - oxaVar.y0;
+        stargiftattributemodelArr[i] = (TL_stars.starGiftAttributeModel) oxaVar.d0.f;
+        h2b.e1(oxaVar.d[i].getImageReceiver(), stargiftattributemodelArr[2 - oxaVar.y0].document, op7.p2);
+        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) oxaVar.e0.f;
+        if (stargiftattributepattern != null) {
+            wm l = wm.l(aec.t0, 7, stargiftattributepattern.document);
+            l.m = true;
+            l.u();
         }
-    }
-
-    @Override // s84
-    public final void v0(float f, int i) {
-        byte b = this.a;
-    }
-
-    private final void a(float f, int i) {
-    }
-
-    private final void b(float f, int i) {
-    }
-
-    private final void d(float f, int i) {
+        hm.r(mmaVar);
+        hm.d3(mmaVar, 2500L);
     }
 }

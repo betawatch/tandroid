@@ -1,110 +1,97 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public class w2a extends FrameLayout implements snb {
-    public int a;
-    public final vnb b;
-    public final ImageView c;
-    public final TextView d;
-    public Runnable e;
-    public final gd0 f;
-    public final Paint h;
+public final class w2a implements l99 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ wqb c;
+    public final /* synthetic */ Integer d;
+    public final /* synthetic */ g4a e;
 
-    public w2a(Context context, vnb vnbVar) {
-        super(context);
-        this.h = new Paint(1);
-        this.b = vnbVar;
-        TextView textView = new TextView(context);
-        this.d = textView;
-        ik8.v(textView, 1, 20.0f);
-        textView.setGravity(ob6.a0 ? 5 : 3);
-        int i = aob.j5;
-        yob.X(textView, i, vnbVar);
-        boolean z = ob6.a0;
-        addView(textView, tre.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        gd0 gd0Var = new gd0(false);
-        this.f = gd0Var;
-        imageView.setImageDrawable(gd0Var);
-        int v0 = aob.v0(i, vnbVar);
-        this.a = v0;
-        gd0Var.a(v0);
-        gd0Var.b(aob.v0(i, vnbVar));
-        gd0Var.k = 220.0f;
-        addView(imageView, tre.d(24, 24.0f, (ob6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
-        imageView.setOnClickListener(new jn8(this, (byte) 23));
+    public w2a(g4a g4aVar, int i, Context context, wqb wqbVar, Integer num) {
+        this.e = g4aVar;
+        this.a = i;
+        this.b = context;
+        this.c = wqbVar;
+        this.d = num;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int v0 = aob.v0(aob.d7, this.b);
-        Paint paint = this.h;
-        paint.setColor(v0);
-        canvas.drawRect(0.0f, getHeight() - hl.e1(), getWidth(), getHeight(), paint);
-    }
-
-    public int getHeaderHeight() {
-        return hl.L(56.0f);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getHeaderHeight(), TLObject.FLAG_30));
-    }
-
-    public void setBackImage(int i) {
-        this.c.setImageResource(i);
-    }
-
-    public void setCloseImageVisible(boolean z) {
-        this.c.setVisibility(z ? 0 : 8);
-        boolean z2 = ob6.a0;
-        this.d.setLayoutParams(tre.d(-1, -2.0f, 23, (z2 || !z) ? 22.0f : 53.0f, 0.0f, (z2 && z) ? 53.0f : 22.0f, 0.0f));
-    }
-
-    public void setOnCloseClickListener(Runnable runnable) {
-        this.e = runnable;
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.d.setText(charSequence);
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        gd0 gd0Var = this.f;
-        if (gd0Var != null) {
-            try {
-                int v0 = aob.v0(aob.j5, this.b);
-                if (v0 != this.a) {
-                    this.a = v0;
-                    gd0Var.a(v0);
-                    gd0Var.b(v0);
-                    ImageView imageView = this.c;
-                    if (imageView != null) {
-                        imageView.invalidate();
-                    }
-                }
-            } catch (Exception e) {
-                cc4.g(e, true);
-            }
+    @Override // l99
+    public final void g() {
+        g4a g4aVar = this.e;
+        if (g4aVar.T0 != null) {
+            g4aVar.U0 = true;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(g4aVar.V0, 0.0f);
+            ofFloat.addUpdateListener(new o69(this, (byte) 19));
+            ofFloat.addListener(new z89((Object) this, (byte) 8));
+            ofFloat.setDuration(150L);
+            ofFloat.setInterpolator(r53.f);
+            ofFloat.start();
         }
     }
 
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // l99
+    public final boolean h(float f, float f2, int i, View view) {
+        g4a g4aVar = this.e;
+        int i2 = g4aVar.W;
+        int i3 = this.a;
+        if (i3 != 11 && i3 != 13 && g4aVar.i1 && (view instanceof p3a)) {
+            if (i3 == 1 || i3 == 8) {
+                g4aVar.k();
+                try {
+                    g4aVar.performHapticFeedback(0);
+                } catch (Exception unused) {
+                }
+                p3a p3aVar = (p3a) view;
+                if (!p3aVar.s && !aec.h(i2).p()) {
+                    hn hnVar = p3aVar.e;
+                    TLRPC.Document document = hnVar.document;
+                    if (document == null) {
+                        document = wm.e(i2, hnVar.documentId);
+                    }
+                    g4aVar.o(p3aVar, Long.valueOf(p3aVar.e.documentId), document, p3aVar.w, null);
+                    return true;
+                }
+                g4aVar.T0 = p3aVar;
+                g4aVar.V0 = 0.0f;
+                g4aVar.U0 = false;
+                if (p3aVar.s) {
+                    g4aVar.setBigReactionAnimatedEmoji(null);
+                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) iu6.d0(i2).r.get(g4aVar.T0.y.f);
+                    if (tL_availableReaction != null) {
+                        g4aVar.W0.Z(ep5.b(tL_availableReaction.select_animation), "60_60_pcache", null, null, null, 0L, "tgs", g4aVar.T0.y, 0);
+                    }
+                } else {
+                    g4aVar.setBigReactionAnimatedEmoji(new wm(4, i2, g4aVar.T0.e.documentId));
+                }
+                g4aVar.i0.invalidate();
+                g4aVar.l();
+                return true;
+            }
+            p3a p3aVar2 = (p3a) view;
+            if (p3aVar2.e != null && (i3 == 0 || i3 == 12 || i3 == 9 || i3 == 10)) {
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = p3aVar2.w;
+                v2a v2aVar = new v2a(this, this.b, g4aVar.V1, g4aVar, p3aVar2, this.c, view, tL_starGiftUnique);
+                g4aVar.Y0 = v2aVar;
+                v2aVar.show();
+                try {
+                    view.performHapticFeedback(0, 1);
+                } catch (Exception unused2) {
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // l99
+    public final void i(float f) {
     }
 }

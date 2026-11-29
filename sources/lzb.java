@@ -1,13 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class lzb {
-    public final byte a;
-    public byte b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public enum lzb extends szb {
+    public lzb() {
+        super("AfterDoctypeSystemIdentifier", 64);
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public lzb(int i) {
-        this.a = i;
+    @Override // szb
+    public final void c(cxb cxbVar, il1 il1Var) {
+        char d = il1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
+        }
+        nxb nxbVar = szb.a;
+        if (d == '>') {
+            cxbVar.j();
+            cxbVar.c = nxbVar;
+        } else if (d != 65535) {
+            cxbVar.m(this);
+            cxbVar.c = szb.D0;
+        } else {
+            cxbVar.l(this);
+            cxbVar.j();
+            cxbVar.c = nxbVar;
+        }
     }
 }

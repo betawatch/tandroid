@@ -1,28 +1,46 @@
 // default package
 
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Set;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.io.Closeable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class si7 {
-    public final HashMap a = new HashMap();
+public abstract class si7 implements Closeable, e56 {
+    public static final f23 e = new f23("MobileVisionBase", "", (byte) 1);
+    public final AtomicBoolean a = new AtomicBoolean(false);
+    public final qk6 b;
+    public final CancellationTokenSource c;
+    public final Executor d;
 
-    public si7(Set set) {
-        HashMap hashMap = new HashMap();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            ri7 ri7Var = (ri7) it.next();
-            ri7Var.getClass();
-            if (this.a.containsKey(lm5.class)) {
-                Integer num = (Integer) hashMap.get(lm5.class);
-                xve.h(num);
-                if (num.intValue() <= 0) {
-                }
-            }
-            this.a.put(lm5.class, ri7Var.a);
-            hashMap.put(lm5.class, 0);
+    public si7(qk6 qk6Var, Executor executor) {
+        this.b = qk6Var;
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        this.c = cancellationTokenSource;
+        this.d = executor;
+        qk6Var.b.incrementAndGet();
+        qk6Var.a(executor, ojd.a, cancellationTokenSource.getToken()).addOnFailureListener(iaf.f);
+    }
+
+    public final synchronized Task c(es5 es5Var) {
+        if (this.a.get()) {
+            return Tasks.forException(new oi7("This detector is already closed!", 14));
+        }
+        if (es5Var.b < 32 || es5Var.c < 32) {
+            return Tasks.forException(new oi7("InputImage width and height should be at least 32!", 3));
+        }
+        return this.b.a(this.d, new gna(this, es5Var), this.c.getToken());
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @ju7(v46.ON_DESTROY)
+    public synchronized void close() {
+        if (!this.a.getAndSet(true)) {
+            this.c.cancel();
+            this.b.d(this.d);
         }
     }
 }

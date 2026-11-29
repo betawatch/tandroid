@@ -1,156 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.graphics.Typeface;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public class k38 extends View {
-    public final Paint E;
-    public boolean F;
-    public boolean G;
-    public int a;
-    public final vnb b;
-    public float c;
-    public boolean d;
-    public int e;
-    public int f;
-    public final ll h;
-    public final ll n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public RadialGradient y;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class k38 implements cac {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ sfc c;
+    public final /* synthetic */ nv0 d;
+    public final /* synthetic */ p38 e;
+    public final /* synthetic */ mfc f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ boolean n;
+    public final /* synthetic */ h44 r;
 
-    public k38(Context context, vnb vnbVar) {
-        super(context);
-        this.c = 0.0f;
-        k43 k43Var = k43.h;
-        this.h = new ll(this, 350L, k43Var);
-        this.n = new ll(this, 350L, k43Var);
-        this.E = new Paint(1);
-        this.b = vnbVar;
-        this.a = aob.v0(aob.s8, vnbVar);
-        b(-1, -1, false);
+    public /* synthetic */ k38(int i, sfc sfcVar, nv0 nv0Var, p38 p38Var, mfc mfcVar, boolean z, boolean z2, h44 h44Var, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = sfcVar;
+        this.d = nv0Var;
+        this.e = p38Var;
+        this.f = mfcVar;
+        this.h = z;
+        this.n = z2;
+        this.r = h44Var;
     }
 
-    public final void b(int i, int i2, boolean z) {
-        lc7 lc7Var;
-        kc7 kc7Var = null;
-        if (i2 >= 0 && i >= 0 && (lc7Var = uc7.s1(i).G3) != null) {
-            kc7Var = lc7Var.d(i2);
+    @Override // cac
+    public final void i(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        switch (this.a) {
+            case 0:
+                q38.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
+                break;
+            default:
+                q38.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
+                break;
         }
-        c(kc7Var, z);
-    }
-
-    public final void c(kc7 kc7Var, boolean z) {
-        this.d = false;
-        vnb vnbVar = this.b;
-        if (kc7Var == null) {
-            this.d = true;
-            int v0 = aob.v0(aob.s8, vnbVar);
-            this.f = v0;
-            this.e = v0;
-        } else {
-            boolean a = vnbVar != null ? vnbVar.a() : aob.I.o();
-            this.e = kc7Var.c(a);
-            this.f = kc7Var.d(a);
-        }
-        if (!z) {
-            this.h.a(this.e, true);
-            this.n.a(this.f, true);
-        }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        int v0;
-        boolean z = this.d;
-        ll llVar = this.n;
-        ll llVar2 = this.h;
-        if (z && (this.e != (v0 = aob.v0(aob.s8, this.b)) || this.f != v0)) {
-            this.f = v0;
-            this.e = v0;
-            llVar2.a(v0, true);
-            llVar.a(v0, true);
-        }
-        int a = llVar2.a(this.e, false);
-        int a2 = llVar.a(this.f, false);
-        RadialGradient radialGradient = this.y;
-        Paint paint = this.E;
-        if (radialGradient == null || this.r != a || this.s != a2 || this.w != getWidth() || this.x != getHeight()) {
-            this.w = getWidth();
-            this.x = getHeight();
-            float f = this.w;
-            float f2 = f / 2.0f;
-            float f3 = this.x;
-            float f4 = f3 * 0.4f;
-            Typeface typeface = hl.a;
-            float f5 = f - 0.0f;
-            float f6 = f3 - 0.0f;
-            float sqrt = ((float) Math.sqrt((f6 * f6) + (f5 * f5))) * 0.75f;
-            this.s = a2;
-            this.r = a;
-            RadialGradient radialGradient2 = new RadialGradient(f2, f4, sqrt, new int[]{a2, a}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-            this.y = radialGradient2;
-            paint.setShader(radialGradient2);
-            a();
-        }
-        if (this.c >= 1.0f || this.F) {
-            canvas2 = canvas;
-        } else {
-            canvas2 = canvas;
-            canvas2.drawColor(this.a);
-        }
-        paint.setAlpha(this.F ? jn7.d4 : (int) (this.c * 255.0f));
-        canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-    }
-
-    public int getActionBarButtonColor() {
-        int i = aob.v8;
-        vnb vnbVar = this.b;
-        return vm2.f(this.c, aob.v0(i, vnbVar), this.d ? aob.v0(i, vnbVar) : -1);
-    }
-
-    public int getColor() {
-        return vm2.f(this.c, aob.v0(aob.s8, this.b), vm2.f(0.75f, this.h.c, this.n.c));
-    }
-
-    public int getTabsViewBackgroundColor() {
-        int i = aob.s8;
-        vnb vnbVar = this.b;
-        int v0 = hl.B(aob.v0(i, vnbVar)) > 0.721f ? aob.v0(aob.v8, vnbVar) : aob.a(0.08f, -0.08f, aob.v0(i, vnbVar));
-        ll llVar = this.h;
-        int i2 = llVar.c;
-        ll llVar2 = this.n;
-        return vm2.f(this.c, v0, hl.B(vm2.f(0.75f, i2, llVar2.c)) > 0.721f ? aob.v0(aob.v6, vnbVar) : aob.a(0.08f, -0.08f, vm2.f(0.75f, llVar.c, llVar2.c)));
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (!this.G) {
-            i2 = ik8.E(230.0f, hl.m, TLObject.FLAG_30);
-        }
-        super.onMeasure(i, i2);
-    }
-
-    public void setProgressToGradient(float f) {
-        if (Math.abs(this.c - f) > 0.001f) {
-            this.c = f;
-            a();
-            invalidate();
-        }
-    }
-
-    public void a() {
     }
 }

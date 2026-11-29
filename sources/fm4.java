@@ -1,28 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class fm4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jm4 b;
+public final class fm4 {
+    public final on4 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e = true;
+    public boolean f;
+    public long g;
 
-    public /* synthetic */ fm4(jm4 jm4Var, byte b) {
-        this.a = b;
-        this.b = jm4Var;
+    public fm4(on4 on4Var) {
+        this.a = on4Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
-            case 0:
-                jn7.f(yac.t0).d(new rj4(this, (byte) 5));
-                break;
-            default:
-                jn7.f(yac.t0).d(new rj4(this, (byte) 6));
-                break;
+    public final void a() {
+        if (this.f) {
+            boolean z = this.b;
+            on4 on4Var = this.a;
+            if (z || this.c || this.d || !this.e) {
+                mn4 mn4Var = on4Var.b;
+                if (mn4Var.e()) {
+                    mn4Var.G = true;
+                    mn4Var.x.start();
+                    mn4Var.D.setEmpty();
+                    return;
+                }
+                return;
+            }
+            View view = on4Var.a;
+            xl0 xl0Var = on4Var.l;
+            view.removeOnLayoutChangeListener(xl0Var);
+            on4Var.a.addOnLayoutChangeListener(xl0Var);
+            on4Var.c();
+            this.g = System.currentTimeMillis();
         }
     }
 }

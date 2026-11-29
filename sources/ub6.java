@@ -1,34 +1,54 @@
 // default package
 
-import android.util.SparseArray;
-import j$.util.Comparator$-CC;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ub6 {
-    public SparseArray a;
+public final /* synthetic */ class ub6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wb6 b;
 
-    public final void a(HashMap hashMap) {
-        if (this.a != null) {
-            for (Map.Entry entry : hashMap.entrySet()) {
-                this.a.put(((String) entry.getKey()).hashCode(), (String) entry.getValue());
-            }
-            return;
-        }
-        this.a = new SparseArray(hashMap.size());
-        ArrayList arrayList = new ArrayList(hashMap.entrySet());
-        Collections.sort(arrayList, Comparator$-CC.comparingInt(new nm((byte) 6)));
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Map.Entry entry2 = (Map.Entry) obj;
-            this.a.append(((String) entry2.getKey()).hashCode(), (String) entry2.getValue());
+    public /* synthetic */ ub6(wb6 wb6Var, byte b) {
+        this.a = b;
+        this.b = wb6Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wb6 wb6Var = this.b;
+        switch (b) {
+            case 0:
+                wb6Var.u();
+                op7.f(wb6Var.e).k(op7.F2, Long.valueOf(wb6Var.s.id));
+                wb6Var.E(true);
+                break;
+            case 1:
+                wb6Var.A();
+                break;
+            case 2:
+                wb6Var.B();
+                break;
+            case 3:
+                op7.f(wb6Var.e).k(op7.F2, Long.valueOf(wb6Var.j()));
+                break;
+            case 4:
+            case 7:
+                wb6Var.G();
+                break;
+            case 5:
+                wb6Var.B();
+                break;
+            case 6:
+                if (!wb6Var.w) {
+                    wb6Var.x();
+                    break;
+                }
+                break;
+            case 8:
+                wb6Var.A();
+                break;
+            default:
+                wb6Var.f();
+                break;
         }
     }
 }

@@ -1,123 +1,129 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import com.google.android.gms.cast.CastDevice;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
+import android.app.PendingIntent;
+import android.os.Bundle;
+import android.os.Looper;
+import android.os.Message;
+import android.text.TextUtils;
+import android.util.Log;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class rjd extends h05 {
-    public static final he6 H = new he6("CastClient", null);
-    public static final zn I = new zn("Cast.API_CXLESS", new rr5(13), ocd.a);
-    public ued A;
-    public final CastDevice B;
-    public final HashMap C;
-    public final HashMap D;
-    public final kmf E;
-    public final List F;
-    public byte G;
-    public final kjd l;
-    public b99 m;
-    public boolean n;
-    public boolean o;
-    public TaskCompletionSource p;
-    public TaskCompletionSource q;
-    public final AtomicLong r;
-    public final Object s;
-    public final Object t;
-    public xr u;
-    public String v;
-    public double w;
-    public boolean x;
-    public int y;
-    public int z;
+public final class rjd extends tb9 {
+    public final /* synthetic */ ih0 a;
 
-    public rjd(Context context, gd1 gd1Var) {
-        super(context, I, gd1Var, g05.c);
-        this.l = new kjd(this);
-        this.s = new Object();
-        this.t = new Object();
-        this.F = DesugarCollections.synchronizedList(new ArrayList());
-        this.E = gd1Var.b;
-        this.B = gd1Var.a;
-        this.C = new HashMap();
-        this.D = new HashMap();
-        this.r = new AtomicLong(0L);
-        this.G = (byte) 1;
-        j();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rjd(ih0 ih0Var, Looper looper) {
+        super(looper, (byte) 4);
+        this.a = ih0Var;
     }
 
-    public static void f(rjd rjdVar, long j, int i) {
-        TaskCompletionSource taskCompletionSource;
-        synchronized (rjdVar.C) {
-            HashMap hashMap = rjdVar.C;
-            Long valueOf = Long.valueOf(j);
-            taskCompletionSource = (TaskCompletionSource) hashMap.get(valueOf);
-            rjdVar.C.remove(valueOf);
-        }
-        if (taskCompletionSource != null) {
-            if (i == 0) {
-                taskCompletionSource.setResult(null);
-            } else {
-                taskCompletionSource.setException(sqd.a(new Status(i, null, null, null)));
-            }
-        }
-    }
-
-    public static void g(rjd rjdVar, int i) {
-        synchronized (rjdVar.t) {
-            TaskCompletionSource taskCompletionSource = rjdVar.q;
-            if (taskCompletionSource == null) {
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        Boolean bool;
+        ocd ocdVar;
+        ih0 ih0Var = this.a;
+        int i = ih0Var.C.get();
+        int i2 = message.arg1;
+        int i3 = message.what;
+        if (i != i2) {
+            if ((i3 == 2 || i3 == 1 || i3 == 7) && (ocdVar = (ocd) message.obj) != null) {
+                ocdVar.c();
                 return;
             }
-            if (i == 0) {
-                taskCompletionSource.setResult(new Status(0, null, null, null));
-            } else {
-                taskCompletionSource.setException(sqd.a(new Status(i, null, null, null)));
-            }
-            rjdVar.q = null;
-        }
-    }
-
-    public static Handler k(rjd rjdVar) {
-        b99 b99Var = rjdVar.m;
-        if (b99Var != null) {
-            return b99Var;
-        }
-        b99 b99Var2 = new b99(rjdVar.g, (byte) 3);
-        rjdVar.m = b99Var2;
-        return b99Var2;
-    }
-
-    public final void h() {
-        H.b("removing all MessageReceivedCallbacks", new Object[0]);
-        synchronized (this.D) {
-            this.D.clear();
-        }
-    }
-
-    public final void i(int i) {
-        synchronized (this.s) {
-            TaskCompletionSource taskCompletionSource = this.p;
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setException(sqd.a(new Status(i, null, null, null)));
-            }
-            this.p = null;
-        }
-    }
-
-    public final void j() {
-        CastDevice castDevice = this.B;
-        if (castDevice.c(2048) || !castDevice.c(4) || castDevice.c(1)) {
             return;
         }
-        "Chromecast Audio".equals(castDevice.e);
+        if ((i3 == 1 || i3 == 7 || i3 == 4 || i3 == 5) && !ih0Var.r()) {
+            ocd ocdVar2 = (ocd) message.obj;
+            if (ocdVar2 != null) {
+                ocdVar2.c();
+                return;
+            }
+            return;
+        }
+        int i4 = message.what;
+        if (i4 == 4) {
+            ih0Var.z = new cu2(message.arg2, null, null);
+            if (!ih0Var.A) {
+                TextUtils.isEmpty(ih0Var.l());
+            }
+            cu2 cu2Var = ih0Var.z;
+            if (cu2Var == null) {
+                cu2Var = new cu2(8, null, null);
+            }
+            ih0Var.o.a(cu2Var);
+            ih0Var.s(cu2Var);
+            return;
+        }
+        if (i4 == 5) {
+            cu2 cu2Var2 = ih0Var.z;
+            if (cu2Var2 == null) {
+                cu2Var2 = new cu2(8, null, null);
+            }
+            ih0Var.o.a(cu2Var2);
+            ih0Var.s(cu2Var2);
+            return;
+        }
+        if (i4 == 3) {
+            Object obj = message.obj;
+            cu2 cu2Var3 = new cu2(message.arg2, obj instanceof PendingIntent ? (PendingIntent) obj : null, null);
+            ih0Var.o.a(cu2Var3);
+            ih0Var.s(cu2Var3);
+            return;
+        }
+        if (i4 == 6) {
+            ih0Var.A(5, null);
+            ha9 ha9Var = ih0Var.t;
+            if (ha9Var != null) {
+                ((c25) ha9Var.b).onConnectionSuspended(message.arg2);
+            }
+            ih0Var.t(message.arg2);
+            ih0Var.y(5, 1, null);
+            return;
+        }
+        if (i4 == 2 && !ih0Var.q()) {
+            ocd ocdVar3 = (ocd) message.obj;
+            if (ocdVar3 != null) {
+                ocdVar3.c();
+                return;
+            }
+            return;
+        }
+        int i5 = message.what;
+        if (i5 != 2 && i5 != 1 && i5 != 7) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i5).length() + 34);
+            sb.append("Don't know how to handle message: ");
+            sb.append(i5);
+            Log.wtf("GmsClient", sb.toString(), new Exception());
+            return;
+        }
+        ocd ocdVar4 = (ocd) message.obj;
+        synchronized (ocdVar4) {
+            bool = ocdVar4.a;
+            if (ocdVar4.b) {
+                String obj2 = ocdVar4.toString();
+                StringBuilder sb2 = new StringBuilder(obj2.length() + 47);
+                sb2.append("Callback proxy ");
+                sb2.append(obj2);
+                sb2.append(" being reused. This is not safe.");
+                Log.w("GmsClient", sb2.toString());
+            }
+        }
+        if (bool != null) {
+            ih0 ih0Var2 = ocdVar4.f;
+            int i6 = ocdVar4.d;
+            if (i6 != 0) {
+                ih0Var2.A(1, null);
+                Bundle bundle = ocdVar4.e;
+                ocdVar4.b(new cu2(i6, bundle != null ? (PendingIntent) bundle.getParcelable("pendingIntent") : null, null));
+            } else if (!ocdVar4.a()) {
+                ih0Var2.A(1, null);
+                ocdVar4.b(new cu2(8, null, null));
+            }
+        }
+        synchronized (ocdVar4) {
+            ocdVar4.b = true;
+        }
+        ocdVar4.c();
     }
 }

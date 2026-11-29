@@ -1,20 +1,41 @@
 // default package
 
-import java.nio.charset.Charset;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class kk1 {
-    public static final Charset a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class kk1 extends v51 {
+    public final /* synthetic */ byte k;
+    public final /* synthetic */ Object l;
 
-    static {
-        Charset forName = Charset.forName("UTF-8");
-        forName.getClass();
-        a = forName;
-        Charset.forName("UTF-16").getClass();
-        Charset.forName("UTF-16BE").getClass();
-        Charset.forName("UTF-16LE").getClass();
-        Charset.forName("US-ASCII").getClass();
-        Charset.forName("ISO-8859-1").getClass();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kk1(vu8 vu8Var) {
+        super((View) null);
+        this.k = (byte) 2;
+        this.l = vu8Var;
+    }
+
+    @Override // v51
+    public final void b() {
+        byte b = this.k;
+        Object obj = this.l;
+        switch (b) {
+            case 0:
+                ((bd2) obj).r2();
+                break;
+            case 1:
+                ((bd2) obj).r2();
+                break;
+            default:
+                ((vu8) obj).invalidateSelf();
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ kk1(bd2 bd2Var, bd2 bd2Var2, byte b) {
+        super(bd2Var);
+        this.k = b;
+        this.l = bd2Var2;
     }
 }

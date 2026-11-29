@@ -1,65 +1,35 @@
 // default package
 
+import android.widget.Toast;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class qf2 implements uf2 {
-    public final /* synthetic */ bg2 a;
+public final class qf2 implements ResultCallback {
+    public final /* synthetic */ gg2 a;
+    public final /* synthetic */ uf2 b;
 
-    public qf2(bg2 bg2Var) {
-        this.a = bg2Var;
+    public qf2(uf2 uf2Var, gg2 gg2Var) {
+        this.b = uf2Var;
+        this.a = gg2Var;
     }
 
-    @Override // uf2
-    public final void c(long j, TLObject tLObject) {
-        bg2 bg2Var = this.a;
-        zh6 zh6Var = bg2Var.K;
-        ArrayList arrayList = bg2Var.F;
-        if (zh6Var.f(j) == null) {
-            vf2 A0 = bg2Var.A0();
-            arrayList.add(tLObject);
-            bg2Var.K.k(j, tLObject);
-            Collections.sort(arrayList, new hf2(bg2Var, bg2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
-            bg2Var.D0(A0);
-        }
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onComplete(Object obj) {
+        ArrayList d = this.a.d(7);
+        uf2 uf2Var = this.b;
+        op7.f(uf2Var.a).d(new hb2(this, d, (byte) 10));
+        uf2Var.U1 = false;
     }
 
-    @Override // uf2
-    public final void d(long j) {
-        bg2 bg2Var = this.a;
-        zh6 zh6Var = bg2Var.K;
-        ArrayList arrayList = bg2Var.F;
-        if (zh6Var.f(j) == null) {
-            vf2 A0 = bg2Var.A0();
-            TLRPC.TL_channelParticipantBanned tL_channelParticipantBanned = new TLRPC.TL_channelParticipantBanned();
-            if (j > 0) {
-                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                tL_channelParticipantBanned.peer = tL_peerUser;
-                tL_peerUser.user_id = j;
-            } else {
-                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
-                tL_channelParticipantBanned.peer = tL_peerChannel;
-                tL_peerChannel.channel_id = -j;
-            }
-            tL_channelParticipantBanned.date = bg2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantBanned.kicked_by = yac.h(bg2Var.getAccountInstance().a).n;
-            bg2Var.r.kicked_count++;
-            arrayList.add(tL_channelParticipantBanned);
-            bg2Var.K.k(j, tL_channelParticipantBanned);
-            Collections.sort(arrayList, new hf2(bg2Var, bg2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
-            bg2Var.D0(A0);
-        }
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(TLRPC.TL_error tL_error) {
+        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
     }
 
-    @Override // uf2
-    public final void a(TLRPC.User user) {
-    }
-
-    @Override // uf2
-    public final void b(long j) {
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(Throwable th) {
     }
 }

@@ -1,39 +1,13 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class z1a extends View {
-    public final Paint a;
-    public int b;
-    public LinearGradient c;
-    public final /* synthetic */ b2a d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z1a(b2a b2aVar, Context context) {
-        super(context);
-        this.d = b2aVar;
-        this.a = new Paint(1);
-        this.b = aob.v0(aob.h5, b2aVar.J0);
-        this.c = new LinearGradient(0.0f, 0.0f, 0.0f, hl.L(68.0f), new int[]{aob.p1(0.0f, this.b), this.b}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int v0 = aob.v0(aob.h5, this.d.J0);
-        if (v0 != this.b) {
-            this.b = v0;
-            this.c = new LinearGradient(0.0f, 0.0f, 0.0f, hl.L(68.0f), new int[]{aob.p1(0.0f, v0), v0}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
-        }
-        LinearGradient linearGradient = this.c;
-        Paint paint = this.a;
-        paint.setShader(linearGradient);
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class z1a {
+    public static final do4 d = new do4(new e29(new cl1(':', (byte) 0), (byte) 13));
+    public static final do4 e = new do4(new e29(new cl1('*', (byte) 0), (byte) 13));
+    public final ArrayList a = new ArrayList();
+    public byte b = 0;
+    public int c;
 }

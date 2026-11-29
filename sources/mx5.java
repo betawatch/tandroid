@@ -1,14 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class mx5 {
-    public final b8 a;
-    public final byte b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mx5 extends wt4 implements mt4 {
+    public static final mx5 a = new mx5(3, ox5.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public mx5(b8 b8Var, int i) {
-        this.a = b8Var;
-        this.b = i;
+    @Override // mt4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        int i = ox5.c;
+        ((ox5) obj).getClass();
+        if (obj3 instanceof er2) {
+            throw ((er2) obj3).a;
+        }
+        return obj3;
     }
 }

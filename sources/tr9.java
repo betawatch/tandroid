@@ -1,24 +1,15 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpReceiver;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class tr9 {
+    public final ur9 a;
+    public final int b;
+    public final float c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class tr9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
-    public final /* synthetic */ RtpReceiver a;
-
-    public /* synthetic */ tr9(RtpReceiver rtpReceiver) {
-        this.a = rtpReceiver;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        this.a.lambda$dispose$2(j);
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        this.a.lambda$SetObserver$3(j);
+    public tr9(ur9 ur9Var, ur9 ur9Var2, int i, float f) {
+        this.a = ur9Var;
+        this.b = i;
+        this.c = f;
     }
 }

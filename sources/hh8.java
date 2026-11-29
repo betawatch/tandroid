@@ -1,56 +1,6 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class hh8 extends zg8 {
-    public final r47 b;
-    public final RadialProgress2 c;
-
-    public hh8(r47 r47Var) {
-        this.b = r47Var;
-        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
-        this.c = radialProgress2;
-        TLRPC.Document F0 = r47Var.F0();
-        if (r47.W2(F0)) {
-            TLRPC.PhotoSize w = xb4.w(F0.thumbs, hl.L(22.0f), true, null, false);
-            radialProgress2.j(xb4.w(F0.thumbs, hl.L(44.0f), true, w, true), w, F0, r47Var);
-        } else {
-            String t0 = r47.t0(F0, true);
-            if (TextUtils.isEmpty(t0)) {
-                radialProgress2.i(null, null, null);
-            } else {
-                radialProgress2.h(t0);
-            }
-        }
-        radialProgress2.g(aob.Ze, aob.af, aob.ld, aob.md);
-    }
-
-    @Override // zg8
-    public final void a(View view) {
-        super.a(view);
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.m(view);
-        radialProgress2.e();
-        radialProgress2.setIcon(0, false, false);
-    }
-
-    @Override // zg8
-    public final void b() {
-        super.b();
-        this.c.f();
-    }
-
-    @Override // zg8
-    public final void c(Canvas canvas, int i, int i2) {
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.setCircleRadius(i / 2);
-        radialProgress2.p(0, 0, i, i2);
-        radialProgress2.draw(canvas);
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class hh8 extends Exception {
 }

@@ -1,72 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import org.telegram.tgnet.TLObject;
+import java.util.Calendar;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class zv7 extends d79 implements fn7 {
-    public final Path f3;
-    public pt2 g3;
+public final class zv7 {
+    public int a;
+    public int b;
 
-    public zv7(Context context) {
-        super(context, null);
-        this.f3 = new Path();
-        setWillNotDraw(false);
-        setLayoutManager(new x46());
-        setAdapter(new yv7());
-        setPadding(0, hl.L(8.0f), 0, hl.L(8.0f));
-        setClipToPadding(false);
+    public zv7(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // d79
-    public final Integer X0(int i) {
-        return 285212671;
-    }
-
-    @Override // fn7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == jn7.F5) {
-            getAdapter().f();
+    public static String a(int i) {
+        int i2 = i % 60;
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
+        nd6 D0 = nd6.D0();
+        if (D0.c == null) {
+            synchronized (D0) {
+                if (D0.c == null) {
+                    Locale locale = D0.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    String language = locale.getLanguage();
+                    if (language == null) {
+                        language = "en";
+                    }
+                    String lowerCase = language.toLowerCase();
+                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
+                        locale = Locale.US;
+                    }
+                    boolean z = nd6.c0;
+                    D0.c = nd6.k(z ? "HH:mm" : "h:mm a", z ? "HH:mm" : "h:mm a", locale);
+                }
+            }
         }
+        String format = D0.c.format(calendar.getTime());
+        return i > 1440 ? nd6.a0(null, null, 2131752697, format) : format;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        pt2 pt2Var = this.g3;
-        if (pt2Var != null) {
-            Path path = this.f3;
-            pt2Var.accept(path);
-            canvas.save();
-            canvas.clipPath(path);
-        }
-        super.draw(canvas);
-        if (this.g3 != null) {
-            canvas.restore();
-        }
-    }
-
-    @Override // d79, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        jn7.e().b(this, jn7.F5);
-    }
-
-    @Override // d79, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        jn7.e().n(this, jn7.F5);
-    }
-
-    @Override // d79, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, ik8.E(16.0f, hl.L(48.0f) * Math.min(xv7.a().size(), 6), TLObject.FLAG_30));
-    }
-
-    public void setMaskProvider(pt2 pt2Var) {
-        this.g3 = pt2Var;
-        invalidate();
+    public final String toString() {
+        return a(this.a) + " - " + a(this.b);
     }
 }

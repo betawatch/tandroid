@@ -1,118 +1,80 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Parcelable;
-import android.util.Log;
-import com.google.android.gms.tasks.Tasks;
-import com.google.firebase.iid.FirebaseInstanceIdReceiver;
-import java.lang.ref.SoftReference;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Executors;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.util.ArrayList;
+import java.util.logging.Level;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class p6 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public Object c;
     public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
 
-    public /* synthetic */ p6(FirebaseInstanceIdReceiver firebaseInstanceIdReceiver, Intent intent, Context context, boolean z, BroadcastReceiver.PendingResult pendingResult) {
-        this.c = intent;
-        this.d = context;
+    public /* synthetic */ p6(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = obj2;
         this.b = z;
-        this.e = pendingResult;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        int i;
-        Executor executor;
+        int i = 0;
         switch (this.a) {
             case 0:
-                ActionBarLayout actionBarLayout = (ActionBarLayout) this.e;
+                ActionBarLayout actionBarLayout = (ActionBarLayout) this.d;
                 if (actionBarLayout.e == this) {
                     actionBarLayout.e = null;
-                    e eVar = (e) this.c;
-                    if (eVar != null) {
-                        eVar.onTransitionAnimationStart(false, false);
-                    }
-                    ((e) this.d).onTransitionAnimationStart(true, false);
+                    ((e) this.c).onTransitionAnimationStart(true, false);
                     actionBarLayout.g0(true, true, this.b);
-                    return;
+                    break;
                 }
-                return;
+                break;
+            case 1:
+                fc2 fc2Var = (fc2) this.d;
+                ArrayList arrayList = (ArrayList) this.c;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    gd3 gd3Var = (gd3) obj;
+                    fc2Var.S(gd3Var.a, gd3Var, this.b);
+                }
+                arrayList.clear();
+                fc2Var.u.remove(arrayList);
+                break;
             default:
-                Intent intent = (Intent) this.c;
-                Context context = (Context) this.d;
-                boolean z = this.b;
-                BroadcastReceiver.PendingResult pendingResult = (BroadcastReceiver.PendingResult) this.e;
                 try {
-                    Parcelable parcelableExtra = intent.getParcelableExtra("wrapped_intent");
-                    Intent intent2 = parcelableExtra instanceof Intent ? (Intent) parcelableExtra : null;
-                    if (intent2 != null) {
-                        i = FirebaseInstanceIdReceiver.a(intent2);
-                    } else {
-                        int i2 = 500;
-                        if (intent.getExtras() != null) {
-                            wj2 wj2Var = new wj2(intent);
-                            CountDownLatch countDownLatch = new CountDownLatch(1);
-                            synchronized (FirebaseInstanceIdReceiver.class) {
-                                SoftReference softReference = FirebaseInstanceIdReceiver.b;
-                                executor = softReference != null ? (Executor) softReference.get() : null;
-                                if (executor == null) {
-                                    ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(1, 1, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new kq7("pscm-ack-executor"));
-                                    threadPoolExecutor.allowCoreThreadTimeOut(true);
-                                    executor = Executors.unconfigurableExecutorService(threadPoolExecutor);
-                                    FirebaseInstanceIdReceiver.b = new SoftReference(executor);
-                                }
-                            }
-                            executor.execute(new uy1(context, wj2Var, countDownLatch, false, (byte) 9));
-                            try {
-                                i2 = ((Integer) Tasks.await(new qx6(context, (byte) 1).H(intent))).intValue();
-                            } catch (InterruptedException | ExecutionException e) {
-                                Log.e("FirebaseMessaging", "Failed to send message to service.", e);
-                            }
-                            try {
-                                if (!countDownLatch.await(1000L, TimeUnit.MILLISECONDS)) {
-                                    Log.w("CloudMessagingReceiver", "Message ack timed out");
-                                }
-                            } catch (InterruptedException e2) {
-                                Log.w("CloudMessagingReceiver", "Message ack failed: ".concat(e2.toString()));
-                            }
+                    ((tm7) this.d).a.bind(new InetSocketAddress(61578));
+                    this.b = true;
+                    do {
+                        try {
+                            Socket accept = ((tm7) this.d).a.accept();
+                            accept.setSoTimeout(5000);
+                            InputStream inputStream = accept.getInputStream();
+                            tm7 tm7Var = (tm7) this.d;
+                            tm7Var.c.v(new mm7(tm7Var, inputStream, accept));
+                        } catch (IOException e) {
+                            tm7.d.log(Level.FINE, "Communication with the client broken", (Throwable) e);
                         }
-                        i = i2;
-                    }
-                    if (z && pendingResult != null) {
-                        pendingResult.setResultCode(i);
-                    }
-                    if (pendingResult != null) {
-                        return;
-                    } else {
-                        return;
-                    }
-                } finally {
-                    if (pendingResult != null) {
-                        pendingResult.finish();
-                    }
+                    } while (!((tm7) this.d).a.isClosed());
+                } catch (IOException e2) {
+                    this.c = e2;
+                    return;
                 }
         }
     }
 
-    public p6(ActionBarLayout actionBarLayout, e eVar, e eVar2, boolean z) {
-        this.e = actionBarLayout;
-        this.c = eVar;
-        this.d = eVar2;
-        this.b = z;
+    public p6(tm7 tm7Var) {
+        this.a = (byte) 2;
+        this.d = tm7Var;
+        this.b = false;
     }
 }

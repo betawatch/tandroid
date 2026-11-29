@@ -1,58 +1,233 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.util.Pair;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public enum cvb extends rwb {
-    public cvb() {
-        super("BeforeAttributeName", 33);
+public abstract class cvb {
+    public static final yub a = new yub();
+    public static final String b;
+    public static final String c;
+    public static final String d;
+
+    static {
+        String str = ifc.a;
+        b = "0";
+        c = "1";
+        d = "2";
     }
 
-    @Override // rwb
-    public final void c(bub bubVar, ik1 ik1Var) {
-        char d = ik1Var.d();
-        dvb dvbVar = rwb.Y;
-        if (d == 0) {
-            bubVar.m(this);
-            bubVar.i.A();
-            ik1Var.q();
-            bubVar.c = dvbVar;
-            return;
+    public int a(boolean z) {
+        return p() ? -1 : 0;
+    }
+
+    public int b(Object obj) {
+        return obj == jn6.h ? 0 : -1;
+    }
+
+    public int c(boolean z) {
+        if (p()) {
+            return -1;
         }
-        if (d != ' ') {
-            if (d != '\"' && d != '\'') {
-                if (d == '/') {
-                    bubVar.c = rwb.f0;
-                    return;
-                }
-                mub mubVar = rwb.a;
-                if (d == 65535) {
-                    bubVar.l(this);
-                    bubVar.c = mubVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                switch (d) {
-                    case jn7.w0 /* 60 */:
-                    case jn7.x0 /* 61 */:
-                        break;
-                    case jn7.y0 /* 62 */:
-                        bubVar.k();
-                        bubVar.c = mubVar;
-                        break;
-                    default:
-                        bubVar.i.A();
-                        ik1Var.q();
-                        bubVar.c = dvbVar;
-                        break;
-                }
-                return;
+        return o() - 1;
+    }
+
+    public final int d(int i, zub zubVar, bvb bvbVar, int i2, boolean z) {
+        int i3 = f(i, zubVar, false).c;
+        if (m(i3, bvbVar, 0L).n != i) {
+            return i + 1;
+        }
+        int e = e(i3, i2, z);
+        if (e == -1) {
+            return -1;
+        }
+        return m(e, bvbVar, 0L).m;
+    }
+
+    public int e(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return i;
             }
-            bubVar.m(this);
-            bubVar.i.A();
-            bubVar.i.u(d);
-            bubVar.c = dvbVar;
+            if (i2 != 2) {
+                okb.c();
+                return 0;
+            }
+            if (i == c(z)) {
+                return a(z);
+            }
+        } else if (i == c(z)) {
+            return -1;
         }
+        return i + 1;
+    }
+
+    public final boolean equals(Object obj) {
+        int c2;
+        if (this != obj) {
+            if (obj instanceof cvb) {
+                cvb cvbVar = (cvb) obj;
+                if (cvbVar.o() == o() && cvbVar.h() == h()) {
+                    bvb bvbVar = new bvb();
+                    zub zubVar = new zub();
+                    bvb bvbVar2 = new bvb();
+                    zub zubVar2 = new zub();
+                    int i = 0;
+                    while (true) {
+                        if (i >= o()) {
+                            int i2 = 0;
+                            while (true) {
+                                if (i2 >= h()) {
+                                    int a2 = a(true);
+                                    if (a2 == cvbVar.a(true) && (c2 = c(true)) == cvbVar.c(true)) {
+                                        while (a2 != c2) {
+                                            int e = e(a2, 0, true);
+                                            if (e == cvbVar.e(a2, 0, true)) {
+                                                a2 = e;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    if (!f(i2, zubVar, true).equals(cvbVar.f(i2, zubVar2, true))) {
+                                        break;
+                                    }
+                                    i2++;
+                                }
+                            }
+                        } else {
+                            if (!m(i, bvbVar, 0L).equals(cvbVar.m(i, bvbVar2, 0L))) {
+                                break;
+                            }
+                            i++;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public zub f(int i, zub zubVar, boolean z) {
+        Integer num;
+        Object obj;
+        if (z) {
+            num = 0;
+            obj = jn6.h;
+        } else {
+            num = null;
+            obj = null;
+        }
+        ea eaVar = ea.c;
+        zubVar.h(num, obj, 0, -9223372036854775807L, 0L, true);
+        return zubVar;
+    }
+
+    public zub g(Object obj, zub zubVar) {
+        return f(b(obj), zubVar, true);
+    }
+
+    public int h() {
+        return 1;
+    }
+
+    public final int hashCode() {
+        int i;
+        bvb bvbVar = new bvb();
+        zub zubVar = new zub();
+        int o = o() + op7.t3;
+        int i2 = 0;
+        while (true) {
+            i = o * 31;
+            if (i2 >= o()) {
+                break;
+            }
+            o = i + m(i2, bvbVar, 0L).hashCode();
+            i2++;
+        }
+        int h = h() + i;
+        for (int i3 = 0; i3 < h(); i3++) {
+            h = (h * 31) + f(i3, zubVar, true).hashCode();
+        }
+        int a2 = a(true);
+        while (a2 != -1) {
+            h = (h * 31) + a2;
+            a2 = e(a2, 0, true);
+        }
+        return h;
+    }
+
+    public final Pair i(bvb bvbVar, zub zubVar, int i, long j) {
+        Pair j2 = j(bvbVar, zubVar, i, j, 0L);
+        j2.getClass();
+        return j2;
+    }
+
+    public final Pair j(bvb bvbVar, zub zubVar, int i, long j, long j2) {
+        kze.j(i, o());
+        m(i, bvbVar, j2);
+        if (j == -9223372036854775807L) {
+            j = bvbVar.k;
+            if (j == -9223372036854775807L) {
+                return null;
+            }
+        }
+        int i2 = bvbVar.m;
+        f(i2, zubVar, false);
+        while (i2 < bvbVar.n && zubVar.e != j) {
+            int i3 = i2 + 1;
+            if (f(i3, zubVar, false).e > j) {
+                break;
+            }
+            i2 = i3;
+        }
+        f(i2, zubVar, true);
+        long j3 = j - zubVar.e;
+        long j4 = zubVar.d;
+        if (j4 != -9223372036854775807L) {
+            j3 = Math.min(j3, j4 - 1);
+        }
+        long max = Math.max(0L, j3);
+        Object obj = zubVar.b;
+        obj.getClass();
+        return Pair.create(obj, Long.valueOf(max));
+    }
+
+    public int k(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return i;
+            }
+            if (i2 != 2) {
+                okb.c();
+                return 0;
+            }
+            if (i == a(z)) {
+                return c(z);
+            }
+        } else if (i == a(z)) {
+            return -1;
+        }
+        return i - 1;
+    }
+
+    public Object l(int i) {
+        return jn6.h;
+    }
+
+    public bvb m(int i, bvb bvbVar, long j) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    public final void n(int i, bvb bvbVar) {
+        m(i, bvbVar, 0L);
+    }
+
+    public int o() {
+        return 1;
+    }
+
+    public final boolean p() {
+        return o() == 0;
     }
 }

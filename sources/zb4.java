@@ -1,138 +1,111 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.ArrayList;
+import android.net.Uri;
+import android.system.ErrnoException;
+import android.system.OsConstants;
+import android.text.TextUtils;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.RandomAccessFile;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class zb4 {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
-    public final Object h;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class zb4 extends sg0 {
+    public RandomAccessFile a;
+    public Uri b;
+    public long c;
+    public boolean d;
 
-    public zb4(View view) {
-        this.h = new Paint(1);
-        this.d = new mm(350L, view, k43.h);
-        this.f = new o19(view);
-        this.g = new v41(view);
-        hn hnVar = new hn(false, false, false);
-        this.e = hnVar;
-        hnVar.w(hl.L(11.0f));
-        hnVar.r(true, true);
-        hnVar.setCallback(view);
-        hnVar.N = (int) (hl.q.x * 0.3f);
-        this.b = false;
-        hnVar.t(ob6.M0(2131746166, null), false, true);
-        String M0 = ob6.M0(2131746165, null);
-        TextPaint textPaint = hnVar.a;
-        this.a = (int) Math.ceil(Math.max(textPaint.measureText(M0), textPaint.measureText(ob6.M0(2131746166, null))));
-    }
-
-    public final void a(hb4 hb4Var) {
-        ArrayList arrayList = (ArrayList) this.d;
-        int i = 0;
-        int i2 = 0;
-        while (i2 < arrayList.size()) {
-            if (arrayList.get(i2) == hb4Var) {
-                arrayList.remove(i2);
-                i2--;
+    @Override // p83
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                RandomAccessFile randomAccessFile = this.a;
+                if (randomAccessFile != null) {
+                    randomAccessFile.close();
+                }
+            } catch (IOException e) {
+                throw new yb4(e, 2000);
             }
-            i2++;
-        }
-        while (true) {
-            if (i >= arrayList.size()) {
-                i = -1;
-                break;
-            } else if (hb4Var.W0 > ((hb4) arrayList.get(i)).W0) {
-                break;
-            } else {
-                i++;
+        } finally {
+            this.a = null;
+            if (this.d) {
+                this.d = false;
+                transferEnded();
             }
         }
-        if (i >= 0) {
-            arrayList.add(i, hb4Var);
-        } else {
-            arrayList.add(hb4Var);
-        }
     }
 
-    public final void b(boolean z) {
-        to3 to3Var = (to3) this.f;
-        yb4 yb4Var = (yb4) this.h;
-        if (z) {
-            to3Var.a(yb4Var);
-            yb4Var.run();
-        } else {
-            if (this.c) {
-                return;
+    @Override // p83
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override // p83
+    public final long open(v83 v83Var) {
+        Uri uri = v83Var.a;
+        long j = v83Var.e;
+        this.b = uri;
+        transferInitializing(v83Var);
+        try {
+            String path = uri.getPath();
+            path.getClass();
+            RandomAccessFile randomAccessFile = new RandomAccessFile(path, "r");
+            this.a = randomAccessFile;
+            try {
+                randomAccessFile.seek(j);
+                long j2 = v83Var.f;
+                if (j2 == -1) {
+                    j2 = this.a.length() - j;
+                }
+                this.c = j2;
+                if (j2 < 0) {
+                    throw new yb4(null, null, 2008);
+                }
+                this.d = true;
+                transferStarted(v83Var);
+                return this.c;
+            } catch (IOException e) {
+                throw new yb4(e, 2000);
             }
-            this.c = true;
-            to3Var.a(yb4Var);
-            to3Var.d(yb4Var, 20L);
-        }
-    }
-
-    public final void c(Canvas canvas, RectF rectF, float f, float f2, int i, boolean z, boolean z2) {
-        Paint paint = (Paint) this.h;
-        o19 o19Var = (o19) this.f;
-        hn hnVar = (hn) this.e;
-        if (z != this.b) {
-            this.b = z;
-            hnVar.t(ob6.M0(z ? 2131746165 : 2131746166, null), true, true);
-        }
-        int c = (int) (hnVar.c() + hl.L(23.66f));
-        float L = hl.L(17.66f);
-        rectF.set(f - c, f2 - L, f, f2);
-        float a = ((v41) this.g).a(0.02f) * ((mm) this.d).d(z2);
-        if (a > 0.0f) {
-            paint.setColor(vm2.o(i, 30));
-            canvas.save();
-            canvas.scale(a, a, f, f2);
-            float f3 = L / 2.0f;
-            canvas.drawRoundRect(rectF, f3, f3, paint);
-            hnVar.setBounds((int) (rectF.left + hl.L(6.0f)), (int) rectF.top, (int) (rectF.right - hl.L(17.66f)), (int) rectF.bottom);
-            hnVar.u(i);
-            hnVar.draw(canvas);
-            float L2 = hl.L(14.0f);
-            int L3 = (int) ((rectF.right - hl.L(3.33f)) - L2);
-            float f4 = L2 / 2.0f;
-            o19Var.setBounds(L3, (int) ((rectF.centerY() - f4) + hl.L(0.33f)), (int) (rectF.right - hl.L(3.33f)), (int) (rectF.centerY() + f4 + hl.L(0.33f)));
-            Paint paint2 = o19Var.b;
-            paint2.setColor(i);
-            paint2.setAlpha(o19Var.d);
-            boolean z3 = !z;
-            if (o19Var.e != z3) {
-                o19Var.e = z3;
-                o19Var.a.invalidate();
+        } catch (FileNotFoundException e2) {
+            if (TextUtils.isEmpty(uri.getQuery()) && TextUtils.isEmpty(uri.getFragment())) {
+                throw new yb4(e2, ((e2.getCause() instanceof ErrnoException) && ((ErrnoException) e2.getCause()).errno == OsConstants.EACCES) ? 2006 : 2005);
             }
-            o19Var.draw(canvas);
-            canvas.restore();
+            String path2 = uri.getPath();
+            String query = uri.getQuery();
+            String fragment = uri.getFragment();
+            StringBuilder l = yqb.l("uri has query and/or fragment, which are not supported. Did you call Uri.parse() on a string containing '?' or '#'? Use Uri.fromFile(new File(path)) to avoid this. path=", path2, ",query=", query, ",fragment=");
+            l.append(fragment);
+            throw new yb4(l.toString(), e2, 1004);
+        } catch (SecurityException e3) {
+            throw new yb4(e3, 2006);
+        } catch (RuntimeException e4) {
+            throw new yb4(e4, 2000);
         }
     }
 
-    public final void d(boolean z) {
-        this.c = z;
-        ((v41) this.g).c(z);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public zb4(int i, int i2, to3 to3Var) {
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.c = false;
-        this.g = new yb4(this, (byte) 0);
-        this.h = new yb4(this, (byte) 1);
-        this.a = i;
-        this.b = i2;
-        this.f = to3Var;
+    @Override // h83
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.c;
+        if (j == 0) {
+            return -1;
+        }
+        try {
+            RandomAccessFile randomAccessFile = this.a;
+            String str = ifc.a;
+            int read = randomAccessFile.read(bArr, i, (int) Math.min(j, i2));
+            if (read > 0) {
+                this.c -= read;
+                bytesTransferred(read);
+            }
+            return read;
+        } catch (IOException e) {
+            throw new yb4(e, 2000);
+        }
     }
 }

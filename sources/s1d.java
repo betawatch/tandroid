@@ -1,91 +1,18 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AccelerateInterpolator;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.PathInterpolator;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.RequestTimeDelegate;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class s1d extends v1d {
-    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
-    public static final x84 f = new x84(x84.c);
-    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
-    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
+public final class s1d {
+    public final uh2 a;
+    public final yz8 b;
+    public final RequestTimeDelegate c;
+    public int d;
 
-    public static void e(View view) {
-        j1d i = i(view);
-        if (i != null) {
-            i.b();
-            return;
-        }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                e(viewGroup.getChildAt(i2));
-            }
-        }
-    }
-
-    public static void f(View view, l2d l2dVar, boolean z) {
-        j1d i = i(view);
-        if (i != null) {
-            i.a = l2dVar;
-            if (!z) {
-                z = true;
-            }
-        }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                f(viewGroup.getChildAt(i2), l2dVar, z);
-            }
-        }
-    }
-
-    public static void g(View view, l2d l2dVar, List list) {
-        j1d i = i(view);
-        if (i != null) {
-            i.c(l2dVar, list);
-            return;
-        }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                g(viewGroup.getChildAt(i2), l2dVar, list);
-            }
-        }
-    }
-
-    public static void h(View view, k7b k7bVar) {
-        j1d i = i(view);
-        if (i != null) {
-            if (i.c == 0) {
-                Iterator it = i.d.iterator();
-                while (it.hasNext()) {
-                    ((i1d) it.next()).w();
-                }
-            }
-            i.c++;
-            return;
-        }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                h(viewGroup.getChildAt(i2), k7bVar);
-            }
-        }
-    }
-
-    public static j1d i(View view) {
-        Object tag = view.getTag(R.id.tag_window_insets_animation_callback);
-        if (tag instanceof r1d) {
-            return ((r1d) tag).a;
-        }
-        return null;
+    public s1d(uh2 uh2Var, yz8 yz8Var, RequestTimeDelegate requestTimeDelegate) {
+        this.a = uh2Var;
+        this.b = yz8Var;
+        this.c = requestTimeDelegate;
     }
 }

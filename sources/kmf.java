@@ -1,59 +1,51 @@
 // default package
 
-import java.util.HashSet;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class kmf {
-    public final /* synthetic */ md1 a;
+public final class kmf extends inf {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ inf r;
 
-    public kmf(md1 md1Var) {
-        this.a = md1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kmf(inf infVar, int i, int i2) {
+        super((byte) 3);
+        this.r = infVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    public final void a() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((kmf) it.next()).a();
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        abf.a(i, this.n);
+        return this.r.get(i + this.h);
     }
 
-    public final void b(int i) {
-        md1 md1Var = this.a;
-        md1.g(md1Var, i);
-        md1Var.d(i);
-        Iterator it = new HashSet(md1Var.d).iterator();
-        while (it.hasNext()) {
-            ((kmf) it.next()).b(i);
-        }
+    @Override // zgd
+    public final int i() {
+        return this.r.j() + this.h + this.n;
     }
 
-    public final void c() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((kmf) it.next()).c();
-        }
+    @Override // zgd
+    public final int j() {
+        return this.r.j() + this.h;
     }
 
-    public final void d() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((kmf) it.next()).d();
-        }
+    @Override // zgd
+    public final Object[] k() {
+        return this.r.k();
     }
 
-    public final void e() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((kmf) it.next()).e();
-        }
+    @Override // inf, java.util.List
+    /* renamed from: l */
+    public final inf subList(int i, int i2) {
+        abf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
     }
 
-    public final void f() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((kmf) it.next()).f();
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

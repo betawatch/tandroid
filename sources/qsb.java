@@ -1,68 +1,15 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class qsb {
-    public final String b;
-    public int a = 0;
-    public final ArrayList d = new ArrayList();
-    public final long c = System.currentTimeMillis();
-
-    public qsb(String str) {
-        this.b = str;
-    }
-
-    public static void a(psb psbVar) {
-        if (psbVar != null) {
-            if (psbVar.b < 0) {
-                qsb qsbVar = psbVar.e;
-                int i = qsbVar.a;
-                qsbVar.a = i - 1;
-                psbVar.d = i;
-            }
-            psbVar.b = System.currentTimeMillis();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class qsb extends aqa {
+    @Override // aqa, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(true);
         }
-    }
-
-    public static void b(qsb qsbVar) {
-        if (qsbVar != null) {
-            ArrayList arrayList = qsbVar.d;
-            long currentTimeMillis = System.currentTimeMillis() - qsbVar.c;
-            StringBuilder sb = new StringBuilder(qsbVar.b);
-            sb.append(" total=");
-            sb.append(currentTimeMillis);
-            sb.append("ms\n");
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i) != null) {
-                    sb.append("#");
-                    sb.append(i);
-                    int i2 = ((psb) arrayList.get(i)).d;
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        sb.append(" ");
-                    }
-                    sb.append(" ");
-                    sb.append(arrayList.get(i));
-                    sb.append("\n");
-                }
-            }
-            cc4.b(sb.toString());
-        }
-    }
-
-    public static void c(qsb qsbVar, String str) {
-        if (qsbVar != null) {
-            qsbVar.d.add(new osb(qsbVar, str));
-        }
-    }
-
-    public static psb d(qsb qsbVar, String str) {
-        if (qsbVar == null) {
-            return null;
-        }
-        psb psbVar = new psb(qsbVar, str);
-        qsbVar.d.add(psbVar);
-        return psbVar;
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

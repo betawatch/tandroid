@@ -1,195 +1,97 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class y85 {
-    public final int a;
-    public lv3 c;
-    public wl d;
-    public boolean e;
-    public boolean f;
-    public long g;
-    public String l;
-    public final Drawable[] b = new Drawable[6];
-    public final pm3 h = new pm3((byte) 7);
-    public final HashSet i = new HashSet();
-    public boolean j = false;
-    public final jb2 k = new jb2(this, 1);
-    public final RectF m = new RectF();
+public final class y85 extends gd5 {
+    public final /* synthetic */ db5 R0;
 
-    public y85(int i) {
-        int i2 = 0;
-        this.a = i;
-        while (true) {
-            Drawable[] drawableArr = this.b;
-            if (i2 >= drawableArr.length) {
-                this.g = System.currentTimeMillis();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y85(db5 db5Var, LaunchActivity launchActivity, la5 la5Var, u85 u85Var, ArrayList arrayList, be2 be2Var, db5 db5Var2) {
+        super(launchActivity, la5Var, u85Var, arrayList, be2Var, db5Var2);
+        this.R0 = db5Var;
+    }
+
+    @Override // gd5, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.R0.O4) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // gd5
+    public final void g(boolean z) {
+        db5 db5Var = this.R0;
+        w95 w95Var = db5Var.H1;
+        la5 la5Var = db5Var.J1;
+        jb5 jb5Var = db5Var.h4;
+        y85 y85Var = db5Var.T3;
+        u85 u85Var = db5Var.e4;
+        db5Var.l2 = z;
+        if (db5.v5) {
+            if (z || !y85Var.b) {
                 return;
-            } else {
-                drawableArr[i2] = pv3.g(j95.c1());
-                i2++;
             }
-        }
-    }
-
-    public final void a() {
-        boolean isEmpty = this.i.isEmpty();
-        boolean z = !isEmpty;
-        if (this.j != z) {
-            this.j = z;
-            wl wlVar = this.d;
-            jb2 jb2Var = this.k;
-            if (isEmpty) {
-                if (wlVar != null) {
-                    wlVar.n(jb2Var);
-                }
-            } else if (wlVar != null) {
-                wlVar.a(jb2Var);
-            }
-        }
-    }
-
-    public final boolean b(Canvas canvas, RectF rectF, float f) {
-        long j;
-        float f2;
-        float L = hl.L(6.0f);
-        RectF rectF2 = this.m;
-        rectF2.set(rectF);
-        float f3 = -L;
-        rectF2.inset(f3, f3);
-        canvas.saveLayerAlpha(rectF2.left, rectF2.top, rectF2.right, rectF2.bottom, jn7.d4, 31);
-        long currentTimeMillis = (this.a * 45) + System.currentTimeMillis();
-        long j2 = currentTimeMillis - this.g;
-        float f4 = j2 / 180.0f;
-        float min = Math.min(1.0f, f4);
-        boolean z = this.f;
-        Drawable[] drawableArr = this.b;
-        boolean z2 = false;
-        if (!z || this.d == null || this.c == null || !this.e) {
-            j = j2;
-            canvas.save();
-            rectF2.set(rectF);
-            rectF2.offset(0.0f, (rectF.height() + L) * (min - 1.0f));
-            canvas.translate(rectF2.left, rectF2.top);
-            drawableArr[1].setBounds(0, 0, (int) rectF2.width(), (int) rectF2.height());
-            drawableArr[1].setAlpha(jn7.K1);
-            drawableArr[1].draw(canvas);
-            drawableArr[1].setAlpha(jn7.d4);
-            canvas.restore();
-        } else {
-            rectF2.set(rectF);
-            rectF2.offset(0.0f, (min - 1.0f) * (rectF.height() + L));
-            if (f < 1.0f) {
-                canvas.save();
-                f2 = 0.0f;
-                j = j2;
-                this.c.setBounds(0, 0, (int) rectF2.width(), (int) rectF2.height());
-                canvas.translate(rectF2.left, rectF2.top);
-                this.c.setAlpha((int) ((1.0f - f) * 255.0f));
-                this.c.draw(canvas);
-                this.c.setAlpha(jn7.d4);
-                canvas.restore();
-            } else {
-                j = j2;
-                f2 = 0.0f;
-            }
-            if (f > f2) {
-                canvas.save();
-                rectF2.inset(hl.L(-4.0f), hl.L(-4.0f));
-                this.d.setBounds(0, 0, (int) rectF2.width(), (int) rectF2.height());
-                canvas.translate(rectF2.left, rectF2.top);
-                this.d.setAlpha((int) (f * 255.0f));
-                this.d.draw(canvas);
-                this.d.setAlpha(jn7.d4);
-                canvas.restore();
-            }
-        }
-        rectF2.set(rectF);
-        rectF2.offset(0.0f, (rectF.height() + L) * min);
-        canvas.save();
-        canvas.translate(rectF2.left, rectF2.top);
-        drawableArr[0].setBounds(0, 0, (int) rectF2.width(), (int) rectF2.height());
-        drawableArr[0].setAlpha(jn7.K1);
-        drawableArr[0].draw(canvas);
-        drawableArr[0].setAlpha(jn7.d4);
-        canvas.restore();
-        if (f4 >= 1.0f) {
-            if (this.f && this.e) {
-                z2 = true;
-            } else {
-                this.g = currentTimeMillis - (j % 180);
-                int i = 0;
-                while (i < drawableArr.length - 1) {
-                    int i2 = i + 1;
-                    drawableArr[i] = drawableArr[i2];
-                    i = i2;
-                }
-                drawableArr[drawableArr.length - 1] = pv3.g(j95.c1());
-                if (this.f) {
-                    this.e = true;
-                }
-            }
-        }
-        rectF2.set(rectF);
-        float f5 = (int) f3;
-        rectF2.inset(f5, f5);
-        float f6 = rectF2.left;
-        float f7 = rectF2.top;
-        rectF2.set(f6, f7, rectF2.right, f7 + L);
-        pm3 pm3Var = this.h;
-        pm3Var.r(canvas, rectF2, 1, 1.0f);
-        rectF2.set(rectF);
-        rectF2.inset(f5, f5);
-        float f8 = rectF2.left;
-        float f9 = rectF2.bottom;
-        rectF2.set(f8, f9 - L, rectF2.right, f9);
-        pm3Var.r(canvas, rectF2, 3, 1.0f);
-        canvas.restore();
-        return !z2;
-    }
-
-    public final void c() {
-        TLRPC.Document document;
-        if (this.d == null || this.l == null) {
+            db5Var.g4.H(db5Var.f4, false, true);
             return;
         }
-        int k = yac.k();
-        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
-        tL_inputStickerSetShortName.short_name = "StaticEmoji";
-        TLRPC.TL_messages_stickerSet m0 = ls6.d0(k).m0(tL_inputStickerSetShortName, 0, false, true, new zj3(this, (byte) 16));
-        if (m0 != null) {
-            String replace = this.l.replace("️", "");
-            ArrayList<TLRPC.Document> arrayList = m0.documents;
-            int size = arrayList.size();
-            int i = 0;
-            while (true) {
-                document = null;
-                if (i >= size) {
-                    break;
-                }
-                TLRPC.Document document2 = arrayList.get(i);
-                i++;
-                TLRPC.Document document3 = document2;
-                if (TextUtils.equals(r47.V(document3, null, null).replace("️", ""), replace)) {
-                    document = document3;
-                    break;
-                }
+        if (z) {
+            db5Var.c2[0].d(1, false);
+            y85Var.L0[0].d(2, false);
+            if (!y85Var.b) {
+                la5Var.setVisibility(0);
+                w95Var.setVisibility(0);
             }
-            if (document != null) {
-                wl wlVar = this.d;
-                wlVar.e = document;
-                wlVar.i(false);
+            db5Var.M1(true, false);
+            db5Var.o1.requestLayout();
+            if (u85Var.getVisibility() != 0) {
+                u85Var.setVisibility(0);
+                jb5Var.F(u85Var, true);
+                jb5Var.G(u85Var, false);
             } else {
-                cc4.d("emoji \"" + this.l + "\" not found in addemoji/" + tL_inputStickerSetShortName.short_name);
+                jb5Var.F(u85Var, true);
+                db5Var.E0(true);
+            }
+        } else {
+            if (y85Var.b) {
+                w95Var.setVisibility(8);
+                la5Var.setVisibility(8);
+            } else {
+                u85Var.setVisibility(8);
+                jb5Var.F(u85Var, false);
+            }
+            if (u85Var.getVisibility() == 0) {
+                for (int i = 0; i < u85Var.getChildCount(); i++) {
+                    View childAt = u85Var.getChildAt(i);
+                    childAt.setAlpha(1.0f);
+                    childAt.setScaleX(1.0f);
+                    childAt.setScaleY(1.0f);
+                    childAt.setTranslationX(0.0f);
+                    childAt.setTranslationY(0.0f);
+                    ((ib5) childAt).setProgressToFullscreen(y85Var.c);
+                }
             }
         }
+        db5Var.A4.setVisibility(z ? 0 : 8);
+        if (db5Var.l2) {
+            return;
+        }
+        db5Var.E0(true);
+    }
+
+    @Override // gd5
+    public final void j() {
+        invalidate();
+        db5 db5Var = this.R0;
+        float f = db5Var.N3;
+        y85 y85Var = db5Var.T3;
+        db5Var.H0 = hm.R0(Math.max(f, y85Var == null ? 0.0f : y85Var.c), 1.0f, brb.w0(null, brb.ah, false), brb.w0(null, brb.Xg, false));
+        db5Var.b.invalidate();
+        db5Var.v1(db5Var.N3);
     }
 }

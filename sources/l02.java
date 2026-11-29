@@ -1,76 +1,62 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class l02 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ s02 c;
+public final class l02 extends jd0 {
+    public final /* synthetic */ byte e;
 
-    public /* synthetic */ l02(s02 s02Var, boolean z, byte b) {
-        this.a = b;
-        this.c = s02Var;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ l02(byte b, Context context, boolean z) {
+        super(context, z);
+        this.e = b;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int L;
-        byte b = this.a;
-        boolean z = this.b;
-        s02 s02Var = this.c;
-        switch (b) {
-            case 0:
-                n12 n12Var = s02Var.e;
-                if (z) {
-                    n12Var.u3.setVisibility(8);
-                    L = hl.L(36.0f);
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.e) {
+            case 1:
+                if (!mk5.c) {
+                    super.invalidate();
+                    break;
                 } else {
-                    n12Var.B3.setVisibility(8);
-                    L = 0;
-                }
-                for (int i = 0; i < n12Var.u2.size(); i++) {
-                    ((j22) n12Var.u2.valueAt(i)).setMeasureOffsetY(L);
-                }
-                if (s02Var.a == animator) {
-                    s02Var.a = null;
+                    mk5.b.add(this);
                     break;
                 }
-                break;
             default:
-                n12 n12Var2 = s02Var.e;
-                n12Var2.y3 = z;
-                if (!z) {
-                    n12Var2.z3.setVisibility(8);
-                    break;
-                }
+                super.invalidate();
                 break;
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
+    @Override // jd0, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.e) {
             case 0:
-                n12 n12Var = this.c.e;
-                if (this.b) {
-                    n12Var.B3.setAlpha(0.0f);
-                    n12Var.B3.setVisibility(0);
-                    int L = hl.L(36.0f);
-                    for (int i = 0; i < n12Var.u2.size(); i++) {
-                        ((j22) n12Var.u2.valueAt(i)).setMeasureOffsetY(L);
-                    }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(hm.L(this.a.n == 0 ? 0 : bq1.h(r4, 1, 20, 24)), TLObject.FLAG_30), i2);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.e) {
+            case 1:
+                if (mk5.c) {
+                    mk5.b.add(this);
                     break;
                 } else {
-                    n12Var.u3.setAlpha(0.0f);
-                    n12Var.u3.setVisibility(0);
+                    super.invalidate(i, i2, i3, i4);
                     break;
                 }
             default:
-                super.onAnimationStart(animator);
+                super.invalidate(i, i2, i3, i4);
                 break;
         }
     }

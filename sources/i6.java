@@ -1,94 +1,54 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import android.util.Base64;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i6 implements nr7, fd, sy4 {
+public final /* synthetic */ class i6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+    public final /* synthetic */ ActionBarLayout b;
 
-    public /* synthetic */ i6(e eVar, byte b) {
+    public /* synthetic */ i6(ActionBarLayout actionBarLayout, byte b) {
         this.a = b;
-        this.b = eVar;
+        this.b = actionBarLayout;
     }
 
-    @Override // nr7
-    public final l2d S(View view, l2d l2dVar) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        return this.b.onInsetsInternal(view, l2dVar);
-    }
-
-    @Override // sy4
-    public final int h() {
-        return this.b.getThemedColor(aob.a7);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:26:0x006e  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x0090  */
-    @Override // fd
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void w(id idVar, int i) {
-        TLRPC.User user;
-        String string;
-        byte b = this.a;
-        e eVar = this.b;
+        ActionBarLayout actionBarLayout = this.b;
         switch (b) {
+            case 0:
+                Drawable drawable = ActionBarLayout.w1;
+                actionBarLayout.I0.setVisibility(8);
+                break;
+            case 1:
+                actionBarLayout.invalidate();
+                break;
             case 2:
-                uc7.s1(eVar.getCurrentAccount()).H3("spambot", eVar, 1, null);
+                actionBarLayout.requestLayout();
+                actionBarLayout.s.requestLayout();
+                actionBarLayout.w.requestLayout();
+                actionBarLayout.x.requestLayout();
                 break;
             case 3:
-                e eVar2 = this.b;
-                int currentAccount = eVar2.getCurrentAccount();
-                SharedPreferences sharedPreferences = uc7.s1(currentAccount).Y3;
-                long a1 = hl.a1(sharedPreferences, "support_id2", 0L);
-                if (a1 != 0) {
-                    user = uc7.s1(currentAccount).X1(Long.valueOf(a1));
-                    if (user == null && (string = sharedPreferences.getString("support_user", null)) != null) {
-                        try {
-                            byte[] decode = Base64.decode(string, 0);
-                            if (decode != null) {
-                                SerializedData serializedData = new SerializedData(decode);
-                                TLRPC.User TLdeserialize = TLRPC.User.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                                if (TLdeserialize != null && TLdeserialize.id == 333000) {
-                                    TLdeserialize = null;
-                                }
-                                serializedData.cleanup();
-                                user = TLdeserialize;
-                            }
-                        } catch (Exception e) {
-                            cc4.g(e, true);
-                        }
-                    }
-                    if (user == null) {
-                        uc7.s1(currentAccount).i4(user, true, false);
-                        Bundle bundle = new Bundle();
-                        bundle.putLong("user_id", user.id);
-                        eVar2.presentFragment(new zu1(bundle));
-                        break;
-                    } else {
-                        id idVar2 = new id(3, null, eVar2.getParentActivity());
-                        idVar2.j0 = false;
-                        idVar2.show();
-                        ConnectionsManager.getInstance(currentAccount).sendRequest(new TLRPC.TL_help_getSupport(), new lh((Object) sharedPreferences, (Object) idVar2, currentAccount, (Object) eVar2, (byte) 0));
-                        break;
-                    }
-                }
-                user = null;
-                if (user == null) {
+                Drawable drawable2 = ActionBarLayout.w1;
+                if (actionBarLayout.a && actionBarLayout.getLastFragment() != null && actionBarLayout.s.getChildCount() == 0) {
+                    boolean z = f21.a;
+                    fd4.g(new RuntimeException(TextUtils.join(", ", actionBarLayout.p1)), true);
+                    actionBarLayout.W(true, true);
+                    break;
                 }
                 break;
+            case 4:
+                Drawable drawable3 = ActionBarLayout.w1;
+                actionBarLayout.F(false);
+                break;
             default:
-                eVar.presentFragment(new o7c(6, null));
+                Drawable drawable4 = ActionBarLayout.w1;
+                actionBarLayout.F(false);
                 break;
         }
     }

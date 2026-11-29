@@ -1,56 +1,135 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class wp5 {
-    public gl6 a;
-    public yi6 b;
-    public String c;
-    public int d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class wp5 extends FrameLayout {
+    public final vp5 a;
+    public final df0 b;
+    public AnimatorSet c;
+    public boolean d;
+    public boolean e;
+    public final boolean f;
 
-    public final String a(Pattern pattern) {
-        gl6 gl6Var = this.a;
-        gl6Var.g = this.d;
-        String c = gl6Var.c(pattern);
-        this.d = this.a.g;
-        return c;
-    }
-
-    public yi6 b() {
-        String a = a(ua0.e);
-        String str = null;
-        byte b = 1;
-        if (a != null) {
-            String n = bs2.n(1, 1, a);
-            em5 em5Var = new em5("mailto:".concat(n), str, b);
-            em5Var.b(new qkb(n));
-            return em5Var;
+    public wp5(Activity activity) {
+        super(activity);
+        vp5 vp5Var = new vp5(hm.L(104.0f), hm.L(111.0f), hm.L(12.0f), 8);
+        this.a = vp5Var;
+        vp5Var.b(3.0d);
+        if (!vp5Var.e) {
+            invalidate();
         }
-        String a2 = a(ua0.f);
-        if (a2 == null) {
-            return null;
+        vp5Var.e = true;
+        df0 df0Var = new df0(activity);
+        this.b = df0Var;
+        addView(df0Var, dve.e(135, 135, 17));
+        setWillNotDraw(false);
+        AnimatorSet animatorSet = new AnimatorSet();
+        this.c = animatorSet;
+        animatorSet.playTogether(ObjectAnimator.ofFloat(this, (Property<wp5, Float>) View.SCALE_X, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f), ObjectAnimator.ofFloat(this, (Property<wp5, Float>) View.SCALE_Y, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f));
+        this.c.setInterpolator(r53.g);
+        this.c.setDuration(3000L);
+        boolean e = ga6.e(512);
+        this.f = e;
+        if (e) {
+            this.c.start();
         }
-        String n2 = bs2.n(1, 1, a2);
-        em5 em5Var2 = new em5(n2, str, b);
-        em5Var2.b(new qkb(n2));
-        return em5Var2;
+        setClipChildren(false);
     }
 
-    public char c() {
-        return '<';
+    public final void a() {
+        if (this.d) {
+            return;
+        }
+        AnimatorSet animatorSet = this.c;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        this.d = true;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.c = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, (Property<wp5, Float>) View.SCALE_X, getScaleX(), 1.05f, 1.0f), ObjectAnimator.ofFloat(this, (Property<wp5, Float>) View.SCALE_Y, getScaleY(), 1.05f, 1.0f));
+        this.c.setInterpolator(r53.g);
+        this.c.setDuration(400L);
+        this.c.start();
     }
 
-    public final void d() {
-        gl6 gl6Var = this.a;
-        gl6Var.g = this.d;
-        gl6Var.c(gl6.k);
-        this.d = this.a.g;
+    public final void b(boolean z, boolean z2) {
+        ValueAnimator ofFloat;
+        if (this.e != z) {
+            this.e = z;
+            vp5 vp5Var = this.a;
+            if (z) {
+                vp5Var.b(3.0d);
+            }
+            if (vp5Var.h != z) {
+                vp5Var.h = z;
+                ValueAnimator valueAnimator = vp5Var.j;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllUpdateListeners();
+                    vp5Var.j.cancel();
+                }
+                if (z) {
+                    ofFloat = ValueAnimator.ofFloat(vp5Var.i, 0.0f);
+                    vp5Var.j = ofFloat;
+                    vp5Var.k = (int) (2000.0f / hm.t);
+                } else {
+                    vp5Var.k = 0;
+                    ofFloat = ValueAnimator.ofFloat(vp5Var.i, 1.0f);
+                    vp5Var.j = ofFloat;
+                }
+                ofFloat.addUpdateListener(new ah4(vp5Var, (byte) 13));
+                ValueAnimator valueAnimator2 = vp5Var.j;
+                if (z2) {
+                    valueAnimator2.setDuration(150L);
+                } else {
+                    valueAnimator2.setDuration(1000L);
+                }
+                vp5Var.j.start();
+                invalidate();
+            }
+        }
     }
 
-    public final qkb e(String str) {
-        this.a.getClass();
-        return new qkb(str);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.f) {
+            vp5 vp5Var = this.a;
+            vp5Var.c();
+            vp5Var.a(canvas, getWidth() / 2, getHeight() / 2, this);
+        }
+        super.onDraw(canvas);
+    }
+
+    public void setAmplitude(double d) {
+        if (this.e) {
+            return;
+        }
+        vp5 vp5Var = this.a;
+        if (d > 1.5d) {
+            vp5Var.b(d);
+        } else {
+            vp5Var.b(0.0d);
+        }
+    }
+
+    public void setRoundRadius(int i) {
+        this.b.setRoundRadius(i);
+    }
+
+    public void setShowWaves(boolean z) {
+        vp5 vp5Var = this.a;
+        if (vp5Var.e != z) {
+            invalidate();
+        }
+        vp5Var.e = z;
     }
 }

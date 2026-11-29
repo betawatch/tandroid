@@ -1,28 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class a74 {
-    public final vz6 a;
+    public final long a;
     public final long b;
-    public final long c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final byte i;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public a74(vz6 vz6Var, long j, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, int i) {
-        this.a = vz6Var;
-        this.b = j;
-        this.c = j2;
-        this.d = z;
-        this.e = z2;
-        this.f = z3;
-        this.g = z4;
-        this.h = z5;
-        this.i = i;
+    public a74(long j, long j2) {
+        if (j2 == 0) {
+            this.a = 0L;
+            this.b = 1L;
+        } else {
+            this.a = j;
+            this.b = j2;
+        }
+    }
+
+    public final String toString() {
+        return this.a + "/" + this.b;
     }
 }

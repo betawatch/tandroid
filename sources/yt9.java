@@ -1,91 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
+import android.os.SystemClock;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class yt9 extends Drawable {
-    public final RectF a = new RectF();
-    public final Paint b;
-    public final TextPaint c;
-    public int d;
-    public String e;
-    public final int f;
-    public int g;
-    public final short h;
+public final class yt9 implements VideoSink {
+    public volatile vg8 a;
+    public volatile jpc b;
+    public volatile int c;
+    public volatile int d;
+    public volatile long e;
+    public final j89 f = new j89(this, 24);
+    public final /* synthetic */ bu9 h;
 
-    public yt9(int i) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.g = jn7.d4;
-        this.h = (short) 255;
-        this.f = i;
-        uh9.p(textPaint, hl.L(11.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.L(1.0f));
-        this.e = i != 0 ? i != 2 ? ob6.M0(2131750808, null) : ob6.M0(2131745000, null) : ob6.M0(2131745590, null);
-        this.d = (int) Math.ceil(textPaint.measureText(r4));
+    public yt9(bu9 bu9Var) {
+        this.h = bu9Var;
     }
 
-    public final void a() {
-        int i = this.f;
-        String M0 = i != 0 ? i != 2 ? ob6.M0(2131750808, null) : ob6.M0(2131745000, null) : ob6.M0(2131745590, null);
-        if (M0.equals(this.e)) {
-            return;
+    public final boolean a(long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        return this.e < j ? elapsedRealtime - j < 700 : elapsedRealtime - this.e < 5000;
+    }
+
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = elapsedRealtime - this.e > 5000;
+        this.e = elapsedRealtime;
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
+            this.c = rotatedWidth;
+            this.d = rotatedHeight;
+            hm.c3(this.f);
         }
-        this.e = M0;
-        this.d = (int) Math.ceil(this.c.measureText(M0));
-    }
-
-    public final void b(int i) {
-        this.c.setColor(i);
-        this.b.setColor(i);
-        this.g = Color.alpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.a;
-        rectF.set(bounds);
-        canvas.drawRoundRect(rectF, hl.L(2.0f), hl.L(2.0f), this.b);
-        canvas.drawText(this.e, rectF.left + hl.L(5.0f), rectF.top + hl.L(12.0f), this.c);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return hl.L(16.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return hl.L(10.0f) + this.d;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        if (this.h != i) {
-            int i2 = (int) ((i / 255.0f) * this.g);
-            this.b.setAlpha(i2);
-            this.c.setAlpha(i2);
+        vg8 vg8Var = this.a;
+        jpc jpcVar = this.b;
+        if (vg8Var != null) {
+            vg8Var.onFrame(videoFrame);
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+        if (jpcVar != null) {
+            jpcVar.onFrame(videoFrame);
+        }
     }
 }

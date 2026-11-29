@@ -1,47 +1,49 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class fed extends c4 {
-    public static final Parcelable.Creator<fed> CREATOR = new ced((byte) 3);
-    public final float a;
-    public final float b;
-    public final float c;
+public final class fed implements ifd {
+    public final byte a;
 
-    public fed(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+    /* JADX WARN: Multi-variable type inference failed */
+    public fed(int i) {
+        this.a = i;
     }
 
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return ifd.class;
+    }
+
+    @Override // java.lang.annotation.Annotation
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof fed)) {
+        if (!(obj instanceof ifd)) {
             return false;
         }
-        fed fedVar = (fed) obj;
-        return this.a == fedVar.a && this.b == fedVar.b && this.c == fedVar.c;
+        ifd ifdVar = (ifd) obj;
+        return this.a == ifdVar.zza() && afd.a.equals(ifdVar.zzb());
     }
 
+    @Override // java.lang.annotation.Annotation
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
+        return (this.a ^ 14552422) + (afd.a.hashCode() ^ 2041407134);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 2, 4);
-        parcel.writeFloat(this.a);
-        bye.q(parcel, 3, 4);
-        parcel.writeFloat(this.b);
-        bye.q(parcel, 4, 4);
-        parcel.writeFloat(this.c);
-        bye.s(parcel, r);
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + afd.a + ')';
+    }
+
+    @Override // ifd
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // ifd
+    public final afd zzb() {
+        return afd.a;
     }
 }

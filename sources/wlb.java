@@ -1,53 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class wlb extends FrameLayout {
-    public final ImageView a;
-    public final ema b;
-    public final vnb c;
-    public boolean d;
+public final class wlb {
+    public static final wlb e = new wlb(false, new tlb(TLObject.FLAG_31, -2147483647), zlb.U, 0.0f);
+    public final boolean a;
+    public final tlb b;
+    public final llb c;
+    public final float d;
 
-    public wlb(Context context, vnb vnbVar) {
-        super(context);
-        this.c = vnbVar;
-        ema emaVar = new ema(context);
-        this.b = emaVar;
-        yob.W(emaVar, aob.j5, vnbVar);
-        emaVar.setTextSize(16);
-        emaVar.setGravity(19);
-        addView(emaVar, tre.d(-1, 48.0f, 16, 22.0f, 0.0f, 56.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        yob.s(imageView, aob.C6, vnbVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView, tre.d(24, 24.0f, 8388629, 0.0f, 0.0f, 16.0f, 0.0f));
-        int i = aob.h5;
-        int i2 = rnb.a;
-        int w0 = aob.w0(null, i, false);
-        setBackground(rnb.d(w0, rnb.b(w0), new float[0]));
+    public wlb(boolean z, tlb tlbVar, llb llbVar, float f) {
+        this.a = z;
+        this.b = tlbVar;
+        this.c = llbVar;
+        this.d = f;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.d) {
-            vnb vnbVar = this.c;
-            Paint d = vnbVar != null ? vnbVar.d("paintDivider") : null;
-            if (d == null) {
-                d = aob.j0;
-            }
-            canvas.drawLine(hl.L(22.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, d);
+    public final llb a(boolean z) {
+        llb llbVar = zlb.U;
+        llb llbVar2 = this.c;
+        return llbVar2 != llbVar ? llbVar2 : this.d == 0.0f ? z ? zlb.V : zlb.W : zlb.a0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || wlb.class != obj.getClass()) {
+            return false;
+        }
+        wlb wlbVar = (wlb) obj;
+        return this.c.equals(wlbVar.c) && this.b.equals(wlbVar.b);
     }
 
-    public void setDivider(boolean z) {
-        this.d = z;
+    public final int hashCode() {
+        return this.c.hashCode() + (this.b.hashCode() * 31);
     }
 }

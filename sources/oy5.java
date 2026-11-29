@@ -1,32 +1,25 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.Map;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class oy5 extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class oy5 implements et7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wy5 b;
 
-    public /* synthetic */ oy5(wy5 wy5Var, byte b) {
-        this.a = b;
-        this.b = wy5Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        wy5 wy5Var = this.b;
-        switch (b) {
+    @Override // q44
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
             case 0:
-                wy5Var.T1.setTranslationY(0.0f);
-                break;
+                throw new t44("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                ft7 ft7Var = (ft7) obj2;
+                ft7Var.a(fz8.f, entry.getKey());
+                ft7Var.a(fz8.g, entry.getValue());
+                return;
             default:
-                wy5Var.W1 = false;
-                wy5Var.T1.setTranslationY(0.0f);
-                wy5Var.j0();
-                break;
+                throw new t44("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
         }
     }
 }

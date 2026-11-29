@@ -1,39 +1,36 @@
 // default package
 
-import java.io.Serializable;
-import java.util.AbstractSequentialList;
-import java.util.List;
-import java.util.ListIterator;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class h86 extends AbstractSequentialList implements Serializable {
-    public final List a;
-    public final es4 b;
+public final class h86 {
+    public StringBuilder d;
+    public String e;
+    public String f;
+    public char g;
+    public StringBuilder h;
+    public int a = 1;
+    public final StringBuilder b = new StringBuilder();
+    public final ArrayList c = new ArrayList();
+    public boolean i = false;
 
-    public h86(List list, es4 es4Var) {
-        list.getClass();
-        this.a = list;
-        this.b = es4Var;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
-    }
-
-    @Override // java.util.AbstractSequentialList, java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        return new f86(this, this.a.listIterator(i), (byte) 1);
-    }
-
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
+    public final void a() {
+        if (this.i) {
+            String a = z54.a(this.f);
+            StringBuilder sb = this.h;
+            String a2 = sb != null ? z54.a(sb.toString()) : null;
+            String str = this.e;
+            g86 g86Var = new g86();
+            g86Var.g = str;
+            g86Var.h = a;
+            g86Var.i = a2;
+            this.c.add(g86Var);
+            this.d = null;
+            this.i = false;
+            this.e = null;
+            this.f = null;
+            this.h = null;
+        }
     }
 }

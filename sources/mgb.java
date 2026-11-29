@@ -1,31 +1,39 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.Switch;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class mgb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Switch b;
-
-    public /* synthetic */ mgb(Switch r1, byte b) {
-        this.a = b;
-        this.b = r1;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class mgb extends lgb {
+    public static String c(String str, String str2, String str3) {
+        str.getClass();
+        str3.getClass();
+        int e = egb.e(0, str, str2, false);
+        if (e < 0) {
+            return str;
+        }
+        int length = str2.length();
+        int i = length >= 1 ? length : 1;
+        int length2 = str3.length() + (str.length() - length);
+        if (length2 < 0) {
+            throw new OutOfMemoryError();
+        }
+        StringBuilder sb = new StringBuilder(length2);
+        int i2 = 0;
+        do {
+            sb.append((CharSequence) str, i2, e);
+            sb.append(str3);
+            i2 = e + length;
+            if (e >= str.length()) {
+                break;
+            }
+            e = egb.e(e + i, str, str2, false);
+        } while (e > 0);
+        sb.append((CharSequence) str, i2, str.length());
+        return sb.toString();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Switch r1 = this.b;
-        switch (b) {
-            case 0:
-                r1.d = null;
-                break;
-            default:
-                r1.e = null;
-                break;
-        }
+    public static boolean d(String str, String str2) {
+        str.getClass();
+        str2.getClass();
+        return str.startsWith(str2);
     }
 }

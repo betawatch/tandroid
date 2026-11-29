@@ -1,26 +1,38 @@
 // default package
 
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class g60 implements zq7 {
+public final class g60 implements et7 {
     public static final g60 a = new g60();
-    public static final sa4 b = sa4.c(TeXSymbolParser.TYPE_ATTR);
-    public static final sa4 c = sa4.c("reason");
-    public static final sa4 d = sa4.c("frames");
-    public static final sa4 e = sa4.c("causedBy");
-    public static final sa4 f = sa4.c("overflowCount");
+    public static final vb4 b = vb4.c("sdkVersion");
+    public static final vb4 c = vb4.c("model");
+    public static final vb4 d = vb4.c("hardware");
+    public static final vb4 e = vb4.c("device");
+    public static final vb4 f = vb4.c("product");
+    public static final vb4 g = vb4.c("osBuild");
+    public static final vb4 h = vb4.c("manufacturer");
+    public static final vb4 i = vb4.c("fingerprint");
+    public static final vb4 j = vb4.c("locale");
+    public static final vb4 k = vb4.c("country");
+    public static final vb4 l = vb4.c("mccMnc");
+    public static final vb4 m = vb4.c("applicationBuild");
 
-    @Override // l34
+    @Override // q44
     public final void a(Object obj, Object obj2) {
-        mz2 mz2Var = (mz2) obj;
-        ar7 ar7Var = (ar7) obj2;
-        ar7Var.a(b, ((y80) mz2Var).a);
-        y80 y80Var = (y80) mz2Var;
-        ar7Var.a(c, y80Var.b);
-        ar7Var.a(d, y80Var.c);
-        ar7Var.a(e, y80Var.d);
-        ar7Var.e(f, y80Var.e);
+        cl clVar = (cl) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, ((w80) clVar).a);
+        w80 w80Var = (w80) clVar;
+        ft7Var.a(c, w80Var.b);
+        ft7Var.a(d, w80Var.c);
+        ft7Var.a(e, w80Var.d);
+        ft7Var.a(f, w80Var.e);
+        ft7Var.a(g, w80Var.f);
+        ft7Var.a(h, w80Var.g);
+        ft7Var.a(i, w80Var.h);
+        ft7Var.a(j, w80Var.i);
+        ft7Var.a(k, w80Var.j);
+        ft7Var.a(l, w80Var.k);
+        ft7Var.a(m, w80Var.l);
     }
 }

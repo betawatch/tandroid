@@ -1,34 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class b90 {
-    public long a;
+    public String a;
     public String b;
-    public String c;
-    public long d;
-    public int e;
-    public byte f;
+    public int c;
+    public String d;
+    public String e;
+    public String f;
+    public String g;
+    public String h;
+    public String i;
+    public n90 j;
+    public i90 k;
+    public f90 l;
+    public byte m;
 
     public final c90 a() {
-        String str;
-        if (this.f == 7 && (str = this.b) != null) {
-            return new c90(str, this.e, this.c, this.a, this.d);
+        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
+            return new c90(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
         }
         StringBuilder sb = new StringBuilder();
-        if ((this.f & 1) == 0) {
-            sb.append(" pc");
+        if (this.a == null) {
+            sb.append(" sdkVersion");
         }
         if (this.b == null) {
-            sb.append(" symbol");
+            sb.append(" gmpAppId");
         }
-        if ((this.f & 2) == 0) {
-            sb.append(" offset");
+        if ((this.m & 1) == 0) {
+            sb.append(" platform");
         }
-        if ((this.f & 4) == 0) {
-            sb.append(" importance");
+        if (this.d == null) {
+            sb.append(" installationUuid");
         }
-        grb.i(bs2.o("Missing required properties:", sb));
+        if (this.h == null) {
+            sb.append(" buildVersion");
+        }
+        if (this.i == null) {
+            sb.append(" displayVersion");
+        }
+        okb.g(ht2.o("Missing required properties:", sb));
         return null;
     }
 }

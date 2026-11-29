@@ -1,23 +1,29 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class ose {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        awd.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(ype.d(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+public enum ose implements yed {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF23(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF31(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF39(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF47(5);
+
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    ose(int i) {
+        this.a = i;
     }
 
-    public static AbstractList b(List list, es4 es4Var) {
-        return list instanceof RandomAccess ? new g86(list, es4Var) : new h86(list, es4Var);
+    @Override // yed
+    public final int zza() {
+        return this.a;
     }
 }

@@ -1,95 +1,19 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class wbe extends g9e {
-    public static final Object[] F;
-    public static final wbe G;
-    public final transient int E;
-    public final transient Object[] s;
-    public final transient int w;
-    public final transient Object[] x;
-    public final transient int y;
+public final class wbe implements et7 {
+    public static final wbe a = new wbe();
 
     static {
-        Object[] objArr = new Object[0];
-        F = objArr;
-        G = new wbe(0, 0, 0, objArr, objArr);
+        yqb.y(yqb.o(kgd.class, new dfd(1)));
     }
 
-    public wbe(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        super((byte) 5);
-        this.s = objArr;
-        this.w = i;
-        this.x = objArr2;
-        this.y = i2;
-        this.E = i3;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
         if (obj != null) {
-            Object[] objArr = this.x;
-            if (objArr.length != 0) {
-                int a = o6f.a(obj.hashCode());
-                while (true) {
-                    int i = a & this.y;
-                    Object obj2 = objArr[i];
-                    if (obj2 == null) {
-                        return false;
-                    }
-                    if (obj2.equals(obj)) {
-                        return true;
-                    }
-                    a = i + 1;
-                }
-            }
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    @Override // g9e, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.w;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        k8e k8eVar = this.n;
-        if (k8eVar == null) {
-            k8eVar = k8e.z(this.E, this.s);
-            this.n = k8eVar;
-        }
-        return k8eVar.listIterator(0);
-    }
-
-    @Override // b4d
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.s;
-        int i = this.E;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // b4d
-    public final int q() {
-        return this.E;
-    }
-
-    @Override // b4d
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.E;
-    }
-
-    @Override // b4d
-    public final Object[] x() {
-        return this.s;
+        throw null;
     }
 }

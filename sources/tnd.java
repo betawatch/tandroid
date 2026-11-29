@@ -1,49 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
 /* loaded from: classes.dex */
-public final class tnd implements bpd {
-    public final byte a;
+public abstract class tnd {
+    public static final jnd a = new jnd();
+    public static final jnd b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public tnd(int i) {
-        this.a = i;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return bpd.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    static {
+        jnd jndVar = null;
+        try {
+            jndVar = (jnd) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        if (!(obj instanceof bpd)) {
-            return false;
-        }
-        bpd bpdVar = (bpd) obj;
-        return this.a == bpdVar.zza() && vod.a.equals(bpdVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (vod.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + vod.a + ')';
-    }
-
-    @Override // bpd
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // bpd
-    public final vod zzb() {
-        return vod.a;
+        b = jndVar;
     }
 }

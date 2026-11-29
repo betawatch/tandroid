@@ -1,55 +1,147 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.webrtc.EglBase;
-import org.webrtc.EglRenderer;
-import org.webrtc.GlRectDrawer;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class ke8 implements VideoSink {
-    public final EglRenderer a;
-    public SurfaceTexture b;
-    public boolean c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ke8 extends mic {
+    public final /* synthetic */ byte n0;
+    public final /* synthetic */ kp7 o0;
 
-    public ke8(ne8 ne8Var) {
-        EglRenderer eglRenderer = new EglRenderer("pip-egl");
-        this.a = eglRenderer;
-        eglRenderer.init(VideoCapturerDevice.getEglBase().getEglBaseContext(), EglBase.CONFIG_PLAIN, new GlRectDrawer());
-        ne8Var.setSurfaceTextureListener(new wr5(this, (byte) 1));
-        SurfaceTexture surfaceTexture = ne8Var.getSurfaceTexture();
-        if (surfaceTexture == null || ne8Var.a == null) {
-            return;
-        }
-        int width = ne8Var.getWidth();
-        int height = ne8Var.getHeight();
-        if (this.c || this.b == surfaceTexture) {
-            return;
-        }
-        this.b = surfaceTexture;
-        if (width > 0 && height > 0) {
-            eglRenderer.setLayoutAspectRatio(width / height);
-        }
-        eglRenderer.createEglSurface(surfaceTexture);
+    public /* synthetic */ ke8(kp7 kp7Var, byte b) {
+        this.n0 = b;
+        this.o0 = kp7Var;
     }
 
-    public final void a() {
-        if (this.c) {
-            return;
+    @Override // mic
+    public final void f0() {
+        byte b = this.n0;
+        kp7 kp7Var = this.o0;
+        switch (b) {
+            case 0:
+                super.f0();
+                PhotoViewer photoViewer = (PhotoViewer) kp7Var;
+                if (photoViewer.t4 == 0) {
+                    photoViewer.q1(false);
+                }
+                if (!photoViewer.U8) {
+                    gp.F(S());
+                    gp.z(false);
+                    break;
+                }
+                break;
+            default:
+                super.f0();
+                ((SecretMediaViewer) kp7Var).V.a(false, true);
+                break;
         }
-        this.c = true;
-        this.a.release();
-        this.b = null;
     }
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        if (this.c) {
-            return;
+    @Override // mic
+    public final void g0() {
+        byte b = this.n0;
+        kp7 kp7Var = this.o0;
+        switch (b) {
+            case 0:
+                super.g0();
+                PhotoViewer photoViewer = (PhotoViewer) kp7Var;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                photoViewer.q1(true);
+                if (!photoViewer.U8) {
+                    gp.F(S());
+                    gp.z(true);
+                    break;
+                }
+                break;
+            default:
+                super.g0();
+                ((SecretMediaViewer) kp7Var).V.a(true, true);
+                break;
         }
-        this.a.onFrame(videoFrame);
+    }
+
+    @Override // mic
+    public final void o0(long j) {
+        switch (this.n0) {
+            case 0:
+                p0(j, false);
+                PhotoViewer photoViewer = (PhotoViewer) this.o0;
+                if (photoViewer.s1) {
+                    photoViewer.B1(j);
+                }
+                if (!photoViewer.U8) {
+                    gp.F(j);
+                    break;
+                }
+                break;
+            default:
+                super.o0(j);
+                break;
+        }
+    }
+
+    @Override // mic, mi8
+    public final void onRenderedFirstFrame() {
+        zh8 f;
+        switch (this.n0) {
+            case 0:
+                super.onRenderedFirstFrame();
+                PhotoViewer photoViewer = (PhotoViewer) this.o0;
+                boolean z = true;
+                photoViewer.S = true;
+                if (photoViewer.E2) {
+                    photoViewer.f0.invalidate();
+                }
+                photoViewer.N2();
+                if (!gp.w() && !photoViewer.r) {
+                    z = false;
+                }
+                s0(z);
+                if (!photoViewer.U8) {
+                    gp.F(S());
+                    v74 v74Var = this.d;
+                    float f2 = 1.0f;
+                    if (v74Var != null && (f = v74Var.f()) != null) {
+                        f2 = f.a;
+                    }
+                    gp.B(f2);
+                    break;
+                }
+                break;
+            default:
+                super.onRenderedFirstFrame();
+                break;
+        }
+    }
+
+    @Override // mic
+    public final void t0(boolean z) {
+        switch (this.n0) {
+            case 1:
+                super.t0(z);
+                ((SecretMediaViewer) this.o0).V.a(z, true);
+                break;
+            default:
+                super.t0(z);
+                break;
+        }
+    }
+
+    @Override // mic
+    public final void u0(float f) {
+        switch (this.n0) {
+            case 0:
+                super.u0(f);
+                if (!((PhotoViewer) this.o0).U8) {
+                    gp.B(f);
+                    break;
+                }
+                break;
+            default:
+                super.u0(f);
+                break;
+        }
     }
 }

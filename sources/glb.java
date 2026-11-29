@@ -1,25 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final class glb {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
+    public static final glb a;
+    public static final glb b;
+    public static final glb c;
+    public static final /* synthetic */ glb[] d;
 
     static {
-        String str = gcc.a;
-        d = "0";
-        e = "1";
-        f = "2";
+        glb glbVar = new glb("LEFT", 0);
+        a = glbVar;
+        glb glbVar2 = new glb("CENTER", 1);
+        b = glbVar2;
+        glb glbVar3 = new glb("RIGHT", 2);
+        c = glbVar3;
+        d = new glb[]{glbVar, glbVar2, glbVar3};
     }
 
-    public glb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public static glb valueOf(String str) {
+        return (glb) Enum.valueOf(glb.class, str);
+    }
+
+    public static glb[] values() {
+        return (glb[]) d.clone();
     }
 }

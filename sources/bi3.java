@@ -1,71 +1,30 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class bi3 extends ChatActivityEnterView {
-    public final /* synthetic */ uj3 Y7;
+public final /* synthetic */ class bi3 implements rfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bl3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bi3(uj3 uj3Var, Activity activity, nj3 nj3Var) {
-        super(activity, nj3Var, null, false, null);
-        this.Y7 = uj3Var;
+    public /* synthetic */ bi3(bl3 bl3Var, byte b) {
+        this.a = b;
+        this.b = bl3Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int i;
-        if (motionEvent.getAction() == 0) {
-            uj3 uj3Var = this.Y7;
-            Activity parentActivity = uj3Var.getParentActivity();
-            i = ((e) uj3Var).classGuid;
-            hl.V2(parentActivity, i);
+    @Override // rfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        bl3 bl3Var = this.b;
+        switch (b) {
+            case 0:
+                bl3Var.Q1 = (Long) obj;
+                bl3Var.q5();
+                break;
+            default:
+                bl3Var.q4((TL_account.TL_birthday) obj);
+                break;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void f1(float f) {
-        uj3 uj3Var = this.Y7;
-        uj3Var.A1.setInputBubbleHeight(f);
-        uj3Var.O2();
-        uj3Var.P2();
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final int getMessagesCount() {
-        uj3 uj3Var = this.Y7;
-        int i = uj3Var.U0;
-        bi3 bi3Var = uj3Var.D1;
-        return Math.max(1, i + (!TextUtils.isEmpty(bi3Var == null ? "" : bi3Var.getFieldText()) ? 1 : 0));
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final long getStarsPrice() {
-        uj3 uj3Var = this.Y7;
-        ArrayList arrayList = uj3Var.K2;
-        if (arrayList == null) {
-            return 0L;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        long j = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            long longValue = ((Long) obj).longValue();
-            long M1 = uj3Var.getMessagesController().M1(longValue);
-            if (M1 <= 0 && longValue > 0) {
-                M1 = wf3.j(uj3Var.getMessagesController().P2(longValue));
-            }
-            j += M1;
-        }
-        return j;
     }
 }

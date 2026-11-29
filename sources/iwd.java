@@ -1,50 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class iwd extends dwd {
-    public static final iwd e = new iwd(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class iwd extends ConnectivityManager.NetworkCallback {
+    public final /* synthetic */ pwd a;
 
-    public iwd(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public iwd(pwd pwdVar) {
+        this.a = pwdVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        a6f.a(i, this.d);
-        Object obj = this.c[i];
-        obj.getClass();
-        return obj;
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
+        this.a.a(network, linkProperties);
     }
 
-    @Override // dwd, qvd
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onLost(Network network) {
+        pwd pwdVar = this.a;
+        synchronized (pwdVar.h) {
+            if (pwdVar.d == null || pwdVar.e == null) {
+                return;
+            }
+            pwd.j.b("the network is lost", new Object[0]);
+            if (pwdVar.e.remove(network)) {
+                pwdVar.d.remove(network);
+            }
+            pwdVar.b();
+        }
     }
 
-    @Override // qvd
-    public final int i() {
-        return this.d;
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onUnavailable() {
+        pwd pwdVar = this.a;
+        synchronized (pwdVar.h) {
+            if (pwdVar.d == null || pwdVar.e == null) {
+                return;
+            }
+            pwd.j.b("all networks are unavailable.", new Object[0]);
+            pwdVar.d.clear();
+            pwdVar.e.clear();
+            pwdVar.b();
+        }
     }
 
-    @Override // qvd
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // qvd
-    public final Object[] l() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onAvailable(Network network) {
     }
 }

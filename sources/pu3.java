@@ -1,63 +1,51 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class pu3 extends iu5 {
-    public boolean e;
-    public final /* synthetic */ ru3 f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class pu3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public pu3(ru3 ru3Var) {
-        this.f = ru3Var;
+    public /* synthetic */ pu3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // iu5
-    public final void a(RecyclerView recyclerView, f89 f89Var) {
-        super.a(recyclerView, f89Var);
-        f89Var.a.setPressed(false);
-    }
-
-    @Override // iu5
-    public final boolean o(RecyclerView recyclerView, f89 f89Var, f89 f89Var2) {
-        if (f89Var.f != f89Var2.f) {
-            return false;
-        }
-        int b = f89Var.b();
-        int b2 = f89Var2.b();
-        ru3 ru3Var = this.f;
-        ou3 ou3Var = ru3Var.a;
-        ru3 ru3Var2 = ou3Var.f;
-        int i = ru3Var2.n;
-        ArrayList arrayList = ru3Var2.e;
-        int i2 = b - i;
-        int i3 = b2 - i;
-        int i4 = ru3Var2.r - i;
-        if (i2 >= 0 && i3 >= 0 && i2 < i4 && i3 < i4) {
-            Long l = (Long) arrayList.get(i2);
-            arrayList.set(i2, (Long) arrayList.get(i3));
-            arrayList.set(i3, l);
-            ou3Var.j(b, b2);
-            ((bd5) f89Var.a).setDrawDivider(b2 != ru3Var.r - 1);
-            ((bd5) f89Var2.a).setDrawDivider(b != ru3Var.r - 1);
-            this.e = true;
-        }
-        return true;
-    }
-
-    @Override // iu5
-    public final void q(f89 f89Var, int i) {
-        ru3 ru3Var = this.f;
-        if (i != 0) {
-            ru3Var.b.K0(false);
-            f89Var.a.setPressed(true);
-        } else if (this.e) {
-            qu3 qu3Var = ru3Var.f;
-            if (qu3Var != null) {
-                qu3Var.a();
-            }
-            this.e = false;
+    public final void a(int i, boolean z) {
+        wa waVar;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ((ru3) obj).b;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj2 = arrayList.get(i2);
+                    i2++;
+                    ((pu3) obj2).a(i, z);
+                }
+                break;
+            case 1:
+                o05 o05Var = (o05) obj;
+                o05Var.h++;
+                o05Var.j += z ? 1 : -1;
+                break;
+            case 2:
+                ((Runnable) obj).run();
+                break;
+            default:
+                ytc ytcVar = (ytc) obj;
+                mpa mpaVar = ytcVar.w;
+                if ((i == 1 || i == 3) && (waVar = ytcVar.a) != null) {
+                    ytcVar.s = z;
+                    waVar.removeCallbacks(mpaVar);
+                    mpaVar.run();
+                    break;
+                }
+                break;
         }
     }
 }

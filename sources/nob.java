@@ -1,40 +1,70 @@
 // default package
 
-import android.content.Context;
-import java.util.HashSet;
-import org.telegram.ui.d0;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class nob extends cz0 implements snb {
-    public int e;
-    public final /* synthetic */ d0 f;
+public final class nob extends ReplacementSpan {
+    public ImageReceiver a;
+    public int b;
+    public int c;
+    public final boolean d;
+    public final int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nob(d0 d0Var, Context context) {
-        super(context);
-        this.f = d0Var;
+    public nob(View view, Bitmap bitmap, int i, int i2, int i3, int i4) {
+        this.b = i;
+        this.c = i2;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.K0 = true;
+        imageReceiver.f0(bitmap);
+        imageReceiver.p1 = new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN);
+        this.e = i4;
+        this.d = true;
     }
 
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aob.Mj));
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6 = this.b;
+        int i7 = this.c;
+        ImageReceiver imageReceiver = this.a;
+        canvas.save();
+        if (this.d) {
+            imageReceiver.i0((int) f, i4 - (i7 - this.e), i6, i7);
+        } else {
+            imageReceiver.i0((int) f, um8.g(ow6.x(4.0f, i5, i3), i7, 2, i3), i6, i7);
+        }
+        imageReceiver.h(canvas, null);
+        canvas.restore();
     }
 
-    @Override // snb
-    public final void updateColors() {
-        bz0 bz0Var = this.d;
-        if (bz0Var != null) {
-            try {
-                int w0 = aob.w0(null, aob.Mj, false);
-                if (w0 != this.e) {
-                    this.e = w0;
-                    bz0Var.setOuterColor(w0);
-                    bz0Var.invalidate();
-                }
-            } catch (Exception e) {
-                cc4.g(e, true);
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        int i3 = this.c;
+        if (fontMetricsInt != null) {
+            if (this.d) {
+                int i4 = this.e;
+                int i5 = -(i3 - i4);
+                fontMetricsInt.ascent = i5;
+                fontMetricsInt.top = i5;
+                fontMetricsInt.descent = i4;
+                fontMetricsInt.bottom = i4;
+            } else {
+                int L = ((-i3) / 2) - hm.L(4.0f);
+                fontMetricsInt.ascent = L;
+                fontMetricsInt.top = L;
+                int L2 = (i3 - (i3 / 2)) - hm.L(4.0f);
+                fontMetricsInt.descent = L2;
+                fontMetricsInt.bottom = L2;
             }
         }
+        return this.b;
     }
 }

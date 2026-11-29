@@ -1,150 +1,115 @@
 // default package
 
-import android.content.Context;
-import android.text.InputFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.io.EOFException;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class pt7 extends nx0 {
-    public final long l1;
-    public final long m1;
-    public final EditTextBoldCursor n1;
-    public final TextView o1;
-    public final TextView p1;
-    public final c51 q1;
-    public final TextView r1;
-    public long s1;
-    public int t1;
-    public boolean u1;
-    public long v1;
-    public boolean w1;
-    public boolean x1;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class pt7 {
+    public short a;
+    public long b;
+    public short c;
+    public int d;
+    public int e;
+    public final int[] f = new int[op7.d4];
+    public final n08 g = new n08(op7.d4);
 
-    public pt7(int i, vnb vnbVar, pcc pccVar, Context context) {
-        super(1, vnbVar, context, true);
-        this.a = i;
-        hr hrVar = uc7.s1(i).l4;
-        this.l1 = Math.max(hrVar.q.f(), 10000000L);
-        long f = hrVar.r.f();
-        this.m1 = f;
-        this.Q0 = true;
-        this.E = true;
-        int i2 = aob.a7;
-        t0(i2);
-        L(i2);
-        this.b0 = i2;
-        LinearLayout j = uh9.j(context, 1);
-        TextView textView = new TextView(context);
-        this.r1 = textView;
-        textView.setText(ob6.M0(2131749477, null));
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(hl.o());
-        textView.setGravity(8388627);
-        yob.X(textView, aob.G6, vnbVar);
-        j.addView(textView, tre.k(22.0f, 0.0f, 22.0f, 4.0f, -1, 52));
-        LinearLayout E0 = ot7.E0(context, vnbVar);
-        j.addView(E0, tre.k(12.0f, 0.0f, 12.0f, 0.0f, -1, -2));
-        TextView textView2 = new TextView(context);
-        textView2.setText(ob6.M0(2131749483, null));
-        textView2.setTextSize(1, 15.0f);
-        textView2.setTypeface(hl.o());
-        yob.X(textView2, aob.L6, vnbVar);
-        E0.addView(textView2, tre.k(18.0f, 15.0f, 18.0f, 0.0f, -1, -2));
-        FrameLayout frameLayout = new FrameLayout(context);
-        E0.addView(frameLayout, tre.k(0.0f, 2.0f, 0.0f, 4.0f, -1, 52));
-        ImageView imageView = new ImageView(context);
-        imageView.setImageResource(R.drawable.mini_gram_72);
-        frameLayout.addView(imageView, tre.d(22, 22.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.n1 = editTextBoldCursor;
-        editTextBoldCursor.setCursorSize(hl.L(22.0f));
-        editTextBoldCursor.setCursorWidth(1.5f);
-        editTextBoldCursor.setImeOptions(268435462);
-        editTextBoldCursor.setTextSize(1, 20.0f);
-        editTextBoldCursor.setMaxLines(1);
-        editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setBackground(null);
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setInputType(8194);
-        editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Long.toString(f / 1000000000).length() + 3)});
-        editTextBoldCursor.setCursorColor(aob.v0(aob.o6, vnbVar));
-        editTextBoldCursor.setHintText("0");
-        editTextBoldCursor.setHintColor(aob.v0(aob.H6, vnbVar));
-        frameLayout.addView(editTextBoldCursor, tre.d(-1, -1.0f, jn7.D1, 50.0f, 0.0f, 120.0f, 0.0f));
-        TextView textView3 = new TextView(context);
-        this.o1 = textView3;
-        textView3.setTextSize(1, 17.0f);
-        textView3.setGravity(21);
-        textView3.setSingleLine(true);
-        yob.X(textView3, aob.y6, vnbVar);
-        TextView l = ik8.l(frameLayout, textView3, tre.d(-2, -1.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f), context);
-        this.p1 = l;
-        l.setTextSize(1, 14.0f);
-        j.addView(l, tre.k(24.0f, 9.0f, 24.0f, 0.0f, -1, -2));
-        c51 i3 = xnb.i(24, vnbVar, context, true);
-        this.q1 = i3;
-        i3.setOnClickListener(new uv5(this, pccVar, (byte) 13));
-        j.addView(i3, tre.k(12.0f, 22.0f, 12.0f, 12.0f, -1, 48));
-        this.O = j;
-        ie0 ie0Var = new ie0(context, i, pj.b, vnbVar);
-        ie0Var.a();
-        iye.a(ie0Var);
-        ie0Var.setOnClickListener(new y00((byte) 11));
-        this.c.addView(ie0Var, tre.d(-2, -2.0f, 49, 0.0f, (hl.m / hl.p) + 8.0f, 0.0f, 0.0f));
-        editTextBoldCursor.addTextChangedListener(new nh6(this, (byte) 4));
-        E0(0L);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v7, types: [int, short] */
+    /* JADX WARN: Type inference failed for: r2v9, types: [int, short] */
+    public final boolean a(kc3 kc3Var, boolean z) {
+        boolean z2;
+        boolean z3;
+        this.a = (short) 0;
+        this.b = 0L;
+        this.c = (short) 0;
+        this.d = 0;
+        this.e = 0;
+        n08 n08Var = this.g;
+        n08Var.K(27);
+        try {
+            z2 = kc3Var.d(n08Var.a, 0, 27, z);
+        } catch (EOFException e) {
+            if (!z) {
+                throw e;
+            }
+            z2 = false;
+        }
+        if (z2 && n08Var.C() == 1332176723) {
+            if (n08Var.A() == 0) {
+                this.a = n08Var.A();
+                this.b = n08Var.p();
+                n08Var.r();
+                n08Var.r();
+                n08Var.r();
+                ?? A = n08Var.A();
+                this.c = A;
+                this.d = A + 27;
+                n08Var.K(A);
+                try {
+                    z3 = kc3Var.d(n08Var.a, 0, this.c, z);
+                } catch (EOFException e2) {
+                    if (!z) {
+                        throw e2;
+                    }
+                    z3 = false;
+                }
+                if (z3) {
+                    for (int i = 0; i < this.c; i++) {
+                        int A2 = n08Var.A();
+                        this.f[i] = A2;
+                        this.e += A2;
+                    }
+                    return true;
+                }
+            } else if (!z) {
+                throw q08.d("unsupported bit stream revision");
+            }
+        }
+        return false;
     }
 
-    public final void E0(long j) {
-        int i;
-        pj pjVar = pj.b;
-        this.s1 = j;
-        boolean z = false;
-        this.t1 = 0;
-        if (j > this.m1) {
-            this.t1 = 2;
-            i = 2;
-        } else {
-            i = 0;
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0046, code lost:
+    
+        if (r10 == (-1)) goto L24;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x004c, code lost:
+    
+        if (r9.d >= r10) goto L33;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x0055, code lost:
+    
+        return false;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0053, code lost:
+    
+        if (r9.l(1) != (-1)) goto L35;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(kc3 kc3Var, long j) {
+        boolean z;
+        kze.f(kc3Var.d == kc3Var.e());
+        n08 n08Var = this.g;
+        n08Var.K(4);
+        while (true) {
+            if (j != -1 && kc3Var.d + 4 >= j) {
+                break;
+            }
+            try {
+                z = kc3Var.d(n08Var.a, 0, 4, true);
+            } catch (EOFException unused) {
+                z = false;
+            }
+            if (!z) {
+                break;
+            }
+            n08Var.N(0);
+            if (n08Var.C() == 1332176723) {
+                kc3Var.f = 0;
+                return true;
+            }
+            kc3Var.m(1, false);
         }
-        if (j > 0 && j < this.l1) {
-            i |= 1;
-            this.t1 = i;
-        }
-        yob.X(this.n1, i == 0 ? aob.G6 : aob.q7, this.J0);
-        double d = (j / 1.0E9d) * uc7.s1(this.a).l4.k.i;
-        TextView textView = this.o1;
-        di0.h();
-        textView.setText(di0.f("USD", 2, (long) (d * 100.0d), false));
-        int i2 = this.t1;
-        int i3 = i2 & 2;
-        TextView textView2 = this.p1;
-        if (i3 != 0) {
-            uh9.r(null, null, 2131749482, new Object[]{oj.j(this.m1, pjVar).d()}, textView2);
-        } else if ((i2 & 1) != 0) {
-            uh9.r(null, null, 2131749481, new Object[]{oj.j(this.l1, pjVar).d()}, textView2);
-        } else {
-            textView2.setText(ob6.M0((this.u1 || this.x1) ? 2131749487 : 2131749488, null));
-        }
-        yob.X(this.p1, this.t1 == 0 ? aob.y6 : aob.q7, this.J0);
-        this.q1.i(ob6.a0(null, null, this.u1 ? 2131749615 : 2131749484, oj.j(j, pjVar).b()), true, true);
-        if (j > 0 && this.t1 == 0 && (!this.u1 || j != this.v1)) {
-            z = true;
-        }
-        this.q1.setEnabled(z);
-        this.q1.setClickable(z);
-        ik8.s(this.q1.animate(), z ? 1.0f : 0.6f, 180L);
-    }
-
-    @Override // nx0, android.app.Dialog
-    public final void show() {
-        super.show();
-        hl.d3(new ge7(this, (byte) 14), 50L);
     }
 }

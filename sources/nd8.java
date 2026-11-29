@@ -1,44 +1,15 @@
 // default package
 
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nd8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pd8 b;
-
-    public /* synthetic */ nd8(pd8 pd8Var, byte b) {
-        this.a = b;
-        this.b = pd8Var;
+public final class nd8 extends if8 {
+    @Override // if8, of8
+    public final boolean Q() {
+        return true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        pd8 pd8Var = this.b;
-        switch (b) {
-            case 0:
-                nc8 nc8Var = pd8Var.a;
-                RadialProgressView radialProgressView = nc8Var.n;
-                b8 b8Var = nc8Var.r;
-                radialProgressView.setVisibility(4);
-                if (nc8Var.G) {
-                    nc8Var.G = false;
-                    nc8Var.setPlaybackSpeed(nc8Var.F);
-                }
-                b8Var.setEnabled(true);
-                b8Var.setAlpha(1.0f);
-                PhotoViewer photoViewer = nc8Var.b;
-                if (photoViewer != null) {
-                    photoViewer.s();
-                    break;
-                }
-                break;
-            default:
-                pd8Var.a.h.setVisibility(4);
-                break;
-        }
+    @Override // if8, of8
+    public final boolean y() {
+        return false;
     }
 }

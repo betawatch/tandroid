@@ -1,61 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ci6 extends xo4 {
-    public final /* synthetic */ byte f;
+import android.view.View;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ci6(asb asbVar, byte b) {
-        super(asbVar);
-        this.f = b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class ci6 implements View.OnAttachStateChangeListener {
+    public boolean b;
+    public final /* synthetic */ di6 d;
+    public long a = System.currentTimeMillis();
+    public final bi6 c = new bi6(this, (byte) 0);
+
+    public ci6(di6 di6Var) {
+        this.d = di6Var;
     }
 
-    @Override // xo4, asb
-    public final int e(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                asb asbVar = this.e;
-                int e = asbVar.e(i, i2, z);
-                return e == -1 ? asbVar.a(z) : e;
-            default:
-                return super.e(i, i2, z);
-        }
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.b = true;
+        view.post(this.c);
     }
 
-    @Override // xo4, asb
-    public final xrb f(int i, xrb xrbVar, boolean z) {
-        switch (this.f) {
-            case 1:
-                super.f(i, xrbVar, z);
-                xrbVar.f = true;
-                return xrbVar;
-            default:
-                return super.f(i, xrbVar, z);
-        }
-    }
-
-    @Override // xo4, asb
-    public final int k(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                asb asbVar = this.e;
-                int k = asbVar.k(i, i2, z);
-                return k == -1 ? asbVar.c(z) : k;
-            default:
-                return super.k(i, i2, z);
-        }
-    }
-
-    @Override // xo4, asb
-    public final zrb m(int i, zrb zrbVar, long j) {
-        switch (this.f) {
-            case 1:
-                super.m(i, zrbVar, j);
-                zrbVar.j = true;
-                return zrbVar;
-            default:
-                return super.m(i, zrbVar, j);
-        }
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.b = false;
+        view.removeCallbacks(this.c);
     }
 }

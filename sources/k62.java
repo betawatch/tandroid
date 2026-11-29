@@ -1,36 +1,174 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class k62 extends yc8 {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ a72 c;
+import android.provider.Settings;
+import android.view.View;
+import android.widget.TextView;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.PhotoViewer;
 
-    public k62(a72 a72Var, int i) {
-        this.c = a72Var;
-        this.b = i;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class k62 extends s62 {
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ ChatAttachAlertPhotoLayout c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, boolean z) {
+        super(chatAttachAlertPhotoLayout);
+        this.c = chatAttachAlertPhotoLayout;
+        this.b = z;
     }
 
-    @Override // yc8, ed8
+    @Override // if8, of8
     public final void C() {
-        if (this.a) {
-            this.c.c0(this.b);
+        boolean z = ChatAttachAlertPhotoLayout.x1;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
+        chatAttachAlertPhotoLayout.q0();
+        chatAttachAlertPhotoLayout.E(ChatAttachAlertPhotoLayout.z1.size());
+    }
+
+    @Override // if8, of8
+    public final void F() {
+        j62 j62Var = this.c.F;
+        int childCount = j62Var.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = j62Var.getChildAt(i);
+            if (childAt instanceof ma8) {
+                ma8 ma8Var = (ma8) childAt;
+                ma8Var.a.getImageReceiver().v0(true, true);
+                ma8Var.g(true);
+            }
         }
     }
 
-    @Override // yc8, ed8
-    public final void I() {
-        this.c.g0(this.b, null);
-    }
-
-    @Override // yc8, ed8
-    public final void W() {
-        this.a = true;
-    }
-
-    @Override // yc8, ed8
-    public final boolean y() {
+    @Override // if8, of8
+    public final boolean J() {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
+        if (!chatAttachAlertPhotoLayout.b.P1) {
+            int i = Settings.System.getInt(chatAttachAlertPhotoLayout.getContext().getContentResolver(), "accelerometer_rotation", 0);
+            if (this.b || i == 1) {
+                return true;
+            }
+        }
         return false;
+    }
+
+    @Override // if8, of8
+    public final void L(int i, qhc qhcVar, boolean z, int i2, int i3, boolean z2) {
+        o22 o22Var = this.c.b;
+        ArrayList arrayList = ChatAttachAlertPhotoLayout.y1;
+        if (arrayList.isEmpty() || o22Var.P1) {
+            return;
+        }
+        if (qhcVar != null && i >= 0 && i < arrayList.size()) {
+            ((lq6) arrayList.get(i)).s = qhcVar;
+        }
+        e eVar = o22Var.Z1;
+        if (!(eVar instanceof zv1) || !((zv1) eVar).x()) {
+            int size = arrayList.size();
+            for (int i4 = 0; i4 < size; i4++) {
+                lq6 lq6Var = (lq6) ChatAttachAlertPhotoLayout.y1.get(i4);
+                if (lq6Var.x <= 0) {
+                    hm.e(lq6Var.I);
+                }
+            }
+        }
+        o22Var.F0();
+        PhotoViewer.r0();
+        PhotoViewer.r0().P = false;
+        PhotoViewer.r0().v2 = false;
+        jk.X(o22Var.G3, o22Var.W0(), o22Var.S0() + ChatAttachAlertPhotoLayout.z1.size(), new e62(this, z2, z, i2));
+    }
+
+    @Override // if8, of8
+    public final boolean T() {
+        return false;
+    }
+
+    @Override // if8, of8
+    public final void e() {
+        boolean z = ChatAttachAlertPhotoLayout.x1;
+        this.c.o0();
+    }
+
+    @Override // if8, of8
+    public final boolean h() {
+        return this.c.b.P3 != 1;
+    }
+
+    @Override // if8, of8
+    public final void j() {
+        boolean z = ChatAttachAlertPhotoLayout.x1;
+    }
+
+    @Override // if8, of8
+    public final hp5 k(int i) {
+        return null;
+    }
+
+    @Override // if8, of8
+    public final void n() {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
+        TextView textView = chatAttachAlertPhotoLayout.q0;
+        chatAttachAlertPhotoLayout.u0 = false;
+        if (ChatAttachAlertPhotoLayout.x1) {
+            o22 o22Var = chatAttachAlertPhotoLayout.b;
+            o22Var.W3.H0(0, true, true, 0, 0, 0L, o22Var.b1(), false, 0L);
+            return;
+        }
+        if (!chatAttachAlertPhotoLayout.c0) {
+            chatAttachAlertPhotoLayout.l0(false);
+        }
+        textView.setVisibility(0);
+        chatAttachAlertPhotoLayout.r.setVisibility(0);
+        textView.setAlpha(1.0f);
+        chatAttachAlertPhotoLayout.C0(false);
+    }
+
+    @Override // if8, of8
+    public final boolean t() {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
+        if (chatAttachAlertPhotoLayout.c0 && chatAttachAlertPhotoLayout.Q != null) {
+            hm.d3(new zo1(this, (byte) 25), 1000L);
+            chatAttachAlertPhotoLayout.m0.b(false, 0.0f);
+            chatAttachAlertPhotoLayout.C0 = 0.0f;
+            chatAttachAlertPhotoLayout.Q.setZoom(0.0f);
+            CameraController.getInstance().startPreview(chatAttachAlertPhotoLayout.Q.getCameraSession());
+        }
+        if (chatAttachAlertPhotoLayout.u0) {
+            ArrayList arrayList = ChatAttachAlertPhotoLayout.y1;
+            if (arrayList.size() == 1) {
+                int size = arrayList.size();
+                for (int i = 0; i < size; i++) {
+                    lq6 lq6Var = (lq6) ChatAttachAlertPhotoLayout.y1.get(i);
+                    new File(lq6Var.I).delete();
+                    if (lq6Var.h != null) {
+                        new File(lq6Var.h).delete();
+                    }
+                    if (lq6Var.c != null) {
+                        new File(lq6Var.c).delete();
+                    }
+                }
+                ChatAttachAlertPhotoLayout.y1.clear();
+                ChatAttachAlertPhotoLayout.A1.clear();
+                ChatAttachAlertPhotoLayout.z1.clear();
+                chatAttachAlertPhotoLayout.q0.setVisibility(4);
+                chatAttachAlertPhotoLayout.r.setVisibility(8);
+                chatAttachAlertPhotoLayout.H.f();
+                chatAttachAlertPhotoLayout.w.f();
+                chatAttachAlertPhotoLayout.b.G1(0);
+            }
+        }
+        return true;
+    }
+
+    @Override // if8, of8
+    public final boolean y() {
+        o22 o22Var = this.c.b;
+        return (o22Var.z1 || o22Var.B1) ? false : true;
     }
 }

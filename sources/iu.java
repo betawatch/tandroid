@@ -1,45 +1,71 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.o;
+import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class iu extends v55 {
-    public final /* synthetic */ nu S;
+public final /* synthetic */ class iu implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iu(nu nuVar) {
-        super(true);
-        this.S = nuVar;
+    public /* synthetic */ iu(Object obj, float f, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = f;
     }
 
-    @Override // u55, x46, q79
-    public final boolean x0() {
-        return false;
-    }
-
-    @Override // v55
-    public final boolean z1(int i) {
-        byte b;
-        nu nuVar = this.S;
-        ArrayList<TL_iv.PageBlock> arrayList = nuVar.s.items;
-        TL_iv.PageBlock pageBlock = arrayList.get((arrayList.size() - i) - 1);
-        mu muVar = nuVar.w;
-        j47 j47Var = (j47) muVar.b.get(pageBlock);
-        if (j47Var.a != j47Var.b && (b = j47Var.c) == j47Var.d && b != 0) {
-            int size = muVar.a.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                j47 j47Var2 = (j47) muVar.a.get(i2);
-                if (j47Var2 != j47Var) {
-                    byte b2 = j47Var2.c;
-                    byte b3 = j47Var.c;
-                    if (b2 <= b3 && j47Var2.d >= b3) {
-                        return true;
-                    }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        float f = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((o) obj).i0.N.c(true, f);
+                break;
+            case 1:
+                l21 l21Var = (l21) obj;
+                if (l21Var.a.getTranslationX() == f) {
+                    l21Var.E.b();
+                    break;
                 }
-            }
+                break;
+            case 2:
+                ((HttpGetFileTask) obj).lambda$doInBackground$0(f);
+                break;
+            case 3:
+                pq8 pq8Var = (pq8) obj;
+                jnc jncVar = pq8Var.c;
+                int i = jncVar.x;
+                if (f > 0.0f) {
+                    if (i < 2) {
+                        jncVar.c(i + 1, true);
+                    }
+                } else if (i > 0) {
+                    jncVar.c(i - 1, true);
+                }
+                pq8Var.b = false;
+                break;
+            case 4:
+                wt9 wt9Var = ((lt9) obj).a;
+                if (wt9Var.t0 != f) {
+                    wt9Var.t0 = f;
+                    wt9Var.r();
+                    wt9Var.f.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                ku9 ku9Var = (ku9) obj;
+                ku9Var.i = f;
+                v74 v74Var = ku9Var.f;
+                if (v74Var != null) {
+                    v74Var.R(f);
+                    break;
+                }
+                break;
         }
-        return false;
     }
 }

@@ -1,125 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Timer;
-import org.telegram.messenger.beta.R;
+import android.graphics.Bitmap;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class es5 extends c79 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public Timer f;
-    public boolean h;
-    public final /* synthetic */ hs5 n;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class es5 {
+    public volatile Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public es5(hs5 hs5Var, Context context) {
-        this.n = hs5Var;
-        this.c = context;
+    public es5(int i, Bitmap bitmap) {
+        hze.h(bitmap);
+        this.a = bitmap;
+        this.b = bitmap.getWidth();
+        this.c = bitmap.getHeight();
+        boolean z = true;
+        if (i != 0 && i != 90 && i != 180 && i != 270) {
+            z = false;
+        }
+        hze.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
+        this.d = i;
     }
 
-    @Override // j79
-    public final void A(f89 f89Var) {
-        View view = f89Var.a;
-        if (view instanceof mt5) {
-            ((mt5) view).a.getImageReceiver().c();
+    public static es5 a(int i, Bitmap bitmap) {
+        f9f b;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        es5 es5Var = new es5(i, bitmap);
+        int height = bitmap.getHeight();
+        int width = bitmap.getWidth();
+        int allocationByteCount = bitmap.getAllocationByteCount();
+        synchronized (z9f.class) {
+            b = z9f.b(new k8f());
         }
-    }
-
-    @Override // c79
-    public final boolean D(f89 f89Var) {
-        return f89Var.f != 2;
-    }
-
-    public final void E(String str) {
-        byte b = 1;
-        try {
-            Timer timer = this.f;
-            if (timer != null) {
-                timer.cancel();
-            }
-        } catch (Exception e) {
-            cc4.g(e, true);
+        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
+        ute uteVar = ute.b;
+        Task task = b.e;
+        long elapsedRealtime3 = SystemClock.elapsedRealtime();
+        HashMap hashMap = b.i;
+        if (hashMap.get(uteVar) != null && elapsedRealtime3 - ((Long) hashMap.get(uteVar)).longValue() <= 30000) {
+            return es5Var;
         }
-        if (str == null) {
-            this.d.clear();
-            this.e.clear();
-            f();
-        } else {
-            Timer timer2 = new Timer();
-            this.f = timer2;
-            timer2.schedule(new iy2(this, str, b), 200L, 300L);
-        }
-    }
-
-    @Override // j79
-    public final int b() {
-        return this.h ? this.d.size() : this.n.w.size() + 2;
-    }
-
-    @Override // j79
-    public final int d(int i) {
-        if (this.h) {
-            return 0;
-        }
-        if (i == 0) {
-            return 1;
-        }
-        return i == 1 ? 2 : 0;
-    }
-
-    @Override // j79
-    public final void f() {
-        super.f();
-        hs5 hs5Var = this.n;
-        es5 es5Var = hs5Var.s;
-        if (es5Var == null || hs5Var.y) {
-            return;
-        }
-        hs5Var.r.setVisibility(es5Var.b() == 2 ? 0 : 4);
-    }
-
-    @Override // j79
-    public final void t(f89 f89Var, int i) {
-        iv2 iv2Var;
-        CharSequence charSequence;
-        if (f89Var.f == 0) {
-            mt5 mt5Var = (mt5) f89Var.a;
-            boolean z = this.h;
-            hs5 hs5Var = this.n;
-            if (z) {
-                iv2Var = (iv2) this.d.get(i);
-                charSequence = (CharSequence) this.e.get(i);
-            } else {
-                iv2Var = (iv2) hs5Var.w.get(i - 2);
-                charSequence = null;
-            }
-            mt5Var.a(iv2Var, charSequence);
-            boolean containsKey = hs5Var.E.containsKey(iv2Var.b);
-            og2 og2Var = mt5Var.e;
-            if (og2Var != null) {
-                og2Var.a(containsKey, false);
-            }
-        }
-    }
-
-    @Override // j79
-    public final f89 x(ViewGroup viewGroup, int i) {
-        View view;
-        Context context = this.c;
-        if (i == 1) {
-            skb skbVar = new skb(context);
-            int i2 = aob.G6;
-            skbVar.g(i2, i2);
-            skbVar.u(ob6.M0(2131745155, null), "", false, R.drawable.msg_shareout, false);
-            view = skbVar;
-        } else {
-            view = i == 2 ? new sca(context, (uh9) null) : new mt5(context, true);
-        }
-        return new n69(view);
+        hashMap.put(uteVar, Long.valueOf(elapsedRealtime3));
+        je4 je4Var = new je4();
+        je4Var.c = nre.b;
+        je4Var.b = ose.b;
+        je4Var.d = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        je4Var.f = Integer.valueOf(height & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        je4Var.e = Integer.valueOf(width & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        je4Var.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
+        je4Var.g = Integer.valueOf(i & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        xse xseVar = new xse(je4Var);
+        dvd dvdVar = new dvd((byte) 8);
+        dvdVar.d = xseVar;
+        yqb.c(1, new uz1(b, new nmb(dvdVar), task.isSuccessful() ? (String) task.getResult() : s46.c.a(b.g)));
+        return es5Var;
     }
 }

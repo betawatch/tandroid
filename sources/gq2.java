@@ -1,36 +1,48 @@
 // default package
 
-import java.util.UUID;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gq2 implements sr4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gq2 implements ih7, fh7 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ kp7 d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ gq2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ gq2(ie ieVar, e eVar, int i, long j, boolean z) {
+        this.d = ieVar;
+        this.e = eVar;
+        this.a = i;
+        this.b = j;
+        this.c = z;
     }
 
-    @Override // sr4
-    public final Object invoke() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((pq2) obj).reportFullyDrawn();
-                return null;
-            case 1:
-                ((lj4) obj).a.await();
-                return g9c.a;
-            default:
-                ((vcc) obj).getClass();
-                UUID randomUUID = UUID.randomUUID();
-                randomUUID.getClass();
-                String uuid = randomUUID.toString();
-                uuid.getClass();
-                return uuid;
+    @Override // fh7
+    public final void A(boolean z) {
+        bl3 bl3Var = (bl3) this.d;
+        TLRPC.Chat chat = (TLRPC.Chat) this.e;
+        bl3Var.Z3(this.a, this.b, chat, this.c, z);
+    }
+
+    @Override // ih7
+    public final void run(long j) {
+        ie ieVar = (ie) this.d;
+        e eVar = (e) this.e;
+        ieVar.dismiss();
+        if (j == 0) {
+            return;
         }
+        ye7.t1(this.a).a3(-j, this.b, false, this.c, new jz((Object) eVar, j, (byte) 1));
+    }
+
+    public /* synthetic */ gq2(bl3 bl3Var, int i, TLRPC.Chat chat, long j, boolean z) {
+        this.d = bl3Var;
+        this.a = i;
+        this.e = chat;
+        this.b = j;
+        this.c = z;
     }
 }

@@ -1,65 +1,144 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class itb extends wb2 {
-    public final Path Ld;
-    public final Paint Md;
-    public final /* synthetic */ int Nd;
-    public final /* synthetic */ int Od;
-    public final /* synthetic */ int Pd;
-    public final /* synthetic */ ktb Qd;
+public final class itb extends df0 {
+    public Drawable H;
+    public final boolean I;
+    public float J;
+    public float K;
+    public final /* synthetic */ stb L;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public itb(ktb ktbVar, Context context, int i, vnb vnbVar, int i2, int i3, int i4) {
-        super(context, i, false, null, vnbVar);
-        this.Qd = ktbVar;
-        this.Nd = i2;
-        this.Od = i3;
-        this.Pd = i4;
-        this.Ld = new Path();
-        this.Md = new Paint(1);
+    public itb(stb stbVar, Activity activity) {
+        super(activity);
+        this.L = stbVar;
+        this.I = true;
     }
 
-    @Override // wb2
-    public final void j1(Canvas canvas) {
-        this.S4 = 0;
-        this.T4 = this.Q4.size() - 1;
-        super.j1(canvas);
+    @Override // android.view.View
+    public Drawable getBackground() {
+        return this.H;
     }
 
-    @Override // wb2, android.view.View
+    @Override // df0, android.view.View
     public final void onDraw(Canvas canvas) {
-        canvas.save();
-        int e2 = e2(this.Nd);
-        float X1 = X1(e2);
-        float W1 = W1(e2);
-        RectF rectF = hl.P;
-        rectF.set(getPollButtonsLeft(), X1, getPollButtonsRight(), W1);
-        Path path = this.Ld;
-        path.rewind();
-        path.addRoundRect(rectF, hl.L(8.0f), hl.L(8.0f), Path.Direction.CW);
-        Paint paint = this.Md;
-        paint.setColor(0);
-        paint.setShadowLayer(hl.L(2.0f), 0.0f, hl.L(0.66f), aob.p1(this.Qd.y * 0.2f, -16777216));
-        canvas.drawRoundRect(rectF, hl.L(8.0f), hl.L(8.0f), paint);
-        canvas.clipPath(path);
-        d1(canvas);
-        canvas.restore();
+        this.J = 0.0f;
+        this.K = 0.0f;
+        boolean z = this.I;
+        stb stbVar = this.L;
+        if (z) {
+            Drawable drawable = this.H;
+            if ((drawable instanceof ColorDrawable) || (drawable instanceof GradientDrawable) || (drawable instanceof lj7)) {
+                drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+                this.H.draw(canvas);
+            } else if (drawable instanceof BitmapDrawable) {
+                if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
+                    canvas.save();
+                    float f = 2.0f / hm.p;
+                    canvas.scale(f, f);
+                    this.H.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
+                    this.H.draw(canvas);
+                    canvas.restore();
+                } else {
+                    int measuredHeight = getMeasuredHeight();
+                    float max = Math.max(getMeasuredWidth() / this.H.getIntrinsicWidth(), measuredHeight / this.H.getIntrinsicHeight());
+                    int ceil = (int) Math.ceil(this.H.getIntrinsicWidth() * max * stbVar.A1);
+                    int ceil2 = (int) Math.ceil(this.H.getIntrinsicHeight() * max * stbVar.A1);
+                    int measuredWidth = (getMeasuredWidth() - ceil) / 2;
+                    int i = (measuredHeight - ceil2) / 2;
+                    this.K = i;
+                    this.H.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
+                    this.H.draw(canvas);
+                }
+            }
+        }
+        if (stbVar.c2) {
+            if (!stbVar.c.isFinished() && stbVar.c.computeScrollOffset()) {
+                if (stbVar.c.getStartX() < stbVar.Y1 && stbVar.c.getStartX() > 0) {
+                    stbVar.Z1 = stbVar.c.getCurrX();
+                }
+                stbVar.X0();
+                invalidate();
+            }
+            canvas.save();
+            float f2 = -stbVar.Z1;
+            this.J = f2;
+            canvas.translate(f2, 0.0f);
+            super.onDraw(canvas);
+            canvas.restore();
+        } else {
+            super.onDraw(canvas);
+        }
+        if (stbVar.O1) {
+            float f3 = stbVar.p1;
+            if (f3 > 0.0f) {
+                canvas.drawColor(co2.p(-16777216, (int) (f3 * 255.0f * stbVar.q1)));
+            }
+        }
     }
 
-    @Override // wb2, android.view.View
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(this.Od, this.Pd);
+        super.onMeasure(i, i2);
+        stb stbVar = this.L;
+        uyc uycVar = stbVar.x1;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        uycVar.getClass();
+        float a = uyc.a(measuredWidth, measuredHeight);
+        stbVar.A1 = a;
+        if (stbVar.G1) {
+            setScaleX(a);
+            setScaleY(stbVar.A1);
+        }
+        if (stbVar.b == 2) {
+            getMeasuredWidth();
+            getMeasuredHeight();
+        }
+        int measuredWidth2 = getMeasuredWidth() + (getMeasuredHeight() << 16);
+        if (stbVar.d2 != measuredWidth2) {
+            stbVar.c2 = false;
+            if (stbVar.E1 != null) {
+                int measuredHeight2 = (int) ((getMeasuredHeight() / stbVar.E1.getHeight()) * r1.getWidth());
+                if (measuredHeight2 - getMeasuredWidth() > 100) {
+                    stbVar.c2 = true;
+                    stbVar.b2 = (int) ((stbVar.E1.getHeight() / getMeasuredHeight()) * getMeasuredWidth());
+                    float measuredWidth3 = (measuredHeight2 - getMeasuredWidth()) / 2.0f;
+                    stbVar.Z1 = measuredWidth3;
+                    stbVar.a2 = measuredWidth3;
+                    stbVar.Y1 = measuredWidth3 * 2.0f;
+                    u(measuredHeight2, getMeasuredHeight());
+                    this.w = true;
+                    stbVar.X0();
+                }
+            }
+            if (!stbVar.c2) {
+                u(-1, -1);
+                this.w = false;
+            }
+        }
+        stbVar.d2 = measuredWidth2;
     }
 
-    @Override // wb2, android.view.View
-    public final void setPressed(boolean z) {
+    @Override // android.view.View
+    public void setBackground(Drawable drawable) {
+        this.H = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+        }
+    }
+
+    @Override // df0, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.H == drawable || super.verifyDrawable(drawable);
     }
 }

@@ -1,41 +1,18 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.util.AttributeSet;
+import android.os.Parcel;
+import android.os.Parcelable;
 import android.view.View;
-import java.lang.reflect.Constructor;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class dr {
-    public static final Class[] b = {Context.class, AttributeSet.class};
-    public static final int[] c = {R.attr.onClick};
-    public static final int[] d = {R.attr.accessibilityHeading};
-    public static final int[] e = {R.attr.accessibilityPaneTitle};
-    public static final int[] f = {R.attr.screenReaderFocusable};
-    public static final String[] g = {"android.widget.", "android.view.", "android.webkit."};
-    public static final vla h = new vla(0);
-    public final Object[] a = new Object[2];
+public final class dr extends View.BaseSavedState {
+    public static final Parcelable.Creator<dr> CREATOR = new g41((byte) 3);
+    public boolean a;
 
-    public final View a(Context context, String str, String str2) {
-        String concat;
-        vla vlaVar = h;
-        Constructor constructor = (Constructor) vlaVar.get(str);
-        if (constructor == null) {
-            if (str2 != null) {
-                try {
-                    concat = str2.concat(str);
-                } catch (Exception unused) {
-                    return null;
-                }
-            } else {
-                concat = str;
-            }
-            constructor = Class.forName(concat, false, context.getClassLoader()).asSubclass(View.class).getConstructor(b);
-            vlaVar.put(str, constructor);
-        }
-        constructor.setAccessible(true);
-        return (View) constructor.newInstance(this.a);
+    @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeByte(this.a ? (byte) 1 : (byte) 0);
     }
 }

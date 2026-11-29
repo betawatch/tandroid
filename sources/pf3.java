@@ -1,54 +1,95 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class pf3 {
-    public int a;
-    public int b;
-    public pkb c;
-    public int d;
-    public boolean e;
-    public int f;
-    public int g;
+public final /* synthetic */ class pf3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vf3 b;
 
-    public static pf3 b(of3 of3Var, ac7 ac7Var) {
-        pf3 pf3Var = new pf3();
-        pf3Var.a = ac7Var.a;
-        pf3Var.b = ac7Var.m;
-        String str = ac7Var.b;
-        if (str == null) {
-            str = "";
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str.toUpperCase());
-        pkb pkbVar = new pkb(spannableStringBuilder, 10.0f, hl.o());
-        pkbVar.q(of3Var);
-        pf3Var.c = pkbVar;
-        pf3Var.c.p(r47.A5(pv3.m(spannableStringBuilder, pkbVar.a.getFontMetricsInt(), false, null, 0), ac7Var.c, pf3Var.c.a.getFontMetricsInt(), false));
-        pf3Var.c.n(26);
-        int L = hl.L(9.32f);
-        pkb pkbVar2 = pf3Var.c;
-        pf3Var.g = L + ((int) pkbVar2.c);
-        pkbVar2.h();
-        int[] iArr = aob.r8;
-        int i = iArr[ac7Var.m % iArr.length];
-        pf3Var.f = i;
-        pf3Var.e = true;
-        pf3Var.d = aob.w0(null, i, false);
-        return pf3Var;
+    public /* synthetic */ pf3(vf3 vf3Var, byte b) {
+        this.a = b;
+        this.b = vf3Var;
     }
 
-    public final void a(Canvas canvas) {
-        if (this.e) {
-            this.d = aob.w0(null, this.f, false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        Context context;
+        boolean z;
+        CharSequence charSequence;
+        byte b = this.a;
+        vf3 vf3Var = this.b;
+        boolean z2 = false;
+        switch (b) {
+            case 0:
+                vf3Var.e1(false);
+                break;
+            default:
+                Context context2 = vf3Var.getContext();
+                wqb wqbVar = vf3Var.J0;
+                int i = vf3Var.a;
+                long j = vf3Var.l2;
+                ArrayList<Long> arrayList = vf3Var.m2.joined_chat_ids;
+                qf3 qf3Var = new qf3(vf3Var, (byte) 5);
+                Pattern pattern = jk.a;
+                LinearLayout j2 = mk9.j(context2, 1);
+                ie[] ieVarArr = new ie[1];
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wqbVar, context2);
+                String M0 = nd6.M0(2131751892, null);
+                ie ieVar = alertDialog$Builder.a;
+                ieVar.S = M0;
+                ieVar.U = hm.S2(nd6.G(arrayList.size(), "CommunityBanWillRemoveFromChats", fh3.r(i, j)));
+                alertDialog$Builder.j(nd6.M0(2131747526, null), null);
+                alertDialog$Builder.g(nd6.M0(2131752538, null), null);
+                alertDialog$Builder.n(j2);
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Long l = arrayList.get(i2);
+                    i2++;
+                    Long l2 = l;
+                    ie ieVar2 = ieVar;
+                    long longValue = l2.longValue();
+                    TLRPC.Chat N0 = ye7.t1(i).N0(l2);
+                    TLRPC.ChatFull O0 = ye7.t1(i).O0(longValue);
+                    if (N0 == null) {
+                        ieVar = ieVar2;
+                    } else {
+                        d91 d91Var = new d91(wqbVar, context2, z2);
+                        int i3 = size;
+                        ((TextView) d91Var.c).setText(fh3.l(N0));
+                        TextView textView = (TextView) d91Var.d;
+                        if (O0 != null) {
+                            context = context2;
+                            z = false;
+                            charSequence = nd6.G(O0.participants_count, "Members", new Object[0]);
+                        } else {
+                            context = context2;
+                            z = false;
+                            charSequence = null;
+                        }
+                        textView.setText(charSequence);
+                        ((df0) d91Var.b).g(N0, new rc0(N0));
+                        d91Var.setBackground(brb.L0(z));
+                        d91Var.setOnClickListener(new dh(ieVarArr, qf3Var, longValue, (byte) 1));
+                        j2.addView(d91Var, dve.o(-1, -2));
+                        ieVar = ieVar2;
+                        z2 = z;
+                        context2 = context;
+                        size = i3;
+                    }
+                }
+                ie ieVar3 = ieVar;
+                ieVarArr[z2 ? 1 : 0] = ieVar3;
+                ieVar3.show();
+                break;
         }
-        aob.z0.setColor(aob.p1(aob.I.o() ? 0.2f : 0.1f, this.d));
-        RectF rectF = hl.P;
-        rectF.set(0.0f, 0.0f, this.g, hl.L(14.66f));
-        canvas.drawRoundRect(rectF, hl.L(4.0f), hl.L(4.0f), aob.z0);
-        this.c.c(hl.L(4.66f), hl.L(14.66f) / 2.0f, 1.0f, this.d, canvas);
     }
 }

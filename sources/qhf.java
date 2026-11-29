@@ -1,47 +1,44 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class qhf extends dhf implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+public final class qhf extends umf {
+    private static final qhf zzb;
+    private int zzd;
+    private cnf zze;
+    private cnf zzf;
+    private fif zzg;
 
-    public qhf(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    static {
+        qhf qhfVar = new qhf();
+        zzb = qhfVar;
+        umf.e(qhf.class, qhfVar);
     }
 
-    @Override // dhf, java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.j(this);
+    public qhf() {
+        qof qofVar = qof.d;
+        this.zze = qofVar;
+        this.zzf = qofVar;
     }
 
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        uhf uhfVar = new uhf(Executors.callable(runnable, null));
-        return new fhf(uhfVar, this.b.schedule(uhfVar, j, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        phf phfVar = new phf(runnable);
-        return new fhf(phfVar, this.b.scheduleAtFixedRate(phfVar, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        phf phfVar = new phf(runnable);
-        return new fhf(phfVar, this.b.scheduleWithFixedDelay(phfVar, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        uhf uhfVar = new uhf(callable);
-        return new fhf(uhfVar, this.b.schedule(uhfVar, j, timeUnit));
+    @Override // umf
+    public final Object h(int i, umf umfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new rof(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001\u001b\u0002\u001b\u0003ဉ\u0000", new Object[]{"zzd", "zze", oif.class, "zzf", cef.class, "zzg"});
+        }
+        if (i2 == 3) {
+            return new qhf();
+        }
+        if (i2 == 4) {
+            return new vgf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

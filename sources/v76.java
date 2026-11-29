@@ -1,13 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public interface v76 {
-    void C(int i, int i2);
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PasskeysActivity;
 
-    void X(int i, int i2);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v76 implements kfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c86 b;
+    public final /* synthetic */ String c;
 
-    void n(int i, int i2);
+    public /* synthetic */ v76(c86 c86Var, String str, byte b) {
+        this.a = b;
+        this.b = c86Var;
+        this.c = str;
+    }
 
-    void x0(int i, int i2);
+    @Override // kfc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        String str = this.c;
+        c86 c86Var = this.b;
+        switch (b) {
+            case 0:
+                TL_account.Passkeys passkeys = (TL_account.Passkeys) obj;
+                c86Var.c();
+                if (passkeys != null) {
+                    c86Var.u(new PasskeysActivity(passkeys.passkeys), false);
+                    if ("create".equalsIgnoreCase(str)) {
+                        c86Var.x("addPasskeyRow");
+                        break;
+                    }
+                }
+                break;
+            default:
+                n65 n65Var = (n65) obj;
+                String str2 = (String) obj2;
+                c86Var.c();
+                if (n65Var != null) {
+                    e S = LaunchActivity.S();
+                    if (S != null && S.getContext() != null) {
+                        s65.D(S.getContext(), c86Var.b, n65Var, null, S.getResourceProvider(), null, new u76(c86Var, str, (byte) 1));
+                        break;
+                    }
+                } else {
+                    if (str2 == null) {
+                        str2 = nd6.M0(2131742590, null);
+                    }
+                    d41.c0(str2);
+                    break;
+                }
+                break;
+        }
+    }
 }

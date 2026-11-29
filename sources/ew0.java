@@ -1,31 +1,28 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
-import org.telegram.ui.SecretMediaViewer;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ew0 implements View.OnApplyWindowInsetsListener {
+public final /* synthetic */ class ew0 implements rfc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ gv3 b;
 
-    public /* synthetic */ ew0(Object obj, byte b) {
+    public /* synthetic */ ew0(gv3 gv3Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = gv3Var;
     }
 
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+    @Override // rfc
+    public final void a(Object obj) {
         byte b = this.a;
-        Object obj = this.b;
+        gv3 gv3Var = this.b;
         switch (b) {
             case 0:
-                return ((xw0) obj).r(view, windowInsets);
-            case 1:
-                return ((nx0) obj).V(windowInsets);
+                hm.t1(gv3Var);
+                hm.d3((Runnable) obj, 80L);
+                break;
             default:
-                return ((SecretMediaViewer) obj).f(windowInsets);
+                gv3Var.H(((Integer) obj).intValue());
+                break;
         }
     }
 }

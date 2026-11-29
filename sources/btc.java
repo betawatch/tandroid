@@ -1,41 +1,55 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class btc implements pcc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gtc b;
+public final class btc extends pn7 {
+    public final /* synthetic */ ViewGroup W1;
+    public final /* synthetic */ View[] X1;
+    public final /* synthetic */ Context Y1;
 
-    public /* synthetic */ btc(gtc gtcVar, byte b) {
-        this.a = b;
-        this.b = gtcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public btc(Context context, ViewGroup viewGroup, wqb wqbVar, ViewGroup viewGroup2, View[] viewArr, Context context2) {
+        super(context, viewGroup, wqbVar);
+        this.W1 = viewGroup2;
+        this.X1 = viewArr;
+        this.Y1 = context2;
     }
 
-    @Override // pcc
-    public final void a(Object obj) {
-        byte b = this.a;
-        gtc gtcVar = this.b;
-        switch (b) {
-            case 0:
-                gtcVar.g0((pcc) obj);
-                break;
-            case 1:
-                String str = (String) obj;
-                if (str == null) {
-                    v21 I = d31.b0(gtcVar).I(R.raw.contact_check, ob6.M0(2131742839, null), ob6.M0(2131742837, null));
-                    I.j = 5000;
-                    I.j();
-                    gtcVar.a.g3.O(true);
-                    break;
-                } else {
-                    d31.b0(gtcVar).f0(str, false);
-                    break;
-                }
-            default:
-                gtcVar.d0((Boolean) obj);
-                break;
+    @Override // pn7, nz0
+    public final void P0(float f) {
+        super.P0(f);
+        if (this.W1 instanceof xlc) {
+            this.s0.setBounds(0, (int) f, this.b.getWidth(), this.b.getHeight());
+        }
+    }
+
+    @Override // nz0
+    public final boolean V0() {
+        return !(this.W1 instanceof xlc);
+    }
+
+    @Override // pn7
+    public final int Z0() {
+        return brb.v0(brb.d6, this.J0);
+    }
+
+    @Override // pn7, my0, android.app.Dialog
+    public final void show() {
+        super.show();
+        if (this.W1 instanceof xlc) {
+            View[] viewArr = this.X1;
+            if (viewArr[0] == null) {
+                f7a f7aVar = new f7a(this, this.Y1);
+                viewArr[0] = f7aVar;
+                this.b.addView(f7aVar, 0, dve.e(-1, 50, 80));
+            }
+            this.b.setBackground(null);
+            this.b.setPadding(0, 0, 0, 0);
+            this.n1.setPadding(0, 0, 0, 0);
         }
     }
 }

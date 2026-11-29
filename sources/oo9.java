@@ -1,41 +1,42 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import org.telegram.messenger.camera.CameraView;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class oo9 extends CameraView {
-    public final Path a;
-    public final /* synthetic */ qo9 b;
+public final class oo9 extends ViewGroup {
+    public final int a;
+    public final /* synthetic */ po9 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oo9(qo9 qo9Var, Context context) {
-        super(context, true, false);
-        this.b = qo9Var;
-        this.a = new Path();
+    public oo9(po9 po9Var, Context context) {
+        super(context);
+        this.b = po9Var;
+        this.a = hm.L(16.0f);
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        Path path = this.a;
-        path.rewind();
-        path.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(path);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        ro9 ro9Var = this.b.w;
+        int measuredWidth = ro9Var.getMeasuredWidth();
+        int measuredHeight = ro9Var.getMeasuredHeight();
+        int i5 = this.a;
+        ro9Var.layout(-i5, 0, measuredWidth - i5, measuredHeight);
     }
 
-    @Override // org.telegram.messenger.camera.CameraView
-    public final void receivedAmplitude(double d) {
-        ((xb1) this.b).G.setAmplitude(d);
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView
-    public final boolean square() {
-        return true;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = this.a;
+        int max = Math.max(0, size + i3);
+        ro9 ro9Var = this.b.w;
+        ro9Var.measure(View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_31), i2);
+        int measuredWidth = ro9Var.getMeasuredWidth();
+        setMeasuredDimension(Math.max(0, measuredWidth - i3), ro9Var.getMeasuredHeight());
     }
 }

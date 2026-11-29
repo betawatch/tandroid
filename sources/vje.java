@@ -1,13 +1,23 @@
 // default package
 
-import android.text.InputFilter;
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class vje {
-    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
-
-    public abstract void b(boolean z);
-
-    public abstract void c(boolean z);
+    public static v83 a(oe9 oe9Var, String str, c59 c59Var, int i) {
+        Map map = Collections.EMPTY_MAP;
+        Uri d = n5f.d(str, c59Var.c);
+        long j = c59Var.a;
+        long j2 = c59Var.b;
+        String a = oe9Var.a();
+        if (a == null) {
+            a = n5f.d(((xh0) oe9Var.b.get(0)).a, c59Var.c).toString();
+        }
+        String str2 = a;
+        kze.l(d, "The uri must be set.");
+        return new v83(d, 1, null, gc9.h, j, j2, str2, i);
+    }
 }

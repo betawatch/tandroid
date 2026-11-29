@@ -1,112 +1,117 @@
 // default package
 
-import java.net.URI;
-import java.security.SecureRandom;
-import java.util.TreeMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import javax.net.SocketFactory;
-import javax.net.ssl.SSLSocketFactory;
+import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.view.WindowManager;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class uyc {
-    public final sae a;
-    public short b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class uyc implements SensorEventListener {
+    public final float[] a = new float[3];
+    public final float[] b = new float[3];
+    public int c;
+    public final WindowManager d;
+    public final SensorManager e;
+    public final Sensor f;
+    public boolean h;
+    public tyc n;
 
-    public uyc() {
-        sae saeVar = new sae();
-        new TreeMap(String.CASE_INSENSITIVE_ORDER).clear();
-        this.a = saeVar;
+    public uyc(Context context) {
+        this.d = (WindowManager) context.getSystemService("window");
+        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+        this.e = sensorManager;
+        this.f = sensorManager.getDefaultSensor(1);
     }
 
-    public final ryc a(String str) {
-        String str2;
-        boolean z;
-        String str3;
-        Matcher matcher;
-        Matcher matcher2;
-        short s = this.b;
-        if (str == null) {
-            lq5.j("The given URI is null.");
-            return null;
-        }
-        if (s < 0) {
-            lq5.j("The given timeout value is negative.");
-            return null;
-        }
-        URI create = URI.create(str);
-        if (create == null) {
-            lq5.j("The given URI is null.");
-            return null;
-        }
-        if (s < 0) {
-            lq5.j("The given timeout value is negative.");
-            return null;
-        }
-        String scheme = create.getScheme();
-        String userInfo = create.getUserInfo();
-        SecureRandom secureRandom = ig7.a;
-        String host = create.getHost();
-        if (host == null) {
-            String rawAuthority = create.getRawAuthority();
-            host = (rawAuthority == null || (matcher2 = Pattern.compile("^(.*@)?([^:]+)(:\\d+)?$").matcher(rawAuthority)) == null || !matcher2.matches()) ? null : matcher2.group(2);
-            if (host == null) {
-                String uri = create.toString();
-                if (uri == null || (matcher = Pattern.compile("^\\w+://([^@/]*@)?([^:/]+)(:\\d+)?(/.*)?$").matcher(uri)) == null || !matcher.matches()) {
-                    str2 = null;
-                    int port = create.getPort();
-                    String rawPath = create.getRawPath();
-                    String rawQuery = create.getRawQuery();
-                    if (scheme != null || scheme.length() == 0) {
-                        lq5.j("The scheme part is empty.");
-                        return null;
-                    }
-                    if ("wss".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
-                        z = true;
-                    } else {
-                        if (!"ws".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
-                            lq5.j("Bad scheme: ".concat(scheme));
-                            return null;
-                        }
-                        z = false;
-                    }
-                    if (str2 == null || str2.length() == 0) {
-                        lq5.j("The host part is empty.");
-                        return null;
-                    }
-                    if (rawPath == null || rawPath.length() == 0) {
-                        str3 = "/";
-                    } else {
-                        if (!rawPath.startsWith("/")) {
-                            rawPath = "/".concat(rawPath);
-                        }
-                        str3 = rawPath;
-                    }
-                    int i = port >= 0 ? port : z ? 443 : 80;
-                    this.a.getClass();
-                    xna xnaVar = new xna(z ? SSLSocketFactory.getDefault() : SocketFactory.getDefault(), new ra(str2, i), s, null, null);
-                    xnaVar.d = 1;
-                    xnaVar.e = (short) 250;
-                    xnaVar.f = true;
-                    if (port >= 0) {
-                        str2 = str2 + ":" + port;
-                    }
-                    if (rawQuery != null) {
-                        str3 = qd4.y(str3, "?", rawQuery);
-                    }
-                    return new ryc(z, userInfo, str2, str3, xnaVar);
+    public static float a(int i, int i2) {
+        float f = i;
+        float L = hm.L(16.0f) << 1;
+        float f2 = (f + L) / f;
+        float f3 = i2;
+        return Math.max(f2, (L + f3) / f3);
+    }
+
+    public final void b(boolean z) {
+        if (this.h != z) {
+            this.h = z;
+            Sensor sensor = this.f;
+            if (sensor != null) {
+                SensorManager sensorManager = this.e;
+                if (z) {
+                    sensorManager.registerListener(this, sensor, 1);
+                } else {
+                    sensorManager.unregisterListener(this);
                 }
-                host = matcher.group(2);
             }
         }
-        str2 = host;
-        int port2 = create.getPort();
-        String rawPath2 = create.getRawPath();
-        String rawQuery2 = create.getRawQuery();
-        if (scheme != null) {
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:20:0x00a7  */
+    /* JADX WARN: Removed duplicated region for block: B:23:? A[RETURN, SYNTHETIC] */
+    @Override // android.hardware.SensorEventListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        tyc tycVar;
+        float f;
+        int rotation = this.d.getDefaultDisplay().getRotation();
+        float[] fArr = sensorEvent.values;
+        float f2 = fArr[0] / 9.80665f;
+        float f3 = fArr[1] / 9.80665f;
+        float f4 = fArr[2] / 9.80665f;
+        float f5 = f4 * f4;
+        float atan2 = (float) ((Math.atan2(f2, Math.sqrt((f3 * f3) + f5)) / 3.141592653589793d) * 2.0d);
+        float atan22 = (float) ((Math.atan2(f3, Math.sqrt((f2 * f2) + f5)) / 3.141592653589793d) * 2.0d);
+        if (rotation != 1) {
+            if (rotation == 2) {
+                float f6 = -atan22;
+                atan22 = -atan2;
+                atan2 = f6;
+            } else if (rotation != 3) {
+                atan2 = atan22;
+                atan22 = atan2;
+            } else {
+                atan2 = -atan2;
+            }
         }
-        lq5.j("The scheme part is empty.");
-        return null;
+        int i = this.c;
+        float[] fArr2 = this.a;
+        fArr2[i] = atan2;
+        float[] fArr3 = this.b;
+        fArr3[i] = atan22;
+        this.c = (i + 1) % fArr2.length;
+        float f7 = 0.0f;
+        float f8 = 0.0f;
+        for (int i2 = 0; i2 < fArr2.length; i2++) {
+            f7 += fArr2[i2];
+            f8 += fArr3[i2];
+        }
+        float length = f7 / fArr2.length;
+        float length2 = f8 / fArr2.length;
+        if (length <= 1.0f) {
+            f = length < -1.0f ? -2.0f : 2.0f;
+            int round = Math.round(hm.N(16.0f) * length2);
+            int round2 = Math.round(hm.N(16.0f) * length);
+            tycVar = this.n;
+            if (tycVar == null) {
+                tycVar.d(round, round2);
+                return;
+            }
+            return;
+        }
+        length = f - length;
+        int round3 = Math.round(hm.N(16.0f) * length2);
+        int round22 = Math.round(hm.N(16.0f) * length);
+        tycVar = this.n;
+        if (tycVar == null) {
+        }
+    }
+
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

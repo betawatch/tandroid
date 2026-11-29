@@ -1,19 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class v6e implements zq7 {
-    public static final v6e a = new v6e();
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import android.util.Log;
 
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)), 3)));
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class v6e extends ocd {
+    public final IBinder g;
+    public final /* synthetic */ ih0 h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v6e(ih0 ih0Var, int i, IBinder iBinder, Bundle bundle) {
+        super(ih0Var, i, bundle);
+        this.h = ih0Var;
+        this.g = iBinder;
     }
 
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // ocd
+    public final boolean a() {
+        IBinder iBinder = this.g;
+        try {
+            hze.h(iBinder);
+            String interfaceDescriptor = iBinder.getInterfaceDescriptor();
+            ih0 ih0Var = this.h;
+            String l = ih0Var.l();
+            ha9 ha9Var = ih0Var.t;
+            if (!l.equals(interfaceDescriptor)) {
+                String l2 = ih0Var.l();
+                StringBuilder sb = new StringBuilder(l2.length() + 34 + String.valueOf(interfaceDescriptor).length());
+                sb.append("service descriptor mismatch: ");
+                sb.append(l2);
+                sb.append(" vs. ");
+                sb.append(interfaceDescriptor);
+                Log.w("GmsClient", sb.toString());
+                return false;
+            }
+            IInterface b = ih0Var.b(iBinder);
+            if (b == null || !(ih0Var.y(2, 4, b) || ih0Var.y(3, 4, b))) {
+                return false;
+            }
+            ih0Var.z = null;
+            Bundle g = ih0Var.g();
+            if (ha9Var == null) {
+                return true;
+            }
+            ((c25) ha9Var.b).onConnected(g);
+            return true;
+        } catch (RemoteException unused) {
+            Log.w("GmsClient", "service probably died");
+            return false;
         }
-        throw null;
+    }
+
+    @Override // ocd
+    public final void b(cu2 cu2Var) {
+        ih0 ih0Var = this.h;
+        e29 e29Var = ih0Var.u;
+        if (e29Var != null) {
+            ((d25) e29Var.b).onConnectionFailed(cu2Var);
+        }
+        ih0Var.s(cu2Var);
     }
 }

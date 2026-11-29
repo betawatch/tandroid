@@ -1,251 +1,121 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.SystemClock;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-import android.util.Log;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.gms.common.api.Scope;
+import j$.util.Objects;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.util.Comparator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class lw6 {
-    public static a05 c;
-    public final Context a;
-    public final ArrayList b = new ArrayList();
+public final class lw6 implements Comparator {
+    public static final lw6 b = new lw6(0);
+    public static final lw6 c = new lw6(1);
+    public static final lw6 d = new lw6(2);
+    public static final /* synthetic */ lw6 e = new lw6(3);
+    public static final /* synthetic */ lw6 f = new lw6(12);
+    public static final /* synthetic */ lw6 h = new lw6(13);
+    public final /* synthetic */ byte a;
 
-    static {
-        Log.isLoggable("AxMediaRouter", 3);
+    public /* synthetic */ lw6(byte b2) {
+        this.a = b2;
     }
 
-    public lw6(Context context) {
-        this.a = context;
-    }
-
-    public static void b() {
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            return;
-        }
-        grb.i("The media router service must only be accessed on the application's main thread.");
-    }
-
-    public static a05 c() {
-        a05 a05Var = c;
-        if (a05Var != null) {
-            return a05Var;
-        }
-        grb.i("getGlobalRouter cannot be called when sGlobal is null");
-        return null;
-    }
-
-    public static lw6 d(Context context) {
-        if (context == null) {
-            lq5.j("context must not be null");
-            return null;
-        }
-        b();
-        a05 a05Var = c;
-        if (a05Var == null) {
-            a05Var = new a05(context.getApplicationContext());
-            c = a05Var;
-        }
-        ArrayList arrayList = a05Var.i;
-        int size = arrayList.size();
-        while (true) {
-            size--;
-            if (size < 0) {
-                lw6 lw6Var = new lw6(context);
-                arrayList.add(new WeakReference(lw6Var));
-                return lw6Var;
-            }
-            lw6 lw6Var2 = (lw6) ((WeakReference) arrayList.get(size)).get();
-            if (lw6Var2 == null) {
-                arrayList.remove(size);
-            } else if (lw6Var2.a == context) {
-                return lw6Var2;
-            }
-        }
-    }
-
-    public static MediaSessionCompat$Token e() {
-        a05 a05Var = c;
-        if (a05Var == null) {
-            return null;
-        }
-        pm3 pm3Var = a05Var.C;
-        if (pm3Var != null) {
-            rx6 rx6Var = (rx6) pm3Var.b;
-            if (rx6Var != null) {
-                return ((ex6) rx6Var.b).c;
-            }
-            return null;
-        }
-        rx6 rx6Var2 = a05Var.D;
-        if (rx6Var2 != null) {
-            return ((ex6) rx6Var2.b).c;
-        }
-        return null;
-    }
-
-    public static jw6 f() {
-        b();
-        return c().e();
-    }
-
-    public static boolean g() {
-        Bundle bundle;
-        if (c == null) {
-            return false;
-        }
-        nw6 nw6Var = c().u;
-        return nw6Var == null || (bundle = nw6Var.e) == null || bundle.getBoolean("androidx.mediarouter.media.MediaRouterParams.ENABLE_GROUP_VOLUME_UX", true);
-    }
-
-    public static void i(nw6 nw6Var) {
-        b();
-        a05 c2 = c();
-        nw6 nw6Var2 = c2.u;
-        xz4 xz4Var = c2.a;
-        c2.u = nw6Var;
-        boolean f = c2.f();
-        ku6 ku6Var = c2.r;
-        if (f) {
-            if (ku6Var == null) {
-                ku6 ku6Var2 = new ku6(c2.h, new kj4((Object) c2, (byte) 4));
-                c2.r = ku6Var2;
-                c2.a(ku6Var2, true);
-                c2.k();
-                ye3 ye3Var = c2.c;
-                ((Handler) ye3Var.d).post((li7) ye3Var.h);
-            }
-            if ((nw6Var2 != null && nw6Var2.d) != nw6Var.d) {
-                ku6 ku6Var3 = c2.r;
-                ku6Var3.h = c2.A;
-                if (!ku6Var3.b) {
-                    ku6Var3.b = true;
-                    ((d1) ku6Var3.e).sendEmptyMessage(2);
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x00c6, code lost:
+    
+        if (r5 == null) goto L47;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:46:?, code lost:
+    
+        return -1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:48:?, code lost:
+    
+        return 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x00cf, code lost:
+    
+        if (r5 != false) goto L46;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                return ((gy6) obj).d.compareToIgnoreCase(((gy6) obj2).d);
+            case 1:
+                return ((gy6) obj).d.compareToIgnoreCase(((gy6) obj2).d);
+            case 2:
+                return ((gy6) obj).d.compareToIgnoreCase(((gy6) obj2).d);
+            case 3:
+                ((vbd) obj2).getClass();
+                ((vbd) obj).getClass();
+                return 0;
+            case 4:
+                return ((gn2) obj2).b() - ((gn2) obj).b();
+            case 5:
+                sp3 sp3Var = (sp3) obj;
+                sp3 sp3Var2 = (sp3) obj2;
+                int i = sp3Var.a - sp3Var2.a;
+                return i == 0 ? sp3Var.b - sp3Var2.b : i;
+            case 6:
+                Runnable runnable = (Runnable) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                return (runnable2 instanceof eq3 ? ((eq3) runnable2).a : 1) - (runnable instanceof eq3 ? ((eq3) runnable).a : 1);
+            case 7:
+                tv4 tv4Var = (tv4) obj;
+                tv4 tv4Var2 = (tv4) obj2;
+                RecyclerView recyclerView = tv4Var.d;
+                if ((recyclerView == null) == (tv4Var2.d == null)) {
+                    boolean z = tv4Var.a;
+                    if (z == tv4Var2.a) {
+                        int i2 = tv4Var2.b - tv4Var.b;
+                        if (i2 == 0 && (i2 = tv4Var.c - tv4Var2.c) == 0) {
+                            return 0;
+                        }
+                        return i2;
+                    }
                 }
-            }
-        } else if (ku6Var != null) {
-            iw6 d = c2.d(ku6Var);
-            if (d != null) {
-                b();
-                ku6Var.f = null;
-                ku6Var.h(null);
-                c2.m(d, null);
-                xz4Var.b(514, d);
-                c2.l.remove(d);
-            }
-            c2.r = null;
-            ye3 ye3Var2 = c2.c;
-            ((Handler) ye3Var2.d).post((li7) ye3Var2.h);
-        }
-        xz4Var.b(769, nw6Var);
-    }
-
-    public static void j(int i) {
-        if (i < 0 || i > 3) {
-            lq5.j("Unsupported reason to unselect route");
-            return;
-        }
-        b();
-        a05 c2 = c();
-        jw6 c3 = c2.c();
-        if (c2.e() != c3) {
-            c2.i(c3, i);
-        }
-    }
-
-    public final void a(dw6 dw6Var, ew6 ew6Var, int i) {
-        fw6 fw6Var;
-        if (dw6Var == null) {
-            lq5.j("selector must not be null");
-            return;
-        }
-        if (ew6Var == null) {
-            lq5.j("callback must not be null");
-            return;
-        }
-        b();
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        boolean z = false;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= size) {
-                i2 = -1;
                 break;
-            } else if (((fw6) arrayList.get(i2)).b == ew6Var) {
-                break;
-            } else {
-                i2++;
-            }
-        }
-        if (i2 < 0) {
-            fw6Var = new fw6(this, ew6Var);
-            arrayList.add(fw6Var);
-        } else {
-            fw6Var = (fw6) arrayList.get(i2);
-        }
-        boolean z2 = true;
-        if (i != fw6Var.d) {
-            fw6Var.d = i;
-            z = true;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if ((i & 1) != 0) {
-            z = true;
-        }
-        fw6Var.e = elapsedRealtime;
-        dw6 dw6Var2 = fw6Var.c;
-        dw6Var2.a();
-        dw6Var.a();
-        if (dw6Var2.b.containsAll(dw6Var.b)) {
-            z2 = z;
-        } else {
-            dw6 dw6Var3 = fw6Var.c;
-            cw6 cw6Var = new cw6();
-            if (dw6Var3 == null) {
-                lq5.j("selector must not be null");
-                return;
-            }
-            dw6Var3.a();
-            if (!dw6Var3.b.isEmpty()) {
-                cw6Var.a = new ArrayList(dw6Var3.b);
-            }
-            cw6Var.a(dw6Var.c());
-            fw6Var.c = cw6Var.b();
-        }
-        if (z2) {
-            c().k();
-        }
-    }
-
-    public final void h(ew6 ew6Var) {
-        if (ew6Var == null) {
-            lq5.j("callback must not be null");
-            return;
-        }
-        b();
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (true) {
-            if (i >= size) {
-                i = -1;
-                break;
-            } else if (((fw6) arrayList.get(i)).b == ew6Var) {
-                break;
-            } else {
-                i++;
-            }
-        }
-        if (i >= 0) {
-            arrayList.remove(i);
-            c().k();
+            case 8:
+                return ((b3b) obj).d - ((b3b) obj2).d;
+            case 9:
+                InetAddress inetAddress = (InetAddress) obj;
+                if (inetAddress.getClass() != ((InetAddress) obj2).getClass()) {
+                    return inetAddress instanceof Inet6Address ? -1 : 1;
+                }
+                return 0;
+            case 10:
+                return ((dlc) obj).b - ((dlc) obj2).b;
+            case 11:
+                elc elcVar = (elc) ((View) obj).getLayoutParams();
+                elc elcVar2 = (elc) ((View) obj2).getLayoutParams();
+                boolean z2 = elcVar.a;
+                return z2 != elcVar2.a ? z2 ? 1 : -1 : elcVar.e - elcVar2.e;
+            case 12:
+                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
+            case 13:
+                da4 da4Var = (da4) obj2;
+                da4 da4Var2 = (da4) obj;
+                return !da4Var2.a.equals(da4Var.a) ? da4Var2.a.compareTo(da4Var.a) : Long.compare(da4Var2.b(), da4Var.b());
+            case 14:
+                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
+            default:
+                Map.Entry entry = (Map.Entry) obj;
+                Map.Entry entry2 = (Map.Entry) obj2;
+                Objects.requireNonNull(entry);
+                Objects.requireNonNull(entry2);
+                Comparable comparable = (Comparable) entry.getKey();
+                Comparable comparable2 = (Comparable) entry2.getKey();
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
         }
     }
 }

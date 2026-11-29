@@ -1,56 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.text.style.CharacterStyle;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rm1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final /* synthetic */ class rm1 implements DialogInterface.OnShowListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zv1 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ rm1(zu1 zu1Var, int i, int i2, CharacterStyle characterStyle, wb2 wb2Var) {
-        this.d = zu1Var;
-        this.b = i;
-        this.c = i2;
-        this.e = characterStyle;
-        this.f = wb2Var;
+    public /* synthetic */ rm1(zv1 zv1Var, byte b) {
+        this.a = b;
+        this.b = zv1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        Object obj = this.f;
-        byte b2 = this.c;
-        int i = this.b;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        zv1 zv1Var = this.b;
         switch (b) {
             case 0:
-                zu1 zu1Var = (zu1) obj3;
-                zu1Var.lc = i;
-                zu1Var.mc = b2;
-                zu1Var.nc = (CharacterStyle) obj2;
-                ((wb2) obj).invalidate();
+                zv1Var.qc(false);
                 break;
             default:
-                xqc xqcVar = (xqc) obj;
-                hl.c3(new b6c((zqc) obj3, new wqc(((Context) obj2).getApplicationContext(), i, b2, xqcVar), xqcVar, (byte) 22));
+                zv1Var.qc(false);
                 break;
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ rm1(zqc zqcVar, Context context, int i, int i2, xqc xqcVar) {
-        this.d = zqcVar;
-        this.e = context;
-        this.b = i;
-        this.c = i2;
-        this.f = xqcVar;
     }
 }

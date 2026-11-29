@@ -1,54 +1,75 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
+import android.webkit.JavascriptInterface;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
 public final class zf8 {
-    public static final zf8 b = new yf8().b();
-    public static final String c;
-    public final lk4 a;
+    public final /* synthetic */ xe8 a;
 
-    static {
-        String str = gcc.a;
-        c = "0";
+    public zf8(xe8 xe8Var) {
+        this.a = xe8Var;
     }
 
-    public zf8(lk4 lk4Var) {
-        this.a = lk4Var;
+    @JavascriptInterface
+    public void onPlayerError(String str) {
+        hm.c3(new rg7((Object) this, Integer.parseInt(str), (byte) 7));
     }
 
-    public final boolean a(int i) {
-        return this.a.a.get(i);
+    @JavascriptInterface
+    public void onPlayerLoaded() {
+        hm.c3(new xf8(this, (byte) 0));
     }
 
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        ArrayList<Integer> arrayList = new ArrayList<>();
-        int i = 0;
-        while (true) {
-            lk4 lk4Var = this.a;
-            if (i >= lk4Var.a.size()) {
-                bundle.putIntegerArrayList(c, arrayList);
-                return bundle;
+    @JavascriptInterface
+    public void onPlayerNotifyBufferedPosition(float f) {
+        this.a.K = f;
+    }
+
+    @JavascriptInterface
+    public void onPlayerNotifyCurrentPosition(int i) {
+        this.a.J = i * 1000;
+    }
+
+    @JavascriptInterface
+    public void onPlayerNotifyDuration(int i) {
+        xe8 xe8Var = this.a;
+        xe8Var.I = i * 1000;
+        String str = xe8Var.s;
+        if (str != null) {
+            xe8Var.g(str);
+            xe8Var.s = null;
+        }
+    }
+
+    @JavascriptInterface
+    public void onPlayerStateChange(String str) {
+        int i;
+        int parseInt = Integer.parseInt(str);
+        xe8 xe8Var = this.a;
+        boolean z = xe8Var.H;
+        boolean z2 = false;
+        byte b = 1;
+        xe8Var.H = parseInt == 1 || parseInt == 3;
+        xe8Var.a(z);
+        if (parseInt != 0) {
+            if (parseInt != 1) {
+                i = 2;
+                if (parseInt == 2) {
+                    i = 3;
+                } else if (parseInt != 3) {
+                    i = 1;
+                }
+            } else {
+                i = 3;
             }
-            arrayList.add(Integer.valueOf(lk4Var.a(i)));
-            i++;
+            z2 = true;
+        } else {
+            i = 4;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (i == 3 && xe8Var.h.getVisibility() != 4) {
+            hm.d3(new xf8(this, b), 300L);
         }
-        if (obj instanceof zf8) {
-            return this.a.equals(((zf8) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+        hm.c3(new ut6(this, z2, i, b));
     }
 }

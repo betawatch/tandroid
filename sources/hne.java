@@ -1,19 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class hne implements zq7 {
-    public static final hne a = new hne();
+import java.util.Arrays;
 
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)));
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class hne extends sne {
+    public final String a;
+
+    public hne(String str) {
+        this.a = str;
     }
 
-    @Override // l34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        sne sneVar = (sne) obj;
+        int zza = sneVar.zza();
+        int c = sne.c((byte) 96);
+        if (c != zza) {
+            return c - sneVar.zza();
         }
-        throw null;
+        String str = ((hne) sneVar).a;
+        int length = str.length();
+        String str2 = this.a;
+        if (str2.length() == length) {
+            return str2.compareTo(str);
+        }
+        return str2.length() - str.length();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || hne.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((hne) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(sne.c((byte) 96)), this.a});
+    }
+
+    public final String toString() {
+        return b10.k(new StringBuilder("\""), this.a, "\"");
+    }
+
+    @Override // sne
+    public final int zza() {
+        return sne.c((byte) 96);
     }
 }

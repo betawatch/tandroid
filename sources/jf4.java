@@ -1,22 +1,36 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.e;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class jf4 extends hf4 {
-    public final /* synthetic */ kf4 F;
+public final /* synthetic */ class jf4 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ EditTextBoldCursor b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jf4(kf4 kf4Var, Context context, e eVar, int i, int i2) {
-        super(context, eVar, i, i2);
-        this.F = kf4Var;
+    public /* synthetic */ jf4(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // hf4
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        this.F.e.q0(tL_exportedChatlistInvite);
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                hm.t1(editTextBoldCursor);
+                break;
+            case 1:
+                hm.t1(editTextBoldCursor);
+                break;
+            case 2:
+                hm.t1(editTextBoldCursor);
+                break;
+            default:
+                hm.t1(editTextBoldCursor);
+                break;
+        }
     }
 }

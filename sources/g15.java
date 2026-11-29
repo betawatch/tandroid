@@ -1,156 +1,92 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageInfo;
-import android.content.pm.Signature;
-import android.content.pm.SigningInfo;
-import android.os.Build;
-import android.util.Log;
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class g15 {
-    public static g15 b;
-    public final Context a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class g15 implements f15 {
+    public final Paint a;
+    public final Matrix b;
+    public BitmapShader c;
+    public Bitmap d;
+    public final Matrix e;
+    public Bitmap f;
+    public int h;
+    public int n;
 
-    public g15(Context context) {
-        this.a = context.getApplicationContext();
+    public g15() {
+        Paint paint = new Paint(3);
+        this.a = paint;
+        this.b = new Matrix();
+        this.e = new Matrix();
+        paint.setFilterBitmap(true);
     }
 
-    public static g15 a(Context context) {
-        g15 g15Var;
-        xve.h(context);
-        synchronized (g15.class) {
-            g15Var = b;
-            if (g15Var == null) {
-                x9f.a(context);
-                g15Var = new g15(context);
-                b = g15Var;
+    public final void a(Bitmap bitmap) {
+        if (this.d != bitmap) {
+            this.d = bitmap;
+            Paint paint = this.a;
+            paint.setShader(null);
+            this.c = null;
+            if (bitmap != null) {
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                this.c = bitmapShader;
+                paint.setShader(bitmapShader);
+                c();
             }
         }
-        return g15Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x00f0, code lost:
-    
-        r5 = r9;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final boolean b(PackageInfo packageInfo, boolean z) {
-        jcd jcdVar;
-        jcd jcdVar2;
-        int i;
-        if (packageInfo != null) {
-            if (z && ("com.android.vending".equals(packageInfo.packageName) || "com.google.android.gms".equals(packageInfo.packageName))) {
-                ApplicationInfo applicationInfo = packageInfo.applicationInfo;
-                z = (applicationInfo == null || (applicationInfo.flags & jn7.M1) == 0) ? false : true;
-            }
-            try {
-                jcdVar = z ? n7f.c : n7f.b;
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 < 28) {
-                    Signature[] signatureArr = packageInfo.signatures;
-                    byte[] bArr = null;
-                    if (signatureArr != null && signatureArr.length == 1) {
-                        bArr = signatureArr[0].toByteArray();
-                    }
-                    if (bArr != null) {
-                        abd abdVar = tbd.n;
-                        Object[] objArr = {bArr};
-                        w3f.a(1, objArr);
-                        jcdVar2 = new jcd(1, objArr);
-                    } else {
-                        abd abdVar2 = tbd.n;
-                        jcdVar2 = jcd.w;
-                    }
-                } else {
-                    if (i2 < 28) {
-                        throw new IllegalStateException();
-                    }
-                    SigningInfo signingInfo = packageInfo.signingInfo;
-                    if (signingInfo == null || signingInfo.hasMultipleSigners() || signingInfo.getSigningCertificateHistory() == null) {
-                        abd abdVar3 = tbd.n;
-                        jcdVar2 = jcd.w;
-                    } else {
-                        abd abdVar4 = tbd.n;
-                        Object[] objArr2 = new Object[4];
-                        Signature[] signingCertificateHistory = signingInfo.getSigningCertificateHistory();
-                        int length = signingCertificateHistory.length;
-                        int i3 = 0;
-                        int i4 = 0;
-                        while (i3 < length) {
-                            byte[] byteArray = signingCertificateHistory[i3].toByteArray();
-                            byteArray.getClass();
-                            int length2 = objArr2.length;
-                            int i5 = i4 + 1;
-                            if (i5 < 0) {
-                                throw new IllegalArgumentException("cannot store more than Integer.MAX_VALUE elements");
-                            }
-                            if (i5 <= length2) {
-                                i = length2;
-                            } else {
-                                i = (length2 >> 1) + length2 + 1;
-                                if (i < i5) {
-                                    i = Integer.highestOneBit(i4) << 1;
-                                }
-                                if (i < 0) {
-                                    i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                                }
-                            }
-                            if (i > length2) {
-                                objArr2 = Arrays.copyOf(objArr2, i);
-                            }
-                            objArr2[i4] = byteArray;
-                            i3++;
-                            i4 = i5;
-                        }
-                        jcdVar2 = i4 == 0 ? jcd.w : new jcd(i4, objArr2);
-                    }
-                }
-            } catch (IllegalArgumentException unused) {
-                Log.i("GoogleSignatureVerifier", "package info is not set correctly");
-                if ((z ? c(packageInfo, n7f.a) : c(packageInfo, n7f.a[0])) != null) {
-                }
-            }
-            if (jcdVar2.isEmpty()) {
-                throw new IllegalArgumentException("Unable to obtain package certificate history.");
-            }
-            tbd y = jcdVar2.y();
-            int size = y.size();
-            int i6 = 0;
-            while (i6 < size) {
-                byte[] bArr2 = (byte[]) y.get(i6);
-                abd listIterator = jcdVar.listIterator(0);
-                do {
-                    int i7 = i6 + 1;
-                    if (listIterator.hasNext()) {
-                    }
-                } while (!Arrays.equals(bArr2, (byte[]) listIterator.next()));
-                return true;
-            }
+    public final void b(int i, int i2) {
+        if (this.h == i && this.n == i2) {
+            return;
         }
-        return false;
+        this.h = i;
+        this.n = i2;
+        c();
     }
 
-    public static nre c(PackageInfo packageInfo, nre... nreVarArr) {
-        Signature[] signatureArr = packageInfo.signatures;
-        if (signatureArr != null) {
-            if (signatureArr.length != 1) {
-                Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
-                return null;
-            }
-            uwe uweVar = new uwe(packageInfo.signatures[0].toByteArray());
-            for (int i = 0; i < nreVarArr.length; i++) {
-                if (nreVarArr[i].equals(uweVar)) {
-                    return nreVarArr[i];
-                }
-            }
+    public final void c() {
+        Bitmap bitmap = this.d;
+        Matrix matrix = this.b;
+        if (bitmap == null) {
+            matrix.reset();
+            return;
         }
-        return null;
+        int width = bitmap.getWidth();
+        int height = this.d.getHeight();
+        int i = this.h;
+        int i2 = this.n;
+        matrix.reset();
+        if (width <= 0 || height <= 0 || i <= 0 || i2 <= 0) {
+            return;
+        }
+        float f = i;
+        float f2 = width;
+        float f3 = i2;
+        float f4 = height;
+        float max = Math.max(f / f2, f3 / f4);
+        matrix.setScale(max, max);
+        matrix.postTranslate((f - (f2 * max)) * 0.5f, ((f3 - (f4 * max)) * 0.5f) + 0.0f);
+    }
+
+    @Override // f15
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        Bitmap bitmap = this.d;
+        if (bitmap == null || bitmap.isRecycled() || this.c == null) {
+            return;
+        }
+        Matrix matrix = this.e;
+        Matrix matrix2 = this.b;
+        matrix.set(matrix2);
+        matrix.postTranslate(f, f2);
+        this.c.setLocalMatrix(matrix2);
+        canvas.drawRect(f, f2, f3, f4, this.a);
     }
 }

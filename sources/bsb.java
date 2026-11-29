@@ -1,45 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class bsb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ksb b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public interface bsb {
+    void a(float f);
 
-    public /* synthetic */ bsb(ksb ksbVar, byte b) {
-        this.a = b;
-        this.b = ksbVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ksb ksbVar = this.b;
-        switch (b) {
-            case 0:
-                isb isbVar = ksbVar.N;
-                if (isbVar != null) {
-                    long j = isbVar.a;
-                    if (j > 0) {
-                        ksbVar.I = j;
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                esb esbVar = ksbVar.a;
-                if (esbVar != null) {
-                    esbVar.S1();
-                    break;
-                }
-                break;
-            default:
-                esb esbVar2 = ksbVar.a;
-                if (esbVar2 != null) {
-                    esbVar2.V();
-                    break;
-                }
-                break;
-        }
-    }
+    void b();
 }

@@ -1,18 +1,13 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public interface x1a extends s1a {
+    long a();
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class x1a implements View.OnLayoutChangeListener {
-    public final /* synthetic */ b2a a;
+    long b();
 
-    public x1a(b2a b2aVar) {
-        this.a = b2aVar;
-    }
+    long f(long j);
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.b1();
-    }
+    int g();
 }

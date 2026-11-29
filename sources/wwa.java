@@ -1,64 +1,40 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wwa implements pcc {
-    public final /* synthetic */ jxa a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean[] d;
-    public final /* synthetic */ icc e;
-    public final /* synthetic */ Context f;
-    public final /* synthetic */ vnb g;
-    public final /* synthetic */ TLRPC.ChatInvite h;
-    public final /* synthetic */ String i;
+public final class wwa extends FrameLayout {
+    public final int[] a;
+    public final /* synthetic */ xwa b;
 
-    public /* synthetic */ wwa(jxa jxaVar, long j, int i, boolean[] zArr, icc iccVar, Context context, vnb vnbVar, TLRPC.ChatInvite chatInvite, String str) {
-        this.a = jxaVar;
-        this.b = j;
-        this.c = i;
-        this.d = zArr;
-        this.e = iccVar;
-        this.f = context;
-        this.g = vnbVar;
-        this.h = chatInvite;
-        this.i = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wwa(xwa xwaVar, Context context) {
+        super(context);
+        this.b = xwaVar;
+        this.a = new int[2];
     }
 
-    @Override // pcc
-    public final void a(Object obj) {
-        pcc pccVar = (pcc) obj;
-        jxa jxaVar = this.a;
-        long j = jxaVar.f.amount;
-        long j2 = this.b;
-        boolean[] zArr = this.d;
-        icc iccVar = this.e;
-        TLRPC.ChatInvite chatInvite = this.h;
-        String str = this.i;
-        if (j >= j2) {
-            jxaVar.Z(str, chatInvite, new nva(pccVar, zArr, iccVar));
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        FrameLayout frameLayout;
+        super.onLayout(z, i, i2, i3, i4);
+        xwa xwaVar = this.b;
+        tj5 tj5Var = xwaVar.i;
+        if (tj5Var == null || tj5Var.d.getChildCount() < 2 || xwaVar.u == null || (frameLayout = xwaVar.n) == null) {
             return;
         }
-        boolean i5 = uc7.s1(this.c).i5();
-        Context context = this.f;
-        vnb vnbVar = this.g;
-        if (i5) {
-            boolean[] zArr2 = {false};
-            dza dzaVar = new dza(context, vnbVar, j2, 1, chatInvite.title, new ra7((Object) jxaVar, (Object) zArr2, (Object) str, (Object) chatInvite, (Object) zArr, (Object) iccVar, (Object) pccVar, (byte) 18), 0L);
-            dzaVar.setOnDismissListener(new mu0(jxaVar, pccVar, zArr2, zArr, iccVar, (byte) 2));
-            dzaVar.show();
-            return;
-        }
-        if (pccVar != null) {
-            pccVar.a(Boolean.FALSE);
-        }
-        if (!zArr[0]) {
-            iccVar.a("cancelled", 0L);
-            zArr[0] = true;
-        }
-        jxa.d0(context, vnbVar);
+        int[] iArr = this.a;
+        frameLayout.getLocationInWindow(iArr);
+        float translationX = iArr[0] - xwaVar.n.getTranslationX();
+        float translationY = iArr[1] - xwaVar.n.getTranslationY();
+        View childAt = tj5Var.d.getChildAt(1);
+        childAt.getLocationInWindow(iArr);
+        float translationX2 = iArr[0] - childAt.getTranslationX();
+        float translationY2 = iArr[1] - childAt.getTranslationY();
+        xwaVar.u.setTranslationY(((translationY2 - translationY) - r8.getMeasuredHeight()) - tj5Var.getMeasuredHeight());
+        xwaVar.u.p(0.0f, ((childAt.getMeasuredWidth() / 2.0f) + (translationX2 - translationX)) - hm.L(12.0f));
     }
 }

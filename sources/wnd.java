@@ -1,51 +1,37 @@
 // default package
 
 import java.util.Iterator;
-import java.util.Map;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class wnd extends dnd {
-    public final /* synthetic */ eod s;
+public final class wnd extends cld {
+    public final transient god h;
+    public final transient aod n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wnd(eod eodVar) {
-        super((byte) 4);
-        this.s = eodVar;
-    }
-
-    @Override // dnd
-    public final omd B() {
-        return new qnd(this);
+    public wnd(god godVar, aod aodVar) {
+        super((byte) 1);
+        this.h = godVar;
+        this.n = aodVar;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean contains(Object obj) {
-        if (!(obj instanceof Map.Entry)) {
-            return false;
-        }
-        Map.Entry entry = (Map.Entry) obj;
-        Object obj2 = this.s.get(entry.getKey());
-        return obj2 != null && obj2.equals(entry.getValue());
+        return this.h.get(obj) != null;
     }
 
-    @Override // dnd, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return t5f.a(this.s.entrySet());
+    @Override // zgd
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
     public final /* synthetic */ Iterator iterator() {
-        return A().listIterator(0);
+        return this.n.listIterator(0);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
-        return this.s.d.size();
-    }
-
-    @Override // b4d
-    public final v9c u() {
-        return A().listIterator(0);
+        this.h.getClass();
+        return 1;
     }
 }

@@ -1,53 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class z7f extends ljf {
-    private static final z7f zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
-
-    static {
-        z7f z7fVar = new z7f();
-        zzb = z7fVar;
-        ljf.e(z7f.class, z7fVar);
+public final class z7f extends w15 {
+    @Override // ih0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
+        return queryLocalInterface instanceof p6e ? (p6e) queryLocalInterface : new p6e(iBinder);
     }
 
-    public static x7f l() {
-        return (x7f) zzb.j();
+    @Override // ih0
+    public final da4[] f() {
+        return qmd.c;
     }
 
-    public static /* synthetic */ void m(z7f z7fVar, String str) {
-        str.getClass();
-        z7fVar.zzd |= 1;
-        z7fVar.zze = str;
+    @Override // ih0
+    public final int i() {
+        return 17895000;
     }
 
-    public static /* synthetic */ void n(z7f z7fVar, String str) {
-        str.getClass();
-        z7fVar.zzd |= 2;
-        z7fVar.zzf = str;
+    @Override // ih0
+    public final String l() {
+        return "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService";
     }
 
-    @Override // ljf
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new ilf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new z7f();
-        }
-        if (i2 == 4) {
-            return new x7f(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // ih0
+    public final String n() {
+        return "com.google.android.gms.recaptchabase.service.START";
+    }
+
+    @Override // ih0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // ih0
+    public final boolean x() {
+        return false;
     }
 }

@@ -1,102 +1,80 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class vh1 implements vnb {
-    public final /* synthetic */ wh1 a;
+public final /* synthetic */ class vh1 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ TLObject b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ rfc d;
 
-    public vh1(wh1 wh1Var) {
-        this.a = wh1Var;
+    public /* synthetic */ vh1(e0b e0bVar, TLObject tLObject, TLRPC.TL_error tL_error, rfc rfcVar) {
+        this.b = tLObject;
+        this.c = tL_error;
+        this.d = rfcVar;
     }
 
-    @Override // vnb
-    public final boolean a() {
-        return this.a.K;
-    }
-
-    @Override // vnb
-    public final void b(float f, float f2, int i, int i2) {
-        aob.q(f, f2, i, i2);
-    }
-
-    @Override // vnb
-    public final ColorFilter c() {
-        return aob.v3;
-    }
-
-    @Override // vnb
-    public final Paint d(String str) {
-        return str.equals("paintDivider") ? this.a.z0 : aob.T0(str);
-    }
-
-    @Override // vnb
-    public final boolean e() {
-        return xea.D0;
-    }
-
-    @Override // vnb
-    public final int f(int i) {
-        return h(i);
-    }
-
-    @Override // vnb
-    public final boolean g() {
-        return false;
-    }
-
-    @Override // vnb
-    public final Drawable getDrawable(String str) {
-        wh1 wh1Var = this.a;
-        Drawable drawable = wh1Var.y0;
-        Drawable drawable2 = wh1Var.x0;
-        if (str.equals("drawableMsgIn")) {
-            return wh1Var.t0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rfc rfcVar = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        TLObject tLObject = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject == null) {
+                    e Q = LaunchActivity.Q();
+                    if (tL_error == null || Q == null || !"CHANNEL_PRIVATE".equals(tL_error.text)) {
+                        d41.Y().g0(tL_error, false);
+                    } else {
+                        LaunchActivity launchActivity = LaunchActivity.H1;
+                        if (launchActivity == null || !launchActivity.isFinishing()) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, Q.getResourceProvider(), Q.getContext());
+                            String M0 = nd6.M0(R.string.AppName, null);
+                            ie ieVar = alertDialog$Builder.a;
+                            ieVar.S = M0;
+                            HashMap hashMap = new HashMap();
+                            int i = brb.L5;
+                            hashMap.put("info1", Integer.valueOf(brb.w0(null, i, false)));
+                            hashMap.put("info2", Integer.valueOf(brb.w0(null, i, false)));
+                            alertDialog$Builder.l(R.raw.not_available, 52, brb.w0(null, i, false), hashMap);
+                            ieVar.X = true;
+                            ieVar.S = nd6.M0(2131752267, null);
+                            ieVar.U = nd6.M0(2131752383, null);
+                            b10.u(null, 2131751974, alertDialog$Builder, null);
+                        }
+                    }
+                    rfcVar.a(null);
+                    break;
+                } else {
+                    rfcVar.a((TL_stories.TL_premium_boostsStatus) tLObject);
+                    break;
+                }
+                break;
+            default:
+                if (!(tLObject instanceof TLRPC.TL_payments_paymentFormStarGift)) {
+                    e0b.c(tL_error == null ? "NO_PAYMENT_FORM" : tL_error.text);
+                    rfcVar.a(null);
+                    break;
+                } else {
+                    rfcVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
+                    break;
+                }
         }
-        if (str.equals("drawableMsgInSelected")) {
-            return wh1Var.u0;
-        }
-        if (str.equals("drawableMsgOut")) {
-            return wh1Var.v0;
-        }
-        if (str.equals("drawableMsgOutSelected")) {
-            return wh1Var.w0;
-        }
-        if (str.equals("drawableMsgOutCheckRead")) {
-            drawable2.setColorFilter(h(aob.Cb), PorterDuff.Mode.MULTIPLY);
-            return drawable2;
-        }
-        if (str.equals("drawableMsgOutHalfCheck")) {
-            drawable.setColorFilter(h(aob.Cb), PorterDuff.Mode.MULTIPLY);
-            return drawable;
-        }
-        vnb vnbVar = wh1Var.r0;
-        return vnbVar != null ? vnbVar.getDrawable(str) : aob.P0(str);
     }
 
-    @Override // vnb
-    public final int h(int i) {
-        wh1 wh1Var = this.a;
-        SparseIntArray sparseIntArray = wh1Var.s0;
-        int indexOfKey = sparseIntArray.indexOfKey(i);
-        if (indexOfKey >= 0) {
-            return sparseIntArray.valueAt(indexOfKey);
-        }
-        vnb vnbVar = wh1Var.r0;
-        return vnbVar != null ? vnbVar.h(i) : aob.w0(null, i, false);
-    }
-
-    @Override // vnb
-    public final int j(int i) {
-        return h(i);
-    }
-
-    @Override // vnb
-    public final void i(int i, int i2) {
+    public /* synthetic */ vh1(TLObject tLObject, rfc rfcVar, TLRPC.TL_error tL_error) {
+        this.b = tLObject;
+        this.d = rfcVar;
+        this.c = tL_error;
     }
 }

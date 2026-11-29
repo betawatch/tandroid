@@ -1,90 +1,159 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import java.util.Random;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class yh2 {
-    public float g;
-    public float j;
-    public final Path a = new Path();
-    public final float[] b = new float[4];
-    public final float[] c = new float[4];
-    public final Matrix d = new Matrix();
-    public final Random h = new Random();
-    public final byte f = 6;
-    public final float e = (float) (Math.tan(0.2617993877991494d) * 1.3333333333333333d);
-    public final float[] i = new float[6];
+public final class yh2 extends jo {
+    public final /* synthetic */ byte s;
+    public Object w;
 
-    public yh2() {
-        for (int i = 0; i < this.f; i++) {
-            this.i[i] = (this.h.nextInt() % 100) / 100.0f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yh2(FrameLayout frameLayout, Context context, byte b) {
+        super(context, false, false, false);
+        this.s = b;
+        this.w = frameLayout;
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.s) {
+            case 4:
+                int measuredWidth = (int) ((getMeasuredWidth() - getDrawable().c()) - hm.L(20.0f));
+                Drawable drawable = (Drawable) this.w;
+                drawable.setBounds(measuredWidth, um8.D(17.0f, getMeasuredHeight(), 2), hm.L(17.0f) + measuredWidth, (hm.L(17.0f) + getMeasuredHeight()) / 2);
+                drawable.draw(canvas);
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
     }
 
-    public final void a(float f, float f2, Canvas canvas, Paint paint) {
-        yh2 yh2Var = this;
-        float f3 = yh2Var.g;
-        float f4 = (f3 - 0.0f) - 0.0f;
-        float f5 = f3 + 0.0f + 0.0f;
-        float max = Math.max(f4, f5);
-        float f6 = yh2Var.e;
-        float f7 = max * f6 * 1.0f;
-        Path path = yh2Var.a;
-        path.reset();
-        int i = 0;
-        while (true) {
-            byte b = yh2Var.f;
-            if (i >= b) {
-                canvas.save();
-                canvas.rotate(0.0f, f, f2);
-                canvas.drawPath(path, paint);
-                canvas.restore();
-                return;
-            }
-            Matrix matrix = yh2Var.d;
-            matrix.reset();
-            float f8 = 360.0f / b;
-            matrix.setRotate(i * f8, f, f2);
-            float f9 = i % 2 == 0 ? f4 : f5;
-            float f10 = yh2Var.j;
-            float[] fArr = yh2Var.i;
-            float f11 = (fArr[i] * f10) + f9;
-            float[] fArr2 = yh2Var.b;
-            fArr2[0] = f;
-            float f12 = f2 - f11;
-            fArr2[1] = f12;
-            float f13 = f5;
-            fArr2[2] = c00.x(f10, fArr[i], f6, f + f7);
-            fArr2[3] = f12;
-            matrix.mapPoints(fArr2);
-            int i2 = i + 1;
-            int i3 = i2 >= b ? 0 : i2;
-            float f14 = i3 % 2 == 0 ? f4 : f13;
-            float f15 = yh2Var.j;
-            float f16 = (fArr[i3] * f15) + f14;
-            float[] fArr3 = yh2Var.c;
-            fArr3[0] = f;
-            float f17 = f2 - f16;
-            fArr3[1] = f17;
-            float f18 = f4;
-            fArr3[2] = c00.x(f15, fArr[i3], f6, f - f7);
-            fArr3[3] = f17;
-            matrix.reset();
-            matrix.setRotate(f8 * i3, f, f2);
-            matrix.mapPoints(fArr3);
-            if (i == 0) {
-                path.moveTo(fArr2[0], fArr2[1]);
-            }
-            path.cubicTo(fArr2[2], fArr2[3], fArr3[2], fArr3[3], fArr3[0], fArr3[1]);
-            i = i2;
-            f5 = f13;
-            f4 = f18;
-            yh2Var = this;
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.s) {
+            case 3:
+                super.invalidate();
+                el8 el8Var = (el8) this.w;
+                gl8 gl8Var = el8Var.d;
+                if (el8Var == gl8Var.l1.getPinnedHeader()) {
+                    gl8Var.l1.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.invalidate();
+                break;
         }
+    }
+
+    @Override // jo, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int p1;
+        switch (this.s) {
+            case 0:
+                super.onDraw(canvas);
+                ((ai2) this.w).f();
+                break;
+            case 1:
+                ShapeDrawable shapeDrawable = (ShapeDrawable) this.w;
+                if (shapeDrawable != null && shapeDrawable.getPaint().getColor() != (p1 = brb.p1(0.15f, brb.w0(null, brb.L6, false)))) {
+                    shapeDrawable.getPaint().setColor(p1);
+                }
+                shapeDrawable.setBounds(0, 0, (int) (getDrawable().c() + getPaddingLeft() + getPaddingRight()), getMeasuredHeight());
+                shapeDrawable.draw(canvas);
+                super.onDraw(canvas);
+                break;
+            case 5:
+                canvas.save();
+                canvas.translate(hm.L(15.0f), 0.0f);
+                super.onDraw(canvas);
+                canvas.translate(((getMeasuredWidth() - d()) / 2.0f) - hm.L(30.0f), hm.L(11.0f));
+                ((mdc) this.w).b.draw(canvas);
+                canvas.restore();
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // jo, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.s) {
+            case 2:
+                ma6 ma6Var = (ma6) this.w;
+                TextView textView = ma6Var.f;
+                TextView textView2 = ma6Var.d;
+                int size = View.MeasureSpec.getSize(i);
+                if (size <= 0) {
+                    size = hm.q.x - hm.L(20.0f);
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) ((size - textView2.getPaint().measureText(textView2.getText().toString())) - textView.getPaint().measureText(textView.getText().toString())), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(24.0f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean post(Runnable runnable) {
+        switch (this.s) {
+            case 3:
+                gl8 gl8Var = ((el8) this.w).d;
+                qn qnVar = gl8.L1;
+                return gl8Var.b.post(runnable);
+            default:
+                return super.post(runnable);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean postDelayed(Runnable runnable, long j) {
+        switch (this.s) {
+            case 3:
+                gl8 gl8Var = ((el8) this.w).d;
+                qn qnVar = gl8.L1;
+                return gl8Var.b.postDelayed(runnable, j);
+            default:
+                return super.postDelayed(runnable, j);
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yh2(Context context, boolean z, boolean z2, boolean z3) {
+        super(context, z, z2, z3);
+        this.s = (byte) 1;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yh2(mdc mdcVar, Context context) {
+        super(context, true, true, true);
+        this.s = (byte) 5;
+        this.w = mdcVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yh2(ma6 ma6Var, Context context) {
+        super(context, false, true, true);
+        this.s = (byte) 2;
+        this.w = ma6Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yh2(w1b w1bVar, Context context, Drawable drawable) {
+        super(context, false, false, false);
+        this.s = (byte) 4;
+        this.w = drawable;
     }
 }

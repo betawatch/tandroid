@@ -1,42 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ka9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ la9 b;
+import android.view.View;
 
-    public /* synthetic */ ka9(la9 la9Var, byte b) {
-        this.a = b;
-        this.b = la9Var;
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public interface ka9 {
+    void b(View view);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        la9 la9Var = this.b;
-        switch (b) {
-            case 0:
-                na9 na9Var = la9Var.b.d;
-                if (na9Var != null) {
-                    na9Var.postRunnable(na9Var.x);
-                    break;
-                }
-                break;
-            case 1:
-                na9 na9Var2 = la9Var.b.d;
-                if (na9Var2 != null) {
-                    na9Var2.postRunnable(na9Var2.x);
-                    break;
-                }
-                break;
-            default:
-                pa9 pa9Var = la9Var.b;
-                na9 na9Var3 = pa9Var.d;
-                na9Var3.getClass();
-                na9Var3.postRunnable(new ma9(na9Var3, (byte) 1));
-                pa9Var.d = null;
-                break;
-        }
-    }
+    void c();
 }

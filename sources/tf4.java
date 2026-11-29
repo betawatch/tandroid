@@ -1,56 +1,32 @@
 // default package
 
-import android.graphics.PointF;
-import java.nio.ByteBuffer;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public interface tf4 {
-    ByteBuffer a();
+public final /* synthetic */ class tf4 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rg4 b;
 
-    boolean g();
+    public /* synthetic */ tf4(rg4 rg4Var, byte b) {
+        this.a = b;
+        this.b = rg4Var;
+    }
 
-    float getBlurAngle();
-
-    float getBlurExcludeBlurSize();
-
-    PointF getBlurExcludePoint();
-
-    float getBlurExcludeSize();
-
-    int getBlurType();
-
-    float getContrastValue();
-
-    float getEnhanceValue();
-
-    float getExposureValue();
-
-    float getFadeValue();
-
-    float getGrainValue();
-
-    float getHighlightsValue();
-
-    float getSaturationValue();
-
-    float getShadowsValue();
-
-    float getSharpenValue();
-
-    float getSoftenSkinValue();
-
-    int getTintHighlightsColor();
-
-    float getTintHighlightsIntensityValue();
-
-    int getTintShadowsColor();
-
-    float getTintShadowsIntensityValue();
-
-    float getVignetteValue();
-
-    float getWarmthValue();
-
-    boolean i();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        rg4 rg4Var = this.b;
+        switch (b) {
+            case 0:
+                hm.c3(new lx3(rg4Var, tLObject, (byte) 29));
+                break;
+            default:
+                rg4Var.getClass();
+                hm.c3(new wf4((Object) rg4Var, (Object) tL_error, (Object) tLObject, (byte) 0));
+                break;
+        }
+    }
 }

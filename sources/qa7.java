@@ -1,71 +1,48 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qa7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ye7 b;
+    public final /* synthetic */ r54 c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qa7 implements RequestDelegate {
-    public final /* synthetic */ byte a = 2;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ fn7 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-
-    public /* synthetic */ qa7(uc7 uc7Var, int i, TLRPC.Chat chat, TLRPC.User user, boolean z) {
-        this.d = uc7Var;
-        this.b = i;
-        this.e = chat;
-        this.f = user;
-        this.c = z;
+    public /* synthetic */ qa7(ye7 ye7Var, r54 r54Var, byte b) {
+        this.a = b;
+        this.b = ye7Var;
+        this.c = r54Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        fn7 fn7Var = this.d;
+        r54 r54Var = this.c;
+        ye7 ye7Var = this.b;
         switch (b) {
             case 0:
-                uc7 uc7Var = (uc7) fn7Var;
-                TLRPC.Chat chat = (TLRPC.Chat) obj2;
-                TLRPC.User user = (TLRPC.User) obj;
-                uc7Var.getClass();
-                if (tL_error == null) {
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add(Integer.valueOf(this.b));
-                    uc7Var.getMessagesStorage().e2(chat != null ? -chat.id : user.id, arrayList, !this.c, -1, 0, false, null);
-                    uc7Var.Y3((TLRPC.Updates) tLObject, false);
-                    break;
+                zj6 zj6Var = r54Var.c;
+                int m = zj6Var.m();
+                for (int i = 0; i < m; i++) {
+                    ye7Var.getNotificationCenter().k(50, Long.valueOf(zj6Var.j(i)), zj6Var.n(i), Boolean.FALSE);
                 }
                 break;
             case 1:
-                hl.c3(new q25((e) fn7Var, obj2, this.b, obj, this.c, tLObject, (byte) 1));
+                zj6 zj6Var2 = r54Var.c;
+                int m2 = zj6Var2.m();
+                for (int i2 = 0; i2 < m2; i2++) {
+                    ye7Var.getNotificationCenter().k(50, Long.valueOf(zj6Var2.j(i2)), zj6Var2.n(i2), Boolean.FALSE);
+                }
                 break;
             default:
-                hl.c3(new q25((e) fn7Var, obj2, this.b, (Object) tLObject, this.c, (TLObject) obj, (byte) 2));
+                zj6 zj6Var3 = r54Var.c;
+                if (!zj6Var3.i()) {
+                    int m3 = zj6Var3.m();
+                    for (int i3 = 0; i3 < m3; i3++) {
+                        ye7Var.getNotificationCenter().k(1, Long.valueOf(zj6Var3.j(i3)), zj6Var3.n(i3), Boolean.FALSE, 0);
+                    }
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ qa7(lm7 lm7Var, jm7 jm7Var, int i, String str, boolean z) {
-        this.d = lm7Var;
-        this.e = jm7Var;
-        this.b = i;
-        this.f = str;
-        this.c = z;
-    }
-
-    public /* synthetic */ qa7(l98 l98Var, String str, int i, boolean z, TLRPC.User user) {
-        this.d = l98Var;
-        this.e = str;
-        this.b = i;
-        this.c = z;
-        this.f = user;
     }
 }

@@ -1,115 +1,77 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ym2 implements mx2, Serializable {
-    public final mx2 a;
-    public final kx2 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class ym2 extends xl4 {
+    public static int W;
+    public final /* synthetic */ byte V;
 
-    public ym2(kx2 kx2Var, mx2 mx2Var) {
-        mx2Var.getClass();
-        this.a = mx2Var;
-        this.b = kx2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ym2(Context context, wqb wqbVar, byte b) {
+        super(context, wqbVar);
+        this.V = b;
     }
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (this == obj) {
-            return true;
+    @Override // xl4
+    public final int getColumnsCount() {
+        switch (this.V) {
+            case 1:
+            case 3:
+                return 3;
+            case 2:
+            default:
+                return super.getColumnsCount();
         }
-        if (obj instanceof ym2) {
-            ym2 ym2Var = (ym2) obj;
-            int i = 2;
-            ym2 ym2Var2 = ym2Var;
-            int i2 = 2;
-            while (true) {
-                mx2 mx2Var = ym2Var2.a;
-                ym2Var2 = mx2Var instanceof ym2 ? (ym2) mx2Var : null;
-                if (ym2Var2 == null) {
+    }
+
+    @Override // xl4
+    public final int getViewType() {
+        switch (this.V) {
+            case 3:
+                return 2;
+            default:
+                return super.getViewType();
+        }
+    }
+
+    @Override // xl4, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.V) {
+            case 0:
+                int i3 = 0;
+                if (getParent() instanceof ViewGroup) {
+                    ViewGroup viewGroup = (ViewGroup) getParent();
+                    int i4 = 0;
+                    while (i3 < viewGroup.getChildCount()) {
+                        View childAt = viewGroup.getChildAt(i3);
+                        if ((childAt instanceof qvc) && childAt.getMeasuredHeight() > 0) {
+                            i4 = Math.max(i4, childAt.getMeasuredHeight());
+                        }
+                        i3++;
+                    }
+                    i3 = i4;
+                }
+                if (i3 <= 0) {
+                    i3 = W;
+                }
+                if (i3 > 0) {
+                    setMeasuredDimension(View.MeasureSpec.getSize(i), i3);
+                    break;
+                } else {
+                    super.onMeasure(i, i2);
                     break;
                 }
-                i2++;
-            }
-            ym2 ym2Var3 = this;
-            while (true) {
-                mx2 mx2Var2 = ym2Var3.a;
-                ym2Var3 = mx2Var2 instanceof ym2 ? (ym2) mx2Var2 : null;
-                if (ym2Var3 == null) {
-                    break;
-                }
-                i++;
-            }
-            if (i2 == i) {
-                while (true) {
-                    kx2 kx2Var = this.b;
-                    if (!ur5.a(ym2Var.get(kx2Var.getKey()), kx2Var)) {
-                        z = false;
-                        break;
-                    }
-                    mx2 mx2Var3 = this.a;
-                    if (!(mx2Var3 instanceof ym2)) {
-                        mx2Var3.getClass();
-                        kx2 kx2Var2 = (kx2) mx2Var3;
-                        z = ur5.a(ym2Var.get(kx2Var2.getKey()), kx2Var2);
-                        break;
-                    }
-                    this = (ym2) mx2Var3;
-                }
-                if (z) {
-                    return true;
-                }
-            }
+            case 1:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 2:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), hm.L(104.0f));
+                break;
         }
-        return false;
-    }
-
-    @Override // mx2
-    public final Object fold(Object obj, is4 is4Var) {
-        return is4Var.invoke(this.a.fold(obj, is4Var), this.b);
-    }
-
-    @Override // mx2
-    public final kx2 get(lx2 lx2Var) {
-        lx2Var.getClass();
-        while (true) {
-            kx2 kx2Var = this.b.get(lx2Var);
-            if (kx2Var != null) {
-                return kx2Var;
-            }
-            mx2 mx2Var = this.a;
-            if (!(mx2Var instanceof ym2)) {
-                return mx2Var.get(lx2Var);
-            }
-            this = (ym2) mx2Var;
-        }
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + this.a.hashCode();
-    }
-
-    @Override // mx2
-    public final mx2 minusKey(lx2 lx2Var) {
-        lx2Var.getClass();
-        kx2 kx2Var = this.b;
-        kx2 kx2Var2 = kx2Var.get(lx2Var);
-        mx2 mx2Var = this.a;
-        if (kx2Var2 != null) {
-            return mx2Var;
-        }
-        mx2 minusKey = mx2Var.minusKey(lx2Var);
-        return minusKey == mx2Var ? this : minusKey == u24.a ? kx2Var : new ym2(kx2Var, minusKey);
-    }
-
-    @Override // mx2
-    public final mx2 plus(mx2 mx2Var) {
-        mx2Var.getClass();
-        return mx2Var == u24.a ? this : (mx2) mx2Var.fold(this, new xm2((byte) 1));
-    }
-
-    public final String toString() {
-        return "[" + ((String) fold("", new xm2((byte) 0))) + ']';
     }
 }

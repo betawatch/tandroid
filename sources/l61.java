@@ -1,55 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class l61 extends n61 {
+    public final int e;
+    public final int f;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class l61 extends w71 {
-    public final /* synthetic */ byte I = 1;
-    public final /* synthetic */ Object J;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l61(df3 df3Var, Context context, e eVar) {
-        super(context, eVar, null, null);
-        this.J = df3Var;
+    public l61(byte[] bArr, int i, int i2) {
+        super(bArr);
+        n61.i(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
     }
 
-    public final void f(boolean z) {
-        jla jlaVar;
-        jla jlaVar2;
-        z61 z61Var = (z61) this.J;
-        if (!z) {
-            jlaVar = ((e) z61Var).simpleActionBar;
-            jlaVar.y();
-            return;
+    @Override // n61
+    public final byte h(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[this.e + i];
         }
-        fm0 fm0Var = z61Var.T;
-        if (fm0Var != null) {
-            fm0Var.a(true, true);
+        if (i < 0) {
+            throw new ArrayIndexOutOfBoundsException(mk9.k(i, "Index < 0: "));
         }
-        jlaVar2 = ((e) z61Var).simpleActionBar;
-        jlaVar2.L();
+        throw new ArrayIndexOutOfBoundsException(b10.h(i, i2, "Index > length: ", ", "));
     }
 
-    @Override // w71, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.I) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((((df3) this.J).q1 - a.getCurrentActionBarHeight()) - hl.m, TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
+    @Override // n61
+    public final void k(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.e, bArr, 0, i);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l61(z61 z61Var, Context context, z61 z61Var2, vy4 vy4Var, wka wkaVar) {
-        super(context, z61Var2, vy4Var, wkaVar);
-        this.J = z61Var;
+    @Override // n61
+    public final int l() {
+        return this.e;
+    }
+
+    @Override // n61
+    public final byte m(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override // n61
+    public final int size() {
+        return this.f;
     }
 }

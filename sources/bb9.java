@@ -1,22 +1,119 @@
 // default package
 
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class bb9 extends FrameLayout {
-    public View a;
-    public TextView b;
+public final class bb9 implements ma9 {
+    public RecyclerView a;
+    public boolean c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public final ab9 k;
+    public int b = -1;
+    public final int j = hm.L(80.0f);
+    public final pk7 l = new pk7(this, (byte) 14);
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(80.0f), TLObject.FLAG_30));
+    public bb9(ab9 ab9Var) {
+        this.k = ab9Var;
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // ma9
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        View F = recyclerView.F(motionEvent.getX(), motionEvent.getY());
+        int S = F != null ? RecyclerView.S(F) : -1;
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        ab9 ab9Var = this.k;
+        pk7 pk7Var = this.l;
+        if (action == 1) {
+            this.c = false;
+            this.g = false;
+            this.h = false;
+            hm.r(pk7Var);
+            ab9Var.s(false);
+            return;
+        }
+        if (action == 2) {
+            if (this.j > -1) {
+                if (y >= 0.0f && y <= this.d) {
+                    this.h = false;
+                    if (!this.g) {
+                        this.g = true;
+                        hm.r(pk7Var);
+                        hm.c3(pk7Var);
+                    }
+                    this.i = ((int) (this.d - (y - 0.0f))) / 2;
+                } else if (y >= this.e && y <= this.f) {
+                    this.g = false;
+                    if (!this.h) {
+                        this.h = true;
+                        hm.r(pk7Var);
+                        hm.c3(pk7Var);
+                    }
+                    this.i = ((int) ((y + this.f) - (this.e + r11))) / 2;
+                } else if (this.g || this.h) {
+                    hm.r(pk7Var);
+                    this.g = false;
+                    this.h = false;
+                }
+            }
+            if (S == -1 || this.b == S) {
+                return;
+            }
+            this.b = S;
+            ab9Var.k0(F, !ab9Var.q0(S));
+        }
+    }
+
+    @Override // ma9
+    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
+        boolean z = this.c && !(recyclerView.getAdapter() == null || recyclerView.getAdapter().b() == 0);
+        if (z) {
+            this.a = recyclerView;
+            int i = this.j;
+            if (i > -1) {
+                this.d = i;
+                this.e = recyclerView.getMeasuredHeight() - i;
+                this.f = recyclerView.getMeasuredHeight();
+            }
+        }
+        if (z && motionEvent.getAction() == 1) {
+            this.c = false;
+            this.g = false;
+            this.h = false;
+            hm.r(this.l);
+            this.k.s(false);
+        }
+        return z;
+    }
+
+    public final void d(int i, View view, boolean z) {
+        if (this.c) {
+            return;
+        }
+        this.b = -1;
+        hm.r(this.l);
+        this.g = false;
+        this.h = false;
+        ab9 ab9Var = this.k;
+        if (!ab9Var.w(i)) {
+            this.c = false;
+            return;
+        }
+        ab9Var.s(true);
+        ab9Var.k0(view, z);
+        this.c = true;
+        this.b = i;
+    }
+
+    @Override // ma9
+    public final void c(boolean z) {
     }
 }

@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class pge implements zq7 {
+public final class pge implements et7 {
     public static final pge a = new pge();
-    public static final sa4 b = new sa4("maxMs", c00.n(xnb.p(xmd.class, new skd(1))));
-    public static final sa4 c = new sa4("minMs", c00.n(xnb.p(xmd.class, new skd(2))));
-    public static final sa4 d = new sa4("avgMs", c00.n(xnb.p(xmd.class, new skd(3))));
-    public static final sa4 e = new sa4("firstQuartileMs", c00.n(xnb.p(xmd.class, new skd(4))));
-    public static final sa4 f = new sa4("medianMs", c00.n(xnb.p(xmd.class, new skd(5))));
-    public static final sa4 g = new sa4("thirdQuartileMs", c00.n(xnb.p(xmd.class, new skd(6))));
 
-    @Override // l34
-    public final void a(Object obj, Object obj2) {
-        u7f u7fVar = (u7f) obj;
-        ar7 ar7Var = (ar7) obj2;
-        ar7Var.a(b, u7fVar.a);
-        ar7Var.a(c, u7fVar.b);
-        ar7Var.a(d, u7fVar.c);
-        ar7Var.a(e, u7fVar.d);
-        ar7Var.a(f, u7fVar.e);
-        ar7Var.a(g, u7fVar.f);
+    static {
+        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+    }
+
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

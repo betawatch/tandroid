@@ -1,73 +1,41 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.util.HashMap;
+import android.content.Context;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class rw8 implements m34 {
-    public final /* synthetic */ byte a;
-    public final HashMap b;
-    public final HashMap c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class rw8 extends dbc {
+    public static final /* synthetic */ int b = 0;
 
-    public rw8(byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
-            case 3:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
-            default:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
-        }
+    static {
+        dbc.h(new rw8());
     }
 
-    @Override // m34
-    public final /* bridge */ /* synthetic */ m34 a(Class cls, zq7 zq7Var) {
-        byte b = this.a;
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        switch (b) {
-            case 1:
-                hashMap2.put(cls, zq7Var);
-                hashMap.remove(cls);
-                break;
-            case 2:
-                hashMap2.put(cls, zq7Var);
-                hashMap.remove(cls);
-                break;
-            default:
-                hashMap2.put(cls, zq7Var);
-                hashMap.remove(cls);
-                break;
+    @Override // dbc
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        n86 n86Var = (n86) view;
+        n86Var.setGravity(ebcVar.A);
+        Object obj = ebcVar.I;
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            Object obj2 = ebcVar.H;
+            asb.X(n86Var, intValue, obj2 instanceof wqb ? (wqb) obj2 : null);
+        } else {
+            zrb zrbVar = asb.a;
+            n86Var.setTag(R.id.theme_bind, null);
+            n86Var.setTextColor((int) ebcVar.C);
         }
-        return this;
+        n86Var.setTextSize(1, ebcVar.B);
+        n86Var.setTypeface(ebcVar.r ? hm.o() : null);
+        int i = ebcVar.i;
+        n86Var.setPadding(i, 0, i, ebcVar.k);
+        n86Var.setText(ebcVar.m);
     }
 
-    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        qw8 qw8Var = new qw8(byteArrayOutputStream, hashMap2, hashMap);
-        if (obj == null) {
-            return;
-        }
-        zq7 zq7Var = (zq7) hashMap2.get(obj.getClass());
-        if (zq7Var != null) {
-            zq7Var.a(obj, qw8Var);
-            return;
-        }
-        throw new o34("No encoder for " + obj.getClass());
-    }
-
-    public rw8(HashMap hashMap, HashMap hashMap2) {
-        this.a = (byte) 0;
-        this.b = hashMap;
-        this.c = hashMap2;
+    @Override // dbc
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new b31(context, null, (byte) 8);
     }
 }

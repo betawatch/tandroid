@@ -1,44 +1,46 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class zwb extends c79 {
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public ywb e;
-    public int f;
-    public final /* synthetic */ axb h;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public enum zwb implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7("present"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17("supported"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27("not-supported");
 
-    public zwb(axb axbVar) {
-        this.h = axbVar;
+    public static final Parcelable.Creator<zwb> CREATOR = new lhd((byte) 8);
+    public final String a;
+
+    zwb(String str) {
+        this.a = str;
     }
 
-    @Override // c79
-    public final boolean D(f89 f89Var) {
-        return true;
+    public static zwb a(String str) {
+        for (zwb zwbVar : values()) {
+            if (str.equals(zwbVar.a)) {
+                return zwbVar;
+            }
+        }
+        throw new axb(te4.y("TokenBindingStatus ", str, " not supported"));
     }
 
-    @Override // j79
-    public final int b() {
-        return this.c.size();
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // j79
-    public final void t(f89 f89Var, int i) {
-        ArrayList arrayList = this.c;
-        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
-        String str = (String) this.d.get(i);
-        bd5 bd5Var = (bd5) f89Var.a;
-        bd5Var.e(chat, chat.title, str, i != arrayList.size() - 1);
-        bd5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
     }
 
-    @Override // j79
-    public final f89 x(ViewGroup viewGroup, int i) {
-        return new n69(new bd5(viewGroup.getContext(), 1, 0, false));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

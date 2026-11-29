@@ -1,17 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bf1 implements h69, ry4 {
-    public final /* synthetic */ wf1 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class bf1 extends ohb implements Comparable {
+    public long s;
 
-    @Override // h69
-    public final void f() {
-        this.a.h1();
-    }
-
-    @Override // ry4
-    public final void k(int i) {
-        this.a.R0(i);
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        bf1 bf1Var = (bf1) obj;
+        if (isEndOfStream() != bf1Var.isEndOfStream()) {
+            return isEndOfStream() ? 1 : -1;
+        }
+        long j = this.e - bf1Var.e;
+        if (j == 0) {
+            j = this.s - bf1Var.s;
+            if (j == 0) {
+                return 0;
+            }
+        }
+        return j > 0 ? 1 : -1;
     }
 }

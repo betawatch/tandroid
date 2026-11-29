@@ -1,20 +1,41 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class rbd {
-    public static final rbd a;
-    public static final /* synthetic */ rbd[] b;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-    static {
-        rbd rbdVar = new rbd("DEFAULT", 0);
-        a = rbdVar;
-        b = new rbd[]{rbdVar, new rbd("SIGNED", 1), new rbd("FIXED", 2)};
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class rbd extends z15 {
+    public static final ap m = new ap("Auth.Api.Identity.SignIn.API", new mt5(8), new yo());
+    public final String l;
+
+    public rbd(Context context, lcd lcdVar) {
+        super(context, m, lcdVar, y15.c);
+        this.l = tbd.a();
     }
 
-    public static rbd[] values() {
-        return (rbd[]) b.clone();
+    public static tna f(Intent intent) {
+        Status status = Status.h;
+        if (intent == null) {
+            throw new bp(status);
+        }
+        Parcelable.Creator<Status> creator = Status.CREATOR;
+        byte[] byteArrayExtra = intent.getByteArrayExtra("status");
+        Status status2 = (Status) (byteArrayExtra == null ? null : n1f.a(byteArrayExtra, creator));
+        if (status2 == null) {
+            throw new bp(Status.r);
+        }
+        if (!status2.b()) {
+            throw new bp(status2);
+        }
+        Parcelable.Creator<tna> creator2 = tna.CREATOR;
+        byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
+        tna tnaVar = (tna) (byteArrayExtra2 != null ? n1f.a(byteArrayExtra2, creator2) : null);
+        if (tnaVar != null) {
+            return tnaVar;
+        }
+        throw new bp(status);
     }
 }

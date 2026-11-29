@@ -1,35 +1,67 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t0a implements ValueAnimator.AnimatorUpdateListener {
+public final class t0a extends Fade {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ w0a b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ SecretMediaViewer d;
 
-    public /* synthetic */ t0a(w0a w0aVar, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t0a(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
+        super(1);
         this.a = b;
-        this.b = w0aVar;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        w0a w0aVar = this.b;
         switch (b) {
-            case 0:
-                w0aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                w0aVar.W.i0.invalidate();
-                break;
             case 1:
-                w0aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                w0aVar.W.i0.invalidate();
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
                 break;
             default:
-                w0aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                w0aVar.W.i0.invalidate();
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
                 break;
+        }
+    }
+
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 0:
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.Y) {
+                    onAppear.addListener(new z89((Object) this, (byte) 6));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new o69(this, (byte) 15));
+                }
+                return onAppear;
+            default:
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+        }
+    }
+
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.Y) {
+                    onDisappear.addListener(new z89((Object) this, (byte) 7));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new o69(this, (byte) 16));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 }

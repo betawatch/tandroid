@@ -1,8 +1,27 @@
 // default package
 
-import android.widget.LinearLayout;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public class r46 extends LinearLayout.LayoutParams {
+public final class r46 {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final long b;
+    public final mca c;
+
+    static {
+        String str = ifc.a;
+        d = "0";
+        e = "1";
+        f = "4";
+        g = "5";
+    }
+
+    public r46(int i, long j, mca mcaVar) {
+        this.a = i;
+        this.b = j;
+        this.c = mcaVar;
+    }
 }

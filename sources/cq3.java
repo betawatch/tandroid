@@ -1,87 +1,41 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class cq3 implements fn7 {
-    public final int a;
-    public final File b;
-    public r47 c;
-    public final aq3 d;
-    public final bq3 e;
-    public final zp3 f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class cq3 {
+    public static ArrayList j;
+    public static cq3 k;
+    public static final ArrayList l = new ArrayList();
+    public static final sw m = new sw(6);
+    public ArrayList a;
+    public SparseIntArray b;
+    public ArrayList c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public boolean h;
+    public p1 i;
 
-    public cq3(int i, c8b c8bVar, File file, aq3 aq3Var, bq3 bq3Var, zp3 zp3Var) {
-        this.a = i;
-        this.b = file;
-        this.d = aq3Var;
-        this.e = bq3Var;
-        this.f = zp3Var;
-        if (this.c != null) {
+    public static void a(Runnable runnable) {
+        if (Thread.currentThread() != a.d.getLooper().getThread()) {
+            boolean z = f21.a;
+            fd4.g(new RuntimeException("wrong thread"), true);
             return;
         }
-        jn7.f(i).a(this, jn7.a2);
-        jn7.f(i).a(this, jn7.b2);
-        jn7.f(i).a(this, jn7.c2);
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.id = 1;
-        tL_message.attachPath = file.getAbsolutePath();
-        this.c = new r47(i, tL_message, null, false, false);
-        c8bVar.s(new zj3(this, (byte) 4));
-    }
-
-    public final void a(boolean z) {
-        if (this.c == null) {
-            return;
-        }
-        int i = this.a;
-        jn7.f(i).n(this, jn7.a2);
-        jn7.f(i).n(this, jn7.b2);
-        jn7.f(i).n(this, jn7.c2);
-        if (z) {
-            MediaController.z().d(this.c);
-        }
-        this.c = null;
-    }
-
-    @Override // fn7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == jn7.a2) {
-            return;
-        }
-        if (i != jn7.b2) {
-            if (i == jn7.c2 && ((r47) objArr[0]) == this.c) {
-                a(false);
-                try {
-                    File file = this.b;
-                    if (file != null) {
-                        file.delete();
-                    }
-                } catch (Exception unused) {
-                }
-                this.f.run();
-                return;
+        if (j == null) {
+            ArrayList arrayList = l;
+            if (arrayList.isEmpty()) {
+                j = new ArrayList(100);
+            } else {
+                j = (ArrayList) te4.l(1, arrayList);
             }
-            return;
+            hm.c3(m);
         }
-        if (((r47) objArr[0]) == this.c) {
-            ((Long) objArr[2]).getClass();
-            long longValue = ((Long) objArr[3]).longValue();
-            Float f = (Float) objArr[4];
-            f.getClass();
-            this.e.a(f);
-            if (longValue > 0) {
-                this.d.run();
-                VideoEncodingService videoEncodingService = VideoEncodingService.e;
-                if (videoEncodingService != null) {
-                    videoEncodingService.stopSelf();
-                }
-                a(false);
-            }
-        }
+        j.add(runnable);
     }
 }

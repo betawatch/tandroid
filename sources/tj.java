@@ -1,35 +1,10 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class tj {
-    public volatile Object a;
-    public final Object b;
-    public volatile Object c;
-
-    public tj(au7 au7Var) {
-        z3f z3fVar = new z3f((byte) 18);
-        qf5 qf5Var = new qf5((byte) 28);
-        this.c = z3fVar;
-        this.b = new ArrayList();
-        this.a = qf5Var;
-        au7Var.a(new bg(this));
-    }
-
-    public final boolean a() {
-        try {
-            Context context = (Context) this.b;
-            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
-        } catch (Exception e) {
-            old.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
-            return false;
-        }
-    }
-
-    public /* synthetic */ tj(Object obj) {
-        this.b = obj;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class tj extends ns7 {
+    @Override // ns7
+    public final CharSequence d(int i) {
+        return nd6.G(i + 1, "Times", new Object[0]);
     }
 }

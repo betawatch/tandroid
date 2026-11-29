@@ -1,32 +1,43 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gh3 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uj3 b;
-    public final /* synthetic */ float c;
+public final /* synthetic */ class gh3 implements vk3, rv2 {
+    public final /* synthetic */ kh3 a;
 
-    public /* synthetic */ gh3(uj3 uj3Var, float f, byte b) {
-        this.a = b;
-        this.b = uj3Var;
-        this.c = f;
+    public /* synthetic */ gh3(kh3 kh3Var) {
+        this.a = kh3Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.c;
-        uj3 uj3Var = this.b;
-        switch (b) {
-            case 0:
-                uj3Var.f4(f, valueAnimator);
-                break;
-            default:
-                uj3Var.T3(f, valueAnimator);
-                break;
+    @Override // vk3
+    public final boolean E() {
+        return false;
+    }
+
+    @Override // rv2
+    public final void b(TLRPC.User user) {
+        this.a.q0(user);
+    }
+
+    @Override // vk3
+    public final boolean q(bl3 bl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, u2c u2cVar) {
+        if (arrayList.isEmpty()) {
+            return true;
         }
+        long j = ((mh7) arrayList.get(0)).a;
+        if (!fh3.D(j)) {
+            return true;
+        }
+        kh3 kh3Var = this.a;
+        kh3Var.q0(kh3Var.getMessagesController().Y1(Long.valueOf(j)));
+        return true;
+    }
+
+    @Override // vk3
+    public final boolean s(bl3 bl3Var) {
+        return false;
     }
 }

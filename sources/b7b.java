@@ -1,152 +1,38 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b7b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p7b b;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final class b7b {
-    public static CharSequence[] y;
-    public int a;
-    public Long b;
-    public Integer c;
-    public Integer d;
-    public boolean e;
-    public TLRPC.Document g;
-    public SpannableStringBuilder k;
-    public String l;
-    public boolean m;
-    public pkb n;
-    public pkb o;
-    public boolean p;
-    public boolean q;
-    public View r;
-    public Runnable s;
-    public int x;
-    public boolean f = true;
-    public final mm h = new mm(0, 350, k43.h);
-    public final v41 i = new v41((View) null);
-    public final hf0 j = aob.Y(553648127, 0, 0);
-    public final Paint t = new Paint(1);
-    public final Paint u = new Paint(1);
-    public final Path v = new Path();
-    public final RectF w = new RectF();
-
-    public static CharSequence d() {
-        CharSequence[] charSequenceArr = y;
-        if (charSequenceArr == null) {
-            charSequenceArr = new CharSequence[2];
-            y = charSequenceArr;
-        }
-        if (charSequenceArr[0] == null) {
-            charSequenceArr[0] = new SpannableStringBuilder("u");
-            wm2 wm2Var = new wm2(R.drawable.filled_widget_music, 0);
-            wm2Var.c(hl.L(16.0f));
-            wm2Var.H = 1.0f;
-            float f = -hl.L(1.0f);
-            float L = hl.L(1.0f);
-            wm2Var.r = f;
-            wm2Var.s = L;
-            ((SpannableStringBuilder) y[0]).setSpan(wm2Var, 0, 1, 33);
-        }
-        return y[0];
+    public /* synthetic */ b7b(p7b p7bVar, byte b) {
+        this.a = b;
+        this.b = p7bVar;
     }
 
-    public final void a(Canvas canvas, float f) {
-        Typeface o;
-        float f2;
-        if (this.n == null) {
-            CharSequence charSequence = this.k;
-            if (charSequence == null) {
-                charSequence = "";
-            }
-            if (this.g != null) {
-                o = null;
-                f2 = 12.0f;
-            } else {
-                o = hl.o();
-                f2 = 14.0f;
-            }
-            this.n = new pkb(charSequence, f2, o);
-        }
-        if (this.o == null || this.m) {
-            String str = this.l;
-            this.o = new pkb(str != null ? str : "", 14.0f, null);
-        }
-        float d = this.h.d(this.f);
-        Paint paint = this.t;
-        paint.setColor(TLObject.FLAG_30);
-        int min = (int) Math.min(f, Math.max(this.n.c, this.o.c) + hl.U1(d, hl.L(20.0f), hl.L(18.0f)));
-        this.x = min;
-        int U1 = hl.U1(d, hl.L(42.0f), hl.L(22.0f));
-        float f3 = min;
-        RectF rectF = this.w;
-        rectF.set(0.0f, 0.0f, f3, U1);
-        canvas.save();
-        float a = this.i.a(0.02f);
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        float U12 = hl.U1(d, hl.L(5.0f), hl.L(11.0f));
-        canvas.drawRoundRect(rectF, U12, U12, paint);
-        canvas.save();
-        Path path = this.v;
-        path.rewind();
-        path.addRoundRect(rectF, U12, U12, Path.Direction.CW);
-        canvas.clipPath(path);
-        hf0 hf0Var = this.j;
-        hf0Var.setBounds(0, 0, min, U1);
-        hf0Var.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        canvas.clipRect(0, 0, hl.L(3.0f), hl.L(42.0f));
-        RectF rectF2 = hl.P;
-        rectF2.set(0.0f, 0.0f, hl.L(10.0f), hl.L(42.0f));
-        Paint paint2 = this.u;
-        paint2.setColor(-1);
-        float f4 = 1.0f - d;
-        paint2.setAlpha((int) (255.0f * f4));
-        canvas.drawRoundRect(rectF2, hl.L(5.0f), hl.L(5.0f), paint2);
-        canvas.restore();
-        int L = min - hl.L(20.0f);
-        if (f3 < f) {
-            L = (int) Math.min(hl.L(12.0f) + L, f - hl.L(20.0f));
-        }
-        pkb pkbVar = this.n;
-        float f5 = L;
-        pkbVar.p = f5;
-        pkbVar.c(hl.U1(d, hl.L(10.0f), hl.L(7.0f)), hl.U1(d, hl.L(12.0f), hl.L(11.0f)), 1.0f, -1, canvas);
-        pkb pkbVar2 = this.o;
-        pkbVar2.p = f5;
-        pkbVar2.c(hl.L(10.0f), hl.L(30.0f), f4, -1, canvas);
-        canvas.restore();
-    }
-
-    public final int b() {
-        return hl.L(this.f ? 22.0f : 42.0f);
-    }
-
-    public final void c() {
-        if (this.p || this.q || this.b == null || this.c == null || this.r == null) {
-            return;
-        }
-        this.q = true;
-        uc7.s1(this.a).O1().f0(this.c.intValue(), this.b.longValue(), new sh9(this, (byte) 14));
-    }
-
-    public final void e(float f, float f2, boolean z) {
-        this.i.c(z);
-        int[] iArr = z ? new int[]{android.R.attr.state_pressed, android.R.attr.state_enabled} : new int[0];
-        hf0 hf0Var = this.j;
-        hf0Var.setState(iArr);
-        if (z) {
-            hf0Var.setHotspot(f, f2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        p7b p7bVar = this.b;
+        switch (b) {
+            case 0:
+                p7bVar.n1.f();
+                break;
+            case 1:
+                p7bVar.n1.f();
+                break;
+            case 2:
+                p7bVar.dismiss();
+                iu6.d0(p7bVar.a).i2(p7bVar.getContext(), p7bVar.M1, 1, p7bVar.F1, false, false);
+                break;
+            case 3:
+                ye7.t1(p7bVar.a).I3("stickers", p7bVar.F1, 1, null);
+                break;
+            default:
+                p7bVar.dismiss();
+                iu6.d0(p7bVar.a).i2(p7bVar.getContext(), p7bVar.M1, 1, p7bVar.F1, false, false);
+                break;
         }
     }
 }

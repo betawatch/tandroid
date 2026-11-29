@@ -1,51 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class nbd extends tbd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ tbd w;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nbd(tbd tbdVar, int i, int i2) {
-        super((byte) 3);
-        this.w = tbdVar;
-        this.r = i;
-        this.s = i2;
+public final class nbd extends w15 {
+    @Override // ih0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
+        return queryLocalInterface instanceof qad ? (qad) queryLocalInterface : new qad(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        t8f.a(i, this.s);
-        return this.w.get(i + this.r);
+    @Override // ih0
+    public final da4[] f() {
+        return amd.b;
     }
 
-    @Override // b4d
-    public final Object[] r() {
-        return this.w.r();
+    @Override // ih0
+    public final int i() {
+        return 17895000;
     }
 
-    @Override // b4d
-    public final int s() {
-        return this.w.s() + this.r;
+    @Override // ih0
+    public final String l() {
+        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
+    @Override // ih0
+    public final String n() {
+        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
     }
 
-    @Override // b4d
-    public final int t() {
-        return this.w.s() + this.r + this.s;
+    @Override // ih0
+    public final boolean p() {
+        return true;
     }
 
-    @Override // tbd, java.util.List
-    /* renamed from: z */
-    public final tbd subList(int i, int i2) {
-        t8f.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // ih0
+    public final boolean x() {
+        return true;
     }
 }

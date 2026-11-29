@@ -1,60 +1,54 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import java.util.ArrayList;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yg3 implements r69 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uj3 b;
+public final class yg3 {
+    public int a;
+    public int b;
+    public qnb c;
+    public int d;
+    public boolean e;
+    public int f;
+    public int g;
 
-    public /* synthetic */ yg3(uj3 uj3Var, byte b) {
-        this.a = b;
-        this.b = uj3Var;
+    public static yg3 b(xg3 xg3Var, ee7 ee7Var) {
+        yg3 yg3Var = new yg3();
+        yg3Var.a = ee7Var.a;
+        yg3Var.b = ee7Var.m;
+        String str = ee7Var.b;
+        if (str == null) {
+            str = "";
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str.toUpperCase());
+        qnb qnbVar = new qnb(spannableStringBuilder, 10.0f, hm.o());
+        qnbVar.q(xg3Var);
+        yg3Var.c = qnbVar;
+        yg3Var.c.p(s67.A5(uw3.m(spannableStringBuilder, qnbVar.a.getFontMetricsInt(), false, null, 0), ee7Var.c, yg3Var.c.a.getFontMetricsInt(), false));
+        yg3Var.c.n(26);
+        int L = hm.L(9.32f);
+        qnb qnbVar2 = yg3Var.c;
+        yg3Var.g = L + ((int) qnbVar2.c);
+        qnbVar2.h();
+        int[] iArr = brb.r8;
+        int i = iArr[ee7Var.m % iArr.length];
+        yg3Var.f = i;
+        yg3Var.e = true;
+        yg3Var.d = brb.w0(null, i, false);
+        return yg3Var;
     }
 
-    @Override // r69
-    public final void e(int i, View view) {
-        byte b = this.a;
-        uj3 uj3Var = this.b;
-        switch (b) {
-            case 0:
-                Object obj = uj3Var.D0.y0.G(i).H;
-                if (!(obj instanceof r47)) {
-                    if (obj instanceof q5b) {
-                        q5b q5bVar = (q5b) obj;
-                        Bundle j = qu6.j(3, TeXSymbolParser.TYPE_ATTR);
-                        j.putString("hashtag", q5bVar.C);
-                        j.putInt("storiesCount", q5bVar.J);
-                        uj3Var.presentFragment(new em6(j, null));
-                        break;
-                    }
-                } else {
-                    r47 r47Var = (r47) obj;
-                    Bundle bundle = new Bundle();
-                    long B0 = r47.B0(r47Var.k);
-                    TLRPC.Message message = r47Var.k;
-                    if (B0 >= 0) {
-                        bundle.putLong("user_id", r47.B0(message));
-                    } else {
-                        bundle.putLong("chat_id", -r47.B0(message));
-                    }
-                    bundle.putInt("message_id", r47Var.e1());
-                    zu1 zu1Var = new zu1(bundle);
-                    uj3.C3(zu1Var, r47Var);
-                    uj3Var.presentFragment(zu1Var);
-                    break;
-                }
-                break;
-            default:
-                uj3Var.c0.K0(true);
-                ArrayList arrayList = uj3Var.c0.f3;
-                uj3Var.B2(arrayList.isEmpty() ? rh4.k3[i] : (ph4) arrayList.get(i));
-                break;
+    public final void a(Canvas canvas) {
+        if (this.e) {
+            this.d = brb.w0(null, this.f, false);
         }
+        brb.z0.setColor(brb.p1(brb.I.o() ? 0.2f : 0.1f, this.d));
+        RectF rectF = hm.P;
+        rectF.set(0.0f, 0.0f, this.g, hm.L(14.66f));
+        canvas.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), brb.z0);
+        this.c.c(hm.L(4.66f), hm.L(14.66f) / 2.0f, 1.0f, this.d, canvas);
     }
 }

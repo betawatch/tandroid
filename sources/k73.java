@@ -1,28 +1,28 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public class k73 extends IOException {
-    public final int a;
+public final class k73 {
+    public final int[] a;
+    public final int b;
+    public final byte c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final np4 i;
 
-    public k73(int i) {
-        this.a = i;
-    }
-
-    public k73(Exception exc, int i) {
-        super(exc);
-        this.a = i;
-    }
-
-    public k73(String str, int i) {
-        super(str);
-        this.a = i;
-    }
-
-    public k73(String str, Exception exc, int i) {
-        super(str, exc);
-        this.a = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public k73(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, np4 np4Var) {
+        this.b = i;
+        this.a = iArr;
+        this.c = i2;
+        this.e = i3;
+        this.f = i4;
+        this.g = i5;
+        this.h = i6;
+        this.d = i7;
+        this.i = np4Var;
     }
 }

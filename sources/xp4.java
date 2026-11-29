@@ -1,85 +1,160 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class xp4 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public RadialGradient g;
-    public final int i;
-    public int j;
-    public int k;
-    public int l;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
-    public final int m = aob.Oh;
-    public final int n = aob.Ph;
-    public final int o = aob.Qh;
-    public final int p = aob.Rh;
-    public final int q = aob.Zh;
-    public final int r = aob.ai;
-    public final int s = aob.bi;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class xp4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
+    public final float a;
+    public final int b;
+    public final int c;
+    public final View d;
+    public wp4 e;
+    public wp4 f;
+    public boolean h;
+    public int n;
+    public final int[] r = new int[2];
 
-    public xp4(int i) {
-        this.i = i;
-        a();
+    public xp4(View view) {
+        this.d = view;
+        view.setLongClickable(true);
+        view.addOnAttachStateChangeListener(this);
+        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+        int tapTimeout = ViewConfiguration.getTapTimeout();
+        this.b = tapTimeout;
+        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
     }
 
     public final void a() {
-        int i = this.i;
-        if (i == 0) {
-            int w0 = aob.w0(null, this.m, false);
-            this.j = w0;
-            int w02 = aob.w0(null, this.n, false);
-            this.k = w02;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w0, w02}, (float[]) null, Shader.TileMode.CLAMP);
-            return;
+        wp4 wp4Var = this.f;
+        View view = this.d;
+        if (wp4Var != null) {
+            view.removeCallbacks(wp4Var);
         }
-        if (i == 1) {
-            int w03 = aob.w0(null, this.o, false);
-            this.j = w03;
-            int w04 = aob.w0(null, this.p, false);
-            this.k = w04;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w03, w04}, (float[]) null, Shader.TileMode.CLAMP);
-            return;
-        }
-        if (i == 3) {
-            int w05 = aob.w0(null, this.q, false);
-            this.j = w05;
-            int w06 = aob.w0(null, this.s, false);
-            this.l = w06;
-            int w07 = aob.w0(null, this.r, false);
-            this.k = w07;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w05, w06, w07}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
+        wp4 wp4Var2 = this.e;
+        if (wp4Var2 != null) {
+            view.removeCallbacks(wp4Var2);
         }
     }
 
-    public final void b(Paint paint) {
-        int i = this.i;
-        if (i != 0 && i != 1 && i != 3) {
-            paint.setShader(null);
-            paint.setColor(aob.w0(null, aob.Sh, false));
-        } else {
-            if (i86.e(512)) {
-                paint.setShader(this.g);
-                return;
+    public abstract jna b();
+
+    public abstract boolean c();
+
+    public boolean d() {
+        jna b = b();
+        if (b == null || !b.a()) {
+            return true;
+        }
+        b.dismiss();
+        return true;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0057, code lost:
+    
+        if (r14 != false) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0076, code lost:
+    
+        if (r4 != 3) goto L53;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00f4  */
+    @Override // android.view.View.OnTouchListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        boolean z;
+        dt3 d;
+        boolean z2 = this.h;
+        View view2 = this.d;
+        if (z2) {
+            jna b = b();
+            if (b != null && b.a() && (d = b.d()) != null && d.isShown()) {
+                MotionEvent obtainNoHistory = MotionEvent.obtainNoHistory(motionEvent);
+                int[] iArr = this.r;
+                view2.getLocationOnScreen(iArr);
+                obtainNoHistory.offsetLocation(iArr[0], iArr[1]);
+                d.getLocationOnScreen(iArr);
+                obtainNoHistory.offsetLocation(-iArr[0], -iArr[1]);
+                boolean b2 = d.b(this.n, obtainNoHistory);
+                obtainNoHistory.recycle();
+                int actionMasked = motionEvent.getActionMasked();
+                boolean z3 = (actionMasked == 1 || actionMasked == 3) ? false : true;
+                if (b2) {
+                }
             }
-            paint.setShader(null);
-            int i2 = this.j;
-            int i3 = this.k;
-            if (i == 3) {
-                paint.setColor(vm2.f(0.5f, vm2.f(0.5f, i2, i3), this.l));
-            } else {
-                paint.setColor(vm2.f(0.5f, i2, i3));
+            if (d()) {
+                z = false;
+            }
+            z = true;
+        } else {
+            if (view2.isEnabled()) {
+                int actionMasked2 = motionEvent.getActionMasked();
+                if (actionMasked2 != 0) {
+                    if (actionMasked2 != 1) {
+                        if (actionMasked2 == 2) {
+                            int findPointerIndex = motionEvent.findPointerIndex(this.n);
+                            if (findPointerIndex >= 0) {
+                                float x = motionEvent.getX(findPointerIndex);
+                                float y = motionEvent.getY(findPointerIndex);
+                                float f = this.a;
+                                float f2 = -f;
+                                if (x < f2 || y < f2 || x >= (view2.getRight() - view2.getLeft()) + f || y >= (view2.getBottom() - view2.getTop()) + f) {
+                                    a();
+                                    view2.getParent().requestDisallowInterceptTouchEvent(true);
+                                    if (c()) {
+                                        z = true;
+                                        if (z) {
+                                            long uptimeMillis = SystemClock.uptimeMillis();
+                                            MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
+                                            view2.onTouchEvent(obtain);
+                                            obtain.recycle();
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    a();
+                } else {
+                    this.n = motionEvent.getPointerId(0);
+                    wp4 wp4Var = this.e;
+                    if (wp4Var == null) {
+                        wp4Var = new wp4(this, (byte) 0);
+                        this.e = wp4Var;
+                    }
+                    view2.postDelayed(wp4Var, this.b);
+                    wp4 wp4Var2 = this.f;
+                    if (wp4Var2 == null) {
+                        wp4Var2 = new wp4(this, (byte) 1);
+                        this.f = wp4Var2;
+                    }
+                    view2.postDelayed(wp4Var2, this.c);
+                }
+            }
+            z = false;
+            if (z) {
             }
         }
+        this.h = z;
+        return z || z2;
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.h = false;
+        this.n = -1;
+        wp4 wp4Var = this.e;
+        if (wp4Var != null) {
+            this.d.removeCallbacks(wp4Var);
+        }
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
     }
 }

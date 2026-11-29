@@ -1,75 +1,70 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class e48 extends ReplacementSpan {
+public final /* synthetic */ class e48 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public int b;
-    public final Object c;
+    public final /* synthetic */ p b;
 
-    public e48(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.b = i;
-        paint.setColor(aob.p1(0.3f, aob.w0(null, aob.ee, false)));
+    public /* synthetic */ e48(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
-    public final void a(int i) {
-        b48 b48Var = (b48) this.c;
-        if (b48Var != null) {
-            b48Var.a = i / 2.0f;
-            b48Var.d();
-            this.b = i;
-        }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        Object obj = this.c;
+        final byte b2 = 0;
+        final p pVar = this.b;
         switch (b) {
             case 0:
-                b48 b48Var = (b48) obj;
-                if (b48Var != null) {
-                    int i6 = (i3 + i5) / 2;
-                    int i7 = this.b;
-                    b48Var.setBounds((int) (hl.L(3.0f) + f), i6 - this.b, (int) (f + hl.L(5.0f) + i7), i6 + i7);
-                    b48Var.draw(canvas);
-                    break;
-                }
+                hm.c3(new Runnable() { // from class: l48
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        p pVar2 = pVar;
+                        switch (b3) {
+                            case 0:
+                                pVar2.q0(tLObject2);
+                                break;
+                            default:
+                                pVar2.s0(tLObject2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                hm.c3(new k48(pVar, tL_error, tLObject, b2));
+                break;
+            case 2:
+                hm.c3(new vn7(pVar, tL_error, (byte) 26));
                 break;
             default:
-                float L = ((i3 + i5) / 2.0f) + hl.L(1.33f);
-                float L2 = hl.L(6.66f);
-                RectF rectF = hl.P;
-                float f2 = L2 / 2.0f;
-                rectF.set(f, L - f2, this.b + f, L + f2);
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(aob.p1(0.3f, aob.w0(null, aob.ee, false)));
-                canvas.drawRoundRect(rectF, f2, f2, paint2);
+                final byte b3 = 1;
+                hm.c3(new Runnable() { // from class: l48
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        p pVar2 = pVar;
+                        switch (b32) {
+                            case 0:
+                                pVar2.q0(tLObject2);
+                                break;
+                            default:
+                                pVar2.s0(tLObject2);
+                                break;
+                        }
+                    }
+                });
                 break;
         }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return hl.L(3.0f) + hl.L(3.0f) + this.b;
-            default:
-                return this.b;
-        }
-    }
-
-    public e48(boolean z, int i, int i2) {
-        this.a = (byte) 0;
-        this.b = hl.L(21.0f);
-        this.c = z ? b48.c(i, i2) : b48.a(i, i2);
     }
 }

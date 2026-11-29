@@ -1,94 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.view.KeyEvent;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class q94 extends ViewGroup implements fn7 {
-    public static final /* synthetic */ int e = 0;
-    public final vnb a;
-    public final TextView b;
-    public final int c;
-    public ArrayList d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class q94 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ p94 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ s67 c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ ie[] e;
+    public final /* synthetic */ View f;
+    public final /* synthetic */ t94 g;
 
-    public q94(int i, vnb vnbVar, Context context) {
-        super(context);
-        this.a = vnbVar;
-        this.c = i;
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setText(ob6.M0(2131747989, null));
-        textView.setTextSize(13.0f);
-        textView.setTypeface(hl.o());
-        textView.setIncludeFontPadding(false);
-        yob.X(textView, aob.G6, vnbVar);
-        addView(textView);
+    public q94(t94 t94Var, p94 p94Var, int i, s67 s67Var, boolean z, ie[] ieVarArr, View view) {
+        this.g = t94Var;
+        this.a = p94Var;
+        this.b = i;
+        this.c = s67Var;
+        this.d = z;
+        this.e = ieVarArr;
+        this.f = view;
     }
 
-    @Override // fn7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        for (int i3 = 1; i3 < getChildCount(); i3++) {
-            getChildAt(i3).invalidate();
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        jn7.e().b(this, jn7.l4);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        jn7.e().n(this, jn7.l4);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawLine(hl.L(14.0f), getHeight() - 1, getWidth() - hl.L(14.0f), getHeight() - 1, aob.j0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.b.layout(hl.L(14.0f), hl.L(10.0f), getWidth() - hl.L(14.0f), hl.L(24.0f));
-        int L = hl.L(14.0f);
-        int L2 = hl.L(32.0f);
-        for (int i5 = 1; i5 < getChildCount(); i5++) {
-            View childAt = getChildAt(i5);
-            if (L > hl.L(14.0f) && childAt.getMeasuredWidth() + L > getWidth() - hl.L(14.0f)) {
-                L = hl.L(14.0f);
-                L2 = hl.L(34.0f) + L2;
-            }
-            int width = ob6.a0 ? (getWidth() - L) - childAt.getMeasuredWidth() : L;
-            childAt.layout(width, L2, childAt.getMeasuredWidth() + width, hl.L(28.0f) + L2);
-            L = uh9.w(5.0f, childAt.getMeasuredWidth(), L);
+        p94 p94Var = this.a;
+        if (p94Var.getText().toString().length() > this.b) {
+            hm.z3(p94Var);
+            return true;
         }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int L = size - hl.L(28.0f);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(L, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(14.0f), TLObject.FLAG_30));
-        int L2 = hl.L(32.0f);
-        int i3 = 0;
-        for (int i4 = 1; i4 < getChildCount(); i4++) {
-            View childAt = getChildAt(i4);
-            childAt.measure(View.MeasureSpec.makeMeasureSpec(L, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hl.L(28.0f), TLObject.FLAG_30));
-            if (i3 > 0 && childAt.getMeasuredWidth() + i3 > L) {
-                L2 = hl.L(34.0f) + L2;
-                i3 = 0;
-            }
-            i3 = uh9.w(5.0f, childAt.getMeasuredWidth(), i3);
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {p94Var.getText()};
+        t94 t94Var = this.g;
+        tL_textWithEntities.entities = iu6.d0(t94Var.a).Y(charSequenceArr, true, true);
+        CharSequence charSequence = charSequenceArr[0];
+        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
+        t94Var.a(this.c, tL_textWithEntities, this.d);
+        ie[] ieVarArr = this.e;
+        ie ieVar = ieVarArr[0];
+        if (ieVar != null) {
+            ieVar.dismiss();
         }
-        setMeasuredDimension(size, hl.L(12.0f) + L2 + (getChildCount() > 1 ? hl.L(28.0f) : 0));
+        if (ieVarArr[0] == t94.i) {
+            t94.i = null;
+        }
+        View view = this.f;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

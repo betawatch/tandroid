@@ -3,78 +3,78 @@
 import android.util.Log;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class a2 implements ur4 {
+public final /* synthetic */ class a2 implements ws4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
-    public /* synthetic */ a2(uf5 uf5Var, String str) {
+    public /* synthetic */ a2(nh5 nh5Var, String str) {
         this.a = (byte) 5;
         this.b = str;
     }
 
-    @Override // ur4
+    @Override // ws4
     public final Object invoke(Object obj) {
         byte b = this.a;
         byte b2 = 2;
-        g9c g9cVar = g9c.a;
+        icc iccVar = icc.a;
         Object obj2 = this.b;
         switch (b) {
             case 0:
                 return obj == ((z2) obj2) ? "(this Collection)" : String.valueOf(obj);
             case 1:
-                r13 r13Var = (r13) obj2;
-                w03 w03Var = (w03) obj;
-                w03Var.getClass();
-                Executor executor = r13Var.g;
+                x23 x23Var = (x23) obj2;
+                b23 b23Var = (b23) obj;
+                b23Var.getClass();
+                Executor executor = x23Var.g;
                 if (executor != null) {
-                    executor.execute(new n13(r13Var, w03Var, (byte) 0));
-                    return g9cVar;
+                    executor.execute(new t23(x23Var, b23Var, (byte) 0));
+                    return iccVar;
                 }
-                ur5.e("executor");
+                pt5.e("executor");
                 throw null;
             case 2:
-                o23 o23Var = (o23) obj2;
-                yu4 yu4Var = (yu4) obj;
-                yu4Var.getClass();
-                o23Var.f().execute(new n23(o23Var, yu4Var, b2));
-                return g9cVar;
+                v33 v33Var = (v33) obj2;
+                qw4 qw4Var = (qw4) obj;
+                qw4Var.getClass();
+                v33Var.f().execute(new u33(v33Var, qw4Var, b2));
+                return iccVar;
             case 3:
-                v23 v23Var = (v23) obj2;
-                w03 w03Var2 = (w03) obj;
-                w03Var2.getClass();
-                Executor executor2 = v23Var.g;
+                c43 c43Var = (c43) obj2;
+                b23 b23Var2 = (b23) obj;
+                b23Var2.getClass();
+                Executor executor2 = c43Var.g;
                 if (executor2 != null) {
-                    executor2.execute(new u23(v23Var, w03Var2, b2));
-                    return g9cVar;
+                    executor2.execute(new b43(c43Var, b23Var2, b2));
+                    return iccVar;
                 }
-                ur5.e("executor");
+                pt5.e("executor");
                 throw null;
             case 4:
-                zx2 zx2Var = (zx2) obj;
-                zx2Var.getClass();
-                Log.w("FirebaseSessions", "CorruptionException in session data DataStore", zx2Var);
-                return new o9a(((p9a) obj2).a.a(null), null, null);
+                fz2 fz2Var = (fz2) obj;
+                fz2Var.getClass();
+                Log.w("FirebaseSessions", "CorruptionException in session data DataStore", fz2Var);
+                return new hca(((ica) obj2).a.a(null), null, null);
             case 5:
                 String str = (String) obj2;
-                sj7 sj7Var = (sj7) obj;
-                sj7Var.c(uf5.d, str);
-                uf5.f(sj7Var, str);
+                wl7 wl7Var = (wl7) obj;
+                wl7Var.c(nh5.d, str);
+                nh5.f(wl7Var, str);
                 return null;
             case 6:
-                ((xj7) obj2).f(null);
-                return g9cVar;
+                ((cm7) obj2).f(null);
+                return iccVar;
             default:
-                ug8 ug8Var = (ug8) obj2;
+                gj8 gj8Var = (gj8) obj2;
                 int intValue = ((Integer) obj).intValue();
-                return ug8Var.e[intValue] + ": " + ug8Var.i(intValue).a();
+                return gj8Var.e[intValue] + ": " + gj8Var.i(intValue).a();
         }
     }
 
-    public /* synthetic */ a2(xj7 xj7Var, wj7 wj7Var) {
+    public /* synthetic */ a2(cm7 cm7Var, bm7 bm7Var) {
         this.a = (byte) 6;
-        this.b = xj7Var;
+        this.b = cm7Var;
     }
 
     public /* synthetic */ a2(Object obj, byte b) {

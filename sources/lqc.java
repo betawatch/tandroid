@@ -4,13 +4,25 @@ import android.text.TextPaint;
 import android.text.style.CharacterStyle;
 import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
 public final class lqc extends CharacterStyle implements UpdateAppearance {
-    public int a;
+    public final /* synthetic */ byte a;
 
     @Override // android.text.style.CharacterStyle
     public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(this.a);
+        switch (this.a) {
+            case 0:
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(oqc.L3);
+                textPaint.setAlpha((int) (alpha * 1.0f));
+                break;
+            default:
+                int alpha2 = textPaint.getAlpha();
+                textPaint.setColor(zqc.Z1);
+                textPaint.setAlpha(alpha2 / 2);
+                textPaint.clearShadowLayer();
+                break;
+        }
     }
 }

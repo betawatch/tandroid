@@ -1,47 +1,44 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a0c implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n0c b;
+public final class a0c extends t99 {
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public zzb e;
+    public int f;
+    public final /* synthetic */ b0c h;
 
-    public /* synthetic */ a0c(n0c n0cVar, byte b) {
-        this.a = b;
-        this.b = n0cVar;
+    public a0c(b0c b0cVar) {
+        this.h = b0cVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        n0c n0cVar = this.b;
-        switch (b) {
-            case 0:
-                n0cVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                n0cVar.a0 = floatValue;
-                qob qobVar = n0cVar.S;
-                qobVar.setVisibility(floatValue > 0.0f ? 0 : 8);
-                qobVar.setAlpha(floatValue);
-                qobVar.setTranslationY((1.0f - floatValue) * (-hl.L(8.0f)));
-                n0cVar.b(floatValue);
-                int L = hl.L(100.0f) + hl.m + ((int) (hl.L(36.0f) * floatValue));
-                ((FrameLayout.LayoutParams) n0cVar.r.getLayoutParams()).topMargin = L;
-                View view = n0cVar.F;
-                if (view != null) {
-                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = L;
-                }
-                n0cVar.h.requestLayout();
-                break;
-            default:
-                n0cVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-        }
+    @Override // t99
+    public final boolean D(xa9 xa9Var) {
+        return true;
+    }
+
+    @Override // aa9
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override // aa9
+    public final void t(xa9 xa9Var, int i) {
+        ArrayList arrayList = this.c;
+        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
+        String str = (String) this.d.get(i);
+        ue5 ue5Var = (ue5) xa9Var.a;
+        ue5Var.e(chat, chat.title, str, i != arrayList.size() - 1);
+        ue5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
+    }
+
+    @Override // aa9
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        return new e99(new ue5(viewGroup.getContext(), 1, 0, false));
     }
 }

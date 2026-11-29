@@ -1,68 +1,76 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.util.Map;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public abstract class hca extends LinearLayout {
-    public TextView a;
-    public p66 b;
-    public TextView c;
-    public TextView d;
-    public int e;
-    public int f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class hca {
+    public static final gca Companion = new gca();
+    public static final e46[] d = {null, null, kve.a(new fj8())};
+    public final lca a;
+    public final qub b;
+    public final Map c;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    public /* synthetic */ hca(int i, lca lcaVar, qub qubVar, Map map) {
+        if (1 != (i & 1)) {
+            fze.a(i, 1, fca.a.d());
+            throw null;
+        }
+        this.a = lcaVar;
+        if ((i & 2) == 0) {
+            this.b = null;
+        } else {
+            this.b = qubVar;
+        }
+        if ((i & 4) == 0) {
+            this.c = null;
+        } else {
+            this.c = map;
+        }
     }
 
-    public void setType(int i) {
-        int i2 = this.f;
-        TextView textView = this.c;
-        p66 p66Var = this.b;
-        TextView textView2 = this.a;
-        TextView textView3 = this.d;
-        this.e = i;
-        if (i != 0) {
-            if (i == 1) {
-                textView2.setText(ob6.M0(2131742434, null));
-                p66Var.setText(ob6.M0(2131742433, null));
-                textView.setText(ob6.M0(2131742431, null));
-                textView3.setVisibility(0);
-                textView3.setText(ob6.M0(2131742432, null));
-                return;
-            }
-            if (i == 2) {
-                textView2.setText(ob6.M0(2131749297, null));
-                p66Var.setText(ob6.M0(2131749298, null));
-                textView.setText(ob6.M0(2131749299, null));
-                textView3.setVisibility(8);
-                return;
-            }
-            return;
+    public static hca a(hca hcaVar, lca lcaVar, qub qubVar, Map map, int i) {
+        if ((i & 1) != 0) {
+            lcaVar = hcaVar.a;
         }
-        textView2.setText(ob6.a0(null, null, 2131752121, xnb.k(new StringBuilder("+"), uc7.s1(i2).X1(Long.valueOf(yac.h(i2).n)).phone, f78.f())));
-        String M0 = ob6.M0(2131752120, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-        int indexOf = M0.indexOf("**");
-        int lastIndexOf = M0.lastIndexOf("**");
-        if (indexOf >= 0 && lastIndexOf >= 0 && indexOf != lastIndexOf) {
-            spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 2, (CharSequence) "");
-            spannableStringBuilder.replace(indexOf, indexOf + 2, (CharSequence) "");
-            try {
-                spannableStringBuilder.setSpan(new f8c(ob6.M0(2131752119, null), (rmb) null), indexOf, lastIndexOf - 2, 33);
-            } catch (Exception e) {
-                cc4.g(e, true);
-            }
+        if ((i & 2) != 0) {
+            qubVar = hcaVar.b;
         }
-        p66Var.setText(spannableStringBuilder);
-        textView.setText(ob6.M0(2131752117, null));
-        textView3.setVisibility(0);
-        textView3.setText(ob6.M0(2131752118, null));
+        if ((i & 4) != 0) {
+            map = hcaVar.c;
+        }
+        hcaVar.getClass();
+        lcaVar.getClass();
+        return new hca(lcaVar, qubVar, map);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof hca)) {
+            return false;
+        }
+        hca hcaVar = (hca) obj;
+        return pt5.a(this.a, hcaVar.a) && pt5.a(this.b, hcaVar.b) && pt5.a(this.c, hcaVar.c);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        qub qubVar = this.b;
+        int hashCode2 = (hashCode + (qubVar == null ? 0 : qubVar.hashCode())) * 31;
+        Map map = this.c;
+        return hashCode2 + (map != null ? map.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
+    }
+
+    public hca(lca lcaVar, qub qubVar, Map map) {
+        lcaVar.getClass();
+        this.a = lcaVar;
+        this.b = qubVar;
+        this.c = map;
     }
 }

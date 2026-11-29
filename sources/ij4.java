@@ -1,48 +1,76 @@
 // default package
 
+import android.content.Context;
+import android.hardware.fingerprint.FingerprintManager;
 import android.os.Build;
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.attribute.FileAttribute;
+import android.os.CancellationSignal;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ij4 {
-    public static o83 a(s8a s8aVar, j09 j09Var, xw2 xw2Var, sr4 sr4Var) {
-        x24 x24Var = x24.a;
-        byte b = 3;
-        zw2 zw2Var = null;
-        try {
-            System.loadLibrary("datastore_shared_counter");
-            return new o83(new bd4(s8aVar, new l83(xw2Var, (byte) 1), sr4Var), tl2.a(new ii1(x24Var, zw2Var, b)), j09Var, xw2Var);
-        } catch (SecurityException | UnsatisfiedLinkError unused) {
-            return new o83(new bd4(s8aVar, zc4.c, sr4Var), tl2.a(new ii1(x24Var, zw2Var, b)), j09Var, xw2Var);
-        }
+public abstract class ij4 {
+    public static void a(Object obj, Object obj2, CancellationSignal cancellationSignal, hj4 hj4Var) {
+        ((FingerprintManager) obj).authenticate((FingerprintManager.CryptoObject) obj2, cancellationSignal, 0, hj4Var, null);
     }
 
-    public static void b(File file) {
-        File parentFile = file.getParentFile();
-        if (parentFile != null) {
-            if (parentFile.exists() && !parentFile.isDirectory() && ur5.a(parentFile.getName(), "firebaseSessions") && !parentFile.delete()) {
-                bg.e(parentFile, "Failed to delete conflicting file: ");
-                return;
-            }
-            if (parentFile.isDirectory()) {
-                return;
-            }
-            if (Build.VERSION.SDK_INT < 26) {
-                if (parentFile.mkdirs() || parentFile.isDirectory()) {
-                    return;
-                }
-                bg.e(parentFile, "Failed to create directory: ");
-                return;
-            }
-            try {
-                Files.createDirectories(parentFile.toPath(), new FileAttribute[0]);
-            } catch (Exception e) {
-                throw new IOException("Failed to create directory: " + parentFile, e);
-            }
+    public static FingerprintManager.CryptoObject b(Object obj) {
+        return ((FingerprintManager.AuthenticationResult) obj).getCryptoObject();
+    }
+
+    public static FingerprintManager c(Context context) {
+        int i = Build.VERSION.SDK_INT;
+        if (i == 23) {
+            return (FingerprintManager) context.getSystemService(FingerprintManager.class);
         }
+        if (i <= 23 || !context.getPackageManager().hasSystemFeature("android.hardware.fingerprint")) {
+            return null;
+        }
+        return (FingerprintManager) context.getSystemService(FingerprintManager.class);
+    }
+
+    public static boolean d(Object obj) {
+        return ((FingerprintManager) obj).hasEnrolledFingerprints();
+    }
+
+    public static boolean e(Object obj) {
+        return ((FingerprintManager) obj).isHardwareDetected();
+    }
+
+    public static wn3 f(Object obj) {
+        FingerprintManager.CryptoObject cryptoObject = (FingerprintManager.CryptoObject) obj;
+        if (cryptoObject == null) {
+            return null;
+        }
+        if (cryptoObject.getCipher() != null) {
+            return new wn3(cryptoObject.getCipher());
+        }
+        if (cryptoObject.getSignature() != null) {
+            return new wn3(cryptoObject.getSignature());
+        }
+        if (cryptoObject.getMac() != null) {
+            return new wn3(cryptoObject.getMac());
+        }
+        return null;
+    }
+
+    public static FingerprintManager.CryptoObject g(wn3 wn3Var) {
+        if (wn3Var == null) {
+            return null;
+        }
+        Mac mac = (Mac) wn3Var.d;
+        Signature signature = (Signature) wn3Var.b;
+        Cipher cipher = (Cipher) wn3Var.c;
+        if (cipher != null) {
+            return new FingerprintManager.CryptoObject(cipher);
+        }
+        if (signature != null) {
+            return new FingerprintManager.CryptoObject(signature);
+        }
+        if (mac != null) {
+            return new FingerprintManager.CryptoObject(mac);
+        }
+        return null;
     }
 }

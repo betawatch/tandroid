@@ -1,50 +1,16 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class k71 extends yc8 {
-    public d79 a;
-    public final /* synthetic */ w71 b;
+public final class k71 extends hd3 {
+    public final /* synthetic */ z71 F;
 
-    public k71(w71 w71Var) {
-        this.b = w71Var;
+    public k71(z71 z71Var) {
+        this.F = z71Var;
     }
 
-    @Override // yc8, ed8
-    public final fd8 M(r47 r47Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        jja jjaVar;
-        d79 listView = this.b.getListView();
-        int i2 = 0;
-        while (true) {
-            if (i2 >= listView.getChildCount()) {
-                jjaVar = null;
-                break;
-            }
-            View childAt = listView.getChildAt(i2);
-            if (RecyclerView.S(childAt) == i && (childAt instanceof jja)) {
-                jjaVar = (jja) childAt;
-                break;
-            }
-            i2++;
-        }
-        if (jjaVar == null) {
-            return null;
-        }
-        int[] iArr = new int[2];
-        jjaVar.getLocationInWindow(iArr);
-        fd8 fd8Var = new fd8();
-        fd8Var.b = iArr[0];
-        fd8Var.c = iArr[1];
-        fd8Var.d = this.a;
-        ImageReceiver imageReceiver = jjaVar.c;
-        fd8Var.a = imageReceiver;
-        fd8Var.e = imageReceiver.p();
-        fd8Var.k = jjaVar.getScaleX();
-        return fd8Var;
+    @Override // hd3
+    public final void P(xa9 xa9Var) {
+        this.F.b.invalidate();
     }
 }

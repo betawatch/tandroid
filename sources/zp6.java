@@ -1,34 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class zp6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ls6 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ float c;
 
-    public /* synthetic */ zp6(ls6 ls6Var, boolean z, int i, byte b) {
+    public /* synthetic */ zp6(String str, float f, byte b) {
         this.a = b;
-        this.b = ls6Var;
-        this.c = z;
-        this.d = i;
+        this.b = str;
+        this.c = f;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        boolean z = this.c;
-        ls6 ls6Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                ls6Var.r0[z ? 1 : 0] = i;
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
                 break;
             default:
-                ls6Var.x0[z ? 1 : 0] = false;
-                ls6Var.y0[z ? 1 : 0] = true;
-                ls6Var.r0[z ? 1 : 0] = i;
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
                 break;
         }
     }

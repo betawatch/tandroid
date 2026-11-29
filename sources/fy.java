@@ -1,81 +1,59 @@
 // default package
 
-import java.util.Map;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class fy implements Map.Entry, Cloneable {
-    public String a;
-    public String b;
-    public gy c;
+public abstract /* synthetic */ class fy {
+    public static final /* synthetic */ Unsafe a;
 
-    public final Object clone() {
+    static {
+        Field field;
         try {
-            return (fy) super.clone();
-        } catch (CloneNotSupportedException e) {
-            grb.m(e);
-            return null;
-        }
-    }
-
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && fy.class == obj.getClass()) {
-            fy fyVar = (fy) obj;
-            String str = this.a;
-            String str2 = fyVar.a;
-            if (str == null ? str2 != null : !str.equals(str2)) {
-                return false;
+            field = Unsafe.class.getDeclaredField("theUnsafe");
+        } catch (NoSuchFieldException e) {
+            Field[] declaredFields = Unsafe.class.getDeclaredFields();
+            int length = declaredFields.length;
+            int i = 0;
+            while (true) {
+                if (i >= length) {
+                    field = null;
+                    break;
+                }
+                Field field2 = declaredFields[i];
+                if (Modifier.isStatic(field2.getModifiers()) && Unsafe.class.isAssignableFrom(field2.getType())) {
+                    field = field2;
+                    break;
+                }
+                i++;
             }
-            String str3 = this.b;
-            String str4 = fyVar.b;
-            if (str3 != null) {
-                return str3.equals(str4);
-            }
-            if (str4 == null) {
-                return true;
+            if (field != null) {
+                throw new UnsupportedOperationException("Couldn't find the Unsafe", e);
             }
         }
-        return false;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = (str != null ? str.hashCode() : 0) * 31;
-        String str2 = this.b;
-        return hashCode + (str2 != null ? str2.hashCode() : 0);
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        String str;
-        String str2 = (String) obj;
-        gy gyVar = this.c;
-        String str3 = this.a;
-        int h = gyVar.h(str3);
-        String str4 = "";
-        if (h != -1 && (str = gyVar.c[h]) != null) {
-            str4 = str;
+        field.setAccessible(true);
+        try {
+            a = (Unsafe) field.get(null);
+        } catch (IllegalAccessException e2) {
+            okb.i(e2);
         }
-        int h2 = gyVar.h(str3);
-        if (h2 != -1) {
-            gyVar.c[h2] = str2;
+    }
+
+    public static /* synthetic */ Object a(long j, Object obj, Object obj2) {
+        while (true) {
+            Unsafe unsafe = a;
+            Object objectVolatile = unsafe.getObjectVolatile(obj, j);
+            long j2 = j;
+            Object obj3 = obj;
+            Object obj4 = obj2;
+            if (unsafe.compareAndSwapObject(obj3, j2, objectVolatile, obj4)) {
+                return objectVolatile;
+            }
+            obj = obj3;
+            j = j2;
+            obj2 = obj4;
         }
-        this.b = str2;
-        return str4;
     }
 }

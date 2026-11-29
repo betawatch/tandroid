@@ -1,36 +1,27 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.database.ContentObserver;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qe1 implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class qe1 extends ContentObserver {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ re1 b;
 
-    public /* synthetic */ qe1(re1 re1Var, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qe1(Handler handler, byte b) {
+        super(handler);
         this.a = b;
-        this.b = re1Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        re1 re1Var = this.b;
-        switch (b) {
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
+        switch (this.a) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                re1Var.n = floatValue;
-                re1Var.f.setTranslationX(floatValue * hl.L(16.0f));
-                re1Var.d.setAlpha(re1Var.n);
+                gp.C(gp.g());
                 break;
             default:
-                re1Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int i = aob.z6;
-                vnb vnbVar = re1Var.b;
-                int f = vm2.f(re1Var.F, aob.v0(i, vnbVar), aob.v0(aob.n6, vnbVar));
-                re1Var.e.b(f);
-                re1Var.f.setTextColor(f);
+                ppf.e.set(true);
                 break;
         }
     }

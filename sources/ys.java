@@ -1,97 +1,134 @@
 // default package
 
-import android.view.WindowManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.a;
-import org.telegram.ui.o;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ys implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o b;
+public final class ys extends FrameLayout implements kp7 {
+    public final int a;
+    public final n86 b;
+    public final Runnable c;
 
-    public /* synthetic */ ys(o oVar, byte b) {
-        this.a = b;
-        this.b = oVar;
+    public ys(Context context, int i, wqb wqbVar, Runnable runnable, ke3 ke3Var) {
+        super(context);
+        this.a = i;
+        this.c = runnable;
+        rw2.r(i).B();
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, dve.e(-1, -2, 17));
+        ImageView imageView = new ImageView(context);
+        int L = hm.L(80.0f);
+        int i2 = brb.K7;
+        ShapeDrawable K = brb.K(L, brb.v0(i2, wqbVar));
+        wrb M = asb.M(i2);
+        imageView.setBackground(K);
+        asb.j(imageView, K, M, null, wqbVar);
+        imageView.setImageResource(R.drawable.large_archive);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        linearLayout.addView(imageView, dve.t(80, 80, 49, 0, ke3Var != null ? 14 : 0, 0, 14));
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        asb.X(textView, brb.j5, wqbVar);
+        textView.setTypeface(hm.o());
+        textView.setGravity(1);
+        textView.setText(nd6.M0(2131754128, null));
+        linearLayout.addView(textView, dve.t(-1, -2, 1, 32, 0, 32, 9));
+        n86 n86Var = new n86(context, null);
+        this.b = n86Var;
+        n86Var.setTextSize(1, 14.0f);
+        asb.X(n86Var, brb.z6, wqbVar);
+        n86Var.setGravity(1);
+        b();
+        linearLayout.addView(n86Var, dve.t(-1, -2, 1, 32, 0, 32, 25));
+        linearLayout.addView(a(R.drawable.msg_archive_archive, nd6.N0("ArchiveHintSection1"), nd6.N0("ArchiveHintSection1Info"), wqbVar), dve.t(-1, -2, 7, 32, 0, 32, 16));
+        linearLayout.addView(a(R.drawable.msg_archive_hide, nd6.N0("ArchiveHintSection2"), nd6.N0("ArchiveHintSection2Info"), wqbVar), dve.t(-1, -2, 7, 32, 0, 32, 16));
+        linearLayout.addView(a(R.drawable.msg_archive_stories, nd6.N0("ArchiveHintSection3"), nd6.N0("ArchiveHintSection3Info"), wqbVar), dve.t(-1, -2, 7, 32, 0, 32, 16));
+        if (ke3Var != null) {
+            c61 i3 = yqb.i(24, wqbVar, context, true);
+            i3.i(nd6.N0("GotIt"), false, true);
+            i3.setOnClickListener(new k1(ke3Var, (byte) 10));
+            linearLayout.addView(i3, dve.k(14.0f, 18.0f, 14.0f, 0.0f, -1, 48));
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 10;
-        o oVar = this.b;
-        switch (b) {
-            case 0:
-                float currentProgress = 0.7f - oVar.i0.e0.getCurrentProgress();
-                if (currentProgress > 0.0f) {
-                    float f = currentProgress < 0.25f ? 0.01f : 0.02f;
-                    n46 n46Var = oVar.i0.e0;
-                    n46Var.a(true, n46Var.getCurrentProgress() + f);
-                    hl.d3(oVar.k0, 100L);
-                    break;
-                }
-                break;
-            case 1:
-                hl.c3(new ys(oVar, b2));
-                break;
-            case 2:
-                oVar.L.a(true);
-                break;
-            case 3:
-                oVar.L.a(true);
-                break;
-            case 4:
-                hl.c3(new ys(oVar, b2));
-                break;
-            case 5:
-                oVar.a0();
-                break;
-            case 6:
-                a aVar = oVar.h0;
-                if (aVar != null) {
-                    aVar.setLayerType(0, null);
-                    oVar.a0 = (byte) 0;
-                    oVar.K();
-                    break;
-                }
-                break;
-            case 7:
-                oVar.f0();
-                break;
-            case 8:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    bg0 bg0Var = new bg0();
-                    bg0Var.a = true;
-                    S.showAsSheet(new ixc(new vs(oVar, (byte) 3)), bg0Var);
-                    break;
-                }
-                break;
-            case 9:
-                a aVar2 = oVar.h0;
-                if (aVar2 != null && oVar.g0 != null) {
-                    aVar2.setLayerType(0, null);
-                    oVar.a0 = (byte) 0;
-                    hl.t1(oVar.M.getCurrentFocus());
-                    break;
-                }
-                break;
-            case 10:
-                oVar.d0();
-                break;
-            default:
-                try {
-                    if (oVar.g0.getParent() != null) {
-                        ((WindowManager) oVar.M.getSystemService("window")).removeView(oVar.g0);
-                        break;
-                    }
-                } catch (Exception e) {
-                    cc4.g(e, true);
-                    return;
-                }
-                break;
+    public final FrameLayout a(int i, String str, String str2, wqb wqbVar) {
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        ImageView imageView = new ImageView(getContext());
+        int i2 = brb.j5;
+        asb.s(imageView, i2, wqbVar, PorterDuff.Mode.SRC_ATOP);
+        imageView.setImageResource(i);
+        frameLayout.addView(imageView, dve.d(24, 24.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(getContext());
+        asb.X(textView, i2, wqbVar);
+        textView.setTypeface(hm.o());
+        textView.setTextSize(0, hm.L(14.0f));
+        textView.setText(str);
+        linearLayout.addView(textView, dve.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
+        TextView textView2 = new TextView(getContext());
+        asb.X(textView2, brb.z6, wqbVar);
+        textView2.setTextSize(0, hm.L(14.0f));
+        textView2.setText(str2);
+        linearLayout.addView(textView2, dve.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
+        frameLayout.addView(linearLayout, dve.d(-1, -2.0f, 55, 41.0f, 0.0f, 0.0f, 0.0f));
+        return frameLayout;
+    }
+
+    public final void b() {
+        TLRPC.GlobalPrivacySettings globalPrivacySettings = rw2.r(this.a).Y;
+        String N0 = nd6.N0(globalPrivacySettings != null ? globalPrivacySettings.keep_archived_unmuted : true ? "ArchiveHintSubtitle" : "ArchiveHintSubtitleUnmutedMove");
+        int i = brb.Xc;
+        SpannableStringBuilder N2 = hm.N2(N0, i, 0, this.c, null);
+        SpannableString spannableString = new SpannableString(">");
+        Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_arrowright).mutate();
+        mutate.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+        do2 do2Var = new do2(0, mutate);
+        do2Var.a(i);
+        do2Var.c(hm.L(18.0f));
+        do2Var.F = hm.L(11.0f);
+        do2Var.r = -hm.L(5.0f);
+        spannableString.setSpan(do2Var, 0, spannableString.length(), 33);
+        this.b.setText(hm.G2(N2, spannableString, ">"));
+    }
+
+    @Override // kp7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == op7.k0) {
+            b();
         }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        op7.f(this.a).b(this, op7.k0);
+        b();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        op7.f(this.a).n(this, op7.k0);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(hm.L(400.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
     }
 }

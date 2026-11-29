@@ -1,66 +1,98 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ic9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nd9 b;
-    public final /* synthetic */ q9c[] c;
-    public final /* synthetic */ fu5 d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ic9 extends wq5 {
+    public static final Object[] r;
+    public static final ic9 s;
+    public final transient Object[] d;
+    public final transient int e;
+    public final transient Object[] f;
+    public final transient int h;
+    public final transient int n;
 
-    public /* synthetic */ ic9(nd9 nd9Var, q9c[] q9cVarArr, fu5 fu5Var, byte b) {
-        this.a = b;
-        this.b = nd9Var;
-        this.c = q9cVarArr;
-        this.d = fu5Var;
+    static {
+        Object[] objArr = new Object[0];
+        r = objArr;
+        s = new ic9(0, 0, 0, objArr, objArr);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fu5 fu5Var = this.d;
-        q9c[] q9cVarArr = this.c;
-        nd9 nd9Var = this.b;
-        switch (b) {
-            case 0:
-                ed9 ed9Var = nd9Var.e;
-                if (!ed9Var.l.isEmpty()) {
-                    ed9Var.l.clear();
-                    ed9Var.p();
-                    q9c q9cVar = q9cVarArr[0];
-                    if (q9cVar != null) {
-                        q9cVar.g3.O(true);
+    public ic9(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        this.d = objArr;
+        this.e = i;
+        this.f = objArr2;
+        this.h = i2;
+        this.n = i3;
+    }
+
+    @Override // eq5, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            Object[] objArr = this.f;
+            if (objArr.length != 0) {
+                int b = kre.b(obj);
+                while (true) {
+                    int i = b & this.h;
+                    Object obj2 = objArr[i];
+                    if (obj2 == null) {
+                        return false;
                     }
-                    fu5Var.t0 = true;
-                    break;
-                }
-                break;
-            case 1:
-                ed9 ed9Var2 = nd9Var.e;
-                if (!ed9Var2.k.isEmpty()) {
-                    ed9Var2.k.clear();
-                    ed9Var2.p();
-                    q9c q9cVar2 = q9cVarArr[0];
-                    if (q9cVar2 != null) {
-                        q9cVar2.g3.O(true);
+                    if (obj2.equals(obj)) {
+                        return true;
                     }
-                    fu5Var.t0 = true;
-                    break;
+                    b = i + 1;
                 }
-                break;
-            default:
-                ed9 ed9Var3 = nd9Var.e;
-                if (!ed9Var3.m.isEmpty()) {
-                    ed9Var3.m.clear();
-                    ed9Var3.p();
-                    q9c q9cVar3 = q9cVarArr[0];
-                    if (q9cVar3 != null) {
-                        q9cVar3.g3.O(true);
-                    }
-                    fu5Var.t0 = true;
-                    break;
-                }
-                break;
+            }
         }
+        return false;
+    }
+
+    @Override // wq5, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.e;
+    }
+
+    @Override // eq5
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.d;
+        int i2 = this.n;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override // eq5
+    public final Object[] j() {
+        return this.d;
+    }
+
+    @Override // eq5
+    public final int k() {
+        return this.n;
+    }
+
+    @Override // eq5
+    public final int l() {
+        return 0;
+    }
+
+    @Override // eq5
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final xcc iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override // wq5
+    public final kq5 r() {
+        return kq5.o(this.n, this.d);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.n;
     }
 }

@@ -1,40 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class c18 implements b7c {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class c18 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ qcc c;
-    public final /* synthetic */ nu0 d;
-    public final /* synthetic */ h18 e;
-    public final /* synthetic */ kcc f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ boolean n;
-    public final /* synthetic */ c34 r;
+    public final /* synthetic */ o18 b;
 
-    public /* synthetic */ c18(int i, qcc qccVar, nu0 nu0Var, h18 h18Var, kcc kccVar, boolean z, boolean z2, c34 c34Var, byte b) {
+    public /* synthetic */ c18(o18 o18Var, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = qccVar;
-        this.d = nu0Var;
-        this.e = h18Var;
-        this.f = kccVar;
-        this.h = z;
-        this.n = z2;
-        this.r = c34Var;
+        this.b = o18Var;
     }
 
-    @Override // b7c
-    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        o18 o18Var = this.b;
+        switch (b) {
             case 0:
-                i18.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
+                EditTextBoldCursor editTextBoldCursor = o18Var.r;
+                if (!o18Var.Q && o18Var.isAttachedToWindow() && o18Var.y.getVisibility() != 0 && editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    hm.E3(editTextBoldCursor);
+                    break;
+                }
                 break;
             default:
-                i18.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(o18Var.b0, 0.0f);
+                o18Var.T = ofFloat;
+                ofFloat.addUpdateListener(new d18(o18Var, (byte) 0));
+                ofFloat.addListener(new zb5(o18Var, (byte) 25));
+                ofFloat.setDuration(420L);
+                ofFloat.setInterpolator(r53.h);
+                ofFloat.start();
                 break;
         }
     }

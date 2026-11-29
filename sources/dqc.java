@@ -1,18 +1,39 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class dqc {
-    public final /* synthetic */ TL_stars.TL_starGiftUnique a;
-    public final /* synthetic */ TL_wallet.nftItem b;
-    public final /* synthetic */ uqc c;
+public final /* synthetic */ class dqc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gqc b;
 
-    public dqc(uqc uqcVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem) {
-        this.c = uqcVar;
-        this.a = tL_starGiftUnique;
-        this.b = nftitem;
+    public /* synthetic */ dqc(gqc gqcVar, byte b) {
+        this.a = b;
+        this.b = gqcVar;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        gqc gqcVar = this.b;
+        switch (b) {
+            case 0:
+                gqcVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gqcVar.invalidate();
+                break;
+            case 1:
+                gqcVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                gqcVar.invalidate();
+                break;
+            case 2:
+                gqcVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                gqcVar.invalidate();
+                break;
+            default:
+                gqcVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                gqcVar.invalidate();
+                break;
+        }
     }
 }

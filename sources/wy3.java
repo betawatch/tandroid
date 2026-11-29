@@ -1,70 +1,17 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class wy3 extends cv9 {
-    public int h;
-    public boolean n;
-    public float r;
-    public final /* synthetic */ xy3 s;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class wy3 {
+    public static final xy3 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wy3(xy3 xy3Var, Context context) {
-        super(context);
-        this.s = xy3Var;
-        boolean z = xy3Var.h;
-        this.n = z;
-        this.r = z ? 1.0f : 0.0f;
-        setSmoothScrollingEnabled(true);
-        setHorizontalScrollBarEnabled(false);
-        setVerticalScrollBarEnabled(false);
-        setNestedScrollingEnabled(true);
-        oob oobVar = new oob((byte) 5, context, this);
-        this.b = oobVar;
-        oobVar.setOrientation(0);
-        addView(this.b, new FrameLayout.LayoutParams(-2, -1));
-        for (int i = 0; i < 8; i++) {
-            int i2 = xy3.e0[i];
-            vy3 vy3Var = new vy3(this, context, xy3.f0[i]);
-            vy3Var.setContentDescription(xy3.f(i));
-            this.b.addView(vy3Var);
+    static {
+        try {
+            a = new xy3();
+        } catch (IOException e) {
+            et3.f("Unable to open emoji.pack", e);
         }
-    }
-
-    public final void d(MotionEvent motionEvent) {
-        if (!this.n || this.d) {
-            return;
-        }
-        int action = motionEvent.getAction();
-        if (action != 0) {
-            if (action == 1) {
-                this.a = false;
-                return;
-            } else if (action != 2) {
-                return;
-            }
-        }
-        this.a = true;
-        if (!this.d) {
-            this.e = -1;
-        }
-        this.s.requestDisallowInterceptTouchEvent(true);
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hl.U1(this.r, hl.L(30.0f), hl.L(Math.min(5.7f, this.b.getChildCount()) * 32.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(30.0f), TLObject.FLAG_30));
-    }
-
-    @Override // cv9, android.widget.HorizontalScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        d(motionEvent);
-        return super.onTouchEvent(motionEvent);
     }
 }

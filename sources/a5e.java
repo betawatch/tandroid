@@ -1,31 +1,26 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class a5e extends WeakReference {
+public final class a5e extends c4 {
+    public static final Parcelable.Creator<a5e> CREATOR = new rxd((byte) 28);
     public final int a;
+    public final String b;
 
-    public a5e(Exception exc) {
-        super(exc, null);
-        this.a = System.identityHashCode(exc);
+    public a5e(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == a5e.class) {
-            if (this == obj) {
-                return true;
-            }
-            a5e a5eVar = (a5e) obj;
-            if (this.a == a5eVar.a && get() == a5eVar.get()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m1f.l(parcel, 3, this.b);
+        m1f.s(parcel, r);
     }
 }

@@ -1,55 +1,38 @@
 // default package
 
-import android.graphics.Point;
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ze0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sv4 b;
+    public final /* synthetic */ Object c;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class ze0 extends c4 {
-    public static final Parcelable.Creator<ze0> CREATOR = new ced((byte) 14);
-    public re0 E;
-    public byte[] F;
-    public boolean G;
-    public int a;
-    public String b;
-    public String c;
-    public int d;
-    public Point[] e;
-    public se0 f;
-    public ve0 h;
-    public we0 n;
-    public ye0 r;
-    public xe0 s;
-    public te0 w;
-    public pe0 x;
-    public qe0 y;
+    public /* synthetic */ ze0(sv4 sv4Var, Object obj, byte b) {
+        this.a = b;
+        this.b = sv4Var;
+        this.c = obj;
+    }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        int i2 = this.a;
-        bye.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        bye.l(parcel, 3, this.b);
-        bye.l(parcel, 4, this.c);
-        int i3 = this.d;
-        bye.q(parcel, 5, 4);
-        parcel.writeInt(i3);
-        bye.o(parcel, 6, this.e, i);
-        bye.k(parcel, 7, this.f, i);
-        bye.k(parcel, 8, this.h, i);
-        bye.k(parcel, 9, this.n, i);
-        bye.k(parcel, 10, this.r, i);
-        bye.k(parcel, 11, this.s, i);
-        bye.k(parcel, 12, this.w, i);
-        bye.k(parcel, 13, this.x, i);
-        bye.k(parcel, 14, this.y, i);
-        bye.k(parcel, 15, this.E, i);
-        bye.c(parcel, 16, this.F);
-        boolean z = this.G;
-        bye.q(parcel, 17, 4);
-        parcel.writeInt(z ? 1 : 0);
-        bye.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        sv4 sv4Var = this.b;
+        switch (b) {
+            case 0:
+                if (sv4Var.a == 0) {
+                    sv4Var.t(obj);
+                    break;
+                }
+                break;
+            default:
+                int i = sv4Var.a - 1;
+                sv4Var.a = i;
+                if (i == 0) {
+                    sv4Var.t(obj);
+                    break;
+                }
+                break;
+        }
     }
 }

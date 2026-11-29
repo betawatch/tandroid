@@ -1,42 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fl1 implements hcc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zu1 b;
-
-    public /* synthetic */ fl1(zu1 zu1Var, byte b) {
-        this.a = b;
-        this.b = zu1Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class fl1 implements bm8 {
+    public static fl1 a(String str) {
+        int length = str.length();
+        if (length != 0) {
+            return length != 1 ? length != 2 ? new al1(str) : new dl1(str.charAt(0), str.charAt(1)) : new cl1(str.charAt(0), (byte) 0);
+        }
+        return zk1.f;
     }
 
-    @Override // hcc
-    public final Object run() {
-        byte b = this.a;
-        zu1 zu1Var = this.b;
-        switch (b) {
-            case 0:
-                return zu1Var.getSimpleMenuOverlay();
-            default:
-                if (i86.e(65536) && hnb.c()) {
-                    hnb hnbVar = zu1Var.y0;
-                    if (hnbVar == null || hnbVar.e) {
-                        if (zu1Var.getParentActivity() != null && hnb.c() && zu1Var.A0 != null && zu1Var.m1 != null) {
-                            hnb hnbVar2 = zu1Var.y0;
-                            if (hnbVar2 != null) {
-                                hl.B2(hnbVar2);
-                            }
-                            hnb hnbVar3 = new hnb(zu1Var.getParentActivity(), new jj1(zu1Var, r1, (byte) 4));
-                            zu1Var.y0 = hnbVar3;
-                            hnb[] hnbVarArr = {hnbVar3};
-                            nt1 nt1Var = zu1Var.m1;
-                            nt1Var.addView(hnbVar3, nt1Var.indexOfChild(zu1Var.A0) + 1, tre.c(-1.0f, -1));
-                        }
-                    }
-                    return zu1Var.y0;
-                }
-                return null;
+    public static String d(char c) {
+        char[] cArr = new char[6];
+        cArr[0] = '\\';
+        cArr[1] = 'u';
+        cArr[2] = 0;
+        cArr[3] = 0;
+        cArr[4] = 0;
+        cArr[5] = 0;
+        for (int i = 0; i < 4; i++) {
+            cArr[5 - i] = "0123456789ABCDEF".charAt(c & 15);
+            c = (char) (c >> 4);
         }
+        return String.copyValueOf(cArr);
+    }
+
+    @Override // bm8
+    public final boolean apply(Object obj) {
+        return b(((Character) obj).charValue());
+    }
+
+    public abstract boolean b(char c);
+
+    public fl1 c() {
+        return new al1(this);
     }
 }

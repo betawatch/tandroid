@@ -1,117 +1,101 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class zzb extends e {
-    public xzb a;
-    public d79 b;
-    public long c;
-    public ArrayList d;
-    public HashSet e;
+public final /* synthetic */ class zzb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a0c b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ int d;
 
-    public final void Y(int i) {
-        wp7 wp7Var = getNotificationsController().h0;
-        wp7Var.getClass();
-        String p = ip7.p(this.c, i, true);
-        wp7Var.b().edit().remove("notify2_" + p).remove("custom_" + p).remove("notifyuntil_" + p).remove("content_preview_" + p).remove("silent_" + p).remove("stories_" + p).apply();
-        TL_account.updateNotifySettings updatenotifysettings = new TL_account.updateNotifySettings();
-        updatenotifysettings.settings = new TLRPC.TL_inputPeerNotifySettings();
-        TLRPC.TL_inputNotifyForumTopic tL_inputNotifyForumTopic = new TLRPC.TL_inputNotifyForumTopic();
-        tL_inputNotifyForumTopic.peer = getMessagesController().j1(this.c);
-        tL_inputNotifyForumTopic.top_msg_id = i;
-        updatenotifysettings.peer = tL_inputNotifyForumTopic;
-        getConnectionsManager().sendRequest(updatenotifysettings, new xe2((byte) 0));
+    public /* synthetic */ zzb(a0c a0cVar, String str, int i, byte b) {
+        this.a = b;
+        this.b = a0cVar;
+        this.c = str;
+        this.d = i;
     }
 
-    public final void Z() {
-        ArrayList arrayList;
-        ArrayList arrayList2 = this.d;
-        if (this.isPaused || this.a == null) {
-            arrayList = null;
-        } else {
-            arrayList = new ArrayList();
-            arrayList.addAll(arrayList2);
-        }
-        arrayList2.clear();
-        arrayList2.add(new yzb(1, null));
-        ArrayList l = getMessagesController().h4.l(-this.c);
-        int i = 0;
-        if (l != null) {
-            int i2 = 0;
-            while (i < l.size()) {
-                if (this.e.contains(Integer.valueOf(((TLRPC.TL_forumTopic) l.get(i)).id))) {
-                    arrayList2.add(new yzb(2, (TLRPC.TL_forumTopic) l.get(i)));
-                    i2 = 1;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0097 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00a6 A[SYNTHETIC] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a0c a0cVar = this.b;
+                String str = this.c;
+                int i = this.d;
+                a0cVar.getClass();
+                Utilities.g.c(new zzb(a0cVar, str, i, (byte) 1));
+                break;
+            default:
+                a0c a0cVar2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                b0c b0cVar = a0cVar2.h;
+                ArrayList arrayList = b0cVar.f;
+                String lowerCase = str2.trim().toLowerCase();
+                String str3 = null;
+                if (lowerCase.length() == 0) {
+                    hm.c3(new yha((Object) a0cVar2, i2, (Object) str3, (Object) str3, (byte) 13));
+                    break;
+                } else {
+                    boolean z = false;
+                    String S0 = nd6.D0().S0(lowerCase, true, false);
+                    if (!lowerCase.equals(S0) && S0.length() != 0) {
+                        str3 = S0;
+                    }
+                    int i3 = (str3 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i3];
+                    strArr[0] = lowerCase;
+                    if (str3 != null) {
+                        strArr[1] = str3;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    int i4 = 0;
+                    while (i4 < arrayList.size()) {
+                        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i4);
+                        int i5 = z ? 1 : 0;
+                        int i6 = i5;
+                        boolean z2 = z;
+                        while (true) {
+                            if (i5 >= 2) {
+                                break;
+                            }
+                            String K = i5 == 0 ? chat.title : de2.K(chat, z2);
+                            if (K != null) {
+                                String lowerCase2 = K.toLowerCase();
+                                for (int i7 = z2; i7 < i3; i7++) {
+                                    String str4 = strArr[i7];
+                                    if (lowerCase2.startsWith(str4) || mk9.t(" ", str4, lowerCase2)) {
+                                        i6 = 1;
+                                        if (i6 == 0) {
+                                            arrayList2.add(chat);
+                                            arrayList3.add((String) b0cVar.h.get(i4));
+                                        }
+                                    }
+                                }
+                                if (i6 == 0) {
+                                }
+                            }
+                            i5++;
+                            z2 = 0;
+                        }
+                        i4++;
+                        z = false;
+                    }
+                    hm.c3(new yha((Object) a0cVar2, i2, (Object) arrayList2, (Object) arrayList3, (byte) 13));
+                    break;
                 }
-                i++;
-            }
-            i = i2;
+                break;
         }
-        if (i != 0) {
-            arrayList2.add(new yzb(3, null));
-            arrayList2.add(new yzb(4, null));
-        }
-        arrayList2.add(new yzb(3, null));
-        xzb xzbVar = this.a;
-        if (xzbVar != null) {
-            xzbVar.E(arrayList, arrayList2);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.simpleActionBar.setBackButtonDrawable(new gd0(false));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new rn8(this, (byte) 23));
-        this.simpleActionBar.setTitle(ob6.M0(2131747639, null));
-        d79 d79Var = new d79(context, null);
-        this.b = d79Var;
-        d79Var.s1();
-        this.b.setSectionsDrawBackground(true);
-        zb3 zb3Var = new zb3();
-        zb3Var.C = false;
-        zb3Var.m = false;
-        this.b.setItemAnimator(zb3Var);
-        this.b.setLayoutManager(new x46());
-        d79 d79Var2 = this.b;
-        xzb xzbVar = new xzb(this);
-        this.a = xzbVar;
-        d79Var2.setAdapter(xzbVar);
-        this.b.setOnItemClickListener(new wzb(this));
-        frameLayout.addView(this.b);
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final d79 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        this.c = this.arguments.getLong("dialog_id");
-        Z();
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

@@ -1,39 +1,76 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lsa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wua b;
-    public final /* synthetic */ zu1 c;
-    public final /* synthetic */ long d;
+public final class lsa extends GestureDetector.SimpleOnGestureListener {
+    public final /* synthetic */ View a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ msa c;
+    public final /* synthetic */ nl0 d;
 
-    public /* synthetic */ lsa(wua wuaVar, zu1 zu1Var, long j, byte b) {
-        this.a = b;
-        this.b = wuaVar;
-        this.c = zu1Var;
-        this.d = j;
+    public lsa(nl0 nl0Var, View view, ArrayList arrayList, msa msaVar) {
+        this.d = nl0Var;
+        this.a = view;
+        this.b = arrayList;
+        this.c = msaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        zu1 zu1Var = this.c;
-        wua wuaVar = this.b;
-        switch (b) {
-            case 0:
-                v21 I = d31.b0(zu1Var).I(R.raw.forward, ob6.M0(2131749843, null), hl.S2(ob6.a0(null, null, 2131749844, wuaVar.t1(), wf3.s(j))));
-                I.u = true;
-                I.j();
-                break;
-            default:
-                v21 I2 = d31.b0(zu1Var).I(R.raw.forward, ob6.M0(2131749843, null), hl.S2(ob6.a0(null, null, 2131749844, wuaVar.t1(), wf3.s(j))));
-                I2.u = true;
-                I2.j();
-                break;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        int x = (int) motionEvent.getX();
+        int y = (int) motionEvent.getY();
+        View view = this.a;
+        int scrollY = view.getScrollY() + y;
+        int paddingLeft = x - view.getPaddingLeft();
+        int paddingTop = scrollY - view.getPaddingTop();
+        nl0 nl0Var = this.d;
+        int i = paddingLeft - nl0Var.b;
+        int i2 = paddingTop - nl0Var.c;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            if (((isa) obj).getBounds().contains(i, i2)) {
+                nl0Var.a = true;
+                return true;
+            }
         }
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        nl0 nl0Var = this.d;
+        if (nl0Var.a) {
+            View view = this.a;
+            view.playSoundEffect(0);
+            nl0Var.a = false;
+            int x = (int) motionEvent.getX();
+            int scrollY = view.getScrollY() + ((int) motionEvent.getY());
+            int paddingLeft = x - view.getPaddingLeft();
+            int paddingTop = scrollY - view.getPaddingTop();
+            int i = paddingLeft - nl0Var.b;
+            int i2 = paddingTop - nl0Var.c;
+            ArrayList arrayList = this.b;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                isa isaVar = (isa) obj;
+                if (isaVar.getBounds().contains(i, i2)) {
+                    this.c.h(isaVar, i, i2);
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

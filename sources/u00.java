@@ -1,244 +1,236 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.content.Context;
+import android.content.IntentFilter;
 import android.graphics.RectF;
+import android.media.AudioDeviceInfo;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Handler;
+import android.provider.Settings;
 import android.view.View;
-import org.telegram.ui.Components.p;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.ThemeActivity;
+import java.util.List;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class u00 implements zob {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class u00 implements m47 {
+    public boolean a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public Object n;
+    public Object r;
+    public Object s;
+    public Object w;
 
-    public /* synthetic */ u00(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public u00(Context context, m0 m0Var, o00 o00Var, AudioDeviceInfo audioDeviceInfo) {
+        Context applicationContext = context.getApplicationContext();
+        this.b = applicationContext;
+        this.c = m0Var;
+        this.w = o00Var;
+        this.s = audioDeviceInfo;
+        Handler handler = new Handler(ifc.z(), null);
+        this.d = handler;
+        this.e = new s00(this);
+        this.f = new al(this, (byte) 2);
+        bc9 bc9Var = r00.e;
+        String str = Build.MANUFACTURER;
+        Uri uriFor = (str.equals("Amazon") || str.equals("Xiaomi")) ? Settings.Global.getUriFor("external_surround_sound_enabled") : null;
+        this.h = uriFor != null ? new t00(this, handler, applicationContext.getContentResolver(), uriFor) : null;
     }
 
-    @Override // zob
-    public final void a(float f) {
-        byte b = this.a;
+    @Override // m47
+    public final boolean a() {
+        return false;
     }
 
-    @Override // zob
-    public final void b() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((j20) obj).F0();
-                break;
-            case 1:
-                df3 df3Var = ((z61) obj).a0;
-                if (df3Var != null) {
-                    df3Var.s0(aob.w0(null, aob.h5, false));
-                    break;
-                }
-                break;
-            case 2:
-                ((zu1) obj).xb();
-                break;
-            case 3:
-                ((s42) obj).P();
-                break;
-            case 4:
-                ((ed2) obj).h.f();
-                break;
-            case 5:
-                p pVar = (p) obj;
-                s7 s7Var = pVar.J;
-                s7Var.setIconColor(aob.v0(aob.G6, pVar.e0));
-                aob.A1(aob.v0(aob.I5, pVar.e0), s7Var.getBackground());
-                s7Var.O(aob.v0(aob.E8, pVar.e0), false);
-                s7Var.O(aob.v0(aob.F8, pVar.e0), true);
-                s7Var.I(aob.v0(aob.G8, pVar.e0));
-                break;
-            case 6:
-                uj3 uj3Var = (uj3) obj;
-                bj3 bj3Var = uj3Var.D0;
-                if (bj3Var != null) {
-                    s6 actionMode = bj3Var.getActionMode();
-                    if (actionMode != null) {
-                        yob.h(aob.w8, uj3Var.getResourceProvider(), actionMode);
-                    }
-                    s7 speedItem = uj3Var.D0.getSpeedItem();
-                    if (speedItem != null) {
-                        speedItem.getIconView().setColorFilter(new PorterDuffColorFilter(uj3Var.getThemedColor(aob.y8), PorterDuff.Mode.SRC_IN));
-                        break;
-                    }
-                }
-                break;
-            case 7:
-                ((m15) obj).x0();
-                break;
-            case 8:
-                ((yr5) obj).Z(true);
-                break;
-            case 9:
-                ((qh6) obj).P1();
-                break;
-            case 10:
-                ((ck6) obj).c0();
-                break;
-            case 11:
-                ((z67) obj).b0();
-                break;
-            case 12:
-                ((h48) obj).J0();
-                break;
-            case 13:
-                ((ui8) obj).I0();
-                break;
-            case 14:
-                ((PremiumPreviewFragment) obj).z0();
-                break;
-            case 15:
-                RectF rectF = ProfileActivity.Z6;
-                ((ProfileActivity) obj).G3();
-                break;
-            case 16:
-                ((n49) obj).b.f();
-                break;
-            case 17:
-                kx9 kx9Var = ((bj3) obj).A0;
-                if (kx9Var != null) {
-                    kx9Var.setTextColor(aob.w0(null, aob.y8, false));
-                    break;
-                }
-                break;
-            case 18:
-                ((Runnable) obj).run();
-                break;
-            case 19:
-                ((w1b) obj).r0();
-                break;
-            case 20:
-                ((s4b) obj).S0(false);
-                break;
-            case 21:
-                ThemeActivity themeActivity = (ThemeActivity) obj;
-                for (int i = 0; i < themeActivity.b.getChildCount(); i++) {
-                    View childAt = themeActivity.b.getChildAt(i);
-                    if (childAt instanceof pr) {
-                        ((pr) childAt).getAdapter().f();
-                    } else if (childAt instanceof j38) {
-                        ((j38) childAt).updateColors();
-                    }
-                }
-                for (int i2 = 0; i2 < themeActivity.b.getCachedChildCount(); i2++) {
-                    View Q = themeActivity.b.Q(i2);
-                    if (Q instanceof pr) {
-                        ((pr) Q).getAdapter().f();
-                    } else if (Q instanceof j38) {
-                        ((j38) Q).updateColors();
-                    }
-                }
-                for (int i3 = 0; i3 < themeActivity.b.getHiddenChildCount(); i3++) {
-                    View X = themeActivity.b.X(i3);
-                    if (X instanceof pr) {
-                        ((pr) X).getAdapter().f();
-                    } else if (X instanceof j38) {
-                        ((j38) X).updateColors();
-                    }
-                }
-                for (int i4 = 0; i4 < themeActivity.b.getAttachedScrapChildCount(); i4++) {
-                    View P = themeActivity.b.P(i4);
-                    if (P instanceof pr) {
-                        ((pr) P).getAdapter().f();
-                    } else if (P instanceof j38) {
-                        ((j38) P).updateColors();
-                    }
-                }
-                break;
-            case 22:
-                ((pqb) obj).S0();
-                break;
-            case 23:
-                ((axb) obj).Y();
-                break;
-            default:
-                ((d6c) obj).d();
-                break;
+    @Override // m47
+    public final void b(ooa ooaVar, r7 r7Var) {
+        boolean z = ooaVar != null;
+        this.a = z;
+        ((rs1) this.b).setCenterMenuVisible(z);
+        ((xs1) this.c).d0(this.a);
+    }
+
+    @Override // m47
+    public final boolean c(r7 r7Var, RectF rectF) {
+        ((xs1) this.c).l0(rectF);
+        return true;
+    }
+
+    @Override // m47
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // m47
+    public final boolean e() {
+        return true;
+    }
+
+    public final void f(int i, String str, boolean z, Runnable runnable) {
+        int i2;
+        int i3;
+        a8 a8Var = new a8(0, (wqb) this.r, ((rs1) this.b).getContext(), false, false);
+        a8Var.setPadding(hm.L(18.0f), 0, hm.L(18.0f), 0);
+        a8Var.setMinimumWidth(hm.L(232.0f));
+        a8Var.j(str, i, null);
+        if (z) {
+            i3 = brb.p7;
+            i2 = i3;
+        } else {
+            i2 = brb.E8;
+            i3 = brb.F8;
+        }
+        a8Var.c(i2, i3);
+        a8Var.h(0.12f, z ? brb.p7 : brb.E8);
+        a8Var.setOnClickListener(new tc1((Object) this, (Object) runnable, (byte) 2));
+        ((ActionBarPopupWindow$ActionBarPopupWindowLayout) this.s).a(a8Var, dve.o(-1, 48));
+    }
+
+    @Override // m47
+    public final boolean g() {
+        return true;
+    }
+
+    @Override // m47
+    public final int getButtonsGlassBackgroundColor() {
+        return ((kr1) this.n).Q1();
+    }
+
+    @Override // m47
+    public final bm0 getButtonsGlassColorProvider() {
+        return (kr1) this.n;
+    }
+
+    @Override // m47
+    public final int getMenuAnchorTint() {
+        return 0;
+    }
+
+    @Override // m47
+    public final int getMenuDimAlpha() {
+        return -1;
+    }
+
+    @Override // m47
+    public final int getMenuExtraBelow() {
+        return 0;
+    }
+
+    @Override // m47
+    public final bm0 getMenuGlassColorProvider() {
+        return (bm0) this.h;
+    }
+
+    @Override // m47
+    public final View getMenuHostView() {
+        return ((xs1) this.c).a.U;
+    }
+
+    @Override // m47
+    public final int getMenuMaxHeight() {
+        return 0;
+    }
+
+    @Override // m47
+    public final wqb getMenuResourcesProvider() {
+        return (wqb) this.r;
+    }
+
+    @Override // m47
+    public final int getMenuRise() {
+        return 0;
+    }
+
+    @Override // m47
+    public final View getMenuView() {
+        return ((rs1) this.b).getContainer();
+    }
+
+    @Override // m47
+    public final ooa getOpenMenuOverlay() {
+        if (this.a) {
+            return (ooa) this.d;
+        }
+        return null;
+    }
+
+    @Override // m47
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // m47
+    public final boolean i() {
+        return true;
+    }
+
+    @Override // m47
+    public final jm0 j(ooa ooaVar) {
+        jm0 c = ((lm0) this.e).c(ooaVar, null, false);
+        c.q((bm0) this.h);
+        um8.r(c, hm.L(22.0f), 6.0f);
+        return c;
+    }
+
+    public final List k() {
+        ira iraVar;
+        if (Build.VERSION.SDK_INT >= 32 && (iraVar = (ira) this.n) != null) {
+            return iraVar.b();
+        }
+        iq5 iq5Var = kq5.b;
+        return bc9.e;
+    }
+
+    public final void l(r00 r00Var) {
+        if (!this.a || r00Var.equals((r00) this.r)) {
+            return;
+        }
+        this.r = r00Var;
+        m50 m50Var = (m50) ((m0) this.c).b;
+        m50Var.f();
+        r00 r00Var2 = m50Var.g;
+        if (r00Var2 == null || r00Var.equals(r00Var2)) {
+            return;
+        }
+        m50Var.g = r00Var;
+        ca6 ca6Var = m50Var.e;
+        if (ca6Var != null) {
+            ca6Var.e(-1, new w00((byte) 6));
         }
     }
 
-    private final void A(float f) {
+    public final void m() {
+        List k = k();
+        Context context = (Context) this.b;
+        o00 o00Var = (o00) this.w;
+        AudioDeviceInfo audioDeviceInfo = (AudioDeviceInfo) this.s;
+        bc9 bc9Var = r00.e;
+        l(r00.b(context, context.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), o00Var, audioDeviceInfo, k));
     }
 
-    private final void c(float f) {
+    @Override // m47
+    public final void setMenuGlassFrostedProgress(float f) {
+        i15 i15Var = (i15) this.f;
+        if (i15Var != null) {
+            i15Var.k(f);
+        }
     }
 
-    private final void d(float f) {
-    }
-
-    private final void e(float f) {
-    }
-
-    private final void f(float f) {
-    }
-
-    private final void g(float f) {
-    }
-
-    private final void h(float f) {
-    }
-
-    private final void i(float f) {
-    }
-
-    private final void j(float f) {
-    }
-
-    private final void k(float f) {
-    }
-
-    private final void l(float f) {
-    }
-
-    private final void m(float f) {
-    }
-
-    private final void n(float f) {
-    }
-
-    private final void o(float f) {
-    }
-
-    private final void p(float f) {
-    }
-
-    private final void q(float f) {
-    }
-
-    private final void r(float f) {
-    }
-
-    private final void s(float f) {
-    }
-
-    private final void t(float f) {
-    }
-
-    private final void u(float f) {
-    }
-
-    private final void v(float f) {
-    }
-
-    private final void w(float f) {
-    }
-
-    private final void x(float f) {
-    }
-
-    private final void y(float f) {
-    }
-
-    private final void z(float f) {
+    public u00(rs1 rs1Var, xs1 xs1Var, ooa ooaVar, lm0 lm0Var, i15 i15Var, bm0 bm0Var, kr1 kr1Var, wqb wqbVar) {
+        this.b = rs1Var;
+        this.c = xs1Var;
+        this.d = ooaVar;
+        this.e = lm0Var;
+        this.f = i15Var;
+        this.h = bm0Var;
+        this.n = kr1Var;
+        this.r = wqbVar;
+        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(rs1Var.getContext(), wqbVar);
     }
 }

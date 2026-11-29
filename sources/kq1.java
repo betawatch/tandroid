@@ -1,80 +1,74 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.util.SparseIntArray;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class kq1 extends cl0 {
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ zu1 w;
+public final class kq1 implements flc {
+    public final /* synthetic */ AtomicBoolean a;
+    public final /* synthetic */ LinearLayout b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ HorizontalScrollView d;
+    public final /* synthetic */ SparseIntArray e;
+    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public final /* synthetic */ int[] g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kq1(zu1 zu1Var, vnb vnbVar, int i, byte b) {
-        super(i, vnbVar);
-        this.s = b;
-        this.w = zu1Var;
+    public kq1(AtomicBoolean atomicBoolean, LinearLayout linearLayout, int i, HorizontalScrollView horizontalScrollView, SparseIntArray sparseIntArray, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+        this.a = atomicBoolean;
+        this.b = linearLayout;
+        this.c = i;
+        this.d = horizontalScrollView;
+        this.e = sparseIntArray;
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.g = iArr;
     }
 
-    @Override // cl0, bl0
-    public final int Q1() {
-        int i;
-        int i2;
-        byte b = this.s;
-        zu1 zu1Var = this.w;
-        switch (b) {
-            case 0:
-                i = ((e) zu1Var).currentAccount;
-                if (!dtd.d(i, zu1Var.Ba)) {
-                    return vm2.o(zu1Var.getThemedColor(aob.Je), jn7.d4);
-                }
-                xu1 xu1Var = zu1Var.Ba;
-                if (xu1Var == null || xu1Var.a()) {
-                    a();
-                    return this.d;
-                }
-                a();
-                return vm2.o(this.d, jn7.s3);
-            case 1:
-                return zu1Var.x.Q1();
-            default:
-                i2 = ((e) zu1Var).currentAccount;
-                if (!dtd.d(i2, zu1Var.Ba)) {
-                    return vm2.o(zu1Var.getThemedColor(aob.d6), jn7.d4);
-                }
-                xu1 xu1Var2 = zu1Var.Ba;
-                if (xu1Var2 == null || xu1Var2.a()) {
-                    a();
-                    return this.d;
-                }
-                a();
-                return vm2.o(this.d, jn7.s3);
+    @Override // flc
+    public final void a(int i) {
+        this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
+    }
+
+    @Override // flc
+    public final void b(float f, int i, int i2) {
+        HorizontalScrollView horizontalScrollView;
+        if (this.a.get()) {
+            return;
         }
-    }
-
-    @Override // cl0, bl0
-    public final int X() {
-        xu1 xu1Var;
-        switch (this.s) {
-            case 0:
-                int X = super.X();
-                if (X == 0 || (xu1Var = this.w.Ba) == null || !xu1Var.a()) {
-                    return X;
-                }
-                return 385875967;
-            case 1:
-                return 0;
-            default:
-                return super.X();
+        float f2 = -1.0f;
+        float f3 = -1.0f;
+        int i3 = 0;
+        while (true) {
+            LinearLayout linearLayout = this.b;
+            int childCount = linearLayout.getChildCount();
+            horizontalScrollView = this.d;
+            if (i3 >= childCount) {
+                break;
+            }
+            g69 g69Var = (g69) linearLayout.getChildAt(i3);
+            g69Var.setOutlineProgress(i3 == i ? 1.0f - f : i3 == (i + 1) % this.c ? f : 0.0f);
+            if (i3 == i) {
+                f2 = g69Var.getX() - ((horizontalScrollView.getWidth() - g69Var.getWidth()) / 2.0f);
+            }
+            if (i3 == i + 1) {
+                f3 = g69Var.getX() - ((horizontalScrollView.getWidth() - g69Var.getWidth()) / 2.0f);
+            }
+            i3++;
         }
+        if (f2 != -1.0f && f3 != -1.0f) {
+            horizontalScrollView.setScrollX((int) te4.A(f3, f2, f, f2));
+        }
+        SparseIntArray sparseIntArray = this.e;
+        this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * sparseIntArray.get(i, 0))), false);
     }
 
-    @Override // cl0, bl0
-    public final int x0() {
-        switch (this.s) {
-            case 1:
-                return 0;
-            default:
-                return super.x0();
+    @Override // flc
+    public final void c(int i) {
+        if (i == 0) {
+            this.a.set(false);
         }
     }
 }

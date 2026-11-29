@@ -1,75 +1,40 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.view.View;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cn implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+public final class cn implements en {
+    public final WeakReference a;
+    public final boolean b;
+    public Layout c;
+    public hn d;
+    public Rect e;
+    public wm f;
+    public qw3 h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w;
 
-    public /* synthetic */ cn(Object obj, int i, int i2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = i2;
+    public cn(View view, boolean z) {
+        this.a = new WeakReference(view);
+        this.b = z;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.c;
-        int i2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                hn hnVar = (hn) obj;
-                hnVar.getClass();
-                hnVar.u(vm2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
-                hnVar.invalidateSelf();
-                break;
-            case 1:
-                int R0 = hl.R0(valueAnimator.getAnimatedFraction(), 1.0f, i2, i);
-                e29 e29Var = ((zb5) obj).f;
-                e29Var.setColorFilter(new PorterDuffColorFilter(R0, PorterDuff.Mode.SRC_IN));
-                aob.F1(e29Var.getDrawable(), R0 & 620756991, true);
-                break;
-            case 2:
-                wy5 wy5Var = (wy5) obj;
-                wy5Var.u1.a = vm2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                wy5Var.M0.invalidate();
-                break;
-            case 3:
-                dx7 dx7Var = (dx7) obj;
-                dx7Var.k1.a = vm2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                dx7Var.D0.invalidate();
-                break;
-            case 4:
-                ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = (ScrollSlidingTextTabStrip) obj;
-                int i3 = ScrollSlidingTextTabStrip.p0;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                scrollSlidingTextTabStrip.a0 = i2 * floatValue;
-                scrollSlidingTextTabStrip.b0 = i * floatValue;
-                scrollSlidingTextTabStrip.a.invalidate();
-                scrollSlidingTextTabStrip.invalidate();
-                break;
-            default:
-                float animatedFraction = valueAnimator.getAnimatedFraction();
-                s4b s4bVar = (s4b) ((lc8) obj).b;
-                s4bVar.m1.setAlpha(animatedFraction);
-                s4bVar.q1.setAlpha(animatedFraction);
-                if (i2 != 0) {
-                    int i4 = (int) ((1.0f - animatedFraction) * i2);
-                    s4bVar.R0(i + i4);
-                    s4bVar.m1.setTranslationY(i4);
-                    break;
-                }
-                break;
+    @Override // en
+    public final void invalidate() {
+        View view = (View) this.a.get();
+        if (view == null) {
+            return;
+        }
+        if (!this.b || view.getParent() == null) {
+            view.invalidate();
+        } else {
+            ((View) view.getParent()).invalidate();
         }
     }
 }

@@ -1,38 +1,38 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public abstract class r40 {
-    public static void a() {
-        a.b.getSharedPreferences("saved_tokens_login", 0).edit().clear().apply();
-        a.b.getSharedPreferences("saved_tokens", 0).edit().clear().apply();
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class r40 {
+    public final np4 a;
+    public final gq5 b;
+    public final cvb c;
+    public final s17 d;
+
+    public r40(nba nbaVar) {
+        this.a = (np4) nbaVar.a;
+        this.b = (gq5) nbaVar.b;
+        this.c = (cvb) nbaVar.c;
+        this.d = (s17) nbaVar.d;
     }
 
-    public static ArrayList b() {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens_login", 0);
-        int i = sharedPreferences.getInt("count", 0);
-        if (i == 0) {
-            return null;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        ArrayList arrayList = new ArrayList();
-        for (int i2 = 0; i2 < i; i2++) {
-            try {
-                SerializedData serializedData = new SerializedData(Utilities.v(sharedPreferences.getString("log_in_token_" + i2, "")));
-                TLRPC.auth_Authorization TLdeserialize = TLRPC.auth_Authorization.TLdeserialize(serializedData, serializedData.readInt32(true), true);
-                if (TLdeserialize instanceof TLRPC.TL_auth_authorization) {
-                    arrayList.add((TLRPC.TL_auth_authorization) TLdeserialize);
-                }
-            } catch (Exception e) {
-                cc4.g(e, true);
-            }
+        if (!(obj instanceof r40)) {
+            return false;
         }
-        return arrayList;
+        r40 r40Var = (r40) obj;
+        return this.a.equals(r40Var.a) && Objects.equals(this.b, r40Var.b) && this.c.equals(r40Var.c) && Objects.equals(this.d, r40Var.d);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 961;
+        gq5 gq5Var = this.b;
+        int hashCode2 = (this.c.hashCode() + ((hashCode + (gq5Var == null ? 0 : gq5Var.hashCode())) * 31)) * 31;
+        s17 s17Var = this.d;
+        return hashCode2 + (s17Var != null ? s17Var.hashCode() : 0);
     }
 }

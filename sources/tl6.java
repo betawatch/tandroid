@@ -1,90 +1,52 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.Arrays;
-import java.util.List;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class tl6 implements zy9 {
-    public final sh2 a;
-    public final SparseArray b;
-    public final long c;
-    public final int d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class tl6 implements s76 {
+    public final /* synthetic */ cm6 a;
 
-    public tl6(SparseArray sparseArray, long j, int i, long j2, long j3) {
-        sh2 sh2Var;
-        int i2;
-        this.b = sparseArray;
-        this.c = j;
-        this.d = i;
-        List list = (List) sparseArray.get(i);
-        if (list == null || list.isEmpty()) {
-            sh2Var = null;
-        } else {
-            int size = list.size();
-            int[] iArr = new int[size];
-            long[] jArr = new long[size];
-            long[] jArr2 = new long[size];
-            long[] jArr3 = new long[size];
-            int i3 = 0;
-            for (int i4 = 0; i4 < size; i4++) {
-                sl6 sl6Var = (sl6) list.get(i4);
-                jArr3[i4] = sl6Var.a;
-                jArr[i4] = sl6Var.b;
-            }
-            while (true) {
-                i2 = size - 1;
-                if (i3 >= i2) {
-                    break;
+    public tl6(cm6 cm6Var) {
+        this.a = cm6Var;
+    }
+
+    @Override // s76
+    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+        this.a.j0(tL_chatInviteExported);
+    }
+
+    @Override // s76
+    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
+        cm6 cm6Var = this.a;
+        ArrayList arrayList = cm6Var.j0;
+        if (tLObject instanceof TLRPC.TL_messages_exportedChatInvite) {
+            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject).invite;
+            cm6Var.f0(tL_chatInviteExported2);
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (((TLRPC.TL_chatInviteExported) arrayList.get(i)).link.equals(tL_chatInviteExported.link)) {
+                    if (!tL_chatInviteExported2.revoked) {
+                        arrayList.set(i, tL_chatInviteExported2);
+                        cm6Var.o0(true);
+                        return;
+                    } else {
+                        ul6 l0 = cm6Var.l0();
+                        arrayList.remove(i);
+                        cm6Var.k0.add(0, tL_chatInviteExported2);
+                        cm6Var.n0(l0);
+                        return;
+                    }
                 }
-                int i5 = i3 + 1;
-                iArr[i3] = (int) (jArr[i5] - jArr[i3]);
-                jArr2[i3] = jArr3[i5] - jArr3[i3];
-                i3 = i5;
             }
-            int i6 = i2;
-            while (i6 > 0 && jArr3[i6] >= j) {
-                i6--;
-            }
-            iArr[i6] = (int) ((j2 + j3) - jArr[i6]);
-            jArr2[i6] = j - jArr3[i6];
-            if (i6 < i2) {
-                efd.f("MatroskaExtractor", "Discarding trailing cue points with timestamps greater than total duration.");
-                int i7 = i6 + 1;
-                iArr = Arrays.copyOf(iArr, i7);
-                jArr = Arrays.copyOf(jArr, i7);
-                jArr2 = Arrays.copyOf(jArr2, i7);
-                jArr3 = Arrays.copyOf(jArr3, i7);
-            }
-            sh2Var = new sh2(iArr, jArr, jArr2, jArr3);
         }
-        this.a = sh2Var;
     }
 
-    @Override // zy9
-    public final boolean c() {
-        List list = (List) this.b.get(this.d);
-        return (list == null || list.isEmpty()) ? false : true;
-    }
-
-    @Override // zy9
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // zy9
-    public final yy9 e(long j) {
-        sh2 sh2Var = this.a;
-        if (sh2Var != null) {
-            return sh2Var.e(j);
+    @Override // s76
+    public final void c(TLObject tLObject) {
+        if (tLObject instanceof TLRPC.TL_chatInviteExported) {
+            hm.d3(new x56(this, tLObject, (byte) 28), 200L);
         }
-        bz9 bz9Var = bz9.c;
-        return new yy9(bz9Var, bz9Var);
-    }
-
-    @Override // zy9
-    public final long h() {
-        return this.c;
     }
 }

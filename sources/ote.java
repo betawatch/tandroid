@@ -1,47 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class ote {
-    public static zf8 a(zf8 zf8Var, zf8 zf8Var2) {
-        if (zf8Var != null) {
-            lk4 lk4Var = zf8Var.a;
-            if (zf8Var2 != null) {
-                yf8 yf8Var = new yf8();
-                for (int i = 0; i < lk4Var.a.size(); i++) {
-                    if (zf8Var2.a(lk4Var.a(i))) {
-                        yf8Var.a.b(lk4Var.a(i));
-                    }
-                }
-                return yf8Var.b();
-            }
-        }
-        return zf8.b;
+public final class ote implements et7 {
+    public static final ote a = new ote();
+
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
     }
 
-    public static void b(dg8 dg8Var, yw6 yw6Var) {
-        int i = yw6Var.b;
-        long j = yw6Var.c;
-        po5 po5Var = yw6Var.a;
-        if (i == -1) {
-            if (dg8Var.m0(20)) {
-                dg8Var.N0(po5Var);
-                return;
-            } else {
-                if (po5Var.isEmpty()) {
-                    return;
-                }
-                dg8Var.D0((ft6) po5Var.get(0));
-                return;
-            }
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (dg8Var.m0(20)) {
-            dg8Var.T(po5Var, yw6Var.b, j);
-        } else {
-            if (po5Var.isEmpty()) {
-                return;
-            }
-            dg8Var.r((ft6) po5Var.get(0), j);
-        }
+        throw null;
     }
 }

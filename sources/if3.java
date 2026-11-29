@@ -1,34 +1,144 @@
 // default package
 
-import android.view.animation.Interpolator;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class if3 implements Interpolator {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class if3 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ kf3 b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ jcd d;
 
-    public /* synthetic */ if3(byte b) {
+    public /* synthetic */ if3(kf3 kf3Var, Runnable runnable, jcd jcdVar, byte b) {
         this.a = b;
+        this.b = kf3Var;
+        this.c = runnable;
+        this.d = jcdVar;
     }
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final jcd jcdVar = this.d;
+        final Runnable runnable = this.c;
+        kf3 kf3Var = this.b;
+        switch (b) {
             case 0:
-                if (f < 0.33f) {
-                    return (f / 0.33f) * 0.1f;
-                }
-                float f2 = f - 0.33f;
-                return f2 < 0.33f ? uh9.x(f2, 0.34f, 0.15f, 0.1f) : (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
+                final byte b2 = 0;
+                kf3Var.a.execute(new Runnable() { // from class: gf3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        jcd jcdVar2 = jcdVar;
+                        Runnable runnable2 = runnable;
+                        switch (b3) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((mf3) jcdVar2.b).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((mf3) jcdVar2.b).l(e2);
+                                    return;
+                                }
+                            default:
+                                mf3 mf3Var = (mf3) jcdVar2.b;
+                                try {
+                                    runnable2.run();
+                                    mf3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    mf3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                break;
             case 1:
-                return f * f * f * f * f;
-            case 2:
-            case 3:
+                final byte b3 = 2;
+                kf3Var.a.execute(new Runnable() { // from class: gf3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        jcd jcdVar2 = jcdVar;
+                        Runnable runnable2 = runnable;
+                        switch (b32) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((mf3) jcdVar2.b).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((mf3) jcdVar2.b).l(e2);
+                                    return;
+                                }
+                            default:
+                                mf3 mf3Var = (mf3) jcdVar2.b;
+                                try {
+                                    runnable2.run();
+                                    mf3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    mf3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                break;
             default:
-                float f3 = f - 1.0f;
-                return (f3 * f3 * f3 * f3 * f3) + 1.0f;
-            case 4:
-                return (float) Math.pow(f, 2.0d);
+                final byte b4 = 1;
+                kf3Var.a.execute(new Runnable() { // from class: gf3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b4;
+                        jcd jcdVar2 = jcdVar;
+                        Runnable runnable2 = runnable;
+                        switch (b32) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((mf3) jcdVar2.b).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((mf3) jcdVar2.b).l(e2);
+                                    return;
+                                }
+                            default:
+                                mf3 mf3Var = (mf3) jcdVar2.b;
+                                try {
+                                    runnable2.run();
+                                    mf3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    mf3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                break;
         }
     }
 }

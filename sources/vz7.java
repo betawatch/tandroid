@@ -1,73 +1,30 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vz7 implements fd, jy2 {
+public final class vz7 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b18 b;
+    public final /* synthetic */ wz7 b;
 
-    public /* synthetic */ vz7(b18 b18Var, byte b) {
+    public /* synthetic */ vz7(wz7 wz7Var, byte b) {
         this.a = b;
-        this.b = b18Var;
+        this.b = wz7Var;
     }
 
-    @Override // jy2
-    public final void B(gy2 gy2Var) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        b18 b18Var = this.b;
-        switch (b) {
-            case 2:
-                b18Var.Z[5].setText(gy2Var.a);
-                b18Var.s = gy2Var.d;
-                break;
-            default:
-                b18Var.Z[0].setText(gy2Var.a);
-                if (b18Var.V0.indexOf(gy2Var.a) != -1) {
-                    b18Var.a1 = true;
-                    String str = (String) b18Var.W0.get(gy2Var.a);
-                    b18Var.Z[1].setText(str);
-                    String str2 = (String) b18Var.Y0.get(str);
-                    b18Var.Z[2].setHintText(str2 != null ? str2.replace('X', (char) 8211) : null);
-                    b18Var.a1 = false;
-                }
-                hl.d3(new sz7(b18Var, (byte) 3), 300L);
-                b18Var.Z[2].requestFocus();
-                EditTextBoldCursor editTextBoldCursor = b18Var.Z[2];
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                break;
-        }
-    }
-
-    @Override // fd
-    public final void w(id idVar, int i) {
-        byte b = this.a;
-        b18 b18Var = this.b;
+        wz7 wz7Var = this.b;
         switch (b) {
             case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    b18Var.getParentActivity().startActivity(intent);
-                    break;
-                } catch (Exception e) {
-                    cc4.g(e, true);
-                    return;
-                }
-            case 1:
-                b18Var.finishFragment();
+                wz7Var.K = null;
+                wz7Var.f.f(new c97(this, (byte) 20));
                 break;
-            case 2:
-            case 3:
             default:
-                b18Var.q1();
-                break;
-            case 4:
-                b18Var.r1();
+                wz7Var.f.f(new c97(this, (byte) 21));
                 break;
         }
     }

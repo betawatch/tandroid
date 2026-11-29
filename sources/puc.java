@@ -1,35 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class puc extends AnimatorListenerAdapter {
-    public final /* synthetic */ n12 a;
-    public final /* synthetic */ yrc b;
-    public final /* synthetic */ quc c;
+public final class puc extends FrameLayout {
+    public final /* synthetic */ suc a;
 
-    public puc(quc qucVar, n12 n12Var, yrc yrcVar) {
-        this.c = qucVar;
-        this.a = n12Var;
-        this.b = yrcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public puc(suc sucVar, Context context) {
+        super(context);
+        this.a = sucVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        this.c.b();
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.c.b();
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        if (this.a != null) {
-            hl.t1(this.b);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        lxc lxcVar = this.a.j;
+        lxcVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (lxcVar.d()) {
+            postInvalidateOnAnimation();
         }
     }
 }

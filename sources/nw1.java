@@ -3,9 +3,9 @@
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nw1 implements pcc {
+public final /* synthetic */ class nw1 implements rfc {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ Object b;
     public final /* synthetic */ boolean c;
@@ -17,10 +17,10 @@ public final /* synthetic */ class nw1 implements pcc {
     public final /* synthetic */ Object i;
     public final /* synthetic */ Object j;
 
-    public /* synthetic */ nw1(qy1 qy1Var, Object obj, no6 no6Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
-        this.h = qy1Var;
+    public /* synthetic */ nw1(qz1 qz1Var, Object obj, lq6 lq6Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
+        this.h = qz1Var;
         this.b = obj;
-        this.i = no6Var;
+        this.i = lq6Var;
         this.c = z;
         this.d = i;
         this.e = i2;
@@ -29,7 +29,7 @@ public final /* synthetic */ class nw1 implements pcc {
         this.j = obj2;
     }
 
-    @Override // pcc
+    @Override // rfc
     public final void a(Object obj) {
         byte b = this.a;
         Object obj2 = this.i;
@@ -37,29 +37,29 @@ public final /* synthetic */ class nw1 implements pcc {
         switch (b) {
             case 0:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
-                int i = ChatActivityEnterView.X7;
-                sv1 sv1Var = new sv1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (n47) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
-                if (!chatActivityEnterView.g2(sv1Var)) {
-                    sv1Var.run();
+                int i = ChatActivityEnterView.f8;
+                ww1 ww1Var = new ww1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (o67) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
+                if (!chatActivityEnterView.i2(ww1Var)) {
+                    ww1Var.run();
                     break;
                 }
                 break;
             default:
-                qy1 qy1Var = (qy1) obj3;
-                sv1 sv1Var2 = new sv1(qy1Var, this.b, (no6) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
-                if (!qy1Var.a.g2(sv1Var2)) {
-                    sv1Var2.run();
+                qz1 qz1Var = (qz1) obj3;
+                ww1 ww1Var2 = new ww1(qz1Var, this.b, (lq6) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
+                if (!qz1Var.a.i2(ww1Var2)) {
+                    ww1Var2.run();
                     break;
                 }
                 break;
         }
     }
 
-    public /* synthetic */ nw1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, n47 n47Var, boolean z, int i, int i2, Object obj, boolean z2) {
+    public /* synthetic */ nw1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, o67 o67Var, boolean z, int i, int i2, Object obj, boolean z2) {
         this.h = chatActivityEnterView;
         this.i = document;
         this.g = str;
-        this.j = n47Var;
+        this.j = o67Var;
         this.c = z;
         this.d = i;
         this.e = i2;

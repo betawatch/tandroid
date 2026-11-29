@@ -1,63 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class y8f extends ljf {
-    private static final y8f zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private boolean zzh;
-
-    static {
-        y8f y8fVar = new y8f();
-        zzb = y8fVar;
-        ljf.e(y8f.class, y8fVar);
+public abstract class y8f {
+    public mrd a(twd twdVar) {
+        return (mrd) rrd.d.getAndSet(twdVar, mrd.d);
     }
 
-    public static w8f l() {
-        return (w8f) zzb.j();
+    public urd b(twd twdVar) {
+        return (urd) rrd.c.getAndSet(twdVar, urd.c);
     }
 
-    public static /* synthetic */ void m(y8f y8fVar, int i) {
-        y8fVar.zzd |= 2;
-        y8fVar.zzf = i;
+    public void c(urd urdVar, urd urdVar2) {
+        rrd.b.lazySet(urdVar, urdVar2);
     }
 
-    public static /* synthetic */ void n(y8f y8fVar, int i) {
-        y8fVar.zzd |= 4;
-        y8fVar.zzg = i;
+    public void d(urd urdVar, Thread thread) {
+        rrd.a.lazySet(urdVar, thread);
     }
 
-    public static /* synthetic */ void o(y8f y8fVar, boolean z) {
-        y8fVar.zzd |= 8;
-        y8fVar.zzh = z;
+    public boolean e(twd twdVar, mrd mrdVar, mrd mrdVar2) {
+        return a9f.a(rrd.d, twdVar, mrdVar, mrdVar2);
     }
 
-    public static /* synthetic */ void p(y8f y8fVar, int i) {
-        y8fVar.zze = i - 1;
-        y8fVar.zzd |= 1;
+    public boolean f(asd asdVar, Object obj, Object obj2) {
+        return a9f.a(rrd.e, asdVar, obj, obj2);
     }
 
-    @Override // ljf
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new ilf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", rj2.x, "zzf", "zzg", "zzh"});
-        }
-        if (i2 == 3) {
-            return new y8f();
-        }
-        if (i2 == 4) {
-            return new w8f(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    public boolean g(asd asdVar, urd urdVar, urd urdVar2) {
+        return a9f.a(rrd.c, asdVar, urdVar, urdVar2);
     }
 }

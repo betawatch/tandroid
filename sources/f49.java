@@ -1,145 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class f49 extends de0 {
-    public final /* synthetic */ byte H;
-    public final /* synthetic */ g49 I;
+public final class f49 extends MetricAffectingSpan implements LineHeightSpan {
+    public g49 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ f49(g49 g49Var, Context context, byte b) {
-        super(context);
-        this.H = b;
-        this.I = g49Var;
-    }
-
-    @Override // de0
-    public final ImageReceiver c() {
-        switch (this.H) {
-            case 0:
-                return new e49(this, (byte) 0);
-            case 1:
-                return new e49(this, (byte) 1);
-            default:
-                return super.c();
+    @Override // android.text.style.LineHeightSpan
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        g49 g49Var = this.a;
+        if (g49Var.b) {
+            int i5 = g49Var.f ? 7 : 2;
+            if (i <= g49Var.c) {
+                fontMetricsInt.ascent -= hm.L((g49Var.n ? 2 : 0) + i5);
+                fontMetricsInt.top -= hm.L((this.a.n ? 2 : 0) + i5);
+            }
+            if (i2 >= this.a.d) {
+                float f = i5;
+                fontMetricsInt.descent = hm.L(f) + fontMetricsInt.descent;
+                fontMetricsInt.bottom = hm.L(f) + fontMetricsInt.bottom;
+            }
         }
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.H) {
-            case 0:
-                g49 g49Var = this.I;
-                f49 f49Var = g49Var.b;
-                super.dispatchDraw(canvas);
-                if (this.a.y() != null && !g49Var.F) {
-                    this.a.y().start();
-                }
-                if (g49Var.s && !g49Var.w && this.a.y() != null && this.a.y().v() && f49Var.a.y() != null && f49Var.a.y().p()) {
-                    g49Var.w = true;
-                    f49Var.a.y().I(0, false, true);
-                    f49Var.setVisibility(0);
-                    Runnable runnable = g49Var.Q.Q0;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                    hl.c3(new uk8(this, (byte) 25));
-                }
-                invalidate();
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        if (textPaint == null) {
+            return;
         }
+        textPaint.setTextSize(hm.L(this.a.a ? 16.0f : rha.S0 - 2));
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        byte b = this.H;
-        g49 g49Var = this.I;
-        switch (b) {
-            case 0:
-                i49 i49Var = g49Var.Q;
-                if (!ri5.c(this, i49Var)) {
-                    super.invalidate();
-                    i49Var.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                if (!ri5.c(this)) {
-                    super.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate();
-                g49Var.Q.invalidate();
-                break;
-        }
-    }
-
-    @Override // de0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.H) {
-            case 1:
-                this.I.a();
-                super.onDraw(canvas);
-                break;
-            case 2:
-                wl wlVar = this.e;
-                ImageReceiver imageReceiver = wlVar != null ? wlVar.k : this.a;
-                if (imageReceiver != null && imageReceiver.y() != null) {
-                    imageReceiver.y().start();
-                }
-                super.onDraw(canvas);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.H) {
-            case 0:
-                if (!ri5.c(this)) {
-                    super.invalidate(i, i2, i3, i4);
-                    break;
-                }
-                break;
-            case 1:
-                if (!ri5.c(this)) {
-                    super.invalidate(i, i2, i3, i4);
-                    break;
-                }
-                break;
-            default:
-                super.invalidate(i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(Rect rect) {
-        switch (this.H) {
-            case 0:
-                i49 i49Var = this.I.Q;
-                if (!ri5.c(this, i49Var)) {
-                    super.invalidate(rect);
-                    i49Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate(rect);
-                break;
-        }
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(hm.L(this.a.a ? 16.0f : rha.S0 - 2));
+        textPaint.setTextScaleX(this.a.a ? 1.1f : 1.0f);
     }
 }

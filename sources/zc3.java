@@ -1,23 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class zc3 extends zo {
-    public final /* synthetic */ byte c;
+import android.animation.ValueAnimator;
 
-    @Override // zo
-    public final int h(int i, int i2) {
-        switch (this.c) {
-            case 1:
-                return i % i2;
-            default:
-                return super.h(i, i2);
-        }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class zc3 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hd3 b;
+
+    public /* synthetic */ zc3(hd3 hd3Var, xa9 xa9Var, byte b) {
+        this.a = b;
+        this.b = hd3Var;
     }
 
-    @Override // zo
-    public final int i(int i) {
-        byte b = this.c;
-        return 1;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        hd3 hd3Var = this.b;
+        switch (b) {
+            case 0:
+                hd3Var.Q();
+                break;
+            default:
+                hd3Var.M();
+                break;
+        }
     }
 }

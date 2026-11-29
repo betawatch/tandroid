@@ -1,31 +1,34 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ja8 implements jec {
+public final class ja8 extends FrameLayout {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ po6 b;
+    public RectF b;
 
-    public /* synthetic */ ja8(po6 po6Var, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ja8(Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = po6Var;
     }
 
-    @Override // jec
-    public final void a(rf4 rf4Var) {
-        byte b = this.a;
-        po6 po6Var = this.b;
-        switch (b) {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
             case 0:
-                Drawable[] drawableArr = PhotoViewer.d9;
-                rf4Var.c(new ri6(po6Var, (byte) 29));
+                RectF rectF = this.b;
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), brb.i2);
                 break;
             default:
-                Drawable[] drawableArr2 = PhotoViewer.d9;
-                rf4Var.c(new ri6(po6Var, (byte) 29));
+                RectF rectF2 = this.b;
+                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawRoundRect(rectF2, hm.L(4.0f), hm.L(4.0f), brb.i2);
                 break;
         }
     }

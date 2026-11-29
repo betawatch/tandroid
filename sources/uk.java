@@ -1,71 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.messenger.a;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class uk extends ClickableSpan {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class uk {
+    public final long a;
+    public final cvb b;
+    public final int c;
+    public final s17 d;
+    public final long e;
+    public final cvb f;
+    public final int g;
+    public final s17 h;
+    public final long i;
+    public final long j;
 
-    public uk(id[] idVarArr, Context context, String str) {
-        this.a = (byte) 2;
-        this.b = idVarArr;
-        this.d = context;
-        this.c = str;
+    public uk(long j, cvb cvbVar, int i, s17 s17Var, long j2, cvb cvbVar2, int i2, s17 s17Var2, long j3, long j4) {
+        this.a = j;
+        this.b = cvbVar;
+        this.c = i;
+        this.d = s17Var;
+        this.e = j2;
+        this.f = cvbVar2;
+        this.g = i2;
+        this.h = s17Var2;
+        this.i = j3;
+        this.j = j4;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                xh0 xh0Var = (xh0) this.b;
-                if (xh0Var != null) {
-                    xh0Var.run();
-                }
-                m01.u(a.b, (String) this.c);
-                break;
-            case 1:
-                ((xi5) this.b).a((ex) this.c, (plb) this.d);
-                break;
-            default:
-                id idVar = ((id[]) this.b)[0];
-                if (idVar != null) {
-                    idVar.dismiss();
-                }
-                m01.u((Context) this.d, "https://t.me/" + ((String) this.c));
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setColor(aob.v0(aob.Xc, (vnb) this.d));
-                textPaint.setUnderlineText(false);
-                break;
-            case 1:
-            default:
-                super.updateDrawState(textPaint);
-                break;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
+        if (obj == null || uk.class != obj.getClass()) {
+            return false;
         }
+        uk ukVar = (uk) obj;
+        return this.a == ukVar.a && this.c == ukVar.c && this.e == ukVar.e && this.g == ukVar.g && this.i == ukVar.i && this.j == ukVar.j && this.b.equals(ukVar.b) && Objects.equals(this.d, ukVar.d) && Objects.equals(this.f, ukVar.f) && Objects.equals(this.h, ukVar.h);
     }
 
-    public /* synthetic */ uk(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), this.b, Integer.valueOf(this.c), this.d, Long.valueOf(this.e), this.f, Integer.valueOf(this.g), this.h, Long.valueOf(this.i), Long.valueOf(this.j));
     }
 }

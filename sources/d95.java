@@ -1,65 +1,31 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class d95 extends q95 {
-    public final /* synthetic */ byte h = 0;
-    public final /* synthetic */ c79 n;
+public final class d95 implements flc {
+    public final /* synthetic */ db5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d95(sb5 sb5Var, Context context) {
-        super(context, true);
-        this.n = sb5Var;
+    public d95(db5 db5Var) {
+        this.a = db5Var;
     }
 
-    @Override // q95, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        byte b = this.h;
-        c79 c79Var = this.n;
-        switch (b) {
-            case 0:
-                super.onAttachedToWindow();
-                j95 j95Var = ((e95) c79Var).N;
-                if (j95Var.J1.getVisibility() == 0 && j95Var.F4) {
-                    j95Var.F0(this, true);
-                    break;
-                }
-                break;
-            default:
-                super.onAttachedToWindow();
-                sb5 sb5Var = (sb5) c79Var;
-                if (sb5Var.r && getParticipant() != null) {
-                    sb5Var.E(this, true);
-                    break;
-                }
-                break;
-        }
+    @Override // flc
+    public final void a(int i) {
+        db5 db5Var = this.a;
+        db5Var.l1.E0.k(i);
+        z85 z85Var = db5Var.t4;
+        z85Var.K = z85Var.M;
+        z85Var.L = z85Var.N;
+        z85Var.O = 0.0f;
+        z85Var.P = 1;
+        z85Var.invalidate();
     }
 
-    @Override // q95, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        byte b = this.h;
-        c79 c79Var = this.n;
-        switch (b) {
-            case 0:
-                super.onDetachedFromWindow();
-                j95 j95Var = ((e95) c79Var).N;
-                j95 j95Var2 = j95.s5;
-                j95Var.F0(this, false);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                ((sb5) c79Var).E(this, false);
-                break;
-        }
+    @Override // flc
+    public final void c(int i) {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d95(e95 e95Var, LaunchActivity launchActivity) {
-        super(launchActivity, false);
-        this.n = e95Var;
+    @Override // flc
+    public final void b(float f, int i, int i2) {
     }
 }

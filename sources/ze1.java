@@ -1,87 +1,244 @@
 // default package
 
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ze1 implements ef7 {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class ze1 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public byte[] b;
+    public int c;
+    public int d;
+    public int e;
 
-    public /* synthetic */ ze1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ze1(int i, int i2) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.d = i2;
+        this.b = new byte[(i2 << 1) - 1];
+        this.e = 0;
     }
 
-    @Override // ef7
-    public final void a(int i) {
-        ad8 ad8Var;
-        byte b = this.a;
-        pj pjVar = pj.b;
-        pj pjVar2 = pj.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((wf1) obj).X0(true);
-                break;
+    public final void a() {
+        int i;
+        int i2 = this.c;
+        kze.p(i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0)));
+    }
+
+    public final int b() {
+        return ((this.e - this.c) << 3) - this.d;
+    }
+
+    public final void c() {
+        if (this.d == 0) {
+            return;
+        }
+        this.d = 0;
+        this.c++;
+        a();
+    }
+
+    public final int d() {
+        kze.p(this.d == 0);
+        return this.c;
+    }
+
+    public final boolean e() {
+        switch (this.a) {
             case 1:
-                s42 s42Var = (s42) obj;
-                n12 n12Var = s42Var.b;
-                jj.X(n12Var.G3, n12Var.W0(), n12Var.S0() + 1, new jq0(s42Var, i, (byte) 1));
-                break;
-            case 2:
-                ow4 ow4Var = (ow4) obj;
+                boolean z = (this.b[this.c] & (128 >> this.d)) != 0;
+                m();
+                return z;
+            default:
+                boolean z2 = (((this.b[this.d] & 255) >> this.e) & 1) == 1;
+                n(1);
+                return z2;
+        }
+    }
+
+    public final int f(int i) {
+        switch (this.a) {
+            case 1:
                 if (i == 0) {
-                    pjVar = pjVar2;
+                    return 0;
                 }
-                ow4Var.F0(oj.j(0L, pjVar), true, false, true);
-                ow4Var.r1.setText("");
-                break;
-            case 3:
-                ((NotificationsCustomSettingsActivity) obj).p0(true);
-                break;
-            case 4:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.d9;
-                if (photoViewer.E != null && (ad8Var = photoViewer.f0) != null && i > 0) {
-                    d31.F(ad8Var, true).j();
-                    break;
+                this.d += i;
+                int i2 = 0;
+                while (true) {
+                    int i3 = this.d;
+                    if (i3 <= 8) {
+                        byte[] bArr = this.b;
+                        int i4 = this.c;
+                        int i5 = (i2 | ((bArr[i4] & 255) >> (8 - i3))) & ((-1) >>> (32 - i));
+                        if (i3 == 8) {
+                            this.d = 0;
+                            this.c = i4 + 1;
+                        }
+                        a();
+                        return i5;
+                    }
+                    int i6 = i3 - 8;
+                    this.d = i6;
+                    byte[] bArr2 = this.b;
+                    int i7 = this.c;
+                    this.c = i7 + 1;
+                    i2 |= (bArr2[i7] & 255) << i6;
                 }
-                break;
-            case 5:
-                ProfileActivity profileActivity = (ProfileActivity) obj;
-                RectF rectF = ProfileActivity.Z6;
-                if (i != 1) {
-                    profileActivity.getNotificationCenter().k(80, Long.valueOf(profileActivity.e1));
-                    break;
-                } else {
-                    profileActivity.getNotificationCenter().n(profileActivity, 4);
-                    profileActivity.getNotificationCenter().k(4, new Object[0]);
-                    profileActivity.J1 = (byte) 0;
-                    profileActivity.finishFragment();
-                    break;
+            default:
+                int i8 = this.d;
+                int min = Math.min(i, 8 - this.e);
+                byte[] bArr3 = this.b;
+                int i9 = i8 + 1;
+                int i10 = ((bArr3[i8] & 255) >> this.e) & (op7.d4 >> (8 - min));
+                while (min < i) {
+                    i10 |= (bArr3[i9] & 255) << min;
+                    min += 8;
+                    i9++;
                 }
-            case 6:
-                bua buaVar = (bua) obj;
-                if (i == 0) {
-                    pjVar = pjVar2;
+                int i11 = i10 & ((-1) >>> (32 - i));
+                n(i);
+                return i11;
+        }
+    }
+
+    public final void g(int i, byte[] bArr) {
+        int i2 = i >> 3;
+        for (int i3 = 0; i3 < i2; i3++) {
+            byte[] bArr2 = this.b;
+            int i4 = this.c;
+            int i5 = i4 + 1;
+            this.c = i5;
+            byte b = bArr2[i4];
+            int i6 = this.d;
+            byte b2 = (byte) (b << i6);
+            bArr[i3] = b2;
+            bArr[i3] = (byte) (b2 | ((bArr2[i5] & 255) >> (8 - i6)));
+        }
+        int i7 = i & 7;
+        if (i7 == 0) {
+            return;
+        }
+        byte b3 = (byte) (bArr[i2] & (op7.d4 >> i7));
+        bArr[i2] = b3;
+        int i8 = this.d;
+        if (i8 + i7 > 8) {
+            byte[] bArr3 = this.b;
+            int i9 = this.c;
+            this.c = i9 + 1;
+            bArr[i2] = (byte) (b3 | ((bArr3[i9] & 255) << i8));
+            i8 -= 8;
+            this.d = i8;
+        }
+        int i10 = i8 + i7;
+        this.d = i10;
+        byte[] bArr4 = this.b;
+        int i11 = this.c;
+        bArr[i2] = (byte) (bArr[i2] | ((byte) (((bArr4[i11] & 255) >> (8 - i10)) << (8 - i7))));
+        if (i10 == 8) {
+            this.d = 0;
+            this.c = i11 + 1;
+        }
+        a();
+    }
+
+    public final long h(int i) {
+        if (i <= 32) {
+            int f = f(i);
+            String str = ifc.a;
+            return f & 4294967295L;
+        }
+        int f2 = f(i - 32);
+        int f3 = f(32);
+        String str2 = ifc.a;
+        return ((f2 & 4294967295L) << 32) | (f3 & 4294967295L);
+    }
+
+    public final void i(int i, byte[] bArr) {
+        kze.p(this.d == 0);
+        System.arraycopy(this.b, this.c, bArr, 0, i);
+        this.c += i;
+        a();
+    }
+
+    public final void j(int i, byte[] bArr) {
+        this.b = bArr;
+        this.c = 0;
+        this.d = 0;
+        this.e = i;
+    }
+
+    public final void k(n08 n08Var) {
+        j(n08Var.c, n08Var.a);
+        l(n08Var.b << 3);
+    }
+
+    public final void l(int i) {
+        int i2 = i / 8;
+        this.c = i2;
+        this.d = i - (i2 << 3);
+        a();
+    }
+
+    public final void m() {
+        int i = this.d + 1;
+        this.d = i;
+        if (i == 8) {
+            this.d = 0;
+            this.c++;
+        }
+        a();
+    }
+
+    public final void n(int i) {
+        int i2;
+        switch (this.a) {
+            case 1:
+                int i3 = i / 8;
+                int i4 = this.c + i3;
+                this.c = i4;
+                int i5 = (i - (i3 << 3)) + this.d;
+                this.d = i5;
+                if (i5 > 7) {
+                    this.c = i4 + 1;
+                    this.d = i5 - 8;
                 }
-                buaVar.t = pjVar;
-                buaVar.a(true);
+                a();
                 break;
             default:
-                tzb tzbVar = ((xyb) obj).a;
-                if (i != 0) {
-                    tzbVar.finishFragment();
-                    break;
-                } else {
-                    tzbVar.S0(false);
-                    break;
+                int i6 = i / 8;
+                int i7 = this.d + i6;
+                this.d = i7;
+                int i8 = (i - (i6 << 3)) + this.e;
+                this.e = i8;
+                if (i8 > 7) {
+                    i7++;
+                    this.d = i7;
+                    i8 -= 8;
+                    this.e = i8;
                 }
+                kze.p(i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0)));
+                break;
         }
+    }
+
+    public final void o(int i) {
+        kze.p(this.d == 0);
+        this.c += i;
+        a();
+    }
+
+    public ze1(byte[] bArr) {
+        this.a = (byte) 2;
+        this.b = bArr;
+        this.c = bArr.length;
+    }
+
+    public ze1(int i, byte[] bArr) {
+        this.a = (byte) 1;
+        this.b = bArr;
+        this.e = i;
+    }
+
+    public ze1() {
+        this.a = (byte) 1;
+        this.b = ifc.b;
     }
 }

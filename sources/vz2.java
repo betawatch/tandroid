@@ -1,6 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public abstract class vz2 {
+import android.graphics.Canvas;
+import androidx.recyclerview.widget.RecyclerView;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class vz2 extends ga9 {
+    public final f35 a = new f35(2);
+    public final /* synthetic */ wqb b;
+    public final /* synthetic */ xz2 c;
+
+    public vz2(xz2 xz2Var, wqb wqbVar) {
+        this.c = xz2Var;
+        this.b = wqbVar;
+    }
+
+    @Override // ga9
+    public final void f(Canvas canvas, RecyclerView recyclerView) {
+        xz2 xz2Var = this.c;
+        int max = Math.max(0, hm.L(80.0f) + ((int) xz2Var.b2.getTranslationY()) + ((int) xz2Var.S1.f));
+        int v0 = brb.v0(brb.h5, this.b);
+        f35 f35Var = this.a;
+        f35Var.b(v0);
+        f35Var.setBounds(0, max, recyclerView.getWidth(), hm.L(8.0f) + max);
+        f35Var.draw(canvas);
+        xz2Var.Z0();
+        xz2Var.a1();
+    }
 }

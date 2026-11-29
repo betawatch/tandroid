@@ -1,66 +1,82 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ni1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ij1 b;
+public final class ni1 extends FrameLayout implements tqb {
+    public final wqb a;
+    public final srb b;
+    public final v66 c;
+    public final int d;
+    public int e;
 
-    public /* synthetic */ ni1(ij1 ij1Var, byte b) {
-        this.a = b;
-        this.b = ij1Var;
+    public ni1(int i, wqb wqbVar, Activity activity) {
+        super(activity);
+        this.d = i;
+        this.a = wqbVar;
+        srb srbVar = new srb(activity, wqbVar, (byte) 1);
+        this.b = srbVar;
+        srbVar.setPadding(hm.L(6.0f), hm.L(5.0f), hm.L(6.0f), 0);
+        srbVar.setClipToPadding(false);
+        srbVar.setAdapter(new li1(this, activity, wqbVar, i));
+        v66 v66Var = new v66();
+        this.c = v66Var;
+        v66Var.i1(0);
+        srbVar.setLayoutManager(v66Var);
+        addView(srbVar, dve.c(-1.0f, -1));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = 0;
-        ij1 ij1Var = this.b;
-        switch (b) {
-            case 0:
-                m01.u(ij1Var.getContext(), ob6.M0(2131748158, null));
-                break;
-            case 1:
-                m01.u(ij1Var.getContext(), ob6.M0(2131748124, null));
-                break;
-            case 2:
-                q9c q9cVar = ij1Var.X0;
-                if (q9cVar != null) {
-                    boolean z = ij1Var.f0;
-                    q9cVar.g3.O((ij1Var.R0 != -1) == ij1Var.a1.a());
-                    if (z && ij1Var.R0 != -1) {
-                        ij1Var.a();
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                ij1Var.k1 = ij1Var.j1;
-                break;
-            case 4:
-                ij1Var.J0.setLoading(false);
-                break;
-            case 5:
-                ij1Var.Y0.setVisibility(8);
-                break;
-            case 6:
-                ij1Var.Y0.setVisibility(8);
-                break;
-            default:
-                int i = ij1Var.o0;
-                hl.r(ij1Var.s1);
-                if (ij1Var.j1 != ij1Var.k1) {
-                    TLRPC.TL_channels_restrictSponsoredMessages tL_channels_restrictSponsoredMessages = new TLRPC.TL_channels_restrictSponsoredMessages();
-                    tL_channels_restrictSponsoredMessages.channel = uc7.s1(i).h1(-ij1Var.p0);
-                    tL_channels_restrictSponsoredMessages.restricted = ij1Var.j1;
-                    ConnectionsManager.getInstance(i).sendRequest(tL_channels_restrictSponsoredMessages, new ri1(ij1Var, objArr == true ? 1 : 0));
+    public final void a(int i, boolean z) {
+        pe7 pe7Var = ye7.t1(this.d).F3;
+        int i2 = 0;
+        if (pe7Var != null) {
+            ArrayList arrayList = pe7Var.c;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= arrayList.size()) {
                     break;
                 }
-                break;
+                if (((oe7) arrayList.get(i3)).c == i) {
+                    i2 = i3;
+                    break;
+                }
+                i3++;
+            }
         }
+        if (i2 != this.e) {
+            this.e = i2;
+            if (!z) {
+                this.c.g1(i2, (hm.q.x - hm.L(56.0f)) / 2);
+            }
+            hm.d0(this.b, new sa((byte) 1, this, z));
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (getParent() != null) {
+            ViewParent parent = getParent();
+            boolean z = true;
+            if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                z = false;
+            }
+            parent.requestDisallowInterceptTouchEvent(z);
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // tqb
+    public final void updateColors() {
+        hm.d0(this.b, new y0(this, ye7.t1(this.d).F3, (byte) 16));
+    }
+
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,31 +1,16 @@
 // default package
 
-import androidx.car.app.messaging.model.ConversationItem;
-import androidx.car.app.model.CarIcon;
-import androidx.car.app.model.CarText;
-import java.util.ArrayList;
-import java.util.List;
+import android.net.Uri;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class dx2 {
-    public final String a;
-    public final CarText b;
-    public final b78 c;
-    public final CarIcon d;
-    public final boolean e;
-    public List f;
-    public final cx2 g;
-    public final ArrayList h;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public interface dx2 {
+    hx2 build();
 
-    public dx2(ConversationItem conversationItem) {
-        this.a = conversationItem.getId();
-        this.b = conversationItem.getTitle();
-        this.c = conversationItem.getSelf();
-        this.d = conversationItem.getIcon();
-        this.e = conversationItem.isGroupConversation();
-        this.g = conversationItem.getConversationCallbackDelegate();
-        this.f = conversationItem.getMessages();
-        this.h = new ArrayList(conversationItem.getActions());
-    }
+    void c(Uri uri);
+
+    void d(int i);
+
+    void setExtras(Bundle bundle);
 }

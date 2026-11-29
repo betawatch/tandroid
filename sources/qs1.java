@@ -1,97 +1,69 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class qs1 implements jt1 {
-    public final /* synthetic */ zu1 a;
-    public final /* synthetic */ zu1 b;
+public final class qs1 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zv1 b;
 
-    public qs1(zu1 zu1Var, zu1 zu1Var2) {
-        this.b = zu1Var;
-        this.a = zu1Var2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qs1(zv1 zv1Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = zv1Var;
     }
 
-    @Override // jt1
-    public final void F(boolean z, boolean z2) {
-        q11 q11Var;
-        int i;
-        zu1 zu1Var = this.b;
-        if (!z) {
-            r47 r47Var = (r47) zu1Var.X4.get(Integer.valueOf(zu1Var.Z4));
-            if (r47Var == null) {
-                r47Var = (r47) zu1Var.G6[0].get(zu1Var.Z4);
-            }
-            zu1Var.Jc(r47Var);
-            return;
+    @Override // android.view.ViewGroup
+    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                zv1 zv1Var = this.b;
+                if (view == zv1Var.j3) {
+                    ImageView imageView = zv1Var.h3;
+                    int i5 = (imageView == null || imageView.getVisibility() == 8) ? 18 : 66;
+                    ImageView imageView2 = zv1Var.i3;
+                    if (imageView2 != null && imageView2.getVisibility() != 8) {
+                        i5 += 48;
+                    }
+                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = hm.L(i5);
+                }
+                super.measureChildWithMargins(view, i, i2, i3, i4);
+                break;
+            default:
+                super.measureChildWithMargins(view, i, i2, i3, i4);
+                break;
         }
-        ArrayList arrayList = new ArrayList(zu1Var.V4);
-        ArrayList arrayList2 = new ArrayList(zu1Var.X4.values());
-        v21 v21Var = null;
-        if (z2) {
-            i = ((e) zu1Var).currentAccount;
-            SharedPreferences sharedPreferences = uc7.s1(i).X3;
-            if (zu1Var.V4.isEmpty()) {
-                sharedPreferences.edit().remove("pin_" + zu1Var.l6).commit();
-            } else {
-                sharedPreferences.edit().putInt("pin_" + zu1Var.l6, ((Integer) zu1Var.V4.get(0)).intValue()).commit();
-            }
-            zu1Var.gd(0, true);
-        } else {
-            zu1Var.getNotificationCenter().k(jn7.t0, Long.valueOf(zu1Var.l6), arrayList, Boolean.FALSE, null, null, 0, 0, Boolean.TRUE);
-        }
-        v21 v21Var2 = zu1Var.P3;
-        if (v21Var2 != null) {
-            v21Var2.b();
-        }
-        zu1Var.Q3 = true;
-        int i2 = zu1Var.R3 + 1;
-        zu1Var.R3 = i2;
-        boolean z3 = zu1Var.x4;
-        zu1 zu1Var2 = this.a;
-        int c7 = z3 ? zu1Var2.c7() : zu1Var.c7();
-        if (!zu1Var.x4) {
-            zu1Var2 = zu1Var;
-        }
-        ArrayList arrayList3 = new ArrayList(zu1Var2.V4);
-        l5a l5aVar = new l5a(this, z2, arrayList, arrayList2, c7, i2);
-        ps1 ps1Var = new ps1(this, z2, arrayList3, i2);
-        xu1 xu1Var = zu1Var.Ba;
-        if (zu1Var.getParentActivity() == null) {
-            ps1Var.run();
-        } else {
-            if (z2) {
-                s21 s21Var = new s21(zu1Var.getParentActivity(), xu1Var);
-                s21Var.g(R.raw.ic_unpin, 28, 28, "Pin", "Line");
-                s21Var.b.setText(ob6.M0(2131746951, null));
-                s21Var.c.setText(ob6.M0(2131746950, null));
-                q11Var = s21Var;
-            } else {
-                c21 c21Var = new c21(zu1Var.getParentActivity(), xu1Var);
-                c21Var.g(R.raw.ic_unpin, 28, 28, "Pin", "Line");
-                c21Var.b.setText(ob6.G(c7, "MessagesUnpinned", new Object[0]));
-                q11Var = c21Var;
-            }
-            t21 t21Var = new t21(xu1Var, zu1Var.getParentActivity(), true);
-            t21Var.b = l5aVar;
-            t21Var.c = ps1Var;
-            q11Var.setButton(t21Var);
-            v21Var = v21.g(zu1Var, q11Var, 5000);
-        }
-        zu1Var.P3 = v21Var;
     }
 
-    @Override // jt1
-    public final void O(String str) {
-        this.b.ta(str, false);
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.a) {
+            case 2:
+                super.setTranslationY(f);
+                this.b.m1.invalidate();
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
     }
 
-    @Override // jt1
-    public final void c0(int i) {
-        this.b.J(i, 0, 0, 0, true, true);
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                this.b.Ad.s(2, i == 0, getMeasuredWidth() > 0);
+                break;
+            default:
+                super.setVisibility(i);
+                break;
+        }
     }
 }

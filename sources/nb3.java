@@ -1,32 +1,95 @@
 // default package
 
-import java.util.Map;
+import android.content.Context;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.os.Build;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nb3 implements pj8 {
-    public final /* synthetic */ byte a;
+public final class nb3 {
+    public final Context a;
+    public Boolean b;
 
-    @Override // pj8
-    public final boolean apply(Object obj) {
-        switch (this.a) {
-            case 0:
-                if (((Map.Entry) obj).getKey() != null) {
-                    break;
-                }
-                break;
-            case 1:
-                if (((String) obj) != null) {
-                    break;
-                }
-                break;
-            default:
-                qr5 qr5Var = (qr5) obj;
-                if (qr5Var.b.equals("com.apple.iTunes") && qr5Var.c.equals("iTunSMPB")) {
-                    break;
-                }
-                break;
+    public nb3(Context context) {
+        this.a = context == null ? null : context.getApplicationContext();
+    }
+
+    public final k10 a(o00 o00Var, np4 np4Var) {
+        Boolean bool;
+        boolean booleanValue;
+        np4Var.getClass();
+        int i = np4Var.P;
+        o00Var.getClass();
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 < 29 || i == -1) {
+            return k10.d;
         }
-        return true;
+        Boolean bool2 = this.b;
+        if (bool2 != null) {
+            booleanValue = bool2.booleanValue();
+        } else {
+            Context context = this.a;
+            if (context != null) {
+                String parameters = i10.e(context).getParameters("offloadVariableRateSupported");
+                bool = Boolean.valueOf(parameters != null && parameters.equals("offloadVariableRateSupported=1"));
+                this.b = bool;
+            } else {
+                bool = Boolean.FALSE;
+                this.b = bool;
+            }
+            booleanValue = bool.booleanValue();
+        }
+        String str = np4Var.t;
+        str.getClass();
+        int c = hi7.c(str, np4Var.l);
+        if (c == 0 || i2 < ifc.s(c)) {
+            return k10.d;
+        }
+        int i3 = np4Var.O;
+        if (i3 == -1) {
+            i3 = ifc.t(np4Var.N);
+        }
+        if (i3 == 0) {
+            return k10.d;
+        }
+        try {
+            AudioFormat build = new AudioFormat.Builder().setSampleRate(i).setChannelMask(i3).setEncoding(c).build();
+            if (i2 >= 33) {
+                int directPlaybackSupport = AudioManager.getDirectPlaybackSupport(build, o00Var.b());
+                if ((directPlaybackSupport & 1) == 0) {
+                    return k10.d;
+                }
+                r4 = (directPlaybackSupport & 3) == 3;
+                j10 j10Var = new j10();
+                j10Var.a = true;
+                j10Var.b = r4;
+                j10Var.c = booleanValue;
+                return j10Var.a();
+            }
+            if (i2 < 31) {
+                if (!AudioManager.isOffloadedPlaybackSupported(build, o00Var.b())) {
+                    return k10.d;
+                }
+                j10 j10Var2 = new j10();
+                j10Var2.a = true;
+                j10Var2.c = booleanValue;
+                return j10Var2.a();
+            }
+            int playbackOffloadSupport = AudioManager.getPlaybackOffloadSupport(build, o00Var.b());
+            if (playbackOffloadSupport == 0) {
+                return k10.d;
+            }
+            j10 j10Var3 = new j10();
+            if (i2 > 32 && playbackOffloadSupport == 2) {
+                r4 = true;
+            }
+            j10Var3.a = true;
+            j10Var3.b = r4;
+            j10Var3.c = booleanValue;
+            return j10Var3.a();
+        } catch (IllegalArgumentException unused) {
+            return k10.d;
+        }
     }
 }

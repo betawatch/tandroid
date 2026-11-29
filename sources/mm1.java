@@ -1,47 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mm1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zu1 b;
-    public final /* synthetic */ mu9 c;
-    public final /* synthetic */ String d;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ mm1(zu1 zu1Var, mu9 mu9Var, String str, byte b) {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mm1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zv1 b;
+    public final /* synthetic */ dm1 c;
+
+    public /* synthetic */ mm1(zv1 zv1Var, dm1 dm1Var, byte b) {
         this.a = b;
-        this.b = zu1Var;
-        this.c = mu9Var;
-        this.d = str;
+        this.b = zv1Var;
+        this.c = dm1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        String str = this.d;
-        mu9 mu9Var = this.c;
-        zu1 zu1Var = this.b;
+        dm1 dm1Var = this.c;
+        zv1 zv1Var = this.b;
         switch (b) {
             case 0:
-                mu9Var.dismiss();
-                hl.g(str);
-                d31.b0(zu1Var).i(ob6.M0(2131746062, null)).j();
-                break;
-            case 1:
-                zu1Var.getClass();
-                mu9Var.dismiss();
-                hl.g(str);
-                d31.b0(zu1Var).i(ob6.M0(2131742852, null)).j();
-                break;
-            case 2:
-                mu9Var.dismiss();
-                hl.g(str);
-                d31.b0(zu1Var).i(ob6.M0(2131752534, null)).j();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zv1Var.Y9 = hm.L(30.0f) * floatValue;
+                zv1Var.O7();
+                dm1Var.setAlpha(floatValue);
                 break;
             default:
-                mu9Var.dismiss();
-                hl.g("@".concat(str));
-                d31.b0(zu1Var).i(ob6.M0(2131743320, null)).j();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zv1Var.Y9 = hm.L(30.0f) * floatValue2;
+                zv1Var.O7();
+                zv1Var.Q7();
+                dm1Var.setAlpha(floatValue2);
                 break;
         }
     }

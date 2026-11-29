@@ -1,124 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import java.util.List;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class oy7 extends wma {
-    public final /* synthetic */ byte g0;
-    public final /* synthetic */ FrameLayout h0;
-    public final /* synthetic */ e i0;
+public final /* synthetic */ class oy7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mz7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ oy7(e eVar, Context context, FrameLayout frameLayout, byte b) {
-        super(context, null);
-        this.g0 = b;
-        this.i0 = eVar;
-        this.h0 = frameLayout;
+    public /* synthetic */ oy7(mz7 mz7Var, byte b) {
+        this.a = b;
+        this.b = mz7Var;
     }
 
-    @Override // wma, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int measuredHeight;
-        jla jlaVar;
-        int measuredHeight2;
-        byte b = this.g0;
-        e eVar = this.i0;
-        FrameLayout frameLayout = this.h0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        mz7 mz7Var = this.b;
         switch (b) {
             case 0:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
-                if (passcodeActivity.w.getVisibility() == 8 || Q() < hl.L(20.0f)) {
-                    if (passcodeActivity.w.getVisibility() != 8) {
-                        int measuredWidth = getMeasuredWidth();
-                        measuredHeight = getMeasuredHeight() - hl.L(230.0f);
-                        frameLayout.layout(0, 0, measuredWidth, measuredHeight);
-                    } else {
-                        int measuredWidth2 = getMeasuredWidth();
-                        measuredHeight = getMeasuredHeight();
-                        frameLayout.layout(0, 0, measuredWidth2, measuredHeight);
-                    }
-                } else if (passcodeActivity.n0()) {
-                    int measuredWidth3 = getMeasuredWidth();
-                    measuredHeight = Q() + (getMeasuredHeight() - hl.L(230.0f));
-                    frameLayout.layout(0, 0, measuredWidth3, measuredHeight);
-                } else {
-                    int measuredWidth4 = getMeasuredWidth();
-                    measuredHeight = getMeasuredHeight();
-                    frameLayout.layout(0, 0, measuredWidth4, measuredHeight);
-                }
-                jlaVar = ((e) passcodeActivity).simpleActionBar;
-                View view = jlaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
-                if (view != null && view.getParent() == this) {
-                    view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-                }
-                passcodeActivity.w.layout(0, measuredHeight, getMeasuredWidth(), hl.L(230.0f) + measuredHeight);
-                R();
-                break;
-            default:
-                h8b h8bVar = (h8b) frameLayout;
-                o7c o7cVar = (o7c) eVar;
-                if (o7cVar.f0.getVisibility() == 8 || Q() < hl.L(20.0f)) {
-                    if (o7cVar.f0.getVisibility() != 8) {
-                        int measuredWidth5 = getMeasuredWidth();
-                        measuredHeight2 = getMeasuredHeight() - hl.L(230.0f);
-                        h8bVar.layout(0, 0, measuredWidth5, measuredHeight2);
-                    } else {
-                        int measuredWidth6 = getMeasuredWidth();
-                        measuredHeight2 = getMeasuredHeight();
-                        h8bVar.layout(0, 0, measuredWidth6, measuredHeight2);
-                    }
-                } else if (o7cVar.l0()) {
-                    int measuredWidth7 = getMeasuredWidth();
-                    measuredHeight2 = Q() + (getMeasuredHeight() - hl.L(230.0f));
-                    h8bVar.layout(0, 0, measuredWidth7, measuredHeight2);
-                } else {
-                    int measuredWidth8 = getMeasuredWidth();
-                    measuredHeight2 = getMeasuredHeight();
-                    h8bVar.layout(0, 0, measuredWidth8, measuredHeight2);
-                }
-                o7cVar.f0.layout(0, measuredHeight2, getMeasuredWidth(), hl.L(230.0f) + measuredHeight2);
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        jla jlaVar;
-        byte b = this.g0;
-        FrameLayout frameLayout = this.h0;
-        e eVar = this.i0;
-        switch (b) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                setMeasuredDimension(size, size2);
-                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
-                frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((passcodeActivity.w.getVisibility() == 8 || Q() >= hl.L(20.0f)) ? size2 : size2 - hl.L(230.0f), TLObject.FLAG_30));
-                passcodeActivity.w.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(230.0f), TLObject.FLAG_30));
-                jlaVar = ((e) passcodeActivity).simpleActionBar;
-                View view = jlaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
-                if (view != null && view.getParent() == this) {
-                    view.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
+                pz7 pz7Var = mz7Var.T0;
+                if (pz7Var != null) {
+                    pz7Var.invalidate();
                     break;
                 }
                 break;
-            default:
-                int size3 = View.MeasureSpec.getSize(i);
-                int size4 = View.MeasureSpec.getSize(i2);
-                setMeasuredDimension(size3, size4);
-                o7c o7cVar = (o7c) eVar;
-                if (o7cVar.f0.getVisibility() != 8 && Q() < hl.L(20.0f)) {
-                    size4 -= hl.L(230.0f);
-                }
-                ((h8b) frameLayout).measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size4, TLObject.FLAG_30));
-                o7cVar.f0.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.L(230.0f), TLObject.FLAG_30));
+            case 1:
+                new jn8((e) new qv0(mz7Var, (byte) 8), 14, true).show();
                 break;
+            case 2:
+                pz7 pz7Var2 = mz7Var.T0;
+                if (pz7Var2 != null) {
+                    pz7Var2.invalidate();
+                    break;
+                }
+                break;
+            case 3:
+                mz7Var.y0(false);
+                break;
+            default:
+                boolean z = j98.e(mz7Var.v1).k;
+                int i = 0;
+                while (true) {
+                    List list = u11.c;
+                    if (i >= list.size()) {
+                        break;
+                    } else {
+                        u11 u11Var = (u11) list.get(i);
+                        int l = z ? u11Var.l() : u11Var.d();
+                        String m = u11Var.m();
+                        d85 d85Var = new d85(mz7Var, u11Var, l, (byte) 20);
+                        kz7 kz7Var = new kz7(mz7Var, mz7Var.getContext());
+                        kz7Var.setIcon(l);
+                        kz7Var.setText(m);
+                        kz7Var.setSelected(false);
+                        kz7Var.setOnClickListener(new b97(d85Var, (byte) 4));
+                        kz7Var.setOnLongClickListener(new zt(mz7Var, (byte) 6));
+                        mz7Var.y1.a(kz7Var, dve.o(-1, 48));
+                        i++;
+                    }
+                }
         }
     }
 }

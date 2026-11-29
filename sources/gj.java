@@ -1,81 +1,208 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class gj {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
+import android.text.Editable;
+import android.text.Spannable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.style.CharacterStyle;
+import android.text.style.ParagraphStyle;
+import android.text.style.SuggestionSpan;
+import android.util.Pair;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.messenger.Utilities;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public gj(vnb vnbVar) {
-        this(r11, r12, r13, r14, r15, r16, r17, r18, r19);
-        int i;
-        int w0;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        if (vnbVar != null) {
-            int f = vnbVar.f(aob.j5);
-            int f2 = vnbVar.f(aob.h5);
-            vnbVar.f(aob.Aj);
-            int f3 = vnbVar.f(aob.Ej);
-            int f4 = vnbVar.f(aob.E8);
-            int f5 = vnbVar.f(aob.G8);
-            int f6 = vnbVar.f(aob.i6);
-            int f7 = vnbVar.f(aob.Ji);
-            int f8 = vnbVar.f(aob.Fi);
-            w0 = vnbVar.f(aob.Hi);
-            i = f;
-            i2 = f2;
-            i3 = f3;
-            i4 = f4;
-            i5 = f5;
-            i6 = f6;
-            i7 = f7;
-            i8 = f8;
-        } else {
-            int w02 = aob.w0(null, aob.j5, false);
-            int w03 = aob.w0(null, aob.h5, false);
-            aob.w0(null, aob.Aj, false);
-            int w04 = aob.w0(null, aob.Ej, false);
-            int w05 = aob.w0(null, aob.E8, false);
-            int w06 = aob.w0(null, aob.G8, false);
-            int w07 = aob.w0(null, aob.i6, false);
-            int w08 = aob.w0(null, aob.Ji, false);
-            int w09 = aob.w0(null, aob.Fi, false);
-            i = w02;
-            w0 = aob.w0(null, aob.Hi, false);
-            i2 = w03;
-            i3 = w04;
-            i4 = w05;
-            i5 = w06;
-            i6 = w07;
-            i7 = w08;
-            i8 = w09;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class gj implements TextWatcher {
+    public final /* synthetic */ byte a = 2;
+    public int b;
+    public boolean c;
+    public Object d;
+
+    public gj(iv3 iv3Var, int i, boolean z) {
+        this.d = iv3Var;
+        this.b = i;
+        this.c = z;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        switch (this.a) {
+            case 0:
+                ik ikVar = (ik) this.d;
+                if (!this.c) {
+                    int length = editable.length();
+                    int i = this.b;
+                    if (length > i) {
+                        this.c = true;
+                        editable.delete(i, editable.length());
+                        hm.z3(ikVar);
+                        try {
+                            ikVar.performHapticFeedback(3, 2);
+                        } catch (Exception unused) {
+                        }
+                        this.c = false;
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                int i2 = this.b;
+                iv3 iv3Var = (iv3) this.d;
+                hv3 hv3Var = iv3Var.d;
+                if (!iv3Var.c) {
+                    if (i2 > 0 && editable != null && editable.length() > i2) {
+                        iv3Var.c = true;
+                        hv3Var.setText(editable.subSequence(0, i2));
+                        hv3Var.setSelection(hv3Var.length());
+                        iv3Var.c = false;
+                    }
+                    iv3Var.b(editable);
+                }
+                if (!this.c) {
+                    while (true) {
+                        int indexOf = editable.toString().indexOf("\n");
+                        if (indexOf < 0) {
+                            break;
+                        } else {
+                            editable.delete(indexOf, indexOf + 1);
+                        }
+                    }
+                }
+                break;
+            case 2:
+                break;
+            default:
+                th6 th6Var = (th6) this.d;
+                l7 l7Var = th6Var.c;
+                if (!this.c) {
+                    th6Var.p(true);
+                    hm.r(th6Var.W);
+                    th6Var.n(false);
+                    if (TextUtils.isEmpty(editable)) {
+                        th6Var.E = false;
+                    }
+                    if (!th6Var.o(editable.toString())) {
+                        th6Var.r(true);
+                        this.c = true;
+                        boolean z = l7Var.getSelectionEnd() >= l7Var.getText().length();
+                        if (!th6Var.E) {
+                            String str = th6Var.L;
+                            l7Var.setText(str.substring(0, Utilities.j(this.b, str.length(), 0)));
+                            if (z) {
+                                l7Var.setSelection(l7Var.getText().length());
+                            }
+                        }
+                        this.c = false;
+                        break;
+                    }
+                }
+                break;
         }
     }
 
-    public gj(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-        this.g = i7;
-        this.h = i8;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                break;
+            case 1:
+                iv3 iv3Var = (iv3) this.d;
+                if (!iv3Var.c) {
+                    iv3Var.r = false;
+                    break;
+                }
+                break;
+            case 2:
+                if (!this.c) {
+                    HashMap hashMap = new HashMap();
+                    boolean z = charSequence instanceof Spannable;
+                    if (z) {
+                        Spannable spannable = (Spannable) charSequence;
+                        CharacterStyle[] characterStyleArr = (CharacterStyle[]) spannable.getSpans(0, spannable.length(), CharacterStyle.class);
+                        ParagraphStyle[] paragraphStyleArr = (ParagraphStyle[]) spannable.getSpans(0, spannable.length(), ParagraphStyle.class);
+                        if (characterStyleArr != null && characterStyleArr.length > 0) {
+                            for (CharacterStyle characterStyle : characterStyleArr) {
+                                if (characterStyle != null && !(characterStyle instanceof SuggestionSpan)) {
+                                    hashMap.put(characterStyle, new Pair(Integer.valueOf(spannable.getSpanStart(characterStyle)), Integer.valueOf(spannable.getSpanEnd(characterStyle))));
+                                }
+                            }
+                        }
+                        if (paragraphStyleArr != null && paragraphStyleArr.length > 0) {
+                            for (ParagraphStyle paragraphStyle : paragraphStyleArr) {
+                                if (paragraphStyle != null && !(paragraphStyle instanceof SuggestionSpan)) {
+                                    hashMap.put(paragraphStyle, new Pair(Integer.valueOf(spannable.getSpanStart(paragraphStyle)), Integer.valueOf(spannable.getSpanEnd(paragraphStyle))));
+                                }
+                            }
+                        }
+                    }
+                    this.d = hashMap;
+                    this.b = z ? ((SuggestionSpan[]) ((Spannable) charSequence).getSpans(0, charSequence.length(), SuggestionSpan.class)).length : 0;
+                    break;
+                }
+                break;
+            default:
+                if (!this.c && charSequence != null && ((th6) this.d).L != null) {
+                    this.b = th6.s(charSequence.toString()).length();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 2:
+                if (!this.c) {
+                    boolean z = charSequence instanceof Spannable;
+                    int length = z ? ((SuggestionSpan[]) ((Spannable) charSequence).getSpans(0, charSequence.length(), SuggestionSpan.class)).length : 0;
+                    HashMap hashMap = (HashMap) this.d;
+                    if (hashMap != null) {
+                        if ((length > 0 || this.b > 0) && i == 0 && i2 == i3) {
+                            this.c = true;
+                            if (z) {
+                                Spannable spannable = (Spannable) charSequence;
+                                for (Map.Entry entry : hashMap.entrySet()) {
+                                    if (spannable.getSpanStart(entry.getKey()) == -1) {
+                                        spannable.setSpan(entry.getKey(), ((Integer) ((Pair) entry.getValue()).first).intValue(), ((Integer) ((Pair) entry.getValue()).second).intValue(), 33);
+                                    }
+                                }
+                            }
+                            this.c = false;
+                            break;
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ gj() {
+    }
+
+    public gj(int i, ik ikVar) {
+        this.b = i;
+        this.d = ikVar;
+    }
+
+    public gj(th6 th6Var) {
+        this.d = th6Var;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

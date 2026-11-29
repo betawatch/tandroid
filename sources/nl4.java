@@ -1,63 +1,30 @@
 // default package
 
-import android.widget.ImageView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nl4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xl4 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class nl4 {
+    public final ArrayList a;
 
-    public /* synthetic */ nl4(xl4 xl4Var, byte b) {
-        this.a = b;
-        this.b = xl4Var;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = 0;
-        byte b2 = 1;
-        xl4 xl4Var = this.b;
+    public nl4(byte b) {
         switch (b) {
-            case 0:
-                ImageView imageView = xl4Var.n;
-                if (imageView != null) {
-                    imageView.setVisibility(8);
-                    xl4Var.n.setImageDrawable(null);
-                    break;
-                }
-                break;
             case 1:
-                ImageView imageView2 = xl4Var.n;
-                if (imageView2 != null) {
-                    imageView2.setVisibility(8);
-                    xl4Var.n.setImageDrawable(null);
-                    break;
-                }
-                break;
-            case 2:
-                if (xl4Var.b() && xl4Var.c()) {
-                    float f = xl4Var.S[0];
-                    if (xl4Var.b.G(f >= ((float) xl4Var.A) * 0.5f, f, xl4Var.J) && !xl4Var.x) {
-                        xl4Var.x = true;
-                        xl4Var.q(true);
-                        if (!xl4Var.z) {
-                            xl4Var.z = true;
-                            hl.d3(xl4Var.V, 1500L);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 3:
-                hl.c3(new nl4(xl4Var, objArr == true ? 1 : 0));
+                this.a = new ArrayList();
                 break;
             default:
-                xl4Var.getClass();
-                hl.c3(new nl4(xl4Var, b2));
+                this.a = new ArrayList();
                 break;
+        }
+    }
+
+    public final void a(StringBuilder sb) {
+        sb.append(((Boolean) te4.l(1, this.a)).booleanValue() ? "</ol>" : "</ul>");
+    }
+
+    public final void b(StringBuilder sb) {
+        while (!this.a.isEmpty()) {
+            a(sb);
         }
     }
 }

@@ -1,16 +1,42 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Pattern;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class ocd {
-    public static final xn a = new xn();
+    public Boolean a;
+    public boolean b;
+    public final /* synthetic */ ih0 c;
+    public final int d;
+    public final Bundle e;
+    public final /* synthetic */ ih0 f;
 
-    static {
-        Charset charset = StandardCharsets.UTF_8;
-        Pattern pattern = qd1.a;
+    public ocd(ih0 ih0Var, int i, Bundle bundle) {
+        this.f = ih0Var;
+        Boolean bool = Boolean.TRUE;
+        this.c = ih0Var;
+        this.a = bool;
+        this.b = false;
+        this.d = i;
+        this.e = bundle;
+    }
+
+    public abstract boolean a();
+
+    public abstract void b(cu2 cu2Var);
+
+    public final void c() {
+        d();
+        ih0 ih0Var = this.c;
+        synchronized (ih0Var.q) {
+            ih0Var.q.remove(this);
+        }
+    }
+
+    public final void d() {
+        synchronized (this) {
+            this.a = null;
+        }
     }
 }

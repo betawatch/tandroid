@@ -1,111 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.ui.ActionBar.e;
+import java.io.Serializable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public class d61 extends e {
-    public b61 a;
-    public d79 b;
-    public final ArrayList c;
-    public ArrayList d;
-    public int e;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class d61 extends jw7 implements Serializable {
+    public final gt4 a;
+    public final jw7 b;
 
-    public d61(Bundle bundle) {
-        super(bundle);
-        this.c = new ArrayList();
-        this.d = new ArrayList();
+    public d61(gt4 gt4Var, jw7 jw7Var) {
+        this.a = gt4Var;
+        this.b = jw7Var;
     }
 
-    public final void Y() {
-        ArrayList arrayList;
-        boolean z = this.isPaused;
-        ArrayList arrayList2 = this.c;
-        if (z || this.a == null) {
-            arrayList = null;
-        } else {
-            arrayList = new ArrayList();
-            arrayList.addAll(arrayList2);
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        gt4 gt4Var = this.a;
+        return this.b.compare(gt4Var.apply(obj), gt4Var.apply(obj2));
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        arrayList2.clear();
-        arrayList2.add(new c61(1, null));
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        boolean z2 = false;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList3.get(i);
-            i++;
-            arrayList2.add(new c61(2, (u51) obj));
-            z2 = true;
+        if (!(obj instanceof d61)) {
+            return false;
         }
-        if (z2) {
-            arrayList2.add(new c61(3, null));
-            arrayList2.add(new c61(4, null));
-        }
-        arrayList2.add(new c61(3, null));
-        b61 b61Var = this.a;
-        if (b61Var != null) {
-            if (arrayList != null) {
-                b61Var.E(arrayList, arrayList2);
-            } else {
-                b61Var.f();
-            }
-        }
+        d61 d61Var = (d61) obj;
+        return this.a.equals(d61Var.a) && this.b.equals(d61Var.b);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.simpleActionBar.setBackButtonDrawable(new gd0(false));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new s8(this, (byte) 13));
-        this.simpleActionBar.setTitle(ob6.M0(2131747639, null));
-        d79 d79Var = new d79(context, null);
-        this.b = d79Var;
-        d79Var.s1();
-        this.b.setSectionsDrawBackground(true);
-        zb3 zb3Var = new zb3();
-        zb3Var.C = false;
-        zb3Var.m = false;
-        this.b.setItemAnimator(zb3Var);
-        this.b.setLayoutManager(new x46());
-        d79 d79Var2 = this.b;
-        b61 b61Var = new b61(this);
-        this.a = b61Var;
-        d79Var2.setAdapter(b61Var);
-        this.b.setOnItemClickListener(new tg0(this, (byte) 19));
-        frameLayout.addView(this.b);
-        Y();
-        return this.fragmentView;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final d79 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        this.e = getArguments().getInt(TeXSymbolParser.TYPE_ATTR);
-        Y();
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final String toString() {
+        return this.b + ".onResultOf(" + this.a + ")";
     }
 }

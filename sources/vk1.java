@@ -1,87 +1,9 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RadialGradient;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.media.session.MediaSession;
-import android.os.Build;
-import android.os.Bundle;
-import android.text.style.LineHeightSpan;
-import android.view.View;
-import android.view.WindowInsets;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class vk1 {
-    public static void a(qeb qebVar, View view) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            qebVar.a(view.getUniqueDrawingId());
-        } else {
-            qebVar.b = true;
-        }
-    }
-
-    public static /* synthetic */ RadialGradient b(float f, float f2, float f3, long[] jArr, float[] fArr) {
-        return new RadialGradient(f, f2, f3, jArr, fArr, Shader.TileMode.CLAMP);
-    }
-
-    public static /* synthetic */ RenderNode c() {
-        return new RenderNode("WebViewSwipeContainer");
-    }
-
-    public static /* synthetic */ RenderNode d(String str) {
-        return new RenderNode(str);
-    }
-
-    public static /* synthetic */ MediaSession e(Context context, String str) {
-        return new MediaSession(context, str, null);
-    }
-
-    public static /* synthetic */ MediaSession f(Context context, String str, Bundle bundle) {
-        return new MediaSession(context, str, bundle);
-    }
-
-    public static /* synthetic */ LineHeightSpan.Standard g(int i) {
-        return new LineHeightSpan.Standard(i);
-    }
-
-    public static /* synthetic */ WindowInsets.Builder h() {
-        return new WindowInsets.Builder();
-    }
-
-    public static /* synthetic */ WindowInsets.Builder i(WindowInsets windowInsets) {
-        return new WindowInsets.Builder(windowInsets);
-    }
-
-    public static /* synthetic */ void j() {
-    }
-
-    public static /* synthetic */ RenderNode k() {
-        return new RenderNode(null);
-    }
-
-    public static /* synthetic */ void l() {
-    }
-
-    public static /* synthetic */ RenderNode m() {
-        return new RenderNode("debug");
-    }
-
-    public static /* synthetic */ void n() {
-    }
-
-    public static /* synthetic */ RenderNode o() {
-        return new RenderNode("glass-fade-overlay-only");
-    }
-
-    public static /* synthetic */ void p() {
-    }
-
-    public static /* synthetic */ RenderNode q() {
-        return new RenderNode("glass-fade-content");
-    }
-
-    public static /* synthetic */ void r() {
-    }
+public final class vk1 {
+    public static final vk1 c = new vk1();
+    public final lt a = new lt();
+    public int b;
 }

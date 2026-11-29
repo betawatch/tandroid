@@ -1,48 +1,25 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.IOException;
-import org.telegram.tgnet.TLRPC;
+import android.app.Notification;
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class yp7 {
-    public boolean a;
-    public boolean b;
-    public int c;
-    public int d;
-    public TLRPC.Document e;
-    public String f;
-    public String g;
-
-    public final Uri a(int i) {
-        if (!TextUtils.isEmpty(this.g)) {
-            return Uri.fromFile(new File(this.g));
-        }
-        TLRPC.Document document = this.e;
-        if (document == null) {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class yp7 {
+    public static Notification.BubbleMetadata a(zp7 zp7Var) {
+        if (zp7Var == null) {
             return null;
         }
-        String str = document.file_name_fixed;
-        String A = xb4.A(document);
-        if (A == null) {
-            return null;
+        PendingIntent pendingIntent = zp7Var.a;
+        IconCompat iconCompat = zp7Var.b;
+        iconCompat.getClass();
+        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder(pendingIntent, tse.a(iconCompat, null));
+        builder.setDeleteIntent(null).setAutoExpandBubble((zp7Var.d & 1) != 0).setSuppressNotification((zp7Var.d & 2) != 0);
+        int i = zp7Var.c;
+        if (i != 0) {
+            builder.setDesiredHeight(i);
         }
-        String lowerCase = A.toLowerCase();
-        if (!str.endsWith(lowerCase)) {
-            str = qd4.y(str, ".", lowerCase);
-        }
-        File file = new File(hl.D0(), str);
-        if (!file.exists()) {
-            try {
-                xb4.G(i);
-                hl.E(xb4.I(this.e), file);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
-        return Uri.fromFile(file);
+        return builder.build();
     }
 }

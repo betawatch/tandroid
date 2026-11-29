@@ -1,265 +1,168 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.RemoteException;
-import com.google.android.gms.maps.model.CameraPosition;
-import com.google.android.gms.maps.model.LatLng;
-import java.util.HashMap;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class x05 {
-    public um4 a;
-    public HashMap b;
-    public HashMap c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class x05 implements m47 {
+    public final fh0 a;
+    public final om0 b;
+    public final wqb c;
+    public final int d;
+    public FrameLayout e;
+    public View f;
+    public ooa h;
+    public boolean n;
+    public boolean r;
 
-    public final w05 a(xh4 xh4Var) {
-        bad hmfVar;
-        um4 um4Var = this.a;
-        el6 el6Var = (el6) xh4Var.b;
-        um4Var.getClass();
-        try {
-            xve.i(el6Var, "MarkerOptions must not be null.");
-            qae qaeVar = (qae) um4Var.b;
-            Parcel R = qaeVar.R();
-            jld.b(R, el6Var);
-            Parcel Q = qaeVar.Q(R, 11);
-            IBinder readStrongBinder = Q.readStrongBinder();
-            int i = omf.b;
-            if (readStrongBinder == null) {
-                hmfVar = null;
-            } else {
-                IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IMarkerDelegate");
-                hmfVar = queryLocalInterface instanceof bad ? (bad) queryLocalInterface : new hmf(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
-            }
-            Q.recycle();
-            dl6 dl6Var = hmfVar != null ? new dl6(hmfVar) : null;
-            w05 w05Var = new w05(dl6Var);
-            this.b.put(dl6Var, w05Var);
-            return w05Var;
-        } catch (RemoteException e) {
-            p3d.i(e);
-            return null;
-        }
+    public x05(fh0 fh0Var, om0 om0Var, wqb wqbVar, int i) {
+        this.a = fh0Var;
+        this.b = om0Var;
+        this.c = wqbVar;
+        this.d = i;
     }
 
-    public final void b(sj5 sj5Var) {
-        um4 um4Var = this.a;
-        wz4 wz4Var = ((u05) sj5Var).a;
-        um4Var.getClass();
-        try {
-            xve.i(wz4Var, "CameraUpdate must not be null.");
-            qae qaeVar = (qae) um4Var.b;
-            al5 al5Var = (al5) wz4Var.a;
-            Parcel R = qaeVar.R();
-            jld.c(R, al5Var);
-            qaeVar.V(R, 5);
-        } catch (RemoteException e) {
-            p3d.i(e);
-        }
+    @Override // m47
+    public final boolean a() {
+        return this.n;
     }
 
-    public final void c(sj5 sj5Var) {
-        um4 um4Var = this.a;
-        wz4 wz4Var = ((u05) sj5Var).a;
-        um4Var.getClass();
-        try {
-            xve.i(wz4Var, "CameraUpdate must not be null.");
-            qae qaeVar = (qae) um4Var.b;
-            al5 al5Var = (al5) wz4Var.a;
-            Parcel R = qaeVar.R();
-            jld.c(R, al5Var);
-            R.writeInt(500);
-            jld.c(R, null);
-            qaeVar.V(R, 7);
-        } catch (RemoteException e) {
-            p3d.i(e);
-        }
+    @Override // m47
+    public final void b(ooa ooaVar, r7 r7Var) {
+        boolean z = ooaVar != null;
+        this.r = z;
+        this.e.setVisibility(z ? 4 : 0);
     }
 
-    public final ky5 d() {
-        um4 um4Var = this.a;
-        um4Var.getClass();
-        try {
-            qae qaeVar = (qae) um4Var.b;
-            Parcel Q = qaeVar.Q(qaeVar.R(), 1);
-            Parcelable.Creator<CameraPosition> creator = CameraPosition.CREATOR;
-            int i = jld.a;
-            CameraPosition createFromParcel = Q.readInt() == 0 ? null : creator.createFromParcel(Q);
-            Q.recycle();
-            LatLng latLng = createFromParcel.a;
-            return new ky5(new ak5(latLng.a, latLng.b), createFromParcel.b, (byte) 2);
-        } catch (RemoteException e) {
-            p3d.i(e);
-            return null;
-        }
+    @Override // m47
+    public final boolean c(r7 r7Var, RectF rectF) {
+        int i = this.d;
+        rectF.set(i, i, this.e.getWidth() - i, this.e.getHeight() - i);
+        return true;
     }
 
-    public final float e() {
-        um4 um4Var = this.a;
-        um4Var.getClass();
-        try {
-            qae qaeVar = (qae) um4Var.b;
-            Parcel Q = qaeVar.Q(qaeVar.R(), 2);
-            float readFloat = Q.readFloat();
-            Q.recycle();
-            return readFloat;
-        } catch (RemoteException e) {
-            p3d.i(e);
-            return 0.0f;
-        }
+    @Override // m47
+    public final boolean d() {
+        return false;
     }
 
-    public final float f() {
-        um4 um4Var = this.a;
-        um4Var.getClass();
-        try {
-            qae qaeVar = (qae) um4Var.b;
-            Parcel Q = qaeVar.Q(qaeVar.R(), 3);
-            float readFloat = Q.readFloat();
-            Q.recycle();
-            return readFloat;
-        } catch (RemoteException e) {
-            p3d.i(e);
-            return 0.0f;
-        }
+    @Override // m47
+    public final boolean e() {
+        return true;
     }
 
-    public final aj3 g() {
-        ykd ykdVar;
-        um4 um4Var = this.a;
-        um4Var.getClass();
-        try {
-            j09 j09Var = (j09) um4Var.c;
-            if (j09Var == null) {
-                qae qaeVar = (qae) um4Var.b;
-                Parcel Q = qaeVar.Q(qaeVar.R(), 25);
-                IBinder readStrongBinder = Q.readStrongBinder();
-                if (readStrongBinder == null) {
-                    ykdVar = null;
-                } else {
-                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.IUiSettingsDelegate");
-                    ykdVar = queryLocalInterface instanceof ykd ? (ykd) queryLocalInterface : new ykd(readStrongBinder, "com.google.android.gms.maps.internal.IUiSettingsDelegate", (byte) 6);
-                }
-                Q.recycle();
-                j09Var = new j09((Object) ykdVar, (byte) 21);
-                um4Var.c = j09Var;
-            }
-            aj3 aj3Var = new aj3((byte) 10, false);
-            aj3Var.b = j09Var;
-            return aj3Var;
-        } catch (RemoteException e) {
-            p3d.i(e);
-            return null;
+    public final boolean f(FrameLayout frameLayout, View view, boolean z, ooa ooaVar, bw5 bw5Var) {
+        FrameLayout frameLayout2;
+        if (ooaVar == null || ooaVar.I || !frameLayout.isAttachedToWindow() || frameLayout.getWidth() <= 0 || !(bw5Var.A instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout)) {
+            return false;
         }
+        if (this.r && (frameLayout2 = this.e) != null && frameLayout2 != frameLayout) {
+            frameLayout2.setVisibility(0);
+        }
+        this.e = frameLayout;
+        this.f = view;
+        this.n = z;
+        this.h = ooaVar;
+        bw5Var.p = new by0(ooaVar, (byte) 1);
+        ooaVar.e(this, null, (ActionBarPopupWindow$ActionBarPopupWindowLayout) bw5Var.A);
+        return true;
     }
 
-    public final void h(sj5 sj5Var) {
-        um4 um4Var = this.a;
-        wz4 wz4Var = ((u05) sj5Var).a;
-        um4Var.getClass();
-        try {
-            xve.i(wz4Var, "CameraUpdate must not be null.");
-            qae qaeVar = (qae) um4Var.b;
-            al5 al5Var = (al5) wz4Var.a;
-            Parcel R = qaeVar.R();
-            jld.c(R, al5Var);
-            qaeVar.V(R, 4);
-        } catch (RemoteException e) {
-            p3d.i(e);
-        }
+    @Override // m47
+    public final boolean g() {
+        return true;
     }
 
-    public final void i(wj5 wj5Var) {
-        um4 um4Var = this.a;
-        kk6 kk6Var = wj5Var == null ? null : ((y05) wj5Var).a;
-        um4Var.getClass();
-        try {
-            qae qaeVar = (qae) um4Var.b;
-            Parcel R = qaeVar.R();
-            jld.b(R, kk6Var);
-            Parcel Q = qaeVar.Q(R, 91);
-            Q.readInt();
-            Q.recycle();
-        } catch (RemoteException e) {
-            p3d.i(e);
-        }
+    @Override // m47
+    public final int getButtonsGlassBackgroundColor() {
+        om0 om0Var = this.b;
+        return om0Var.a(om0Var.e);
     }
 
-    public final void j(int i) {
-        um4 um4Var = this.a;
-        if (i == 0) {
-            um4Var.c0(1);
-        } else if (i == 1) {
-            um4Var.c0(2);
-        } else {
-            if (i != 2) {
-                return;
-            }
-            um4Var.c0(4);
-        }
+    @Override // m47
+    public final bm0 getButtonsGlassColorProvider() {
+        return this.b;
     }
 
-    public final void k(boolean z) {
-        um4 um4Var = this.a;
-        um4Var.getClass();
-        try {
-            qae qaeVar = (qae) um4Var.b;
-            Parcel R = qaeVar.R();
-            int i = jld.a;
-            R.writeInt(z ? 1 : 0);
-            qaeVar.V(R, 22);
-        } catch (RemoteException e) {
-            p3d.i(e);
-        }
+    @Override // m47
+    public final int getMenuAnchorTint() {
+        return 0;
     }
 
-    public final void l(bk5 bk5Var) {
-        um4 um4Var = this.a;
-        e05 e05Var = new e05((Object) bk5Var, (byte) 6);
-        um4Var.getClass();
-        try {
-            qae qaeVar = (qae) um4Var.b;
-            k9d k9dVar = new k9d(e05Var, 0);
-            Parcel R = qaeVar.R();
-            jld.c(R, k9dVar);
-            qaeVar.V(R, 96);
-        } catch (RemoteException e) {
-            p3d.i(e);
-        }
+    @Override // m47
+    public final int getMenuDimAlpha() {
+        return -1;
     }
 
-    public final void m(c22 c22Var) {
-        um4 um4Var = this.a;
-        e05 e05Var = new e05(this, c22Var);
-        um4Var.getClass();
-        try {
-            qae qaeVar = (qae) um4Var.b;
-            k9d k9dVar = new k9d(e05Var);
-            Parcel R = qaeVar.R();
-            jld.c(R, k9dVar);
-            qaeVar.V(R, 30);
-        } catch (RemoteException e) {
-            p3d.i(e);
-        }
+    @Override // m47
+    public final int getMenuExtraBelow() {
+        return 0;
     }
 
-    public final void n(int i, int i2, int i3, int i4) {
-        um4 um4Var = this.a;
-        um4Var.getClass();
-        try {
-            qae qaeVar = (qae) um4Var.b;
-            Parcel R = qaeVar.R();
-            R.writeInt(i);
-            R.writeInt(i2);
-            R.writeInt(i3);
-            R.writeInt(i4);
-            qaeVar.V(R, 39);
-        } catch (RemoteException e) {
-            p3d.i(e);
+    @Override // m47
+    public final bm0 getMenuGlassColorProvider() {
+        return this.b;
+    }
+
+    @Override // m47
+    public final View getMenuHostView() {
+        return this.e;
+    }
+
+    @Override // m47
+    public final int getMenuMaxHeight() {
+        return 0;
+    }
+
+    @Override // m47
+    public final wqb getMenuResourcesProvider() {
+        return this.c;
+    }
+
+    @Override // m47
+    public final int getMenuRise() {
+        return hm.L(8.0f);
+    }
+
+    @Override // m47
+    public final View getMenuView() {
+        return this.f;
+    }
+
+    @Override // m47
+    public final ooa getOpenMenuOverlay() {
+        if (this.r) {
+            return this.h;
+        }
+        return null;
+    }
+
+    @Override // m47
+    public final boolean h() {
+        return true;
+    }
+
+    @Override // m47
+    public final boolean i() {
+        return false;
+    }
+
+    @Override // m47
+    public final jm0 j(ooa ooaVar) {
+        jm0 c = this.a.d.c(ooaVar, null, false);
+        c.q(this.b);
+        um8.r(c, hm.L(23.0f), 6.0f);
+        return c;
+    }
+
+    @Override // m47
+    public final void setMenuGlassFrostedProgress(float f) {
+        i15 i15Var = this.a.e;
+        if (i15Var != null) {
+            i15Var.k(f);
         }
     }
 }

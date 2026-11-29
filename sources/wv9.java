@@ -1,78 +1,55 @@
 // default package
 
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class wv9 extends qie {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ ArrayList f;
-    public final /* synthetic */ int g;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ ArrayList i;
-    public final /* synthetic */ aw9 j;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class wv9 extends h2 {
+    public static final /* synthetic */ tk3 f;
+    public static final /* synthetic */ tk3 h;
+    public static final /* synthetic */ tk3 n;
+    public List e;
 
-    public wv9(aw9 aw9Var, int i, int i2, int i3, int i4, int i5, ArrayList arrayList, int i6, int i7, ArrayList arrayList2) {
-        this.j = aw9Var;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = arrayList;
-        this.g = i6;
-        this.h = i7;
-        this.i = arrayList2;
+    static {
+        x94 x94Var = new x94(wv9.class, "SampleToChunkBox.java");
+        f = x94Var.e(x94Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
+        h = x94Var.e(x94Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
+        n = x94Var.e(x94Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
+        x94Var.e(x94Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
     }
 
-    @Override // qie
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override // qie
-    public final boolean b(int i, int i2) {
-        r47 r47Var;
-        aw9 aw9Var = this.j;
-        if (i >= 0 && i2 >= 0) {
-            if (i == this.b && i2 == aw9Var.s) {
-                return true;
-            }
-            if (i == this.c && i2 == aw9Var.y) {
-                return true;
-            }
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = syd.a(jte.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new vv9(jte.g(byteBuffer), jte.g(byteBuffer), jte.g(byteBuffer)));
         }
-        r47 r47Var2 = null;
-        int i3 = this.d;
-        if (i < i3 || i >= this.e) {
-            int i4 = this.g;
-            r47Var = (i < i4 || i >= this.h) ? null : (r47) this.i.get(i - i4);
-        } else {
-            r47Var = (r47) this.f.get(i - i3);
-        }
-        int i5 = aw9Var.w;
-        if (i2 < i5 || i2 >= aw9Var.x) {
-            int i6 = aw9Var.E;
-            if (i2 >= i6 && i2 < aw9Var.F) {
-                r47Var2 = (r47) aw9Var.f.get(i2 - i6);
-            }
-        } else {
-            r47Var2 = (r47) aw9Var.e.get(i2 - i5);
-        }
-        return (r47Var2 == null || r47Var == null || r47Var2.F0() == null || r47Var.F0() == null || r47Var2.F0().id != r47Var.F0().id) ? false : true;
     }
 
-    @Override // qie
-    public final int c() {
-        return this.j.r;
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (vv9 vv9Var : this.e) {
+            byteBuffer.putInt((int) vv9Var.a);
+            byteBuffer.putInt((int) vv9Var.b);
+            byteBuffer.putInt((int) vv9Var.c);
+        }
     }
 
-    @Override // qie
-    public final int d() {
-        return this.a;
+    @Override // z1
+    public final long getContentSize() {
+        return (this.e.size() * 12) + 8;
+    }
+
+    public final String toString() {
+        t1d b = x94.b(n, this, this);
+        te9.a().getClass();
+        te9.b(b);
+        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
     }
 }

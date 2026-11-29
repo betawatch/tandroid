@@ -1,56 +1,6 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class g59 extends FrameLayout implements snb {
-    public final de0 a;
-    public final lv b;
-    public final Paint c;
-    public TLRPC.Chat d;
-    public final rb0 e;
-
-    public g59(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.e = new rb0((vnb) null);
-        de0 de0Var = new de0(getContext());
-        this.a = de0Var;
-        de0Var.setRoundRadius(hl.L(30.0f));
-        lv lvVar = new lv(context);
-        Paint paint2 = new Paint(1);
-        lvVar.b = paint2;
-        lvVar.c = lvVar.getContext().getDrawable(R.drawable.mini_boost_remove);
-        int i = aob.h5;
-        paint2.setColor(aob.w0(null, i, false));
-        this.b = lvVar;
-        lvVar.setAlpha(0.0f);
-        addView(de0Var, tre.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView(lvVar, tre.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
-        paint.setColor(aob.w0(null, i, false));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - hl.L(2.0f), this.c);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // snb
-    public final void updateColors() {
-        this.c.setColor(aob.w0(null, aob.h5, false));
-        invalidate();
-    }
-
-    @Override // snb
-    public final void addColorKeys(HashSet hashSet) {
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class g59 extends be1 {
 }

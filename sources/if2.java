@@ -1,33 +1,35 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class if2 implements md2 {
-    public final /* synthetic */ TLObject a;
-    public final /* synthetic */ bg2 b;
+public final class if2 implements ValueAnimator.AnimatorUpdateListener {
+    public boolean a = false;
+    public final /* synthetic */ wtb b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ uf2 e;
 
-    public if2(bg2 bg2Var, TLObject tLObject) {
-        this.b = bg2Var;
-        this.a = tLObject;
+    public if2(uf2 uf2Var, wtb wtbVar, float f, boolean z) {
+        this.e = uf2Var;
+        this.b = wtbVar;
+        this.c = f;
+        this.d = z;
     }
 
-    @Override // md2
-    public final void a(TLRPC.User user) {
-        this.b.w0(user);
-    }
-
-    @Override // md2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.E0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        uf2 uf2Var = this.e;
+        uf2Var.L1 = floatValue;
+        if (!this.d) {
+            floatValue = 1.0f - floatValue;
         }
+        this.b.setRadius(this.c * floatValue);
+        if (this.a || uf2Var.L1 <= 0.5f) {
+            return;
+        }
+        this.a = true;
     }
 }

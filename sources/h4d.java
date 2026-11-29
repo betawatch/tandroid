@@ -1,43 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class h4d implements l4d {
-    public static final Object c = new Object();
-    public volatile i4d a;
-    public volatile Object b;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.utils.twidget.x;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static h4d b(i4d i4dVar) {
-        if (i4dVar instanceof h4d) {
-            return (h4d) i4dVar;
-        }
-        h4d h4dVar = new h4d();
-        h4dVar.b = c;
-        h4dVar.a = i4dVar;
-        return h4dVar;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class h4d implements lp4 {
+    public final /* synthetic */ Context a;
+
+    public h4d(Context context) {
+        this.a = context;
     }
 
-    @Override // m4d
-    public final Object a() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 != obj3) {
-            return obj2;
+    @Override // lp4
+    public final void a() {
+        x xVar = x.v;
+        synchronized (xVar.a) {
+            xVar.l = false;
         }
-        synchronized (this) {
-            obj = this.b;
-            if (obj == obj3) {
-                obj = this.a.a();
-                Object obj4 = this.b;
-                if (obj4 != obj3 && obj4 != obj) {
-                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                }
-                this.b = obj;
-                this.a = null;
-            }
-        }
-        return obj;
+        xVar.b.removeCallbacks(xVar.u);
+        xVar.b.postDelayed(xVar.u, 30000L);
+    }
+
+    @Override // lp4
+    public final void b() {
+        Utilities.e.c(new xg1(this.a, (byte) 29));
     }
 }

@@ -1,117 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.text.TextUtils;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class qha extends c79 {
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public int e;
-    public final /* synthetic */ eja f;
+public final class qha {
+    public yz8 a;
+    public long b;
+    public boolean c;
+    public boolean d;
+    public long e;
 
-    public qha(eja ejaVar, Context context) {
-        this.f = ejaVar;
-        this.c = context;
-        E(false);
+    public qha(yz8 yz8Var) {
+        this.a = yz8Var;
     }
 
-    @Override // c79
-    public final boolean D(f89 f89Var) {
-        return true;
-    }
-
-    public final void E(boolean z) {
-        eja ejaVar = this.f;
-        long j = ejaVar.m1;
-        e eVar = ejaVar.y1;
-        if (eVar != null) {
-            if (wf3.y(j)) {
-                TLRPC.Chat M0 = uc7.s1(eVar.getCurrentAccount()).M0(Long.valueOf(-j));
-                if (M0 == null || !xc2.V(M0)) {
-                    return;
-                }
-            } else if (uc7.s1(eVar.getCurrentAccount()).X1(Long.valueOf(j)) == null) {
-                return;
-            }
-            wb7 L0 = uc7.s1(eVar.getCurrentAccount()).L0(j);
-            ArrayList arrayList = this.d;
-            arrayList.clear();
-            int i = 0;
-            if (L0 != null) {
-                ArrayList arrayList2 = L0.b;
-                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                    TLObject tLObject = (TLObject) arrayList2.get(i2);
-                    if ((tLObject instanceof TLRPC.Chat) && xc2.r0((TLRPC.Chat) tLObject)) {
-                        arrayList.add(tLObject);
-                    } else {
-                        arrayList.add(tLObject);
-                    }
-                }
-            }
-            if (!arrayList.isEmpty() && !yac.h(eVar.getCurrentAccount()).p()) {
-                i = L0.c;
-            }
-            this.e = i;
-            if (z) {
-                f();
-            }
+    public static qha a(int i, SerializedData serializedData) {
+        long j;
+        long j2;
+        k86 a = yz8.a();
+        String readString = serializedData.readString(false);
+        if (readString == null) {
+            readString = "";
         }
-    }
-
-    @Override // j79
-    public final int b() {
-        return this.d.size();
-    }
-
-    @Override // j79
-    public final int d(int i) {
-        return (this.e <= 0 || i != this.d.size() + (-1)) ? 17 : 18;
-    }
-
-    @Override // j79
-    public final void t(f89 f89Var, int i) {
-        bv8 bv8Var;
-        int i2 = f89Var.f;
-        View view = f89Var.a;
-        if (i2 == 17) {
-            if (!(view instanceof bv8)) {
-                return;
-            } else {
-                bv8Var = (bv8) view;
-            }
-        } else if (i2 != 18) {
-            bv8Var = null;
-        } else if (!(view instanceof cia)) {
-            return;
+        a.c = readString;
+        a.b = serializedData.readInt32(false);
+        String readString2 = serializedData.readString(false);
+        if (readString2 == null) {
+            readString2 = "";
+        }
+        a.d = readString2;
+        String readString3 = serializedData.readString(false);
+        if (readString3 == null) {
+            readString3 = "";
+        }
+        a.e = readString3;
+        String readString4 = serializedData.readString(false);
+        a.f = readString4 != null ? readString4 : "";
+        if (i >= 2) {
+            j = serializedData.readInt64(false);
+            j2 = serializedData.readInt64(false);
         } else {
-            bv8Var = ((cia) view).b;
+            j = 0;
+            j2 = 0;
         }
-        bv8 bv8Var2 = bv8Var;
-        if (bv8Var2 != null) {
-            ArrayList arrayList = this.d;
-            bv8Var2.C(arrayList.get(i), null, null, null, false, false);
-            bv8Var2.N = i != arrayList.size() - 1;
-        }
-    }
-
-    @Override // j79
-    public final f89 x(ViewGroup viewGroup, int i) {
-        View bv8Var;
-        eja ejaVar = this.f;
-        if (i == 18) {
-            e eVar = ejaVar.y1;
-            bv8Var = new cia(eVar == null ? yac.t0 : eVar.getCurrentAccount(), this.c, ejaVar.m1 > 0, ejaVar.I1, new ux9(this, (byte) 23));
+        if (i >= 3) {
+            a.o(yz8.f(serializedData.readInt32(false)));
         } else {
-            bv8Var = new bv8(this.c, ejaVar.I1);
+            a.o(TextUtils.isEmpty(readString4) ? 1 : 2);
         }
-        bv8Var.setLayoutParams(new r79(-1, -2));
-        return new n69(bv8Var);
+        qha qhaVar = new qha(a.c());
+        qhaVar.e = j2;
+        qhaVar.b = j;
+        qhaVar.d = j > 0;
+        return qhaVar;
     }
 }

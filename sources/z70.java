@@ -1,34 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class z70 extends hj2 {
-    public final w70 a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public interface z70 {
+    void D(int i, int i2);
 
-    public z70(w70 w70Var) {
-        this.a = w70Var;
-    }
+    void G();
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof hj2)) {
-            return false;
-        }
-        hj2 hj2Var = (hj2) obj;
-        Object obj2 = gj2.a;
-        if (obj2.equals(obj2)) {
-            return this.a.equals(((z70) hj2Var).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((gj2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ClientInfo{clientType=" + gj2.a + ", androidClientInfo=" + this.a + "}";
-    }
+    void dismiss();
 }

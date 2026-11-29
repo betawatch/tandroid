@@ -1,33 +1,57 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zx0 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class zx0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gy0 b;
+    public final /* synthetic */ my0 b;
 
-    public /* synthetic */ zx0(gy0 gy0Var, byte b) {
+    public /* synthetic */ zx0(my0 my0Var, byte b) {
         this.a = b;
-        this.b = gy0Var;
+        this.b = my0Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        gy0 gy0Var = this.b;
+        my0 my0Var = this.b;
         switch (b) {
             case 0:
-                gy0Var.W = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gy0Var.invalidate();
+                dy0 dy0Var = my0Var.c;
+                hm.B2(dy0Var);
+                my0Var.i1.getLayoutContainer().addView(dy0Var);
                 break;
             case 1:
-                gy0Var.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                my0Var.dismiss();
+                break;
+            case 2:
+                try {
+                    my0Var.H();
+                    break;
+                } catch (Exception e) {
+                    fd4.g(e, true);
+                    return;
+                }
+            case 3:
+                my0Var.dismiss();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(new PremiumPreviewFragment(0, "create_bot"));
+                    break;
+                }
+                break;
+            case 4:
+                my0Var.dismiss();
+                op7.f(aec.t0).k(op7.U2, new Object[0]);
+                hm.d3(new qi6((byte) 18), 220L);
                 break;
             default:
-                gy0Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gy0Var.invalidate();
+                my0Var.c0 = true;
+                my0Var.d0 = true;
                 break;
         }
     }

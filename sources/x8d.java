@@ -1,49 +1,16 @@
 // default package
 
-import j$.util.Objects;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class x8d extends v8d {
-    public static final x8d w = new x8d(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient boolean s;
+public final class x8d extends d7d {
+    public final /* synthetic */ TaskCompletionSource b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public x8d(int i, Object[] objArr) {
-        super((byte) 1);
-        this.r = objArr;
-        this.s = i;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        q3f.a(i, this.s ? 1 : 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // v8d, b4d
-    public final int l(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        boolean z = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
-        return z ? 1 : 0;
-    }
-
-    @Override // b4d
-    public final int m() {
-        return this.s ? 1 : 0;
-    }
-
-    @Override // b4d
-    public final Object[] o() {
-        return this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s ? 1 : 0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x8d(TaskCompletionSource taskCompletionSource) {
+        super((byte) 0, false);
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.firebase.pnv.internal.IFpnvCallbacks");
     }
 }

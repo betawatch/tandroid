@@ -1,47 +1,16 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tz9 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n1a b;
-    public final /* synthetic */ boolean c;
+public final class tz9 extends hd3 {
+    public final /* synthetic */ hk3 F;
 
-    public /* synthetic */ tz9(n1a n1aVar, boolean z, byte b) {
-        this.a = b;
-        this.b = n1aVar;
-        this.c = z;
+    public tz9(hk3 hk3Var) {
+        this.F = hk3Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        boolean z = this.c;
-        n1a n1aVar = this.b;
-        switch (b) {
-            case 0:
-                k0a k0aVar = n1aVar.i0;
-                a0a a0aVar = n1aVar.j0;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue = 1.0f - floatValue;
-                }
-                float f = 1.0f - floatValue;
-                k0aVar.setAlpha(f);
-                k0aVar.setTranslationY(hl.L(8.0f) * floatValue);
-                a0aVar.setAlpha(floatValue);
-                a0aVar.setTranslationY(hl.L(8.0f) * f);
-                n1aVar.k0.setAlpha(a0aVar.getAlpha() * floatValue);
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue2 = 1.0f - floatValue2;
-                }
-                n1aVar.k0.setAlpha(n1aVar.j0.getAlpha() * floatValue2);
-                break;
-        }
+    @Override // hd3
+    public final void P(xa9 xa9Var) {
+        this.F.invalidate();
     }
 }

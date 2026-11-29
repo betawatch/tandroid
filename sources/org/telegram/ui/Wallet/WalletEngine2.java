@@ -31,7 +31,7 @@ import org.telegram.tgnet.tl.TL_toncenter;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
 public class WalletEngine2 implements AutoCloseable {
     private static final long NFT_ATTACHED_NANOGRAMS = 100000000;
@@ -49,17 +49,17 @@ public class WalletEngine2 implements AutoCloseable {
     public final byte[] publicKey;
     private ScheduledFuture<?> resolutionTask;
     private final HttpTransport transport;
-    private final ScheduledExecutorService worker = Executors.newSingleThreadScheduledExecutor(new y20(10));
+    private final ScheduledExecutorService worker = Executors.newSingleThreadScheduledExecutor(new y30(10));
     private long nextAuxiliaryRequestId = -1;
 
-    /* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+    /* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
     public static class HttpTransport {
         private boolean closed;
         public final int currentAccount;
         private final HashMap<Long, e> pending = new HashMap<>();
 
         /* JADX INFO: Access modifiers changed from: private */
-        /* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+        /* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
         static class HostException extends RuntimeException {
             final int kind;
 
@@ -138,7 +138,7 @@ public class WalletEngine2 implements AutoCloseable {
                                         try {
                                             this.pending.put(Long.valueOf(j), eVar);
                                             try {
-                                                eVar.b = getConnectionsManager().sendRequestTyped(performapirequest, new ic(b), new l8b(eVar, (byte) 12), uc7.s1(this.currentAccount).s3, 0);
+                                                eVar.b = getConnectionsManager().sendRequestTyped(performapirequest, new lc(b), new jbb(eVar, (byte) 12), ye7.t1(this.currentAccount).s3, 0);
                                             } catch (Throwable th) {
                                                 th = th;
                                                 hashMap = hashMap2;
@@ -207,7 +207,7 @@ public class WalletEngine2 implements AutoCloseable {
         }
     }
 
-    /* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+    /* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
     /* loaded from: classes2.dex */
     public static final class ImportedWalletProof {
         public final byte[] publicKey;
@@ -222,10 +222,10 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+    /* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
     static class PreparedRotation {
         final byte[] newPublicKey;
-        final c35 newSecretPhrase;
+        final v45 newSecretPhrase;
         final TL_wallet.sendTransfer transfer;
 
         public PreparedRotation(String str, String str2, byte[] bArr, byte[] bArr2) {
@@ -233,7 +233,7 @@ public class WalletEngine2 implements AutoCloseable {
                 try {
                     if (bArr2.length == 32 && bArr != null && bArr.length != 0) {
                         this.transfer = new PreparedSend(str, str2, null).transfer;
-                        this.newSecretPhrase = new c35(bArr);
+                        this.newSecretPhrase = new v45(bArr);
                         this.newPublicKey = bArr2;
                         Arrays.fill(bArr, (byte) 0);
                         return;
@@ -249,7 +249,7 @@ public class WalletEngine2 implements AutoCloseable {
         }
     }
 
-    /* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+    /* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
     private static class PreparedSend {
         final String encryptedCommentBody;
         final TL_wallet.sendTransfer transfer;
@@ -274,39 +274,39 @@ public class WalletEngine2 implements AutoCloseable {
             if (decode.length != 0 && decode.length <= 16384) {
                 return decode;
             }
-            lq5.j("WALLET_TRANSFER_DATA_INVALID");
+            no5.i("WALLET_TRANSFER_DATA_INVALID");
             return null;
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+    /* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
     static class RotationCallbacks extends SendCallbacks {
-        private final icc onReplacement;
+        private final kfc onReplacement;
 
-        public RotationCallbacks(final icc iccVar, icc iccVar2) {
-            super(new kcc() { // from class: org.telegram.ui.Wallet.h
-                @Override // kcc
+        public RotationCallbacks(final kfc kfcVar, kfc kfcVar2) {
+            super(new mfc() { // from class: org.telegram.ui.Wallet.h
+                @Override // mfc
                 public final void a(Object obj, Object obj2, Object obj3) {
-                    icc.this.a((WalletEngine2.SendPhase) obj, (String) obj2);
+                    kfc.this.a((WalletEngine2.SendPhase) obj, (String) obj2);
                 }
             });
-            this.onReplacement = iccVar2;
+            this.onReplacement = kfcVar2;
         }
 
-        private /* synthetic */ void lambda$replacement$1(byte[] bArr, c35 c35Var) {
-            this.onReplacement.a(c35Var, bArr);
+        private /* synthetic */ void lambda$replacement$1(byte[] bArr, v45 v45Var) {
+            this.onReplacement.a(v45Var, bArr);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         public Void lambda$replacement$2(byte[] bArr, byte[] bArr2) {
-            c35 c35Var = new c35(bArr);
+            v45 v45Var = new v45(bArr);
             try {
-                lambda$replacement$1(bArr2, c35Var);
-                c35Var.close();
+                lambda$replacement$1(bArr2, v45Var);
+                v45Var.close();
                 return null;
             } catch (Throwable th) {
-                c35Var.close();
+                v45Var.close();
                 throw th;
             }
         }
@@ -322,7 +322,7 @@ public class WalletEngine2 implements AutoCloseable {
                         return lambda$replacement$2;
                     }
                 });
-                hl.c3(futureTask);
+                hm.c3(futureTask);
                 z = false;
                 while (true) {
                     try {
@@ -358,15 +358,15 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+    /* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
     static class SendCallbacks {
-        final kcc callback;
+        final mfc callback;
         String error;
         SendPhase phase = SendPhase.IDLE;
         String transactionHash;
 
-        public SendCallbacks(kcc kccVar) {
-            this.callback = kccVar;
+        public SendCallbacks(mfc mfcVar) {
+            this.callback = mfcVar;
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -375,7 +375,7 @@ public class WalletEngine2 implements AutoCloseable {
         }
 
         public void dispatch(SendPhase sendPhase, String str, String str2) {
-            hl.c3(new d(this, sendPhase, str, str2));
+            hm.c3(new d(this, sendPhase, str, str2));
         }
 
         public synchronized void failed(String str) {
@@ -398,7 +398,7 @@ public class WalletEngine2 implements AutoCloseable {
         }
     }
 
-    /* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+    /* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
     public enum SendPhase {
         IDLE(1),
         VALIDATING(2),
@@ -431,12 +431,12 @@ public class WalletEngine2 implements AutoCloseable {
                     return sendPhase;
                 }
             }
-            lq5.j(uh9.k(i, "Unknown native send phase: "));
+            no5.i(mk9.k(i, "Unknown native send phase: "));
             return null;
         }
     }
 
-    /* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+    /* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
     private static class SendResolution {
         final String error;
         final String operationId;
@@ -463,24 +463,24 @@ public class WalletEngine2 implements AutoCloseable {
         this.ptr = nativeCreate(i, str, bArr2, httpTransport, org.telegram.messenger.a.b.getNoBackupFilesDir().getAbsolutePath() + "/wallet-engine");
     }
 
-    public static ImportedWalletProof createImportProof(c35 c35Var, String str, String str2, int i) {
-        return createProof(c35Var, str, str2, i, true);
+    public static ImportedWalletProof createImportProof(v45 v45Var, String str, String str2, int i) {
+        return createProof(v45Var, str, str2, i, true);
     }
 
-    public static ImportedWalletProof createOwnershipProof(c35 c35Var, String str, String str2, int i) {
-        return createProof(c35Var, str, str2, i, false);
+    public static ImportedWalletProof createOwnershipProof(v45 v45Var, String str, String str2, int i) {
+        return createProof(v45Var, str, str2, i, false);
     }
 
-    private static ImportedWalletProof createProof(c35 c35Var, String str, String str2, int i, boolean z) {
-        if (c35Var == null || c35Var.d()) {
-            lq5.j("Recovery phrase is required");
+    private static ImportedWalletProof createProof(v45 v45Var, String str, String str2, int i, boolean z) {
+        if (v45Var == null || v45Var.d()) {
+            no5.i("Recovery phrase is required");
             return null;
         }
         if (str == null || str.isEmpty() || str2 == null || str2.isEmpty() || i <= 0) {
-            lq5.j("Challenge domain, payload and positive timestamp are required");
+            no5.i("Challenge domain, payload and positive timestamp are required");
             return null;
         }
-        byte[] c = c35Var.c();
+        byte[] c = v45Var.c();
         try {
             Charset charset = StandardCharsets.UTF_8;
             return nativeCreateImportProof(c, str.getBytes(charset), str2.getBytes(charset), i, z);
@@ -500,29 +500,29 @@ public class WalletEngine2 implements AutoCloseable {
 
     private static byte[] decodeEncryptedComment(String str) {
         if (str == null || str.isEmpty() || str.length() > 1368 || !str.matches("[A-Za-z0-9+/]+={0,2}")) {
-            lq5.j("Invalid encrypted comment base64");
+            no5.i("Invalid encrypted comment base64");
             return null;
         }
         byte[] decode = Base64.decode(str, 2);
         if (decode.length >= 64 && decode.length <= 1024 && decode.length % 16 == 0) {
             return decode;
         }
-        lq5.j("Invalid encrypted comment size");
+        no5.i("Invalid encrypted comment size");
         return null;
     }
 
-    public static String decryptComment(c35 c35Var, String str, String str2) {
+    public static String decryptComment(v45 v45Var, String str, String str2) {
         byte[] bArr = null;
-        if (c35Var == null || c35Var.d()) {
-            lq5.j("Recovery phrase is required");
+        if (v45Var == null || v45Var.d()) {
+            no5.i("Recovery phrase is required");
             return null;
         }
         if (!isValidAddress(str)) {
-            lq5.j("Valid sender address is required");
+            no5.i("Valid sender address is required");
             return null;
         }
         String encryptedCommentBody = encryptedCommentBody(decodeEncryptedComment(str2));
-        byte[] c = c35Var.c();
+        byte[] c = v45Var.c();
         try {
             bArr = nativeDecryptRawComment(c, str, encryptedCommentBody);
             return new String(bArr, StandardCharsets.UTF_8);
@@ -541,18 +541,18 @@ public class WalletEngine2 implements AutoCloseable {
         if (optString != null && !optString.isEmpty() && optString2 != null && !optString2.isEmpty()) {
             return new String(nativeDecryptComment(this.ptr, bArr, optString, optString2), StandardCharsets.UTF_8);
         }
-        grb.i("Encrypted transaction message is incomplete");
+        okb.g("Encrypted transaction message is incomplete");
         return null;
     }
 
     private String decryptTransactionCommentResponse(byte[] bArr, byte[] bArr2) {
         JSONArray optJSONArray = new JSONObject(new String(bArr2, StandardCharsets.UTF_8)).optJSONArray("transactions");
         if (optJSONArray == null) {
-            grb.i("Toncenter returned an invalid transaction response");
+            okb.g("Toncenter returned an invalid transaction response");
             return null;
         }
         if (optJSONArray.length() == 0) {
-            grb.i("Transaction not found");
+            okb.g("Transaction not found");
             return null;
         }
         RuntimeException e = null;
@@ -588,7 +588,7 @@ public class WalletEngine2 implements AutoCloseable {
             }
         }
         if (i == 0) {
-            grb.i("Transaction has no encrypted comment");
+            okb.g("Transaction has no encrypted comment");
             return null;
         }
         if (i2 == 0) {
@@ -600,12 +600,12 @@ public class WalletEngine2 implements AutoCloseable {
         if (i2 == 1) {
             return str;
         }
-        grb.i("Transaction contains multiple decryptable comments");
+        okb.g("Transaction contains multiple decryptable comments");
         return null;
     }
 
     private static String encryptedCommentBody(byte[] bArr) {
-        int g = ik8.g(bArr.length, -91, jn7.K1, 1);
+        int g = um8.g(bArr.length, -91, op7.K1, 1);
         int length = bArr.length + 4 + (g << 1) + g;
         int i = length - 1;
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(length + 11);
@@ -620,8 +620,8 @@ public class WalletEngine2 implements AutoCloseable {
             byteArrayOutputStream.write(((i2 == 0 ? 4 : 0) + min) << 1);
             if (i2 == 0) {
                 byteArrayOutputStream.write(33);
-                byteArrayOutputStream.write(jn7.n1);
-                byteArrayOutputStream.write(jn7.u3);
+                byteArrayOutputStream.write(op7.n1);
+                byteArrayOutputStream.write(op7.u3);
                 byteArrayOutputStream.write(75);
             }
             byteArrayOutputStream.write(bArr, i3, min);
@@ -636,7 +636,7 @@ public class WalletEngine2 implements AutoCloseable {
 
     /* JADX WARN: Code restructure failed: missing block: B:43:0x00a8, code lost:
     
-        lq5.j("Invalid BOC reference");
+        no5.i("Invalid BOC reference");
      */
     /* JADX WARN: Code restructure failed: missing block: B:44:0x00ad, code lost:
     
@@ -644,7 +644,7 @@ public class WalletEngine2 implements AutoCloseable {
      */
     /* JADX WARN: Code restructure failed: missing block: B:51:0x00b1, code lost:
     
-        lq5.j("Invalid encrypted comment snake");
+        no5.i("Invalid encrypted comment snake");
      */
     /* JADX WARN: Code restructure failed: missing block: B:52:0x00b6, code lost:
     
@@ -656,19 +656,19 @@ public class WalletEngine2 implements AutoCloseable {
     public static String encryptedCommentPayload(String str) {
         int i;
         if (str == null || str.length() > 8192) {
-            lq5.j("Invalid encrypted comment BOC");
+            no5.i("Invalid encrypted comment BOC");
             return null;
         }
         ByteBuffer wrap = ByteBuffer.wrap(Base64.decode(str, 0));
         if (wrap.getInt() != -1242653582) {
-            lq5.j("Invalid BOC magic");
+            no5.i("Invalid BOC magic");
             return null;
         }
         byte b = wrap.get();
         int i2 = b & 7;
         int i3 = wrap.get() & 255;
         if ((b & 56) != 0) {
-            lq5.j("Unsupported BOC flags");
+            no5.i("Unsupported BOC flags");
             return null;
         }
         int readBocInt = readBocInt(wrap, i2);
@@ -676,12 +676,12 @@ public class WalletEngine2 implements AutoCloseable {
         int readBocInt3 = readBocInt(wrap, i2);
         int readBocInt4 = readBocInt(wrap, i3);
         if (readBocInt < 1 || readBocInt > 1028 || readBocInt2 != 1 || readBocInt3 != 0) {
-            lq5.j("Invalid encrypted comment cells");
+            no5.i("Invalid encrypted comment cells");
             return null;
         }
         int readBocInt5 = readBocInt(wrap, i2);
         if (readBocInt5 >= readBocInt) {
-            lq5.j("Invalid BOC root");
+            no5.i("Invalid BOC root");
             return null;
         }
         if ((b & 128) != 0) {
@@ -690,7 +690,7 @@ public class WalletEngine2 implements AutoCloseable {
             }
         }
         if (readBocInt4 != wrap.remaining() - ((b & 64) != 0 ? 4 : 0)) {
-            lq5.j("Invalid BOC size");
+            no5.i("Invalid BOC size");
             return null;
         }
         int position = wrap.position() + readBocInt4;
@@ -700,7 +700,7 @@ public class WalletEngine2 implements AutoCloseable {
         while (true) {
             if (i >= readBocInt) {
                 if (wrap.position() != position) {
-                    lq5.j("Invalid BOC cell data");
+                    no5.i("Invalid BOC cell data");
                     return null;
                 }
                 ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
@@ -708,7 +708,7 @@ public class WalletEngine2 implements AutoCloseable {
                     int size = byteArrayOutputStream.size();
                     byte[] bArr2 = bArr[readBocInt5];
                     if (size + bArr2.length > 1028) {
-                        lq5.j("Encrypted comment is too long");
+                        no5.i("Encrypted comment is too long");
                         return null;
                     }
                     byteArrayOutputStream.write(bArr2, 0, bArr2.length);
@@ -716,7 +716,7 @@ public class WalletEngine2 implements AutoCloseable {
                 }
                 byte[] byteArray = byteArrayOutputStream.toByteArray();
                 if (byteArray.length < 4 || ByteBuffer.wrap(byteArray).getInt() != 560454219) {
-                    lq5.j("Invalid encrypted comment opcode");
+                    no5.i("Invalid encrypted comment opcode");
                     return null;
                 }
                 String encodeToString = Base64.encodeToString(Arrays.copyOfRange(byteArray, 4, byteArray.length), 2);
@@ -740,11 +740,11 @@ public class WalletEngine2 implements AutoCloseable {
 
     private static byte[] encryptedCommentPreview(int i) {
         if (i > 960) {
-            lq5.j("The encrypted comment exceeds 960 UTF-8 bytes");
+            no5.i("The encrypted comment exceeds 960 UTF-8 bytes");
             return null;
         }
         int i2 = ((16 - (i % 16)) % 16) + i + 64;
-        int g = ik8.g(i2, -91, jn7.K1, 1);
+        int g = um8.g(i2, -91, op7.K1, 1);
         int i3 = i2 + 4 + (g << 1) + g;
         int i4 = i3 - 1;
         ByteBuffer allocate = ByteBuffer.allocate(i3 + 11);
@@ -823,9 +823,9 @@ public class WalletEngine2 implements AutoCloseable {
         return (sendPhase == null || sendPhase == SendPhase.IDLE || isFinalPhase(sendPhase)) ? false : true;
     }
 
-    public static boolean isTgWalletSecretPhrase(c35 c35Var) {
+    public static boolean isTgWalletSecretPhrase(v45 v45Var) {
         try {
-            secretPhraseToPublicKey(c35Var);
+            secretPhraseToPublicKey(v45Var);
             return true;
         } catch (IllegalArgumentException unused) {
             return false;
@@ -846,7 +846,7 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$balance$17(icc iccVar) {
+    public /* synthetic */ void lambda$balance$17(kfc kfcVar) {
         String message;
         Long l = null;
         try {
@@ -855,7 +855,7 @@ public class WalletEngine2 implements AutoCloseable {
         } catch (RuntimeException e) {
             message = e.getMessage() == null ? "NULL_ERROR" : e.getMessage();
         }
-        hl.c3(new b6c(iccVar, l, message, (byte) 24));
+        hm.c3(new c9c(kfcVar, l, message, (byte) 24));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -873,7 +873,7 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$decryptTransactionComment$48(String str, byte[] bArr, icc iccVar) {
+    public /* synthetic */ void lambda$decryptTransactionComment$48(String str, byte[] bArr, kfc kfcVar) {
         String message;
         String str2 = null;
         try {
@@ -890,7 +890,7 @@ public class WalletEngine2 implements AutoCloseable {
                 message = e.getMessage() == null ? "Could not decrypt transaction comment" : e.getMessage();
                 Arrays.fill(bArr, (byte) 0);
             }
-            hl.c3(new b6c(iccVar, str2, message, (byte) 25));
+            hm.c3(new c9c(kfcVar, str2, message, (byte) 25));
         } catch (Throwable th) {
             Arrays.fill(bArr, (byte) 0);
             throw th;
@@ -898,18 +898,18 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$emulateRotateKey$32(icc iccVar, TL_wallet.walletTransaction wallettransaction, String str) {
+    public /* synthetic */ void lambda$emulateRotateKey$32(kfc kfcVar, TL_wallet.walletTransaction wallettransaction, String str) {
         if (this.closed) {
             wallettransaction = null;
         }
         if (this.closed) {
             str = "NO_WALLET_ENGINE";
         }
-        iccVar.a(wallettransaction, str);
+        kfcVar.a(wallettransaction, str);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$emulateRotateKey$33(icc iccVar) {
+    public /* synthetic */ void lambda$emulateRotateKey$33(kfc kfcVar) {
         String errorMessage;
         TL_wallet.walletTransaction wallettransaction;
         try {
@@ -922,19 +922,19 @@ public class WalletEngine2 implements AutoCloseable {
         }
         wallettransaction = nativeEmulateRotateKey(this.ptr, this.address);
         errorMessage = null;
-        hl.c3(new dsc(this, iccVar, wallettransaction, errorMessage, (byte) 0));
+        hm.c3(new jvc(this, kfcVar, wallettransaction, errorMessage, (byte) 0));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$emulateSend$18(AtomicBoolean atomicBoolean, icc iccVar, TL_wallet.walletTransaction wallettransaction, String str) {
+    public static /* synthetic */ void lambda$emulateSend$18(AtomicBoolean atomicBoolean, kfc kfcVar, TL_wallet.walletTransaction wallettransaction, String str) {
         if (atomicBoolean.get()) {
             return;
         }
-        iccVar.a(wallettransaction, str);
+        kfcVar.a(wallettransaction, str);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ Void lambda$emulateSend$19(AtomicBoolean atomicBoolean, byte[] bArr, byte[] bArr2, String str, long j, icc iccVar) {
+    public /* synthetic */ Void lambda$emulateSend$19(AtomicBoolean atomicBoolean, byte[] bArr, byte[] bArr2, String str, long j, kfc kfcVar) {
         TL_wallet.walletTransaction nativeEmulateSend;
         String str2;
         if (atomicBoolean.get()) {
@@ -950,16 +950,16 @@ public class WalletEngine2 implements AutoCloseable {
         }
         nativeEmulateSend = nativeEmulateSend(this.ptr, str, j, bArr, bArr2 != null);
         str2 = null;
-        hl.c3(new ipc(atomicBoolean, iccVar, nativeEmulateSend, str2, (byte) 4));
+        hm.c3(new msc(atomicBoolean, kfcVar, nativeEmulateSend, str2, (byte) 4));
         return null;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$emulateSend$20(AtomicBoolean atomicBoolean, icc iccVar) {
+    public static /* synthetic */ void lambda$emulateSend$20(AtomicBoolean atomicBoolean, kfc kfcVar) {
         if (atomicBoolean.get()) {
             return;
         }
-        iccVar.a(null, "NO_WALLET_ENGINE");
+        kfcVar.a(null, "NO_WALLET_ENGINE");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -969,7 +969,7 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$emulateSendNFT$22(AtomicBoolean atomicBoolean, icc iccVar, TL_wallet.walletTransaction wallettransaction, String str) {
+    public /* synthetic */ void lambda$emulateSendNFT$22(AtomicBoolean atomicBoolean, kfc kfcVar, TL_wallet.walletTransaction wallettransaction, String str) {
         if (atomicBoolean.get()) {
             return;
         }
@@ -979,11 +979,11 @@ public class WalletEngine2 implements AutoCloseable {
         if (this.closed) {
             str = "NO_WALLET_ENGINE";
         }
-        iccVar.a(wallettransaction, str);
+        kfcVar.a(wallettransaction, str);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ Void lambda$emulateSendNFT$23(AtomicBoolean atomicBoolean, String str, String str2, String str3, icc iccVar) {
+    public /* synthetic */ Void lambda$emulateSendNFT$23(AtomicBoolean atomicBoolean, String str, String str2, String str3, kfc kfcVar) {
         TL_wallet.walletTransaction wallettransaction;
         String errorMessage;
         if (atomicBoolean.get()) {
@@ -1008,27 +1008,27 @@ public class WalletEngine2 implements AutoCloseable {
         } catch (RuntimeException e2) {
             e = e2;
             errorMessage = errorMessage(e);
-            hl.c3(new uwa(this, atomicBoolean, iccVar, wallettransaction, errorMessage));
+            hm.c3(new pza(this, atomicBoolean, kfcVar, wallettransaction, errorMessage));
             return null;
         }
-        hl.c3(new uwa(this, atomicBoolean, iccVar, wallettransaction, errorMessage));
+        hm.c3(new pza(this, atomicBoolean, kfcVar, wallettransaction, errorMessage));
         return null;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$emulateSendNFT$24(AtomicBoolean atomicBoolean, icc iccVar) {
+    public static /* synthetic */ void lambda$emulateSendNFT$24(AtomicBoolean atomicBoolean, kfc kfcVar) {
         if (atomicBoolean.get()) {
             return;
         }
-        iccVar.a(null, "NO_WALLET_ENGINE");
+        kfcVar.a(null, "NO_WALLET_ENGINE");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$emulateSendNFT$25(AtomicBoolean atomicBoolean, icc iccVar) {
+    public static /* synthetic */ void lambda$emulateSendNFT$25(AtomicBoolean atomicBoolean, kfc kfcVar) {
         if (atomicBoolean.get()) {
             return;
         }
-        iccVar.a(null, "NO_WALLET_ENGINE");
+        kfcVar.a(null, "NO_WALLET_ENGINE");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1038,7 +1038,7 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$getTransactionByHash$42(String str, pcc pccVar) {
+    public void lambda$getTransactionByHash$42(String str, rfc rfcVar) {
         TL_wallet.walletTransaction wallettransaction;
         try {
             String str2 = "https://toncenter.com/api/v3/transactions?hash=" + URLEncoder.encode(str, "UTF-8") + "&limit=1";
@@ -1047,10 +1047,10 @@ public class WalletEngine2 implements AutoCloseable {
             this.nextAuxiliaryRequestId = j - 1;
             wallettransaction = parseTransactionResponse(httpTransport.execute(j, str2, false, new byte[0], 15000L));
         } catch (Exception e) {
-            cc4.g(e, true);
+            fd4.g(e, true);
             wallettransaction = null;
         }
-        hl.c3(new slc(pccVar, wallettransaction, (byte) 19));
+        hm.c3(new xmc((Object) rfcVar, (Object) wallettransaction, (byte) 21));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1059,14 +1059,14 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$prepareRotateKey$37(mcc mccVar, PreparedRotation preparedRotation, String str) {
+    public /* synthetic */ void lambda$prepareRotateKey$37(ofc ofcVar, PreparedRotation preparedRotation, String str) {
         try {
             if (this.closed) {
-                mccVar.a(null, null, null, "NO_WALLET_ENGINE");
+                ofcVar.a(null, null, null, "NO_WALLET_ENGINE");
             } else if (preparedRotation == null) {
-                mccVar.a(null, null, null, str);
+                ofcVar.a(null, null, null, str);
             } else {
-                mccVar.a(preparedRotation.transfer, preparedRotation.newSecretPhrase, preparedRotation.newPublicKey, null);
+                ofcVar.a(preparedRotation.transfer, preparedRotation.newSecretPhrase, preparedRotation.newPublicKey, null);
             }
         } finally {
             if (preparedRotation != null) {
@@ -1076,7 +1076,7 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$prepareRotateKey$38(byte[] bArr, String str, mcc mccVar) {
+    public /* synthetic */ void lambda$prepareRotateKey$38(byte[] bArr, String str, ofc ofcVar) {
         String str2;
         PreparedRotation preparedRotation;
         PreparedRotation preparedRotation2 = null;
@@ -1094,7 +1094,7 @@ public class WalletEngine2 implements AutoCloseable {
                 Arrays.fill(bArr, (byte) 0);
                 preparedRotation = nativePrepareRotateKey;
                 str2 = null;
-                hl.c3(new d(this, mccVar, preparedRotation, str2, (byte) 0));
+                hm.c3(new d(this, ofcVar, preparedRotation, str2, (byte) 0));
             }
             try {
                 throw new IllegalStateException("Could not prepare key rotation");
@@ -1105,7 +1105,7 @@ public class WalletEngine2 implements AutoCloseable {
                 Arrays.fill(bArr, (byte) 0);
                 str2 = errorMessage;
                 preparedRotation = preparedRotation2;
-                hl.c3(new d(this, mccVar, preparedRotation, str2, (byte) 0));
+                hm.c3(new d(this, ofcVar, preparedRotation, str2, (byte) 0));
             }
         } catch (Throwable th) {
             Arrays.fill(bArr, (byte) 0);
@@ -1114,7 +1114,7 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$prepareSend$52(kcc kccVar, TL_wallet.sendTransfer sendtransfer, String str, String str2) {
+    public /* synthetic */ void lambda$prepareSend$52(mfc mfcVar, TL_wallet.sendTransfer sendtransfer, String str, String str2) {
         if (this.closed) {
             sendtransfer = null;
         }
@@ -1124,7 +1124,7 @@ public class WalletEngine2 implements AutoCloseable {
         if (this.closed) {
             str2 = "NO_WALLET_ENGINE";
         }
-        kccVar.a(sendtransfer, str, str2);
+        mfcVar.a(sendtransfer, str, str2);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1133,7 +1133,7 @@ public class WalletEngine2 implements AutoCloseable {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public /* synthetic */ void lambda$prepareSend$53(byte[] bArr, String str, long j, byte[] bArr2, byte[] bArr3, String str2, kcc kccVar) {
+    public /* synthetic */ void lambda$prepareSend$53(byte[] bArr, String str, long j, byte[] bArr2, byte[] bArr3, String str2, mfc mfcVar) {
         TL_wallet.sendTransfer sendtransfer;
         String str3;
         String errorMessage;
@@ -1163,7 +1163,7 @@ public class WalletEngine2 implements AutoCloseable {
                 str3 = encryptedCommentPayload;
                 sendtransfer = null;
                 errorMessage = errorMessage(e);
-                hl.c3(new uwa(this, kccVar, sendtransfer, sendtransfer != null ? str3 : null, errorMessage, (byte) 10));
+                hm.c3(new pza(this, mfcVar, sendtransfer, sendtransfer != null ? str3 : null, errorMessage, (byte) 10));
             }
         } else {
             sendtransfer = null;
@@ -1179,25 +1179,25 @@ public class WalletEngine2 implements AutoCloseable {
         } catch (RuntimeException e3) {
             e = e3;
             errorMessage = errorMessage(e);
-            hl.c3(new uwa(this, kccVar, sendtransfer, sendtransfer != null ? str3 : null, errorMessage, (byte) 10));
+            hm.c3(new pza(this, mfcVar, sendtransfer, sendtransfer != null ? str3 : null, errorMessage, (byte) 10));
         }
-        hl.c3(new uwa(this, kccVar, sendtransfer, sendtransfer != null ? str3 : null, errorMessage, (byte) 10));
+        hm.c3(new pza(this, mfcVar, sendtransfer, sendtransfer != null ? str3 : null, errorMessage, (byte) 10));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$prepareSendNFT$27(icc iccVar) {
-        iccVar.a(null, this.closed ? "NO_WALLET_ENGINE" : "Recovery phrase is required");
+    public /* synthetic */ void lambda$prepareSendNFT$27(kfc kfcVar) {
+        kfcVar.a(null, this.closed ? "NO_WALLET_ENGINE" : "Recovery phrase is required");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$prepareSendNFT$28(icc iccVar, TL_wallet.sendTransfer sendtransfer, String str) {
+    public /* synthetic */ void lambda$prepareSendNFT$28(kfc kfcVar, TL_wallet.sendTransfer sendtransfer, String str) {
         if (this.closed) {
             sendtransfer = null;
         }
         if (this.closed) {
             str = "NO_WALLET_ENGINE";
         }
-        iccVar.a(sendtransfer, str);
+        kfcVar.a(sendtransfer, str);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1208,7 +1208,7 @@ public class WalletEngine2 implements AutoCloseable {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public /* synthetic */ void lambda$prepareSendNFT$29(String str, String str2, String str3, byte[] bArr, icc iccVar) {
+    public /* synthetic */ void lambda$prepareSendNFT$29(String str, String str2, String str3, byte[] bArr, kfc kfcVar) {
         Throwable th;
         byte[] bArr2;
         byte[] bArr3;
@@ -1264,10 +1264,10 @@ public class WalletEngine2 implements AutoCloseable {
                             Arrays.fill(bArr3, (byte) 0);
                             str4 = errorMessage;
                             sendtransfer = sendtransfer2;
-                            hl.c3(new zrc(this, iccVar, sendtransfer, str4, (byte) 2));
+                            hm.c3(new fvc(this, kfcVar, sendtransfer, str4, (byte) 2));
                             return;
                         }
-                        hl.c3(new zrc(this, iccVar, sendtransfer, str4, (byte) 2));
+                        hm.c3(new fvc(this, kfcVar, sendtransfer, str4, (byte) 2));
                         return;
                     }
                 } catch (Throwable th3) {
@@ -1288,18 +1288,18 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$prepareTonConnectTransfer$4(icc iccVar, TL_wallet.sendTransfer sendtransfer, String str) {
+    public /* synthetic */ void lambda$prepareTonConnectTransfer$4(kfc kfcVar, TL_wallet.sendTransfer sendtransfer, String str) {
         if (this.closed) {
             sendtransfer = null;
         }
         if (this.closed) {
             str = "Wallet engine is closed";
         }
-        iccVar.a(sendtransfer, str);
+        kfcVar.a(sendtransfer, str);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$prepareTonConnectTransfer$5(byte[] bArr, z45 z45Var, String str, icc iccVar) {
+    public /* synthetic */ void lambda$prepareTonConnectTransfer$5(byte[] bArr, r65 r65Var, String str, kfc kfcVar) {
         byte[] bArr2;
         RuntimeException runtimeException;
         String str2;
@@ -1311,11 +1311,11 @@ public class WalletEngine2 implements AutoCloseable {
                 } catch (RuntimeException e) {
                     e = e;
                     runtimeException = e;
-                    String h = a55.h("wallet-engine transaction", runtimeException);
+                    String h = s65.h("wallet-engine transaction", runtimeException);
                     Arrays.fill(bArr2, (byte) 0);
                     str2 = h;
                     sendtransfer = sendtransfer2;
-                    hl.c3(new zrc(this, iccVar, sendtransfer, str2, (byte) 0));
+                    hm.c3(new fvc(this, kfcVar, sendtransfer, str2, (byte) 0));
                 }
             } catch (Throwable th) {
                 th = th;
@@ -1340,7 +1340,7 @@ public class WalletEngine2 implements AutoCloseable {
             throw new IllegalStateException("Previous wallet send is still unresolved");
         }
         bArr2 = bArr;
-        TL_wallet.sendTransfer sendtransfer3 = nativePrepareTonConnectTransfer(this.ptr, bArr2, z45Var.a(), z45Var.a, str).transfer;
+        TL_wallet.sendTransfer sendtransfer3 = nativePrepareTonConnectTransfer(this.ptr, bArr2, r65Var.a(), r65Var.a, str).transfer;
         try {
             sendtransfer3.data_gasless = null;
             sendtransfer3.gaslessMessageBodyHash = null;
@@ -1350,28 +1350,28 @@ public class WalletEngine2 implements AutoCloseable {
         } catch (RuntimeException e3) {
             runtimeException = e3;
             sendtransfer2 = sendtransfer3;
-            String h2 = a55.h("wallet-engine transaction", runtimeException);
+            String h2 = s65.h("wallet-engine transaction", runtimeException);
             Arrays.fill(bArr2, (byte) 0);
             str2 = h2;
             sendtransfer = sendtransfer2;
-            hl.c3(new zrc(this, iccVar, sendtransfer, str2, (byte) 0));
+            hm.c3(new fvc(this, kfcVar, sendtransfer, str2, (byte) 0));
         }
-        hl.c3(new zrc(this, iccVar, sendtransfer, str2, (byte) 0));
+        hm.c3(new fvc(this, kfcVar, sendtransfer, str2, (byte) 0));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$prepareTonConnectTransferPair$7(icc iccVar, TL_wallet.sendTransfer sendtransfer, String str) {
+    public /* synthetic */ void lambda$prepareTonConnectTransferPair$7(kfc kfcVar, TL_wallet.sendTransfer sendtransfer, String str) {
         if (this.closed) {
             sendtransfer = null;
         }
         if (this.closed) {
             str = "Wallet engine is closed";
         }
-        iccVar.a(sendtransfer, str);
+        kfcVar.a(sendtransfer, str);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$prepareTonConnectTransferPair$8(byte[] bArr, z45 z45Var, String str, z45 z45Var2, icc iccVar) {
+    public void lambda$prepareTonConnectTransferPair$8(byte[] bArr, r65 r65Var, String str, r65 r65Var2, kfc kfcVar) {
         byte[] bArr2;
         RuntimeException runtimeException;
         String str2;
@@ -1383,11 +1383,11 @@ public class WalletEngine2 implements AutoCloseable {
                 } catch (RuntimeException e) {
                     e = e;
                     runtimeException = e;
-                    String h = a55.h("wallet-engine transaction", runtimeException);
+                    String h = s65.h("wallet-engine transaction", runtimeException);
                     Arrays.fill(bArr2, (byte) 0);
                     str2 = h;
                     sendtransfer = sendtransfer2;
-                    hl.c3(new zrc(this, iccVar, sendtransfer, str2, (byte) 1));
+                    hm.c3(new fvc(this, kfcVar, sendtransfer, str2, (byte) 1));
                 }
             } catch (Throwable th) {
                 th = th;
@@ -1412,16 +1412,16 @@ public class WalletEngine2 implements AutoCloseable {
             throw new IllegalStateException("Previous wallet send is still unresolved");
         }
         bArr2 = bArr;
-        TL_wallet.sendTransfer sendtransfer3 = nativePrepareTonConnectTransfer(this.ptr, bArr2, z45Var.a(), z45Var.a, str).transfer;
+        TL_wallet.sendTransfer sendtransfer3 = nativePrepareTonConnectTransfer(this.ptr, bArr2, r65Var.a(), r65Var.a, str).transfer;
         try {
             sendtransfer3.data_gasless = null;
             sendtransfer3.gaslessMessageBodyHash = null;
             try {
-                TL_wallet.sendTransfer sendtransfer4 = nativePrepareTonConnectTransfer(this.ptr, bArr2, z45Var2.a(), z45Var2.a, str + ":gasless").transfer;
+                TL_wallet.sendTransfer sendtransfer4 = nativePrepareTonConnectTransfer(this.ptr, bArr2, r65Var2.a(), r65Var2.a, str + ":gasless").transfer;
                 sendtransfer3.data_gasless = sendtransfer4.data_gasless;
                 sendtransfer3.gaslessMessageBodyHash = sendtransfer4.data_gasless == null ? null : sendtransfer4.gaslessMessageBodyHash;
             } catch (RuntimeException e3) {
-                cc4.g(e3, true);
+                fd4.g(e3, true);
             }
             Arrays.fill(bArr2, (byte) 0);
             sendtransfer = sendtransfer3;
@@ -1429,64 +1429,64 @@ public class WalletEngine2 implements AutoCloseable {
         } catch (RuntimeException e4) {
             runtimeException = e4;
             sendtransfer2 = sendtransfer3;
-            String h2 = a55.h("wallet-engine transaction", runtimeException);
+            String h2 = s65.h("wallet-engine transaction", runtimeException);
             Arrays.fill(bArr2, (byte) 0);
             str2 = h2;
             sendtransfer = sendtransfer2;
-            hl.c3(new zrc(this, iccVar, sendtransfer, str2, (byte) 1));
+            hm.c3(new fvc(this, kfcVar, sendtransfer, str2, (byte) 1));
         }
-        hl.c3(new zrc(this, iccVar, sendtransfer, str2, (byte) 1));
+        hm.c3(new fvc(this, kfcVar, sendtransfer, str2, (byte) 1));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$previewSignMessage$10(pcc pccVar, String str) {
+    public /* synthetic */ void lambda$previewSignMessage$10(rfc rfcVar, String str) {
         if (this.closed) {
             str = "Wallet engine is closed";
         }
-        pccVar.a(str);
+        rfcVar.a(str);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$previewSignMessage$11(z45 z45Var, pcc pccVar) {
+    public /* synthetic */ void lambda$previewSignMessage$11(r65 r65Var, rfc rfcVar) {
         String h;
         try {
         } catch (RuntimeException e) {
-            h = a55.h("preview signing", e);
+            h = s65.h("preview signing", e);
         }
         if (this.closed) {
             throw new IllegalStateException("Wallet engine is closed");
         }
-        nativePreviewSignMessage(this.ptr, z45Var.a(), z45Var.a);
+        nativePreviewSignMessage(this.ptr, r65Var.a(), r65Var.a);
         h = null;
-        hl.c3(new fsc(this, pccVar, h));
+        hm.c3(new lvc(this, rfcVar, h));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$previewTonConnect$1(icc iccVar, TL_wallet.walletTransaction wallettransaction, String str) {
+    public /* synthetic */ void lambda$previewTonConnect$1(kfc kfcVar, TL_wallet.walletTransaction wallettransaction, String str) {
         if (this.closed) {
             wallettransaction = null;
         }
         if (this.closed) {
             str = "Wallet engine is closed";
         }
-        iccVar.a(wallettransaction, str);
+        kfcVar.a(wallettransaction, str);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$previewTonConnect$2(z45 z45Var, icc iccVar) {
+    public /* synthetic */ void lambda$previewTonConnect$2(r65 r65Var, kfc kfcVar) {
         String h;
         TL_wallet.walletTransaction wallettransaction;
         try {
         } catch (RuntimeException e) {
-            h = a55.h("wallet-engine transaction", e);
+            h = s65.h("wallet-engine transaction", e);
             wallettransaction = null;
         }
         if (this.closed) {
             throw new IllegalStateException("Wallet engine is closed");
         }
-        wallettransaction = nativePreviewTonConnect(this.ptr, z45Var.a(), z45Var.a);
+        wallettransaction = nativePreviewTonConnect(this.ptr, r65Var.a(), r65Var.a);
         h = null;
-        hl.c3(new dsc(this, iccVar, wallettransaction, h, (byte) 1));
+        hm.c3(new jvc(this, kfcVar, wallettransaction, h, (byte) 1));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1505,18 +1505,18 @@ public class WalletEngine2 implements AutoCloseable {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$signMessage$13(icc iccVar, String str, String str2) {
+    public /* synthetic */ void lambda$signMessage$13(kfc kfcVar, String str, String str2) {
         if (this.closed) {
             str = null;
         }
         if (this.closed) {
             str2 = "Wallet engine is closed";
         }
-        iccVar.a(str, str2);
+        kfcVar.a(str, str2);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$signMessage$14(byte[] bArr, z45 z45Var, String str, icc iccVar) {
+    public /* synthetic */ void lambda$signMessage$14(byte[] bArr, r65 r65Var, String str, kfc kfcVar) {
         String str2;
         String str3;
         try {
@@ -1524,11 +1524,11 @@ public class WalletEngine2 implements AutoCloseable {
                 try {
                 } catch (RuntimeException e) {
                     e = e;
-                    String h = a55.h("sign message", e);
+                    String h = s65.h("sign message", e);
                     Arrays.fill(bArr, (byte) 0);
                     str2 = h;
                     str3 = null;
-                    hl.c3(new ipc(this, iccVar, str3, str2, (byte) 1));
+                    hm.c3(new msc(this, kfcVar, str3, str2, (byte) 1));
                 }
             } catch (Throwable th) {
                 th = th;
@@ -1547,11 +1547,11 @@ public class WalletEngine2 implements AutoCloseable {
         if (this.closed) {
             throw new IllegalStateException("Wallet engine is closed");
         }
-        String nativeSignMessage = nativeSignMessage(this.ptr, bArr, z45Var.a(), z45Var.a, str);
+        String nativeSignMessage = nativeSignMessage(this.ptr, bArr, r65Var.a(), r65Var.a, str);
         Arrays.fill(bArr, (byte) 0);
         str3 = nativeSignMessage;
         str2 = null;
-        hl.c3(new ipc(this, iccVar, str3, str2, (byte) 1));
+        hm.c3(new msc(this, kfcVar, str3, str2, (byte) 1));
     }
 
     private static native String[] mnemonicWordlist();
@@ -1674,7 +1674,7 @@ public class WalletEngine2 implements AutoCloseable {
 
     private static int readBocInt(ByteBuffer byteBuffer, int i) {
         if (i < 1 || i > 4) {
-            lq5.j("Invalid BOC integer size");
+            no5.i("Invalid BOC integer size");
             return 0;
         }
         long j = 0;
@@ -1684,13 +1684,13 @@ public class WalletEngine2 implements AutoCloseable {
         if (j <= 2147483647L) {
             return (int) j;
         }
-        lq5.j("BOC integer overflow");
+        no5.i("BOC integer overflow");
         return 0;
     }
 
     private void resolveBeforeNewSend() {
         if (this.closed) {
-            grb.i("NO_WALLET_ENGINE");
+            okb.g("NO_WALLET_ENGINE");
         }
     }
 
@@ -1702,12 +1702,12 @@ public class WalletEngine2 implements AutoCloseable {
         return isValidAddress(str) && isValidAddress(str2) && nativeTransactionAddress(str).equals(nativeTransactionAddress(str2));
     }
 
-    public static String secretPhraseToAddress(c35 c35Var) {
-        if (c35Var == null || c35Var.d()) {
-            lq5.j("Recovery phrase is required");
+    public static String secretPhraseToAddress(v45 v45Var) {
+        if (v45Var == null || v45Var.d()) {
+            no5.i("Recovery phrase is required");
             return null;
         }
-        byte[] c = c35Var.c();
+        byte[] c = v45Var.c();
         try {
             return nativeSecretPhraseToAddress(c);
         } finally {
@@ -1715,23 +1715,23 @@ public class WalletEngine2 implements AutoCloseable {
         }
     }
 
-    public static byte[] secretPhraseToAnchorPublicKey(c35 c35Var) {
-        c35 c35Var2;
-        if (c35Var == null || c35Var.d()) {
-            lq5.j("Recovery phrase is required");
+    public static byte[] secretPhraseToAnchorPublicKey(v45 v45Var) {
+        v45 v45Var2;
+        if (v45Var == null || v45Var.d()) {
+            no5.i("Recovery phrase is required");
             return null;
         }
-        int g = c35Var.g();
+        int g = v45Var.g();
         if (g != 12 && g != 24) {
-            lq5.j("Recovery phrase must contain 12 or 24 words");
+            no5.i("Recovery phrase must contain 12 or 24 words");
             return null;
         }
-        synchronized (c35Var) {
-            c35Var.a();
+        synchronized (v45Var) {
+            v45Var.a();
             int i = 0;
             while (true) {
-                byte[] bArr = c35Var.a;
-                if (i >= bArr.length || !c35.e(bArr[i])) {
+                byte[] bArr = v45Var.a;
+                if (i >= bArr.length || !v45.e(bArr[i])) {
                     break;
                 }
                 i++;
@@ -1739,11 +1739,11 @@ public class WalletEngine2 implements AutoCloseable {
             int i2 = 0;
             int i3 = i;
             while (true) {
-                byte[] bArr2 = c35Var.a;
+                byte[] bArr2 = v45Var.a;
                 if (i2 >= 12) {
                     byte[] copyOfRange = Arrays.copyOfRange(bArr2, i, i3);
                     try {
-                        c35Var2 = new c35(copyOfRange);
+                        v45Var2 = new v45(copyOfRange);
                     } finally {
                         Arrays.fill(copyOfRange, (byte) 0);
                     }
@@ -1752,8 +1752,8 @@ public class WalletEngine2 implements AutoCloseable {
                         throw new IllegalArgumentException("Not enough recovery words");
                     }
                     while (true) {
-                        byte[] bArr3 = c35Var.a;
-                        if (i3 >= bArr3.length || c35.e(bArr3[i3])) {
+                        byte[] bArr3 = v45Var.a;
+                        if (i3 >= bArr3.length || v45.e(bArr3[i3])) {
                             break;
                         }
                         i3++;
@@ -1761,8 +1761,8 @@ public class WalletEngine2 implements AutoCloseable {
                     i2++;
                     if (i2 < 12) {
                         while (true) {
-                            byte[] bArr4 = c35Var.a;
-                            if (i3 < bArr4.length && c35.e(bArr4[i3])) {
+                            byte[] bArr4 = v45Var.a;
+                            if (i3 < bArr4.length && v45.e(bArr4[i3])) {
                                 i3++;
                             }
                         }
@@ -1771,12 +1771,12 @@ public class WalletEngine2 implements AutoCloseable {
             }
         }
         try {
-            byte[] secretPhraseToPublicKey = secretPhraseToPublicKey(c35Var2);
-            c35Var2.close();
+            byte[] secretPhraseToPublicKey = secretPhraseToPublicKey(v45Var2);
+            v45Var2.close();
             return secretPhraseToPublicKey;
         } catch (Throwable th) {
             try {
-                c35Var2.close();
+                v45Var2.close();
             } catch (Throwable th2) {
                 th.addSuppressed(th2);
             }
@@ -1784,12 +1784,12 @@ public class WalletEngine2 implements AutoCloseable {
         }
     }
 
-    public static byte[] secretPhraseToPublicKey(c35 c35Var) {
-        if (c35Var == null || c35Var.d()) {
-            lq5.j("Recovery phrase is required");
+    public static byte[] secretPhraseToPublicKey(v45 v45Var) {
+        if (v45Var == null || v45Var.d()) {
+            no5.i("Recovery phrase is required");
             return null;
         }
-        byte[] c = c35Var.c();
+        byte[] c = v45Var.c();
         try {
             return nativeSecretPhraseToPublicKey(c);
         } finally {
@@ -1804,8 +1804,8 @@ public class WalletEngine2 implements AutoCloseable {
         wallettransaction.pending = !wallettransaction.preview && isPendingPhase(wallettransaction.phase);
     }
 
-    public static JSONObject signData(c35 c35Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, JSONObject jSONObject, String str2, int i) {
-        JSONObject jSONObject2 = tonConnectCrypto(c35Var, tonconnectsession, str, bArr, new JSONObject().put("signData", jSONObject).put("signDomain", str2).put("timestamp", i));
+    public static JSONObject signData(v45 v45Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, JSONObject jSONObject, String str2, int i) {
+        JSONObject jSONObject2 = tonConnectCrypto(v45Var, tonconnectsession, str, bArr, new JSONObject().put("signData", jSONObject).put("signDomain", str2).put("timestamp", i));
         return new JSONObject().put("signature", jSONObject2.getString("signature")).put("address", jSONObject2.getString("address")).put("timestamp", i).put("domain", str2).put("payload", jSONObject);
     }
 
@@ -1984,11 +1984,11 @@ public class WalletEngine2 implements AutoCloseable {
         return nativeTransactionAddress(str);
     }
 
-    public static JSONObject tonConnectCrypto(c35 c35Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, JSONObject jSONObject) {
+    public static JSONObject tonConnectCrypto(v45 v45Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, JSONObject jSONObject) {
         String str2;
         byte[] bArr2 = null;
-        if (tonconnectsession == null || tonconnectsession.nonce == null || (str2 = tonconnectsession.dapp_client_id) == null || c35Var == null || str == null || bArr == null) {
-            lq5.j("Missing TON Connect crypto parameters");
+        if (tonconnectsession == null || tonconnectsession.nonce == null || (str2 = tonconnectsession.dapp_client_id) == null || v45Var == null || str == null || bArr == null) {
+            no5.i("Missing TON Connect crypto parameters");
             return null;
         }
         jSONObject.put("dappClientId", str2);
@@ -1996,7 +1996,7 @@ public class WalletEngine2 implements AutoCloseable {
         jSONObject.put("clientId", tonconnectsession.client_id);
         jSONObject.put("walletPublicKey", Base64.encodeToString(bArr, 2));
         jSONObject.put("walletAddress", str);
-        byte[] c = c35Var.c();
+        byte[] c = v45Var.c();
         try {
             String jSONObject2 = jSONObject.toString();
             Charset charset = StandardCharsets.UTF_8;
@@ -2010,8 +2010,8 @@ public class WalletEngine2 implements AutoCloseable {
         }
     }
 
-    public synchronized void balance(icc iccVar) {
-        this.worker.execute(new csc(this, iccVar, (byte) 2));
+    public synchronized void balance(kfc kfcVar) {
+        this.worker.execute(new ivc(this, kfcVar, (byte) 2));
     }
 
     @Override // java.lang.AutoCloseable
@@ -2021,65 +2021,65 @@ public class WalletEngine2 implements AutoCloseable {
         }
         this.closed = true;
         this.transport.close();
-        this.worker.execute(new olc(this, (byte) 11));
+        this.worker.execute(new boc(this, (byte) 14));
     }
 
-    public void decryptTransactionComment(c35 c35Var, String str, icc iccVar) {
-        icc iccVar2;
-        if (iccVar == null) {
-            lq5.j("Result callback is required");
+    public void decryptTransactionComment(v45 v45Var, String str, kfc kfcVar) {
+        kfc kfcVar2;
+        if (kfcVar == null) {
+            no5.i("Result callback is required");
             return;
         }
-        if (c35Var == null || c35Var.d()) {
-            hl.c3(new g25(iccVar, (byte) 11));
+        if (v45Var == null || v45Var.d()) {
+            hm.c3(new y35(kfcVar, (byte) 11));
             return;
         }
         if (str == null || str.isEmpty()) {
-            hl.c3(new g25(iccVar, (byte) 12));
+            hm.c3(new y35(kfcVar, (byte) 12));
             return;
         }
         if (this.closed) {
-            hl.c3(new g25(iccVar, (byte) 13));
+            hm.c3(new y35(kfcVar, (byte) 13));
             return;
         }
-        byte[] c = c35Var.c();
+        byte[] c = v45Var.c();
         try {
-            iccVar2 = iccVar;
+            kfcVar2 = kfcVar;
         } catch (RejectedExecutionException unused) {
-            iccVar2 = iccVar;
+            kfcVar2 = kfcVar;
         }
         try {
-            this.worker.execute(new ipc(this, str, c, iccVar2, (byte) 2));
+            this.worker.execute(new msc(this, str, c, kfcVar2, (byte) 2));
         } catch (RejectedExecutionException unused2) {
             Arrays.fill(c, (byte) 0);
-            hl.c3(new g25(iccVar2, (byte) 14));
+            hm.c3(new y35(kfcVar2, (byte) 14));
         }
     }
 
-    public void emulateRotateKey(icc iccVar) {
-        if (iccVar == null) {
-            lq5.j("Result callback is required");
+    public void emulateRotateKey(kfc kfcVar) {
+        if (kfcVar == null) {
+            no5.i("Result callback is required");
         } else {
             if (this.closed) {
-                hl.c3(new g25(iccVar, (byte) 9));
+                hm.c3(new y35(kfcVar, (byte) 9));
                 return;
             }
             try {
-                this.worker.execute(new csc(this, iccVar, (byte) 0));
+                this.worker.execute(new ivc(this, kfcVar, (byte) 0));
             } catch (RejectedExecutionException unused) {
-                hl.c3(new g25(iccVar, (byte) 10));
+                hm.c3(new y35(kfcVar, (byte) 10));
             }
         }
     }
 
-    public Runnable emulateSend(final String str, final long j, String str2, final byte[] bArr, final icc iccVar) {
+    public Runnable emulateSend(final String str, final long j, String str2, final byte[] bArr, final kfc kfcVar) {
         final byte[] bytes = str2 == null ? null : str2.getBytes(StandardCharsets.UTF_8);
         final AtomicBoolean atomicBoolean = new AtomicBoolean();
-        FutureTask futureTask = new FutureTask(new Callable() { // from class: gsc
+        FutureTask futureTask = new FutureTask(new Callable() { // from class: mvc
             @Override // java.util.concurrent.Callable
             public final Object call() {
                 Void lambda$emulateSend$19;
-                lambda$emulateSend$19 = WalletEngine2.this.lambda$emulateSend$19(atomicBoolean, bytes, bArr, str, j, iccVar);
+                lambda$emulateSend$19 = WalletEngine2.this.lambda$emulateSend$19(atomicBoolean, bytes, bArr, str, j, kfcVar);
                 return lambda$emulateSend$19;
             }
         });
@@ -2087,29 +2087,29 @@ public class WalletEngine2 implements AutoCloseable {
         try {
             this.worker.execute(futureTask);
         } catch (RejectedExecutionException unused) {
-            hl.c3(new hsc(atomicBoolean, iccVar, b));
+            hm.c3(new nvc(atomicBoolean, kfcVar, b));
         }
-        return new isc(atomicBoolean, futureTask, b);
+        return new ovc(atomicBoolean, futureTask, b);
     }
 
-    public synchronized Runnable emulateSendNFT(String str, String str2, String str3, icc iccVar) {
+    public synchronized Runnable emulateSendNFT(String str, String str2, String str3, kfc kfcVar) {
         WalletEngine2 walletEngine2;
         try {
             try {
                 AtomicBoolean atomicBoolean = new AtomicBoolean();
                 walletEngine2 = this;
-                FutureTask futureTask = new FutureTask(new p0c(walletEngine2, atomicBoolean, str, str2, str3, iccVar, (byte) 1));
+                FutureTask futureTask = new FutureTask(new q3c(walletEngine2, atomicBoolean, str, str2, str3, kfcVar, (byte) 1));
                 if (walletEngine2.closed) {
-                    hl.c3(new hsc(atomicBoolean, iccVar, (byte) 1));
+                    hm.c3(new nvc(atomicBoolean, kfcVar, (byte) 1));
                 } else {
                     try {
                         walletEngine2.worker.execute(futureTask);
                     } catch (RejectedExecutionException unused) {
-                        hl.c3(new hsc(atomicBoolean, iccVar, (byte) 2));
+                        hm.c3(new nvc(atomicBoolean, kfcVar, (byte) 2));
                     }
                 }
-                isc iscVar = new isc(atomicBoolean, futureTask, (byte) 1);
-                return iscVar;
+                ovc ovcVar = new ovc(atomicBoolean, futureTask, (byte) 1);
+                return ovcVar;
             } catch (Throwable th) {
                 th = th;
                 Throwable th2 = th;
@@ -2123,147 +2123,147 @@ public class WalletEngine2 implements AutoCloseable {
         }
     }
 
-    public void getTransactionByHash(String str, pcc pccVar) {
-        if (pccVar == null) {
-            lq5.j("Result callback is required");
+    public void getTransactionByHash(String str, rfc rfcVar) {
+        if (rfcVar == null) {
+            no5.i("Result callback is required");
             return;
         }
         if (str == null || str.isEmpty() || this.closed) {
-            hl.c3(new jn0(pccVar, (byte) 16));
+            hm.c3(new jo0(rfcVar, (byte) 16));
             return;
         }
         try {
-            this.worker.execute(new fsc(this, str, pccVar));
+            this.worker.execute(new lvc(this, str, rfcVar));
         } catch (RejectedExecutionException unused) {
-            hl.c3(new jn0(pccVar, (byte) 17));
+            hm.c3(new jo0(rfcVar, (byte) 17));
         }
     }
 
-    public void prepareRotateKey(c35 c35Var, String str, final mcc mccVar) {
-        final mcc mccVar2;
-        if (mccVar == null) {
-            lq5.j("Result callback is required");
+    public void prepareRotateKey(v45 v45Var, String str, final ofc ofcVar) {
+        final ofc ofcVar2;
+        if (ofcVar == null) {
+            no5.i("Result callback is required");
             return;
         }
         final byte b = 0;
         if (this.closed) {
-            hl.c3(new Runnable() { // from class: esc
+            hm.c3(new Runnable() { // from class: kvc
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b2 = b;
-                    mcc mccVar3 = mccVar;
+                    ofc ofcVar3 = ofcVar;
                     switch (b2) {
                         case 0:
-                            mccVar3.a(null, null, null, "NO_WALLET_ENGINE");
+                            ofcVar3.a(null, null, null, "NO_WALLET_ENGINE");
                             break;
                         case 1:
-                            mccVar3.a(null, null, null, "Recovery phrase is required");
+                            ofcVar3.a(null, null, null, "Recovery phrase is required");
                             break;
                         default:
-                            mccVar3.a(null, null, null, "NO_WALLET_ENGINE");
+                            ofcVar3.a(null, null, null, "NO_WALLET_ENGINE");
                             break;
                     }
                 }
             });
             return;
         }
-        if (c35Var == null || c35Var.d()) {
+        if (v45Var == null || v45Var.d()) {
             final byte b2 = 1;
-            hl.c3(new Runnable() { // from class: esc
+            hm.c3(new Runnable() { // from class: kvc
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b22 = b2;
-                    mcc mccVar3 = mccVar;
+                    ofc ofcVar3 = ofcVar;
                     switch (b22) {
                         case 0:
-                            mccVar3.a(null, null, null, "NO_WALLET_ENGINE");
+                            ofcVar3.a(null, null, null, "NO_WALLET_ENGINE");
                             break;
                         case 1:
-                            mccVar3.a(null, null, null, "Recovery phrase is required");
+                            ofcVar3.a(null, null, null, "Recovery phrase is required");
                             break;
                         default:
-                            mccVar3.a(null, null, null, "NO_WALLET_ENGINE");
+                            ofcVar3.a(null, null, null, "NO_WALLET_ENGINE");
                             break;
                     }
                 }
             });
             return;
         }
-        byte[] c = c35Var.c();
+        byte[] c = v45Var.c();
         try {
-            mccVar2 = mccVar;
+            ofcVar2 = ofcVar;
             try {
-                this.worker.execute(new ipc(this, c, str, mccVar2, (byte) 3));
+                this.worker.execute(new msc(this, c, str, ofcVar2, (byte) 3));
             } catch (RejectedExecutionException unused) {
                 Arrays.fill(c, (byte) 0);
                 final byte b3 = 2;
-                hl.c3(new Runnable() { // from class: esc
+                hm.c3(new Runnable() { // from class: kvc
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b22 = b3;
-                        mcc mccVar3 = mccVar2;
+                        ofc ofcVar3 = ofcVar2;
                         switch (b22) {
                             case 0:
-                                mccVar3.a(null, null, null, "NO_WALLET_ENGINE");
+                                ofcVar3.a(null, null, null, "NO_WALLET_ENGINE");
                                 break;
                             case 1:
-                                mccVar3.a(null, null, null, "Recovery phrase is required");
+                                ofcVar3.a(null, null, null, "Recovery phrase is required");
                                 break;
                             default:
-                                mccVar3.a(null, null, null, "NO_WALLET_ENGINE");
+                                ofcVar3.a(null, null, null, "NO_WALLET_ENGINE");
                                 break;
                         }
                     }
                 });
             }
         } catch (RejectedExecutionException unused2) {
-            mccVar2 = mccVar;
+            ofcVar2 = ofcVar;
         }
     }
 
-    public void prepareSend(c35 c35Var, String str, long j, String str2, byte[] bArr, String str3, final kcc kccVar) {
-        if (kccVar == null) {
-            lq5.j("Result callback is required");
+    public void prepareSend(v45 v45Var, String str, long j, String str2, byte[] bArr, String str3, final mfc mfcVar) {
+        if (mfcVar == null) {
+            no5.i("Result callback is required");
             return;
         }
         if (this.closed) {
             final byte b = 1;
-            hl.c3(new Runnable() { // from class: asc
+            hm.c3(new Runnable() { // from class: gvc
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b2 = b;
-                    kcc kccVar2 = kccVar;
+                    mfc mfcVar2 = mfcVar;
                     switch (b2) {
                         case 0:
-                            kccVar2.a(null, null, "NO_WALLET_ENGINE");
+                            mfcVar2.a(null, null, "NO_WALLET_ENGINE");
                             break;
                         case 1:
-                            kccVar2.a(null, null, "NO_WALLET_ENGINE");
+                            mfcVar2.a(null, null, "NO_WALLET_ENGINE");
                             break;
                         default:
-                            kccVar2.a(null, null, "Recovery phrase is required");
+                            mfcVar2.a(null, null, "Recovery phrase is required");
                             break;
                     }
                 }
             });
             return;
         }
-        if (c35Var == null || c35Var.d()) {
+        if (v45Var == null || v45Var.d()) {
             final byte b2 = 2;
-            hl.c3(new Runnable() { // from class: asc
+            hm.c3(new Runnable() { // from class: gvc
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b22 = b2;
-                    kcc kccVar2 = kccVar;
+                    mfc mfcVar2 = mfcVar;
                     switch (b22) {
                         case 0:
-                            kccVar2.a(null, null, "NO_WALLET_ENGINE");
+                            mfcVar2.a(null, null, "NO_WALLET_ENGINE");
                             break;
                         case 1:
-                            kccVar2.a(null, null, "NO_WALLET_ENGINE");
+                            mfcVar2.a(null, null, "NO_WALLET_ENGINE");
                             break;
                         default:
-                            kccVar2.a(null, null, "Recovery phrase is required");
+                            mfcVar2.a(null, null, "Recovery phrase is required");
                             break;
                     }
                 }
@@ -2271,26 +2271,26 @@ public class WalletEngine2 implements AutoCloseable {
             return;
         }
         byte[] bArr2 = bArr == null ? null : (byte[]) bArr.clone();
-        byte[] c = c35Var.c();
+        byte[] c = v45Var.c();
         try {
-            this.worker.execute(new eh3(this, c, str, j, str2 != null ? str2.getBytes(StandardCharsets.UTF_8) : null, bArr2, str3, kccVar, (byte) 4));
+            this.worker.execute(new mi3(this, c, str, j, str2 != null ? str2.getBytes(StandardCharsets.UTF_8) : null, bArr2, str3, mfcVar, (byte) 4));
         } catch (RejectedExecutionException unused) {
             final byte b3 = 0;
             Arrays.fill(c, (byte) 0);
-            hl.c3(new Runnable() { // from class: asc
+            hm.c3(new Runnable() { // from class: gvc
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b22 = b3;
-                    kcc kccVar2 = kccVar;
+                    mfc mfcVar2 = mfcVar;
                     switch (b22) {
                         case 0:
-                            kccVar2.a(null, null, "NO_WALLET_ENGINE");
+                            mfcVar2.a(null, null, "NO_WALLET_ENGINE");
                             break;
                         case 1:
-                            kccVar2.a(null, null, "NO_WALLET_ENGINE");
+                            mfcVar2.a(null, null, "NO_WALLET_ENGINE");
                             break;
                         default:
-                            kccVar2.a(null, null, "Recovery phrase is required");
+                            mfcVar2.a(null, null, "Recovery phrase is required");
                             break;
                     }
                 }
@@ -2298,28 +2298,28 @@ public class WalletEngine2 implements AutoCloseable {
         }
     }
 
-    public synchronized void prepareSendNFT(c35 c35Var, String str, String str2, String str3, icc iccVar) {
+    public synchronized void prepareSendNFT(v45 v45Var, String str, String str2, String str3, kfc kfcVar) {
         WalletEngine2 walletEngine2;
-        icc iccVar2;
+        kfc kfcVar2;
         try {
             try {
-                if (this.closed || c35Var == null || c35Var.d()) {
-                    hl.c3(new csc(this, iccVar, (byte) 1));
+                if (this.closed || v45Var == null || v45Var.d()) {
+                    hm.c3(new ivc(this, kfcVar, (byte) 1));
                     return;
                 }
-                byte[] c = c35Var.c();
+                byte[] c = v45Var.c();
                 try {
                     walletEngine2 = this;
-                    iccVar2 = iccVar;
+                    kfcVar2 = kfcVar;
                     try {
-                        this.worker.execute(new esa(walletEngine2, str, str2, str3, c, iccVar2, (byte) 11));
+                        this.worker.execute(new zua(walletEngine2, str, str2, str3, c, kfcVar2, (byte) 11));
                     } catch (RejectedExecutionException unused) {
                         Arrays.fill(c, (byte) 0);
-                        hl.c3(new g25(iccVar2, (byte) 15));
+                        hm.c3(new y35(kfcVar2, (byte) 15));
                     }
                 } catch (RejectedExecutionException unused2) {
                     walletEngine2 = this;
-                    iccVar2 = iccVar;
+                    kfcVar2 = kfcVar;
                 }
             } catch (Throwable th) {
                 th = th;
@@ -2330,67 +2330,67 @@ public class WalletEngine2 implements AutoCloseable {
         }
     }
 
-    public void prepareTonConnectTransfer(c35 c35Var, z45 z45Var, String str, icc iccVar) {
-        icc iccVar2;
-        byte[] c = c35Var.c();
+    public void prepareTonConnectTransfer(v45 v45Var, r65 r65Var, String str, kfc kfcVar) {
+        kfc kfcVar2;
+        byte[] c = v45Var.c();
         try {
-            iccVar2 = iccVar;
+            kfcVar2 = kfcVar;
         } catch (RejectedExecutionException e) {
             e = e;
-            iccVar2 = iccVar;
+            kfcVar2 = kfcVar;
         }
         try {
-            this.worker.execute(new bsc(this, c, z45Var, str, iccVar2, (byte) 1));
+            this.worker.execute(new hvc(this, c, r65Var, str, kfcVar2, (byte) 1));
         } catch (RejectedExecutionException e2) {
             e = e2;
             RejectedExecutionException rejectedExecutionException = e;
             Arrays.fill(c, (byte) 0);
-            hl.c3(new f3c(iccVar2, a55.h("schedule transaction signing", rejectedExecutionException), (byte) 2));
+            hm.c3(new g6c(kfcVar2, s65.h("schedule transaction signing", rejectedExecutionException), (byte) 2));
         }
     }
 
-    public void prepareTonConnectTransferPair(c35 c35Var, z45 z45Var, z45 z45Var2, String str, icc iccVar) {
-        icc iccVar2;
-        byte[] c = c35Var.c();
+    public void prepareTonConnectTransferPair(v45 v45Var, r65 r65Var, r65 r65Var2, String str, kfc kfcVar) {
+        kfc kfcVar2;
+        byte[] c = v45Var.c();
         try {
-            iccVar2 = iccVar;
+            kfcVar2 = kfcVar;
         } catch (RejectedExecutionException e) {
             e = e;
-            iccVar2 = iccVar;
+            kfcVar2 = kfcVar;
         }
         try {
-            this.worker.execute(new esa(this, c, z45Var, str, z45Var2, iccVar2, (byte) 10));
+            this.worker.execute(new zua(this, c, r65Var, str, r65Var2, kfcVar2, (byte) 10));
         } catch (RejectedExecutionException e2) {
             e = e2;
             RejectedExecutionException rejectedExecutionException = e;
             Arrays.fill(c, (byte) 0);
-            hl.c3(new f3c(iccVar2, a55.h("schedule transaction signing", rejectedExecutionException), (byte) 1));
+            hm.c3(new g6c(kfcVar2, s65.h("schedule transaction signing", rejectedExecutionException), (byte) 1));
         }
     }
 
-    public void previewSignMessage(z45 z45Var, pcc pccVar) {
+    public void previewSignMessage(r65 r65Var, rfc rfcVar) {
         try {
-            this.worker.execute(new b6c(this, z45Var, pccVar, (byte) 23));
+            this.worker.execute(new c9c(this, r65Var, rfcVar, (byte) 23));
         } catch (RejectedExecutionException unused) {
-            hl.c3(new jn0(pccVar, (byte) 15));
+            hm.c3(new jo0(rfcVar, (byte) 15));
         }
     }
 
-    public void previewTonConnect(z45 z45Var, icc iccVar) {
+    public void previewTonConnect(r65 r65Var, kfc kfcVar) {
         try {
-            this.worker.execute(new b6c(this, z45Var, iccVar, (byte) 26));
+            this.worker.execute(new c9c(this, r65Var, kfcVar, (byte) 26));
         } catch (RejectedExecutionException e) {
-            hl.c3(new f3c(iccVar, a55.h("schedule transaction preview", e), (byte) 3));
+            hm.c3(new g6c(kfcVar, s65.h("schedule transaction preview", e), (byte) 3));
         }
     }
 
-    public void rotateKey(c35 c35Var, icc iccVar, icc iccVar2) {
-        RotationCallbacks rotationCallbacks = new RotationCallbacks(iccVar2, iccVar);
-        if (c35Var == null || c35Var.d() || iccVar == null) {
+    public void rotateKey(v45 v45Var, kfc kfcVar, kfc kfcVar2) {
+        RotationCallbacks rotationCallbacks = new RotationCallbacks(kfcVar2, kfcVar);
+        if (v45Var == null || v45Var.d() || kfcVar == null) {
             rotationCallbacks.failed("Current recovery phrase and replacement callback are required");
             return;
         }
-        byte[] c = c35Var.c();
+        byte[] c = v45Var.c();
         try {
             this.worker.execute(new d(this, rotationCallbacks, c, UUID.randomUUID().toString(), (byte) 1));
         } catch (RejectedExecutionException unused) {
@@ -2399,27 +2399,27 @@ public class WalletEngine2 implements AutoCloseable {
         }
     }
 
-    public void signMessage(c35 c35Var, z45 z45Var, String str, icc iccVar) {
-        icc iccVar2;
-        byte[] c = c35Var.c();
+    public void signMessage(v45 v45Var, r65 r65Var, String str, kfc kfcVar) {
+        kfc kfcVar2;
+        byte[] c = v45Var.c();
         try {
-            iccVar2 = iccVar;
+            kfcVar2 = kfcVar;
         } catch (RejectedExecutionException unused) {
-            iccVar2 = iccVar;
+            kfcVar2 = kfcVar;
         }
         try {
-            this.worker.execute(new bsc(this, c, z45Var, str, iccVar2, (byte) 0));
+            this.worker.execute(new hvc(this, c, r65Var, str, kfcVar2, (byte) 0));
         } catch (RejectedExecutionException unused2) {
             Arrays.fill(c, (byte) 0);
-            hl.c3(new g25(iccVar2, (byte) 8));
+            hm.c3(new y35(kfcVar2, (byte) 8));
         }
     }
 
-    public synchronized Runnable emulateSendNFT(String str, String str2, icc iccVar) {
-        return emulateSendNFT(str, str2, null, iccVar);
+    public synchronized Runnable emulateSendNFT(String str, String str2, kfc kfcVar) {
+        return emulateSendNFT(str, str2, null, kfcVar);
     }
 
-    public synchronized void prepareSendNFT(c35 c35Var, String str, String str2, icc iccVar) {
-        prepareSendNFT(c35Var, str, str2, null, iccVar);
+    public synchronized void prepareSendNFT(v45 v45Var, String str, String str2, kfc kfcVar) {
+        prepareSendNFT(v45Var, str, str2, null, kfcVar);
     }
 }

@@ -1,308 +1,278 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.os.Looper;
-import android.util.SparseArray;
-import android.view.Choreographer;
-import android.view.View;
-import java.lang.reflect.Field;
-import java.util.Iterator;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class jh2 implements Choreographer.FrameCallback {
-    public static final long[] r;
-    public static jh2 s;
-    public final Choreographer a;
-    public final SparseArray b;
-    public final r89 c;
-    public final r89 d;
-    public final r89 e;
-    public long f;
-    public long h;
-    public int n;
+public final class jh2 extends nz0 {
+    public static final int f2 = -2;
+    public final TL_account.TL_connectedBot S1;
+    public final TLRPC.User T1;
+    public final u51 U1;
+    public final LinearLayout V1;
+    public final FrameLayout W1;
+    public final c61 X1;
+    public final c61 Y1;
+    public ncc Z1;
+    public boolean a2;
+    public Boolean b2;
+    public int c2;
+    public int d2;
+    public int e2;
 
-    static {
-        int i;
-        boolean z;
-        int i2 = 60;
-        long[] jArr = new long[60];
-        int i3 = 0;
-        while (i3 < i2) {
-            int i4 = i3 + 1;
-            int i5 = 2;
-            int i6 = 1;
-            for (int i7 = 2; i7 <= i2; i7++) {
-                if (i2 % i7 == 0 && Math.abs(i7 - i4) < Math.abs(i6 - i4)) {
-                    i6 = i7;
-                }
-            }
-            int i8 = i2 / i6;
-            long j = 0;
-            for (int i9 = 0; i9 < i2; i9 += i8) {
-                j |= 1 << i9;
-            }
-            int i10 = i4 - i6;
-            int abs = Math.abs(i10);
-            int i11 = 0;
-            while (i11 < abs) {
-                int i12 = (((i11 << 1) + 1) * 60) / (abs << 1);
-                int i13 = 0;
-                while (true) {
-                    i = i2;
-                    if (i13 < i2) {
-                        int i14 = 0;
-                        while (i14 < i5) {
-                            int i15 = ((i12 + (i14 == 0 ? i13 : -i13)) + 60) % 60;
-                            long j2 = 1 << i15;
-                            long j3 = j & j2;
-                            if (i10 > 0) {
-                                if (j3 == 0 && (i8 % 2 != 0 || i15 % 2 != 0)) {
-                                    j |= j2;
-                                    z = true;
+    public jh2(Activity activity, TL_account.TL_connectedBot tL_connectedBot, rg7 rg7Var, wqb wqbVar) {
+        super(2, wqbVar, (Context) activity, false);
+        this.S1 = tL_connectedBot;
+        TLRPC.User Y1 = ye7.t1(this.a).Y1(Long.valueOf(tL_connectedBot.bot_id));
+        this.T1 = Y1;
+        this.E1 = hm.L(36.0f);
+        this.u1 = 0.15f;
+        u51 u51Var = new u51(activity, this.a, new rd2(this, (byte) 4), wqbVar);
+        this.U1 = u51Var;
+        TL_account.TL_businessBotRecipients tL_businessBotRecipients = tL_connectedBot.recipients;
+        this.a2 = tL_businessBotRecipients.exclude_selected;
+        u51Var.i(tL_businessBotRecipients);
+        LinearLayout linearLayout = new LinearLayout(activity);
+        this.V1 = linearLayout;
+        linearLayout.setOrientation(1);
+        rc0 rc0Var = new rc0((wqb) null);
+        df0 df0Var = new df0(activity);
+        df0Var.setRoundRadius(hm.L(40.0f));
+        rc0Var.q(Y1);
+        df0Var.g(Y1, rc0Var);
+        linearLayout.addView(df0Var, dve.t(80, 80, 1, 0, 0, 0, 0));
+        TextView textView = new TextView(activity);
+        textView.setTextSize(1, 20.0f);
+        asb.X(textView, brb.G6, wqbVar);
+        textView.setGravity(17);
+        textView.setTypeface(hm.o());
+        textView.setText(nec.r(Y1));
+        linearLayout.addView(textView, dve.s(-1, -2, 1, 32.0f, 15.66f, 32.0f, 3.66f));
+        this.o1.setTitle(nec.r(Y1));
+        TextView textView2 = new TextView(activity);
+        textView2.setTextSize(1, 14.0f);
+        asb.X(textView2, brb.y6, wqbVar);
+        mk9.q(textView2, 17, null, 2131745256);
+        linearLayout.addView(textView2, dve.s(-1, -2, 1, 32.0f, 0.0f, 32.0f, 3.66f));
+        String p = nec.p(Y1);
+        if (!TextUtils.isEmpty(p)) {
+            TextView textView3 = new TextView(activity);
+            textView3.setTextSize(1, 14.0f);
+            asb.X(textView3, brb.Xc, wqbVar);
+            textView3.setText("@" + p);
+            textView3.setGravity(17);
+            linearLayout.addView(textView3, dve.t(-1, -2, 1, 32, 0, 32, 18));
+        }
+        int i = brb.a7;
+        t0(brb.v0(i, this.J0));
+        L(i);
+        this.c2 = this.H0;
+        u99 u99Var = this.n1;
+        int i2 = this.u0;
+        u99Var.setPadding(i2, 0, i2, hm.L(72.0f));
+        this.n1.t1();
+        this.n1.setOnItemClickListener(new u(this, (byte) 14));
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.W1 = frameLayout;
+        frameLayout.setPadding(hm.L(12.0f), hm.L(6.0f), hm.L(12.0f), hm.L(12.0f));
+        frameLayout.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{brb.p1(0.0f, brb.v0(i, this.J0)), brb.v0(i, this.J0), brb.v0(i, this.J0)}));
+        c61 c61Var = new c61(wqbVar, activity, true);
+        c61Var.setRoundRadius(24);
+        this.X1 = c61Var;
+        int v0 = brb.v0(brb.nk, this.J0);
+        this.e2 = v0;
+        c61Var.setColor(v0);
+        c61Var.setText(nd6.M0(2131743826, null));
+        c61Var.setOnClickListener(new c0(this, tL_connectedBot, rg7Var, (byte) 23));
+        frameLayout.addView(c61Var, dve.d(-1, 48.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
+        c61 c61Var2 = new c61(wqbVar, activity, true);
+        c61Var2.setRoundRadius(24);
+        this.Y1 = c61Var2;
+        c61Var2.setText(nd6.M0(2131752734, null));
+        c61Var2.setOnClickListener(new tc1((Object) this, (Object) tL_connectedBot, (byte) 21));
+        frameLayout.addView(c61Var2, dve.d(-1, 48.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
+        Z0(false);
+        FrameLayout.LayoutParams e = dve.e(-1, -2, 80);
+        int i3 = e.leftMargin;
+        int i4 = this.u0;
+        e.leftMargin = i3 + i4;
+        e.rightMargin += i4;
+        this.b.addView(frameLayout, e);
+        hd3 hd3Var = new hd3();
+        hd3Var.m = false;
+        hd3Var.C = false;
+        hd3Var.o(r53.h);
+        hd3Var.n(350L);
+        this.n1.setItemAnimator(hd3Var);
+        ncc nccVar = this.Z1;
+        if (nccVar != null) {
+            nccVar.O(false);
+        }
+    }
+
+    @Override // nz0, my0
+    public final boolean D() {
+        u51 u51Var = this.U1;
+        if (u51Var != null) {
+            u51Var.g();
+        }
+        return false;
+    }
+
+    @Override // my0
+    public final boolean E() {
+        u51 u51Var = this.U1;
+        if (u51Var == null || !u51Var.g()) {
+            return this.d0;
+        }
+        return false;
+    }
+
+    @Override // nz0
+    public final t99 H0(u99 u99Var) {
+        ncc nccVar = new ncc(u99Var, getContext(), this.a, 0, true, new q92(this, (byte) 4), this.J0);
+        this.Z1 = nccVar;
+        nccVar.r = false;
+        return nccVar;
+    }
+
+    @Override // nz0
+    public final CharSequence K0() {
+        return null;
+    }
+
+    @Override // nz0
+    public final void M0(float f) {
+        yoa titleTextView = this.o1.getTitleTextView();
+        if (titleTextView != null) {
+            titleTextView.setAlpha(f);
+        }
+    }
+
+    public final void Z0(boolean z) {
+        final byte b = 1;
+        u51 u51Var = this.U1;
+        final boolean z2 = u51Var != null && u51Var.g();
+        Boolean bool = this.b2;
+        if (bool == null || bool.booleanValue() != z2) {
+            this.b2 = Boolean.valueOf(z2);
+            c61 c61Var = this.Y1;
+            c61 c61Var2 = this.X1;
+            if (z) {
+                c61Var.setVisibility(0);
+                ViewPropertyAnimator duration = c61Var.animate().alpha(z2 ? 1.0f : 0.0f).scaleX(z2 ? 1.0f : 0.8f).scaleY(z2 ? 1.0f : 0.8f).setDuration(320L);
+                r53 r53Var = r53.h;
+                duration.setInterpolator(r53Var).withEndAction(new Runnable(this) { // from class: ih2
+                    public final /* synthetic */ jh2 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b2 = r3;
+                        boolean z3 = z2;
+                        jh2 jh2Var = this.b;
+                        switch (b2) {
+                            case 0:
+                                if (!z3) {
+                                    jh2Var.Y1.setVisibility(8);
                                     break;
                                 }
-                                i14++;
-                                i5 = 2;
-                            } else if (j3 != 0) {
-                                j &= ~j2;
-                                z = true;
                                 break;
-                            } else {
-                                i14++;
-                                i5 = 2;
-                            }
-                        }
-                        z = false;
-                        if (!z) {
-                            i13++;
-                            i2 = i;
-                            i5 = 2;
-                        }
-                    }
-                }
-                i11++;
-                i2 = i;
-                i5 = 2;
-            }
-            jArr[i3] = j;
-            i3 = i4;
-        }
-        r = jArr;
-    }
-
-    public jh2() {
-        Choreographer choreographer = Choreographer.getInstance();
-        this.a = choreographer;
-        this.b = new SparseArray();
-        this.c = new r89(0, false);
-        this.d = new r89(0, false);
-        this.e = new r89(0, false);
-        choreographer.postFrameCallback(this);
-    }
-
-    public static void c() {
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            return;
-        }
-        grb.i("Choreographer60FpsContent must be used on the main thread");
-    }
-
-    public static jh2 d() {
-        c();
-        jh2 jh2Var = s;
-        if (jh2Var != null) {
-            return jh2Var;
-        }
-        jh2 jh2Var2 = new jh2();
-        s = jh2Var2;
-        return jh2Var2;
-    }
-
-    public final void a(int i, Runnable runnable) {
-        c();
-        if (runnable == null) {
-            return;
-        }
-        int max = Math.max(1, Math.min(i, 60));
-        g(runnable);
-        e(max).c.add(runnable);
-    }
-
-    public final void b(km kmVar, int i) {
-        c();
-        int max = Math.max(1, Math.min(i, 60));
-        f(kmVar);
-        e(max).b.add(kmVar);
-    }
-
-    @Override // android.view.Choreographer.FrameCallback
-    public final void doFrame(long j) {
-        long j2 = this.h;
-        long j3 = 0;
-        if (j2 == 0) {
-            this.h = j;
-        } else {
-            long j4 = (j - j2) + this.f;
-            this.f = j4;
-            this.h = j;
-            if (j4 >= 16666666) {
-                this.f = j4 % 16666666;
-                r89 r89Var = this.d;
-                r89 r89Var2 = this.c;
-                r89 r89Var3 = this.e;
-                SparseArray sparseArray = this.b;
-                long j5 = 1 << this.n;
-                int i = 0;
-                while (i < sparseArray.size()) {
-                    ih2 ih2Var = (ih2) sparseArray.valueAt(i);
-                    if ((ih2Var.a & j5) != j3) {
-                        r89 r89Var4 = ih2Var.d;
-                        if (r89Var4 != null) {
-                            ih2Var.d = null;
-                            Iterator it = r89Var4.iterator();
-                            while (it.hasNext()) {
-                                ((Runnable) it.next()).run();
-                            }
-                        }
-                        Iterator it2 = ih2Var.b.iterator();
-                        while (it2.hasNext()) {
-                            km kmVar = (km) it2.next();
-                            switch (kmVar.a) {
-                                case 0:
-                                    lm lmVar = (lm) kmVar.b;
-                                    int i2 = lmVar.R0 + 1;
-                                    lmVar.R0 = i2;
-                                    if (i2 > 10) {
-                                        lmVar.S0 = true;
-                                    }
-                                    lmVar.i();
-                                    if (!lmVar.V0) {
-                                        break;
-                                    } else {
-                                        lmVar.U0 = true;
-                                        lmVar.t();
-                                        break;
-                                    }
-                                case 1:
-                                    EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) kmVar.b;
-                                    Field field = EditTextBoldCursor.F1;
-                                    editTextBoldCursor.invalidate();
+                            default:
+                                if (z3) {
+                                    jh2Var.X1.setVisibility(8);
                                     break;
-                                default:
-                                    b29 b29Var = (b29) kmVar.b;
-                                    int i3 = b29Var.L0 + 1;
-                                    b29Var.L0 = i3;
-                                    if (i3 > 10) {
-                                        b29Var.M0 = true;
-                                    }
-                                    b29Var.h();
-                                    if (!b29Var.P0) {
-                                        break;
-                                    } else {
-                                        b29Var.O0 = true;
-                                        b29Var.s();
-                                        break;
-                                    }
-                            }
-                        }
-                        Iterator it3 = ih2Var.c.iterator();
-                        while (it3.hasNext()) {
-                            ((Runnable) it3.next()).run();
+                                }
+                                break;
                         }
                     }
-                    i++;
-                    j3 = 0;
-                }
-                Iterator it4 = r89Var3.iterator();
-                while (it4.hasNext()) {
-                    ((View) it4.next()).invalidate();
-                }
-                Iterator it5 = r89Var2.iterator();
-                while (it5.hasNext()) {
-                    ((Drawable) it5.next()).invalidateSelf();
-                }
-                r89Var3.clear();
-                r89Var2.clear();
-                if (this.n % 2 == 0) {
-                    Iterator it6 = r89Var.iterator();
-                    while (it6.hasNext()) {
-                        ((Drawable) it6.next()).invalidateSelf();
+                }).start();
+                c61Var2.setVisibility(0);
+                c61Var2.animate().alpha(z2 ? 0.0f : 1.0f).scaleX(!z2 ? 1.0f : 0.8f).scaleY(z2 ? 0.8f : 1.0f).setDuration(320L).setInterpolator(r53Var).withEndAction(new Runnable(this) { // from class: ih2
+                    public final /* synthetic */ jh2 b;
+
+                    {
+                        this.b = this;
                     }
-                    r89Var.clear();
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b2 = b;
+                        boolean z3 = z2;
+                        jh2 jh2Var = this.b;
+                        switch (b2) {
+                            case 0:
+                                if (!z3) {
+                                    jh2Var.Y1.setVisibility(8);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (z3) {
+                                    jh2Var.X1.setVisibility(8);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                }).start();
+                return;
+            }
+            c61Var.setVisibility(z2 ? 0 : 8);
+            c61Var.animate().cancel();
+            c61Var.setAlpha(z2 ? 1.0f : 0.0f);
+            c61Var.setScaleX(z2 ? 1.0f : 0.8f);
+            c61Var.setScaleY(z2 ? 1.0f : 0.8f);
+            c61Var2.setVisibility(z2 ? (byte) 8 : (byte) 0);
+            c61Var2.animate().cancel();
+            c61Var2.setAlpha(z2 ? 0.0f : 1.0f);
+            c61Var2.setScaleX(!z2 ? 1.0f : 0.8f);
+            c61Var2.setScaleY(z2 ? 0.8f : 1.0f);
+        }
+    }
+
+    @Override // my0
+    public final void q0() {
+        int i;
+        try {
+            super.q0();
+            int i2 = brb.a7;
+            int v0 = brb.v0(i2, this.J0);
+            if (v0 != this.d2) {
+                this.d2 = v0;
+                t0(v0);
+                FrameLayout frameLayout = this.W1;
+                if (frameLayout != null) {
+                    frameLayout.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{brb.p1(0.0f, v0), v0, v0}));
                 }
-                int i4 = this.n + 1;
-                this.n = i4;
-                if (i4 == 60) {
-                    this.n = 0;
-                }
             }
-        }
-        this.a.postFrameCallback(this);
-    }
-
-    public final ih2 e(int i) {
-        int max = Math.max(1, Math.min(i, 60));
-        SparseArray sparseArray = this.b;
-        ih2 ih2Var = (ih2) sparseArray.get(max);
-        if (ih2Var != null) {
-            return ih2Var;
-        }
-        ih2 ih2Var2 = new ih2(r[max - 1]);
-        sparseArray.put(max, ih2Var2);
-        return ih2Var2;
-    }
-
-    public final void f(km kmVar) {
-        c();
-        if (kmVar == null) {
-            return;
-        }
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.b;
-            if (i >= sparseArray.size() || ((ih2) sparseArray.valueAt(i)).b.remove(kmVar)) {
-                return;
-            } else {
-                i++;
+            int v02 = brb.v0(brb.nk, this.J0);
+            c61 c61Var = this.X1;
+            if (c61Var != null && v02 != this.e2) {
+                this.e2 = v02;
+                c61Var.setColor(v02);
             }
-        }
-    }
-
-    public final void g(Runnable runnable) {
-        c();
-        if (runnable == null) {
-            return;
-        }
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.b;
-            if (i >= sparseArray.size() || ((ih2) sparseArray.valueAt(i)).c.remove(runnable)) {
-                return;
-            } else {
-                i++;
-            }
-        }
-    }
-
-    public final void h(Runnable runnable) {
-        c();
-        if (runnable == null) {
-            return;
-        }
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.b;
-            if (i >= sparseArray.size()) {
+            int v03 = brb.v0(i2, this.J0);
+            if (this.G0 >= 0 || (i = this.H0) != this.c2 || v03 == i) {
                 return;
             }
-            r89 r89Var = ((ih2) sparseArray.valueAt(i)).d;
-            if (r89Var != null && r89Var.remove(runnable)) {
-                return;
-            } else {
-                i++;
-            }
+            this.H0 = v03;
+            this.c2 = v03;
+            y0(v03);
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
     }
 }

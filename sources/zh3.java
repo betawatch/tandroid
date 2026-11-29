@@ -1,39 +1,30 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.FragmentContextView;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class zh3 extends FragmentContextView {
-    public final /* synthetic */ byte X0;
-    public final /* synthetic */ uj3 Y0;
+public final /* synthetic */ class zh3 implements hh7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bl3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zh3(uj3 uj3Var, Context context, uj3 uj3Var2, byte b) {
-        super(context, uj3Var2, true);
-        this.X0 = b;
-        switch (b) {
-            case 1:
-                this.Y0 = uj3Var;
-                super(context, uj3Var2, false);
-                break;
-            default:
-                this.Y0 = uj3Var;
-                break;
-        }
+    public /* synthetic */ zh3(bl3 bl3Var, byte b) {
+        this.a = b;
+        this.b = bl3Var;
     }
 
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        byte b = this.X0;
-        uj3 uj3Var = this.Y0;
+    @Override // hh7
+    public final void a(int i) {
+        byte b = this.a;
+        bl3 bl3Var = this.b;
         switch (b) {
             case 0:
-                uj3Var.L1.j(uj3Var.I1, i == 0, true);
+                bl3Var.W1 = i != 0;
+                ye7.g1().edit().putBoolean("askAboutContacts", bl3Var.W1).apply();
+                bl3Var.C2(false);
                 break;
             default:
-                uj3Var.L1.j(uj3Var.K1, i == 0, true);
+                bl3Var.W1 = i != 0;
+                ye7.g1().edit().putBoolean("askAboutContacts", bl3Var.W1).commit();
+                bl3Var.C2(false);
                 break;
         }
     }

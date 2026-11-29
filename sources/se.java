@@ -1,130 +1,50 @@
 // default package
 
-import android.appwidget.AppWidgetManager;
-import android.graphics.Bitmap;
+import android.os.Bundle;
 import android.view.View;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class se implements Runnable {
+public final /* synthetic */ class se implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ e c;
+    public final /* synthetic */ AlertDialog$Builder d;
 
-    public /* synthetic */ se(ArrayList arrayList, byte b) {
+    public /* synthetic */ se(TLRPC.User user, e eVar, AlertDialog$Builder alertDialog$Builder, byte b) {
         this.a = b;
-        this.b = arrayList;
+        this.b = user;
+        this.c = eVar;
+        this.d = alertDialog$Builder;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        e Q;
-        uo3 uo3Var;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        byte b2 = 1;
-        int i = 0;
-        ArrayList arrayList = this.b;
+        AlertDialog$Builder alertDialog$Builder = this.d;
+        e eVar = this.c;
+        TLRPC.User user = this.b;
         switch (b) {
             case 0:
-                if (arrayList == null || (Q = LaunchActivity.Q()) == null) {
-                    return;
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", user.id);
+                if (eVar.getMessagesController().C(bundle, eVar, null, null)) {
+                    eVar.presentFragment(new ProfileActivity(bundle, null));
                 }
-                bg0 bg0Var = new bg0();
-                bg0Var.a = true;
-                Q.showAsSheet(new PrivacyControlActivity(11, false), bg0Var);
-                return;
-            case 1:
+                alertDialog$Builder.a.M0.run();
                 break;
-            case 2:
-                Utilities.e.c(new se(arrayList, b2));
-                return;
-            case 3:
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((Bitmap) obj).recycle();
-                }
-                return;
-            case 4:
-                vo3 vo3Var = vo3.k;
-                vo3Var.getClass();
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    Runnable runnable = (Runnable) arrayList.get(i2);
-                    if (runnable != null) {
-                        if (!vo3Var.c.isEmpty() && (vo3Var.g / 2 <= vo3Var.c.size() || (vo3Var.a.isEmpty() && vo3Var.e >= vo3Var.d))) {
-                            uo3Var = (uo3) vo3Var.c.remove(0);
-                        } else if (vo3Var.a.isEmpty()) {
-                            uo3Var = new uo3("DispatchQueuePoolThreadSafety_" + vo3Var.f + "_" + Utilities.b.nextInt(), true);
-                            uo3Var.setPriority(10);
-                            vo3Var.e = vo3Var.e + 1;
-                        } else {
-                            uo3Var = (uo3) vo3Var.a.remove(0);
-                        }
-                        if (!vo3Var.h) {
-                            Utilities.e.d(vo3Var.i, 30000L);
-                            vo3Var.h = true;
-                        }
-                        vo3Var.g++;
-                        vo3Var.c.add(uo3Var);
-                        vo3Var.b.put(uo3Var.index, vo3Var.b.get(uo3Var.index, 0) + 1);
-                        if (ri5.b) {
-                            uo3Var.setPriority(1);
-                        } else if (uo3Var.getPriority() != 10) {
-                            uo3Var.setPriority(10);
-                        }
-                        uo3Var.postRunnable(new cv2(vo3Var, runnable, uo3Var, (byte) 13));
-                    }
-                }
-                arrayList.clear();
-                hl.c3(new se(arrayList, (byte) 5));
-                return;
-            case 5:
-                vo3.l.add(arrayList);
-                return;
-            case 6:
-                AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(a.b);
-                while (i < arrayList.size()) {
-                    appWidgetManager.notifyAppWidgetViewDataChanged(((Integer) arrayList.get(i)).intValue(), R.id.list_view);
-                    i++;
-                }
-                return;
-            case 7:
-                jn7.e().k(jn7.h4, arrayList);
-                return;
-            case 8:
-                xv7.h = arrayList;
-                xv7.i = false;
-                jn7.e().k(jn7.F5, new Object[0]);
-                return;
             default:
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    ((View) arrayList.get(i3)).setVisibility(8);
-                    if (arrayList.get(i3) instanceof wb2) {
-                        ((wb2) arrayList.get(i3)).m3(false, false);
-                        ((wb2) arrayList.get(i3)).o3(false, false, false);
-                    }
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("user_id", user.id);
+                if (eVar.getMessagesController().C(bundle2, eVar, null, null)) {
+                    eVar.presentFragment(new ProfileActivity(bundle2, null));
                 }
-                return;
-        }
-        while (i < arrayList.size()) {
-            Bitmap bitmap = (Bitmap) ((WeakReference) arrayList.get(i)).get();
-            ((WeakReference) arrayList.get(i)).clear();
-            if (bitmap != null && !bitmap.isRecycled()) {
-                try {
-                    bitmap.recycle();
-                } catch (Exception e) {
-                    cc4.g(e, true);
-                }
-            }
-            i++;
+                alertDialog$Builder.a.M0.run();
+                break;
         }
     }
 }

@@ -1,55 +1,54 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.ui.Components.q;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sq5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class sq5 extends dq5 {
+    public bt7 a;
+    public boolean b;
 
-    public /* synthetic */ sq5(q qVar, byte b) {
-        this.a = b;
-        this.b = qVar;
+    @Override // dq5
+    public final dq5 a(Object obj) {
+        c(1, obj);
+        return this;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ip9 ip9Var;
-        byte b = this.a;
-        q qVar = this.b;
-        switch (b) {
-            case 0:
-                ip9 ip9Var2 = qVar.S;
-                if (ip9Var2 != null && ip9Var2.a == 3) {
-                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-                    long j = qVar.I0;
-                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
-                        qVar.B();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                int i = q.N0;
-                qVar.k();
-                break;
-            default:
-                int i2 = q.N0;
-                jp9 jp9Var = qVar.Q;
-                if (jp9Var != null && (ip9Var = qVar.S) != null) {
-                    if (ip9Var.a != 3) {
-                        if (ip9Var.e) {
-                            jp9Var.p();
-                            break;
-                        }
-                    } else {
-                        qVar.r();
-                        break;
-                    }
-                }
-                break;
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x001f, code lost:
+    
+        r3 = -1;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(int i, Object obj) {
+        int i2;
+        Objects.requireNonNull(this.a);
+        if (i == 0) {
+            return;
         }
+        if (this.b) {
+            bt7 bt7Var = this.a;
+            bt7 bt7Var2 = new bt7();
+            bt7Var2.d(bt7Var.c);
+            if (bt7Var.c != 0) {
+                i2 = 0;
+                while (i2 != -1) {
+                    kze.j(i2, bt7Var.c);
+                    Object obj2 = bt7Var.a[i2];
+                    kze.j(i2, bt7Var.c);
+                    bt7Var2.e(bt7Var.b[i2], obj2);
+                    i2++;
+                    if (i2 >= bt7Var.c) {
+                    }
+                }
+                this.a = bt7Var2;
+            }
+            i2 = -1;
+        }
+        this.b = false;
+        obj.getClass();
+        bt7 bt7Var3 = this.a;
+        bt7Var3.e(bt7Var3.b(obj) + i, obj);
     }
 }

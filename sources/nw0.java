@@ -1,36 +1,51 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes3.dex */
-public final class nw0 extends AnimatorListenerAdapter {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ sv0 c;
-    public final /* synthetic */ xw0 d;
+public final class nw0 {
+    public final String a;
+    public final String b;
+    public final int c;
 
-    public nw0(xw0 xw0Var, int i, int i2, sv0 sv0Var) {
-        this.d = xw0Var;
-        this.a = i;
-        this.b = i2;
-        this.c = sv0Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int f = vm2.f(1.0f, this.a, this.b);
-        xw0 xw0Var = this.d;
-        xw0Var.S = f;
-        xw0Var.h();
-        ww0 ww0Var = xw0Var.f;
-        ww0Var.invalidate();
-        uw0 uw0Var = xw0Var.Y;
-        uw0Var.setBackgroundColor(xw0Var.S);
-        sv0 sv0Var = this.c;
-        sv0Var.b(uw0Var, 1.0f);
-        xw0Var.a = sv0Var.a(aob.zj);
-        ww0Var.invalidate();
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException
+     */
+    public nw0(JSONObject jSONObject) {
+        this.c = -1;
+        this.a = jSONObject.getString("id");
+        String string = jSONObject.getString(TeXSymbolParser.TYPE_ATTR);
+        switch (string.hashCode()) {
+            case -1829997182:
+                if (string.equals("destructive")) {
+                    this.c = brb.q7;
+                    break;
+                }
+                break;
+            case -1367724422:
+                if (string.equals("cancel")) {
+                    this.b = nd6.M0(2131752538, null);
+                    return;
+                }
+                break;
+            case 3548:
+                if (string.equals("ok")) {
+                    this.b = nd6.M0(2131747526, null);
+                    return;
+                }
+                break;
+            case 94756344:
+                if (string.equals("close")) {
+                    this.b = nd6.M0(2131751974, null);
+                    return;
+                }
+                break;
+            case 1544803905:
+                string.equals("default");
+                break;
+        }
+        this.b = jSONObject.getString("text");
     }
 }

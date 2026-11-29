@@ -1,15 +1,41 @@
 // default package
 
-import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public abstract class p11 extends FrameLayout implements u11 {
-    @Override // u11
-    public final void a() {
+public final class p11 extends v11 {
+    @Override // v11
+    public final float a() {
+        return 1.0f;
     }
 
-    @Override // u11
-    public final void b() {
+    @Override // v11
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override // v11
+    public final int d() {
+        return R.raw.photo_blur;
+    }
+
+    @Override // v11
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override // v11
+    public final String h(int i) {
+        if (i == 0) {
+            return "blitWithMaskBlurer";
+        }
+        if (i == 1) {
+            return "compositeWithMaskBlurer";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
     }
 }

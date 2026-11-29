@@ -1,203 +1,83 @@
 // default package
 
 import android.graphics.Rect;
-import android.text.Layout;
-import android.text.Spanned;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class xlb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mmb b;
+public final class xlb extends p84 {
+    public final Rect o;
+    public final /* synthetic */ zlb p;
 
-    public /* synthetic */ xlb(mmb mmbVar, byte b) {
-        this.a = b;
-        this.b = mmbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xlb(zlb zlbVar, zlb zlbVar2) {
+        super(zlbVar2);
+        this.p = zlbVar;
+        this.o = new Rect();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int l;
+    @Override // p84
+    public final int g(float f, float f2) {
         int i;
-        int o;
-        byte b = this.a;
-        mmb mmbVar = this.b;
-        switch (b) {
-            case 0:
-                if (mmbVar.N && mmbVar.E != null) {
-                    if (mmbVar.Z && mmbVar.W == null) {
-                        l = hl.L(8.0f);
-                    } else if (mmbVar.W != null) {
-                        l = mmbVar.l() >> 1;
+        zlb zlbVar = this.p;
+        int childCount = zlbVar.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            slb e = zlbVar.e(i2);
+            if (e.k > 0 && (i = e.l) > 0) {
+                if (f >= e.p && f < r5 + r3) {
+                    if (f2 >= e.q && f2 < r2 + i) {
+                        return i2;
                     }
-                    if (!mmbVar.Z && !mmbVar.j0) {
-                        boolean z = mmbVar.O;
-                        hmb hmbVar = mmbVar.W;
-                        if (z) {
-                            if (hmbVar.getBottom() - l < mmbVar.F.getMeasuredHeight() - mmbVar.n()) {
-                                i = mmbVar.W.getBottom() - mmbVar.F.getMeasuredHeight();
-                                o = mmbVar.n();
-                                l = i + o;
-                            }
-                        } else if (hmbVar.getTop() + l > mmbVar.o()) {
-                            i = -mmbVar.W.getTop();
-                            o = mmbVar.o();
-                            l = i + o;
-                        }
-                    }
-                    d79 d79Var = mmbVar.E;
-                    if (d79Var != null) {
-                        if (!mmbVar.O) {
-                            l = -l;
-                        }
-                        d79Var.scrollBy(0, l);
-                    }
-                    hl.c3(this);
-                    break;
                 }
-                break;
-            case 1:
-                mmb mmbVar2 = this.b;
-                s8b s8bVar = mmbVar2.m0;
-                Rect rect = mmbVar2.B;
-                dj2 dj2Var = mmbVar2.a0;
-                hmb hmbVar2 = mmbVar2.X;
-                if (hmbVar2 != null && mmbVar2.C != null) {
-                    hmb hmbVar3 = mmbVar2.W;
-                    CharSequence r = mmbVar2.r(hmbVar2, true);
-                    d79 d79Var2 = mmbVar2.E;
-                    if (d79Var2 != null) {
-                        d79Var2.K0(false);
-                    }
-                    int i2 = mmbVar2.s;
-                    int i3 = mmbVar2.t;
-                    if (!rect.isEmpty()) {
-                        int i4 = rect.right;
-                        if (i2 > i4) {
-                            i2 = i4 - 1;
-                        }
-                        int i5 = rect.left;
-                        if (i2 < i5) {
-                            i2 = i5 + 1;
-                        }
-                        int i6 = rect.top;
-                        if (i3 < i6) {
-                            i3 = i6 + 1;
-                        }
-                        int i7 = rect.bottom;
-                        if (i3 > i7) {
-                            i3 = i7 - 1;
-                        }
-                    }
-                    int j = mmbVar2.j(i2, i3, mmbVar2.c, mmbVar2.d, hmbVar2, true);
-                    if (j >= r.length()) {
-                        mmbVar2.h(j, dj2Var, true);
-                        Layout layout = (Layout) dj2Var.d;
-                        if (layout == null) {
-                            mmbVar2.v = -1;
-                            mmbVar2.u = -1;
-                            break;
-                        } else {
-                            int lineCount = layout.getLineCount() - 1;
-                            float f = i2 - mmbVar2.c;
-                            if (f < ((Layout) dj2Var.d).getLineRight(lineCount) + hl.L(4.0f) && f > ((Layout) dj2Var.d).getLineLeft(lineCount)) {
-                                j = r.length() - 1;
-                            }
-                        }
-                    }
-                    if (j >= 0 && j < r.length() && r.charAt(j) != '\n') {
-                        int i8 = mmbVar2.c;
-                        int i9 = mmbVar2.d;
-                        mmbVar2.e(false);
-                        mmbVar2.C.setVisibility(0);
-                        mmbVar2.K(hmbVar2, hmbVar3);
-                        mmbVar2.u = j;
-                        mmbVar2.v = j;
-                        if (r instanceof Spanned) {
-                            Spanned spanned = (Spanned) r;
-                            mv3[] mv3VarArr = (mv3[]) spanned.getSpans(0, r.length(), mv3.class);
-                            int length = mv3VarArr.length;
-                            int i10 = 0;
-                            while (true) {
-                                if (i10 < length) {
-                                    mv3 mv3Var = mv3VarArr[i10];
-                                    int spanStart = spanned.getSpanStart(mv3Var);
-                                    int spanEnd = spanned.getSpanEnd(mv3Var);
-                                    if (j < spanStart || j > spanEnd) {
-                                        i10++;
-                                    } else {
-                                        mmbVar2.u = spanStart;
-                                        mmbVar2.v = spanEnd;
-                                    }
-                                } else {
-                                    hm[] hmVarArr = (hm[]) spanned.getSpans(0, r.length(), hm.class);
-                                    int length2 = hmVarArr.length;
-                                    int i11 = 0;
-                                    while (true) {
-                                        if (i11 < length2) {
-                                            hm hmVar = hmVarArr[i11];
-                                            int spanStart2 = spanned.getSpanStart(hmVar);
-                                            int spanEnd2 = spanned.getSpanEnd(hmVar);
-                                            if (j < spanStart2 || j > spanEnd2) {
-                                                i11++;
-                                            } else {
-                                                mmbVar2.u = spanStart2;
-                                                mmbVar2.v = spanEnd2;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        if (mmbVar2.u == mmbVar2.v) {
-                            while (true) {
-                                int i12 = mmbVar2.u;
-                                if (i12 > 0 && mmb.x(r.charAt(i12 - 1))) {
-                                    mmbVar2.u--;
-                                }
-                            }
-                            while (mmbVar2.v < r.length() && mmb.x(r.charAt(mmbVar2.v))) {
-                                mmbVar2.v++;
-                            }
-                        }
-                        mmbVar2.a = i8;
-                        mmbVar2.b = i9;
-                        mmbVar2.W = hmbVar2;
-                        try {
-                            mmbVar2.C.performHapticFeedback(0, 1);
-                        } catch (Exception unused) {
-                        }
-                        hl.r(s8bVar);
-                        hl.c3(s8bVar);
-                        mmbVar2.S();
-                        mmbVar2.v();
-                        if (hmbVar3 != null) {
-                            hmbVar3.invalidate();
-                        }
-                        b0f b0fVar = mmbVar2.D;
-                        if (b0fVar != null) {
-                            b0fVar.a(true);
-                        }
-                        mmbVar2.i = true;
-                        mmbVar2.R = true;
-                        mmbVar2.k = true;
-                        mmbVar2.g = 0.0f;
-                        mmbVar2.f = 0.0f;
-                        mmbVar2.E();
-                    }
-                    mmbVar2.z = false;
-                    mmbVar2.e = false;
-                    break;
-                }
-                break;
-            default:
-                cl4 cl4Var = mmbVar.Y;
-                if (cl4Var != null && !mmbVar.P) {
-                    cl4Var.hide(Long.MAX_VALUE);
-                    hl.d3(mmbVar.n0, 1000L);
-                    break;
-                }
-                break;
+            }
         }
+        return TLObject.FLAG_31;
+    }
+
+    @Override // p84
+    public final void h(ArrayList arrayList) {
+        zlb zlbVar = this.p;
+        int childCount = zlbVar.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            slb e = zlbVar.e(i);
+            if (e.k > 0 && e.l > 0) {
+                arrayList.add(Integer.valueOf(i));
+            }
+        }
+    }
+
+    @Override // p84
+    public final void l(int i, v4 v4Var) {
+        Rect rect = this.o;
+        if (i >= 0) {
+            zlb zlbVar = this.p;
+            if (i < zlbVar.getChildCount()) {
+                slb e = zlbVar.e(i);
+                int i2 = e.p;
+                int i3 = e.q;
+                rect.set(i2, i3, e.k + i2, e.l + i3);
+                v4Var.h(rect);
+                v4Var.i("android.widget.TextView");
+                v4Var.a.setEnabled(true);
+                rlb rlbVar = e.b;
+                CharSequence text = rlbVar != null ? rlbVar.getText() : null;
+                if (text == null || text.length() == 0) {
+                    text = " ";
+                }
+                v4Var.o(text);
+                TL_iv.pageTableCell pagetablecell = e.c;
+                if (pagetablecell == null || !pagetablecell.header) {
+                    return;
+                }
+                v4Var.k(true);
+                return;
+            }
+        }
+        rect.set(0, 0, 1, 1);
+        v4Var.h(rect);
+        v4Var.p(false);
+        v4Var.j("");
     }
 }

@@ -1,84 +1,41 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import android.text.TextUtils;
-import java.math.BigDecimal;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class x32 implements InputFilter {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class x32 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ y32 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ x32(Object obj, byte b) {
+    public /* synthetic */ x32(y32 y32Var, String str, int i, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = y32Var;
+        this.c = str;
+        this.d = i;
     }
 
-    @Override // android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                break;
-            case 1:
-                dg9 dg9Var = (dg9) obj;
-                if (dg9Var.n2 && !dg9Var.j2) {
-                    cg9 cg9Var = dg9Var.f2;
-                    if (cg9Var != null && charSequence != null && i2 > i && i3 == i4) {
-                        cg9Var.M(charSequence.subSequence(i, i2));
-                    }
-                    break;
-                }
-                break;
-            case 2:
-                v4b v4bVar = (v4b) obj;
-                if (charSequence.length() > 0 && Character.isWhitespace(charSequence.charAt(0))) {
-                    if (TextUtils.isEmpty(v4bVar.getText()) || i3 == 0) {
-                    }
-                }
+                y32 y32Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                y32Var.getClass();
+                hm.c3(new x32(y32Var, str, i, (byte) 1));
                 break;
             default:
-                euc eucVar = (euc) obj;
-                String str = spanned.subSequence(0, i3).toString() + ((Object) charSequence.subSequence(i, i2)) + ((Object) spanned.subSequence(i4, spanned.length()));
-                int i5 = 9;
-                BigDecimal valueOf = BigDecimal.valueOf(Long.MAX_VALUE, 9);
-                if (eucVar.l0) {
-                    BigDecimal i0 = eucVar.i0();
-                    valueOf = valueOf.multiply(i0);
-                    i5 = euc.h0(i0);
-                }
-                int max = Math.max(str.indexOf(46), str.indexOf(44));
-                if (max < 0 || (str.length() - max) - 1 <= i5) {
-                    if (euc.t0(str).compareTo(valueOf) > 0) {
-                        break;
-                    } else if (i != i2) {
-                        boolean z = false;
-                        for (int i6 = 0; i6 < str.length(); i6++) {
-                            char charAt = str.charAt(i6);
-                            if (charAt == '.' || charAt == ',') {
-                                if (z) {
-                                    break;
-                                } else {
-                                    z = true;
-                                }
-                            }
-                        }
-                        if (i3 != 0 || (!str.startsWith(".") && !str.startsWith(","))) {
-                            if (str.startsWith("00")) {
-                                break;
-                            }
-                        } else {
-                            break;
-                        }
-                    }
-                } else {
-                    break;
-                }
+                y32 y32Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                y32Var2.getClass();
+                int i3 = aec.t0;
+                Utilities.g.c(new i01(y32Var2, str2, new ArrayList(rw2.r(i3).Z.values()), new ArrayList(rw2.r(i3).f0), i3, i2));
                 break;
         }
-        return spanned.subSequence(i3, i4);
     }
 }

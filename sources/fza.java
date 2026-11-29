@@ -1,130 +1,167 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class fza extends a8c {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class fza implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ TLObject h;
+    public final /* synthetic */ TLObject n;
+    public final /* synthetic */ Object r;
 
-    static {
-        a8c.h(new fza());
+    public /* synthetic */ fza(e0b e0bVar, boolean[] zArr, TL_stars.StarGift starGift, boolean z, boolean z2, long j, TLRPC.TL_textWithEntities tL_textWithEntities, h7a h7aVar) {
+        this.e = e0bVar;
+        this.f = zArr;
+        this.h = starGift;
+        this.b = z;
+        this.d = z2;
+        this.c = j;
+        this.n = tL_textWithEntities;
+        this.r = h7aVar;
     }
 
-    @Override // a8c
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        String r;
-        boolean z2;
-        boolean z3;
-        long j;
-        gza gzaVar = (gza) view;
-        TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) b8cVar.H;
-        ema emaVar = gzaVar.d;
-        de0 de0Var = gzaVar.c;
-        vnb vnbVar = gzaVar.b;
-        TextView textView = gzaVar.f;
-        TextView textView2 = gzaVar.e;
-        TextView textView3 = gzaVar.h;
-        TextView textView4 = gzaVar.n;
-        long n = wf3.n(starsSubscription.peer);
-        gzaVar.r = !TextUtils.isEmpty(starsSubscription.title);
-        int i = gzaVar.a;
-        if (n < 0) {
-            TLRPC.Chat M0 = uc7.s1(i).M0(Long.valueOf(-n));
-            rb0 rb0Var = new rb0((vnb) null);
-            rb0Var.p(M0);
-            de0Var.f(M0, rb0Var);
-            r = M0 != null ? M0.title : null;
-            z2 = false;
-        } else {
-            TLRPC.User X1 = uc7.s1(i).X1(Long.valueOf(n));
-            rb0 rb0Var2 = new rb0((vnb) null);
-            rb0Var2.q(X1);
-            de0Var.f(X1, rb0Var2);
-            r = lbc.r(X1);
-            z2 = !lbc.v(X1);
-        }
-        long currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
-        emaVar.l(c00.f(emaVar, r, false, null, 0), false);
-        if (TextUtils.isEmpty(starsSubscription.title)) {
-            z3 = z2;
-            j = currentTime;
-            textView2.setVisibility(8);
-        } else {
-            textView2.setVisibility(0);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            if (starsSubscription.photo != null) {
-                rn5 rn5Var = new rn5(14.0f, i, textView2);
-                rn5Var.a(4.0f);
-                rn5Var.f = false;
-                SpannableString spannableString = new SpannableString("x");
-                z3 = z2;
-                j = currentTime;
-                spannableString.setSpan(rn5Var, 0, 1, 33);
-                rn5Var.b.d0(jn5.p(jxc.c(starsSubscription.photo)), "14_14", null, null, 0, 0);
-                spannableStringBuilder.append((CharSequence) spannableString).append((CharSequence) " ");
-            } else {
-                z3 = z2;
-                j = currentTime;
-            }
-            spannableStringBuilder.append(c00.f(emaVar, starsSubscription.title, false, null, 0));
-            textView2.setText(spannableStringBuilder);
-        }
-        textView.setTextSize(1, gzaVar.r ? 13.0f : 14.0f);
-        if (starsSubscription.canceled || starsSubscription.bot_canceled) {
-            long j2 = starsSubscription.until_date;
-            textView.setText(ob6.a0(null, null, j2 >= j ? 2131744641 : 2131744647, ob6.u(j2, false)));
-            textView3.setVisibility(8);
-            yob.X(textView4, aob.nk, vnbVar);
-            textView4.setText(ob6.M0(starsSubscription.bot_canceled ? z3 ? 2131744632 : 2131744631 : 2131744630, null));
-        } else {
-            long j3 = starsSubscription.until_date;
-            if (j3 < j) {
-                textView.setText(ob6.a0(null, null, 2131744647, ob6.u(j3, false)));
-                textView3.setVisibility(8);
-                ik8.x(textView4, aob.nk, vnbVar, null, 2131744629);
-            } else {
-                textView.setText(ob6.a0(null, null, 2131744634, ob6.u(j3, false)));
-                textView3.setVisibility(0);
-                textView3.setText(nza.b1(false, "⭐️ " + Long.toString(starsSubscription.pricing.amount), 0.8f, null));
-                yob.X(textView4, aob.z6, vnbVar);
-                int i2 = starsSubscription.pricing.period;
-                if (i2 == 2592000) {
-                    textView4.setText(ob6.M0(2131744713, null));
-                } else if (i2 == 60) {
-                    textView4.setText("per minute");
-                } else if (i2 == 300) {
-                    textView4.setText("per 5 minutes");
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x008f  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        int i2;
+        TL_stories.StoryItem storyItem;
+        TLRPC.InputGroupCall inputGroupCall;
+        byte b = this.a;
+        Object obj = this.r;
+        TLObject tLObject = this.n;
+        TLObject tLObject2 = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        int i3 = 0;
+        switch (b) {
+            case 0:
+                ((boolean[]) obj2)[0] = true;
+                ((e0b) obj3).g((TL_stars.StarGift) tLObject2, this.b, this.d, this.c, (TLRPC.TL_textWithEntities) tLObject, (h7a) obj);
+                break;
+            default:
+                seb sebVar = (seb) obj3;
+                TLObject tLObject3 = (TLObject) obj2;
+                TL_stories.TL_startLive tL_startLive = (TL_stories.TL_startLive) tLObject2;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) tLObject;
+                bab babVar = (bab) obj;
+                f73 f73Var = sebVar.a;
+                int i4 = sebVar.c;
+                if (!(tLObject3 instanceof TLRPC.Updates)) {
+                    if (tL_error != null) {
+                        if (!tL_error.text.startsWith("STORY_LIVE_ALREADY_")) {
+                            wcb wcbVar = sebVar.r0;
+                            if (wcbVar != null) {
+                                new d41(wcbVar.c, f73Var).g0(tL_error, true);
+                                babVar.run();
+                                break;
+                            }
+                        } else {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, f73Var, sebVar.b);
+                            String M0 = nd6.M0(2131748548, null);
+                            ie ieVar = alertDialog$Builder.a;
+                            ieVar.S = M0;
+                            ieVar.U = nd6.M0(2131748549, null);
+                            b10.u(null, 2131747526, alertDialog$Builder, null);
+                            break;
+                        }
+                    }
+                } else {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject3;
+                    ye7.t1(i4).Z3(updates, false);
+                    xdb xdbVar = sebVar.C0;
+                    if (xdbVar != null) {
+                        xdbVar.destroy(true, null);
+                    }
+                    ArrayList y0 = ye7.y0(updates, TL_update.TL_updateStoryID.class);
+                    int size = y0.size();
+                    int i5 = 0;
+                    while (true) {
+                        if (i5 < size) {
+                            Object obj4 = y0.get(i5);
+                            i5++;
+                            TL_update.TL_updateStoryID tL_updateStoryID = (TL_update.TL_updateStoryID) obj4;
+                            i = i3;
+                            if (tL_updateStoryID.random_id == tL_startLive.random_id) {
+                                i2 = tL_updateStoryID.id;
+                            } else {
+                                i3 = i;
+                            }
+                        } else {
+                            i = i3;
+                            i2 = -1;
+                        }
+                    }
+                    ArrayList y02 = ye7.y0(updates, TL_stories.TL_updateStory.class);
+                    int size2 = y02.size();
+                    int i6 = i;
+                    while (i6 < size2) {
+                        Object obj5 = y02.get(i6);
+                        i6++;
+                        TL_stories.StoryItem storyItem2 = ((TL_stories.TL_updateStory) obj5).story;
+                        if (storyItem2 != null && (storyItem2.id == i2 || i2 == -1)) {
+                            storyItem = storyItem2;
+                            if (storyItem != null) {
+                                TLRPC.MessageMedia messageMedia = storyItem.media;
+                                if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
+                                    inputGroupCall = ((TLRPC.TL_messageMediaVideoStream) messageMedia).call;
+                                    if (inputGroupCall != null) {
+                                        wb6 wb6Var = wb6.N;
+                                        if (wb6Var != null) {
+                                            wb6Var.h();
+                                            if (wb6.N != null) {
+                                                wb6.N = null;
+                                                op7 f = op7.f(i4);
+                                                Object[] objArr = new Object[1];
+                                                objArr[i] = Long.valueOf(wb6.N.j());
+                                                f.k(op7.F2, objArr);
+                                            }
+                                        }
+                                        hm.d3(new ui3(sebVar, this.b, storyItem, this.c, inputGroupCall, this.d), 100L);
+                                        break;
+                                    }
+                                }
+                            }
+                            inputGroupCall = null;
+                            if (inputGroupCall != null) {
+                            }
+                        }
+                    }
+                    storyItem = null;
+                    if (storyItem != null) {
+                    }
+                    inputGroupCall = null;
+                    if (inputGroupCall != null) {
+                    }
                 }
-            }
+                break;
         }
-        gzaVar.s = z;
-        gzaVar.setWillNotDraw(!z);
     }
 
-    @Override // a8c
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new gza(i, vnbVar, context);
-    }
-
-    @Override // a8c
-    public final boolean e(b8c b8cVar, b8c b8cVar2) {
-        Object obj = b8cVar.H;
-        if (!(obj instanceof TL_stars.StarsSubscription)) {
-            return false;
-        }
-        Object obj2 = b8cVar2.H;
-        if (obj2 instanceof TL_stars.StarsSubscription) {
-            return TextUtils.equals(((TL_stars.StarsSubscription) obj).id, ((TL_stars.StarsSubscription) obj2).id);
-        }
-        return false;
+    public /* synthetic */ fza(seb sebVar, TLObject tLObject, TL_stories.TL_startLive tL_startLive, boolean z, long j, boolean z2, TLRPC.TL_error tL_error, bab babVar) {
+        this.e = sebVar;
+        this.f = tLObject;
+        this.h = tL_startLive;
+        this.b = z;
+        this.c = j;
+        this.d = z2;
+        this.n = tL_error;
+        this.r = babVar;
     }
 }

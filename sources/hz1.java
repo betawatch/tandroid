@@ -1,55 +1,44 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'd' uses external variables
-	at jadx.core.dex.visitors.EnumVisitor.createEnumFieldByConstructor(EnumVisitor.java:451)
-	at jadx.core.dex.visitors.EnumVisitor.processEnumFieldByRegister(EnumVisitor.java:395)
-	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromFilledArray(EnumVisitor.java:324)
-	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromInsn(EnumVisitor.java:262)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:151)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class hz1 {
-    public static final hz1 d;
-    public static final hz1 e;
-    public static final /* synthetic */ hz1[] f;
-    public final gz1 a;
-    public final gz1 b;
-    public final int c;
+public final class hz1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ ty1 a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ ChatActivityEnterView d;
 
-    static {
-        gz1 gz1Var = gz1.a;
-        gz1 gz1Var2 = gz1.b;
-        hz1 hz1Var = new hz1("VOICE_TO_VIDEO", 0, gz1Var, gz1Var2, R.raw.voice_and_video);
-        d = hz1Var;
-        gz1 gz1Var3 = gz1.c;
-        gz1 gz1Var4 = gz1.d;
-        hz1 hz1Var2 = new hz1("STICKER_TO_KEYBOARD", 1, gz1Var3, gz1Var4, R.raw.sticker_to_keyboard);
-        gz1 gz1Var5 = gz1.e;
-        hz1 hz1Var3 = new hz1("SMILE_TO_KEYBOARD", 2, gz1Var5, gz1Var4, R.raw.smile_to_keyboard);
-        hz1 hz1Var4 = new hz1("VIDEO_TO_VOICE", 3, gz1Var2, gz1Var, R.raw.voice_and_video);
-        e = hz1Var4;
-        hz1 hz1Var5 = new hz1("KEYBOARD_TO_STICKER", 4, gz1Var4, gz1Var3, R.raw.keyboard_to_sticker);
-        gz1 gz1Var6 = gz1.f;
-        f = new hz1[]{hz1Var, hz1Var2, hz1Var3, hz1Var4, hz1Var5, new hz1("KEYBOARD_TO_GIF", 5, gz1Var4, gz1Var6, R.raw.keyboard_to_gif), new hz1("KEYBOARD_TO_SMILE", 6, gz1Var4, gz1Var5, R.raw.keyboard_to_smile), new hz1("GIF_TO_KEYBOARD", 7, gz1Var6, gz1Var4, R.raw.gif_to_keyboard), new hz1("GIF_TO_SMILE", 8, gz1Var6, gz1Var5, R.raw.gif_to_smile), new hz1("SMILE_TO_GIF", 9, gz1Var5, gz1Var6, R.raw.smile_to_gif), new hz1("SMILE_TO_STICKER", 10, gz1Var5, gz1Var3, R.raw.smile_to_sticker), new hz1("STICKER_TO_SMILE", 11, gz1Var3, gz1Var5, R.raw.sticker_to_smile)};
+    public hz1(ChatActivityEnterView chatActivityEnterView, ty1 ty1Var, float f, float f2) {
+        this.d = chatActivityEnterView;
+        this.a = ty1Var;
+        this.b = f;
+        this.c = f2;
     }
 
-    public hz1(String str, int i, gz1 gz1Var, gz1 gz1Var2, int i2) {
-        this.a = gz1Var;
-        this.b = gz1Var2;
-        this.c = i2;
-    }
-
-    public static hz1 valueOf(String str) {
-        return (hz1) Enum.valueOf(hz1.class, str);
-    }
-
-    public static hz1[] values() {
-        return (hz1[]) f.clone();
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        vaa vaaVar;
+        ty1 ty1Var = this.a;
+        ty1Var.getViewTreeObserver().removeOnPreDrawListener(this);
+        ChatActivityEnterView chatActivityEnterView = this.d;
+        ux1 ux1Var = chatActivityEnterView.R0;
+        if (chatActivityEnterView.F0 == ty1Var && (vaaVar = chatActivityEnterView.q0) != null && vaaVar.getVisibility() != 0) {
+            float left = (this.b - ty1Var.getLeft()) - chatActivityEnterView.I;
+            float left2 = this.c - ux1Var.getLeft();
+            ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
+            duration.setInterpolator(r53.f);
+            duration.addUpdateListener(new gz1(this, left, left2, (byte) 0));
+            duration.addListener(new v5(this, duration, (byte) 11));
+            chatActivityEnterView.q0.setTag(duration);
+            chatActivityEnterView.H = left;
+            chatActivityEnterView.F2();
+            ux1Var.setTranslationX(left2);
+            duration.start();
+        }
+        return true;
     }
 }

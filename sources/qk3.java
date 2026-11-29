@@ -1,59 +1,101 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import android.widget.ViewSwitcher;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qk3 implements ViewSwitcher.ViewFactory {
+public final class qk3 extends Drawable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public Paint b;
+    public RectF c;
 
-    public /* synthetic */ qk3(Object obj, byte b) {
+    public qk3(byte b) {
         this.a = b;
-        this.b = obj;
+        switch (b) {
+            case 2:
+                this.c = new RectF();
+                this.b = new Paint(1);
+                break;
+        }
     }
 
-    @Override // android.widget.ViewSwitcher.ViewFactory
-    public final View makeView() {
-        byte b = this.a;
-        byte b2 = 1;
-        Object obj = this.b;
-        switch (b) {
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
             case 0:
-                TextView textView = new TextView((Context) obj);
-                yob.X(textView, aob.g9, null);
-                textView.setTextSize(1, 14.0f);
-                textView.setGravity(17);
-                textView.setLineSpacing(hl.L(2.0f), 1.0f);
-                return textView;
+                RectF rectF = this.c;
+                rectF.set(getBounds());
+                rectF.inset(0.0f, (rectF.height() - hm.L(28.0f)) / 2.0f);
+                canvas.drawRoundRect(rectF, hm.L(14.0f), hm.L(14.0f), this.b);
+                break;
             case 1:
-                TextView textView2 = new TextView((Context) obj);
-                textView2.setPadding(hl.L(16.0f), hl.L(12.0f), hl.L(16.0f), hl.L(12.0f));
-                textView2.setTextSize(1, 16.0f);
-                yob.X(textView2, aob.G6, null);
-                yob.D(textView2, aob.H6, null);
-                textView2.setMaxLines(1);
-                textView2.setSingleLine(true);
-                textView2.setEllipsize(TextUtils.TruncateAt.END);
-                textView2.setGravity((ob6.a0 ? 5 : 3) | 1);
-                return textView2;
-            case 2:
-                TextView textView3 = new TextView((Context) obj);
-                yob.X(textView3, aob.D6, null);
-                textView3.setGravity(1);
-                textView3.setLineSpacing(hl.L(2.0f), 1.0f);
-                textView3.setTextSize(1, 15.0f);
-                return textView3;
+                RectF rectF2 = this.c;
+                rectF2.set(0.0f, 0.0f, hm.L(30.0f), hm.L(30.0f));
+                canvas.drawRoundRect(rectF2, hm.N(8.0f), hm.N(8.0f), this.b);
+                break;
             default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.d9;
-                return new vc8(photoViewer.F, photoViewer.U1, photoViewer.R, new ga8(photoViewer, (byte) 0), new ih6(photoViewer, b2));
+                RectF rectF3 = this.c;
+                rectF3.set(getBounds());
+                float height = rectF3.height() * 0.2f;
+                canvas.drawRoundRect(rectF3, height, height, this.b);
+                break;
         }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -2;
+            case 1:
+            default:
+                return -3;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b.setAlpha(i);
+                break;
+            case 1:
+                this.b.setAlpha(i);
+                break;
+            default:
+                this.b.setAlpha(i);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                break;
+            default:
+                this.b.setColorFilter(colorFilter);
+                break;
+        }
+    }
+
+    private final void a(ColorFilter colorFilter) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    public qk3(int i) {
+        this.a = (byte) 1;
+        Paint paint = new Paint();
+        this.b = paint;
+        this.c = new RectF();
+        paint.setAlpha(45);
+        paint.setColor(i);
     }
 }

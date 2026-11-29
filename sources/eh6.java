@@ -1,181 +1,103 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PointF;
-import android.graphics.Typeface;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.app.Dialog;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class eh6 extends FrameLayout {
-    public static final /* synthetic */ int G = 0;
-    public final PointF E;
-    public int F;
-    public final v34 a;
-    public final ViewGroup b;
-    public final View c;
-    public final View d;
-    public final View e;
-    public final w2c f;
-    public final zp4 h;
-    public final TextView n;
-    public final TextView r;
-    public final TextView s;
-    public final TextView w;
-    public final FrameLayout x;
-    public boolean y;
+public final /* synthetic */ class eh6 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ ih6 b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ String d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ TLObject f;
 
-    public eh6(Context context, ViewGroup viewGroup, View view, String str, final v34 v34Var) {
-        super(context);
-        PointF pointF = new PointF();
-        this.E = pointF;
-        this.b = viewGroup;
-        this.c = view;
-        this.a = v34Var;
-        View view2 = new View(getContext());
-        this.d = view2;
-        view2.setOnClickListener(new bh6(this));
-        addView(view2, tre.c(-1.0f, -1));
-        View view3 = new View(getContext());
-        this.e = view3;
-        view3.setBackgroundColor(TLObject.FLAG_30);
-        view3.setAlpha(0.0f);
-        addView(view3, tre.c(-1.0f, -1));
-        w2c w2cVar = new w2c(getContext());
-        this.f = w2cVar;
-        w2cVar.setTransformType(1);
-        final byte b = 0;
-        w2cVar.setDrawBackground(false);
-        zp4 zp4Var = new zp4(null, context, false);
-        this.h = zp4Var;
-        zp4Var.addView(w2cVar, tre.e(56, 56, 17));
-        zp4Var.a(w2cVar);
-        zp4Var.setOnClickListener(new View.OnClickListener() { // from class: ch6
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view4) {
-                byte b2 = b;
-                v34 v34Var2 = v34Var;
-                eh6 eh6Var = this;
-                switch (b2) {
-                    case 0:
-                        v34Var2.N(eh6Var);
-                        break;
-                    default:
-                        v34Var2.N(eh6Var);
-                        break;
+    public /* synthetic */ eh6(ih6 ih6Var, TLRPC.TL_error tL_error, String str, String str2, TLObject tLObject) {
+        this.b = ih6Var;
+        this.c = tL_error;
+        this.d = str;
+        this.e = str2;
+        this.f = tLObject;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        byte b = this.a;
+        TLObject tLObject = this.f;
+        String str = this.e;
+        String str2 = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        ih6 ih6Var = this.b;
+        switch (b) {
+            case 0:
+                if (tL_error == null) {
+                    TL_account.Password password = (TL_account.Password) tLObject;
+                    ih6Var.s = password;
+                    TwoStepVerificationActivity.f0(password);
+                    ih6Var.n(str2, str);
+                    break;
                 }
-            }
-        });
-        zp4Var.setContentDescription(ob6.M0(2131751319, null));
-        addView(zp4Var, tre.e(56, 56, 51));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.x = frameLayout;
-        addView(frameLayout, tre.d(-1, 140.0f, 49, 24.0f, 0.0f, 24.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.n = textView;
-        textView.setText(ob6.M0(2131751781, null));
-        textView.setTextSize(1, 14.0f);
-        textView.setSingleLine();
-        TextView l = ik8.l(frameLayout, textView, tre.d(-1, -2.0f, ob6.a0 ? 5 : 3, 24.0f, 20.0f, 24.0f, 0.0f), context);
-        this.r = l;
-        l.setText(str);
-        l.setTextSize(1, 18.0f);
-        l.setTypeface(hl.o());
-        l.setSingleLine();
-        frameLayout.addView(l, tre.d(-1, -2.0f, ob6.a0 ? 5 : 3, 24.0f, 48.0f, 24.0f, 0.0f));
-        int L = hl.L(16.0f);
-        TextView textView2 = new TextView(context);
-        this.s = textView2;
-        textView2.setText(ob6.M0(2131751300, null));
-        textView2.setSingleLine();
-        textView2.setTextSize(1, 16.0f);
-        int L2 = hl.L(6.0f);
-        int i = aob.Ni;
-        textView2.setBackground(aob.H0(L2, aob.w0(null, i, false)));
-        textView2.setOnClickListener(new bh6(this, v34Var));
-        Typeface typeface = Typeface.DEFAULT_BOLD;
-        textView2.setTypeface(typeface);
-        int i2 = L / 2;
-        textView2.setPadding(L, i2, L, i2);
-        TextView l2 = ik8.l(frameLayout, textView2, tre.d(-2, -2.0f, (ob6.a0 ? 5 : 3) | 80, 8.0f, 8.0f, 8.0f, 8.0f), context);
-        this.w = l2;
-        l2.setText(ob6.M0(2131752117, null));
-        l2.setSingleLine();
-        final byte b2 = 1;
-        l2.setTextSize(1, 16.0f);
-        l2.setBackground(aob.H0(hl.L(6.0f), aob.w0(null, i, false)));
-        l2.setOnClickListener(new View.OnClickListener() { // from class: ch6
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view4) {
-                byte b22 = b2;
-                v34 v34Var2 = v34Var;
-                eh6 eh6Var = this;
-                switch (b22) {
-                    case 0:
-                        v34Var2.N(eh6Var);
-                        break;
-                    default:
-                        v34Var2.N(eh6Var);
-                        break;
+                break;
+            default:
+                rj6 rj6Var = ih6Var.H;
+                byte b2 = 1;
+                if (tL_error != null && ("SRP_ID_INVALID".equals(tL_error.text) || "NEW_SALT_INVALID".equals(tL_error.text))) {
+                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                    i = ((e) rj6Var).currentAccount;
+                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new hh6(ih6Var, str2, str, b2), 8);
+                    break;
+                } else {
+                    rj6Var.y1(false, true);
+                    if (!(tLObject instanceof TLRPC.auth_Authorization)) {
+                        if (tL_error != null) {
+                            ih6Var.x = false;
+                            if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+                                rj6Var.z1(nd6.M0(2131745766, null), tL_error.text);
+                                break;
+                            } else {
+                                int intValue = Utilities.z(tL_error.text).intValue();
+                                rj6Var.z1(nd6.M0(2131745766, null), nd6.a0("FloodWaitTime", null, 2131750614, intValue < 60 ? nd6.G(intValue, "Seconds", new Object[0]) : nd6.G(intValue / 60, "Minutes", new Object[0])));
+                                break;
+                            }
+                        }
+                    } else {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(rj6Var.getParentActivity());
+                        alertDialog$Builder.j(nd6.M0(2131751704, null), new z44(ih6Var, tLObject, (byte) 23));
+                        boolean isEmpty = TextUtils.isEmpty(str2);
+                        ie ieVar = alertDialog$Builder.a;
+                        if (isEmpty) {
+                            ieVar.U = nd6.M0(2131742398, null);
+                        } else {
+                            ieVar.U = nd6.M0(2131742403, null);
+                        }
+                        ieVar.S = nd6.M0(2131743554, null);
+                        Dialog showDialog = rj6Var.showDialog(ieVar);
+                        if (showDialog != null) {
+                            showDialog.setCanceledOnTouchOutside(false);
+                            showDialog.setCancelable(false);
+                            break;
+                        }
+                    }
                 }
-            }
-        });
-        l2.setTypeface(typeface);
-        l2.setPadding(L, i2, L, i2);
-        frameLayout.addView(l2, tre.d(-2, -2.0f, (ob6.a0 ? 3 : 5) | 80, 8.0f, 8.0f, 8.0f, 8.0f));
-        yic.b(view, viewGroup, pointF);
-        zp4Var.setTranslationX(pointF.x);
-        zp4Var.setTranslationY(pointF.y);
-        requestLayout();
-        b();
-    }
-
-    public final void a() {
-        if (this.y) {
-            return;
+                break;
         }
-        this.y = true;
-        ((ph6) this.a.b).h0.c0 = null;
-        ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(250L);
-        duration.addListener(new dh6(this, (byte) 1));
-        duration.addUpdateListener(new ah6(this, (byte) 0));
-        duration.setInterpolator(k43.f);
-        duration.start();
     }
 
-    public final void b() {
-        int w0 = aob.w0(null, aob.O9, false);
-        w2c w2cVar = this.f;
-        w2cVar.setColor(w0);
-        w2cVar.setBackgroundColor(aob.w0(null, aob.P9, false));
-        int w02 = aob.w0(null, aob.h5, false);
-        FrameLayout frameLayout = this.x;
-        if (frameLayout.getBackground() == null) {
-            frameLayout.setBackground(aob.b0(hl.L(12.0f), w02));
-        } else if (w02 != this.F) {
-            aob.A1(w02, frameLayout.getBackground());
-            frameLayout.invalidate();
-        }
-        this.F = w02;
-        this.n.setTextColor(aob.w0(null, aob.q5, false));
-        this.r.setTextColor(aob.w0(null, aob.j5, false));
-        int i = aob.Ni;
-        this.s.setTextColor(aob.w0(null, i, false));
-        this.w.setTextColor(aob.w0(null, i, false));
-        this.h.updateColors();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        FrameLayout frameLayout = this.x;
-        int measuredHeight = frameLayout.getMeasuredHeight();
-        int translationY = (int) (this.h.getTranslationY() - hl.L(32.0f));
-        frameLayout.layout(frameLayout.getLeft(), translationY - measuredHeight, frameLayout.getRight(), translationY);
+    public /* synthetic */ eh6(ih6 ih6Var, TLRPC.TL_error tL_error, TLObject tLObject, String str, String str2) {
+        this.b = ih6Var;
+        this.c = tL_error;
+        this.f = tLObject;
+        this.d = str;
+        this.e = str2;
     }
 }

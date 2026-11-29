@@ -1,77 +1,71 @@
 // default package
 
-import android.view.View;
-import android.view.animation.Interpolator;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class fm0 implements s84 {
-    public final int a;
-    public final s84 b;
-    public Interpolator c;
-    public long d;
-    public float e;
-    public boolean f;
-    public t84 h;
+public final class fm0 extends owd {
+    public final Paint a = new Paint(1);
+    public final Paint b;
+    public final /* synthetic */ jm0 c;
 
-    public fm0(int i, s84 s84Var, Interpolator interpolator, long j, boolean z) {
-        this.a = i;
-        this.b = s84Var;
-        this.c = interpolator;
-        this.d = j;
-        this.f = z;
-        this.e = z ? 1.0f : 0.0f;
+    public fm0(jm0 jm0Var) {
+        this.c = jm0Var;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(0);
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.f == z && z2) {
-            return;
-        }
-        this.f = z;
-        float f = z ? 1.0f : 0.0f;
-        t84 t84Var = this.h;
-        if (z2) {
-            if (t84Var == null) {
-                t84 t84Var2 = new t84(0, this, this.c, this.d, this.e);
-                this.h = t84Var2;
-                t84Var = t84Var2;
+    @Override // owd
+    public final void b(Canvas canvas, f15 f15Var) {
+        jm0 jm0Var = this.c;
+        im0 im0Var = jm0Var.S;
+        int i = jm0Var.c;
+        if (i != 0) {
+            int p1 = brb.p1(i / 255.0f, jm0Var.y);
+            if (Color.alpha(jm0Var.x) > 0 && i == 255) {
+                float f = jm0Var.X;
+                if (f > 0.0f) {
+                    float f2 = jm0Var.V;
+                    float f3 = jm0Var.W;
+                    int p12 = brb.p1(f, jm0Var.x);
+                    Paint paint = this.b;
+                    paint.setShadowLayer(f2, 0.0f, f3, p12);
+                    im0Var.d(canvas, paint, jm0Var.U);
+                }
             }
-            t84Var.a(f);
-            return;
-        }
-        if (t84Var != null) {
-            t84Var.c(f);
-        }
-        float f2 = this.e;
-        if (f2 != f) {
-            int i = this.a;
-            s84 s84Var = this.b;
-            if (f2 != f) {
-                this.e = f;
-                s84Var.t(i, f, -1.0f, null);
+            Rect rect = im0Var.m;
+            float f4 = rect.left;
+            float f5 = jm0Var.d;
+            float f6 = f4 + f5;
+            float f7 = rect.top;
+            float f8 = jm0Var.e;
+            float f9 = f7 + f8;
+            float f10 = rect.right;
+            float f11 = f10 + f5;
+            float f12 = rect.bottom;
+            float f13 = f12 + f8;
+            boolean z = i != 255;
+            if (z) {
+                canvas.saveLayerAlpha(f4, f7, f10, f12, i);
             }
-            s84Var.v0(f, i);
+            canvas.save();
+            canvas.clipPath(im0Var.k);
+            canvas.translate(rect.left, rect.top);
+            canvas.translate(-f6, -f9);
+            f15Var.e(f6, f9, f11, f13, canvas);
+            canvas.restore();
+            if (Color.alpha(p1) > 0) {
+                Paint paint2 = this.a;
+                paint2.setColor(p1);
+                im0Var.c(canvas, paint2);
+            }
+            if (z) {
+                canvas.restore();
+            }
         }
-    }
-
-    @Override // s84
-    public final void t(int i, float f, float f2, t84 t84Var) {
-        if (this.e != f) {
-            this.e = f;
-            this.b.t(this.a, f, -1.0f, null);
-        }
-    }
-
-    @Override // s84
-    public final void v0(float f, int i) {
-        this.b.v0(f, this.a);
-    }
-
-    public fm0(int i, s84 s84Var, k43 k43Var, long j) {
-        this(i, s84Var, k43Var, j, false);
-    }
-
-    public fm0(long j, View view, Interpolator interpolator) {
-        this(0, new em0(view), interpolator, j, false);
     }
 }

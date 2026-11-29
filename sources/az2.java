@@ -1,40 +1,7 @@
 // default package
 
-import android.util.Log;
-import java.util.concurrent.atomic.AtomicReference;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class az2 {
-    public static final sae c = new sae();
-    public final au7 a;
-    public final AtomicReference b = new AtomicReference(null);
-
-    public az2(au7 au7Var) {
-        this.a = au7Var;
-        au7Var.a(new ht2(this, (byte) 3));
-    }
-
-    public final sae a() {
-        az2 az2Var = (az2) this.b.get();
-        return az2Var == null ? c : az2Var.a();
-    }
-
-    public final boolean b() {
-        az2 az2Var = (az2) this.b.get();
-        return az2Var != null && az2Var.b();
-    }
-
-    public final boolean c() {
-        az2 az2Var = (az2) this.b.get();
-        return az2Var != null && az2Var.c();
-    }
-
-    public final void d(String str, long j, oa0 oa0Var) {
-        String i = c00.i("Deferring native open session: ", str);
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", i, null);
-        }
-        this.a.a(new ps0((Object) str, j, (Object) oa0Var, (byte) 1));
-    }
+public interface az2 {
+    sy2 c();
 }

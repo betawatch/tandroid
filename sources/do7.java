@@ -1,70 +1,35 @@
 // default package
 
-import android.app.Notification;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import java.util.ArrayList;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.tgnet.tl.TL_feed;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class do7 {
-    public final CharSequence a;
-    public final long b;
-    public final b78 c;
-    public final Bundle d = new Bundle();
-    public String e;
-    public Uri f;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class do7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qo7 b;
+    public final /* synthetic */ oo7 c;
 
-    public do7(CharSequence charSequence, long j, b78 b78Var) {
-        this.a = charSequence;
-        this.b = j;
-        this.c = b78Var;
+    public /* synthetic */ do7(qo7 qo7Var, oo7 oo7Var, byte b) {
+        this.a = b;
+        this.b = qo7Var;
+        this.c = oo7Var;
     }
 
-    public static Bundle[] a(ArrayList arrayList) {
-        Bundle[] bundleArr = new Bundle[arrayList.size()];
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            do7 do7Var = (do7) arrayList.get(i);
-            b78 b78Var = do7Var.c;
-            Bundle bundle = new Bundle();
-            CharSequence charSequence = do7Var.a;
-            if (charSequence != null) {
-                bundle.putCharSequence("text", charSequence);
-            }
-            bundle.putLong("time", do7Var.b);
-            bundle.putCharSequence("sender", b78Var.a);
-            if (Build.VERSION.SDK_INT >= 28) {
-                bundle.putParcelable("sender_person", co7.a(go.G(b78Var)));
-            } else {
-                bundle.putBundle("person", b78Var.b());
-            }
-            String str = do7Var.e;
-            if (str != null) {
-                bundle.putString(TeXSymbolParser.TYPE_ATTR, str);
-            }
-            Uri uri = do7Var.f;
-            if (uri != null) {
-                bundle.putParcelable("uri", uri);
-            }
-            bundle.putBundle("extras", do7Var.d);
-            bundleArr[i] = bundle;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        oo7 oo7Var = this.c;
+        qo7 qo7Var = this.b;
+        switch (b) {
+            case 0:
+                qo7Var.x0(oo7Var);
+                break;
+            default:
+                oo7Var.t = null;
+                TL_feed.TL_feed_readFeed tL_feed_readFeed = new TL_feed.TL_feed_readFeed();
+                tL_feed_readFeed.max_position = oo7Var.s;
+                qo7Var.getConnectionsManager().sendRequest(tL_feed_readFeed, new co7(qo7Var, (byte) 1));
+                break;
         }
-        return bundleArr;
-    }
-
-    public final Notification.MessagingStyle.Message b() {
-        int i = Build.VERSION.SDK_INT;
-        long j = this.b;
-        b78 b78Var = this.c;
-        CharSequence charSequence = this.a;
-        Notification.MessagingStyle.Message b = i >= 28 ? co7.b(charSequence, j, go.G(b78Var)) : bo7.a(charSequence, j, b78Var.a);
-        String str = this.e;
-        if (str != null) {
-            bo7.b(b, str, this.f);
-        }
-        return b;
     }
 }

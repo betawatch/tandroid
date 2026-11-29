@@ -1,35 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class e3f {
-    public static final o8a a(o8a o8aVar, sjf sjfVar) {
-        o8aVar.getClass();
-        sjfVar.getClass();
-        if (!ur5.a(o8aVar.e(), q8a.b)) {
-            return o8aVar.isInline() ? a(o8aVar.i(0), sjfVar) : o8aVar;
-        }
-        nyd.a(o8aVar);
-        return o8aVar;
-    }
-
-    public static final k3d b(qw5 qw5Var, o8a o8aVar) {
-        o8aVar.getClass();
-        nye e = o8aVar.e();
-        if (e instanceof vi8) {
-            return k3d.f;
-        }
-        if (ur5.a(e, tdb.c)) {
-            return k3d.d;
-        }
-        if (!ur5.a(e, tdb.d)) {
-            return k3d.c;
-        }
-        o8a a = a(o8aVar.i(0), qw5Var.b);
-        nye e2 = a.e();
-        if ((e2 instanceof nm8) || ur5.a(e2, q8a.c)) {
-            return k3d.e;
-        }
-        throw new ww5("Value of type '" + a.a() + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + a.e() + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
-    }
 }

@@ -1,66 +1,63 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.AbstractCollection;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.Random;
-import java.util.regex.Pattern;
-import org.json.JSONObject;
+import androidx.car.app.g;
+import androidx.car.app.media.OpenMicrophoneResponse;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class qd1 {
-    public static final Pattern a = Pattern.compile("urn:x-cast:[-A-Za-z0-9_]+(\\.[-A-Za-z0-9_]+)*");
-    public static final Random b = new Random(SystemClock.elapsedRealtime());
+    public static final int AUDIO_CONTENT_BUFFER_SIZE = 512;
+    public static final String AUDIO_CONTENT_MIME = "audio/l16";
+    public static final int AUDIO_CONTENT_SAMPLING_RATE = 16000;
+    private static final int RECORDSTATE_RECORDING = 1;
+    private static final int RECORDSTATE_REMOTE_CLOSED = 2;
+    private static final int RECORDSTATE_STOPPED = 0;
+    private final g mCarContext;
+    private OpenMicrophoneResponse mOpenMicrophoneResponse;
+    private int mRecordingState = 0;
+    private final Object mRecordingStateLock = new Object();
 
-    public static String a(String str, JSONObject jSONObject) {
-        if (jSONObject == null || !jSONObject.has(str)) {
-            return null;
-        }
-        return jSONObject.optString(str);
+    public static qd1 create(g gVar) {
+        throw null;
     }
 
-    public static void b(String str) {
-        if (TextUtils.isEmpty(str)) {
-            lq5.j("Namespace cannot be null or empty");
-            return;
-        }
-        if (str.length() > 128) {
-            lq5.j("Invalid namespace length");
-        } else if (!str.startsWith("urn:x-cast:")) {
-            lq5.j("Namespace must begin with the prefix \"urn:x-cast:\"");
-        } else {
-            if (str.length() != 11) {
-                return;
+    public int read(byte[] bArr, int i, int i2) {
+        synchronized (this.mRecordingStateLock) {
+            int i3 = this.mRecordingState;
+            if (i3 == 0) {
+                throw new IllegalStateException("Called read before calling startRecording or after calling stopRecording");
             }
-            lq5.j("Namespace must begin with the prefix \"urn:x-cast:\" and have non-empty suffix");
+            if (i3 != 2) {
+                return readInternal(bArr, i, i2);
+            }
+            return -1;
         }
     }
 
-    public static ArrayList c(int[] iArr) {
-        ArrayList arrayList = new ArrayList();
-        int length = iArr.length;
-        int i = 0;
-        while (i < length) {
-            i = qd4.g(iArr[i], i, 1, arrayList);
+    public abstract int readInternal(byte[] bArr, int i, int i2);
+
+    public void startRecording() {
+        synchronized (this.mRecordingStateLock) {
+            if (this.mRecordingState == 0) {
+                throw null;
+            }
+            throw new IllegalStateException("Cannot start recording if it has started and not been stopped");
         }
-        return arrayList;
     }
 
-    public static boolean d(Object obj, Object obj2) {
-        return obj == null ? obj2 == null : obj2 != null && obj.equals(obj2);
+    public void stopRecording() {
+        synchronized (this.mRecordingStateLock) {
+            OpenMicrophoneResponse openMicrophoneResponse = this.mOpenMicrophoneResponse;
+            if (openMicrophoneResponse != null) {
+                if (this.mRecordingState != 2) {
+                    openMicrophoneResponse.getCarAudioCallback().onStopRecording();
+                }
+                this.mOpenMicrophoneResponse = null;
+            }
+            stopRecordingInternal();
+            this.mRecordingState = 0;
+        }
     }
 
-    public static int[] e(AbstractCollection abstractCollection) {
-        int[] iArr = new int[abstractCollection.size()];
-        Iterator it = abstractCollection.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            iArr[i] = ((Integer) it.next()).intValue();
-            i++;
-        }
-        return iArr;
-    }
+    public abstract void stopRecordingInternal();
 }

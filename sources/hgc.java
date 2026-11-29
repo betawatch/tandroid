@@ -1,18 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class hgc extends e23 {
-    public final ey7 b;
-    public final ey7 c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public int g;
+import org.telegram.tgnet.InputSerializedData;
 
-    public hgc(x1c x1cVar) {
-        super(x1cVar);
-        this.b = new ey7(rfd.a);
-        this.c = new ey7(4);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hgc implements sfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ InputSerializedData b;
+
+    public /* synthetic */ hgc(InputSerializedData inputSerializedData, byte b) {
+        this.a = b;
+        this.b = inputSerializedData;
+    }
+
+    @Override // sfc
+    public final Object a(Object obj) {
+        byte b = this.a;
+        InputSerializedData inputSerializedData = this.b;
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        switch (b) {
+            case 0:
+                return Long.valueOf(inputSerializedData.readInt64(booleanValue));
+            case 1:
+                return Integer.valueOf(inputSerializedData.readInt32(booleanValue));
+            case 2:
+                return inputSerializedData.readString(booleanValue);
+            default:
+                return inputSerializedData.readByteArray(booleanValue);
+        }
     }
 }

@@ -1,13 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public interface g84 {
-    public static final z6f v = new z6f((byte) 19);
+public final class g84 {
+    public final u4c a;
+    public final int[] b;
 
-    void D();
-
-    x1c e0(int i, int i2);
-
-    void m0(zy9 zy9Var);
+    public g84(u4c u4cVar, int... iArr) {
+        if (iArr.length == 0) {
+            rid.d("ETSDefinition", "Empty tracks are not allowed", new IllegalArgumentException());
+        }
+        this.a = u4cVar;
+        this.b = iArr;
+    }
 }

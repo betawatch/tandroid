@@ -1,164 +1,88 @@
 // default package
 
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jta implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vta b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class jta implements yf3 {
+    public final char a;
+    public int b = 0;
+    public final LinkedList c = new LinkedList();
 
-    public /* synthetic */ jta(vta vtaVar, byte b) {
-        this.a = b;
-        this.b = vtaVar;
+    public jta(char c) {
+        this.a = c;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        tta ttaVar;
-        byte b = this.a;
-        boolean z = true;
-        vta vtaVar = this.b;
-        switch (b) {
-            case 0:
-                if (vtaVar.Q.getAlpha() >= 1.0f) {
-                    vtaVar.h0.run();
+    @Override // yf3
+    public final void a(rnb rnbVar, rnb rnbVar2, int i) {
+        yf3 yf3Var;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                yf3Var = (yf3) linkedList.getFirst();
+                break;
+            } else {
+                yf3Var = (yf3) it.next();
+                if (yf3Var.c() <= i) {
                     break;
                 }
-                break;
-            case 1:
-                if (vtaVar.Q.getAlpha() >= 1.0f) {
-                    vtaVar.h0.run();
-                    break;
-                }
-                break;
-            case 2:
-                vtaVar.b((lta) view);
-                break;
-            case 3:
-                vtaVar.b((lta) view);
-                break;
-            case 4:
-                vta vtaVar2 = this.b;
-                LinearLayout linearLayout = vtaVar2.H;
-                tta[] ttaVarArr = vtaVar2.n;
-                if (vtaVar2.getAlpha() >= 1.0f && !vtaVar2.i0) {
-                    if (vtaVar2.k0) {
-                        vtaVar2.a(vtaVar2.a0, vtaVar2.b0, vtaVar2.c0, vtaVar2.d0);
-                        break;
-                    } else {
-                        ArrayList arrayList = new ArrayList();
-                        for (tta ttaVar2 : ttaVarArr) {
-                            if (ttaVar2 != null) {
-                                TL_stars.StarGift starGift = ttaVar2.h;
-                                if ((starGift != null ? starGift : null) != null) {
-                                    if (starGift == null) {
-                                        starGift = null;
-                                    }
-                                    arrayList.add(starGift);
-                                }
-                            }
-                        }
-                        if (!arrayList.isEmpty() && vtaVar2.f0 != null) {
-                            TextView textView = vtaVar2.L;
-                            vtaVar2.i0 = true;
-                            vtaVar2.k0 = false;
-                            kg5 kg5Var = vtaVar2.U;
-                            if (kg5Var != null) {
-                                kg5Var.f(true);
-                                vtaVar2.U = null;
-                            }
-                            textView.setText("");
-                            vtaVar2.M.setText(ob6.a0(null, null, 2131749722, cc.J0(vtaVar2.getGiftsSuccessChance())));
-                            for (int i = 0; i < ttaVarArr.length; i++) {
-                                tta ttaVar3 = ttaVarArr[i];
-                                if (ttaVar3 != null) {
-                                    ttaVar3.setClickable(false);
-                                    tta ttaVar4 = ttaVarArr[i];
-                                    TL_stars.StarGift starGift2 = ttaVar4.h;
-                                    if (starGift2 == null) {
-                                        starGift2 = null;
-                                    }
-                                    if (starGift2 == null) {
-                                        ttaVar4.animate().alpha(0.0f).start();
-                                    }
-                                }
-                            }
-                            int i2 = 0;
-                            while (true) {
-                                if (i2 < ttaVarArr.length) {
-                                    tta ttaVar5 = ttaVarArr[i2];
-                                    if (ttaVar5 != null) {
-                                        TL_stars.StarGift starGift3 = ttaVar5.h;
-                                        if ((starGift3 != null ? starGift3 : null) != null) {
-                                            if (starGift3 == null) {
-                                                starGift3 = null;
-                                            }
-                                            textView.setText(starGift3.title + " #" + ob6.E(starGift3.num, ','));
-                                        }
-                                    }
-                                    i2++;
-                                }
-                            }
-                            vtaVar2.R.animate().alpha(0.0f).start();
-                            linearLayout.animate().alpha(0.0f).start();
-                            vtaVar2.S.animate().alpha(1.0f).start();
-                            vtaVar2.Q.animate().alpha(0.25f).start();
-                            vtaVar2.K.d();
-                            ArrayList arrayList2 = new ArrayList();
-                            for (tta ttaVar6 : ttaVarArr) {
-                                TL_stars.StarGift starGift4 = ttaVar6.h;
-                                if ((starGift4 != null ? starGift4 : null) != null) {
-                                    if (starGift4 == null) {
-                                        starGift4 = null;
-                                    }
-                                    arrayList2.add(starGift4);
-                                }
-                            }
-                            vtaVar2.f0.a(arrayList2, new ia7(vtaVar2, arrayList2, (byte) 11), new uoa(vtaVar2, (byte) 4));
-                            break;
-                        } else {
-                            hl.B3(linearLayout);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                tta ttaVar7 = (tta) view;
-                TL_stars.StarGift starGift5 = ttaVar7.h;
-                if (starGift5 == null) {
-                    starGift5 = null;
-                }
-                if (starGift5 != null && !ttaVar7.n) {
-                    ttaVar7.a(null, true);
-                    vtaVar.d(true);
-                    break;
-                } else {
-                    int i3 = 0;
-                    while (true) {
-                        tta[] ttaVarArr2 = vtaVar.n;
-                        if (i3 < ttaVarArr2.length && (ttaVar = ttaVarArr2[i3]) != view) {
-                            if (ttaVar != null) {
-                                TL_stars.StarGift starGift6 = ttaVar.h;
-                                if (starGift6 == null) {
-                                    starGift6 = null;
-                                }
-                                if (starGift6 != null) {
-                                    z = false;
-                                }
-                            }
-                            i3++;
-                        }
-                    }
-                    vtaVar.g0.a(new ku9(vtaVar, ttaVar7, (byte) 10), Boolean.valueOf(z));
-                    break;
-                }
-                break;
+            }
         }
+        yf3Var.a(rnbVar, rnbVar2, i);
+    }
+
+    @Override // yf3
+    public final char b() {
+        return this.a;
+    }
+
+    @Override // yf3
+    public final int c() {
+        return this.b;
+    }
+
+    @Override // yf3
+    public final int d(xf3 xf3Var, xf3 xf3Var2) {
+        yf3 yf3Var;
+        int i = xf3Var.g;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                yf3Var = (yf3) linkedList.getFirst();
+                break;
+            }
+            yf3Var = (yf3) it.next();
+            if (yf3Var.c() <= i) {
+                break;
+            }
+        }
+        return yf3Var.d(xf3Var, xf3Var2);
+    }
+
+    @Override // yf3
+    public final char e() {
+        return this.a;
+    }
+
+    public final void f(yf3 yf3Var) {
+        int c = yf3Var.c();
+        LinkedList linkedList = this.c;
+        ListIterator listIterator = linkedList.listIterator();
+        while (listIterator.hasNext()) {
+            int c2 = ((yf3) listIterator.next()).c();
+            if (c > c2) {
+                listIterator.previous();
+                listIterator.add(yf3Var);
+                return;
+            } else if (c == c2) {
+                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
+            }
+        }
+        linkedList.add(yf3Var);
+        this.b = c;
     }
 }

@@ -4,14 +4,14 @@ import android.graphics.Rect;
 import androidx.car.app.IOnDoneCallback;
 import androidx.car.app.ISurfaceCallback;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 class RemoteUtils$SurfaceCallbackStub extends ISurfaceCallback.Stub {
-    private final a36 mLifecycle;
-    private final vfb mSurfaceCallback;
+    private final x46 mLifecycle;
+    private final vib mSurfaceCallback;
 
-    public RemoteUtils$SurfaceCallbackStub(a36 a36Var, vfb vfbVar) {
-        this.mLifecycle = a36Var;
+    public RemoteUtils$SurfaceCallbackStub(x46 x46Var, vib vibVar) {
+        this.mLifecycle = x46Var;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -40,12 +40,12 @@ class RemoteUtils$SurfaceCallbackStub extends ISurfaceCallback.Stub {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ Object lambda$onSurfaceAvailable$0(h31 h31Var) {
+    public /* synthetic */ Object lambda$onSurfaceAvailable$0(h41 h41Var) {
         throw null;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ Object lambda$onSurfaceDestroyed$3(h31 h31Var) {
+    public /* synthetic */ Object lambda$onSurfaceDestroyed$3(h41 h41Var) {
         throw null;
     }
 
@@ -56,18 +56,18 @@ class RemoteUtils$SurfaceCallbackStub extends ISurfaceCallback.Stub {
 
     @Override // androidx.car.app.ISurfaceCallback
     public void onClick(float f, float f2) {
-        hrb.a(new sa8(this.mLifecycle, new b(this, f, f2, (byte) 0), "onClick", (byte) 16));
+        jub.a(new bd8(this.mLifecycle, new b(this, f, f2, (byte) 0), "onClick", (byte) 16));
     }
 
     @Override // androidx.car.app.ISurfaceCallback
     public void onFling(float f, float f2) {
-        hrb.a(new sa8(this.mLifecycle, new b(this, f, f2, (byte) 2), "onFling", (byte) 16));
+        jub.a(new bd8(this.mLifecycle, new b(this, f, f2, (byte) 2), "onFling", (byte) 16));
     }
 
     @Override // androidx.car.app.ISurfaceCallback
     public void onScale(final float f, final float f2, final float f3) {
-        hrb.a(new sa8(this.mLifecycle, new da9() { // from class: androidx.car.app.utils.d
-            @Override // da9
+        jub.a(new bd8(this.mLifecycle, new vc9() { // from class: androidx.car.app.utils.d
+            @Override // vc9
             public final Object a() {
                 Object lambda$onScale$6;
                 lambda$onScale$6 = RemoteUtils$SurfaceCallbackStub.this.lambda$onScale$6(f, f2, f3);
@@ -78,7 +78,7 @@ class RemoteUtils$SurfaceCallbackStub extends ISurfaceCallback.Stub {
 
     @Override // androidx.car.app.ISurfaceCallback
     public void onScroll(float f, float f2) {
-        hrb.a(new sa8(this.mLifecycle, new b(this, f, f2, (byte) 1), "onScroll", (byte) 16));
+        jub.a(new bd8(this.mLifecycle, new b(this, f, f2, (byte) 1), "onScroll", (byte) 16));
     }
 
     @Override // androidx.car.app.ISurfaceCallback
@@ -87,13 +87,13 @@ class RemoteUtils$SurfaceCallbackStub extends ISurfaceCallback.Stub {
     }
 
     @Override // androidx.car.app.ISurfaceCallback
-    public void onSurfaceAvailable(h31 h31Var, IOnDoneCallback iOnDoneCallback) {
-        e.b(this.mLifecycle, iOnDoneCallback, "onSurfaceAvailable", new a(this, h31Var, (byte) 1));
+    public void onSurfaceAvailable(h41 h41Var, IOnDoneCallback iOnDoneCallback) {
+        e.b(this.mLifecycle, iOnDoneCallback, "onSurfaceAvailable", new a(this, h41Var, (byte) 1));
     }
 
     @Override // androidx.car.app.ISurfaceCallback
-    public void onSurfaceDestroyed(h31 h31Var, IOnDoneCallback iOnDoneCallback) {
-        e.b(this.mLifecycle, iOnDoneCallback, "onSurfaceDestroyed", new a(this, h31Var, (byte) 0));
+    public void onSurfaceDestroyed(h41 h41Var, IOnDoneCallback iOnDoneCallback) {
+        e.b(this.mLifecycle, iOnDoneCallback, "onSurfaceDestroyed", new a(this, h41Var, (byte) 0));
     }
 
     @Override // androidx.car.app.ISurfaceCallback

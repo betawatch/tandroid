@@ -1,40 +1,17 @@
 // default package
 
-import android.view.View;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jb2 implements em {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class jb2 implements qe5 {
+    public final /* synthetic */ rb2 a;
 
-    public /* synthetic */ jb2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public jb2(rb2 rb2Var) {
+        this.a = rb2Var;
     }
 
-    @Override // em
-    public final void invalidate() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((wb2) obj).r2();
-                break;
-            case 1:
-                Iterator it = ((y85) obj).i.iterator();
-                while (it.hasNext()) {
-                    ((View) it.next()).invalidate();
-                }
-                break;
-            default:
-                w0a w0aVar = (w0a) obj;
-                if (!ri5.b && w0aVar.getParent() != null) {
-                    ((View) w0aVar.getParent()).invalidate();
-                    break;
-                }
-                break;
-        }
+    @Override // qe5
+    public final void a(re5 re5Var, long j) {
+        rb2 rb2Var = this.a;
+        rb2Var.d0(rb2Var.getMessagesController().N0(Long.valueOf(j)), re5Var);
     }
 }

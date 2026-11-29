@@ -1,50 +1,89 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class lb5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mb5 b;
+public abstract class lb5 extends FrameLayout implements tqb {
+    public df0 a;
+    public yoa b;
+    public yoa c;
+    public ImageView d;
+    public rc0 e;
+    public TLRPC.User f;
+    public Paint h;
+    public int n;
+    public boolean r;
+    public int s;
 
-    public /* synthetic */ lb5(mb5 mb5Var, byte b) {
-        this.a = b;
-        this.b = mb5Var;
+    public final void a(int i, int i2) {
+        this.n = i;
+        ImageView imageView = this.d;
+        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
+        this.c.setTextColor(i2);
+        brb.F1(imageView.getDrawable(), i2 & 620756991, true);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        mb5 mb5Var = this.b;
-        switch (b) {
-            case 0:
-                mb5Var.O0 = null;
-                mb5Var.E.F = false;
-                ka5 ka5Var = mb5Var.F;
-                if (ka5Var != null) {
-                    if (ka5Var.getParent() != null) {
-                        mb5Var.removeView(mb5Var.F);
-                        mb5Var.F.e();
-                    }
-                    mb5Var.F = null;
-                    break;
-                }
-                break;
-            case 1:
-                super.onAnimationEnd(animator);
-                mb5Var.K0 = null;
-                mb5Var.J0 = 0.0f;
-                mb5Var.invalidate();
-                break;
-            default:
-                mb5Var.C0 = null;
-                mb5Var.z0 = 1.0f;
-                mb5Var.s0 = 0.0f;
-                mb5Var.t0 = 0.0f;
-                mb5Var.invalidate();
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.r) {
+            canvas2 = canvas;
+            canvas2.drawLine(nd6.a0 ? 0.0f : hm.L(68.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (nd6.a0 ? hm.L(68.0f) : 0), getMeasuredHeight() - 1, this.h);
+        } else {
+            canvas2 = canvas;
         }
+        super.dispatchDraw(canvas2);
+    }
+
+    public CharSequence getName() {
+        return this.b.getText();
+    }
+
+    public TLRPC.User getUser() {
+        return this.f;
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(58.0f), TLObject.FLAG_30));
+    }
+
+    public void setDrawDivider(boolean z) {
+        this.r = z;
+        invalidate();
+    }
+
+    @Override // tqb
+    public final void updateColors() {
+        int w0;
+        try {
+            this.h.setColor(brb.w0(null, brb.Xg, false));
+            if (this.d != null && this.c != null && (w0 = brb.w0(null, this.n, false)) != this.s) {
+                this.s = w0;
+                a(this.n, w0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
+    }
+
+    @Override // tqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

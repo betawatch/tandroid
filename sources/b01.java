@@ -1,94 +1,55 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaExtractor;
-import android.view.Surface;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.webrtc.EglBase;
-import org.webrtc.SurfaceTextureHelper;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class b01 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d01 b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class b01 extends n1a {
+    public final /* synthetic */ byte n0;
 
-    public /* synthetic */ b01(d01 d01Var, byte b) {
-        this.a = b;
-        this.b = d01Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b01(Context context, tsb tsbVar) {
+        super(tsbVar, context, false);
+        this.n0 = (byte) 3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        d01 d01Var = this.b;
-        switch (b) {
+    @Override // n1a, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.n0) {
             case 0:
-                d01Var.u = true;
-                d01Var.c.removeCallbacksAndMessages(null);
-                MediaExtractor mediaExtractor = d01Var.n;
-                if (mediaExtractor != null) {
-                    mediaExtractor.release();
-                    d01Var.n = null;
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
                 }
-                d01Var.m = -1L;
-                d01Var.r.clear();
-                MediaCodec mediaCodec = d01Var.g;
-                if (mediaCodec != null) {
-                    try {
-                        mediaCodec.stop();
-                    } catch (Throwable unused) {
-                    }
-                    d01Var.g.release();
-                    d01Var.g = null;
-                }
-                d01Var.h = null;
-                SurfaceTextureHelper surfaceTextureHelper = d01Var.d;
-                if (surfaceTextureHelper != null) {
-                    surfaceTextureHelper.stopListening();
-                    d01Var.d.dispose();
-                    d01Var.d = null;
-                }
-                Surface surface = d01Var.e;
-                if (surface != null) {
-                    surface.release();
-                    d01Var.e = null;
-                }
-                d01Var.b.quitSafely();
-                return;
+                break;
             case 1:
-                try {
-                    EglBase eglBase = VideoCapturerDevice.getEglBase();
-                    SurfaceTextureHelper create = SurfaceTextureHelper.create("BroadcastTileTexture", eglBase != null ? eglBase.getEglBaseContext() : null);
-                    d01Var.d = create;
-                    if (create == null) {
-                        throw new IllegalStateException("no SurfaceTextureHelper");
-                    }
-                    d01Var.e = new Surface(d01Var.d.getSurfaceTexture());
-                    d01Var.d.startListening(new c01(d01Var, b2));
-                    return;
-                } catch (Throwable th) {
-                    d01Var.v.b(d01Var.a, th);
-                    return;
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
                 }
+                break;
+            case 2:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                break;
             default:
-                d01Var.t = false;
-                if (d01Var.u || d01Var.e == null) {
-                    return;
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
                 }
-                try {
-                    d01Var.a();
-                    if (d01Var.f.isEmpty() || d01Var.t || d01Var.u) {
-                        return;
-                    }
-                    d01Var.t = true;
-                    d01Var.c.postDelayed(new b01(d01Var, (byte) 2), 16L);
-                    return;
-                } catch (Throwable th2) {
-                    d01Var.v.b(d01Var.a, th2);
-                    return;
-                }
+                break;
         }
+        return d(motionEvent);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ b01(Context context, boolean z, wqb wqbVar, byte b) {
+        super(wqbVar, context, z);
+        this.n0 = b;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ b01(Context context) {
+        super(context);
+        this.n0 = (byte) 1;
     }
 }

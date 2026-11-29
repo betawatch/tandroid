@@ -1,64 +1,86 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Set;
+import android.os.Build;
+import android.view.WindowInsets;
+import android.view.WindowInsetsAnimation;
+import android.view.WindowInsetsAnimation$Callback;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class b5d extends d05 {
-    @Override // hg0
-    public final IInterface b(IBinder iBinder) {
-        iBinder.getClass();
-        int i = k5d.b;
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
-        return queryLocalInterface instanceof m5d ? (m5d) queryLocalInterface : new i5d(iBinder);
+public final class b5d extends WindowInsetsAnimation$Callback {
+    public final r4d a;
+    public List b;
+    public ArrayList c;
+    public final HashMap d;
+
+    public b5d(r4d r4dVar) {
+        super(0);
+        this.d = new HashMap();
+        this.a = r4dVar;
     }
 
-    @Override // hg0
-    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        if (fileDescriptor == null || strArr == null) {
-            return;
+    public final e5d a(WindowInsetsAnimation windowInsetsAnimation) {
+        HashMap hashMap = this.d;
+        e5d e5dVar = (e5d) hashMap.get(windowInsetsAnimation);
+        if (e5dVar == null) {
+            e5dVar = new e5d(0, null, 0L);
+            if (Build.VERSION.SDK_INT >= 30) {
+                e5dVar.a = new c5d(windowInsetsAnimation);
+            }
+            hashMap.put(windowInsetsAnimation, e5dVar);
         }
-        super.e(str, fileDescriptor, printWriter, strArr);
+        return e5dVar;
     }
 
-    @Override // hg0
-    public final a94[] f() {
-        return kid.b;
+    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
+        a(windowInsetsAnimation);
+        this.a.b();
+        this.d.remove(windowInsetsAnimation);
     }
 
-    @Override // hg0
-    public final int i() {
-        return 17895000;
+    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
+        a(windowInsetsAnimation);
+        this.a.getClass();
     }
 
-    @Override // hg0
-    public final void j(wi5 wi5Var, Set set) {
-        if (set != null) {
-            super.j(wi5Var, set);
+    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
+        ArrayList arrayList = this.c;
+        if (arrayList == null) {
+            ArrayList arrayList2 = new ArrayList(list.size());
+            this.c = arrayList2;
+            this.b = DesugarCollections.unmodifiableList(arrayList2);
+        } else {
+            arrayList.clear();
         }
+        for (int size = list.size() - 1; size >= 0; size--) {
+            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
+            e5d a = a(windowInsetsAnimation);
+            a.a.d(windowInsetsAnimation.getFraction());
+            this.c.add(a);
+        }
+        t5d h = t5d.h(null, windowInsets);
+        this.a.c(h, this.b);
+        return h.g();
     }
 
-    @Override // hg0
-    public final String l() {
-        return "com.google.firebase.pnv.internal.IFpnvService";
-    }
-
-    @Override // hg0
-    public final String n() {
-        return "com.google.android.gms.firebase.fpnv.service.START";
-    }
-
-    @Override // hg0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // hg0
-    public final boolean x() {
-        return true;
+    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
+        a(windowInsetsAnimation);
+        gs5 f = c5d.f(bounds);
+        gs5 e = c5d.e(bounds);
+        r4d r4dVar = this.a;
+        if (r4dVar.c == 0) {
+            Iterator it = r4dVar.d.iterator();
+            while (it.hasNext()) {
+                ((q4d) it.next()).v();
+            }
+        }
+        r4dVar.c++;
+        ce3.d();
+        return ce3.a(f.d(), e.d());
     }
 }

@@ -24,7 +24,7 @@ import org.json.JSONObject;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final class fb extends FrameLayout {
     public final db E;
@@ -35,99 +35,99 @@ public final class fb extends FrameLayout {
     public int J;
     public float K;
     public boolean L;
-    public gt M;
-    public vs N;
-    public vs O;
+    public gu M;
+    public vt N;
+    public vt O;
     public AsyncTask P;
-    public final uk5 a;
+    public final om5 a;
     public boolean b;
-    public final hf0 c;
+    public final hg0 c;
     public final FrameLayout d;
     public final FrameLayout e;
     public final ImageView f;
-    public final hf0 h;
+    public final hg0 h;
     public final ImageView n;
     public final TextView r;
     public final TextView s;
-    public final t62 w;
+    public final w72 w;
     public final wa x;
     public final ArrayList y;
 
     public fb(Activity activity) {
         super(activity);
-        int i = yac.t0;
+        int i = aec.t0;
         this.y = new ArrayList();
         this.K = 0.0f;
         setWillNotDraw(false);
-        int i2 = yac.t0;
+        int i2 = aec.t0;
         c cVar = new c(this, (byte) 5);
         ua uaVar = new ua(this);
-        uk5 uk5Var = new uk5((vnb) null);
-        this.a = uk5Var;
-        wa waVar = new wa(this, activity, i2, cVar, uaVar, uk5Var);
+        om5 om5Var = new om5((wqb) null);
+        this.a = om5Var;
+        wa waVar = new wa(this, activity, i2, cVar, uaVar, om5Var);
         this.x = waVar;
         waVar.g3.r = false;
         waVar.setOverScrollMode(2);
         waVar.setPadding(0, 0, 0, 0);
-        addView(waVar, tre.e(-1, -1, jn7.D1));
+        addView(waVar, dve.e(-1, -1, op7.D1));
         FrameLayout frameLayout = new FrameLayout(activity);
         this.d = frameLayout;
         FrameLayout frameLayout2 = new FrameLayout(activity);
         this.e = frameLayout2;
-        hf0 Z = aob.Z(this.H, this.J, 15, 15);
+        hg0 Z = brb.Z(this.H, this.J, 15, 15);
         this.c = Z;
         frameLayout2.setBackground(Z);
-        iye.b(frameLayout2, 0.04f, 1.25f);
-        frameLayout.addView(frameLayout2, tre.d(-1, -2.0f, 7, 12.0f, 0.0f, 12.0f, 15.0f));
+        s1f.b(frameLayout2, 0.04f, 1.25f);
+        frameLayout.addView(frameLayout2, dve.d(-1, -2.0f, 7, 12.0f, 0.0f, 12.0f, 15.0f));
         ImageView imageView = new ImageView(activity);
         this.f = imageView;
-        frameLayout2.addView(imageView, tre.d(24, 24.0f, 19, 16.0f, 16.0f, 16.0f, 16.0f));
+        frameLayout2.addView(imageView, dve.d(24, 24.0f, 19, 16.0f, 16.0f, 16.0f, 16.0f));
         ImageView imageView2 = new ImageView(activity);
         this.n = imageView2;
-        iye.a(imageView2);
+        s1f.a(imageView2);
         imageView2.setScaleType(ImageView.ScaleType.CENTER);
         imageView2.setImageResource(R.drawable.msg_copy);
-        hf0 Z2 = aob.Z(0, 0, 6, 6);
+        hg0 Z2 = brb.Z(0, 0, 6, 6);
         this.h = Z2;
         imageView2.setBackground(Z2);
-        frameLayout2.addView(imageView2, tre.d(32, 32.0f, 53, 14.0f, 14.0f, 14.0f, 14.0f));
+        frameLayout2.addView(imageView2, dve.d(32, 32.0f, 53, 14.0f, 14.0f, 14.0f, 14.0f));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(1);
-        frameLayout2.addView(linearLayout, tre.d(-1, -2.0f, 16, 54.0f, 9.0f, 54.0f, 9.0f));
+        frameLayout2.addView(linearLayout, dve.d(-1, -2.0f, 16, 54.0f, 9.0f, 54.0f, 9.0f));
         TextView textView = new TextView(activity);
         this.r = textView;
         textView.setTextSize(1, 16.0f);
-        textView.setTypeface(hl.o());
+        textView.setTypeface(hm.o());
         textView.setMaxLines(4);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayout.addView(textView, tre.t(-1, -2, 55, 0, 0, 0, 2));
+        linearLayout.addView(textView, dve.t(-1, -2, 55, 0, 0, 0, 2));
         TextView textView2 = new TextView(activity);
         this.s = textView2;
         textView2.setTextSize(1, 14.0f);
         textView2.setMaxLines(3);
         textView2.setEllipsize(TextUtils.TruncateAt.MIDDLE);
-        linearLayout.addView(textView2, tre.t(-1, -2, 55, 0, 0, 0, 0));
+        linearLayout.addView(textView2, dve.t(-1, -2, 55, 0, 0, 0, 0));
         this.E = new db(null, i, new c1(this, (byte) 6));
-        this.w = new t62(activity, (byte) 1);
-        int i3 = aob.Gl;
-        c(aob.w0(null, i3, false), hl.B(aob.w0(null, i3, false)) >= 0.721f ? -16777216 : -1);
+        this.w = new w72(activity, (byte) 1);
+        int i3 = brb.Gl;
+        c(brb.w0(null, i3, false), hm.B(brb.w0(null, i3, false)) >= 0.721f ? -16777216 : -1);
         setOpenProgress(0.0f);
         setImportantForAccessibility(4);
     }
 
-    public static String a(r47 r47Var) {
-        TLRPC.Message message = r47Var.k;
+    public static String a(s67 s67Var) {
+        TLRPC.Message message = s67Var.k;
         if (message != null) {
             TLRPC.MessageMedia messageMedia = message.media;
             if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
                 return messageMedia.webpage.url;
             }
         }
-        CharSequence charSequence = r47Var.v;
+        CharSequence charSequence = s67Var.v;
         if (charSequence == null || charSequence.length() <= 0) {
             return null;
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(r47Var.v);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(s67Var.v);
         for (URLSpan uRLSpan : (URLSpan[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), URLSpan.class)) {
             String url = uRLSpan.getURL();
             if (url != null && !url.startsWith("@") && !url.startsWith("#") && !url.startsWith("$")) {
@@ -168,7 +168,7 @@ public final class fb extends FrameLayout {
                         sharedPreferences2 = sharedPreferences;
                     } catch (Exception e) {
                         e = e;
-                        cc4.g(e, true);
+                        fd4.g(e, true);
                         i = 0;
                         while (true) {
                             try {
@@ -176,7 +176,7 @@ public final class fb extends FrameLayout {
                                 }
                                 i++;
                             } catch (Exception e2) {
-                                cc4.g(e2, true);
+                                fd4.g(e2, true);
                                 return;
                             }
                         }
@@ -237,35 +237,35 @@ public final class fb extends FrameLayout {
             invalidate();
         }
         this.I = i2;
-        float f = hl.B(i) >= 0.721f ? 0.0f : 1.0f;
-        this.H = vm2.f(hl.R1(0.05f, 0.12f, f), i, i2);
+        float f = hm.B(i) >= 0.721f ? 0.0f : 1.0f;
+        this.H = co2.f(hm.R1(0.05f, 0.12f, f), i, i2);
         this.G = i;
-        this.J = vm2.f(hl.R1(0.12f, 0.22f, f), i, i2);
+        this.J = co2.f(hm.R1(0.12f, 0.22f, f), i, i2);
         int i3 = this.H;
-        hf0 hf0Var = this.c;
-        aob.F1(hf0Var, i3, false);
-        aob.F1(hf0Var, this.J, true);
+        hg0 hg0Var = this.c;
+        brb.F1(hg0Var, i3, false);
+        brb.F1(hg0Var, this.J, true);
         this.e.invalidate();
         this.r.setTextColor(i2);
-        this.s.setTextColor(aob.p1(0.6f, i2));
+        this.s.setTextColor(brb.p1(0.6f, i2));
         ImageView imageView = this.f;
         if (imageView.getColorFilter() != null) {
             imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
         }
         this.n.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
-        aob.F1(this.h, aob.p1(1.5f, this.J), true);
-        int v = aob.v(i, aob.p1(0.05f, i2));
-        int v2 = aob.v(i, aob.p1(0.55f, i2));
-        uk5 uk5Var = this.a;
-        SparseIntArray sparseIntArray = (SparseIntArray) uk5Var.b;
-        SparseIntArray sparseIntArray2 = (SparseIntArray) uk5Var.b;
-        sparseIntArray.put(aob.d6, this.G);
-        sparseIntArray2.put(aob.G6, i2);
-        sparseIntArray2.put(aob.e7, v);
-        sparseIntArray2.put(aob.f7, v2);
-        sparseIntArray2.put(aob.G8, aob.p1(0.2f, i2));
-        sparseIntArray2.put(aob.i6, aob.p1(hl.R1(0.05f, 0.12f, f), i2));
-        this.x.i1();
+        brb.F1(this.h, brb.p1(1.5f, this.J), true);
+        int v = brb.v(i, brb.p1(0.05f, i2));
+        int v2 = brb.v(i, brb.p1(0.55f, i2));
+        om5 om5Var = this.a;
+        SparseIntArray sparseIntArray = (SparseIntArray) om5Var.b;
+        SparseIntArray sparseIntArray2 = (SparseIntArray) om5Var.b;
+        sparseIntArray.put(brb.d6, this.G);
+        sparseIntArray2.put(brb.G6, i2);
+        sparseIntArray2.put(brb.e7, v);
+        sparseIntArray2.put(brb.f7, v2);
+        sparseIntArray2.put(brb.G8, brb.p1(0.2f, i2));
+        sparseIntArray2.put(brb.i6, brb.p1(hm.R1(0.05f, 0.12f, f), i2));
+        this.x.j1();
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -324,12 +324,12 @@ public final class fb extends FrameLayout {
             }
             return;
         }
-        oi5 oi5Var = new oi5(new sa(b, this, z));
-        String str3 = bw9.a().c;
+        ik5 ik5Var = new ik5(new sa(b, this, z));
+        String str3 = ty9.a().c;
         if (str3 != null) {
             str2 = str3 + URLEncoder.encode(str);
         }
-        this.P = oi5Var.execute(str2);
+        this.P = ik5Var.execute(str2);
     }
 
     public void setOpenProgress(float f) {

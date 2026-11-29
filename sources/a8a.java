@@ -1,46 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class a8a extends LinearLayout {
-    public final wla a;
-    public final TextView b;
-    public final TextView c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class a8a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jaa b;
+    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
 
-    public a8a(Context context, vnb vnbVar) {
-        super(context);
-        setLayoutParams(new r79(-1, -2));
-        setOrientation(0);
-        setGravity(16);
-        int L = hl.L(14.0f);
-        int i = L / 2;
-        setPadding(L, i, L, i);
-        wla wlaVar = new wla(context);
-        this.a = wlaVar;
-        addView(wlaVar, tre.c(40.0f, 40));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, tre.m(1.0f, 0, -1, 12, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        int i2 = aob.E8;
-        yob.X(textView, i2, vnbVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setTag(textView);
-        textView.setMaxLines(1);
-        linearLayout.addView(textView);
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        yob.Y(textView2, yob.g(i2, jn7.m1), vnbVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTag(textView2);
-        textView2.setMaxLines(1);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayout.addView(textView2);
+    public /* synthetic */ a8a(jaa jaaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
+        this.a = b;
+        this.b = jaaVar;
+        this.c = tL_updateNewChannelMessage;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
+        jaa jaaVar = this.b;
+        switch (b) {
+            case 0:
+                jaaVar.getMessagesController().W3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                break;
+            default:
+                jaaVar.getMessagesController().W3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                break;
+        }
     }
 }

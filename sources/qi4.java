@@ -1,491 +1,325 @@
 // default package
 
-import android.net.TrafficStats;
-import android.text.TextUtils;
-import android.util.Base64;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.security.KeyFactory;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.security.PublicKey;
-import java.security.spec.InvalidKeySpecException;
-import java.security.spec.X509EncodedKeySpec;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.os.CancellationSignal;
+import android.os.SystemClock;
+import android.os.Trace;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import java.nio.MappedByteBuffer;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.Iterator;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.regex.Pattern;
-import org.json.JSONException;
-import org.json.JSONObject;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.FiltersSetupActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class qi4 implements ri4 {
-    public static final Object l = new Object();
-    public final ji4 a;
-    public final oi4 b;
-    public final ym4 c;
-    public final tcc d;
-    public final i26 e;
-    public final Object f;
-    public final ExecutorService g;
-    public final n8a h;
-    public String i;
-    public final HashSet j;
-    public final ArrayList k;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qi4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    static {
-        new AtomicInteger(1);
+    public /* synthetic */ qi4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public qi4(ji4 ji4Var, vw8 vw8Var, ExecutorService executorService, n8a n8aVar) {
-        ji4Var.a();
-        oi4 oi4Var = new oi4(ji4Var.a, vw8Var);
-        ym4 ym4Var = new ym4(ji4Var);
-        sae saeVar = sae.E;
-        if (saeVar == null) {
-            saeVar = new sae();
-            sae.E = saeVar;
-        }
-        tcc tccVar = tcc.c;
-        if (tccVar == null) {
-            tccVar = new tcc(saeVar);
-            tcc.c = tccVar;
-        }
-        i26 i26Var = new i26(new sq2(ji4Var, (byte) 2));
-        this.f = new Object();
-        this.j = new HashSet();
-        this.k = new ArrayList();
-        this.a = ji4Var;
-        this.b = oi4Var;
-        this.c = ym4Var;
-        this.d = tccVar;
-        this.e = i26Var;
-        this.g = executorService;
-        this.h = n8aVar;
-    }
-
-    public final void a(m0b m0bVar) {
-        synchronized (this.f) {
-            this.k.add(m0bVar);
-        }
-    }
-
-    public final synchronized void b(ia0 ia0Var, ia0 ia0Var2) {
-        boolean z = ia0Var2.b == 4;
-        String str = ia0Var2.a;
-        if (z && !TextUtils.isEmpty(str)) {
-            if (TextUtils.equals(ia0Var.a, str)) {
-                r2 = !(ia0Var.b == 4);
-            } else {
-                r2 = true;
+    private final void a() {
+        l45 l45Var = (l45) this.b;
+        synchronized (l45Var) {
+            if (l45Var.a) {
+                return;
             }
-        }
-        if (r2) {
-            Iterator it = this.j.iterator();
-            while (it.hasNext()) {
-                FirebaseMessaging firebaseMessaging = ((ui4) it.next()).a;
-                if (firebaseMessaging.d() != null) {
-                    if (Log.isLoggable("FirebaseMessaging", 3)) {
-                        Log.d("FirebaseMessaging", "FID Change detected! Triggering re-sync");
-                    }
-                    firebaseMessaging.h();
-                }
+            l45Var.a = true;
+            Runnable runnable = l45Var.b;
+            if (runnable != null) {
+                runnable.run();
+                l45Var.b = null;
             }
         }
     }
 
-    public final void c() {
-        ia0 F0;
-        byte b;
-        synchronized (l) {
-            ji4 ji4Var = this.a;
-            ji4Var.a();
-            lh2 e = lh2.e(ji4Var.a);
-            try {
-                F0 = this.c.F0();
-                int i = F0.b;
-                b = 2;
-                boolean z = true;
-                if (i != 2 && i != 1) {
-                    z = false;
-                }
-                if (z) {
-                    String i2 = i(F0);
-                    ym4 ym4Var = this.c;
-                    ha0 a = F0.a();
-                    a.a = i2;
-                    a.b = 3;
-                    F0 = a.a();
-                    ym4Var.J(F0);
-                }
-            } finally {
-                if (e != null) {
-                    e.Q();
-                }
+    private final void b() {
+        n45 n45Var = (n45) this.b;
+        synchronized (n45Var) {
+            if (n45Var.a) {
+                return;
+            }
+            n45Var.a = true;
+            Runnable runnable = n45Var.b;
+            if (runnable != null) {
+                runnable.run();
+                n45Var.b = null;
             }
         }
-        l(F0);
-        this.h.execute(new pi4(this, b));
     }
 
-    public final ia0 d(ia0 ia0Var) {
-        HttpURLConnection httpURLConnection;
-        int responseCode;
-        String str;
-        sa0 sa0Var;
-        ji4 ji4Var = this.a;
-        ji4Var.a();
-        String str2 = ji4Var.c.a;
-        String str3 = ia0Var.a;
-        ji4Var.a();
-        String str4 = ji4Var.c.h;
-        String str5 = ia0Var.d;
-        oi4 oi4Var = this.b;
-        sd1 sd1Var = oi4Var.c;
-        if (!sd1Var.c()) {
-            throw new si4("Firebase Installations Service is unavailable. Please try again later.");
-        }
-        URL a = oi4.a("projects/" + str4 + "/installations/" + str3 + "/authTokens:generate");
-        for (int i = 0; i <= 1; i++) {
-            TrafficStats.setThreadStatsTag(32771);
-            HttpURLConnection c = oi4Var.c(a, str2);
-            try {
-                try {
-                    c.setRequestMethod("POST");
-                    c.addRequestProperty("Authorization", "FIS_v2 " + str5);
-                    c.setDoOutput(true);
-                    oi4.h(c);
-                    responseCode = c.getResponseCode();
-                    sd1Var.e(responseCode);
-                } catch (Throwable th) {
-                    th = th;
-                    httpURLConnection = c;
-                }
-            } catch (IOException | AssertionError unused) {
-                httpURLConnection = c;
-            }
-            if (responseCode >= 200 && responseCode < 300) {
-                sa0Var = oi4.f(c);
-                c.disconnect();
-                TrafficStats.clearThreadStatsTag();
-                str = null;
-            } else {
-                oi4.b(c, null, str2, str4);
-                httpURLConnection = c;
-                try {
-                    try {
-                    } catch (IOException | AssertionError unused2) {
-                        continue;
-                    }
-                    if (responseCode == 401 || responseCode == 404) {
-                        if (((byte) (0 | 1)) != 1) {
-                            throw new IllegalStateException("Missing required properties: tokenExpirationTimestamp");
-                        }
-                        str = null;
-                        sa0 sa0Var2 = new sa0(null, 0L, 3);
-                        httpURLConnection.disconnect();
-                        TrafficStats.clearThreadStatsTag();
-                        sa0Var = sa0Var2;
-                    } else {
-                        if (responseCode == 429) {
-                            throw new si4("Firebase servers have received too many requests from this client in a short period of time. Please try again later.");
-                        }
-                        if (responseCode < 500 || responseCode >= 600) {
-                            Log.e("Firebase-Installations", "Firebase Installations can not communicate with Firebase server APIs due to invalid configuration. Please update your Firebase initialization process and set valid Firebase options (API key, Project ID, Application ID) when initializing Firebase.");
-                            if (((byte) (0 | 1)) != 1) {
-                                throw new IllegalStateException("Missing required properties: tokenExpirationTimestamp");
+    @Override // java.lang.Runnable
+    public final void run() {
+        long j;
+        byte b = 2;
+        switch (this.a) {
+            case 0:
+                FiltersSetupActivity filtersSetupActivity = (FiltersSetupActivity) ((jh4) this.b).g;
+                if (!aec.h(aec.t0).p()) {
+                    ArrayList U0 = filtersSetupActivity.getMessagesController().U0();
+                    int i = 0;
+                    while (true) {
+                        if (i < U0.size()) {
+                            if (!((ee7) U0.get(i)).d() || i == 0) {
+                                i++;
+                            } else {
+                                FiltersSetupActivity filtersSetupActivity2 = filtersSetupActivity.b.e;
+                                ArrayList arrayList = filtersSetupActivity2.getMessagesController().G0;
+                                if (i >= 0 && i < arrayList.size()) {
+                                    arrayList.add(0, (ee7) arrayList.remove(i));
+                                    for (int i2 = 0; i2 <= i; i2++) {
+                                        ((ee7) arrayList.get(i2)).f = i2;
+                                    }
+                                    filtersSetupActivity2.e = true;
+                                    filtersSetupActivity2.g0(true);
+                                }
+                                filtersSetupActivity.a.x0(0);
+                                try {
+                                    filtersSetupActivity.fragmentView.performHapticFeedback(3, 1);
+                                } catch (Exception unused) {
+                                }
+                                d41.b0(filtersSetupActivity).J(R.raw.filter_reorder, hm.S2(nd6.a0("LimitReachedReorderFolder", null, 2131748666, nd6.M0(2131750740, null))), nd6.M0(2131746730, null), 5000, false, new hi4(filtersSetupActivity, b)).j();
                             }
-                            sa0 sa0Var3 = new sa0(null, 0L, 2);
-                            httpURLConnection.disconnect();
-                            TrafficStats.clearThreadStatsTag();
-                            sa0Var = sa0Var3;
-                            str = null;
-                        } else {
-                            httpURLConnection.disconnect();
-                            TrafficStats.clearThreadStatsTag();
                         }
                     }
-                } catch (Throwable th2) {
-                    th = th2;
-                    httpURLConnection.disconnect();
-                    TrafficStats.clearThreadStatsTag();
-                    throw th;
                 }
-            }
-            int F = ik8.F(sa0Var.c);
-            if (F != 0) {
-                if (F == 1) {
-                    ha0 a2 = ia0Var.a();
-                    a2.g = "BAD CONFIG";
-                    a2.b = 5;
-                    return a2.a();
+                filtersSetupActivity.f0(null);
+                return;
+            case 1:
+                ((CancellationSignal) this.b).cancel();
+                return;
+            case 2:
+                xk4 xk4Var = (xk4) this.b;
+                if (xk4Var.c) {
+                    return;
                 }
-                if (F != 2) {
-                    throw new si4("Firebase Installations Service is unavailable. Please try again later.");
-                }
-                m(str);
-                ha0 a3 = ia0Var.a();
-                a3.b = 2;
-                return a3.a();
-            }
-            String str6 = sa0Var.a;
-            long j = sa0Var.b;
-            this.d.a.getClass();
-            long currentTimeMillis = System.currentTimeMillis() / 1000;
-            ha0 a4 = ia0Var.a();
-            a4.c = str6;
-            a4.e = j;
-            byte b = (byte) (a4.h | 1);
-            a4.f = currentTimeMillis;
-            a4.h = (byte) (b | 2);
-            return a4.a();
-        }
-        throw new si4("Firebase Installations Service is unavailable. Please try again later.");
-    }
-
-    public final Task e() {
-        String str;
-        h();
-        synchronized (this) {
-            str = this.i;
-        }
-        if (str != null) {
-            return Tasks.forResult(str);
-        }
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        a(new dv4(taskCompletionSource));
-        Task task = taskCompletionSource.getTask();
-        this.g.execute(new pi4(this, (byte) 0));
-        return task;
-    }
-
-    public final Task f() {
-        h();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        a(new uu4(this.d, taskCompletionSource));
-        Task task = taskCompletionSource.getTask();
-        this.g.execute(new pi4(this, (byte) 1));
-        return task;
-    }
-
-    public final void g(ia0 ia0Var) {
-        synchronized (l) {
-            ji4 ji4Var = this.a;
-            ji4Var.a();
-            lh2 e = lh2.e(ji4Var.a);
-            try {
-                this.c.J(ia0Var);
-            } finally {
-                if (e != null) {
-                    e.Q();
-                }
-            }
-        }
-    }
-
-    public final void h() {
-        ji4 ji4Var = this.a;
-        ji4Var.a();
-        xve.g(ji4Var.c.b, "Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
-        ji4Var.a();
-        xve.g(ji4Var.c.h, "Please set your Project ID. A valid Firebase Project ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
-        ji4Var.a();
-        xve.g(ji4Var.c.a, "Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.");
-        ji4Var.a();
-        String str = ji4Var.c.b;
-        Pattern pattern = tcc.b;
-        xve.a("Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.", str.contains(":"));
-        ji4Var.a();
-        xve.a("Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.", tcc.b.matcher(ji4Var.c.a).matches());
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x0018, code lost:
-    
-        if ("[DEFAULT]".equals(r1) != false) goto L6;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String i(ia0 ia0Var) {
-        PublicKey publicKey;
-        ji4 ji4Var = this.a;
-        ji4Var.a();
-        String str = ji4Var.b;
-        if (!str.equals("CHIME_ANDROID_SDK")) {
-            ji4Var.a();
-        }
-        if (ia0Var.b == 1) {
-            av5 av5Var = ((dm5) this.e.get()).a;
-            String str2 = null;
-            String str3 = (String) av5Var.b(dm5.d, null);
-            if (str3 != null) {
-                str2 = str3;
-            } else {
-                String str4 = (String) av5Var.b(dm5.c, null);
-                if (str4 != null) {
-                    try {
-                        publicKey = KeyFactory.getInstance("RSA").generatePublic(new X509EncodedKeySpec(Base64.decode(str4, 8)));
-                    } catch (IllegalArgumentException | NoSuchAlgorithmException | InvalidKeySpecException e) {
-                        Log.w("ContentValues", "Invalid key stored " + e);
-                        publicKey = null;
+                xk4Var.setLayerType(0, null);
+                return;
+            case 3:
+                ((tm4) this.b).invalidate();
+                return;
+            case 4:
+                an4 an4Var = (an4) ((t43) this.b).b;
+                an4Var.j.invalidate();
+                an4Var.k.requestLayout();
+                return;
+            case 5:
+                ((ym4) this.b).invalidate();
+                return;
+            case 6:
+                mn4 mn4Var = (mn4) ((me) this.b).b;
+                mn4Var.k();
+                mn4Var.j();
+                return;
+            case 7:
+                mn4 mn4Var2 = ((in4) this.b).b;
+                mn4Var2.c.dismiss();
+                mn4Var2.f.removeAllViews();
+                return;
+            case 8:
+                ((in4) this.b).b.c.dismiss();
+                return;
+            case 9:
+                yo4 yo4Var = (yo4) this.b;
+                synchronized (yo4Var.c) {
+                    if (yo4Var.h == null) {
+                        return;
                     }
-                    if (publicKey != null) {
+                    try {
+                        jp4 d = yo4Var.d();
+                        int i3 = d.e;
+                        if (i3 == 2) {
+                            synchronized (yo4Var.c) {
+                            }
+                        }
+                        if (i3 != 0) {
+                            throw new RuntimeException("fetchFonts result is not OK. (" + i3 + ")");
+                        }
                         try {
-                            byte[] digest = MessageDigest.getInstance("SHA1").digest(publicKey.getEncoded());
-                            digest[0] = (byte) (((digest[0] & 15) + jn7.w1) & jn7.d4);
-                            str2 = Base64.encodeToString(digest, 0, 8, 11);
-                        } catch (NoSuchAlgorithmException unused) {
-                            Log.w("ContentValues", "Unexpected error, device missing required algorithms");
+                            int i4 = o4c.a;
+                            Trace.beginSection("EmojiCompat.FontRequestEmojiCompatConfig.buildTypeface");
+                            Context context = yo4Var.a;
+                            jp4[] jp4VarArr = {d};
+                            a5f a5fVar = uac.a;
+                            a4f.a("TypefaceCompat.createFromFontInfo");
+                            try {
+                                Typeface b2 = uac.a.b(context, jp4VarArr, 0);
+                                Trace.endSection();
+                                MappedByteBuffer d2 = d5f.d(yo4Var.a, d.a);
+                                if (d2 == null || b2 == null) {
+                                    throw new RuntimeException("Unable to open file.");
+                                }
+                                try {
+                                    Trace.beginSection("EmojiCompat.MetadataRepo.create");
+                                    nba nbaVar = new nba(b2, cxe.a(d2));
+                                    Trace.endSection();
+                                    synchronized (yo4Var.c) {
+                                        ene eneVar = yo4Var.h;
+                                        if (eneVar != null) {
+                                            eneVar.b(nbaVar);
+                                        }
+                                    }
+                                    yo4Var.a();
+                                    return;
+                                } finally {
+                                    int i5 = o4c.a;
+                                }
+                            } finally {
+                                Trace.endSection();
+                            }
+                        } catch (Throwable th) {
+                            throw th;
+                        }
+                    } catch (Throwable th2) {
+                        synchronized (yo4Var.c) {
+                            ene eneVar2 = yo4Var.h;
+                            if (eneVar2 != null) {
+                                eneVar2.a(th2);
+                            }
+                            yo4Var.a();
+                            return;
                         }
                     }
                 }
-            }
-            return TextUtils.isEmpty(str2) ? faf.x0() : str2;
-        }
-        return faf.x0();
-    }
-
-    public final ia0 j(ia0 ia0Var) {
-        int responseCode;
-        y90 e;
-        String str = ia0Var.a;
-        String str2 = null;
-        if (str != null && str.length() == 11) {
-            dm5 dm5Var = (dm5) this.e.get();
-            dm5Var.getClass();
-            String[] strArr = dm5.e;
-            int length = strArr.length;
-            int i = 0;
-            while (true) {
-                if (i >= length) {
-                    break;
+            case 10:
+                Iterator it = ((mr4) this.b).n.iterator();
+                if (it.hasNext()) {
+                    throw ow6.l(it);
                 }
-                String str3 = (String) dm5Var.a.b(new zj8(qd4.q("|T|", dm5Var.b, "|", strArr[i])), null);
-                if (str3 == null || str3.isEmpty()) {
-                    i++;
-                } else if (str3.startsWith("{")) {
-                    try {
-                        str2 = new JSONObject(str3).getString("token");
-                    } catch (JSONException unused) {
+                return;
+            case 11:
+                ((yu4) this.b).b(null);
+                return;
+            case 12:
+                ((bv4) this.b).E();
+                return;
+            case 13:
+                rv4 rv4Var = (rv4) this.b;
+                rz0 rz0Var = rv4Var.l;
+                long uptimeMillis = SystemClock.uptimeMillis();
+                rz0Var.a = -1L;
+                rz0Var.b = uptimeMillis;
+                if (a.x) {
+                    rv4Var.i = true;
+                    return;
+                } else {
+                    rv4Var.d(1, 0);
+                    return;
+                }
+            case 14:
+                a63 a63Var = (a63) this.b;
+                long uptimeMillis2 = SystemClock.uptimeMillis();
+                rv4 rv4Var2 = (rv4) a63Var.b;
+                rz0 rz0Var2 = rv4Var2.l;
+                if (rv4Var2.m) {
+                    j = rz0Var2.a;
+                    if (j < 0) {
+                        j = Math.max(300 + uptimeMillis2, rz0Var2.b + 1000);
+                        rz0Var2.a = j;
                     }
                 } else {
-                    str2 = str3;
+                    rz0Var2.getClass();
+                    j = 2000 + uptimeMillis2;
+                    rz0Var2.a = j;
                 }
-            }
+                hm.r(((rv4) a63Var.b).k);
+                hm.d3(((rv4) a63Var.b).k, Math.max(0L, j - uptimeMillis2));
+                return;
+            case 15:
+                RecyclerView recyclerView = (RecyclerView) this.b;
+                if (recyclerView.getAdapter() != null) {
+                    recyclerView.getAdapter().f();
+                    return;
+                }
+                return;
+            case 16:
+                lx4 lx4Var = ((kx4) this.b).r;
+                wn8 wn8Var = new wn8(lx4Var.r1, lx4Var.a, null, null, null, lx4Var.J0);
+                wn8Var.E2 = true;
+                wn8Var.X1 = true;
+                lx4Var.r1.showDialog(wn8Var);
+                return;
+            case 17:
+                rx4 rx4Var = (rx4) this.b;
+                Drawable drawable = rx4Var.Q;
+                if (drawable != null && !rx4Var.b0) {
+                    drawable.setAlpha(op7.d4);
+                }
+                rx4Var.a.setAlpha(1.0f);
+                if (rx4Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) rx4Var.getParent()).removeView(rx4Var);
+                }
+                Runnable runnable = rx4Var.R;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 18:
+                EditTextBoldCursor editTextBoldCursor = ((hy4) this.b).r1;
+                editTextBoldCursor.requestFocus();
+                hm.E3(editTextBoldCursor);
+                return;
+            case 19:
+                ncc nccVar = ((rz4) this.b).T1;
+                if (nccVar != null) {
+                    nccVar.O(false);
+                    return;
+                }
+                return;
+            case 20:
+                ((iz4) this.b).c();
+                return;
+            case 21:
+                ((oz4) this.b).invalidateSelf();
+                return;
+            case 22:
+                qz4 qz4Var = (qz4) this.b;
+                s2b s2bVar = qz4Var.e;
+                if (s2bVar != null) {
+                    s2bVar.d();
+                    qz4Var.invalidateSelf();
+                    return;
+                }
+                return;
+            case 23:
+                ((t15) this.b).k();
+                return;
+            case 24:
+                a();
+                return;
+            case 25:
+                ((v45) this.b).close();
+                return;
+            case 26:
+                b();
+                return;
+            case 27:
+                i55 i55Var = (i55) this.b;
+                i55Var.c("AUTH_CANCELED");
+                i55Var.e();
+                if (hre.b == i55Var) {
+                    hre.b = null;
+                    return;
+                }
+                return;
+            case 28:
+                ((ym7) this.b).dismiss();
+                return;
+            default:
+                j75 j75Var = (j75) this.b;
+                j75Var.b.g3.O(true);
+                j75Var.Z(true);
+                return;
         }
-        ji4 ji4Var = this.a;
-        ji4Var.a();
-        String str4 = ji4Var.c.a;
-        ji4Var.a();
-        String str5 = ji4Var.c.h;
-        ji4Var.a();
-        String str6 = ji4Var.c.b;
-        oi4 oi4Var = this.b;
-        sd1 sd1Var = oi4Var.c;
-        if (!sd1Var.c()) {
-            throw new si4("Firebase Installations Service is unavailable. Please try again later.");
-        }
-        URL a = oi4.a("projects/" + str5 + "/installations");
-        for (int i2 = 0; i2 <= 1; i2++) {
-            TrafficStats.setThreadStatsTag(32769);
-            HttpURLConnection c = oi4Var.c(a, str4);
-            try {
-                try {
-                    c.setRequestMethod("POST");
-                    c.setDoOutput(true);
-                    if (str2 != null) {
-                        c.addRequestProperty("x-goog-fis-android-iid-migration-auth", str2);
-                    }
-                    oi4.g(c, str, str6);
-                    responseCode = c.getResponseCode();
-                    sd1Var.e(responseCode);
-                } finally {
-                    c.disconnect();
-                    TrafficStats.clearThreadStatsTag();
-                }
-            } catch (IOException | AssertionError unused2) {
-            }
-            if (responseCode >= 200 && responseCode < 300) {
-                e = oi4.e(c);
-            } else {
-                oi4.b(c, str6, str4, str5);
-                if (responseCode == 429) {
-                    throw new si4("Firebase servers have received too many requests from this client in a short period of time. Please try again later.");
-                }
-                if (responseCode < 500 || responseCode >= 600) {
-                    Log.e("Firebase-Installations", "Firebase Installations can not communicate with Firebase server APIs due to invalid configuration. Please update your Firebase initialization process and set valid Firebase options (API key, Project ID, Application ID) when initializing Firebase.");
-                    y90 y90Var = new y90(null, null, null, null, 2);
-                    c.disconnect();
-                    TrafficStats.clearThreadStatsTag();
-                    e = y90Var;
-                } else {
-                    c.disconnect();
-                    TrafficStats.clearThreadStatsTag();
-                }
-            }
-            int F = ik8.F(e.e);
-            if (F != 0) {
-                if (F != 1) {
-                    throw new si4("Firebase Installations Service is unavailable. Please try again later.");
-                }
-                ha0 a2 = ia0Var.a();
-                a2.g = "BAD CONFIG";
-                a2.b = 5;
-                return a2.a();
-            }
-            String str7 = e.b;
-            String str8 = e.c;
-            this.d.a.getClass();
-            long currentTimeMillis = System.currentTimeMillis() / 1000;
-            sa0 sa0Var = e.d;
-            String str9 = sa0Var.a;
-            long j = sa0Var.b;
-            ha0 a3 = ia0Var.a();
-            a3.a = str7;
-            a3.b = 4;
-            a3.c = str9;
-            a3.d = str8;
-            a3.e = j;
-            byte b = (byte) (a3.h | 1);
-            a3.f = currentTimeMillis;
-            a3.h = (byte) (b | 2);
-            return a3.a();
-        }
-        throw new si4("Firebase Installations Service is unavailable. Please try again later.");
-    }
-
-    public final void k(Exception exc) {
-        synchronized (this.f) {
-            Iterator it = this.k.iterator();
-            while (it.hasNext()) {
-                if (((m0b) it.next()).a(exc)) {
-                    it.remove();
-                }
-            }
-        }
-    }
-
-    public final void l(ia0 ia0Var) {
-        synchronized (this.f) {
-            Iterator it = this.k.iterator();
-            while (it.hasNext()) {
-                if (((m0b) it.next()).b(ia0Var)) {
-                    it.remove();
-                }
-            }
-        }
-    }
-
-    public final synchronized void m(String str) {
-        this.i = str;
     }
 }

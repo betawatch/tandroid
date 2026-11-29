@@ -1,33 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class mad extends jp2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ lp2 h;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mad(lp2 lp2Var, byte b) {
-        super(lp2Var, (byte) 0);
-        this.f = b;
-        this.h = lp2Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class mad extends BasePendingResult {
+    public final Status o;
+
+    public mad(Status status) {
+        super(null);
+        this.o = status;
     }
 
-    @Override // jp2
-    public final Object b(int i) {
-        byte b = this.f;
-        lp2 lp2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = lp2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new dcd(lp2Var, i);
-            default:
-                Object[] objArr2 = lp2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final ch9 d(Status status) {
+        return this.o;
     }
 }

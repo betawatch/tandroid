@@ -1,35 +1,36 @@
 // default package
 
-import j$.util.DesugarCollections;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.Set;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class k26 implements vw8 {
-    public volatile Set a;
-    public volatile Set b;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class k26 implements i58 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j7a b;
 
-    public final synchronized void a() {
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            this.b.add(((vw8) it.next()).get());
-        }
-        this.a = null;
+    public /* synthetic */ k26(j7a j7aVar, byte b) {
+        this.a = b;
+        this.b = j7aVar;
     }
 
-    @Override // vw8
-    public final Object get() {
-        if (this.b == null) {
-            synchronized (this) {
-                if (this.b == null) {
-                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
-                    a();
+    @Override // i58
+    public final void c(int i) {
+        byte b = this.a;
+        j7a j7aVar = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.C1;
+                if (i == 1) {
+                    j7aVar.run();
+                    break;
                 }
-            }
+                break;
+            default:
+                if (i == 1) {
+                    j7aVar.run();
+                    break;
+                }
+                break;
         }
-        return DesugarCollections.unmodifiableSet(this.b);
     }
 }

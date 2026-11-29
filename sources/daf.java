@@ -1,121 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.math.RoundingMode;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public enum daf implements kmd {
-    b(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(100),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(101),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(jn7.m1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(jn7.n1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(jn7.o1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(jn7.p1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.q1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(jn7.r1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(jn7.s1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.t1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(jn7.u1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(jn7.v1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.w1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(jn7.x1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.y1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(jn7.z1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.A1),
-    c(jn7.e3),
-    d(jn7.f3),
-    e(203),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.h3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(jn7.i3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(jn7.j3),
-    f(jn7.k3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF452(jn7.X4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF465(jn7.Y4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF478(jn7.Z4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF491(jn7.a5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF504(jn7.b5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF517(400),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF530(401),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF543(402),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF556(403),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF569(404),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF582(405),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF595(406),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF608(407),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF621(500),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF634(501),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF647(600),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF660(601),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF673(602),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF686(603),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF699(9999);
-
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    daf(int i) {
-        this.a = i;
-    }
-
-    @Override // kmd
-    public final int zza() {
-        return this.a;
+public abstract class daf {
+    public static int a(int i, int i2) {
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        roundingMode.getClass();
+        if (i2 == 0) {
+            throw new ArithmeticException("/ by zero");
+        }
+        int i3 = i / i2;
+        int i4 = i - (i2 * i3);
+        if (i4 == 0) {
+            return i3;
+        }
+        int i5 = ((i ^ i2) >> 31) | 1;
+        switch (tfe.a[roundingMode.ordinal()]) {
+            case 1:
+                throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+            case 2:
+                return i3;
+            case 3:
+                if (i5 >= 0) {
+                    return i3;
+                }
+                break;
+            case 4:
+                break;
+            case 5:
+                if (i5 <= 0) {
+                    return i3;
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+                int abs = Math.abs(i4);
+                int abs2 = abs - (Math.abs(i2) - abs);
+                if (abs2 == 0) {
+                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
+                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
+                    return i3;
+                }
+                if (abs2 <= 0) {
+                    return i3;
+                }
+                break;
+            default:
+                no5.f();
+                return 0;
+        }
+        return i3 + i5;
     }
 }

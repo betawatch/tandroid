@@ -1,46 +1,60 @@
 // default package
 
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.RandomAccessFile;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class g10 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j20 b;
-    public final /* synthetic */ TLRPC.TL_error c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public abstract class g10 {
+    public String a;
+    public long b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public short g;
+    public String h;
+    public String i;
+    public short j;
+    public short k;
+    public String l;
+    public String m;
+    public String n;
+    public Bitmap o;
+    public Bitmap p;
+    public File q;
 
-    public /* synthetic */ g10(j20 j20Var, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = j20Var;
-        this.c = tL_error;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        FrameLayout frameLayout;
-        vnb vnbVar;
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        j20 j20Var = this.b;
-        switch (b) {
-            case 0:
-                frameLayout = (FrameLayout) j20Var.b;
-                vnbVar = j20Var.J0;
-                break;
-            case 1:
-                frameLayout = (FrameLayout) j20Var.b;
-                vnbVar = j20Var.J0;
-                break;
-            case 2:
-                frameLayout = (FrameLayout) j20Var.b;
-                vnbVar = j20Var.J0;
-                break;
-            default:
-                frameLayout = (FrameLayout) j20Var.b;
-                vnbVar = j20Var.J0;
-                break;
+    public static g10 a(File file) {
+        byte b;
+        try {
+            byte[] bArr = new byte[12];
+            RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
+            randomAccessFile.readFully(bArr, 0, 8);
+            randomAccessFile.close();
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
+            if (bArr[4] == 102 && bArr[5] == 116 && bArr[6] == 121 && bArr[7] == 112) {
+                return new lk6(bufferedInputStream);
+            }
+            if (bArr[0] == 102 && bArr[1] == 76 && bArr[2] == 97 && bArr[3] == 99) {
+                mw7 mw7Var = new mw7(file);
+                if (mw7Var.s) {
+                    return null;
+                }
+                return mw7Var;
+            }
+            if (file.getAbsolutePath().endsWith("mp3") || (((b = bArr[0]) == 73 && bArr[1] == 68 && bArr[2] == 51) || (b == 84 && bArr[1] == 65 && bArr[2] == 71))) {
+                return new vk6(bufferedInputStream, file.length());
+            }
+            mw7 mw7Var2 = new mw7(file);
+            if (mw7Var2.s) {
+                return null;
+            }
+            return mw7Var2;
+        } catch (Exception unused) {
+            return null;
         }
-        ik8.u(frameLayout, vnbVar, tL_error, false);
     }
 }

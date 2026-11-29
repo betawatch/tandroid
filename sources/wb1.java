@@ -1,37 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class wb1 implements pcc {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wb1 implements mt4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ibb b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ wb1(ibb ibbVar, byte b) {
-        this.a = b;
-        this.b = ibbVar;
+    public /* synthetic */ wb1(cm7 cm7Var, bm7 bm7Var) {
+        this.a = (byte) 1;
+        this.b = cm7Var;
     }
 
-    @Override // pcc
-    public final void a(Object obj) {
+    @Override // mt4
+    public final Object a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
-        ibb ibbVar = this.b;
-        Integer num = (Integer) obj;
+        icc iccVar = icc.a;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                ibbVar.setPeriod(num.intValue());
-                pcc pccVar = ibbVar.B1;
-                if (pccVar != null) {
-                    pccVar.a(num);
-                    break;
-                }
+                ((a2) obj4).invoke((Throwable) obj);
+                break;
+            case 1:
+                cm7 cm7Var = (cm7) obj4;
+                cm7.h.set(cm7Var, null);
+                cm7Var.f(null);
                 break;
             default:
-                pcc pccVar2 = ibbVar.C1;
-                if (pccVar2 != null) {
-                    pccVar2.a(num);
-                    break;
-                }
+                ((c7a) obj4).b();
                 break;
         }
+        return iccVar;
+    }
+
+    public /* synthetic */ wb1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

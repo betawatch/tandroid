@@ -1,95 +1,66 @@
 // default package
 
-import android.net.Uri;
-import j$.util.DesugarCollections;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class n73 {
-    public static final /* synthetic */ int i = 0;
-    public final Uri a;
-    public final byte b;
-    public final byte[] c;
-    public final Map d;
-    public final long e;
-    public final long f;
-    public final String g;
-    public final byte h;
+public final class n73 implements kc6 {
+    public final /* synthetic */ q73 a;
 
-    static {
-        gt6.a("media3.datasource");
+    public /* synthetic */ n73(q73 q73Var) {
+        this.a = q73Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public n73(Uri uri, int i2, byte[] bArr, Map map, long j, long j2, String str, int i3) {
-        yve.f(j >= 0);
-        yve.f(j >= 0);
-        yve.f(j2 > 0 || j2 == -1);
-        uri.getClass();
-        this.a = uri;
-        this.b = i2;
-        this.c = (bArr == null || bArr.length == 0) ? null : bArr;
-        this.d = DesugarCollections.unmodifiableMap(new HashMap(map));
-        this.e = j;
-        this.f = j2;
-        this.g = str;
-        this.h = i3;
-    }
-
-    public final m73 a() {
-        m73 m73Var = new m73();
-        m73Var.a = this.a;
-        m73Var.b = this.b;
-        m73Var.c = this.c;
-        m73Var.d = this.d;
-        m73Var.e = this.e;
-        m73Var.f = this.f;
-        m73Var.g = this.g;
-        m73Var.h = this.h;
-        return m73Var;
-    }
-
-    public final n73 b(long j) {
-        long j2 = this.f;
-        long j3 = j2 != -1 ? j2 - j : -1L;
-        if (j == 0 && j2 == j3) {
-            return this;
+    public final void a() {
+        long j;
+        q73 q73Var = this.a;
+        synchronized (bld.b) {
+            j = bld.c ? bld.d : -9223372036854775807L;
         }
-        return new n73(this.a, this.b, this.c, this.d, this.e + j, j3, this.g, this.h);
+        q73Var.N = j;
+        q73Var.z(true);
     }
 
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("DataSpec[");
-        byte b = this.b;
-        if (b == 1) {
-            str = "GET";
-        } else if (b == 2) {
-            str = "POST";
-        } else {
-            if (b != 3) {
-                grb.g();
-                return null;
-            }
-            str = "HEAD";
-        }
-        sb.append(str);
-        sb.append(" ");
-        sb.append(this.a);
-        sb.append(", ");
-        sb.append(this.e);
-        sb.append(", ");
-        sb.append(this.f);
-        sb.append(", ");
-        sb.append(this.g);
-        sb.append(", ");
-        return uh9.l(sb, this.h, "]");
+    @Override // kc6
+    public final lc6 c2(nc6 nc6Var, long j, long j2, IOException iOException, int i) {
+        s08 s08Var = (s08) nc6Var;
+        q73 q73Var = this.a;
+        kq kqVar = q73Var.r;
+        hc6 hc6Var = new hc6(s08Var.a, s08Var.b, j);
+        v4b v4bVar = s08Var.d;
+        hc6Var.d = v4bVar.c;
+        hc6Var.e = v4bVar.d;
+        hc6Var.f = j2;
+        hc6Var.g = v4bVar.b;
+        kqVar.s(new ic6(hc6Var), s08Var.c, iOException, true);
+        q73Var.n.getClass();
+        q73Var.y(iOException);
+        return oz6.y;
     }
 
-    public n73(long j, Uri uri) {
-        this(uri, 1, null, Collections.EMPTY_MAP, j, -1L, null, 0);
+    @Override // kc6
+    public final void f0(nc6 nc6Var, long j, long j2) {
+        s08 s08Var = (s08) nc6Var;
+        q73 q73Var = this.a;
+        hc6 hc6Var = new hc6(s08Var.a, s08Var.b, j);
+        v4b v4bVar = s08Var.d;
+        hc6Var.d = v4bVar.c;
+        hc6Var.e = v4bVar.d;
+        hc6Var.f = j2;
+        hc6Var.g = v4bVar.b;
+        ic6 ic6Var = new ic6(hc6Var);
+        q73Var.n.getClass();
+        q73Var.r.p(ic6Var, s08Var.c);
+        q73Var.N = ((Long) s08Var.f).longValue() - j;
+        q73Var.z(true);
+    }
+
+    @Override // kc6
+    public final void w(nc6 nc6Var, long j, long j2, boolean z) {
+        this.a.x((s08) nc6Var, j, j2);
+    }
+
+    @Override // kc6
+    public final void R0(nc6 nc6Var, long j, long j2, int i) {
     }
 }

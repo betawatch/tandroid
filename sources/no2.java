@@ -1,45 +1,45 @@
 // default package
 
-import android.os.Bundle;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class no2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xo2 b;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class no2 {
+    public static final no2 a;
+    public static final HashMap b;
+    public static final /* synthetic */ no2[] c;
 
-    public /* synthetic */ no2(xo2 xo2Var, byte b) {
-        this.a = b;
-        this.b = xo2Var;
+    /* JADX INFO: Fake field, exist only in values array */
+    no2 EF0;
+
+    static {
+        no2 no2Var = new no2("X86_32", 0);
+        no2 no2Var2 = new no2("X86_64", 1);
+        no2 no2Var3 = new no2("ARM_UNKNOWN", 2);
+        no2 no2Var4 = new no2("PPC", 3);
+        no2 no2Var5 = new no2("PPC64", 4);
+        no2 no2Var6 = new no2("ARMV6", 5);
+        no2 no2Var7 = new no2("ARMV7", 6);
+        no2 no2Var8 = new no2("UNKNOWN", 7);
+        a = no2Var8;
+        no2 no2Var9 = new no2("ARMV7S", 8);
+        no2 no2Var10 = new no2("ARM64", 9);
+        c = new no2[]{no2Var, no2Var2, no2Var3, no2Var4, no2Var5, no2Var6, no2Var7, no2Var8, no2Var9, no2Var10};
+        HashMap hashMap = new HashMap(4);
+        b = hashMap;
+        hashMap.put("armeabi-v7a", no2Var7);
+        hashMap.put("armeabi", no2Var6);
+        hashMap.put("arm64-v8a", no2Var10);
+        hashMap.put("x86", no2Var);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xo2 xo2Var = this.b;
-        switch (b) {
-            case 0:
-                xo2Var.u1.d.f3.g1(1, xo2Var.O1.b);
-                xo2Var.l1.a(false, true);
-                xo2Var.r0 = true;
-                rq4 rq4Var = xo2Var.x1;
-                hl.t1(rq4Var.r);
-                rq4Var.r.clearFocus();
-                break;
-            case 1:
-                xo2Var.w1.d.f3.g1(1, xo2Var.O1.b);
-                xo2Var.m1.a(false, true);
-                xo2Var.r0 = true;
-                rq4 rq4Var2 = xo2Var.y1;
-                hl.t1(rq4Var2.r);
-                rq4Var2.r.clearFocus();
-                break;
-            default:
-                Bundle bundle = new Bundle();
-                bundle.putLong("community_id", xo2Var.o1);
-                xo2Var.t1.presentFragment(new xn2(bundle));
-                xo2Var.dismiss();
-                break;
-        }
+    public static no2 valueOf(String str) {
+        return (no2) Enum.valueOf(no2.class, str);
+    }
+
+    public static no2[] values() {
+        return (no2[]) c.clone();
     }
 }

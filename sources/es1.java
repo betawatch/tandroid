@@ -1,162 +1,82 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.lang.reflect.Field;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class es1 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class es1 extends dm1 {
+    public final /* synthetic */ zv1 z2;
 
-    public /* synthetic */ es1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public es1(zv1 zv1Var, wqb wqbVar, Context context) {
+        super(wqbVar, context, false);
+        this.z2 = zv1Var;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
+    @Override // dm1, android.view.View
+    public final void onDraw(Canvas canvas) {
         a aVar;
-        d79 d79Var;
-        wa waVar;
-        byte b = this.a;
-        int i = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                aVar = ((e) ((fs1) obj).d).actionBar;
-                aVar.invalidate();
-                break;
-            case 1:
-                s42 s42Var = (s42) obj;
-                y10 y10Var = s42Var.b.U2;
-                r3 = y10Var != null ? y10Var.getAlpha() : 0.0f;
-                if (r3 != s42Var.A0) {
-                    s42Var.A0 = r3;
-                    s42Var.g0();
-                    break;
-                }
-                break;
-            case 2:
-                Field field = EditTextBoldCursor.F1;
-                cl4 cl4Var = ((EditTextBoldCursor) obj).Z0;
-                if (cl4Var != null) {
-                    cl4Var.c();
-                    break;
-                }
-                break;
-            case 3:
-                ((bu5) obj).invalidate();
-                break;
-            case 4:
-                ProfileActivity profileActivity = (ProfileActivity) obj;
-                RectF rectF = ProfileActivity.Z6;
-                profileActivity.U3();
-                profileActivity.V3();
-                break;
-            case 5:
-                wka wkaVar = (wka) obj;
-                if (wkaVar.a && wkaVar.b > 0) {
-                    wkaVar.f("PRE_DRAW_BEFORE", null, 0, 0, true);
-                }
-                wkaVar.s();
-                if (wkaVar.h0 && (d79Var = wkaVar.F) != null && !d79Var.e0()) {
-                    float p = wkaVar.p();
-                    if (!Float.isInfinite(p)) {
-                        wkaVar.h0 = false;
-                        wkaVar.u(wkaVar.F, Math.round(p - wkaVar.V));
-                        wkaVar.C();
-                    }
-                }
-                if (wkaVar.a && wkaVar.b > 0) {
-                    wkaVar.f("PRE_DRAW_AFTER", null, 0, 0, true);
-                    wkaVar.b--;
-                    wkaVar.c++;
-                    break;
-                }
-                break;
-            case 6:
-                ((w1b) obj).s0();
-                break;
-            case 7:
-                uqc uqcVar = (uqc) ((iy9) obj).c;
-                if (uqcVar.G) {
-                    uqcVar.W0();
-                    break;
-                }
-                break;
-            case 8:
-                jqc jqcVar = (jqc) obj;
-                uqc uqcVar2 = jqcVar.e;
-                if (uqcVar2.a0 != null && (waVar = uqcVar2.a) != null) {
-                    boolean z = uqcVar2.r0 && !waVar.canScrollVertically(1);
-                    if (uqcVar2.c0 != z) {
-                        uqcVar2.c0 = z;
-                        uqcVar2.a0.animate().cancel();
-                        p66 p66Var = uqcVar2.a0;
-                        if (z) {
-                            p66Var.setVisibility(0);
-                            uqcVar2.a0.animate().alpha(1.0f).setDuration(180L).setInterpolator(k43.g).start();
-                        } else {
-                            p66Var.setAlpha(0.0f);
-                            uqcVar2.a0.setVisibility(4);
-                        }
-                    }
-                }
-                uqcVar2.e1();
-                View m = uqcVar2.a.f3.m(uqcVar2.h);
-                if (m != null) {
-                    r3 = m.getY();
-                    i = m.getHeight();
-                }
-                if (m != jqcVar.a || r3 != jqcVar.b || i != jqcVar.c) {
-                    jqcVar.a = m;
-                    jqcVar.b = r3;
-                    jqcVar.c = i;
-                    uqcVar2.X0();
-                    break;
-                }
-                break;
-            case 9:
-                wsc wscVar = (wsc) obj;
-                frc frcVar = wscVar.c;
-                float cardRotationX = frcVar.getCardRotationX();
-                float cardRotationY = frcVar.getCardRotationY();
-                if (cardRotationX != wscVar.b0 || cardRotationY != wscVar.c0) {
-                    wscVar.b0 = cardRotationX;
-                    wscVar.c0 = cardRotationY;
-                    wscVar.M.invalidate();
-                    break;
-                }
-                break;
-            default:
-                euc eucVar = (euc) ((g7) obj).c;
-                g7 g7Var = eucVar.x;
-                if (g7Var != null && eucVar.a0 != null && g7Var.getHeight() > 0 && eucVar.a0.getHeight() > 0) {
-                    float paddingTop = eucVar.fragmentView.getPaddingTop();
-                    if (eucVar.w.getVisibility() == 0) {
-                        paddingTop = Math.max(paddingTop, (eucVar.w.getScaleY() * (eucVar.w.getContentBottom() - eucVar.w.getPivotY())) + eucVar.w.getPivotY() + eucVar.w.getY());
-                    }
-                    float max = Math.max(0.0f, Math.min(eucVar.fragmentView.getHeight() - eucVar.fragmentView.getPaddingBottom(), eucVar.a0.getY()) - paddingTop);
-                    float min = Math.min(1.0f, Math.max(0.0f, max - (Math.min(hl.L(12.0f), max / 4.0f) * 2.0f)) / eucVar.x.getHeight());
-                    eucVar.x.setPivotX(r5.getWidth() / 2.0f);
-                    eucVar.x.setPivotY(r5.getHeight() / 2.0f);
-                    eucVar.x.setScaleX(min);
-                    eucVar.x.setScaleY(min);
-                    eucVar.x.setTranslationY((((max / 2.0f) + paddingTop) - r3.getTop()) - (eucVar.x.getHeight() / 2.0f));
-                }
-                if (eucVar.b0 != null || eucVar.c0 < 1.0f) {
-                    eucVar.G0();
-                    break;
-                }
-                break;
+        zv1 zv1Var = this.z2;
+        if (zv1Var.S8 == null) {
+            float y = ((zv1Var.A0.getY() + zv1Var.Q9) - getY()) - hm.L(4.0f);
+            aVar = ((e) zv1Var).actionBar;
+            if (aVar.getVisibility() == 0 || zv1Var.Ba != null) {
+                y -= a.getCurrentActionBarHeight() / 2.0f;
+            }
+            if (y <= 0.0f) {
+                super.onDraw(canvas);
+            } else if (y < getMeasuredHeight()) {
+                canvas.save();
+                canvas.clipRect(0.0f, y, getMeasuredWidth(), getMeasuredHeight());
+                super.onDraw(canvas);
+                canvas.restore();
+            }
         }
-        return true;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() == 0.0f) {
+            return false;
+        }
+        zv1 zv1Var = this.z2;
+        aVar = ((e) zv1Var).actionBar;
+        if (aVar.z() || zv1Var.c8()) {
+            return false;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // dm1, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() == 0.0f) {
+            return false;
+        }
+        zv1 zv1Var = this.z2;
+        aVar = ((e) zv1Var).actionBar;
+        if (aVar.z() || zv1Var.c8()) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        setVisibility(f > 0.0f ? 0 : 4);
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            invalidate();
+        }
+        super.setTranslationY(f);
     }
 }

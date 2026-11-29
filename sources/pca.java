@@ -1,176 +1,190 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.util.Log;
+import java.util.Map;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public abstract class pca {
-    public static void a(int i, long j, yt0 yt0Var) {
-        TLRPC.User X1 = uc7.s1(i).X1(Long.valueOf(j));
-        TLRPC.UserFull Y1 = uc7.s1(i).Y1(j);
-        if (Y1 == null) {
-            uc7.s1(i).f3(X1, 0, true, new i61((Object) yt0Var, i, (Object) X1, (byte) 4));
-        } else {
-            b(i, X1, Y1, yt0Var);
-        }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class pca extends yib implements kt4 {
+    public is5 a;
+    public rca b;
+    public oca c;
+    public oj4 d;
+    public lca e;
+    public uda f;
+    public byte h;
+    public final /* synthetic */ rca n;
+    public final /* synthetic */ lca r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pca(rca rcaVar, lca lcaVar, fy2 fy2Var) {
+        super(2, fy2Var);
+        this.n = rcaVar;
+        this.r = lcaVar;
     }
 
-    public static void b(final int i, final TLRPC.User user, final TLRPC.UserFull userFull, final yt0 yt0Var) {
-        if (userFull.bot_can_manage_emoji_status) {
-            yt0Var.a(Boolean.FALSE, "allowed");
-            return;
-        }
-        Context W = hl.W(LaunchActivity.H1);
-        if (W == null) {
-            W = a.b;
-        }
-        final Context context = W;
-        TLRPC.User f = yac.h(i).f();
-        final boolean[] zArr = new boolean[1];
-        final boolean[] zArr2 = new boolean[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, context);
-        oca ocaVar = new oca(f);
-        int i2 = aob.L5;
-        int w0 = aob.w0(null, i2, false);
-        id idVar = alertDialog$Builder.a;
-        idVar.c0 = ocaVar;
-        idVar.d0 = w0;
-        idVar.e0 = -1;
-        alertDialog$Builder.m(i2, null);
-        alertDialog$Builder.a.U = hl.S2(ob6.a0(null, null, 2131753081, lbc.r(user), lbc.r(user)));
-        alertDialog$Builder.j(ob6.M0(2131753083, null), new fd() { // from class: kca
-            @Override // fd
-            public final void w(id idVar2, int i3) {
-                int i4 = i;
-                boolean p = yac.h(i4).p();
-                boolean[] zArr3 = zArr2;
-                boolean[] zArr4 = zArr;
-                yt0 yt0Var2 = yt0Var;
-                if (!p) {
-                    new xk8((e) new mca(null), 12, false).show();
-                    if (zArr3[0] || zArr4[0]) {
-                        return;
+    @Override // qg0
+    public final fy2 create(Object obj, fy2 fy2Var) {
+        return new pca(this.n, this.r, fy2Var);
+    }
+
+    @Override // kt4
+    public final Object invoke(Object obj, Object obj2) {
+        return ((pca) create((az2) obj, (fy2) obj2)).invokeSuspend(icc.a);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x0059, code lost:
+    
+        if (r1 != r6) goto L18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x0045, code lost:
+    
+        if (r1 != r6) goto L14;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x00d0  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x00d3  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00b8  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x00b3  */
+    @Override // qg0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        Object a;
+        Object A;
+        is5 is5Var;
+        oca ocaVar;
+        oj4 oj4Var;
+        uda udaVar;
+        Object b;
+        lca lcaVar;
+        zz2 zz2Var;
+        String str;
+        a83 a83Var;
+        zz2 zz2Var2;
+        byte b2 = this.h;
+        rca rcaVar = this.n;
+        bz2 bz2Var = bz2.a;
+        if (b2 == 0) {
+            w0f.b(obj);
+            this.h = (byte) 1;
+            int i = rca.g;
+            a = rcaVar.a(this);
+        } else {
+            if (b2 != 1) {
+                if (b2 == 2) {
+                    w0f.b(obj);
+                    A = obj;
+                    is5Var = (is5) A;
+                    ocaVar = oca.a;
+                    oj4Var = rcaVar.a;
+                    udaVar = rcaVar.c;
+                    sk4 sk4Var = sk4.a;
+                    this.a = is5Var;
+                    this.b = rcaVar;
+                    this.c = ocaVar;
+                    this.d = oj4Var;
+                    lca lcaVar2 = this.r;
+                    this.e = lcaVar2;
+                    this.f = udaVar;
+                    this.h = (byte) 3;
+                    b = sk4Var.b(this);
+                    if (b != bz2Var) {
+                        lcaVar = lcaVar2;
+                        Map map = (Map) b;
+                        String str2 = is5Var.a;
+                        String str3 = is5Var.b;
+                        ocaVar.getClass();
+                        oj4Var.getClass();
+                        lcaVar.getClass();
+                        udaVar.getClass();
+                        map.getClass();
+                        str3.getClass();
+                        String str4 = lcaVar.a;
+                        String str5 = lcaVar.b;
+                        int i2 = lcaVar.c;
+                        long j = lcaVar.d;
+                        zz2Var = (zz2) map.get(bda.b);
+                        a83 a83Var2 = a83.d;
+                        a83 a83Var3 = a83.c;
+                        a83 a83Var4 = a83.b;
+                        if (zz2Var != null) {
+                        }
+                        zz2Var2 = (zz2) map.get(bda.a);
+                        if (zz2Var2 != null) {
+                        }
+                        nca ncaVar = new nca(new tca(str4, str5, i2, j, new b83(a83Var, a83Var2, udaVar.a()), str2, str), oca.a(oj4Var));
+                        int i3 = rca.g;
+                        rcaVar.getClass();
+                        rcaVar.d.a(ncaVar);
+                        Log.d("FirebaseSessions", "Successfully logged Session Start event.");
+                        return icc.a;
                     }
-                    zArr4[0] = true;
-                    yt0Var2.a(Boolean.TRUE, "cancelled");
-                    return;
+                    return bz2Var;
                 }
-                zArr3[0] = true;
-                TLRPC.User user2 = user;
-                pca.e(context, i4, user2.id);
-                TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
-                toggleuseremojistatuspermission.bot = uc7.s1(i4).q1(user2);
-                toggleuseremojistatuspermission.enabled = true;
-                ConnectionsManager.getInstance(i4).sendRequest(toggleuseremojistatuspermission, new qn8(zArr4, yt0Var2, userFull, (byte) 13));
-            }
-        });
-        alertDialog$Builder.g(ob6.M0(2131753082, null), null);
-        id idVar2 = alertDialog$Builder.a;
-        idVar2.show();
-        idVar2.setOnDismissListener(new o03(zArr2, zArr, context, i, user, yt0Var));
-    }
-
-    public static void c() {
-        Context context = a.b;
-        if (context != null) {
-            for (int i = 0; i < 4; i++) {
-                context.getSharedPreferences("botemojistatus_" + i, 0).edit().clear().apply();
-            }
-        }
-    }
-
-    public static boolean d(Activity activity, int i, long j) {
-        if (activity == null) {
-            return false;
-        }
-        return qu6.v("requested_", j, activity.getSharedPreferences("botemojistatus_" + i, 0), false);
-    }
-
-    public static void e(Context context, int i, long j) {
-        if (context == null) {
-            return;
-        }
-        context.getSharedPreferences("botemojistatus_" + i, 0).edit().putBoolean("requested_" + j, true).apply();
-    }
-
-    public static void f(final int i, final TLRPC.User user, long j, final int i2, final yt0 yt0Var) {
-        TLRPC.Document e = wl.e(i, j);
-        if (e != null) {
-            g(i, user, e, i2, new ica(yt0Var, e, (byte) 1));
-        } else {
-            wl.g(i).b(j, new tl() { // from class: jca
-                @Override // tl
-                public final void a(TLRPC.Document document) {
-                    hl.c3(new hz0(i, user, document, i2, yt0Var));
+                if (b2 != 3) {
+                    okb.g("call to 'resume' before 'invoke' with coroutine");
+                    return null;
                 }
-            });
-        }
-    }
-
-    public static void g(int i, TLRPC.User user, TLRPC.Document document, int i2, pcc pccVar) {
-        SpannableStringBuilder S2;
-        if (document instanceof TLRPC.TL_documentEmpty) {
-            pccVar.a("SUGGESTED_EMOJI_INVALID");
-            return;
-        }
-        Context W = hl.W(LaunchActivity.H1);
-        if (W == null) {
-            W = a.b;
-        }
-        ConnectionsManager.getInstance(i).getCurrentTime();
-        TLRPC.User f = yac.h(i).f();
-        boolean[] zArr = new boolean[1];
-        boolean[] zArr2 = new boolean[1];
-        if (i2 > 0) {
-            int i3 = i2 / 86400;
-            int i4 = (i2 - (86400 * i3)) / 3600;
-            int round = Math.round((r9 - (i4 * 3600)) / 60.0f);
-            StringBuilder sb = new StringBuilder();
-            if (i3 > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
+                uda udaVar2 = this.f;
+                lcaVar = this.e;
+                oj4Var = this.d;
+                ocaVar = this.c;
+                rcaVar = this.b;
+                is5 is5Var2 = this.a;
+                w0f.b(obj);
+                udaVar = udaVar2;
+                is5Var = is5Var2;
+                b = obj;
+                Map map2 = (Map) b;
+                String str22 = is5Var.a;
+                String str32 = is5Var.b;
+                ocaVar.getClass();
+                oj4Var.getClass();
+                lcaVar.getClass();
+                udaVar.getClass();
+                map2.getClass();
+                str32.getClass();
+                String str42 = lcaVar.a;
+                String str52 = lcaVar.b;
+                int i22 = lcaVar.c;
+                long j2 = lcaVar.d;
+                zz2Var = (zz2) map2.get(bda.b);
+                a83 a83Var22 = a83.d;
+                a83 a83Var32 = a83.c;
+                a83 a83Var42 = a83.b;
+                if (zz2Var != null) {
+                    str = str32;
+                    a83Var = a83Var42;
+                } else {
+                    str = str32;
+                    a83Var = zz2Var.a.a() ? a83Var32 : a83Var22;
                 }
-                sb.append(ob6.G(i3, "BotEmojiStatusSetRequestForDay", new Object[0]));
-            }
-            if (i4 > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
+                zz2Var2 = (zz2) map2.get(bda.a);
+                if (zz2Var2 != null) {
+                    a83Var22 = a83Var42;
+                } else if (zz2Var2.a.a()) {
+                    a83Var22 = a83Var32;
                 }
-                sb.append(ob6.G(i4, "BotEmojiStatusSetRequestForHour", new Object[0]));
-            }
-            if (round > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
+                nca ncaVar2 = new nca(new tca(str42, str52, i22, j2, new b83(a83Var, a83Var22, udaVar.a()), str22, str), oca.a(oj4Var));
+                int i32 = rca.g;
+                rcaVar.getClass();
+                try {
+                    rcaVar.d.a(ncaVar2);
+                    Log.d("FirebaseSessions", "Successfully logged Session Start event.");
+                } catch (RuntimeException e) {
+                    Log.e("FirebaseSessions", "Error logging Session Start event to DataTransport: ", e);
                 }
-                sb.append(ob6.G(round, "BotEmojiStatusSetRequestForMinute", new Object[0]));
+                return icc.a;
             }
-            S2 = hl.S2(ob6.a0(null, null, 2131753078, lbc.r(user), sb));
-        } else {
-            S2 = hl.S2(ob6.a0(null, null, 2131753079, lbc.r(user)));
+            w0f.b(obj);
+            a = obj;
         }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, W);
-        oca ocaVar = new oca(f, document);
-        int i5 = aob.L5;
-        int w0 = aob.w0(null, i5, false);
-        id idVar = alertDialog$Builder.a;
-        idVar.c0 = ocaVar;
-        idVar.d0 = w0;
-        idVar.e0 = -1;
-        alertDialog$Builder.m(i5, null);
-        alertDialog$Builder.a.U = S2;
-        alertDialog$Builder.j(ob6.M0(2131753084, null), new qm0(i, zArr2, document, i2, zArr, pccVar));
-        alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-        id idVar2 = alertDialog$Builder.a;
-        idVar2.show();
-        idVar2.setOnDismissListener(new cf(zArr2, zArr, pccVar, (byte) 8));
+        if (((Boolean) a).booleanValue()) {
+            xj4 xj4Var = rcaVar.b;
+            this.h = (byte) 2;
+            A = is5.c.A(xj4Var, this);
+        }
+        return icc.a;
     }
 }

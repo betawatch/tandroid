@@ -1,56 +1,81 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.os.Handler;
-import android.view.View;
-import android.view.Window;
+import android.os.Bundle;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ip4 extends ane implements shc, i36, vt9, oq4 {
-    public final Activity a;
-    public final Context b;
-    public final Handler c;
-    public final lq4 d;
-    public final /* synthetic */ jp4 e;
+public final class ip4 {
+    public final /* synthetic */ byte a;
+    public final List b;
+    public final boolean c;
 
-    public ip4(jp4 jp4Var) {
-        this.e = jp4Var;
-        Handler handler = new Handler();
-        this.a = jp4Var;
-        this.b = jp4Var;
-        this.c = handler;
-        this.d = new lq4();
+    public ip4(ArrayList arrayList, boolean z) {
+        this.a = (byte) 1;
+        if (arrayList.isEmpty()) {
+            this.b = Collections.EMPTY_LIST;
+        } else {
+            this.b = DesugarCollections.unmodifiableList(new ArrayList(arrayList));
+        }
+        this.c = z;
     }
 
-    @Override // ane
-    public final View b(int i) {
-        return this.e.findViewById(i);
+    public static ip4 a(Bundle bundle) {
+        if (bundle == null) {
+            return null;
+        }
+        ArrayList arrayList = new ArrayList();
+        ArrayList parcelableArrayList = bundle.getParcelableArrayList("routes");
+        if (parcelableArrayList != null) {
+            for (int i = 0; i < parcelableArrayList.size(); i++) {
+                Bundle bundle2 = (Bundle) parcelableArrayList.get(i);
+                arrayList.add(bundle2 != null ? new cx6(bundle2) : null);
+            }
+        }
+        return new ip4(arrayList, bundle.getBoolean("supportsDynamicGroupRoute", false));
     }
 
-    @Override // ane
-    public final boolean c() {
-        Window window = this.e.getWindow();
-        return (window == null || window.peekDecorView() == null) ? false : true;
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                StringBuilder sb = new StringBuilder("MediaRouteProviderDescriptor{ routes=");
+                List list = this.b;
+                sb.append(Arrays.toString(list.toArray()));
+                sb.append(", isValid=");
+                int size = list.size();
+                boolean z = false;
+                int i = 0;
+                while (true) {
+                    if (i >= size) {
+                        z = true;
+                    } else {
+                        cx6 cx6Var = (cx6) list.get(i);
+                        if (cx6Var != null && cx6Var.e()) {
+                            i++;
+                        }
+                    }
+                }
+                sb.append(z);
+                sb.append(" }");
+                return sb.toString();
+            default:
+                return super.toString();
+        }
     }
 
-    @Override // shc
-    public final rhc f() {
-        return this.e.f();
+    public ip4() {
+        this.a = (byte) 0;
+        this.c = true;
+        this.b = Collections.singletonList(null);
     }
 
-    @Override // vt9
-    public final po g() {
-        return (po) this.e.e.d;
-    }
-
-    @Override // i36
-    public final k36 m() {
-        return this.e.L;
-    }
-
-    @Override // oq4
-    public final void a() {
+    public ip4(ArrayList arrayList) {
+        this.a = (byte) 0;
+        this.c = false;
+        this.b = arrayList;
     }
 }

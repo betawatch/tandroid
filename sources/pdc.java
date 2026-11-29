@@ -1,40 +1,49 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class pdc extends Drawable.ConstantState {
-    public int a;
-    public odc b;
-    public ColorStateList c;
-    public PorterDuff.Mode d;
-    public boolean e;
-    public Bitmap f;
-    public ColorStateList g;
-    public PorterDuff.Mode h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public Paint l;
+public final class pdc implements qy2 {
+    public final pdc a;
+    public final w93 b;
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public int getChangingConfigurations() {
-        return this.a;
+    public pdc(pdc pdcVar, w93 w93Var) {
+        this.a = pdcVar;
+        this.b = w93Var;
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable() {
-        return new rdc(this);
+    public final void a(w93 w93Var) {
+        if (this.b == w93Var) {
+            okb.g("Calling updateData inside updateData on the same DataStore instance is not supported\nsince updates made in the parent updateData call will not be visible to the nested\nupdateData call. See https://issuetracker.google.com/issues/241760537 for details.");
+            return;
+        }
+        pdc pdcVar = this.a;
+        if (pdcVar != null) {
+            pdcVar.a(w93Var);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources) {
-        return new rdc(this);
+    @Override // sy2
+    public final Object fold(Object obj, kt4 kt4Var) {
+        return kt4Var.invoke(obj, this);
+    }
+
+    @Override // sy2
+    public final qy2 get(ry2 ry2Var) {
+        return r7e.a(this, ry2Var);
+    }
+
+    @Override // qy2
+    public final ry2 getKey() {
+        return vi7.d;
+    }
+
+    @Override // sy2
+    public final sy2 minusKey(ry2 ry2Var) {
+        return r7e.b(this, ry2Var);
+    }
+
+    @Override // sy2
+    public final sy2 plus(sy2 sy2Var) {
+        return r7e.c(this, sy2Var);
     }
 }

@@ -1,41 +1,64 @@
 // default package
 
-import android.animation.ObjectAnimator;
+import java.util.Arrays;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class v11 implements y11 {
-    public long a;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public abstract class v11 {
+    public static final List a = Arrays.asList(new t11(), new o11(), new q11(), new s11(), new p11(), new r11());
 
-    public v11(r47 r47Var) {
-        this.a = r47.B0(r47Var.k);
-        r47Var.e1();
+    public float a() {
+        return 0.85f;
     }
 
-    public final boolean a(wi6 wi6Var) {
-        return wi6Var.b == this.a && cj5.c(wi6Var);
+    public int b() {
+        return -16777216;
     }
 
-    @Override // y11
-    public final void c(z11 z11Var, j11 j11Var, fv0 fv0Var, y42 y42Var) {
-        z11Var.setInOutOffset(z11Var.getMeasuredHeight());
-        y42Var.accept(Float.valueOf(z11Var.getTranslationY()));
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(z11Var, z11.IN_OUT_OFFSET_Y2, 0.0f);
-        ofFloat.setDuration(this.a);
-        ofFloat.setInterpolator(dt3.d);
-        byte b = 5;
-        ofFloat.addListener(new v5(j11Var, fv0Var, false, b));
-        ofFloat.addUpdateListener(new lk(y42Var, z11Var, b));
-        ofFloat.start();
+    public float c() {
+        return 0.25f;
     }
 
-    @Override // y11
-    public final void q(z11 z11Var, j11 j11Var, k11 k11Var, hw hwVar) {
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(z11Var, z11.IN_OUT_OFFSET_Y2, z11Var.getHeight());
-        ofFloat.setDuration(175L);
-        ofFloat.setInterpolator(dt3.c);
-        ofFloat.addListener(new v5(j11Var, k11Var, false, (byte) 6));
-        ofFloat.addUpdateListener(new lk(hwVar, z11Var, (byte) 4));
-        ofFloat.start();
+    public int d() {
+        return R.raw.photo_arrow;
+    }
+
+    public float e() {
+        return 1.0f;
+    }
+
+    public float f() {
+        return 0.4f;
+    }
+
+    public float g() {
+        return 1.0f;
+    }
+
+    public String h(int i) {
+        if (i == 0) {
+            return "blitWithMask";
+        }
+        if (i == 1) {
+            return "compositeWithMask";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
+    }
+
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.15f;
+    }
+
+    public int k() {
+        return R.drawable.paint_radial_brush;
     }
 }

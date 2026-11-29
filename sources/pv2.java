@@ -1,25 +1,43 @@
 // default package
 
-import android.accounts.Account;
-import android.accounts.OperationCanceledException;
-import android.content.AbstractThreadedSyncAdapter;
-import android.content.ContentProviderClient;
-import android.content.SyncResult;
-import android.os.Bundle;
-import org.telegram.messenger.ContactsSyncAdapterService;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class pv2 extends AbstractThreadedSyncAdapter {
-    @Override // android.content.AbstractThreadedSyncAdapter
-    public final void onPerformSync(Account account, Bundle bundle, String str, ContentProviderClient contentProviderClient, SyncResult syncResult) {
-        try {
-            pv2 pv2Var = ContactsSyncAdapterService.a;
-            if (f11.a) {
-                cc4.b("performSync: " + account.toString());
-            }
-        } catch (OperationCanceledException e) {
-            cc4.g(e, true);
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class pv2 extends na9 {
+    public boolean a;
+    public boolean b;
+    public final /* synthetic */ ContactsActivity c;
+
+    public pv2(ContactsActivity contactsActivity) {
+        this.c = contactsActivity;
+    }
+
+    @Override // na9
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i != 1) {
+            this.b = false;
+            return;
         }
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.E && contactsActivity.y) {
+            hm.t1(contactsActivity.getParentActivity().getCurrentFocus());
+        }
+        this.b = true;
+    }
+
+    @Override // na9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.s == null || contactsActivity.E) {
+            return;
+        }
+        boolean z = i2 > 0;
+        if (i2 != 0 && this.a && (z || this.b)) {
+            contactsActivity.w = !z;
+            contactsActivity.f0();
+        }
+        this.a = true;
     }
 }

@@ -1,49 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public enum svb extends rwb {
-    public svb() {
-        super("CommentEnd", 48);
+public final class svb {
+    public final String b;
+    public int a = 0;
+    public final ArrayList d = new ArrayList();
+    public final long c = System.currentTimeMillis();
+
+    public svb(String str) {
+        this.b = str;
     }
 
-    @Override // rwb
-    public final void c(bub bubVar, ik1 ik1Var) {
-        rtb rtbVar = bubVar.n;
-        char d = ik1Var.d();
-        qvb qvbVar = rwb.k0;
-        if (d == 0) {
-            bubVar.m(this);
-            StringBuilder sb = rtbVar.e;
-            sb.append("--");
-            sb.append((char) 65533);
-            bubVar.c = qvbVar;
-            return;
+    public static void a(rvb rvbVar) {
+        if (rvbVar != null) {
+            if (rvbVar.b < 0) {
+                svb svbVar = rvbVar.e;
+                int i = svbVar.a;
+                svbVar.a = i - 1;
+                rvbVar.d = i;
+            }
+            rvbVar.b = System.currentTimeMillis();
         }
-        if (d == '!') {
-            bubVar.m(this);
-            bubVar.c = rwb.n0;
-            return;
+    }
+
+    public static void b(svb svbVar) {
+        if (svbVar != null) {
+            ArrayList arrayList = svbVar.d;
+            long currentTimeMillis = System.currentTimeMillis() - svbVar.c;
+            StringBuilder sb = new StringBuilder(svbVar.b);
+            sb.append(" total=");
+            sb.append(currentTimeMillis);
+            sb.append("ms\n");
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (arrayList.get(i) != null) {
+                    sb.append("#");
+                    sb.append(i);
+                    int i2 = ((rvb) arrayList.get(i)).d;
+                    for (int i3 = 0; i3 < i2; i3++) {
+                        sb.append(" ");
+                    }
+                    sb.append(" ");
+                    sb.append(arrayList.get(i));
+                    sb.append("\n");
+                }
+            }
+            fd4.b(sb.toString());
         }
-        if (d == '-') {
-            bubVar.m(this);
-            rtbVar.e.append('-');
-            return;
+    }
+
+    public static void c(svb svbVar, String str) {
+        if (svbVar != null) {
+            svbVar.d.add(new qvb(svbVar, str));
         }
-        mub mubVar = rwb.a;
-        if (d == '>') {
-            bubVar.i();
-            bubVar.c = mubVar;
-        } else if (d == 65535) {
-            bubVar.l(this);
-            bubVar.i();
-            bubVar.c = mubVar;
-        } else {
-            bubVar.m(this);
-            StringBuilder sb2 = rtbVar.e;
-            sb2.append("--");
-            sb2.append(d);
-            bubVar.c = qvbVar;
+    }
+
+    public static rvb d(svb svbVar, String str) {
+        if (svbVar == null) {
+            return null;
         }
+        rvb rvbVar = new rvb(svbVar, str);
+        svbVar.d.add(rvbVar);
+        return rvbVar;
     }
 }

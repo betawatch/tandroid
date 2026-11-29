@@ -3,37 +3,36 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
-import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
 public final class s28 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
-    public final /* synthetic */ p c;
+    public final /* synthetic */ j38 c;
 
-    public /* synthetic */ s28(p pVar, boolean z, byte b) {
+    public /* synthetic */ s28(j38 j38Var, boolean z, byte b) {
         this.a = b;
-        this.c = pVar;
+        this.c = j38Var;
         this.b = z;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        p pVar = this.c;
+        j38 j38Var = this.c;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = pVar.w;
+                AnimatorSet animatorSet = j38Var.N;
                 if (animatorSet != null && animatorSet.equals(animator)) {
-                    pVar.w = null;
+                    j38Var.N = null;
                     break;
                 }
                 break;
             default:
-                AnimatorSet animatorSet2 = pVar.w;
+                AnimatorSet animatorSet2 = j38Var.N;
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    pVar.w = null;
+                    j38Var.N = null;
                     break;
                 }
                 break;
@@ -44,28 +43,28 @@ public final class s28 extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
         boolean z = this.b;
-        p pVar = this.c;
+        j38 j38Var = this.c;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = pVar.w;
+                AnimatorSet animatorSet = j38Var.N;
                 if (animatorSet != null && animatorSet.equals(animator)) {
                     if (!z) {
-                        pVar.r.setVisibility(4);
+                        j38Var.O.setVisibility(4);
                         break;
                     } else {
-                        pVar.n.getContentView().setVisibility(4);
+                        j38Var.M.getContentView().setVisibility(4);
                         break;
                     }
                 }
                 break;
             default:
-                AnimatorSet animatorSet2 = pVar.w;
+                AnimatorSet animatorSet2 = j38Var.N;
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
                     if (!z) {
-                        pVar.s.setVisibility(4);
+                        j38Var.Q.setVisibility(4);
                         break;
                     } else {
-                        pVar.V.setVisibility(4);
+                        j38Var.P.setVisibility(4);
                         break;
                     }
                 }

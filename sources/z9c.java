@@ -1,22 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class z9c extends hy7 {
-    public final po5 c;
+import android.view.ViewGroup;
+import org.telegram.ui.Components.RadialProgressView;
 
-    public z9c(String str, j99 j99Var) {
-        super(str, null, false, 1);
-        this.c = po5.q(j99Var);
-    }
-
-    @Override // hy7, java.lang.Throwable
-    public final String getMessage() {
-        String message = super.getMessage();
-        po5 po5Var = this.c;
-        if (po5Var.isEmpty()) {
-            return message;
-        }
-        return message + "\nsniff failures: " + po5Var;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final class z9c extends RadialProgressView {
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = hm.m / 2;
     }
 }

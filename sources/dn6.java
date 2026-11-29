@@ -1,54 +1,66 @@
 // default package
 
-import android.media.AudioRecord;
-import org.telegram.messenger.MediaController;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.maps.model.LatLng;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class dn6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaController b;
-    public final /* synthetic */ boolean c;
+public final class dn6 extends c4 {
+    public static final Parcelable.Creator<dn6> CREATOR = new rpe((byte) 0);
+    public float E;
+    public LatLng a;
+    public String b;
+    public String c;
+    public tp9 d;
+    public float e;
+    public float f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
-    public /* synthetic */ dn6(MediaController mediaController, boolean z, byte b) {
-        this.a = b;
-        this.b = mediaController;
-        this.c = z;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        MediaController mediaController = this.b;
-        switch (b) {
-            case 0:
-                String[] strArr = MediaController.W1;
-                to3 to3Var = mediaController.N1;
-                if (mediaController.g1 != null && mediaController.k1 != null) {
-                    boolean z2 = mediaController.e1;
-                    mediaController.e1 = !z2;
-                    if (!z2) {
-                        AudioRecord audioRecord = mediaController.f1;
-                        if (audioRecord != null) {
-                            mediaController.C1 = (byte) 4;
-                            audioRecord.stop();
-                            mediaController.f1.release();
-                            mediaController.f1 = null;
-                            to3Var.c(new dn6(mediaController, z, (byte) 1));
-                            break;
-                        }
-                    } else {
-                        to3Var.a(mediaController.P1);
-                        to3Var.c(new cn6(mediaController, (byte) 5));
-                        break;
-                    }
-                }
-                break;
-            default:
-                String[] strArr2 = MediaController.W1;
-                mediaController.P(z);
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.k(parcel, 2, this.a, i);
+        m1f.l(parcel, 3, this.b);
+        m1f.l(parcel, 4, this.c);
+        tp9 tp9Var = this.d;
+        m1f.f(parcel, 5, tp9Var == null ? null : ((um5) tp9Var.b).asBinder());
+        float f = this.e;
+        m1f.q(parcel, 6, 4);
+        parcel.writeFloat(f);
+        float f2 = this.f;
+        m1f.q(parcel, 7, 4);
+        parcel.writeFloat(f2);
+        boolean z = this.h;
+        m1f.q(parcel, 8, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.n;
+        m1f.q(parcel, 9, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        boolean z3 = this.r;
+        m1f.q(parcel, 10, 4);
+        parcel.writeInt(z3 ? 1 : 0);
+        float f3 = this.s;
+        m1f.q(parcel, 11, 4);
+        parcel.writeFloat(f3);
+        float f4 = this.w;
+        m1f.q(parcel, 12, 4);
+        parcel.writeFloat(f4);
+        float f5 = this.x;
+        m1f.q(parcel, 13, 4);
+        parcel.writeFloat(f5);
+        float f6 = this.y;
+        m1f.q(parcel, 14, 4);
+        parcel.writeFloat(f6);
+        float f7 = this.E;
+        m1f.q(parcel, 15, 4);
+        parcel.writeFloat(f7);
+        m1f.s(parcel, r);
     }
 }

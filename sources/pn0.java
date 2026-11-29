@@ -1,34 +1,46 @@
 // default package
 
-import android.content.Context;
+import java.util.Calendar;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public class pn0 extends if0 {
-    public static final /* synthetic */ int w = 0;
-    public byte s;
+public final /* synthetic */ class pn0 implements js7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Calendar c;
+    public final /* synthetic */ int d;
 
-    public pn0(Context context, vnb vnbVar) {
-        super(context, vnbVar);
-        this.d.setTypeface(hl.o());
+    public /* synthetic */ pn0(long j, Calendar calendar, int i, byte b) {
+        this.a = b;
+        this.b = j;
+        this.c = calendar;
+        this.d = i;
     }
 
-    @Override // if0
-    public final boolean b() {
-        return !(this instanceof qn0);
-    }
-
-    @Override // if0
-    public void d() {
-        this.c.setLayoutParams(tre.d(40, 40.0f, (ob6.a0 ? 5 : 3) | 16, 57.0f, 0.0f, 57.0f, 0.0f));
-        boolean z = ob6.a0;
-        this.d.setLayoutParams(tre.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 20.0f : 109.0f, 0.0f, z ? 109.0f : 20.0f, 0.0f));
-        boolean z2 = ob6.a0;
-        this.e.setLayoutParams(tre.d(-1, -2.0f, (z2 ? 5 : 3) | 16, z2 ? 20.0f : 109.0f, 0.0f, z2 ? 109.0f : 20.0f, 0.0f));
-        this.f.setLayoutParams(tre.d(22, 22.0f, (ob6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 15.0f, 0.0f));
-    }
-
-    public int getSelectedType() {
-        return this.s;
+    @Override // js7
+    public final String c(int i) {
+        byte b = this.a;
+        int i2 = this.d;
+        Calendar calendar = this.c;
+        long j = this.b;
+        switch (b) {
+            case 0:
+                if (i == 0) {
+                    return nd6.M0(2131748253, "MessageScheduleToday");
+                }
+                long j2 = (i * 86400000) + j;
+                calendar.setTimeInMillis(j2);
+                return calendar.get(1) == i2 ? nd6.D0().v0().format(j2) : nd6.D0().x0().format(j2);
+            default:
+                if (i == 0) {
+                    return nd6.M0(2131748253, null);
+                }
+                long j3 = (i * 86400000) + j;
+                calendar.setTimeInMillis(j3);
+                if (calendar.get(1) != i2) {
+                    return nd6.D0().x0().format(j3);
+                }
+                return nd6.D0().z0().format(j3) + " " + nd6.D0().v0().format(j3);
+        }
     }
 }

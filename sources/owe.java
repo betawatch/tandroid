@@ -1,28 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class owe extends qve {
-    @Override // qve
-    public final void a(ese eseVar, ese eseVar2, long j) {
-        bue bueVar = (bue) a5f.l(eseVar, j);
-        bue bueVar2 = (bue) a5f.l(eseVar2, j);
-        int size = bueVar.size();
-        int size2 = bueVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!bueVar.zza()) {
-                bueVar = bueVar.zza(size2 + size);
-            }
-            bueVar.addAll(bueVar2);
-        }
-        if (size > 0) {
-            bueVar2 = bueVar;
-        }
-        a5f.d(j, eseVar, bueVar2);
+public abstract class owe {
+    public static float a(float f, float f2, float f3) {
+        return f < f2 ? f2 : f > f3 ? f3 : f;
     }
 
-    @Override // qve
-    public final void b(long j, Object obj) {
-        ((bue) a5f.l(obj, j)).zzb();
+    public static int b(int i, int i2, int i3) {
+        return i < i2 ? i2 : i > i3 ? i3 : i;
     }
 }

@@ -1,63 +1,39 @@
 // default package
 
-import android.animation.ValueAnimator;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r4b implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fp b;
-    public final /* synthetic */ int c;
+public final class r4b extends df0 {
+    public final /* synthetic */ wqb H;
+    public final /* synthetic */ t4b I;
 
-    public /* synthetic */ r4b(fp fpVar, int i, byte b) {
-        this.a = b;
-        this.b = fpVar;
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r4b(t4b t4bVar, Context context, wqb wqbVar) {
+        super(context);
+        this.I = t4bVar;
+        this.H = wqbVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.c;
-        fp fpVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) fpVar.d;
-                Float f = (Float) valueAnimator.getAnimatedValue();
-                f.getClass();
-                arrayList.set(i, f);
-                break;
-            case 1:
-                ArrayList arrayList2 = (ArrayList) fpVar.e;
-                Float f2 = (Float) valueAnimator.getAnimatedValue();
-                f2.getClass();
-                arrayList2.set(i, f2);
-                break;
-            case 2:
-                ArrayList arrayList3 = (ArrayList) fpVar.f;
-                Float f3 = (Float) valueAnimator.getAnimatedValue();
-                f3.getClass();
-                arrayList3.set(i, f3);
-                break;
-            case 3:
-                ArrayList arrayList4 = (ArrayList) fpVar.d;
-                Float f4 = (Float) valueAnimator.getAnimatedValue();
-                f4.getClass();
-                arrayList4.set(i, f4);
-                break;
-            case 4:
-                ArrayList arrayList5 = (ArrayList) fpVar.e;
-                Float f5 = (Float) valueAnimator.getAnimatedValue();
-                f5.getClass();
-                arrayList5.set(i, f5);
-                break;
-            default:
-                ArrayList arrayList6 = (ArrayList) fpVar.f;
-                Float f6 = (Float) valueAnimator.getAnimatedValue();
-                f6.getClass();
-                arrayList6.set(i, f6);
-                break;
+    @Override // df0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        t4b t4bVar = this.I;
+        n9b n9bVar = t4bVar.r;
+        n4b n4bVar = t4bVar.w;
+        if (n4bVar == null || !(n4bVar.a instanceof TL_stats.TL_postInteractionCountersStory)) {
+            super.onDraw(canvas);
+            return;
         }
+        float L = hm.L(1.0f);
+        n9bVar.F.set(L, L, getMeasuredWidth() - r0, getMeasuredHeight() - r0);
+        n9bVar.a = false;
+        n9bVar.b = false;
+        n9bVar.v = true;
+        n9bVar.o = false;
+        n9bVar.z = 1;
+        n9bVar.J = this.H;
+        q9b.h(0L, canvas, this.a, n9bVar);
     }
 }

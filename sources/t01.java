@@ -1,17 +1,22 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class t01 extends v01 {
-    @Override // v01
-    public final int b() {
-        return -47814;
-    }
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class t01 {
+    public final long a;
+    public final int b;
+    public final byte[] c;
+    public final int d;
+    public final int e;
+    public final ArrayList f = new ArrayList();
 
-    @Override // v01
-    public final int d() {
-        return R.raw.photo_pen;
+    public t01(long j, int i, byte[] bArr, int i2, int i3) {
+        this.a = j;
+        this.b = i;
+        this.c = bArr;
+        this.d = i2;
+        this.e = i3;
     }
 }

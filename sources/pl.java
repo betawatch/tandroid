@@ -1,42 +1,59 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pl implements Runnable {
+public final /* synthetic */ class pl implements PixelCopy.OnPixelCopyFinishedListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sl b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ HashSet d;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ pl(sl slVar, ArrayList arrayList, HashSet hashSet, byte b) {
+    public /* synthetic */ pl(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = slVar;
-        this.c = arrayList;
-        this.d = hashSet;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        HashSet hashSet = this.d;
-        ArrayList arrayList = this.c;
-        sl slVar = this.b;
-        switch (b) {
+    @Override // android.view.PixelCopy.OnPixelCopyFinishedListener
+    public final void onPixelCopyFinished(int i) {
+        switch (this.a) {
             case 0:
-                hl.c3(new pl(slVar, arrayList, hashSet, (byte) 1));
+                boolean[] zArr = (boolean[]) this.b;
+                CountDownLatch countDownLatch = (CountDownLatch) this.c;
+                zArr[0] = i == 0;
+                countDownLatch.countDown();
+                break;
+            case 1:
+                rs0 rs0Var = (rs0) this.b;
+                Bitmap bitmap = (Bitmap) this.c;
+                rs0Var.getClass();
+                if (i == 0) {
+                    float f = 0.0f;
+                    for (int i2 = 0; i2 < 16; i2++) {
+                        for (int i3 = 0; i3 < 4; i3++) {
+                            f += hm.B(bitmap.getPixel(i2, i3));
+                        }
+                    }
+                    float f2 = f / 64.0f;
+                    bitmap.recycle();
+                    if (Math.abs(f2 - rs0Var.r) >= 0.02f) {
+                        rs0Var.r = f2;
+                        rs0Var.checkSystemBarColors();
+                        break;
+                    }
+                }
                 break;
             default:
-                slVar.d(arrayList);
-                if (!hashSet.isEmpty()) {
-                    ArrayList<Long> arrayList2 = new ArrayList<>(hashSet);
-                    TLRPC.TL_messages_getCustomEmojiDocuments tL_messages_getCustomEmojiDocuments = new TLRPC.TL_messages_getCustomEmojiDocuments();
-                    tL_messages_getCustomEmojiDocuments.document_id = arrayList2;
-                    ConnectionsManager.getInstance(slVar.e).sendRequest(tL_messages_getCustomEmojiDocuments, new ql(slVar, arrayList2, (byte) 0));
+                jm6 jm6Var = (jm6) this.b;
+                Bitmap bitmap2 = (Bitmap) this.c;
+                jm6Var.h = false;
+                if (!jm6Var.i && i == 0) {
+                    jm6Var.f = jm6Var.e;
+                    jm6Var.e = bitmap2;
+                    jm6Var.a.run();
                     break;
                 }
                 break;

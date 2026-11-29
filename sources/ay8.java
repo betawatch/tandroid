@@ -1,49 +1,90 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ay8 implements Parcelable {
+public abstract class ay8 {
+    public static final mg9 a = new mg9();
+    public static final Object b = new Object();
+    public static vi7 c = null;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    ay8 EF5;
-    public static final /* synthetic */ ay8[] a = {new ay8("PUBLIC_KEY", 0)};
-    public static final Parcelable.Creator<ay8> CREATOR = new ced((byte) 1);
+    public static long a(Context context) {
+        PackageManager packageManager = context.getApplicationContext().getPackageManager();
+        return Build.VERSION.SDK_INT >= 33 ? yx8.a(packageManager, context).lastUpdateTime : packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
+    }
 
-    public static ay8 a(String str) {
-        for (ay8 ay8Var : values()) {
-            ay8Var.getClass();
-            if (str.equals("public-key")) {
-                return ay8Var;
+    public static vi7 b() {
+        vi7 vi7Var = new vi7((byte) 24);
+        c = vi7Var;
+        a.k(vi7Var);
+        return c;
+    }
+
+    public static void c(Context context, boolean z) {
+        zx8 a2;
+        int i;
+        if (z || c == null) {
+            synchronized (b) {
+                if (!z) {
+                    if (c != null) {
+                        return;
+                    }
+                }
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 < 28 || i2 == 30) {
+                    b();
+                    return;
+                }
+                File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
+                long length = file.length();
+                int i3 = 0;
+                boolean z2 = file.exists() && length > 0;
+                File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
+                long length2 = file2.length();
+                boolean z3 = file2.exists() && length2 > 0;
+                try {
+                    long a3 = a(context);
+                    File file3 = new File(context.getFilesDir(), "profileInstalled");
+                    if (file3.exists()) {
+                        try {
+                            a2 = zx8.a(file3);
+                        } catch (IOException unused) {
+                            b();
+                            return;
+                        }
+                    } else {
+                        a2 = null;
+                    }
+                    if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
+                        i3 = i;
+                    } else if (z2) {
+                        i3 = 1;
+                    } else if (z3) {
+                        i3 = 2;
+                    }
+                    if (z && z3 && i3 != 1) {
+                        i3 = 2;
+                    }
+                    if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
+                        i3 = 3;
+                    }
+                    zx8 zx8Var = new zx8(1, i3, a3, length2);
+                    if (a2 == null || !a2.equals(zx8Var)) {
+                        try {
+                            zx8Var.b(file3);
+                        } catch (IOException unused2) {
+                        }
+                    }
+                    b();
+                } catch (PackageManager.NameNotFoundException unused3) {
+                    b();
+                }
             }
         }
-        throw new zx8(qd4.y("PublicKeyCredentialType ", str, " not supported"));
-    }
-
-    public static ay8 valueOf(String str) {
-        return (ay8) Enum.valueOf(ay8.class, str);
-    }
-
-    public static ay8[] values() {
-        return (ay8[]) a.clone();
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "public-key";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString("public-key");
     }
 }

@@ -1,123 +1,87 @@
 // default package
 
 import android.content.Context;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class t6a implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ r7a b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ r47 d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ d7a f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ d7a n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ HashMap s;
-    public final /* synthetic */ boolean w;
-    public final /* synthetic */ Object x;
-    public final /* synthetic */ TLObject y;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final class t6a extends hlc {
+    public boolean x0;
+    public final /* synthetic */ y6a y0;
+    public final /* synthetic */ y6a z0;
 
-    public /* synthetic */ t6a(r7a r7aVar, TLObject tLObject, TLRPC.TL_messages_addPollAnswer tL_messages_addPollAnswer, TLObject tLObject2, r47 r47Var, String str, d7a d7aVar, boolean z, d7a d7aVar2, Object obj, HashMap hashMap, boolean z2) {
-        this.b = r7aVar;
-        this.c = tLObject;
-        this.y = tL_messages_addPollAnswer;
-        this.x = tLObject2;
-        this.d = r47Var;
-        this.e = str;
-        this.f = d7aVar;
-        this.h = z;
-        this.n = d7aVar2;
-        this.r = obj;
-        this.s = hashMap;
-        this.w = z2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t6a(y6a y6aVar, Context context) {
+        super(context);
+        this.z0 = y6aVar;
+        this.y0 = y6aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.y;
-        Object obj = this.x;
-        switch (b) {
-            case 0:
-                TLRPC.TL_messages_addPollAnswer tL_messages_addPollAnswer = (TLRPC.TL_messages_addPollAnswer) tLObject;
-                TLObject tLObject2 = (TLObject) obj;
-                TLObject tLObject3 = this.c;
-                boolean z = tLObject3 instanceof TLRPC.TL_messageMediaDocument;
-                r7a r7aVar = this.b;
-                r47 r47Var = this.d;
-                String str = this.e;
-                d7a d7aVar = this.f;
-                boolean z2 = this.h;
-                d7a d7aVar2 = this.n;
-                Object obj2 = this.r;
-                HashMap hashMap = this.s;
-                boolean z3 = this.w;
-                if (!z) {
-                    if (!(tLObject3 instanceof TLRPC.TL_messageMediaPhoto)) {
-                        if (d7aVar2 != null) {
-                            d7aVar2.c();
-                            break;
-                        }
-                    } else {
-                        TLRPC.Photo photo = ((TLRPC.TL_messageMediaPhoto) tLObject3).photo;
-                        TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
-                        tL_inputPhoto.id = photo.id;
-                        tL_inputPhoto.access_hash = photo.access_hash;
-                        tL_inputPhoto.file_reference = photo.file_reference;
-                        TLRPC.TL_inputMediaPhoto tL_inputMediaPhoto = new TLRPC.TL_inputMediaPhoto();
-                        tL_inputMediaPhoto.id = tL_inputPhoto;
-                        tL_messages_addPollAnswer.answer.input_media = tL_inputMediaPhoto;
-                        r7aVar.N(tLObject2, r47Var, str, d7aVar, z2, d7aVar2, obj2, hashMap, z3);
-                        break;
-                    }
-                } else {
-                    TLRPC.Document document = ((TLRPC.TL_messageMediaDocument) tLObject3).document;
-                    TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-                    tL_inputDocument.id = document.id;
-                    tL_inputDocument.access_hash = document.access_hash;
-                    tL_inputDocument.file_reference = document.file_reference;
-                    TLRPC.TL_inputMediaDocument tL_inputMediaDocument = new TLRPC.TL_inputMediaDocument();
-                    tL_inputMediaDocument.id = tL_inputDocument;
-                    tL_messages_addPollAnswer.answer.input_media = tL_inputMediaDocument;
-                    r7aVar.N(tLObject2, r47Var, str, d7aVar, z2, d7aVar2, obj2, hashMap, z3);
-                    break;
-                }
-                break;
-            default:
-                e eVar = (e) obj;
-                Context context = eVar.getContext();
-                vnb resourceProvider = eVar.getResourceProvider();
-                oj j = oj.j(((TLRPC.TL_inputMediaStakeDice) tLObject).ton_amount, pj.b);
-                r7a r7aVar2 = this.b;
-                TLObject tLObject4 = this.c;
-                r47 r47Var2 = this.d;
-                new shb(context, resourceProvider, j, new n5a(r7aVar2, tLObject4, r47Var2, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 0)).show();
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(r47Var2);
-                r7aVar2.g(arrayList);
-                break;
+    public final boolean A(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.x0 = true;
         }
+        if (this.x0 && this.y0.y <= 0) {
+            try {
+                return super.onInterceptTouchEvent(motionEvent);
+            } catch (Exception unused) {
+            }
+        }
+        return false;
     }
 
-    public /* synthetic */ t6a(r7a r7aVar, e eVar, TLRPC.TL_inputMediaStakeDice tL_inputMediaStakeDice, TLObject tLObject, r47 r47Var, String str, d7a d7aVar, boolean z, d7a d7aVar2, Object obj, HashMap hashMap, boolean z2) {
-        this.b = r7aVar;
-        this.x = eVar;
-        this.y = tL_inputMediaStakeDice;
-        this.c = tLObject;
-        this.d = r47Var;
-        this.e = str;
-        this.f = d7aVar;
-        this.h = z;
-        this.n = d7aVar2;
-        this.r = obj;
-        this.s = hashMap;
-        this.w = z2;
+    public final boolean B(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.x0 = true;
+        }
+        if (!this.x0 || this.y0.y > 0) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float y = motionEvent.getY();
+        currentTopOffset = this.z0.getCurrentTopOffset();
+        if (y >= currentTopOffset || motionEvent.getAction() != 0) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    @Override // hlc, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        y6a y6aVar = this.z0;
+        currentTopOffset = y6aVar.getCurrentTopOffset();
+        if (y < currentTopOffset) {
+            return false;
+        }
+        currentTopOffset2 = y6aVar.getCurrentTopOffset();
+        if (Math.abs(currentTopOffset2 - y6aVar.d) > hm.L(1.0f)) {
+            return false;
+        }
+        return A(motionEvent);
+    }
+
+    @Override // hlc, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        y6a y6aVar = this.z0;
+        currentTopOffset = y6aVar.getCurrentTopOffset();
+        if (y < currentTopOffset) {
+            return false;
+        }
+        currentTopOffset2 = y6aVar.getCurrentTopOffset();
+        if (Math.abs(currentTopOffset2 - y6aVar.d) > hm.L(1.0f)) {
+            return false;
+        }
+        return B(motionEvent);
     }
 }

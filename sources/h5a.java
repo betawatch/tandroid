@@ -1,34 +1,30 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_update;
+import android.view.View;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class h5a implements Runnable {
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class h5a implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ r7a b;
-    public final /* synthetic */ TL_update.TL_updateNewMessage c;
+    public final /* synthetic */ l5a b;
 
-    public /* synthetic */ h5a(r7a r7aVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
+    public /* synthetic */ h5a(l5a l5aVar, byte b) {
         this.a = b;
-        this.b = r7aVar;
-        this.c = tL_updateNewMessage;
+        this.b = l5aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
-        r7a r7aVar = this.b;
+        l5a l5aVar = this.b;
         switch (b) {
             case 0:
-                r7aVar.getMessagesController().W3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
-                break;
-            case 1:
-                r7aVar.getMessagesController().W3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                l5aVar.Z1.clear();
+                l5aVar.T1.d.b(true);
+                l5aVar.j1(true, false);
                 break;
             default:
-                r7aVar.getMessagesController().W3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                l5aVar.e1(false);
                 break;
         }
     }

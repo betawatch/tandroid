@@ -1,45 +1,58 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class le6 implements OnSuccessListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ qh6 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ TLRPC.auth_SentCode d;
-    public final /* synthetic */ Bundle e;
-    public final /* synthetic */ boolean f;
+public final class le6 implements oka {
+    public final /* synthetic */ te6 a;
 
-    public /* synthetic */ le6(qh6 qh6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
-        this.b = qh6Var;
-        this.e = bundle;
-        this.d = auth_sentcode;
-        this.c = str;
-        this.f = z;
+    public le6(te6 te6Var) {
+        this.a = te6Var;
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        switch (this.a) {
-            case 0:
-                this.b.t1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
-                break;
-            default:
-                this.b.u1(this.c, this.d, this.e, this.f, (ts9) obj);
-                break;
+    @Override // oka
+    public final void V() {
+        te6 te6Var = this.a;
+        me6 me6Var = te6Var.R0;
+        int W = me6Var == null ? 0 : me6Var.W(8);
+        te6Var.S0.setText(nd6.G(W, "LocationStories", new Object[0]));
+        je6 je6Var = te6Var.Q;
+        boolean z = W > 0;
+        if (je6Var.a0 != z) {
+            je6Var.a0 = z;
+            je6Var.f();
+            te6Var.R.y0(0, hm.L(200.0f), null);
         }
     }
 
-    public /* synthetic */ le6(qh6 qh6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
-        this.b = qh6Var;
-        this.c = str;
-        this.d = auth_sentcode;
-        this.e = bundle;
-        this.f = z;
+    @Override // oka
+    public final boolean Y() {
+        return false;
+    }
+
+    @Override // oka
+    public final u99 d() {
+        return this.a.R;
+    }
+
+    @Override // oka
+    public final TLRPC.Chat e() {
+        return null;
+    }
+
+    @Override // oka
+    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override // oka
+    public final boolean t() {
+        return true;
+    }
+
+    @Override // oka
+    public final void I() {
     }
 }

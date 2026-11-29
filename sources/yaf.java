@@ -1,47 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+import android.database.Cursor;
+
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class yaf extends ljf {
-    private static final yaf zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
-
-    static {
-        yaf yafVar = new yaf();
-        zzb = yafVar;
-        ljf.e(yaf.class, yafVar);
-    }
-
-    public static waf l() {
-        return (waf) zzb.j();
-    }
-
-    public static /* synthetic */ void m(yaf yafVar, String str) {
-        str.getClass();
-        yafVar.zzd |= 1;
-        yafVar.zze = str;
-    }
-
-    @Override // ljf
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new ilf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new yaf();
-        }
-        if (i2 == 4) {
-            return new waf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
-    }
+public final class yaf {
+    public Cursor a;
 }

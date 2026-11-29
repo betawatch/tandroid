@@ -1,43 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes2.dex */
-public final class web extends d79 {
-    public boolean f3;
-    public boolean g3;
-    public final /* synthetic */ zeb h3;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class web implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zeb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public web(zeb zebVar, Context context) {
-        super(context, null);
-        this.h3 = zebVar;
+    public /* synthetic */ web(zeb zebVar, byte b) {
+        this.a = b;
+        this.b = zebVar;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void n0(int i) {
-        boolean canScrollHorizontally = canScrollHorizontally(-1);
-        boolean canScrollHorizontally2 = canScrollHorizontally(1);
-        if (this.f3 == canScrollHorizontally && this.g3 == canScrollHorizontally2) {
-            return;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        zeb zebVar = this.b;
+        switch (b) {
+            case 0:
+                lfb lfbVar = zebVar.y0;
+                lfbVar.Y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lfbVar.V();
+                break;
+            default:
+                lfb lfbVar2 = zebVar.y0;
+                lfbVar2.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lfbVar2.V();
+                break;
         }
-        h8b h8bVar = this.h3.d;
-        if (h8bVar != null) {
-            h8bVar.invalidate();
-        }
-        this.f3 = canScrollHorizontally;
-        this.g3 = canScrollHorizontally2;
-    }
-
-    @Override // d79, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        pw2 previewDelegate;
-        rw2 e = rw2.e();
-        zeb zebVar = this.h3;
-        web webVar = zebVar.e;
-        previewDelegate = zebVar.getPreviewDelegate();
-        return super.onInterceptTouchEvent(motionEvent) || e.g(motionEvent, webVar, previewDelegate, this.o2);
     }
 }

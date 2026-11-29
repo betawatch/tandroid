@@ -1,40 +1,63 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoTrack;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class k07 implements NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaStream b;
-    public final /* synthetic */ VideoTrack c;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes.dex */
+public final class k07 implements ty6 {
+    public final o07 a;
 
-    public /* synthetic */ k07(MediaStream mediaStream, VideoTrack videoTrack, byte b) {
-        this.a = b;
-        this.b = mediaStream;
-        this.c = videoTrack;
+    public k07(o07 o07Var) {
+        this.a = o07Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$removeTrack$9;
-        Boolean lambda$addPreservedTrack$5;
-        Boolean lambda$addTrack$3;
-        byte b = this.a;
-        VideoTrack videoTrack = this.c;
-        MediaStream mediaStream = this.b;
-        switch (b) {
-            case 0:
-                lambda$removeTrack$9 = mediaStream.lambda$removeTrack$9(videoTrack, j);
-                return lambda$removeTrack$9;
-            case 1:
-                lambda$addPreservedTrack$5 = mediaStream.lambda$addPreservedTrack$5(videoTrack, j);
-                return lambda$addPreservedTrack$5;
-            default:
-                lambda$addTrack$3 = mediaStream.lambda$addTrack$3(videoTrack, j);
-                return lambda$addTrack$3;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || obj.getClass() != k07.class) {
+            return false;
+        }
+        return Objects.equals(this.a, ((k07) obj).a);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
+    }
+
+    @Override // ty6
+    public final void e() {
+    }
+
+    @Override // ty6
+    public final void b(int i) {
+    }
+
+    @Override // ty6
+    public final void a(int i, aca acaVar) {
+    }
+
+    @Override // ty6
+    public final void d(int i, r46 r46Var) {
+    }
+
+    @Override // ty6
+    public final void f(int i, ki8 ki8Var) {
+    }
+
+    @Override // ty6
+    public final void g(int i, zca zcaVar) {
+    }
+
+    @Override // ty6
+    public final void c(int i, int i2, int i3) {
+    }
+
+    @Override // ty6
+    public final void h(int i, vi8 vi8Var, ki8 ki8Var, boolean z, boolean z2) {
+    }
+
+    @Override // ty6
+    public final void i(int i, wca wcaVar, boolean z, boolean z2, int i2) {
     }
 }

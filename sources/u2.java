@@ -13,12 +13,12 @@ import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public abstract class u2 implements x76 {
+public abstract class u2 implements v96 {
     public static final boolean d;
-    public static final j26 e;
-    public static final hpd f;
+    public static final g46 e;
+    public static final usd f;
     public static final Object h;
     public volatile Object a;
     public volatile l2 b;
@@ -27,14 +27,14 @@ public abstract class u2 implements x76 {
     static {
         boolean z;
         Throwable th;
-        hpd o2Var;
+        usd o2Var;
         try {
             z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
         } catch (SecurityException unused) {
             z = false;
         }
         d = z;
-        e = new j26(u2.class, (byte) 0);
+        e = new g46(u2.class, (byte) 0);
         Throwable th2 = null;
         try {
             o2Var = new s2();
@@ -50,11 +50,11 @@ public abstract class u2 implements x76 {
         }
         f = o2Var;
         if (th2 != null) {
-            j26 j26Var = e;
-            Logger a = j26Var.a();
+            g46 g46Var = e;
+            Logger a = g46Var.a();
             Level level = Level.SEVERE;
             a.log(level, "UnsafeAtomicHelper is broken!", th);
-            j26Var.a().log(level, "SafeAtomicHelper is broken!", th2);
+            g46Var.a().log(level, "SafeAtomicHelper is broken!", th2);
         }
         h = new Object();
     }
@@ -135,11 +135,11 @@ public abstract class u2 implements x76 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static Object i(x76 x76Var) {
+    public static Object i(v96 v96Var) {
         Object obj;
         Throwable th;
-        if (x76Var instanceof p2) {
-            Object obj2 = ((u2) x76Var).a;
+        if (v96Var instanceof p2) {
+            Object obj2 = ((u2) v96Var).a;
             if (obj2 instanceof i2) {
                 i2 i2Var = (i2) obj2;
                 if (i2Var.a) {
@@ -149,8 +149,8 @@ public abstract class u2 implements x76 {
             Objects.requireNonNull(obj2);
             return obj2;
         }
-        if (x76Var instanceof u2) {
-            u2 u2Var = (u2) x76Var;
+        if (v96Var instanceof u2) {
+            u2 u2Var = (u2) v96Var;
             if (u2Var instanceof p2) {
                 Object obj3 = u2Var.a;
                 if (obj3 instanceof k2) {
@@ -164,7 +164,7 @@ public abstract class u2 implements x76 {
             if (th != null) {
             }
         }
-        boolean isCancelled = x76Var.isCancelled();
+        boolean isCancelled = v96Var.isCancelled();
         boolean z = true;
         if ((!d) && isCancelled) {
             i2 i2Var2 = i2.d;
@@ -175,7 +175,7 @@ public abstract class u2 implements x76 {
         while (true) {
             try {
                 try {
-                    obj = x76Var.get();
+                    obj = v96Var.get();
                     break;
                 } catch (InterruptedException unused) {
                     z2 = z;
@@ -192,12 +192,12 @@ public abstract class u2 implements x76 {
                 if (isCancelled) {
                     return new i2(false, e3);
                 }
-                return new k2(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + x76Var, e3));
+                return new k2(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + v96Var, e3));
             } catch (ExecutionException e4) {
                 if (!isCancelled) {
                     return new k2(e4.getCause());
                 }
-                return new i2(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + x76Var, e4));
+                return new i2(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + v96Var, e4));
             } catch (Exception e5) {
                 e = e5;
                 return new k2(e);
@@ -209,7 +209,7 @@ public abstract class u2 implements x76 {
         if (!isCancelled) {
             return obj == null ? h : obj;
         }
-        return new i2(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + x76Var));
+        return new i2(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + v96Var));
     }
 
     public final void a(StringBuilder sb) {
@@ -251,7 +251,7 @@ public abstract class u2 implements x76 {
         sb.append("]");
     }
 
-    @Override // x76
+    @Override // v96
     public final void b(Runnable runnable, Executor executor) {
         l2 l2Var;
         l2 l2Var2 = l2.d;
@@ -289,12 +289,12 @@ public abstract class u2 implements x76 {
                 if (!(obj instanceof n2)) {
                     break;
                 }
-                x76 x76Var = ((n2) obj).b;
-                if (!(x76Var instanceof p2)) {
-                    x76Var.cancel(z);
+                v96 v96Var = ((n2) obj).b;
+                if (!(v96Var instanceof p2)) {
+                    v96Var.cancel(z);
                     break;
                 }
-                this = (u2) x76Var;
+                this = (u2) v96Var;
                 obj = this.a;
                 if (!(obj == null) && !(obj instanceof n2)) {
                     break;
@@ -352,10 +352,10 @@ public abstract class u2 implements x76 {
                 t2 t2Var3 = new t2();
                 z = true;
                 while (true) {
-                    hpd hpdVar = f;
-                    hpdVar.f(t2Var3, t2Var2);
+                    usd usdVar = f;
+                    usdVar.f(t2Var3, t2Var2);
                     j2 = j3;
-                    if (!hpdVar.c(this, t2Var2, t2Var3)) {
+                    if (!usdVar.c(this, t2Var2, t2Var3)) {
                         t2Var2 = this.c;
                         if (t2Var2 == t2Var) {
                             break;
@@ -387,7 +387,7 @@ public abstract class u2 implements x76 {
                     String obj3 = timeUnit.toString();
                     Locale locale = Locale.ROOT;
                     String lowerCase = obj3.toLowerCase(locale);
-                    StringBuilder o = ik8.o(j, "Waited ", " ");
+                    StringBuilder o = um8.o(j, "Waited ", " ");
                     o.append(timeUnit.toString().toLowerCase(locale));
                     String sb = o.toString();
                     if (nanos + 1000 < j2) {
@@ -404,14 +404,14 @@ public abstract class u2 implements x76 {
                             concat = str.concat(" ");
                         }
                         if (z2) {
-                            concat = ik8.n(nanos2, concat, " nanoseconds ");
+                            concat = um8.n(nanos2, concat, " nanoseconds ");
                         }
                         sb = concat.concat("delay)");
                     }
                     if (isDone()) {
                         throw new TimeoutException(sb.concat(" but future completed as timeout expired"));
                     }
-                    throw new TimeoutException(qd4.y(sb, " for ", u2Var));
+                    throw new TimeoutException(te4.y(sb, " for ", u2Var));
                 }
                 Object obj4 = this.a;
                 if ((obj4 != null ? z : false) && (!(obj4 instanceof n2))) {
@@ -498,22 +498,22 @@ public abstract class u2 implements x76 {
         return true;
     }
 
-    public final boolean n(x76 x76Var) {
+    public final boolean n(v96 v96Var) {
         k2 k2Var;
-        x76Var.getClass();
+        v96Var.getClass();
         Object obj = this.a;
         if (obj == null) {
-            if (x76Var.isDone()) {
-                if (f.b(this, null, i(x76Var))) {
+            if (v96Var.isDone()) {
+                if (f.b(this, null, i(v96Var))) {
                     f(this, false);
                     return true;
                 }
                 return false;
             }
-            n2 n2Var = new n2(this, x76Var);
+            n2 n2Var = new n2(this, v96Var);
             if (f.b(this, null, n2Var)) {
                 try {
-                    x76Var.b(n2Var, mo3.a);
+                    v96Var.b(n2Var, tp3.a);
                     return true;
                 } catch (Throwable th) {
                     try {
@@ -528,7 +528,7 @@ public abstract class u2 implements x76 {
             obj = this.a;
         }
         if (obj instanceof i2) {
-            x76Var.cancel(((i2) obj).a);
+            v96Var.cancel(((i2) obj).a);
         }
         return false;
     }
@@ -561,12 +561,12 @@ public abstract class u2 implements x76 {
             Object obj = this.a;
             if (obj instanceof n2) {
                 sb.append(", setFuture=[");
-                x76 x76Var = ((n2) obj).b;
+                v96 v96Var = ((n2) obj).b;
                 try {
-                    if (x76Var == this) {
+                    if (v96Var == this) {
                         sb.append("this future");
                     } else {
-                        sb.append(x76Var);
+                        sb.append(v96Var);
                     }
                 } catch (Exception | StackOverflowError e2) {
                     sb.append("Exception thrown from implementation: ");
@@ -583,7 +583,7 @@ public abstract class u2 implements x76 {
                     str = "Exception thrown from implementation: " + e3.getClass();
                 }
                 if (str != null) {
-                    ik8.z(", info=[", str, "]", sb);
+                    um8.z(", info=[", str, "]", sb);
                 }
             }
             if (isDone()) {
@@ -611,9 +611,9 @@ public abstract class u2 implements x76 {
             if (t2Var2 != t2Var) {
                 t2 t2Var3 = new t2();
                 do {
-                    hpd hpdVar = f;
-                    hpdVar.f(t2Var3, t2Var2);
-                    if (hpdVar.c(this, t2Var2, t2Var3)) {
+                    usd usdVar = f;
+                    usdVar.f(t2Var3, t2Var2);
+                    if (usdVar.c(this, t2Var2, t2Var3)) {
                         do {
                             LockSupport.park(this);
                             if (!Thread.interrupted()) {

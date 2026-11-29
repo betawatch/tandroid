@@ -1,46 +1,123 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import org.telegram.messenger.beta.R;
+import android.os.Bundle;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public enum g26 {
-    h("DefaultIcon", R.drawable.icon_background_sa, R.mipmap.icon_foreground_sa, 2131754230, false),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF39("VintageIcon", R.drawable.icon_6_background_sa, R.mipmap.icon_6_foreground_sa, 2131754226, false),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF59("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground_sa, 2131754232, false),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF79("PremiumIcon", R.drawable.icon_3_background_sa, R.mipmap.icon_3_foreground_sa, 2131754228, true),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF99("TurboIcon", R.drawable.icon_5_background_sa, R.mipmap.icon_5_foreground_sa, 2131754227, true),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF119("NoxIcon", R.mipmap.icon_2_background_sa, R.mipmap.icon_foreground_sa, 2131754229, true);
+public final /* synthetic */ class g26 implements Runnable {
+    public final /* synthetic */ Object E;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ Bundle c;
+    public final /* synthetic */ Long d;
+    public final /* synthetic */ hi5 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ l11 h;
+    public final /* synthetic */ Long n;
+    public final /* synthetic */ Integer r;
+    public final /* synthetic */ Integer s;
+    public final /* synthetic */ byte[] w;
+    public final /* synthetic */ e x;
+    public final /* synthetic */ int y;
 
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public ComponentName f;
-
-    g26(String str, int i, int i2, int i3, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = z;
+    public /* synthetic */ g26(LaunchActivity launchActivity, hi5 hi5Var, TLObject tLObject, boolean z, Long l, l11 l11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
+        this.b = launchActivity;
+        this.e = hi5Var;
+        this.E = tLObject;
+        this.f = z;
+        this.d = l;
+        this.h = l11Var;
+        this.n = l2;
+        this.r = num;
+        this.s = num2;
+        this.w = bArr;
+        this.x = eVar;
+        this.y = i;
+        this.c = bundle;
     }
 
-    public final ComponentName a(Context context) {
-        ComponentName componentName = this.f;
-        if (componentName != null) {
-            return componentName;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.E;
+        switch (b) {
+            case 0:
+                hi5 hi5Var = this.e;
+                TLObject tLObject = (TLObject) obj;
+                String str = LaunchActivity.C1;
+                try {
+                    hi5Var.run();
+                } catch (Exception e) {
+                    fd4.g(e, true);
+                }
+                boolean z = tLObject instanceof TLRPC.TL_messages_chats;
+                LaunchActivity launchActivity = this.b;
+                if (z) {
+                    TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject;
+                    if (!tL_messages_chats.chats.isEmpty()) {
+                        ye7.t1(launchActivity.P).d4(tL_messages_chats.chats, false);
+                        TLRPC.Chat chat = tL_messages_chats.chats.get(0);
+                        Long l = this.d;
+                        if (chat != null && this.f && de2.R(chat)) {
+                            launchActivity.w0(Long.valueOf(-l.longValue()), null, this.h, null);
+                        } else if (chat != null && chat.forum) {
+                            Long l2 = this.n;
+                            Integer num = this.s;
+                            byte[] bArr = this.w;
+                            if (l2 != null) {
+                                launchActivity.l0(-l.longValue(), this.r, null, num, bArr, null, 0, -1);
+                            } else {
+                                launchActivity.l0(-l.longValue(), null, null, num, bArr, null, 0, -1);
+                            }
+                        }
+                        e eVar = this.x;
+                        Bundle bundle = this.c;
+                        if (eVar == null || ye7.t1(this.y).C(bundle, eVar, null, null)) {
+                            ((ActionBarLayout) launchActivity.N()).S(new zv1(bundle));
+                            break;
+                        }
+                    }
+                }
+                launchActivity.F0(jk.E(launchActivity, nd6.M0(2131751387, null), nd6.M0(2131748617, null)));
+                break;
+            default:
+                int[] iArr = (int[]) obj;
+                String str2 = LaunchActivity.C1;
+                LaunchActivity launchActivity2 = this.b;
+                qm5 N = launchActivity2.N();
+                Bundle bundle2 = this.c;
+                if (!((ActionBarLayout) N).S(new zv1(bundle2))) {
+                    TLRPC.TL_channels_getChannels tL_channels_getChannels = new TLRPC.TL_channels_getChannels();
+                    TLRPC.TL_inputChannel tL_inputChannel = new TLRPC.TL_inputChannel();
+                    Long l3 = this.d;
+                    tL_inputChannel.channel_id = l3.longValue();
+                    tL_channels_getChannels.id.add(tL_inputChannel);
+                    iArr[0] = ConnectionsManager.getInstance(launchActivity2.P).sendRequest(tL_channels_getChannels, new aw2(launchActivity2, this.e, this.f, l3, this.h, this.n, this.r, this.s, this.w, this.x, this.y, bundle2));
+                    break;
+                }
+                break;
         }
-        ComponentName componentName2 = new ComponentName(context.getPackageName(), "org.telegram.messenger." + this.a);
-        this.f = componentName2;
-        return componentName2;
+    }
+
+    public /* synthetic */ g26(LaunchActivity launchActivity, Bundle bundle, Long l, int[] iArr, hi5 hi5Var, boolean z, l11 l11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i) {
+        this.b = launchActivity;
+        this.c = bundle;
+        this.d = l;
+        this.E = iArr;
+        this.e = hi5Var;
+        this.f = z;
+        this.h = l11Var;
+        this.n = l2;
+        this.r = num;
+        this.s = num2;
+        this.w = bArr;
+        this.x = eVar;
+        this.y = i;
     }
 }

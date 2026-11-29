@@ -1,51 +1,46 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
+import android.view.KeyEvent;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class hx1 implements hj {
+public final /* synthetic */ class hx1 implements lr0, fe, ev3, k8 {
     public final /* synthetic */ ChatActivityEnterView a;
 
     public /* synthetic */ hx1(ChatActivityEnterView chatActivityEnterView) {
         this.a = chatActivityEnterView;
     }
 
-    public final void a() {
-        AnimatorSet animatorSet;
-        int i = ChatActivityEnterView.X7;
+    @Override // ev3
+    public final void c() {
+        int i = ChatActivityEnterView.f8;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        if (!chatActivityEnterView.C5 && (animatorSet = chatActivityEnterView.B5) != null) {
-            chatActivityEnterView.C5 = true;
-            chatActivityEnterView.B5 = null;
-            animatorSet.start();
-        }
-        ValueAnimator valueAnimator = chatActivityEnterView.F5;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        chatActivityEnterView.H5 = 0.0f;
-        chatActivityEnterView.G5 = 0.0f;
-        e29 e29Var = chatActivityEnterView.h1;
-        if (e29Var != null) {
-            e29Var.setRotation(0.0f);
-            chatActivityEnterView.h1.setPivotX(r2.getWidth() / 2.0f);
-            chatActivityEnterView.h1.setPivotY(r2.getHeight() / 2.0f);
-            if (chatActivityEnterView.h1.getAnimatedDrawable() == chatActivityEnterView.D5) {
-                chatActivityEnterView.h1.setProgress(0.0f);
-            }
-        }
-        dy1 dy1Var = chatActivityEnterView.A5;
-        chatActivityEnterView.A5 = null;
-        if (dy1Var != null) {
-            dy1Var.run();
+        chatActivityEnterView.F0.f();
+        xz1 xz1Var = chatActivityEnterView.O3;
+        if (xz1Var != null) {
+            xz1Var.c1(chatActivityEnterView.F0.getTextToUse());
         }
     }
 
-    @Override // hj
-    public final void y(int i, int i2, boolean z) {
-        this.a.F1(z, i, i2, 0L, true);
+    @Override // k8
+    public final void q(KeyEvent keyEvent) {
+        ChatActivityEnterView chatActivityEnterView;
+        oy1 oy1Var;
+        int i = ChatActivityEnterView.f8;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (oy1Var = (chatActivityEnterView = this.a).O0) != null && oy1Var.isShowing()) {
+            chatActivityEnterView.O0.dismiss();
+        }
+    }
+
+    @Override // fe
+    public final void v(ie ieVar, int i) {
+        int i2 = ChatActivityEnterView.f8;
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        chatActivityEnterView.T();
+        ty1 ty1Var = chatActivityEnterView.F0;
+        if (ty1Var != null) {
+            ty1Var.setText("");
+        }
     }
 }

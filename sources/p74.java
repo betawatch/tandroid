@@ -1,17 +1,12 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class p74 implements gt4 {
+    public final /* synthetic */ int a;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-/* loaded from: classes.dex */
-public final class p74 extends BitmapDrawable {
-    public final int a;
-    public final int b;
-
-    public p74(Bitmap bitmap, int i, int i2) {
-        super(bitmap);
-        this.a = i2;
-        this.b = i;
+    @Override // gt4
+    public final Object apply(Object obj) {
+        return Integer.valueOf(this.a);
     }
 }

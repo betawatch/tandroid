@@ -1,39 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class rbe extends cce {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public rbe(String str, String str2) {
-        super(new fbe(str, r3), (Character) '=');
-        char[] charArray = str2.toCharArray();
-        if (charArray.length == 64) {
-            return;
-        }
-        iy8.d();
-        throw null;
+public final class rbe implements et7 {
+    public static final rbe a = new rbe();
+
+    static {
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)));
     }
 
-    @Override // cce
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        int i2 = 0;
-        c5f.b(0, i, bArr.length);
-        for (int i3 = i; i3 >= 3; i3 -= 3) {
-            int i4 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i2 + 2] & 255);
-            fbe fbeVar = this.a;
-            char[] cArr = fbeVar.b;
-            char[] cArr2 = fbeVar.b;
-            sb.append(cArr[i4 >>> 18]);
-            sb.append(cArr2[(i4 >>> 12) & 63]);
-            sb.append(cArr2[(i4 >>> 6) & 63]);
-            sb.append(cArr2[i4 & 63]);
-            i2 += 3;
+    @Override // q44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i2 < i) {
-            b(i2, i - i2, sb, bArr);
-        }
+        throw null;
     }
 }

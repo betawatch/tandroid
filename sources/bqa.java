@@ -1,81 +1,137 @@
 // default package
 
-import android.graphics.Color;
+import android.util.Pair;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class bqa {
-    public final String a;
-    public final int b;
-    public final Integer c;
-    public final Integer d;
-    public final float e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final boolean i;
-    public final int j;
+public final /* synthetic */ class bqa implements Comparator {
+    public final /* synthetic */ byte a;
 
-    public bqa(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = num;
-        this.d = num2;
-        this.e = f;
-        this.f = z;
-        this.g = z2;
-        this.h = z3;
-        this.i = z4;
-        this.j = i2;
+    public /* synthetic */ bqa(byte b) {
+        this.a = b;
     }
 
-    public static int a(String str) {
-        boolean z;
-        try {
-            int parseInt = Integer.parseInt(str.trim());
-            switch (parseInt) {
-                case 1:
-                case 2:
-                case 3:
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                    z = true;
-                    break;
-                default:
-                    z = false;
-                    break;
-            }
-            if (z) {
-                return parseInt;
-            }
-        } catch (NumberFormatException unused) {
-        }
-        bp1.s("Ignoring unknown alignment: ", str, "SsaStyle");
-        return -1;
-    }
-
-    public static boolean b(String str) {
-        try {
-            int parseInt = Integer.parseInt(str);
-            return parseInt == 1 || parseInt == -1;
-        } catch (NumberFormatException e) {
-            efd.g("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
-            return false;
-        }
-    }
-
-    public static Integer c(String str) {
-        try {
-            long parseLong = str.startsWith("&H") ? Long.parseLong(str.substring(2), 16) : Long.parseLong(str);
-            yve.f(parseLong <= 4294967295L);
-            return Integer.valueOf(Color.argb(ype.b(((parseLong >> 24) & 255) ^ 255), ype.b(parseLong & 255), ype.b((parseLong >> 8) & 255), ype.b((parseLong >> 16) & 255)));
-        } catch (IllegalArgumentException e) {
-            efd.g("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
-            return null;
+    /* JADX WARN: Code restructure failed: missing block: B:93:0x016d, code lost:
+    
+        if (r5 > r3) goto L83;
+     */
+    /* JADX WARN: Type inference failed for: r3v0, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r5v16, types: [boolean] */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                return ((cqa) obj).a - ((cqa) obj2).a;
+            case 1:
+                return Float.compare(((cqa) obj).c, ((cqa) obj2).c);
+            case 2:
+                return ((TL_stars.SavedStarGift) obj2).date - ((TL_stars.SavedStarGift) obj).date;
+            case 3:
+                return ((TL_stars.SavedStarGift) obj2).date - ((TL_stars.SavedStarGift) obj).date;
+            case 4:
+                return (int) (((t2b) obj2).d - ((t2b) obj).d);
+            case 5:
+                return (int) (((Long) obj2).longValue() - ((Long) obj).longValue());
+            case 6:
+                zqb zqbVar = (zqb) obj;
+                zqb zqbVar2 = (zqb) obj2;
+                if (!brb.j1(zqbVar)) {
+                    if (!brb.j1(zqbVar2)) {
+                        ?? r5 = zqbVar.z;
+                        ?? r3 = zqbVar2.z;
+                        if (r5 == r3) {
+                            int i = zqbVar.a;
+                            int i2 = zqbVar2.a;
+                            if (r5 != 0) {
+                                if (i <= i2) {
+                                    if (i >= i2) {
+                                        return 0;
+                                    }
+                                }
+                            } else if (i <= i2) {
+                                if (i >= i2) {
+                                    return 0;
+                                }
+                            }
+                        }
+                    }
+                    return 1;
+                }
+                return -1;
+            case 7:
+                arb arbVar = (arb) obj;
+                arb arbVar2 = (arb) obj2;
+                if (arbVar.b == null && arbVar.d == null) {
+                    return -1;
+                }
+                if (arbVar2.b == null && arbVar2.d == null) {
+                    return 1;
+                }
+                return arbVar.a.compareTo(arbVar2.a);
+            case 8:
+                return Integer.compare(((arb) obj).W, ((arb) obj2).W);
+            case 9:
+                return String.valueOf(n3f.c(((Integer) obj).intValue())).compareTo(String.valueOf(n3f.c(((Integer) obj2).intValue())));
+            case 10:
+                return (int) (((hvb) obj2).e - ((hvb) obj).e);
+            case 11:
+                return Long.compare(((TLRPC.PollAnswer) obj).shuffle_hash ^ Long.MIN_VALUE, ((TLRPC.PollAnswer) obj2).shuffle_hash ^ Long.MIN_VALUE);
+            case 12:
+                TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) obj;
+                TLRPC.TL_forumTopic tL_forumTopic2 = (TLRPC.TL_forumTopic) obj2;
+                boolean z = tL_forumTopic.hidden;
+                if (z == tL_forumTopic2.hidden) {
+                    boolean z2 = tL_forumTopic.pinned;
+                    boolean z3 = tL_forumTopic2.pinned;
+                    if (z2 == z3) {
+                        if (z2 && z3) {
+                            return tL_forumTopic.pinnedOrder - tL_forumTopic2.pinnedOrder;
+                        }
+                        TLRPC.Message message = tL_forumTopic2.topMessage;
+                        int i3 = message != null ? message.date : 0;
+                        TLRPC.Message message2 = tL_forumTopic.topMessage;
+                        return i3 - (message2 != null ? message2.date : 0);
+                    }
+                    if (z2) {
+                        return -1;
+                    }
+                } else if (z) {
+                    return -1;
+                }
+                return 1;
+            case 13:
+                long j = aec.h(((Integer) obj).intValue()).Z;
+                long j2 = aec.h(((Integer) obj2).intValue()).Z;
+                if (j > j2) {
+                    return 1;
+                }
+                return j < j2 ? -1 : 0;
+            case 14:
+                Pair pair = (Pair) obj;
+                Pair pair2 = (Pair) obj2;
+                if (((Float) pair.first).floatValue() > ((Float) pair2.first).floatValue()) {
+                    return 1;
+                }
+                return ((Float) pair2.first).floatValue() > ((Float) pair.first).floatValue() ? -1 : 0;
+            case 15:
+                long j3 = aec.h(((Integer) obj).intValue()).Z;
+                long j4 = aec.h(((Integer) obj2).intValue()).Z;
+                if (j3 > j4) {
+                    return 1;
+                }
+                return j3 < j4 ? -1 : 0;
+            case 16:
+                return Integer.compare(((u2d) obj).a.b, ((u2d) obj2).a.b);
+            case 17:
+                return Long.compare(((t2d) obj).b, ((t2d) obj2).b);
+            default:
+                return Long.compare(((o3d) obj2).A, ((o3d) obj).A);
         }
     }
 }

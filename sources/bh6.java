@@ -1,32 +1,44 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bh6 implements View.OnClickListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ eh6 b;
+public final class bh6 extends il2 {
+    public final /* synthetic */ byte h;
+    public final /* synthetic */ Object n;
 
-    public /* synthetic */ bh6(eh6 eh6Var) {
-        this.b = eh6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ bh6(byte b, Context context, Object obj) {
+        super(context);
+        this.h = b;
+        this.n = obj;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        eh6 eh6Var = this.b;
+    @Override // il2
+    public final void a() {
+        byte b = this.h;
+        Object obj = this.n;
         switch (b) {
             case 0:
-                eh6Var.a();
+                ((dh6) obj).h(null);
                 break;
+            case 1:
+                ((wh6) obj).h(null);
+                break;
+            case 2:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                if (!passcodeActivity.F) {
+                    postDelayed(new c97(this, (byte) 22), 260L);
+                    break;
+                } else {
+                    passcodeActivity.u0();
+                    break;
+                }
             default:
-                eh6Var.a();
+                ((rac) obj).H0();
                 break;
         }
-    }
-
-    public /* synthetic */ bh6(eh6 eh6Var, v34 v34Var) {
-        this.b = eh6Var;
     }
 }

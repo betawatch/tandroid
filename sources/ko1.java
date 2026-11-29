@@ -1,37 +1,40 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.function.ToIntFunction;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ko1 implements RequestDelegate {
+public final /* synthetic */ class ko1 implements ToIntFunction {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zu1 b;
-    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
-    public final /* synthetic */ TLRPC.User d;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ ko1(zu1 zu1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user, byte b) {
+    public /* synthetic */ ko1(Object obj, byte b) {
         this.a = b;
-        this.b = zu1Var;
-        this.c = tL_attachMenuBot;
-        this.d = user;
+        this.b = obj;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.util.function.ToIntFunction
+    public final int applyAsInt(Object obj) {
         byte b = this.a;
-        TLRPC.User user = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        zu1 zu1Var = this.b;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                hl.c3(new ro1(zu1Var, tL_error, tL_attachMenuBot, user));
-                break;
+                return ((Integer) ((HashMap) obj2).get((View) obj)).intValue();
+            case 1:
+                RectF rectF = ProfileActivity.e7;
+                return ((Integer) ((ArrayList) obj2).get(((Integer) obj).intValue())).intValue();
+            case 2:
+                return ((SpannableStringBuilder) obj2).getSpanStart((wn9) obj);
             default:
-                hl.c3(new ro1(zu1Var, tL_attachMenuBot, tL_error, user));
-                break;
+                return ((int[]) ((IdentityHashMap) obj2).get((TL_iv.pageTableCell) obj))[1];
         }
     }
 }

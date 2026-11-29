@@ -1,33 +1,44 @@
 // default package
 
-import android.os.Bundle;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes2.dex */
-public final class js0 extends uj3 {
-    public final /* synthetic */ p I4;
-    public final /* synthetic */ ls0 J4;
+public final class js0 extends nz0 {
+    public final int S1;
+    public final String T1;
+    public ncc U1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public js0(ls0 ls0Var, Bundle bundle, p pVar) {
-        super(bundle);
-        this.J4 = ls0Var;
-        this.I4 = pVar;
+    public js0(e eVar, String str, zf2 zf2Var) {
+        super(eVar, true, false, eVar.getResourceProvider());
+        new FrameLayout(getContext());
+        new ImageView(getContext());
+        this.S1 = eVar.getCurrentAccount();
+        this.T1 = str;
+        X0();
+        this.u1 = 0.6f;
+        this.x1 = true;
+        this.y1 = true;
+        J();
+        U0();
+        u99 u99Var = this.n1;
+        int i = this.u0;
+        u99Var.setPadding(i, 0, i, 0);
+        this.n1.setOnItemClickListener(new l0(this, zf2Var, (byte) 3));
     }
 
-    @Override // uj3
-    public final boolean e3() {
-        return true;
+    @Override // nz0
+    public final t99 H0(u99 u99Var) {
+        ncc nccVar = new ncc(u99Var, getContext(), this.S1, 0, false, new pq0(this, (byte) 1), this.J0);
+        this.U1 = nccVar;
+        nccVar.r = false;
+        return nccVar;
     }
 
-    @Override // uj3, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        ls0 ls0Var = this.J4;
-        if (ls0Var.X1) {
-            return;
-        }
-        ls0Var.X1 = true;
-        this.I4.a("USER_DECLINED", null);
+    @Override // nz0
+    public final CharSequence K0() {
+        return this.T1;
     }
 }

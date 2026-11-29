@@ -1,73 +1,7 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ydf extends xjb implements kg0 {
-    public TaskCompletionSource d;
-    public final /* synthetic */ wld[] e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ydf(wld[] wldVarArr) {
-        super(null, false, 9004);
-        this.e = wldVarArr;
-    }
-
-    @Override // kg0
-    public final void a(ie9 ie9Var) {
-        Exception ki4Var;
-        Status status = (Status) ie9Var;
-        boolean b = status.b();
-        TaskCompletionSource taskCompletionSource = this.d;
-        if (b) {
-            taskCompletionSource.setResult(null);
-            return;
-        }
-        String str = status.b;
-        if (str == null || str.isEmpty()) {
-            str = "User Action indexing error, please try again.";
-        }
-        switch (status.a) {
-            case 17510:
-                ki4Var = new ki4(str);
-                break;
-            case 17511:
-                ki4Var = new ki4(str);
-                break;
-            case 17512:
-            default:
-                ki4Var = new fi4(str);
-                break;
-            case 17513:
-                ki4Var = new ki4(str);
-                break;
-            case 17514:
-                ki4Var = new r9d(str);
-                break;
-        }
-        taskCompletionSource.setException(ki4Var);
-    }
-
-    @Override // xjb
-    public final void c(d05 d05Var, TaskCompletionSource taskCompletionSource) {
-        this.d = taskCompletionSource;
-        aad aadVar = (aad) ((bbd) d05Var).k();
-        p53 p53Var = new p53(this);
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        int i = gld.a;
-        obtain.writeStrongBinder(p53Var);
-        obtain.writeTypedArray(this.e, 0);
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            aadVar.a.transact(7, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain.recycle();
-            obtain2.recycle();
-        }
-    }
+public abstract class ydf extends d7d implements aef {
+    public static final /* synthetic */ int b = 0;
 }

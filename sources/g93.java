@@ -1,19 +1,24 @@
 // default package
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-82e92c8d6e9f76ce11a67e998f2cb2e6668f272649ee2c368e632fe79babc943 */
-@Retention(RetentionPolicy.RUNTIME)
+/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public @interface g93 {
-    String c() default "";
+public final class g93 extends gy2 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ h93 c;
 
-    String f() default "";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g93(h93 h93Var, fy2 fy2Var) {
+        super(fy2Var);
+        this.c = h93Var;
+    }
 
-    int[] l() default {};
-
-    String m() default "";
-
-    int v() default 1;
+    @Override // qg0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.c(null, this);
+    }
 }
